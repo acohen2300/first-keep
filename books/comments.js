@@ -39,7 +39,7 @@ BOOK("comments", {
 "E759": {"text": "the shore and the strata as contours: between four tiles' middles the lowest band is laid, then each higher band above its level, so the coast and the sand, dirt and grass edges cut across the tiles instead of stepping; foam on the water's edge; a cliff or a wood keeps its tiles"},
 "E760": {"text": "a stone wall laid course by course, each stone with its own faint tint"},
 "E761": {"text": "damp moss rising from a wall's foot, fading upward"},
-"E766": {"text": "the ring at a unit's feet, full and bright: blue working, yellow idle (yours; picked, E855); a foe's its side's colour, the wild white (the Colours book's foot, C24); its size by what the unit rides or is (D320's ring; Albert, Nov 28, N588): a person 7, a horse 11, an elephant or an engine 15"},
+"E766": {"text": "the ring at a unit's feet, full and bright: blue working, yellow idle (yours; picked, E855); a foe's its side's colour, the wild grey and dashed (the Colours book's foot, C24); its size by what the unit rides or is (D320's ring; Albert, Nov 28, N588): a person 7, a horse 11, an elephant or an engine 15"},
 "E767": {"text": "a grid cell's key is a number, row times the land's width plus column, not a string: no text built on every lookup"},
 "E768": {"text": "the board point of each tile's middle stepped across the square, not turned afresh for every tile (a stamp of a tower's reach turned a thousand points a beat)"},
 "E769": {"text": "a research's needs worked out once and kept: the Tech book does not change in play"},

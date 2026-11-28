@@ -1757,7 +1757,7 @@ function covers(s, m) { if (TMAP.tv !== TV) { TMAP.tv = TV; TMAP.m.clear(); for 
 function drawThings() {
   const s = cam.z, dots = s * D.tile < D.lod, m = 70 * s, us = units.slice().sort((a, b) => a.vy - b.vy), PK = new Set(pick); let n = 0;
   const unit = (u) => { if (!show.U || u.inside || (u.side !== 0 && (!inSight(u) || u.veil))) return; const [x, y] = toScreen(...vAt(u)); if (x < -m || x > cw + m || y < -m || y > ch + m) return;
-    if (!dots) { const R = C.foot, rx = footR(u); ctx.shadowBlur = 0; if (PK.has(u)) pickRing(x, y, u); else { ctx.strokeStyle = u.side !== ME ? (u.side >= 0 ? SIDES[u.side].col : R.wild) : isIdle(u) && !moving(u) ? R.idle : R.work; ctx.lineWidth = DRS.foot; ctx.beginPath(); ctx.ellipse(x, y, rx, rx * DRW.half, 0, ...SPRITE.marks.arc); ctx.stroke(); } } // E766
+    if (!dots) { const R = C.foot, rx = footR(u), wild = !(u.side >= 0); ctx.shadowBlur = 0; if (PK.has(u)) pickRing(x, y, u); else { ctx.strokeStyle = wild ? R.wild : u.side !== ME ? SIDES[u.side].col : isIdle(u) && !moving(u) ? R.idle : R.work; ctx.lineWidth = DRS.foot; if (wild) ctx.setLineDash(DRS.wild.map((v) => v * rx)); ctx.beginPath(); ctx.ellipse(x, y, rx, rx * DRW.half, 0, ...SPRITE.marks.arc); ctx.stroke(); if (wild) ctx.setLineDash([]); } } // E766
     // E855
     if (dots) rect(x - 1, y - 1, 2, 2, u.side >= 0 ? SIDES[u.side].col : C.white); else { drawUnit(u, x, y, s * FIG()); if (u.side === ME && !inWoods(u.k)) MINE.push({ u, x, y, z: s * FIG() }); } }; // E160
   MINE.length = HID.length = 0; COVER.clear(); COVERED.clear(); if (!dots) { drawWoods(); drawShadows(s); covers(s, m); }
