@@ -850,6 +850,23 @@ async def ring_rules():
         out['cols'] = await pg.evaluate("[C.foot.sent, C.gold]"); out['errors'] = pg.errors[:2]
         return out
 
+
+async def siege_bank():
+    """His engines on his own map (Albert, Nov 28, N589; seed 1792591865): two trebuchets, a ballista and a catapult stand at U31, below a bank that rises 27% for five tiles, where an engine walks a tile in 14 s.
+    wiped: an order given while they walk, with a jam already counted against each, leaves no jam memory. Then one Move to T29, over the bank: how many tiles each is from the place 170 s on, how many stand there, whether the order counts as arrived, and the slowest pace any of them walked at on the way (m/s), to show the bank was climbed."""
+    SET = """(() => { const N = fk.N, col = (L) => { let n = 0; for (const c of L) n = n * 26 + c.charCodeAt(0) - 64; return n - 1; }; window.ZSQ = (s) => { const m = /^([A-Z]+)(\\d+)$/.exec(s); return fk.tileAt(fk.B0 + (col(m[1]) + 0.5) * D.coord, fk.B0 + (+m[2] - 0.5) * D.coord); };
+      fk.fog(false); for (const u of units.slice()) if (u.kind === 'unit' && (u.side !== 0 || fk.has(u, 'Fight'))) fk.vanish(u);
+      const k0 = ZSQ('U31'), free = []; for (let r = 0; r < 9 && free.length < 4; r++) for (let dy = -r; dy <= r && free.length < 4; dy++) for (let dx = -r; dx <= r && free.length < 4; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || (dx + dy) % 2) continue; const k = k0 + dx + dy * N; if (fk.walkable(k) && !fk.OCC[k]) free.push(k); }
+      window.ZS = ['UM16', 'UM16', 'UM15', 'UM5'].map((c, n) => fk.spawn(c, 0, free[n], fk.rng)); return ZS.filter(Boolean).length; })()"""
+    WIPE = """(() => { WAR.order(ZS, null, ZSQ('S31')); const DT = 1 / D.step.hz; for (let n = 0; n < 3 * D.step.hz; n++) sim(DT); const walking = ZS.every((u) => u.job === 'march'); for (const u of ZS) Object.assign(u, { jams: 1, best: 1, jam: 5 });
+      const O = WAR.order(ZS, null, ZSQ('T29')); window.ZK = O.k; window.ZO = O; window.ZV = Infinity; return [walking, ZS.every((u) => !u.jams && !u.jam && u.best == null)]; })()"""
+    WALK = """(() => { const DT = 1 / D.step.hz; for (let n = 0; n < 10 * D.step.hz; n++) { sim(DT); for (const u of ZS) if (u.mps > 0) ZV = Math.min(ZV, u.mps); } })()"""
+    END = """(() => { const [gx, gy] = fk.tileMid(ZK), d = ZS.map((u) => Math.round(Math.hypot(u.bx - gx, u.by - gy) / D.tile)).sort((a, b) => a - b); return [d, ZS.filter((u) => u.job === 'hold').length, !!ZO.arrived, Math.round(ZV * 100) / 100]; })()"""
+    async with run.game(1792591865) as pg:
+        await pg.evaluate('fk.pause(false)'); await run.step(pg, 2); n = await pg.evaluate(SET); await run.step(pg, 1); wiped = await pg.evaluate(WIPE)
+        for _ in range(17): await pg.evaluate(WALK)
+        return n, wiped, await pg.evaluate(END), pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -1000,6 +1017,9 @@ async def check_game():
     rule('the rings one frame draws: the wild\'s grey and dashed and never whole, a rival\'s its side\'s colour and whole, his own blue or yellow and thin on foot and on an engine, a picked rider\'s one picture of a white band outside a blue ring, nothing in the old green (N588)', rr['drawn'] == [True, True, True, True, True, '11', True, True, True, '#ffffff,#2f8cff,#c3c9cc,#ff3b30'], f"wild dashed, wild never whole, rival elephant, his foot, his engine, picked pictures laid (by size), white band, blue ring, no green, the colours picked / his / wild / sent at: {rr['drawn']}")
     rule('War open draws no second ring round his picked soldiers (N588: ten green rings round ten picked foot before)', rr['war'][0] == 0, f"rings the menu drew round ten picked foot with War open: {rr['war'][0]}")
     rule('the ring round a target is broken, four arcs: red round a soldier he is sent at and round a building he is sent at, gold round one tapped and waiting; round a unit it sits outside the unit\'s own ring, round a building it is the building\'s width (N588: one whole ring before)', rr['sent'] == [4, rr['cols'][0], True] and rr['tapped'] == [4, rr['cols'][1], True] and rr['bld'] == [4, rr['cols'][0], True] and not rr['errors'], f"arcs, colour, each arc in its place and size: sent at {rr['sent']}, tapped {rr['tapped']}, a building {rr['bld']}; errors {rr['errors']}")
+    sn, sw, sb, se = await siege_bank()
+    rule('a new order wipes the jam memory: engines told again while walking, a jam already counted against each, start the new road clean (Albert, Nov 28, N589: his group stood down 6 s after a second order)', sn == 4 and sw == [True, True], f'engines placed, walking when told again, memory clean after: {sn}, {sw}')
+    rule('engines climb a bank and arrive: on his map, four engines sent from U31 to T29 over a 27% bank are all there 170 s on, none stood down short, and the bank was climbed at a crawl (N589: all his engines stood down within 4 tiles of every order)', max(sb[0]) <= 4 and sb[1] == 4 and sb[2] and 0 < sb[3] < 0.2 and not se, f'tiles from the place {sb[0]}, standing there {sb[1]}, counted as arrived {sb[2]}, slowest pace {sb[3]} m/s; errors {se}')
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
