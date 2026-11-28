@@ -1,15 +1,13 @@
-# Build (Albert, Nov 28 12:50: "Ok build 120"): v120, the safety net. Every error is kept, shown once on the glass and written into the copied log with its line; a step that fails no longer skips the drawing or the rest of the step; one failing soldier, villager, building or part of a tick cannot stop the others; a failed save says why; the log no longer counts time in the pause menu as a slow frame. No change to play: the kept matches play as before. Records: the Nov 28 rulings, LIST's Start here.
-f9ab342
+# Build (Albert, Nov 28, after v120 went up: "You can proceed to 121"): v121, the rings, as he ruled them on Nov 28 ("Yes" to the picture). Colour says whose it is, shape says what it is doing. Picked: his own blue with a white outer glow (was green). No second ring while War is open. The target he is attacking: a broken red ring outside the target's own. A target tapped and waiting: the same broken ring in gold. Wild: grey and dashed. Three sizes at the feet: 7 on foot, 11 mounted, 15 elephants and engines. The green grid lines are not touched. No change to play: the kept matches play as before. Records: RULINGS (rings built), LIST's Start here.
+cda19a0
 index.html
 menu.js
-econ.js
-combat.js
-books/words.js
 books/measure.js
+books/colours.js
+books/sprites.js
 books/comments.js
 books/citations.js
 tools/check.py
-tools/run.py
 tools/build.txt
 RULINGS.md
 LIST.md
