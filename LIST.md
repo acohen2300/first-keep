@@ -3,13 +3,14 @@
 Open work only. Calls live in RULINGS.md; what was done and why is in `docs/log/` (the old list up to Nov 23: `docs/log/LIST-to-2026-11-23.md`) and in the commits.
 
 ## Start here (written Nov 28 for a new chat; the handoffs below are the detail)
-- Latest build: v120, https://acohen2300.github.io/first-keep/fresh/v120/ . Branch `fresh`. Each build has its own link; v113 to v119 all stand
+- Latest build: v121, https://acohen2300.github.io/first-keep/fresh/v121/ . Branch `fresh`. Each build has its own link; v113 to v120 all stand
+- What v121 is, the rings ("You can proceed to 121", Nov 28, before he had played v120): three sizes at the feet (7 on foot, 11 mounted, 15 elephants and engines); picked is his own blue with a white outer glow; no second ring while War is open; the ring round a target is broken, red when his soldiers are sent at it and gold when it is tapped and waiting; the wild's ring is grey and dashed. No change to play; four rules in the check. Not asked and not done: the far-zoom dots (the wild's is still white). Weak spot told to him: on full snow the white glow and the wild's grey do not show
 - What v120 is, the safety net ("Ok build 120", Nov 28 12:50): every error is kept once by the line that failed, said in the mail and written into the copied log with its count and its trail; a part of a step that fails is skipped and the rest, with the drawing, goes on; each soldier, villager, building and part of the two big ticks is guarded; a failed save says why; time in the pause menu is not a slow frame. No change to play; six rules in the check
-- Why: his 254-minute v118 match froze (the picture stood still unless he paused), its log listed no error and its mail said "Save failed. Storage may be full." The cause was not found in a day of tests on v118. If it comes back on v120, the mail and the copied log name the line: read the log's `errors` first
-- What happens next: he plays on v120 and pastes every part of the copied log. Then the builds below, one between previews, each on his "build"
+- Why: his 254-minute v118 match froze (the picture stood still unless he paused), its log listed no error and its mail said "Save failed. Storage may be full." The cause was not found in a day of tests on v118. If it comes back on v120 or later, the mail and the copied log name the line: read the log's `errors` first
+- What happens next: he plays on v121 (it holds v120's safety net) and pastes every part of the copied log. Then the builds below, one between previews, each on his "build"
 - Read first: RULES.md, then RULINGS.md (the Nov 28 section at its foot holds every call below), then the work sheet https://claude.ai/artifact/GywjwNrJKD9VrZys4wzwDw (the tests, the pictures of the cards and rings)
 - How he works: talk and build are separate, nothing is built until he says "build"; short answers, he is on his phone; correct him flatly, argue back at most twice with backup, then his call stands; Claude builds alone, no helper agents. Check RULINGS.md before proposing anything: on Nov 28 Claude proposed a new Advance over his Nov 25 ruling and had to withdraw it
-- The builds after v120, in the order he agreed: rings (the scheme and the three sizes, ruled) · the cleanup (his ruled cuts, dead code, the 11 dead research hidden, Charge cut; no change to play) · rules bugs (the raid timer, the new fall rule, Hold says so, the audit's list) · the two cards (Train and Learn both at once; the War card with Form in the gap and the pad following Hold; Advance and Fall back as 5-tile steps) · homes (Shelter and Prep, Work, Muster per class, Trade post, small map, follow by the name) · the computers try to win (four rules; difficulty as thinking speed) · speed and memory on his phone · Vassals last
+- The builds after v121, in the order he agreed: the cleanup (his ruled cuts, dead code, the 11 dead research hidden, Charge cut, the old reticle's four unused numbers in P38; no change to play) · rules bugs (the raid timer, the new fall rule, Hold says so, the audit's list) · the two cards (Train and Learn both at once; the War card with Form in the gap and the pad following Hold; Advance and Fall back as 5-tile steps) · homes (Shelter and Prep, Work, Muster per class, Trade post, small map, follow by the name) · the computers try to win (four rules; difficulty as thinking speed) · speed and memory on his phone · Vassals last
 - Open rulings, his to make:
   1. Gift: build it or remove the button
   2. Outlaws and natives only ever fight him: intended or not
@@ -18,7 +19,9 @@ Open work only. Calls live in RULINGS.md; what was done and why is in `docs/log/
   5. "Buildings first" and "No pursuit"
   6. After a second kind of error the game stops saving (the old rule, kept): with errors guarded now, should it go on saving?
   7. Still open from Nov 26: Dismiss for a soldier, garrisoning, the Defend ring, where the ghost first appears
-- Known and not built in v120: everything in the Nov 28 rulings marked "not built"; villagers and mixed picks still order through `tapDo`; the build still calls itself v100 · 12; a native raid never ends (found Nov 28)
+  8. The picked ring on snow: leave it, or give the white glow a thin dark edge so it shows there (v121)
+  9. The Scout: mounted by the rules, drawn on foot. Which is right?
+- Known and not built in v121: everything in the Nov 28 rulings marked "not built"; villagers and mixed picks still order through `tapDo`; the build still calls itself v100 · 12; a native raid never ends (found Nov 28)
 - Owed by Claude: parts 4 to 6 of his audit brief (the market against the ten best in the genre, how to level up, known unknowns)
 
 ## Handoff, Nov 26 evening (read this first in a new chat; the handoffs below still stand)
