@@ -19,7 +19,7 @@ DEEP = [  # (seed, labels tapped on the new-game screen, game minutes)
 ]
 NO_UNIT = 0
 # Ceilings that may only go down (Albert, Nov 23: the rules become gates, so drift fails the check on its own)
-TYPED = {'index.html': 4563, 'menu.js': 24, 'econ.js': 9, 'combat.js': 10, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
+TYPED = {'index.html': 4561, 'menu.js': 24, 'econ.js': 9, 'combat.js': 10, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
 KINDS = {'science': 'Sourced', 'paper': 'Sourced', 'history': 'Sourced', 'source': 'Sourced', 'web': 'Sourced', 'note': 'Derived', 'design': 'Chosen', 'chosen': 'Chosen', 'art': 'Chosen', 'game': 'Chosen'}   # a source's kind, and what a number it backs is
 SPARE_COMMENTS, LOOSE_CITATIONS = 0, 0   # comments the code never uses; sources (not his rulings) no entry names
 BUILD = ROOT / 'tools' / 'build.txt'       # the build's own list: the commit it starts from, then every file it may change (rule 11)
@@ -817,6 +817,39 @@ async def net_pause():
         return await pg.evaluate("Math.max(0, ...Object.values(MENU.log.slow))"), list(pg.errors)
 
 
+
+async def ring_rules():
+    """The rings as he ruled them on Nov 28 (N588), read off what one frame strokes on the test field. A deer and a rival elephant are put by his foot, a scout beside them; one of his riders is picked.
+    feet: the ring size of his foot, rider, engine, the elephant, the scout and the deer, in the book's px. drawn: is the deer's ring grey and dashed and never whole; the elephant's its side's colour and whole; his foot's and his engine's blue or yellow at the thin width; the picked rider's picture laid once, made of a white band outside a blue ring; nothing drawn in the old green.
+    war: rings the menu draws round his picked foot with War open. sent, tapped: the arcs round a rival soldier two of his foot are sent at, and round another tapped and waiting. bld: the arcs round a rival building he is sent at."""
+    SPY = """window.ZSPY = () => { const P = CanvasRenderingContext2D.prototype, o = { ellipse: P.ellipse, stroke: P.stroke, drawImage: P.drawImage, beginPath: P.beginPath }, R = { rings: [], imgs: [] }; let last = null;
+      P.beginPath = function () { last = null; return o.beginPath.call(this); }; P.ellipse = function (...a) { last = a; return o.ellipse.apply(this, a); };
+      P.stroke = function (...a) { if (last) R.rings.push({ col: String(this.strokeStyle).toLowerCase(), w: this.lineWidth, rx: last[2], ry: last[3], from: last[5], to: last[6], dash: this.getLineDash().length }); return o.stroke.apply(this, a); };
+      P.drawImage = function (...a) { for (const [k, c] of RINGC) if (c === a[0]) R.imgs.push(k); return o.drawImage.apply(this, a); };
+      try { draw(); } finally { Object.assign(P, o); } return R; }"""
+    FEET = """(() => { const T = D.tile, me = units.filter((u) => u.side === 0 && u.hp > 0), by = (c) => me.find((u) => fk.SH[u.code].class === c), foot = by('Foot'), rider = by('Riders'), eng = by('Engines'), w0 = units.find((u) => !(u.side >= 0)), N = fk.N;
+      const free = (dx, dy) => { const k0 = fk.tileAt(foot.bx + dx * T, foot.by + dy * T); for (let r = 0; r < 5; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const k = k0 + i + j * N; if (fk.walkable(k) && !fk.OCC[k]) return k; } return k0; };
+      fk.fog(false); const deer = fk.spawn('MW3', w0 ? w0.side : -1, free(4, 4), fk.rng), el = fk.spawn('UM12', 2, free(-4, 4), fk.rng), scout = fk.spawn('US4', 0, free(4, -4), fk.rng); fk.select([rider]); fk.cam.x = foot.vx; fk.cam.y = foot.vy;
+      window.ZR = { foot, rider, eng, deer, el, scout }; const px = (u) => Math.round((fk.footR(u) / (fk.cam.z * FIG())) * 100) / 100; return [foot, rider, eng, el, scout, deer].map(px); })()"""
+    DRAWN = """(() => { const R = ZSPY(), F = C.foot, G = D.dress, H = G.halo, z = fk.cam.z * FIG(), near = (a, b) => Math.abs(a - b) < 0.01, has = (f) => R.rings.some(f), mine = [F.idle, F.work];
+      return [has((r) => r.col === F.wild && r.dash === 2 && near(r.rx, G.ring.person * z)), !has((r) => r.col === F.wild && r.dash !== 2), has((r) => r.col === SIDES[2].col && r.dash === 0 && near(r.w, G.foot) && near(r.rx, G.ring.elephant * z)),
+        has((r) => mine.includes(r.col) && near(r.w, G.foot) && near(r.rx, G.ring.person * z)), has((r) => mine.includes(r.col) && near(r.w, G.foot) && near(r.rx, G.ring.engine * z)), R.imgs.join(),
+        has((r) => r.col === F.pick && near(r.w, H.line) && near(r.rx, (G.ring.horse + H.out) * z)), has((r) => r.col === F.work && near(r.w, G.pick) && near(r.rx, G.ring.horse * z)), !has((r) => r.col === '#21e05a'), [F.pick, F.work, F.wild, F.sent].join()]; })()"""
+    MENU_ = """([how]) => { const RT = fk.SPRITE.reticle, F = units.filter((u) => u.side === 0 && u.hp > 0 && fk.SH[u.code].class === 'Foot'), E = units.filter((u) => u.side === 2 && u.hp > 0 && fk.SH[u.code].class === 'Foot'), near = (a, b) => Math.abs(a - b) < 0.01;
+      for (const u of F) u.focus = null; MENU.S.aim = null; MENU.S.war = false; fk.select(F);
+      if (how === 'war') MENU.S.war = true; let t = E[0];
+      if (how === 'sent') { F[0].focus = F[1].focus = t; } if (how === 'tapped') { MENU.S.aim = { k: fk.tileAt(t.bx, t.by), t }; }
+      if (how === 'bld') { t = fk.blds().find((b) => b.side === 2 && b.done >= 1); if (!t) return ['no rival building']; F[0].focus = t; fk.cam.x = t.vx; fk.cam.y = t.vy; }
+      const R = ZSPY().rings.filter((r) => near(r.w, RT.line) && [C.foot.sent, C.gold, C.green, C.red].includes(r.col)), rx = how === 'bld' ? t.n * D.tile * D.place.half * fk.cam.z : fk.footR(t, RT.out), flat = how === 'bld' ? RT.flat : D.draw.half;
+      MENU.S.war = false; return [R.length, [...new Set(R.map((r) => r.col))].join(), R.length > 0 && R.every((r, i) => { const A = (RT.arcs || [])[i]; return !!A && near(r.rx, rx) && near(r.ry, rx * flat) && near(r.from, A[0]) && near(r.to, A[1]) && r.to - r.from < Math.PI; })]; }"""
+    async with run.game(SEED, test=True) as pg:
+        await pg.evaluate('fk.pause(false)'); await run.step(pg, 5); await pg.evaluate(SPY)
+        feet = await pg.evaluate(FEET); await run.step(pg, 0.1); drawn = await pg.evaluate(DRAWN)
+        out = {'feet': feet, 'drawn': drawn}
+        for how in ('war', 'sent', 'tapped', 'bld'): out[how] = await pg.evaluate(MENU_, [how])
+        out['cols'] = await pg.evaluate("[C.foot.sent, C.gold]"); out['errors'] = pg.errors[:2]
+        return out
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -962,6 +995,11 @@ async def check_game():
     rule('one failing soldier, villager, building queue or healer cannot stop the rest: the nine foot beside a soldier whose every blow fails kill their enemy, the other villagers carry in, the Town Center\'s queue still runs, and all four failures are kept (N587)', no[:6] == [0, True, True, True, 4, True], f'thrown, enemy dead, villagers carried in, the queue after the failing one ran, kinds kept, each counted more than once: {no[:6]}; {no[6]}')
     np_, pe = await net_pause()
     rule('time in the pause menu is not a slow frame: after a pause of a second and a half the slowest frame the log keeps is under a second (N587: it logged 1.4 to 1.9 s at every pause)', 0 < np_ < 1000 and not pe, f'{np_} ms; errors {pe[:1]}')
+    rr = await ring_rules()
+    rule('ring sizes at the feet: 7 on foot, 11 mounted, 15 elephants and engines; the Scout, drawn on foot, and the wild\'s animals keep 7 (Albert, Nov 28, N588: one size before)', rr['feet'] == [7, 11, 15, 15, 7, 7], f"his foot, his rider, his engine, a rival elephant, his scout, a deer: {rr['feet']}")
+    rule('the rings one frame draws: the wild\'s grey and dashed and never whole, a rival\'s its side\'s colour and whole, his own blue or yellow and thin on foot and on an engine, a picked rider\'s one picture of a white band outside a blue ring, nothing in the old green (N588)', rr['drawn'] == [True, True, True, True, True, '11', True, True, True, '#ffffff,#2f8cff,#c3c9cc,#ff3b30'], f"wild dashed, wild never whole, rival elephant, his foot, his engine, picked pictures laid (by size), white band, blue ring, no green, the colours picked / his / wild / sent at: {rr['drawn']}")
+    rule('War open draws no second ring round his picked soldiers (N588: ten green rings round ten picked foot before)', rr['war'][0] == 0, f"rings the menu drew round ten picked foot with War open: {rr['war'][0]}")
+    rule('the ring round a target is broken, four arcs: red round a soldier he is sent at and round a building he is sent at, gold round one tapped and waiting; round a unit it sits outside the unit\'s own ring, round a building it is the building\'s width (N588: one whole ring before)', rr['sent'] == [4, rr['cols'][0], True] and rr['tapped'] == [4, rr['cols'][1], True] and rr['bld'] == [4, rr['cols'][0], True] and not rr['errors'], f"arcs, colour, each arc in its place and size: sent at {rr['sent']}, tapped {rr['tapped']}, a building {rr['bld']}; errors {rr['errors']}")
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
