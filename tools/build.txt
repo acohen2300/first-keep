@@ -1,13 +1,11 @@
-# Build (Albert, Nov 28, after v120 went up: "You can proceed to 121"): v121, the rings, as he ruled them on Nov 28 ("Yes" to the picture). Colour says whose it is, shape says what it is doing. Picked: his own blue with a white outer glow (was green). No second ring while War is open. The target he is attacking: a broken red ring outside the target's own. A target tapped and waiting: the same broken ring in gold. Wild: grey and dashed. Three sizes at the feet: 7 on foot, 11 mounted, 15 elephants and engines. The green grid lines are not touched. No change to play: the kept matches play as before. Records: RULINGS (rings built), LIST's Start here.
-cda19a0
-index.html
-menu.js
+# Build (Albert, Nov 28 16:11, after his v120 match: "My siege was stuck for hours"; "Fix the siege."): v122, engines keep walking. A marcher is "jammed" only when he gains no tile of road in the time it takes to walk three at the pace he is going on that ground (never less than the 6 s of before), so an engine crawling up a bank is no longer stood down; a new order wipes the jam memory, so a group told again while walking no longer stops six seconds later. Play changes for slow walkers on slopes, the computers' engines included. Records: RULINGS, LIST's Start here.
+6194540
+combat.js
 books/measure.js
-books/colours.js
-books/sprites.js
 books/comments.js
 books/citations.js
 tools/check.py
+tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
