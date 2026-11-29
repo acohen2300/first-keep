@@ -263,8 +263,6 @@ function reinforcePlan(m) { const S = mUnits(m); if (!S.length) return null; con
 function reinforce(S, m) { const U = mUnits(m); if (!U.length) return; const O = order(S, null, kOf(centreOf(U))); if (!O) return; ORD.delete(O); for (const u of S) u.ord = m.ord; }
 // E418
 const ofKind = (cls) => sendable().filter((u) => clsOf(u.code) === cls), aimK = (aim) => (aim.t ? kOf(aim.t) : aim.k), wait = (k) => Math.ceil(Math.max(K.t, AT[k] ?? K.t) - K.t);
-const chargeWhy = (S) => (!S.some((u) => !stat(u).bonly) ? WO.why.charge : AT['charge' + ME] > K.t ? WO.why.winded.replace('{n}', wait('charge' + ME)) : '');
-function charge(S) { const [s0] = S; AT['charge' + s0.side] = K.t + CH.cd * FK.stat('', s0.side, 'chargecd'); for (const u of S) if (!stat(u).bonly) { u.chg = K.t + CH.secs; u.mor = Math.min(MO.full, u.mor + CH.nerve); } }
 function fallBack(S) { const G = S.filter((u) => armed(u) && alive(u)); if (!G.length) return null; const [g] = G, c = centreOf(G), f = nearest(g, FB.look, c); if (!f) return null; const F = []; FK.unitsNear(f, AR.group * T, (v) => { if (enemies(g, v) && alive(v)) F.push(v); }); // E1430
   const out = Math.max(...F.map((v) => stat(v).rng)) + FB.ranks * GR.gap, [dx, dy] = dir(c.bx - f.bx, c.by - f.by), on = (v) => Math.min(FK.B1, Math.max(FK.B0, v)); if (!dress(G, FK.tileAt(on(f.bx + dx * out * T), on(f.by + dy * out * T)))) return 0; // E1431
   const W = { foes: F }; for (const u of G) Object.assign(u, { fall: W, fb: Infinity, focus: null, ord: null, sent: false, stand: false }); return G.length; } // E1432
@@ -275,7 +273,6 @@ const DIRECTS = { // E419
   loose: (S, aim, said) => { if (AT.loose > K.t) return WO.why.reload.replace('{n}', wait('loose')); const c = centreOf(S), F = foesNear(c);
     if (F.length) { const f = centreOf(F), r = Math.min(...S.map((u) => stat(u).rng)) * DI.arc, [dx, dy] = dir(c.bx - f.bx, c.by - f.by); dress(S, FK.tileAt(f.bx + dx * r * T, f.by + dy * r * T), 'line', { t0: K.t, until: K.t + DI.arcSecs, f: [-dx, -dy], arc: { r } }); } else order(S, aim.t, aim.k);
     for (const u of S) u.cd = null; AT.loose = K.t + DI.loose; return said; },
-  charge: (S, aim, said) => { const why = chargeWhy(S); if (why) return why; order(S, aim.t, aim.k); charge(S); return said; },
 };
 function direct(cls, aim) { const [id, , snd, said] = WO.direct[cls], S = ofKind(cls), [u0] = S; if (!S.length) return say(WO.why.none); // E420
   const w = DIRECTS[id](S, aim, said); if (!w.endsWith('!')) return say(w); tired(S); say(w); FK.fire('event', snd, u0); }
@@ -431,5 +428,5 @@ function spring(b, v, kind, E) { const horse = FK.SH[v.code].mount ? 'horse' : '
 FK.on('save', (X) => { X.war = { waves, homeT, routSaid, ordT, ORD, MS, AT, rel, SQ, raid }; }); // E667
 FK.on('load', ({ war: W }) => { ({ homeT, routSaid, ordT } = W); const keep = { waves, ORD, MS, AT, rel, SQ, raid }; for (const k in keep) FK.refill(keep[k], W[k]); });
 const take = (t) => { for (const u of units()) if (u.target === t) u.target = null; FK.vanish(t); }; // E691
-return { defend, landK, ranged, hillReach, standards: STD, chargeWhy, take, wild, meet, raids, loot, scout, roulette, guardsLeft, besideK, traps, shown, spring, guard, guardsOf, order, send, go, callHome, everyHome, reinforcePlan, reinforce, direct, stand, directWait, ambushAt, foesNear, status, free, freeWhy, sendable, centreOf, routeK, etaOf, mixOf, chance, homeAll, charge, fallBack, ORD, MS, attack, recall, fight, march, hit, damage, die, armyOf, armyFree, power, power1, odds, waves, armed, troop, attacked, fronts, enemies, isFoe, groupOf, stance, treaty, atWar, friendly, hpMax, stat, vs, fromWhere, reachOf, fly, speedFor, dress, drillOn, rebattalion, plan, squad, lack, cycle, dialOf, temperOf, shapeOf, formOf, kiteOf, reform, grit, SQ, DIAL, SHAPES, bestFoe, canBeat, worth, formHome, wear, dmgOf, knows };
+return { defend, landK, ranged, hillReach, standards: STD, take, wild, meet, raids, loot, scout, roulette, guardsLeft, besideK, traps, shown, spring, guard, guardsOf, order, send, go, callHome, everyHome, reinforcePlan, reinforce, direct, stand, directWait, ambushAt, foesNear, status, free, freeWhy, sendable, centreOf, routeK, etaOf, mixOf, chance, homeAll, fallBack, ORD, MS, attack, recall, fight, march, hit, damage, die, armyOf, armyFree, power, power1, odds, waves, armed, troop, attacked, fronts, enemies, isFoe, groupOf, stance, treaty, atWar, friendly, hpMax, stat, vs, fromWhere, reachOf, fly, speedFor, dress, drillOn, rebattalion, plan, squad, lack, cycle, dialOf, temperOf, shapeOf, formOf, kiteOf, reform, grit, SQ, DIAL, SHAPES, bestFoe, canBeat, worth, formHome, wear, dmgOf, knows };
 })();

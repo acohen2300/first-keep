@@ -152,7 +152,6 @@ function economy(side, P, h, saving, put) { const s = SIDES[side], R = s.store; 
 function decideWar(side, P) { const m = mind[side], w = WAR.waves[side], t = FK.K.t; m.cool = m.cool || {};
   if (w && w.S) { const out = w.S.filter((u) => !u.gone), [gx, gy] = FK.tileMid(w.k), d = out.length ? total(out, (u) => Math.hypot(u.bx - gx, u.by - gy)) / out.length : w.d;
     if (out.some((u) => u.job === 'fight' || t - of(u.hurtT) < WV.fight) || d < w.d - WV.step * D.tile) { w.d = Math.min(w.d, d); w.pt = t; }
-    if (!w.charged && out.some((u) => u.job === 'fight' && u.target && u.target.kind === 'unit')) { w.charged = true; WAR.charge(out); }
     const stalled = t - w.pt > WV.stall, lost = out.length > 0 && d > WV.lost * D.tile && out.every((u) => u.job === 'hold' && !u.path && t - of(u.hurtT) >= WV.fight); if (out.length < w.n0 * WV.broke || stalled || lost) { WAR.recall(side); if ((stalled || lost) && !w.bid) m.cool[w.to] = t + WV.cool; } return; } /* E2712 */
   if (w) return; const Wd = things().find((b) => b.code === WONDER && up(b) && b.side !== side && WAR.atWar(side, b.side)), free = WAR.armyFree(side, 'rout').filter((u) => !u.goal && !u.drill && !u.esc);
   if (free.length < (Wd ? WV.wonder : P.waveMin + DF.wave)) return; const bold = P.bold + DF.bold, go = Wd ? free : free.slice(Math.floor(free.length * P.guard)); let best = null, bp = -Infinity;
