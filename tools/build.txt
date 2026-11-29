@@ -1,4 +1,4 @@
-# Build (Albert, Nov 28 19:13: "Ram." and "Build build build build build build" for the cleanup, the rules bugs, the cards, the computers, the engines and speed; 21:51: "Go quick."): v124, the cleanup, as ruled: the ram cut, Charge cut (the sprint at archers stays), dead code out, the 11 dead research hidden, the old reticle's four unused numbers out of P38. No change to play except the ram and Charge. Begun Nov 28 21:52 with the reticle's numbers; not finished and not published.
+# Build (Albert, Nov 28 19:13: "Ram." and "Build build build build build build" for the cleanup, the rules bugs, the cards, the computers, the engines and speed; 21:51 "Go quick."; 22:57 "Go get started."): v124, the cleanup, as ruled: the ram's leftovers, Charge (the sprint at archers stays), the Apartment's leftovers, the Director's direct orders, the old reticle's four numbers out; the trap loop off. The 11 dead research not hidden ("Don't hide yet", 23:0x). Play changes for the computers (no charge, no Apartment).
 4796edc
 index.html
 menu.js
