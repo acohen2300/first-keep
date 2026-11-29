@@ -1,18 +1,14 @@
-# Build (Albert, Nov 28 19:13: "Ram." and "Build build build build build build" for the cleanup, the rules bugs, the cards, the computers, the engines and speed; 21:51 "Go quick."; 22:57 "Go get started."): v124, the cleanup, as ruled: the ram's leftovers, Charge (the sprint at archers stays), the Apartment's leftovers, the Director's direct orders, the old reticle's four numbers out; the trap loop off. The 11 dead research not hidden ("Don't hide yet", 23:0x). Play changes for the computers (no charge, no Apartment).
-4796edc
+# Build (Albert, Nov 28 19:13: "Build build build build build build" for the rules bugs among others; Nov 29 07:18: "Go on 125"): v125, the rules bugs as ruled: native raids go home; a side falls only with no Town Center, no unit of any kind and no building standing that can make one (buildings stay); Hold pressed during a march says so; a held soldier leaves the wild alone; and from the Nov 27 audit's Build 3: wind no longer slows walkers (F2, ruled Nov 25), villagers deliver only to a finished drop site (N7), no alliance can be bought with Alliances off (N8), the villager button says why with no Town Center (N12). Left for his rulings: Gift (A8), outlaws and natives (N10).
+ccd2ed3
 index.html
 menu.js
 econ.js
 combat.js
 ai.js
 books/measure.js
-books/shells.js
-books/sprites.js
-books/screen.js
 books/words.js
 books/comments.js
 books/citations.js
-books/tech.js
 tools/check.py
 tools/kept.json
 tools/build.txt
