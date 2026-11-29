@@ -339,6 +339,7 @@ async def marks():
 async def logs():
     """The copy log says how a band order ended (here: its foe dead, then a new order) and names the cause of a death with no killer."""
     async with run.game(SEED, test=True) as pg:
+        await pg.evaluate("(() => { for (const s of [1, 2, 3]) AI.per(s).bold = D.ai.turn.never; return 0; })()")  # the computers send no waves here: since v127 their whole army would reach his foot first
         await run.step(pg, 40)
         await pg.evaluate("""(() => { const F = units.filter((u) => u.side === 0 && fk.SH[u.code].class === 'Foot'), e = units.find((u) => u.side === 2 && fk.SH[u.code].class === 'Foot'); const z = fk.spawn(e.code, 2, fk.tileAt(F[0].bx + 60, F[0].by), fk.rng); WAR.order(F, z, fk.tileAt(z.bx, z.by)); })()""")
         await run.step(pg, 20)
