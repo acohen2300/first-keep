@@ -1289,5 +1289,6 @@ BOOK("comments", {
  "E2760": {"text": "A new order wipes the jam memory (N589): a group told again while it walked kept the last road's count and its first jam, so the longer new road read as no progress and it stood down six seconds later"},
  "E2761": {"text": "a raid's go-home time has its own name (backT): it shared back with the fall-back tile, which the march loop took and wiped on the next step, so raiders never went home (Nov 28, found in his v120 log)"},
  "E2762": {"text": "a villager delivers only to a finished drop site of his side that takes what he carries: an unfinished one cannot be stored in (audit N7)"},
- "E2763": {"text": "an emissary's reason not to go: with Alliances off no alliance can be asked for, before anything is paid (audit N8); then war first, one out at a time, the age, the cost"}
+ "E2763": {"text": "an emissary's reason not to go: with Alliances off no alliance can be asked for, before anything is paid (audit N8); then war first, one out at a time, the age, the cost"},
+ "E2764": {"text": "Train and Learn at once on a building card (Albert, Nov 28: \"Both at once\"): its units, a hairline, then its research, on the Train side; the Learn tab goes. Where the two do not fit in six tiles (the Stable, the Siege workshop) the last tile opens the research and the Learn tab stays as the way back"}
 });
