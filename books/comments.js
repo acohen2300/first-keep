@@ -1302,5 +1302,6 @@ BOOK("comments", {
  "E2773": {"text": "Allies go together (rule 2): a computer weighs a rival on its own free soldiers and its computer ally's, when the ally is at war with that rival too and has no wave out; when it marches, that ally marches on the same mark"},
  "E2774": {"text": "A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the computer's own, is chosen first, past any cool-down, at settle odds; a rival with no Town Center is struck at what it has left; a wave whose mark falls moves on to the rival's next, until the rival has fallen"},
  "E2775": {"text": "Every character fills its army by the middle of a match (rule 3): from fill s of match time the army comes first among its goals and it aims at its whole ceiling, at peace or not"},
- "E2776": {"text": "A computer will not make peace with a side it is finishing (rule 4): one with no Town Center, or whose army is under losing of its own, is refused, paid or not"}
+ "E2776": {"text": "A computer will not make peace with a side it is finishing (rule 4): one with no Town Center, or whose army is under losing of its own, is refused, paid or not"},
+ "E2777": {"text": "No walls or towers while a computer saves for its next age (v128, on his \"Build\" to fix the slow start): both spend the stone the age needs, and on his map Red laid 85 wall pieces in its first 15 minutes while its age, and with it its villagers, waited on stone"}
 });
