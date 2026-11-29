@@ -6,6 +6,7 @@ econ.js
 combat.js
 ai.js
 books/measure.js
+books/mass.js
 books/words.js
 books/comments.js
 books/citations.js

@@ -460,7 +460,7 @@ BOOK("comments", {
  "E371": {"text": "the army's ceiling: soldiers (a kind with a class), queued ones counted, against D226 (Mid's ARMYMAX; a fallen side's share, capA, joins it with M30)"},
  "E372": {"text": "the army: a side's soldiers, the kinds with a class (Mid's armyOf); BUSY names who keeps to its own work and armyFree leaves them out (the routed now; the spy, the shrine, the escort and the school with their modules)"},
  "E373": {"text": "why a kind waits: the age it opens in (Mid's trainWhy)"},
- "E374": {"text": "the load, the ground's η (QN, research cuts), and the wind's drag ½ρCdA v|v| (W1, by the mass to the ⅔, D224), v the walk against the wind (Pugh)"},
+ "E374": {"text": "the load, the ground's η (QN, research cuts); wind does not slow a walker (Albert, Nov 25; audit F2)"},
  "E375": {"text": "aV² + bV + c = 0: a the walking term, b the grade and the wind as a grade (100F ÷ g), c the standing and load terms less the walker's power; the positive root"},
  "E376": {"text": "QCL the weather of the moment: rates, wind and visibility from the strengths, fog's water in calm air the vapour above saturation (CALVIS: Kunkel's fog term beside rain and snow); fog's share of a km's contrast for its looks; the wind signed and gusting; a blizzard's hours counted while its three conditions hold, and the flag at the NWS's three hours"},
  "E377": {"text": "the weather's book (D229), a game hour, the gusts (a fractal of the day's dice, set at the start) and the particle pool (the looks' dice)"},

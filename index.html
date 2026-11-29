@@ -1072,12 +1072,12 @@ const stepOk = (h, b, who) => walkable(b, who) && Math.abs(h - hAt(b)) <= REPOSE
 const [ME] = D.players, PACE = D.pace, PAN = D.pace.pandolf, NEED = G.step, SLIP = G.slip; // E88
 function footing(u, to = u.k) { // E360
   const c = u.code, bare = clamp(G.ice.grip - ((G.ice.cold - G.ice.grip) * K.temp) / G.ice.at, G.ice.grip, G.ice.cold), mud = Math.max(MARSH[u.k], mudAt(u.k)), snow = Math.min(1, snowAt(u.k) / G.snow.full), d = G.grass.grip + (G.mud.grip - G.grass.grip) * mud;
-  return { mud, snow, ice: sheet(), need: NEED[SH[c].mount || SH[c].body], ground: d + (G.snow.grip - d) * snow, on: stat(c, u.side, 'studs') ? Math.max(bare, SLIP.studs) : bare, rise: (hAt(to) - hAt(u.k)) / stepLen(u.k, to) || 0, along: u.ux || 0 };
+  return { mud, snow, ice: sheet(), need: NEED[SH[c].mount || SH[c].body], ground: d + (G.snow.grip - d) * snow, on: stat(c, u.side, 'studs') ? Math.max(bare, SLIP.studs) : bare, rise: (hAt(to) - hAt(u.k)) / stepLen(u.k, to) || 0 };
 }
 function pace(u, g = footing(u)) { // E361
-  const c = u.code, s = u.side, m = W[SH[c].mount || SH[c].body].kg, L = u.load * W.carried.kg, M = m + L, v0 = stat(c, s, 'spd'), vr = v0 - K.wind * g.along;
-  const eta = (1 + stat(c, s, 'mud') * g.mud + stat(c, s, 'snow') * g.snow) * (inWoods(u.k) ? D.woods.eta : 1), F = W.person.drag * (m / W.person.kg) ** PACE.area * (vr * Math.abs(vr) - v0 * v0); // E374
-  const a = PAN.walk * eta * M, b = PAN.grade * PACE.pct * Math.max(0, eta * M * g.rise + F / D.g), q = PAN.stand * m + PAN.load * M * (L / m) ** 2 - (PAN.stand + PAN.walk * v0 * v0) * m;
+  const c = u.code, s = u.side, m = W[SH[c].mount || SH[c].body].kg, L = u.load * W.carried.kg, M = m + L, v0 = stat(c, s, 'spd');
+  const eta = (1 + stat(c, s, 'mud') * g.mud + stat(c, s, 'snow') * g.snow) * (inWoods(u.k) ? D.woods.eta : 1); // E374
+  const a = PAN.walk * eta * M, b = PAN.grade * PACE.pct * Math.max(0, eta * M * g.rise), q = PAN.stand * m + PAN.load * M * (L / m) ** 2 - (PAN.stand + PAN.walk * v0 * v0) * m;
   const v = (Math.sqrt(b * b - 4 * a * q) - b) / (2 * a); // E375
   return Object.entries(PACE.state).reduce((v, [k, f]) => (u[k] ? v * f : v), (inWoods(u.k) && SH[c].mount ? Math.min(v, D.woods.walk) : v) * (u.pacex ?? D.bases.pace) * evKnob('spd') * (1 - FAM.pace * (1 - (u.fam ?? 1)))) * (1 - (!!u.wary && (g.ice * (g.need - Math.min(g.need, g.on))) / g.need));
 }
