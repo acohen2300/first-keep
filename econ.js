@@ -261,7 +261,7 @@ FK.on('tick', (dt) => {
 });
 FK.on('gone', (t) => { t.gone = true; if (SIDES[t.side] && (t.q || []).some((c) => D.ages.includes(c))) SIDES[t.side].aging = 0; }); // E2561
 FK.on('gone', (t) => { if (FK.has(t, 'Wonder') && t.held != null) tell(EW.lost[+(t.side !== ME)], { side: EW.sides[t.side] }); if (result || !FK.has(t, 'Seat') || !D.players.includes(t.side) || fell.has(t.side) || things().some((q) => FK.has(q, 'Seat') && q.side === t.side)) return; sack(t.side, t.killer); }); // E2709 E2732
-FK.on('tick', () => { if (result || !FK.every(D.beats.slow)) return; for (const p of D.players) if (!fell.has(p) && !FK.seatOf(p) && !villagersOf(p).length) fall(p); }); // E2733
+FK.on('tick', () => { if (result || !FK.every(D.beats.slow)) return; for (const p of D.players) if (!fell.has(p) && !FK.seatOf(p) && !units().some((u) => u.side === p) && !things().some((t) => t.side === p && t.kind === 'bld' && up(t) && FK.trains(t.code, p).length)) fall(p); }); // E2733
 FK.on('start', () => { result = emg = FK.near = null; bell = 0; warnT = -Infinity; fell.clear(); rang.clear(); turned = Math.floor(FK.yt() / D.season); harvest = D.harvest.at(-1); for (const s of SIDES) Object.assign(s, fresh(), { store: { ...D.start }, capA: null }); for (const s of D.players) { scares[s] = []; delete FK.DANGER[s]; } // E225
   for (const side of D.players) villagersOf(side).forEach((u, i) => { const f = bestFind(u, D.first.jobs[i] || D.first.rest); if (f) gatherAt(u, f); }); });
 // E436
