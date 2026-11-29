@@ -103,7 +103,7 @@ function* thinking(side) { const s = SIDES[side], P = per(side), h = home(side),
   yield; let threat = false; FK.unitsNear(h, AT.threat * D.tile, (u) => { threat = threat || (!!SIDES[u.side] && WAR.atWar(side, u.side) && ECON.soldier(u.code)); });
   const saving = !!cost && !threat && !(m.save && t < m.save.until), need = saving ? cost : {}; m.saving = saving;
   for (const y of Y) { rateFrom(side, y); yield; } const grow = ECON.popOf(side) < D.popMax && Math.max(...Y.map((y) => rateFrom(side, y))) * left() > ECON.sumCost(FK.stat(vil, side, 'cost')), eat = total(units().filter((u) => u.side === side), ECON.eats), draw = { [FOOD]: eat }; // E534
-  if (grow && vs.length < Math.min(P.vills, D.popMax - aim(side)) && (!saving || R[FOOD] >= of(need[FOOD]) + AT.spare)) { if (lineOf(h) < AT.line) ECON.queue(h, vil); const each = ECON.addRes(ECON.addRes({}, FK.stat(vil, side, 'cost')), D.cost[HOUSE], 1 / Math.max(1, of(FK.stat(HOUSE, side, 'room')))); // E1404
+  if (grow && vs.length < Math.min(P.vills, D.popMax - aim(side)) && (ECON.time() < WV.fill || vs.length < P.early || inArmy(side) >= aim(side)) && (!saving || R[FOOD] >= of(need[FOOD]) + AT.spare)) { /* E2778 */ if (lineOf(h) < AT.line) ECON.queue(h, vil); const each = ECON.addRes(ECON.addRes({}, FK.stat(vil, side, 'cost')), D.cost[HOUSE], 1 / Math.max(1, of(FK.stat(HOUSE, side, 'room')))); // E1404
     for (const [y, c] of Object.entries(each)) draw[y] = of(draw[y]) + c / ECON.timeOf(side, vil); }
   yield; const scout = kindOf('Scout'); if (!saving && !mine(side, is(scout)) && t > AT.scout.at && R[FOOD] > AT.scout.food) train(side, scout);
   const [[BAR]] = P.build, lines = A.lines.flatMap((c) => ready(side, c)); // E535
