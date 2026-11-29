@@ -10,7 +10,7 @@ const hpMax = (t) => FK.stat(t.code, t.side, 'hp');
 const armed = (u) => !!SIDES[u.side] && FK.has(u, 'Fight') && !FK.has(u, 'Gather');
 const SB = fromBook('sides'), rel = new Map(); // E285
 const GROUP = new Map(Object.keys(SB.groups).flatMap((g) => SB.groups[g].map((c) => [c, g])).reverse()); // E2202
-const groupOf = (x) => (SIDES[x.side] ? null : SB.beasts.includes(x.code) ? 'beast' : x.horde && !x.back ? 'out' : GROUP.get(x.code) || 'nat'); // E286
+const groupOf = (x) => (SIDES[x.side] ? null : SB.beasts.includes(x.code) ? 'beast' : x.horde && !x.backT ? 'out' : GROUP.get(x.code) || 'nat'); // E286
 const stance = (a, b) => (a === b ? null : rel.get(a + ' ' + b) ?? SB.start), treaty = (a, b, s) => { if (SB.stances.includes(s)) { rel.set(a + ' ' + b, s); rel.set(b + ' ' + a, s); allySlot(a, b, s); } }; // E287
 const [WARS, , ALLY] = SB.stances, atWar = (a, b) => stance(a, b) === WARS, friendly = (a, b) => a === b || stance(a, b) === ALLY; // E2200
 const allySlot = (a, b, s) => { if (SIDES[a] && SIDES[b]) for (const [x, y] of [[a, b], [b, a]]) if (s === ALLY) SIDES[x].ally = y; else if (SIDES[x].ally === y) SIDES[x].ally = null; }; // E2521
@@ -371,7 +371,7 @@ function sabotage(u, b) { const how = SA.how[b.code], W = TW.sab, name = FK.SH[b
 // E582
 const FD = D.finds, RD = D.raids, JN = D.wayfarer, WW = fromBook('words').wild, raid = { hit: {} }, [L0, L1] = FD.leash, codeOf = (t) => (FK.KIND[t.kind] || {}).code, rowOf = FK.rowOf;
 const guardsLeft = (t) => units().some((v) => v.find === t && !SIDES[v.side] && alive(v) && FK.has(v, 'Fight')), besideK = (t) => { let b = null; FK.stamp(t.bx, t.by, FD.take * T, (k, d) => { if (FK.walkable(k) && (!b || d < b.d)) b = { d, k }; }); return b && b.k; };
-function wild(u, look) { if (u.back && K.t > u.back) Object.assign(u, { back: null, horde: false, home: u.camp, aggro: null }); // E583
+function wild(u, look) { if (u.backT && K.t > u.backT) Object.assign(u, { backT: null, horde: false, home: u.camp, aggro: null }); // E583
   if (FK.has(u, 'Join')) { if (look) meet(u); return true; } const h = u.home;
   if (!h) { if (FK.has(u, 'Fight') && isIdle(u) && !u.path && look) { const t = choose(u, D.wildAggro); if (t && t.kind !== 'bld') fight(u, t); } return false; } if (!FK.has(u, 'Fight')) return true;
   const rr = FD.raid[u.code], far = u.horde ? Infinity : (rr || L0) + L1; let t = u.target && alive(u.target) && !u.target.inside ? u.target : null;
@@ -391,7 +391,7 @@ function raids() { const [g0, g1] = RD.gap, wait = () => (g0 + FK.rng() * (g1 - 
     const R = units().filter((u) => u.find === f && alive(u) && stat(u).atk).slice(0, RD.n + SIDES[side].age), band = sum(R, power1), again = 1 + RD.again[0] * Math.exp(-(K.t - (raid.hit[side] ?? -Infinity)) / RD.again[1]);
     for (const v of R.length ? units() : []) { if (v.side !== side || !alive(v) || v.inside || !(FK.has(v, 'Gather') || FK.has(v, 'Trade'))) continue; let guard = 0; FK.unitsNear(v, RD.group * T, (s) => { if (s.side === side && armed(s) && alive(s) && !s.inside && gap(s, v) < RD.group) guard += power1(s); });
       const c = power1(v) + guard; if ((band * band) / (band * band + c * c) <= RD.beat) continue; const load = (v.load || 0) + sum(Object.values(v.goods || {}), (x) => x); M.push(v); B.set(v, R); w.push((again * (D.carry + RD.load * load) * band) / (D.carry * (band + RD.guard * guard))); } }
-  if (!M.length) return; const mark = M[roulette(w)], R = B.get(mark); raid.hit[mark.side] = K.t; for (const u of R) Object.assign(u, { camp: u.home, home: { bx: mark.bx, by: mark.by }, aggro: mark, horde: true, back: K.t + RD.secs });
+  if (!M.length) return; const mark = M[roulette(w)], R = B.get(mark); raid.hit[mark.side] = K.t; for (const u of R) Object.assign(u, { camp: u.home, home: { bx: mark.bx, by: mark.by }, aggro: mark, horde: true, backT: K.t + RD.secs }); // E2761
   if (mark.side === ME) say(WW.raid, { name: FK.SH[mark.code].name.toLowerCase(), at: MENU.coord(mark.bx, mark.by) }); return mark; }
 function loot(o) { const L = FD.loot, P = AI.per(o), army = armyOf(o), seat = FK.seatOf(o); if (!seat || ECON.fell(o)) return; // E588
   for (const t of things()) if (FK.has(t, 'Hire') && !t.taken && SIDES[o].store.gold >= L.gold) ECON.hire(o, t); if (!P || !P.loot || army.length < L.army || waves[o]) return;
