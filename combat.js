@@ -24,13 +24,13 @@ const gap = (u, p) => FK.dist(u, p) / T, dir = (dx, dy) => { const d = Math.hypo
 const ranged = (u) => stat(u).rng > FL.melee, routing = (u) => u.job === 'rout' && u.routAt != null, clsOf = (c) => FK.SH[c].class, rider = (u) => clsOf(u.code) === 'Riders', engine = (u) => clsOf(u.code) === 'Engines';
 const TK = FK.TK, knows = (side, k) => !!SIDES[side] && SIDES[side].techs.has(TK[k]); // E382
 // E383
-const SQ = { plan: [], form: [], temper: [], intent: [], sel: null }, SHAPES = Object.keys(FM).filter((k) => !['column', 'wide', 'crescent', 'battery'].includes(k)), DIAL = { temper: WD.tempers, form: SHAPES, intent: WD.intents };
+const SQ = { plan: [], form: [], temper: [], intent: [], sel: null }, SHAPES = Object.keys(FM).filter((k) => !['column', 'wide', 'crescent', 'battery', 'loose'].includes(k)), DIAL = { temper: WD.tempers, form: SHAPES, intent: WD.intents };
 const fresh = () => { SQ.plan = WD.squads.map(() => ({})); SQ.temper = WD.squads.map(() => AR.temper.guard); SQ.form = WD.squads.map(() => SHAPES.indexOf('line')); SQ.intent = WD.squads.map(() => AR.intent.engage); SQ.sel = null; };
 const mine = (u) => u.side === ME && u.bn != null, temperOf = (u) => (u.wall ? AR.temper.hold : mine(u) ? SQ.temper[u.bn] : AR.temper.guard), temper = (u) => D.tempers[temperOf(u)], intent = (u) => (mine(u) ? SQ.intent[u.bn] : AR.intent.engage);
 const SP = D.specialty, grit = (u) => (u.stand || u.heart === 'death' ? 0 : u.heart === 'focused' ? 1 / D.courage.focused : 1); // E2662
-const formOf = (u) => { const f = u.form && u.form !== 'line' && knows(u.side, 'formations') ? u.form : null; return f === 'specialty' ? SP.of[clsOf(u.code)] || 'line' : f || (mine(u) && knows(ME, 'formations') ? SHAPES[SQ.form[u.bn]] : 'line'); }; // E2663
+const formOf = (u) => { const f = u.form && u.form !== 'line' && (u.form === 'loose' || knows(u.side, 'formations')) ? u.form : null; return f === 'specialty' ? SP.of[clsOf(u.code)] || 'line' : f || (mine(u) && knows(ME, 'formations') ? SHAPES[SQ.form[u.bn]] : 'line'); }; // E2663
 const onMarch = (u) => u.job === 'march', marching = (u) => onMarch(u) && !u.target && !!u.path;
-const shapeOf = (u) => FM[u.wall ? DI.wall.shape : drillOn(u) ? u.drill.shape : marching(u) && knows(u.side, 'formations') ? 'column' : formOf(u)];
+const shapeOf = (u) => FM[u.wall ? DI.wall.shape : drillOn(u) ? u.drill.shape : marching(u) && u.form !== 'loose' && knows(u.side, 'formations') ? 'column' : formOf(u)];
 const kiteOf = (u) => !!stat(u).kite || (knows(u.side, 'engage') && (stat(u).tags || []).includes('ranged') && temperOf(u) !== AR.temper.press);
 const dialOf = (key, a) => { const [v, ...more] = a == null ? new Set(SQ[key]) : [SQ[key][a]]; return more.length ? null : v; };
 const cycle = (key, a) => { const nx = ((dialOf(key, a) ?? -1) + 1) % DIAL[key].length; if (a == null) SQ[key] = SQ[key].map(() => nx); else SQ[key][a] = nx; };
@@ -116,7 +116,7 @@ const armyOf = (side) => units().filter((u) => u.side === side && ECON.soldier(u
 // E392
 function slots(S, shape, drill) { const n = S.length, nf = sum(S, (u) => !ranged(u)), turn = 2 * Math.PI, ring = (Math.max(nf, GR.ring) * GR.gap) / turn, w = shape === 'wide' || shape === 'battery' ? SP.wide : 1; /* E2727 */ // E2664
   const cols = { column: Math.min(n, GR.column), square: Math.ceil(Math.sqrt(n)), front: n, choke: (drill && drill.cols) || GR.choke }[shape] || Math.min(GR.most, Math.max(1, Math.round(Math.sqrt(n * GR.rows))));
-  return S.map((u, i) => { let c, r; if (shape === 'support') { const on = i < nf, m = Math.max(1, on ? nf : n - nf), j = on ? i : i - nf, rr = on ? ring : Math.max(0, ring - GR.gap) * Math.sqrt((j + 0.5) / m); [c, r] = [Math.cos((j / m) * turn) * rr, Math.sin((j / m) * turn) * rr]; }
+  return S.map((u, i) => { let c, r; if (shape === 'loose') { const a = i * SP.loose * turn, rr = GR.gap * Math.sqrt(i); [c, r] = [Math.cos(a) * rr, Math.sin(a) * rr]; } /* E2765 */ else if (shape === 'support') { const on = i < nf, m = Math.max(1, on ? nf : n - nf), j = on ? i : i - nf, rr = on ? ring : Math.max(0, ring - GR.gap) * Math.sqrt((j + 0.5) / m); [c, r] = [Math.cos((j / m) * turn) * rr, Math.sin((j / m) * turn) * rr]; }
     else { const ri = shape === 'wedge' ? Math.floor(half(Math.sqrt(8 * i + 1) - 1)) : Math.floor(i / cols); c = (shape === 'wedge' ? i - half(ri * (ri + 1) + ri) : (i % cols) - half(cols - 1) + ((shape === 'wide' || shape === 'battery') && ri % 2 ? half(1) : 0)) * GR.gap * w; r = -ri * GR.gap * w; }
     const R = drill && drill.arc ? drill.arc.r : shape === 'crescent' ? Math.max(GR.gap, (n * GR.gap) / (SP.arc * turn)) : 0; if (R) { const a = ((i - half(n)) * GR.gap + half(GR.gap)) / R; [c, r] = [Math.sin(a) * R, R - Math.cos(a) * R]; } // E407
     return [c, r]; }); }
