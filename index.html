@@ -1136,7 +1136,7 @@ function go(u, k) { return walkTo(u, (q) => q === k, k); } // E94
 function goBeside(u, k) { return walkTo(u, nextTo(k), k); } // E95
 // E96
 const dist = (a, b) => Math.hypot(a.bx - b.bx, a.by - b.by), closest = (u, ok, r) => { let best = null; for (const t of things) if (ok(t)) { const d = dist(t, u); if ((r == null || d <= r) && (!best || d < best[1])) best = [t, d]; } return best && best[0]; }, bought = (cap) => ticked(cap).filter((c) => D.cost[c] && !ticked('Seat').includes(c));
-const dropFor = (u, y) => closest(u, (t) => t.kind === 'bld' && t.side === u.side && (B[t.code][4] || []).includes(y));
+const dropFor = (u, y) => closest(u, (t) => t.kind === 'bld' && t.side === u.side && !(t.done < 1) && (B[t.code][4] || []).includes(y)); // E2762
 const byB = (b, r = 1) => (q) => { const i = q % N, j = (q - i) / N; return i >= b.i - r && i < b.i + b.n + r && j >= b.j - r && j < b.j + b.n + r; }, goBy = (u, b) => walkTo(u, byB(b), tileAt(b.bx, b.by)); // E97
 const stepLen = (a, b) => { const [x, y] = tileMid(a), [p, q] = tileMid(b); return Math.hypot(x - p, y - q); };
 const atB = (u, b) => byB(b, BAND)(u.k), wayLen = (k, b, who) => { const p = byB(b, BAND)(k) ? [k] : findPath(k, byB(b), tileAt(b.bx, b.by), undefined, who); return p ? p.reduce((L, q, n) => L + stepLen(q, p[n - 1] ?? q), 0) : Infinity; }; // E296
