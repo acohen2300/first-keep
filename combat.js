@@ -4,7 +4,7 @@ window.WAR = (() => {
 const { D, C, W, K, A, SIDES, N, isIdle } = FK, STD = []; // E961
 // E170
 const things = FK.rest, units = FK.units, T = D.tile, [ME] = D.players, MO = D.nerve, FL = D.flanking, AR = D.army, GR = D.ranks, FLY = D.flight, FM = D.forms, ST = FK.SPRITE, WD = fromBook('words').army;
-const HU = D.hud, CH = D.charge, FB = D.fallback, CK = D.choke, AM = D.ambush, FAM = D.familiar, DI = D.direct, WO = fromBook('words').orders, ORD = new Set(), MS = {}, AT = {}; // E406
+const HU = D.hud, CH = D.charge, FB = D.fallback, CK = D.choke, AM = D.ambush, FAM = D.familiar, DI = D.direct, WO = fromBook('words').orders, ORD = new Set(), MS = {}; // E406
 const stat = (u) => FK.statRow(u.code, u.side);
 const hpMax = (t) => FK.stat(t.code, t.side, 'hp');
 const armed = (u) => !!SIDES[u.side] && FK.has(u, 'Fight') && !FK.has(u, 'Gather');
@@ -262,7 +262,7 @@ function reinforcePlan(m) { const S = mUnits(m); if (!S.length) return null; con
   return { c, go: list.map((r) => r.u), waves }; }
 function reinforce(S, m) { const U = mUnits(m); if (!U.length) return; const O = order(S, null, kOf(centreOf(U))); if (!O) return; ORD.delete(O); for (const u of S) u.ord = m.ord; }
 // E418
-const ofKind = (cls) => sendable().filter((u) => clsOf(u.code) === cls), aimK = (aim) => (aim.t ? kOf(aim.t) : aim.k), wait = (k) => Math.ceil(Math.max(K.t, AT[k] ?? K.t) - K.t);
+const aimK = (aim) => (aim.t ? kOf(aim.t) : aim.k);
 function fallBack(S) { const G = S.filter((u) => armed(u) && alive(u)); if (!G.length) return null; const [g] = G, c = centreOf(G), f = nearest(g, FB.look, c); if (!f) return null; const F = []; FK.unitsNear(f, AR.group * T, (v) => { if (enemies(g, v) && alive(v)) F.push(v); }); // E1430
   const out = Math.max(...F.map((v) => stat(v).rng)) + FB.ranks * GR.gap, [dx, dy] = dir(c.bx - f.bx, c.by - f.by), on = (v) => Math.min(FK.B1, Math.max(FK.B0, v)); if (!dress(G, FK.tileAt(on(f.bx + dx * out * T), on(f.by + dy * out * T)))) return 0; // E1431
   const W = { foes: F }; for (const u of G) Object.assign(u, { fall: W, fb: Infinity, focus: null, ord: null, sent: false, stand: false }); return G.length; } // E1432
@@ -270,15 +270,9 @@ function fallTick() { const by = new Map(); for (const u of units()) if (u.fall 
   for (const [W, G] of by) if (!G.some((u) => status(u) === 'march')) { const L = W.foes.filter(alive); for (const u of G) { Object.assign(u, { fall: null, fb: null }); if (L.length) fight(u, L.reduce((a, b) => (gap(u, a) <= gap(u, b) ? a : b)), true); } } } // E1434
 const DIRECTS = { // E419
   wall: (S, aim, said) => { const c = centreOf(S), F = foesNear(c), to = F.length ? centreOf(F) : aim ? mid(aimK(aim)) : null, [s0] = S, f = to ? dir(to.bx - c.bx, to.by - c.by) : [s0.fx ?? GR.face[0], s0.fy ?? GR.face[1]], k = kOf(c), cols = narrowAt(k, f); for (const u of S) Object.assign(u, { wall: true, focus: null, target: null, ord: null, stand: false }); dress(S, k, cols ? 'choke' : DI.wall.lay, { t0: K.t, f, cols }); return cols ? WO.narrow.replace('{n}', cols) : said; },
-  loose: (S, aim, said) => { if (AT.loose > K.t) return WO.why.reload.replace('{n}', wait('loose')); const c = centreOf(S), F = foesNear(c);
-    if (F.length) { const f = centreOf(F), r = Math.min(...S.map((u) => stat(u).rng)) * DI.arc, [dx, dy] = dir(c.bx - f.bx, c.by - f.by); dress(S, FK.tileAt(f.bx + dx * r * T, f.by + dy * r * T), 'line', { t0: K.t, until: K.t + DI.arcSecs, f: [-dx, -dy], arc: { r } }); } else order(S, aim.t, aim.k);
-    for (const u of S) u.cd = null; AT.loose = K.t + DI.loose; return said; },
 };
-function direct(cls, aim) { const [id, , snd, said] = WO.direct[cls], S = ofKind(cls), [u0] = S; if (!S.length) return say(WO.why.none); // E420
-  const w = DIRECTS[id](S, aim, said); if (!w.endsWith('!')) return say(w); tired(S); say(w); FK.fire('event', snd, u0); }
 function stand(P, aim) { const S = P.filter((u) => armed(u) && WO.stand[clsOf(u.code)]), [u0] = S, [, , snd, said] = WO.direct.Foot; if (!S.length) return say(WO.why.none); // E1276
   if (S.every((u) => u.wall)) { for (const u of S) Object.assign(u, { wall: false, drill: null }); return say(WO.atEase.replace('{n}', S.length)); } say(DIRECTS.wall(S, aim, said)); FK.fire('event', snd, u0); }
-const directWait = (cls) => { const [id] = WO.direct[cls]; return wait(id); };
 function narrowAt(k, [fx, fy]) { const [cx, cy] = FK.tileMid(k), most = CK.max * GR.gap; let w = 0; for (const s of [1, -1]) for (let d = 1; d <= most; d++) { if (!FK.walkable(FK.tileAt(cx - fy * d * T * s, cy + fx * d * T * s))) break; w++; } // E421
   return w < most + most ? Math.min(CK.max, Math.max(CK.min, Math.round(w / GR.gap))) : null; }
 function coverNear(k) { const ci = k % N, cj = Math.floor(k / N), R = Math.ceil(AM.find), C0 = AM.cover, inN = (v) => v >= C0 && v < N - C0; let best = null, bd = Infinity; // E422
@@ -299,7 +293,7 @@ function drawOrders(ctx, s, at, oval) { const O0 = ST.orders, [lw, rw, aw] = O0.
   const [sp, ph, dp] = L0.sway, [rx, ry] = L0.r, [t0, t1] = L0.turn; for (const u of units()) if (u.hid && u.side === ME) { const [x, y] = FK.toScreen(u.vx, u.vy); L0.at.forEach((m, i) => { const a = K.t * sp + i * ph + u.bx; ctx.fillStyle = L0.cols[i % L0.cols.length]; ctx.beginPath(); ctx.ellipse(x + m * L0.spread * s + Math.sin(a) * s, y - L0.up * s + L0.lift[i] * L0.rise * s + Math.cos(a) * dp * s, rx * s, ry * s, t0 + i * t1, ...ST.marks.arc); ctx.fill(); }); }
   ctx.restore(); }
 FK.on('spawn', (u) => { u.hp = u.hpMax = hpMax(u); u.cd = FK.rng(); u.mor = MO.full; if (u.side === ME && armed(u)) rebattalion(); });
-FK.on('start', () => { waves.fill(null); homeT = null; routSaid = -Infinity; ORD.clear(); for (const k in MS) delete MS[k]; for (const k in AT) delete AT[k]; ordT = HU.beat; rel.clear(); reachs.clear(); fresh(); sparks.length = tracers.length = 0; for (const u of units()) if (u.hp == null) Object.assign(u, { hp: hpMax(u), hpMax: hpMax(u), mor: MO.full }); for (const t of things()) if (t.kind === 'bld') fill(t); });
+FK.on('start', () => { waves.fill(null); homeT = null; routSaid = -Infinity; ORD.clear(); for (const k in MS) delete MS[k]; ordT = HU.beat; rel.clear(); reachs.clear(); fresh(); sparks.length = tracers.length = 0; for (const u of units()) if (u.hp == null) Object.assign(u, { hp: hpMax(u), hpMax: hpMax(u), mor: MO.full }); for (const t of things()) if (t.kind === 'bld') fill(t); });
 const fill = (t) => { t.hpMax = hpMax(t); t.hp = t.done >= 1 ? t.hpMax : 1; };
 FK.on('tick', (dt) => {
   if (ECON.result()) return; FK.safe(heal, dt); homeT -= dt; if (due(homeT)) { homeT = D.scan; FK.safe(formHome); } // E2757
@@ -428,5 +422,5 @@ function spring(b, v, kind, E) { const horse = FK.SH[v.code].mount ? 'horse' : '
 FK.on('save', (X) => { X.war = { waves, homeT, routSaid, ordT, ORD, MS, AT, rel, SQ, raid }; }); // E667
 FK.on('load', ({ war: W }) => { ({ homeT, routSaid, ordT } = W); const keep = { waves, ORD, MS, AT, rel, SQ, raid }; for (const k in keep) FK.refill(keep[k], W[k]); });
 const take = (t) => { for (const u of units()) if (u.target === t) u.target = null; FK.vanish(t); }; // E691
-return { defend, landK, ranged, hillReach, standards: STD, take, wild, meet, raids, loot, scout, roulette, guardsLeft, besideK, traps, shown, spring, guard, guardsOf, order, send, go, callHome, everyHome, reinforcePlan, reinforce, direct, stand, directWait, ambushAt, foesNear, status, free, freeWhy, sendable, centreOf, routeK, etaOf, mixOf, chance, homeAll, fallBack, ORD, MS, attack, recall, fight, march, hit, damage, die, armyOf, armyFree, power, power1, odds, waves, armed, troop, attacked, fronts, enemies, isFoe, groupOf, stance, treaty, atWar, friendly, hpMax, stat, vs, fromWhere, reachOf, fly, speedFor, dress, drillOn, rebattalion, plan, squad, lack, cycle, dialOf, temperOf, shapeOf, formOf, kiteOf, reform, grit, SQ, DIAL, SHAPES, bestFoe, canBeat, worth, formHome, wear, dmgOf, knows };
+return { defend, landK, ranged, hillReach, standards: STD, take, wild, meet, raids, loot, scout, roulette, guardsLeft, besideK, traps, shown, spring, guard, guardsOf, order, send, go, callHome, everyHome, reinforcePlan, reinforce, stand, ambushAt, foesNear, status, free, freeWhy, sendable, centreOf, routeK, etaOf, mixOf, chance, homeAll, fallBack, ORD, MS, attack, recall, fight, march, hit, damage, die, armyOf, armyFree, power, power1, odds, waves, armed, troop, attacked, fronts, enemies, isFoe, groupOf, stance, treaty, atWar, friendly, hpMax, stat, vs, fromWhere, reachOf, fly, speedFor, dress, drillOn, rebattalion, plan, squad, lack, cycle, dialOf, temperOf, shapeOf, formOf, kiteOf, reform, grit, SQ, DIAL, SHAPES, bestFoe, canBeat, worth, formHome, wear, dmgOf, knows };
 })();

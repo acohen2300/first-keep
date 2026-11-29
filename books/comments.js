@@ -504,7 +504,6 @@ BOOK("comments", {
  "E417": {"text": "who can still reach a fight in time, fastest first, until the fight is even (Mid's reinforcePlan); grouped into waves by arrival"},
  "E418": {"text": "the War Director: the soldiers of a kind that can go, the crosshair's tile, a move's wait in seconds; fall back in order (the Charge order is cut, Nov 28)"},
  "E419": {"text": "the Director's three moves (Mid's DIRECTS): each returns what it says, a reason without its bang when nobody moved"},
- "E420": {"text": "a kind's move, one tap (Mid's direct): it says its word, tires the soldiers and sounds its event"},
  "E421": {"text": "the narrow at a tile: the open ground across the facing, a tile at a time each way until a wall, a tree or water; narrower than the widest choke it is a choke, held in as many files as it is wide (D.choke; Mid's chokeAt without the drag)"},
  "E422": {"text": "the nearest cover (Mid's coverNear): an open tile with forest within D252 cover, within D252 find of the crosshair"},
  "E423": {"text": "an ambush in place (Mid's ambushTick): once there it goes to ground (no foe sees it); a foe within reach or a blow springs them all with a charge"},
