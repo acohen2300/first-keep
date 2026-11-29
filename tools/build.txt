@@ -1,10 +1,10 @@
-# Build (Albert, Nov 29 10:21: "Ok build this and the computers try to win"): v127, the computers try to win, as ruled Nov 28: difficulty is thinking speed only (slow, mid, human) and Easy keeps its 6-minute safe start; the four rules he took ("All four"): the whole army, allies together on joint odds, every character's army full by the middle of a match, a losing rival attacked until it falls. Measured on his map (seed 1792591865, Normal, his side left idle, 60 minutes) before and after.
-f2afae8
+# Build (Albert, Nov 29 14:52: "Build", on "Can you fix that problem of getting stalled?" after the correction: the stall was the test's 15-minute bell; what is real is a slow start for the two wall-building computers on his map and one that never builds an army): v128, find the causes of both on his map (seed 1792591865, Normal, his side idle, 60 minutes, bell off) and fix them in the computers' economy, with the same table before and after.
+6343d34
 ai.js
 econ.js
 books/measure.js
-books/words.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
