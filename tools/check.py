@@ -920,6 +920,13 @@ async def computers_win():
           for (const u of WAR.armyOf(3)) fk.vanish(u); const lose = ECON.losing(2, 3); for (let i = 0; i < 6; i++) fk.spawn('UM1', 2, fk.seatOf(2).k, fk.rng); return { df, a, b, lose, back: ECON.losing(3, 2) }; })()""")
         return out, pg.errors[:2]
 
+async def slow_start():
+    """v128 (Nov 29, "Build"): on his map (seed 1792591865, Normal, no bell, his side idle) Red, a wall builder, used to lay 85 wall pieces by minute 15 while its age waited on stone; now it lays none while it saves for an age, and is in its third age by minute 15."""
+    async with run.game(1792591865, setup=('Normal',)) as pg:
+        await pg.evaluate("fk.pause(false); ECON.setBell(Infinity); 0")
+        for _ in range(15): await run.step(pg, 60)
+        return await pg.evaluate("[fk.SIDES[1].age, fk.rest().filter((t) => t.side === 1 && ECON.wallish(t)).length, ECON.villagersOf(1).length]"), pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -1092,6 +1099,8 @@ async def check_game():
     rule('difficulty is thinking speed only: Easy, Normal and Hard keep only the seconds between turns (2, 1, 0.5) and the safe start, 6 minutes on Easy alone (Albert, Nov 28)', cw['df'] == ['react,safe:2:360', 'react,safe:1:0', 'react,safe:0.5:0'], f"{cw['df']}")
     rule('a side whose army is gone counts as losing to a computer with soldiers, and not the other way round (rule 4: attacked until it falls, refused peace)', cw['lose'] and not cw['back'], f"losing {cw['lose']}, reverse {cw['back']}; armies before {cw['a']}, {cw['b']}")
     rule('the computers-try-to-win test met no error', not cwe, '; '.join(cwe))
+    ss, sse = await slow_start()
+    rule('a wall-building computer saves its stone for its age: on his map Red is in its third age by minute 15 with no more than 20 wall pieces (it was in its second, with 85)', ss[0] >= 3 and ss[1] <= 20 and not sse, f"age {ss[0]}, wall pieces {ss[1]}, villagers {ss[2]}; {'; '.join(sse)}")
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
