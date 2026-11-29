@@ -1,16 +1,10 @@
-# Build (Albert, Nov 29 10:21: "Ok build this and the computers try to win"; "this" is the two cards): v126, the two cards as ruled Nov 28: Train and Learn at once on a building card (units, a hairline, research; where they do not fit in six tiles the last tile opens the research); the War card's gap beside Hold becomes Form, stepping Loose, Line, Specialty, Wide; the pad follows Hold (To Death, Defend, Stop, Retreat; with Hold on, Advance, Fall back, Stop, Retreat); Advance and Fall back as 5-tile steps along the last Move, with an arrow while Hold is lit, "Move first" for soldiers never moved, the slowest pace, stragglers catching up, no damage cut. Told him before: Form's shapes still form only at the end of a Move.
-6bdc279
-index.html
-menu.js
-econ.js
-combat.js
+# Build (Albert, Nov 29 10:21: "Ok build this and the computers try to win"): v127, the computers try to win, as ruled Nov 28: difficulty is thinking speed only (slow, mid, human) and Easy keeps its 6-minute safe start; the four rules he took ("All four"): the whole army, allies together on joint odds, every character's army full by the middle of a match, a losing rival attacked until it falls. Measured on his map (seed 1792591865, Normal, his side left idle, 60 minutes) before and after.
+f2afae8
 ai.js
+econ.js
 books/measure.js
-books/screen.js
 books/words.js
 books/comments.js
-books/citations.js
-books/sprites.js
 tools/check.py
 tools/kept.json
 tools/build.txt
