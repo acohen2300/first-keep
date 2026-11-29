@@ -176,7 +176,7 @@ function brain(u, dt, look) { // E396
     if (c && c.kind === 'unit' && ranged(u) && shapeOf(u) === FM.crescent) { let m = null; FK.unitsNear(u, AR.group * T, (v) => { if (!m && v !== u && v.side === u.side && v.form === u.form && v.target && v.target !== c && v.target.kind === 'unit' && alive(v.target) && enemies(u, v.target) && d(v.target) <= s.rng) m = v.target; }); if (m) c = m; } // E2729
     t = c || (t && t.kind === 'bld' ? t : null); }
   if (t && !u.focus && ((u.stand || (temperOf(u) === AR.temper.hold && u.side === ME && u.job !== 'march' && u.was == null)) || drillOn(u) || u.fb > K.t) && d(t) > s.rng) t = null;
-  if (!t && u.stand && !u.focus) t = nearest(u, s.rng); // E2669
+  if (!t && u.stand && !u.focus) t = nearest(u, s.rng, u, (v) => !tame(u, v)); // E2669
   if (u.sent && !u.focus && (onMarch(u) || u.was != null)) t = struck(u) ? t || u.hitBy : null; // E1092 E2701
   if (u.mute) t = u.focus = null; // E2747
   if (t && t.kind === 'unit' && !ranged(u) && ranged(t) && !u.chg && u.rush !== t && d(t) > s.rng && d(t) <= stat(t).rng) { u.rush = t; u.chg = K.t + CH.secs; } // E2702
