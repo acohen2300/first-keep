@@ -896,6 +896,21 @@ async def rules_bugs():
         await run.step(pg, 10); out['fall'] += [await pg.evaluate(f"ECON.fell({P})"), await pg.evaluate(f"fk.rest().filter((t) => t.side === {P} && t.kind === 'bld').length")]
         return out, pg.errors[:2]
 
+async def two_cards():
+    """The two cards of v126 (Albert, Nov 28, N591): a Barracks card at the start with its units and its research on one side, a hairline before the research and no Learn tab; a Stable card in the Bronze age, its last tile opening the research; then on the War card, Form's steps, the pad with Hold off and on, Move first for men never moved, two Advances and a Fall back after a Move."""
+    out = {}
+    async with run.game(1792591865, test=True) as pg:
+        await pg.evaluate(CALM); await run.step(pg, 20); await pg.evaluate(CTL)
+        J = pg.evaluate
+        CARD = """((c, age) => { const S = MENU.S; let b = fk.rest().find((t) => t.side === 0 && t.code === c && t.done >= 1); if (!b) { const h = fk.seatOf(0); for (let d = 6; !b && d < 30; d++) for (const [x, y] of [[d, 0], [-d, 0], [0, d], [0, -d]]) if (!b) b = ECON.site(0, c, h.i + x, h.j + y); } b.done = 1; const a0 = fk.SIDES[0].age; fk.SIDES[0].age = age; Object.assign(S, { subject: b, cof: null, tab: null, war: false, ghost: null }); fk.select(null); MENU.render(true);
+          const tabs = [...document.querySelectorAll('.row2 .gw button')].map((x) => x.textContent.trim()), cells = [...document.querySelectorAll('.mt .cell')].map((x) => [(x.dataset.v || '').split('|')[0], x.classList.contains('hl')]); fk.SIDES[0].age = a0; S.subject = null; return { tabs, cells }; })"""
+        out['bar'] = await J(CARD + "('BM1', 0)"); out['stable'] = await J(CARD + "('BM3', 3)")
+        out['war'] = await J("""(() => { Z.tap('war||'); Z.tap('mwho|Foot|'); const F = Z.cls('Foot'); window.ZF = F; const forms = []; for (let i = 0; i < 4; i++) { Z.tap('mform||'); forms.push(F[0].form); } const pad = () => [...document.querySelectorAll('.mt.W .quad .cell')].map((b) => b.dataset.v.split('|').slice(0, 2).join('|')); MENU.render(true); const off = pad(); Z.tap('mhold||'); MENU.render(true); const on = pad(); const why = MENU.VERBS.mstep.whyNot(); Z.tap('mhold||'); return { forms, off, on, why }; })()""")
+        await J("(() => { Z.tap('mform||'); while (ZF[0].form !== 'line') Z.tap('mform||'); const c = ZF.reduce((a, u) => [a[0] + u.bx / ZF.length, a[1] + u.by / ZF.length], [0, 0]); WAR.order(ZF, null, fk.tileAt(c[0] + 8 * D.tile, c[1] + 6 * D.tile)); return 0; })()")
+        await run.step(pg, 40)
+        out['steps'] = await J("""(() => { Z.tap('mhold||'); const f = ZF[0].fwd, G = () => { const g = ZF.map((u) => fk.tileMid(u.goal)); return [g.reduce((a, p) => a + p[0] / g.length, 0), g.reduce((a, p) => a + p[1] / g.length, 0)]; }, along = (a, b) => ((b[0] - a[0]) * f[0] + (b[1] - a[1]) * f[1]) / D.tile, g0 = G(); Z.tap('mstep|advance|'); Z.tap('mstep|advance|'); const g2 = G(); Z.tap('mstep|fall|'); const g3 = G(); return [Math.round(along(g0, g2) * 10) / 10, Math.round(along(g2, g3) * 10) / 10, ZF.every((u) => u.stand), ZF.every((u) => Math.abs(u.fx * f[0] + u.fy * f[1]) > 0.9 || u.fx == null)]; })()""")
+        return out, pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -1058,6 +1073,12 @@ async def check_game():
     rule('native raiders keep their go-home time and go home when it runs out (found Nov 28 in his v120 log: they never did)', rb['raid'][0] > 0 and rb['raid'][1] and rb['raid'][2], f"raiders, time kept, gone home: {rb['raid']}")
     rule('a side falls only with no Town Center, no unit and no finished building that can make one, and its other buildings stay (Albert, Nov 28)', rb['fall'][1:4] == [False, False, True] and rb['fall'][4] > 0, f"soldier left, barracks left, nothing left, buildings standing: {rb['fall'][1:]}")
     rule('the rules-bugs tests met no error', not rbe, '; '.join(rbe))
+    tc, tce = await two_cards()
+    rule('Train and Learn at once on a building card: the Barracks shows its units, a hairline, then its research, and has no Learn tab (Albert, Nov 28: "Both at once")', 'Learn' not in tc['bar']['tabs'] and any(c[0] == 'research' and c[1] for c in tc['bar']['cells']) and tc['bar']['cells'][0][0] == 'train', f"tabs {tc['bar']['tabs']}, tiles {tc['bar']['cells']}")
+    rule('where Train and Learn do not fit in six tiles the last tile opens the research: the Stable in the third age (N591)', tc['stable']['cells'][-1] == ['ctab', True] and 'Learn' in tc['stable']['tabs'], f"tabs {tc['stable']['tabs']}, tiles {tc['stable']['cells']}")
+    rule('Form steps Loose, Line, Specialty, Wide; the pad shows To Death and Defend with Hold off, Advance and Fall back with Hold on, and men never moved are told Move first (N591)', len(set(tc['war']['forms'])) == 4 and tc['war']['off'][:2] == ['mmode|heart', 'mord|defend'] and tc['war']['on'][:2] == ['mstep|advance', 'mstep|fall'] and tc['war']['why'] == 'Move first', f"{tc['war']}")
+    rule('two Advances take a held group about 10 tiles along its last Move and a Fall back about 5 back, still facing forward and holding (N591: a step is 5 tiles)', 9 <= tc['steps'][0] <= 11 and -6 <= tc['steps'][1] <= -4 and tc['steps'][2] and tc['steps'][3], f"forward {tc['steps'][0]}, back {tc['steps'][1]}, holding {tc['steps'][2]}, facing forward {tc['steps'][3]}")
+    rule('the two-cards tests met no error', not tce, '; '.join(tce))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
