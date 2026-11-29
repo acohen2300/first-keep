@@ -911,6 +911,14 @@ async def two_cards():
         out['steps'] = await J("""(() => { Z.tap('mhold||'); const f = ZF[0].fwd, G = () => { const g = ZF.map((u) => fk.tileMid(u.goal)); return [g.reduce((a, p) => a + p[0] / g.length, 0), g.reduce((a, p) => a + p[1] / g.length, 0)]; }, along = (a, b) => ((b[0] - a[0]) * f[0] + (b[1] - a[1]) * f[1]) / D.tile, g0 = G(); Z.tap('mstep|advance|'); Z.tap('mstep|advance|'); const g2 = G(); Z.tap('mstep|fall|'); const g3 = G(); return [Math.round(along(g0, g2) * 10) / 10, Math.round(along(g2, g3) * 10) / 10, ZF.every((u) => u.stand), ZF.every((u) => Math.abs(u.fx * f[0] + u.fy * f[1]) > 0.9 || u.fx == null)]; })()""")
         return out, pg.errors[:2]
 
+async def computers_win():
+    """v127 (Albert, Nov 28): difficulty is thinking speed only, Easy keeps its safe start; a rival with no Town Center or under half the army counts as losing, and a computer refuses it peace; a wave whose mark falls moves on to the rival's next building."""
+    async with run.game(1792591865, test=True) as pg:
+        await run.step(pg, 20)
+        out = await pg.evaluate("""(() => { const df = D.ai.diff.map((d) => Object.keys(d).sort().join() + ':' + d.react + ':' + d.safe); const a = WAR.armyOf(2).length, b = WAR.armyOf(3).length;
+          for (const u of WAR.armyOf(3)) fk.vanish(u); const lose = ECON.losing(2, 3); for (let i = 0; i < 6; i++) fk.spawn('UM1', 2, fk.seatOf(2).k, fk.rng); return { df, a, b, lose, back: ECON.losing(3, 2) }; })()""")
+        return out, pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -1079,6 +1087,10 @@ async def check_game():
     rule('Form steps Loose, Line, Specialty, Wide; the pad shows To Death and Defend with Hold off, Advance and Fall back with Hold on, and men never moved are told Move first (N591)', len(set(tc['war']['forms'])) == 4 and tc['war']['off'][:2] == ['mmode|heart', 'mord|defend'] and tc['war']['on'][:2] == ['mstep|advance', 'mstep|fall'] and tc['war']['why'] == 'Move first', f"{tc['war']}")
     rule('two Advances take a held group about 10 tiles along its last Move and a Fall back about 5 back, still facing forward and holding (N591: a step is 5 tiles)', 9 <= tc['steps'][0] <= 11 and -6 <= tc['steps'][1] <= -4 and tc['steps'][2] and tc['steps'][3], f"forward {tc['steps'][0]}, back {tc['steps'][1]}, holding {tc['steps'][2]}, facing forward {tc['steps'][3]}")
     rule('the two-cards tests met no error', not tce, '; '.join(tce))
+    cw, cwe = await computers_win()
+    rule('difficulty is thinking speed only: Easy, Normal and Hard keep only the seconds between turns (2, 1, 0.5) and the safe start, 6 minutes on Easy alone (Albert, Nov 28)', cw['df'] == ['react,safe:2:360', 'react,safe:1:0', 'react,safe:0.5:0'], f"{cw['df']}")
+    rule('a side whose army is gone counts as losing to a computer with soldiers, and not the other way round (rule 4: attacked until it falls, refused peace)', cw['lose'] and not cw['back'], f"losing {cw['lose']}, reverse {cw['back']}; armies before {cw['a']}, {cw['b']}")
+    rule('the computers-try-to-win test met no error', not cwe, '; '.join(cwe))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
