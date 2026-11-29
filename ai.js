@@ -154,9 +154,9 @@ function decideWar(side, P) { const m = mind[side], w = WAR.waves[side], t = FK.
     if (out.some((u) => u.job === 'fight' || t - of(u.hurtT) < WV.fight) || d < w.d - WV.step * D.tile) { w.d = Math.min(w.d, d); w.pt = t; }
     const stalled = t - w.pt > WV.stall, lost = out.length > 0 && d > WV.lost * D.tile && out.every((u) => u.job === 'hold' && !u.path && t - of(u.hurtT) >= WV.fight); if (out.length < w.n0 * WV.broke || stalled || lost) { WAR.recall(side); if ((stalled || lost) && !w.bid) m.cool[w.to] = t + WV.cool; } return; } /* E2712 */
   if (w) return; const Wd = things().find((b) => b.code === WONDER && up(b) && b.side !== side && WAR.atWar(side, b.side)), free = WAR.armyFree(side, 'rout').filter((u) => !u.goal && !u.drill && !u.esc);
-  if (free.length < (Wd ? WV.wonder : P.waveMin + DF.wave)) return; const bold = P.bold + DF.bold, go = Wd ? free : free.slice(Math.floor(free.length * P.guard)); let best = null, bp = -Infinity;
+  if (free.length < (Wd ? WV.wonder : P.waveMin)) return; const bold = P.bold, go = Wd ? free : free.slice(Math.floor(free.length * P.guard)); let best = null, bp = -Infinity;
   for (const q of D.players) { if (q === side || ECON.fell(q) || !WAR.atWar(side, q) || !home(q)) continue; const threat = !!Wd && Wd.side === q; if (!threat && of(m.cool[q]) > t) continue; if (q === ME && ECON.time() < DF.safe && !Wd) continue;
-    const prob = WAR.odds(go, q), busy = P.opportunist && D.players.some((x) => x !== side && x !== q && !ECON.fell(x) && WAR.atWar(q, x)), pr = (threat ? Math.max(prob, WV.threat) : busy ? prob * P.opportunist * DF.opp : prob) * (q === P.foe ? P.grudge : 1); if (pr > bp) { bp = pr; best = q; } } // E1406
+    const prob = WAR.odds(go, q), busy = P.opportunist && D.players.some((x) => x !== side && x !== q && !ECON.fell(x) && WAR.atWar(q, x)), pr = (threat ? Math.max(prob, WV.threat) : busy ? prob * P.opportunist : prob) * (q === P.foe ? P.grudge : 1); if (pr > bp) { bp = pr; best = q; } } // E1406
   if (best == null || bp <= (WAR.armyOf(side).length >= cap(side) - WV.full ? Math.min(bold, WV.settle) : bold)) return; const bid = !!Wd && Wd.side === best, at = bid ? Wd : struck(side, best); if (!WAR.attack(side, FK.tileAt(at.bx, at.by), go)) { if (!bid) m.cool[best] = t + WV.cool; return; } // E545 E2711
   Object.assign(WAR.waves[side], { S: go, to: best, bid, d: Infinity, pt: t }); const fast = go.filter((u) => FK.SH[u.code].class === WV.riders).filter((_, i) => i < P.raid);
   const [mark] = blds(best).filter((b) => up(b) && !FK.has(b, 'Seat') && FK.has(b, 'Drop-off')).sort((a, b) => dist(a, h0(side)) - dist(b, h0(side))); if (mark && fast.length) WAR.dress(fast, FK.tileAt(mark.bx, mark.by));
@@ -165,12 +165,12 @@ const h0 = (side) => home(side) || { bx: FK.MID, by: FK.MID };
 const struck = (side, q, how = per(side).strike) => { const [b] = how === 'seat' ? [] : blds(q).filter((b) => up(b) && !ECON.wallish(b) && (how === 'near' || (!FK.has(b, 'Seat') && (FK.has(b, 'Drop-off') || ECON.yieldOf(b))))).sort((a, b) => dist(a, h0(side)) - dist(b, h0(side))); return b || home(q); }; // E2462
 // E522
 const DP = D.ai.diplo, LG = D.league, [ME] = D.players, [WARS, PEACE, ALLY] = fromBook('sides').stances, [ENVOY] = FK.ticked('Envoy'), helped = new Map(), score = (p) => ECON.score(p).total; let league = null;
-function diplomacy(side, P) { const s = SIDES[side], rivals = D.players.filter((q) => q !== side && !ECON.fell(q)); if (!FK.aged(ENVOY, side) || s.envoyOut || FK.K.t - s.envoyAt < DF.envoy) return;
-  const [lead] = D.players.filter((q) => !ECON.fell(q)).sort((a, b) => score(b) - score(a)), warOn = rivals.some((q) => WAR.atWar(side, q) && SIDES[q].lord !== side);
+function diplomacy(side, P) { const s = SIDES[side], rivals = D.players.filter((q) => q !== side && !ECON.fell(q)); if (!FK.aged(ENVOY, side) || s.envoyOut || FK.K.t - s.envoyAt < DP.envoy) return;
+  const warOn = rivals.some((q) => WAR.atWar(side, q) && SIDES[q].lord !== side);
   for (const q of rivals) { if (SIDES[q].lord === side || s.lord === q) continue; const odds = WAR.odds(WAR.armyOf(side), q), rel = WAR.stance(side, q);
     if (rel === WARS && odds < DP.peace && WAR.armyOf(side).length < P.waveMin && ECON.setRel(side, q, PEACE)) return;
-    if (!warOn && rel === PEACE && !ECON.noticeLeft(side, q) && odds > P.bold + DP.lift + DF.bold && (P.crown === 'war' || ECON.truceFor() === null) && ECON.setRel(side, q, WARS)) return;
-    if (s.ally == null && SIDES[q].ally == null && rel === PEACE && ECON.time() > DF.allyAt && (warOn || (DF.gang && lead !== side && lead !== q)) && ECON.setRel(side, q, ALLY)) return; } }
+    if (!warOn && rel === PEACE && !ECON.noticeLeft(side, q) && odds > P.bold + DP.lift && (P.crown === 'war' || ECON.truceFor() === null) && ECON.setRel(side, q, WARS)) return;
+    if (s.ally == null && SIDES[q].ally == null && rel === PEACE && ECON.time() > DP.allyAt && warOn && ECON.setRel(side, q, ALLY)) return; } }
 function allyDuty(side) { const s = SIDES[side]; if (s.ally == null || FK.K.t - (helped.get(side) ?? -Infinity) < DP.help.gap) return; const ak = home(s.ally), mk = home(side);
   const near = (k, o) => !!k && FK.units().some((u) => SIDES[u.side] && WAR.atWar(o, u.side) && ECON.soldier(u.code) && dist(u, k) < DP.help.near * D.tile);
   if (ak && mk && !near(mk, side) && near(ak, s.ally)) { helped.set(side, FK.K.t); ECON.sendHelp(side, ak, s.ally === ME); } }
