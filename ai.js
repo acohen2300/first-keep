@@ -63,10 +63,10 @@ function runsOut(side, y, P, n, demand, hold, until) { const gap = demand - n * 
 const famineNear = (side, plan, eat) => runsOut(side, FOOD, plan[FOOD], plan[FOOD].n, eat);
 // E527
 const peaceAll = ECON.peaceAll;
-const cap = (side) => Math.min(D.armyMax, per(side).armyCap + AT.armyAge * SIDES[side].age), aim = (side) => Math.ceil(cap(side) * (peaceAll(side) ? DP.stand : 1));
+const cap = (side) => Math.min(D.armyMax, per(side).armyCap + AT.armyAge * SIDES[side].age), aim = (side) => Math.ceil(cap(side) * (peaceAll(side) && ECON.time() < WV.fill ? DP.stand : 1)); // E2775
 const trains = (code) => Object.keys(D.trains).find((c) => FK.trains(c).includes(FK.SH[code].replaces || code));
 function goalOf(side, P, saving) { const s = SIDES[side], n = inArmy(side), age = { what: 'age', cost: ECON.ageCost(side) }, skip = mind[side].skip || {}, off = (w) => of(skip[w]) > FK.K.t; if (saving) return age; // E1402
-  for (const g of P.goals) { if (off(g)) continue; if (g === 'age' && age.cost && !s.aging) return age; // E1402
+  for (const g of ECON.time() < WV.fill ? P.goals : ['army', ...P.goals.filter((x) => x !== 'army')]) { if (off(g)) continue; if (g === 'age' && age.cost && !s.aging) return age; // E1402
     if (g === 'army' && n < aim(side)) { const [first] = A.troops, want = mind[side].want || first, at = trains(want); if (!count(side, at)) { if (off(at)) continue; return { what: at, cost: D.cost[at] }; } return { what: g, cost: ECON.addRes({}, FK.stat(want, side, 'cost'), Math.min(P.waveMin, aim(side) - n)) }; } // E1402
     if (g === 'build') { const [c, , , , st] = P.build.find(([c, age, m, army]) => !off(c) && s.age >= age && count(side, c) < m && n >= army) || []; if (c) return { what: c, cost: st ? Object.fromEntries([...new Set([...Object.keys(D.cost[c]), ...Object.keys(st)])].map((r) => [r, Math.max(D.cost[c][r] || 0, st[r] || 0)])) : D.cost[c] }; /* E2673 */ } } // E1402
   return null; }
