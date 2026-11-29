@@ -1,7 +1,19 @@
-# Build (Albert, Nov 28 18:39 to 18:46: "If you can find a better historical source that's less I'll take it"; on 4.3 shares: "Yes. Index and cite it."; asked for his "build": "Yes"): v123, a rider eats 4.3 shares, not 11. Only the grain a working horse eats comes out of the granary (10 lb a day against a man's 3 lb of food, 3.3 shares; a Roman garrison's 2.5 kg of barley a horse against 0.809 kg a man, 3.1); its hay and grass come off pasture. The elephant's 40, reckoned the old way, is not touched: not ruled. Play changes for every side with riders. Records: RULINGS, LIST's Start here.
-4f935fa
+# Build (Albert, Nov 28 19:13: "Ram." and "Build build build build build build" for the cleanup, the rules bugs, the cards, the computers, the engines and speed; 21:51: "Go quick."): v124, the cleanup, as ruled: the ram cut, Charge cut (the sprint at archers stays), dead code out, the 11 dead research hidden, the old reticle's four unused numbers out of P38. No change to play except the ram and Charge. Begun Nov 28 21:52 with the reticle's numbers; not finished and not published.
+4796edc
+index.html
+menu.js
+econ.js
+combat.js
+ai.js
 books/measure.js
+books/shells.js
+books/sprites.js
+books/screen.js
+books/words.js
+books/comments.js
 books/citations.js
+books/tech.js
+tools/check.py
 tools/kept.json
 tools/build.txt
 RULINGS.md
