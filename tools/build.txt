@@ -1,8 +1,13 @@
-# Build (Albert, Nov 29 14:52: "Build", on "Can you fix that problem of getting stalled?" after the correction: the stall was the test's 15-minute bell; what is real is a slow start for the two wall-building computers on his map and one that never builds an army): v128, find the causes of both on his map (seed 1792591865, Normal, his side idle, 60 minutes, bell off) and fix them in the computers' economy, with the same table before and after.
-6343d34
-ai.js
+# Build (Albert, Nov 29 18:41: "Build. And don't forget to check against our building core values and principles."): v129, the log, three things he agreed in talk from 18:32: (1) one Share button sends the whole log as one file named with the build; if the phone will not share a file, every part shows at once (Copy 1 of n ...), each lit once copied, the card staying open; the build and match time on the card; the same block on the pause card and the end card. (2) The log records more: each computer's job split, saving and wall count; a wave's target and how it ended; season and snow; who is at war with whom; saves and why one failed; research learned; the match's time limit; the unit count each minute. (3) Tips: the game reads its own log and shows the clearest few on both cards, each with its minutes and numbers, and writes every tip that fired into the log so Claude's reading can be matched against it; cut-offs in the books, marked tuning. No change to play. Checked against RULES.md's 12 rules and 12 checks before publishing.
+014644c
+index.html
+menu.js
 econ.js
+combat.js
+ai.js
 books/measure.js
+books/words.js
+books/screen.js
 books/comments.js
 books/citations.js
 tools/check.py
