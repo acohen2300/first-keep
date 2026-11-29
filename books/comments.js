@@ -1024,7 +1024,7 @@ BOOK("comments", {
  "E1209": {"text": "the six cards the mold draws: Jobs, Build, a building, a crew, a find, ice and the Controller"},
  "E1211": {"text": "which card shows: ice, war, a crew, my building, any other subject, then Build or Jobs"},
  "E1213": {"text": "under the line the control row and the tile row; empty rows keep their height so Home and War never move"},
- "E1214": {"text": "a Jobs tile: People or a resource. People trains a villager at the hall (its tile shows the head count over the cap and the price); a resource with villagers picked sends them to that work; with none picked it rings it and makes it the rally (new villagers go there), and a second tap takes the rally off"},
+ "E1214": {"text": "a Jobs tile: People or a resource. People trains a villager at the hall (its tile shows the head count over the cap and the price); a resource with villagers picked sends them to that work; with none picked it rings it and makes it the rally (new villagers go there), and a second tap takes the rally off; with no finished Town Center People is greyed and says \"No Town Center\" (audit N12)"},
  "E1216": {"text": "the Jobs | Build toggle; with a card open it closes the card and opens the page; Jobs lets the picked go and is always the Jobs page, Build keeps the picked villagers as its builders (N396, N414)"},
  "E1218": {"text": "Home: closes whatever is open; with nothing open it takes the camera home"},
  "E1220": {"text": "Gather on a find: the nearest idle villager goes"},
