@@ -962,7 +962,7 @@ async def check_game():
     nw = await no_way()
     rule('a wave leaves only on a whole route to its mark, and turns home at once when it stands with no way on', nw['sea'] and nw['none'] == 0 and nw['noWave'] and nw['went'] > 0 and nw['kept'] and nw['home'] and nw['cool'], str(nw))
     sp, sq = await spoils()
-    rule('a side\'s last Town Center falls: the felling side takes the whole store, the fallen keep what every side starts with and fight on; with its last villager dead it is beaten and its soldiers fight on (Albert, Nov 24)', all(sp[0]) and all(sp[1]) and not sp[2] and sp[3] > 0 and sq[0] and sq[1] > 0, f'conqueror got all: {sp[0]}; fallen keep the start: {sp[1]}; beaten at the seat: {sp[2]}; units standing: {sp[3]}; beaten with no villagers, soldiers left: {sq}')
+    rule('a side\'s last Town Center falls: the felling side takes the whole store, the fallen keep what every side starts with and fight on; with its last villager dead and soldiers left it is not beaten (Albert, Nov 24; the fall rule of Nov 28: no unit of any kind)', all(sp[0]) and all(sp[1]) and not sp[2] and sp[3] > 0 and not sq[0] and sq[1] > 0, f'conqueror got all: {sp[0]}; fallen keep the start: {sp[1]}; beaten at the seat: {sp[2]}; units standing: {sp[3]}; beaten with no villagers, soldiers left: {sq}')
     fl, fe = await full_lines()
     rule('a Train tap on a full line goes to the least busy barracks with room, says so in a note, and is refused only when every line is full', fl[1:5] == [fl[0], True, fl[0], 1] and fl[5] == fl[11] and fl[6:11] == [fl[0], False, fl[0], fl[0], 1] and not fe, f'line size, first filled, tap taken, the two lines, the note, second filled, last tap taken, the two lines, refused: {fl}; errors: {fe[:2]}')
     ti = await thin_ice()
