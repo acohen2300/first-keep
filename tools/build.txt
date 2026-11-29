@@ -1,15 +1,16 @@
-# Build (Albert, Nov 28 19:13: "Build build build build build build" for the rules bugs among others; Nov 29 07:18: "Go on 125"): v125, the rules bugs as ruled: native raids go home; a side falls only with no Town Center, no unit of any kind and no building standing that can make one (buildings stay); Hold pressed during a march says so; a held soldier leaves the wild alone; and from the Nov 27 audit's Build 3: wind no longer slows walkers (F2, ruled Nov 25), villagers deliver only to a finished drop site (N7), no alliance can be bought with Alliances off (N8), the villager button says why with no Town Center (N12). Left for his rulings: Gift (A8), outlaws and natives (N10).
-ccd2ed3
+# Build (Albert, Nov 29 10:21: "Ok build this and the computers try to win"; "this" is the two cards): v126, the two cards as ruled Nov 28: Train and Learn at once on a building card (units, a hairline, research; where they do not fit in six tiles the last tile opens the research); the War card's gap beside Hold becomes Form, stepping Loose, Line, Specialty, Wide; the pad follows Hold (To Death, Defend, Stop, Retreat; with Hold on, Advance, Fall back, Stop, Retreat); Advance and Fall back as 5-tile steps along the last Move, with an arrow while Hold is lit, "Move first" for soldiers never moved, the slowest pace, stragglers catching up, no damage cut. Told him before: Form's shapes still form only at the end of a Move.
+6bdc279
 index.html
 menu.js
 econ.js
 combat.js
 ai.js
 books/measure.js
-books/mass.js
+books/screen.js
 books/words.js
 books/comments.js
 books/citations.js
+books/sprites.js
 tools/check.py
 tools/kept.json
 tools/build.txt
