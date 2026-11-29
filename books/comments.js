@@ -1288,5 +1288,6 @@ BOOK("comments", {
  "E2759": {"text": "A slow walker is not a jammed one (Albert, Nov 28, N589: his engines stood down on a bank): the jam clock counts walking, not waiting. It runs at full rate for a marcher striding fast enough to walk D454's walk tiles in its secs, and slower in step with his pace below that, so he is jammed once he has walked walk tiles' worth of ground, and for secs at least, without a tile of road gained; an engine climbing at a ninth of its pace gets seven times as long"},
  "E2760": {"text": "A new order wipes the jam memory (N589): a group told again while it walked kept the last road's count and its first jam, so the longer new road read as no progress and it stood down six seconds later"},
  "E2761": {"text": "a raid's go-home time has its own name (backT): it shared back with the fall-back tile, which the march loop took and wiped on the next step, so raiders never went home (Nov 28, found in his v120 log)"},
- "E2762": {"text": "a villager delivers only to a finished drop site of his side that takes what he carries: an unfinished one cannot be stored in (audit N7)"}
+ "E2762": {"text": "a villager delivers only to a finished drop site of his side that takes what he carries: an unfinished one cannot be stored in (audit N7)"},
+ "E2763": {"text": "an emissary's reason not to go: with Alliances off no alliance can be asked for, before anything is paid (audit N8); then war first, one out at a time, the age, the cost"}
 });
