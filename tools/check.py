@@ -867,6 +867,35 @@ async def siege_bank():
         for _ in range(17): await pg.evaluate(WALK)
         return n, wiped, await pg.evaluate(END), pg.errors[:2]
 
+async def rules_bugs():
+    """The rules bugs of v125 (Nov 29, on his "Go on 125"), on his own map: the wind, a drop site going up, Alliances off, the villager button with no Town Center, Hold pressed on a march, a held archer beside a deer, a native raid's go-home time, and when a side falls."""
+    out = {}
+    async with run.game(1792591865, test=True) as pg:
+        await pg.evaluate(CALM); await run.step(pg, 20); await pg.evaluate(CTL)
+        out['wind'] = await pg.evaluate("""(() => { const u = units.find((u) => u.side === 0 && fk.has(u, 'Gather')), w0 = K.wind; u.ux = 1; const p = []; for (const w of [0, 12, -12]) { K.wind = w; p.push(+fk.pace(u, fk.footing(u, u.k + 1)).toFixed(4)); } K.wind = w0; return p; })()""")
+        out['drop'] = await pg.evaluate("""(() => { const u = units.find((u) => u.side === 0 && fk.has(u, 'Gather')), h = fk.seatOf(0), a = fk.dropFor(u, 'wood'); h.done = 0.5; const b = fk.dropFor(u, 'wood'), j = MENU.VERBS.jsel.whyNot('people'); h.done = 1; return [a === h, b !== h, j]; })()""")
+        out['allies'] = await pg.evaluate("""(() => { const o = 0, q = 2, S = fk.SIDES[o].store, was = WAR.stance(o, q), keep = { ...S }, k0 = K.allies; WAR.treaty(o, q, 'peace'); for (const y in S) S[y] = 1e5; K.allies = true; const on = ECON.relWhy(o, q, 'ally'); K.allies = false; const off = ECON.relWhy(o, q, 'ally'), went = ECON.setRel(o, q, 'ally'), paid = S.gold !== 1e5; K.allies = k0; Object.assign(S, keep); WAR.treaty(o, q, was); return [on, off, went, paid]; })()""")
+        said = []
+        for case in ('march', 'still'):
+            said.append(await pg.evaluate("""((c) => { Z.tap('war||'); Z.tap('mwho|Foot|'); const F = Z.cls('Foot'); if (c === 'march') { const s = fk.seatOf(0), far = fk.tileAt(s.bx + 14 * D.tile, s.by + 4 * D.tile); for (const u of F) WAR.march(u, far); } Z.tap('mhold||'); const t = MENU.mail.map((m) => m.text).filter((t) => /hold/.test(t)); return [F.every((u) => u.job === 'hold'), t[0] || '']; })""" + f"('{case}')"))
+            await pg.evaluate("Z.tap('mhold||'); Z.tap('war||'); 0"); await run.step(pg, 1)
+        out['hold'] = said
+        out['deer'] = await pg.evaluate("""(() => { fk.fog(false); const s = fk.seatOf(0), T = D.tile, k = fk.tileAt(s.bx + 10 * T, s.by + 10 * T); window.ZA = []; for (let i = 0; i < 4; i++) ZA.push(fk.spawn('UM2', 0, k, fk.rng)); for (const u of ZA) Object.assign(u, { path: null, goal: u.k, job: 'hold', target: null, focus: null, ord: null, stand: true }); window.ZD = fk.spawn('MW3', -1, fk.tileAt(s.bx + 14 * T, s.by + 10 * T), fk.rng); return ZD.hp; })()""")
+        out['raid'] = await pg.evaluate("""(() => { const s = fk.seatOf(0); window.ZR = units.filter((u) => u.side < 0 && u.find && fk.stat(u.code, u.side, 'atk') > 0).slice(0, 3); for (const u of ZR) Object.assign(u, { camp: u.home, home: { bx: s.bx, by: s.by }, aggro: null, horde: true, backT: K.t + D.raids.secs }); return ZR.length; })()""")
+        await run.step(pg, 10)
+        out['raid'] = [out['raid'], await pg.evaluate("ZR.every((u) => u.backT != null && u.horde)")]
+        await run.step(pg, 60)
+        out['deer'] = [out['deer'], await pg.evaluate("ZD.hp")]
+        out['raid'].append(await pg.evaluate("ZR.every((u) => !u.horde && u.home === u.camp)"))
+        P = 2
+        out['fall'] = [await pg.evaluate(f"""(() => {{ for (const t of fk.rest().filter((t) => t.side === {P} && t.kind === 'bld' && t.code.startsWith('BTC'))) fk.unbuild(t); for (const u of units.filter((u) => u.side === {P} && fk.has(u, 'Gather'))) fk.vanish(u); fk.spawn('UM1', {P}, fk.seatOf(0).k, fk.rng); return 0; }})()""")]
+        await run.step(pg, 10); out['fall'].append(await pg.evaluate(f"ECON.fell({P})"))
+        await pg.evaluate(f"""(() => {{ for (const u of units.filter((u) => u.side === {P})) fk.vanish(u); const h = fk.rest().find((t) => t.side === {P} && t.kind === 'bld'); let m = null; for (let d = 3; !m && d < 12; d++) for (const [a, b] of [[d, 0], [-d, 0], [0, d], [0, -d]]) if (!m) m = ECON.site({P}, 'BM1', h.i + a, h.j + b); if (m) m.done = 1; return !!m; }})()""")
+        await run.step(pg, 10); out['fall'].append(await pg.evaluate(f"ECON.fell({P})"))
+        await pg.evaluate(f"(() => {{ for (const t of fk.rest().filter((t) => t.side === {P} && t.kind === 'bld' && fk.trains(t.code, {P}).length)) fk.unbuild(t); return 0; }})()")
+        await run.step(pg, 10); out['fall'] += [await pg.evaluate(f"ECON.fell({P})"), await pg.evaluate(f"fk.rest().filter((t) => t.side === {P} && t.kind === 'bld').length")]
+        return out, pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -1020,6 +1049,15 @@ async def check_game():
     sn, sw, sb, se = await siege_bank()
     rule('a new order wipes the jam memory: engines told again while walking, a jam already counted against each, start the new road clean (Albert, Nov 28, N589: his group stood down 6 s after a second order)', sn == 4 and sw == [True, True], f'engines placed, walking when told again, memory clean after: {sn}, {sw}')
     rule('engines climb a bank and arrive: on his map, four engines sent from U31 to T29 over a 27% bank are all there 170 s on, none stood down short, and the bank was climbed at a crawl (N589: all his engines stood down within 4 tiles of every order)', max(sb[0]) <= 4 and sb[1] == 4 and sb[2] and 0 < sb[3] < 0.2 and not se, f'tiles from the place {sb[0]}, standing there {sb[1]}, counted as arrived {sb[2]}, slowest pace {sb[3]} m/s; errors {se}')
+    rb, rbe = await rules_bugs()
+    rule('wind does not slow a walker (Albert, Nov 25; audit F2): a villager\'s pace in no wind and in 12 m/s each way', len(set(rb['wind'])) == 1, f"paces {rb['wind']}")
+    rule('a villager delivers only to a finished drop site, and with no finished Town Center the villager button says so (audit N7, N12)', rb['drop'][0] and rb['drop'][1] and rb['drop'][2] == 'No Town Center', f"finished taken, half built skipped, button: {rb['drop']}")
+    rule('with Alliances off no alliance can be asked for and nothing is paid (audit N8)', rb['allies'][0] == '' and rb['allies'][1] and not rb['allies'][2] and not rb['allies'][3], f"on, off, sent, paid: {rb['allies']}")
+    rule('Hold pressed on a march says the march is stopped, and standing still says holding (Albert, Nov 28: "Yes"; audit A6)', rb['hold'][0][0] and 'stop the march' in rb['hold'][0][1] and rb['hold'][1][0] and 'holding here' in rb['hold'][1][1], f"{rb['hold']}")
+    rule('a held archer leaves the wild alone: four held archers 4 tiles from a deer, 70 s (found Nov 28: they shot it)', rb['deer'][1] == rb['deer'][0], f"deer hp {rb['deer'][0]} then {rb['deer'][1]}")
+    rule('native raiders keep their go-home time and go home when it runs out (found Nov 28 in his v120 log: they never did)', rb['raid'][0] > 0 and rb['raid'][1] and rb['raid'][2], f"raiders, time kept, gone home: {rb['raid']}")
+    rule('a side falls only with no Town Center, no unit and no finished building that can make one, and its other buildings stay (Albert, Nov 28)', rb['fall'][1:4] == [False, False, True] and rb['fall'][4] > 0, f"soldier left, barracks left, nothing left, buildings standing: {rb['fall'][1:]}")
+    rule('the rules-bugs tests met no error', not rbe, '; '.join(rbe))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
