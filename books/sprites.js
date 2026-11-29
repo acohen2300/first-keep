@@ -26,7 +26,6 @@ BOOK("sprites", {
  "PB6": {"key":"library","value":{"top":56,"level":{"age":3}},"name":"the library building picture; its level (Mid's Medieval age) makes it a university","cite":["N151","N160"],"law":[]},
  "PB7": {"key":"temple","value":{"top":50},"name":"the temple building picture","cite":["N151"],"law":[]},
  "PB8": {"key":"theatre","value":{"top":44},"name":"the theatre building picture","cite":["N151"],"law":[]},
- "PB9": {"key":"apartment","value":{"top":46},"name":"the apartment building picture","cite":["N151"],"law":[]},
  "PB10": {"key":"aqueduct","value":{"top":40},"name":"the aqueduct building picture","cite":["N151"],"law":[]},
  "PB11": {"key":"siege","value":{"top":40},"name":"the siege building picture","cite":["N151"],"law":[]},
  "PB12": {"key":"up","value":{"half":0.5,"top":2,"foot":3,"shade":-0.45,"line":0.4,"stone":[3.4,3,6,2],"lift":0.15,"rim":0.3,"ridge":"#e6c75a","ridgeW":1.6},"name":"research on its building (Mid's UP): 1 when a step of its own is learned sets it on a stone footing (foot tall, its side in shade); 2, half its steps or more, adds corner stones (w, h, every gap, clear of the eaves by edge) and a gilded ridge","cite":["N151","N160"],"law":[]},
