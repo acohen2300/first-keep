@@ -3,7 +3,8 @@
 Open work only. Calls live in RULINGS.md; what was done and why is in `docs/log/` (the old list up to Nov 23: `docs/log/LIST-to-2026-11-23.md`) and in the commits.
 
 ## Start here (written Nov 28 for a new chat; the handoffs below are the detail)
-- Latest build: v128, https://acohen2300.github.io/first-keep/fresh/v128/ . Branch `fresh`. Each build has its own link; v113 to v127 all stand
+- Latest build: v129, https://acohen2300.github.io/first-keep/fresh/v129/ . Branch `fresh`. Each build has its own link; v113 to v128 all stand
+- What v129 is (Nov 29 evening): the log's Share tile and all parts at once, with the build on the card; a wider log; tips from the log on the pause and end cards and in the log. 6 check rules. No change to play. When he pastes a log: write Claude's own top tips from the rows first, then compare with the log's `tips` list and retune D466. He has not played v121 to v128. Not checked on a phone: the share sheet
 - What v128 is (Nov 29): the computers save stone for their age instead of walls, and hold villagers while their army fills after 40 minutes. 1 check rule. A long test must turn the bell off (ECON.setBell(Infinity))
 - What v127 is, the computers try to win (Nov 29): difficulty as thinking speed, Easy's safe start, and the four rules (whole army, allies together, army full by 40 minutes, a losing rival finished and refused peace). 3 check rules. The economic "stall" it reported was a test error (the 15-minute bell); the real slow start is fixed in v128
 - What v126 is, the two cards (Nov 29): Train and Learn at once on a building card; the War card's Form tile (Loose, Line, Specialty, Wide) and its pad following Hold, with Advance and Fall back as 5-tile steps and a forward arrow. 5 check rules. He has not played v121 to v125
