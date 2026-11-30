@@ -1,13 +1,8 @@
-# Build (Albert, Nov 29 18:41: "Build. And don't forget to check against our building core values and principles."): v129, the log, three things he agreed in talk from 18:32: (1) one Share button sends the whole log as one file named with the build; if the phone will not share a file, every part shows at once (Copy 1 of n ...), each lit once copied, the card staying open; the build and match time on the card; the same block on the pause card and the end card. (2) The log records more: each computer's job split, saving and wall count; a wave's target and how it ended; season and snow; who is at war with whom; saves and why one failed; research learned; the match's time limit; the unit count each minute. (3) Tips: the game reads its own log and shows the clearest few on both cards, each with its minutes and numbers, and writes every tip that fired into the log so Claude's reading can be matched against it; cut-offs in the books, marked tuning. No change to play. Checked against RULES.md's 12 rules and 12 checks before publishing.
-014644c
-index.html
+# Build (Albert, Nov 29 21:52: "Ok tune it. Well do the next one next", on the six changes listed to him at 21:49 after his first v129 log, 44 minutes, was matched against the game's tips): v130, the tips retuned. (1) The food tip blames winter only when the store ran out in winter; otherwise it says how many villagers were on food, and how many farms stand of how many allowed. (2) The age tip names what the next age costs and what he lacks, since when. (3) The refused tip adds one reason up across buttons and never reports a full training line. (4) A new tip, the stockpile: one resource banked high while another he can gather sits near empty. (5) The log records his buildings by kind when they change. (6) A wild killer reads "wild", not -1, and the log's note on snow is put right. No change to play.
+0f071f9
 menu.js
-econ.js
-combat.js
-ai.js
 books/measure.js
 books/words.js
-books/screen.js
 books/comments.js
 books/citations.js
 tools/check.py
