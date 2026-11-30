@@ -927,6 +927,42 @@ async def slow_start():
         for _ in range(15): await run.step(pg, 60)
         return await pg.evaluate("[fk.SIDES[1].age, fk.rest().filter((t) => t.side === 1 && ECON.wallish(t)).length, ECON.villagersOf(1).length]"), pg.errors[:2]
 
+async def log_card():
+    """v129 (Albert, Nov 29, N592), in a game that saves: the log's block on the pause card and the end card (the build and time, Share, every part at once); the share sheet, stubbed, gets one text file that is the whole log; parts copy in any order and light; the wider record is in the log; and each tip fires at its cut-off from the book and is silent one short of it."""
+    out = {}
+    async with run.game(1792591865, setup=('Normal',)) as pg:
+        J = pg.evaluate
+        await J("fk.pause(false); ECON.setBell(Infinity); 0")
+        await run.step(pg, 155)
+        await J("(() => { for (let i = 0; i < 4; i++) fk.spawn('UM1', 2, fk.seatOf(2).k, fk.rng); const A = WAR.armyOf(2); WAR.waves[2] = { n0: A.length, k: fk.tileAt(fk.seatOf(3).bx, fk.seatOf(3).by), S: A, to: 3, d: Infinity, pt: K.t }; return 0; })()")
+        await run.step(pg, 31); await J("WAR.recall(2, 'broke'); 0"); await run.step(pg, 61)
+        await J("fk.pause(true); MENU.S.tab = null; D.log.part0 = D.log.part; D.log.part = Math.ceil(MENU.logText().length / 3); MENU.S.logS = null; MENU.render(true); 0"); await pg.wait_for_timeout(200)
+        CARD = "({ lab: (document.querySelector('BOX .logb .lab') || {}).textContent, cells: [...document.querySelectorAll('BOX .logb .cell')].map((b) => b.dataset.v.split('|').slice(0, 2).join('|') + (b.classList.contains('dim') ? ' dim' : '') + (b.classList.contains('on') ? ' lit' : '')), tips: !!document.querySelector('BOX .logb .lab + .mt + .lab') })"
+        out['plain'] = await J(CARD.replace('BOX', '.pz'))
+        await J("""(() => { window.ZSH = []; navigator.canShare = (d) => !!(d && d.files && d.files.length); navigator.share = (d) => { ZSH.push(d); return d.files[0].text().then((t) => { ZSH.text = t; }); }; window.ZCL = []; Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { ZCL.push(t); return Promise.resolve(); } }, configurable: true }); MENU.render(true); return 0; })()""")
+        await J("MENU.act('sharelog'); 0"); await pg.wait_for_timeout(150); await J("MENU.act('copylog', 2); 0"); await pg.wait_for_timeout(100); await J("MENU.act('copylog', 0); 0"); await pg.wait_for_timeout(100)
+        out['share'] = await J("(() => { const f = ZSH[0].files[0], L = MENU.S.logS; return { n: ZSH.length, name: f.name, type: f.type, whole: ZSH.text === L.text, parts: L.parts.length, joined: L.parts.map((q) => q.split('\\n').slice(1, -1).join('\\n')).join('') === L.text, copied: [ZCL[0] === L.parts[2], ZCL[1] === L.parts[0]], paused: fk.paused() }; })()")
+        out['after'] = await J(CARD.replace('BOX', '.pz'))
+        out['log'] = await J("""(() => { const L = JSON.parse(MENU.S.logS.text), R = L.rows, i = D.players.indexOf(2), a = R.at(-1).army[i]; return { head: [L.page, L.limit, L.saves.ok > 0, L.saves.size > 0, L.saves.fails.length, L.learn.length > 0, Array.isArray(L.tips)], row: [R.at(-1).n > 0, R.at(-1).sky.length, typeof R[0].rel], rival: [typeof a.jobs, typeof a.walls], wave: R.map((r) => r.army[i] && r.army[i].wave).find(Boolean), ended: R.map((r) => r.army[i] && r.army[i].ended).find(Boolean), learnSide: L.learn.every((x) => x[1] >= 0 && x[1] < L.sides.length) }; })()""")
+        out['tips'] = await J("""(() => { const G = MENU.log, T = D.tips, keep = [G.rows, { ...G.no }], H = JSON.parse(MENU.logText()), sides = H.sides, cols = H.cols, [me, foe] = sides, W = fromBook('words').seasons.at(-1), col = (y) => cols.indexOf(y), [house] = fk.bought('House'), [FOOD] = ECON.YIELDS;
+          const base = (m) => ({ m, s: sides.map(() => cols.map(() => 0)), vil: {}, led: [{ gather: 0 }, { upkeep: 0 }], army: sides.map(() => ({ by: {}, pop: [10, 50] })), lost: {} }), rows = (n, f) => Array.from({ length: n }, (_, i) => { const r = base(i + 1); f(r, i); return r; });
+          const one = (id, R, no = {}) => { G.rows = R; for (const k in G.no) delete G.no[k]; Object.assign(G.no, no); return JSON.parse(MENU.logText()).tips.filter(([k]) => k === id).map(([, t]) => t); };
+          const pay = (r) => { for (const [y, n] of Object.entries(D.cost[house])) r.s[0][col(y)] = n; }, cap = (under, paid) => (r) => { r.army[0].pop = [100 - under, 100]; if (paid) pay(r); }, idle = (n) => (r) => { r.vil.idle = n; }, food = (n, sky) => (r) => { r.s[0][col(FOOD)] = n; if (sky) r.sky = [W, 1]; else pay(r); }, up = (share) => (r, i) => { r.led[0].gather = 100 * (i + 1); r.led[1].upkeep = 100 * (i + 1) * share; };
+          const lost = (what, n) => (r, i) => { if (!i) r.lost = { [me]: { [what + ' to ' + foe]: n }, [foe]: { ['soldiers to ' + me]: Math.ceil(T.losses.n * T.losses.ratio) - 1 } }; }, age = (mine) => (r) => { r.s[1][0] = 2; r.s[0][0] = mine && r.m >= mine ? 2 : 1; };
+          const out = { cap: [one('cap', rows(T.cap.mins, cap(T.cap.near, true))), one('cap', rows(T.cap.mins - 1, cap(T.cap.near, true))), one('cap', rows(T.cap.mins, cap(T.cap.near + 1, true))), one('cap', rows(T.cap.mins, cap(T.cap.near, false)))],
+            idle: [one('idle', rows(T.idle.mins, idle(T.idle.n))), one('idle', rows(T.idle.mins, idle(T.idle.n - 1))), one('idle', rows(T.idle.mins - 1, idle(T.idle.n)))],
+            food: [one('food', rows(T.food.mins, food(T.food.low))), one('food', rows(T.food.mins, food(T.food.low + 1))), one('food', rows(T.food.mins, food(T.food.low, true)))],
+            upkeep: [one('upkeep', rows(T.upkeep.mins + 1, up(T.upkeep.share))), one('upkeep', rows(T.upkeep.mins + 1, up(T.upkeep.share - 0.01))), one('upkeep', rows(T.upkeep.mins, up(T.upkeep.share)))],
+            losses: [one('losses', rows(2, lost('soldiers', T.losses.n))), one('losses', rows(2, lost('soldiers', T.losses.n - 1)))],
+            raids: [one('raids', rows(2, lost('villagers', T.raids.n))), one('raids', rows(2, lost('villagers', T.raids.n - 1)))],
+            age: [one('age', rows(T.age.late + 2, age(1 + T.age.late))), one('age', rows(T.age.late + 2, age(T.age.late))), one('age', rows(T.age.late + 1, age(0)))],
+            refused: [one('refused', rows(1, () => 0), { 'train: That line is full': T.refused.n }), one('refused', rows(1, () => 0), { 'train: That line is full': T.refused.n - 1 })] };
+          const all = (() => { G.rows = rows(T.cap.mins + T.idle.mins + T.food.mins, (r) => { cap(T.cap.near, true)(r); idle(T.idle.n)(r); r.s[0][col(FOOD)] = 0; }); MENU.S.logS = null; MENU.render(true); return [JSON.parse(MENU.logText()).tips.length, document.querySelectorAll('.pz .logb p').length]; })();
+          [G.rows] = keep; for (const k in G.no) delete G.no[k]; Object.assign(G.no, keep[1]); return { out, all, most: T.most, pct: Math.round(D.seasons.farm.at(-1) * T.pct), faults: fk.faults().length }; })()""")
+        await J("D.log.part = D.log.part0; MENU.S.logS = null; ECON.setBell(ECON.time() + 1); fk.pause(false); 0"); await run.step(pg, 4); await J("MENU.render(true); 0"); await pg.wait_for_timeout(200)
+        out['end'] = await J(CARD.replace('BOX', '#card').replace('BOX', '#card').replace('BOX', '#card'))
+        return out, pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -1101,6 +1137,14 @@ async def check_game():
     rule('the computers-try-to-win test met no error', not cwe, '; '.join(cwe))
     ss, sse = await slow_start()
     rule('a wall-building computer saves its stone for its age: on his map Red is in its third age by minute 15 with no more than 20 wall pieces (it was in its second, with 85)', ss[0] >= 3 and ss[1] <= 20 and not sse, f"age {ss[0]}, wall pieces {ss[1]}, villagers {ss[2]}; {'; '.join(sse)}")
+    lc, lce = await log_card()
+    rule('the pause card and the end card carry the log\'s block: the build and the match time, Share, and every part at once (Albert, Nov 29, N592: "it only shows one copy log button")', lc['plain']['cells'] == ['sharelog| dim', 'copylog|0', 'copylog|1', 'copylog|2'] and ' · ' in lc['plain']['lab'] and lc['plain']['tips'] and lc['end']['cells'][0].startswith('sharelog|') and len(lc['end']['cells']) >= 2, f"pause {lc['plain']}; end {lc['end']}")
+    rule('Share hands the phone one text file named with the build, its text the whole log; parts copy in any order, read Copied and light, and the game stays paused', lc['share']['n'] == 1 and lc['share']['name'].startswith('First Keep ') and lc['share']['name'].endswith(' min.txt') and lc['share']['type'] == 'text/plain' and lc['share']['whole'] and lc['share']['joined'] and lc['share']['copied'] == [True, True] and lc['share']['paused'] and lc['after']['cells'] == ['sharelog|', 'copylog|0 lit', 'copylog|1', 'copylog|2 lit'], f"{lc['share']}; tiles {lc['after']['cells']}")
+    rule('the log records its page, the time limit, saves with their size, research, tips, the units, the sky and who is at war each minute, a computer\'s jobs and walls, and a wave\'s target and its end with why', lc['log']['head'][1] == 'none' and all(lc['log']['head'][2:4]) and lc['log']['head'][4] == 0 and all(lc['log']['head'][5:]) and lc['log']['row'] == [True, 2, 'string'] and lc['log']['rival'] == ['object', 'number'] and (lc['log']['wave'] or [0, 0, 0])[2] == 'white' and isinstance((lc['log']['wave'] or [0, 0, 0])[1], str) and (lc['log']['ended'] or [0, 0, 0])[2] == 'broke' and lc['log']['learnSide'], f"{lc['log']}")
+    tp = lc['tips']; fires = {k: [len(x) for x in v] for k, v in tp['out'].items()}
+    rule('each tip fires at its cut-off from the book and is silent one short of it (D466): the cap, idle, food, upkeep, losses, raids, a rival\'s age, the reason most refused', fires == {'cap': [1, 0, 0, 0], 'idle': [1, 0, 0], 'food': [1, 0, 1], 'upkeep': [1, 0, 0], 'losses': [1, 0], 'raids': [1, 0], 'age': [1, 0, 1], 'refused': [1, 0]} and not tp['faults'], f"fired {fires}; faults {tp['faults']}")
+    rule('the food tip counts winter minutes and says the farm\'s winter share from the book; the card shows the first three tips and the log every one', 'winter' not in tp['out']['food'][0][0] and 'winter' in tp['out']['food'][2][0] and f"{tp['pct']}%" in tp['out']['food'][2][0] and 'since minute 1' in tp['out']['age'][2][0] and tp['all'][0] >= tp['most'] and tp['all'][1] == tp['most'], f"food: {tp['out']['food'][0]} / {tp['out']['food'][2]}; age behind: {tp['out']['age'][2]}; fired and shown: {tp['all']}")
+    rule('the log-card tests met no error', not lce, '; '.join(lce))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
