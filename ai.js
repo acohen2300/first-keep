@@ -64,6 +64,7 @@ const famineNear = (side, plan, eat) => runsOut(side, FOOD, plan[FOOD], plan[FOO
 // E527
 const peaceAll = ECON.peaceAll;
 const cap = (side) => Math.min(D.armyMax, per(side).armyCap + AT.armyAge * SIDES[side].age), aim = (side) => Math.ceil(cap(side) * (peaceAll(side) && ECON.time() < WV.fill ? DP.stand : 1)); // E2775
+const RP = A.ramp, ramping = (n, t) => n < RP.to && t < RP.until, owed = (n) => (Math.min(n, RP.turn) - Math.min(n, RP.from)) / RP.per + (n - Math.min(n, RP.turn)) * RP.late, levy = (ramp, threat, saving, army, n, early) => (ramp ? threat || army < owed(n) : !saving && n >= early); // E2788
 const trains = (code) => Object.keys(D.trains).find((c) => FK.trains(c).includes(FK.SH[code].replaces || code));
 function goalOf(side, P, saving) { const s = SIDES[side], n = inArmy(side), age = { what: 'age', cost: ECON.ageCost(side) }, skip = mind[side].skip || {}, off = (w) => of(skip[w]) > FK.K.t; if (saving) return age; // E1402
   for (const g of ECON.time() < WV.fill ? P.goals : ['army', ...P.goals.filter((x) => x !== 'army')]) { if (off(g)) continue; if (g === 'age' && age.cost && !s.aging) return age; // E1402
@@ -89,7 +90,7 @@ function* rebuilding(side) { const s = SIDES[side], vs = ECON.villagersOf(side);
   if (ECON.canPay(side, D.cost[tc])) { raise(side, tc, c.bx, c.by, ...RG.build); return; } yield;
   const lack = Y.filter((y) => of(D.cost[tc][y]) > s.store[y]); for (const y of lack) { yield; const f = vs.map((u) => ECON.bestFind(u, y)).find(Boolean); if (!f) continue; const d = FK.dropFor({ side, bx: f.bx, by: f.by }, y); if (!(d && dist(d, f) < AT.drop.near * D.tile) && camps[y] && !rising(side, camps[y])) raise(side, camps[y], f.bx, f.by, ...RG.drop); }
   yield; let i = 0; for (const u of vs) { if (!lack.length) break; if (ECON.jobOf(u) === 'build' || (ECON.jobOf(u) && lack.includes(ECON.jobOf(u)))) continue; const y = lack[i++ % lack.length], f = ECON.bestFind(u, y); if (f) ECON.gatherAt(u, f); } }
-function* thinking(side) { const s = SIDES[side], P = per(side), h = home(side), m = mind[side]; if (!h || !P) return; const R = s.store, vs = ECON.villagersOf(side), armyN = WAR.armyOf(side).length, t = FK.K.t, put = (code, at, [r0, r1]) => raise(side, code, at.bx, at.by, r0, r1), jobs = ECON.jobs(side), vil = born(h);
+function* thinking(side) { const s = SIDES[side], P = per(side), h = home(side), m = mind[side]; if (!h || !P) return; const R = s.store, vs = ECON.villagersOf(side), armyN = WAR.armyOf(side).length, t = FK.K.t, put = (code, at, [r0, r1]) => raise(side, code, at.bx, at.by, r0, r1), jobs = ECON.jobs(side), vil = born(h), ramp = ramping(vs.length, ECON.time());
   if (t - of(m.siteT) >= AT.site) { m.siteT = t; for (const b of blds(side)) if (!up(b) && !ECON.wallish(b) && !vs.some((u) => u.target === b)) ECON.autoBuilder(side, b); }
   yield; const due = {}; // E530
   if (!rising(side, HOUSE) && ECON.popOf(side) >= ECON.popCap(side) - D.ai.homeAhead && ECON.popCap(side) < D.popMax && !put(HOUSE, h, RG.home) && !ECON.canPay(side, D.cost[HOUSE])) ECON.addRes(due, D.cost[HOUSE]);
@@ -103,7 +104,7 @@ function* thinking(side) { const s = SIDES[side], P = per(side), h = home(side),
   yield; let threat = false; FK.unitsNear(h, AT.threat * D.tile, (u) => { threat = threat || (!!SIDES[u.side] && WAR.atWar(side, u.side) && ECON.soldier(u.code)); });
   const saving = !!cost && !threat && !(m.save && t < m.save.until), need = saving ? cost : {}; m.saving = saving;
   for (const y of Y) { rateFrom(side, y); yield; } const grow = ECON.popOf(side) < D.popMax && Math.max(...Y.map((y) => rateFrom(side, y))) * left() > ECON.sumCost(FK.stat(vil, side, 'cost')), eat = total(units().filter((u) => u.side === side), ECON.eats), draw = { [FOOD]: eat }; // E534
-  if (grow && vs.length < Math.min(P.vills, D.popMax - aim(side)) && (ECON.time() < WV.fill || vs.length < P.early || inArmy(side) >= aim(side)) && (!saving || R[FOOD] >= of(need[FOOD]) + AT.spare)) { /* E2778 */ if (lineOf(h) < AT.line) ECON.queue(h, vil); const each = ECON.addRes(ECON.addRes({}, FK.stat(vil, side, 'cost')), D.cost[HOUSE], 1 / Math.max(1, of(FK.stat(HOUSE, side, 'room')))); // E1404
+  if (grow && vs.length < Math.min(P.vills, D.popMax - aim(side)) && (ECON.time() < WV.fill || vs.length < P.early || inArmy(side) >= aim(side)) && (ramp || !saving || R[FOOD] >= of(need[FOOD]) + AT.spare)) { /* E2778 E2788 */ if (lineOf(h) < AT.line) ECON.queue(h, vil); const each = ECON.addRes(ECON.addRes({}, FK.stat(vil, side, 'cost')), D.cost[HOUSE], 1 / Math.max(1, of(FK.stat(HOUSE, side, 'room')))); // E1404
     for (const [y, c] of Object.entries(each)) draw[y] = of(draw[y]) + c / ECON.timeOf(side, vil); }
   yield; const scout = kindOf('Scout'); if (!saving && !mine(side, is(scout)) && t > AT.scout.at && R[FOOD] > AT.scout.food) train(side, scout);
   const [[BAR]] = P.build, lines = A.lines.flatMap((c) => ready(side, c)); // E535
@@ -190,5 +191,5 @@ FK.on('start', () => { rates.clear(); rings.clear(); // E683
 FK.on('tick', (dt) => { if (ECON.result()) return; if (FK.every(D.beats.slow)) leagueTick(); for (const side of D.players) { if (side === ME) continue; clock[side] += dt; if (clock[side] >= DF.react) { clock[side] -= DF.react; FK.task('think' + side, home(side) ? whileHome(side, thinking(side)) : ECON.fell(side) ? (function* () {})() : rebuilding(side)); } } }); // E2731
 FK.on('save', (X) => { X.ai = { clock, rings, claimT, helped, league, mind, hand }; }); // E668 E2674
 FK.on('load', ({ ai: M }) => { league = M.league; if (M.hand && M.hand.seed === FK.seed()) { hand = M.hand; naming(); } const keep = { clock, rings, claimT, helped, mind }; for (const k in keep) FK.refill(keep[k], M[k]); rates.clear(); level(); });
-return { think: (side) => FK.finish(thinking(side)), mind, spot, raise, wallPlan, gapOnRoad, chokeClaim, peaceAll, diplomacy, allyDuty, leagueTick, bestCounter, goalOf, needOf, runsOut, rateFrom, plotPays, decideWar, cap, aim, per, goal: (side) => (goalOf(side, per(side), false) || {}).what || null }; // E1401
+return { think: (side) => FK.finish(thinking(side)), mind, spot, raise, wallPlan, gapOnRoad, chokeClaim, peaceAll, diplomacy, allyDuty, leagueTick, bestCounter, goalOf, needOf, runsOut, rateFrom, plotPays, decideWar, cap, aim, per, ramping, owed, levy, goal: (side) => (goalOf(side, per(side), false) || {}).what || null }; // E1401
 })();
