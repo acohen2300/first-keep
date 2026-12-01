@@ -1,11 +1,7 @@
-# Build (Albert, Nov 30 20:21 to 20:28: "6,12,16,18,20 is what I would do"; "Effect as the third line"; "Grazing we decided didn't we?"; "Let's do grazing as well now", on the sheet sent to him at 19:20 and the grazing rule put to him at 20:23): v132, food. (1) Farms allowed by age are 6, 12, 16, 18, 20 (were 6, 8, 10, 12, 12); research still adds to each. (2) Grazing: a rider or an elephant standing still outside winter eats as a foot soldier, its animal feeding itself; walking, or in winter, it eats its full share. Not in it: the effect line on a research tile, ruled ("Effect as the third line") and tried: a tile is 61 by 46 px, a name of two words already takes two lines above the cost, and the effect was cut off, so it goes back to him with pictures before it is built; a pasture's fodder for winter (no source yet for how many mounts one feeds), pasture milk and meat, beer as a ration (the recipe to read first), shipping food (left as it is), carts. Play changes for every side: the kept match is kept again.
-03e05d4
-index.html
-menu.js
-econ.js
+# Build (Albert, Dec 1 2026 09:36: "Build", on the list put to him at 09:33 after the tests he asked for: "Why don't we force a villager build out first ... then let their personality take over" (07:47); "The rule should be to start producing villagers from the start" (08:11); soldiers "at a 2:1 villager to solider ratio on the ramp up to 45 starting after villager 15" (08:39); "test to 50 villagers. And increase the soldiers 3:1 after 45" (09:09); "I don't care when they attack" (09:17)): v133, the computers' ramp. Until a computer has 50 villagers or the match is 20 minutes old, villagers come first, ahead of saving for an age; after villager 15 it keeps one soldier for every two villagers, and from 45 three more for each villager; from villager 15 its first barracks comes before farms and camps; attacked, it trains soldiers whatever the count. Then its personality takes over as before. Not in it: any floor on jobs (tested four ways, dropped on his word: "let's forget the floor with numbers"), walls during the ramp (put to him twice, not answered, so left as they are), the winter farm judgment, snow, the effect line. Play changes for every computer: the kept match is kept again.
+2da578a3
+ai.js
 books/measure.js
-books/words.js
-books/screen.js
 books/comments.js
 books/citations.js
 tools/check.py
