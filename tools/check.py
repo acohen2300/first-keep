@@ -927,6 +927,14 @@ async def slow_start():
         for _ in range(15): await run.step(pg, 60)
         return await pg.evaluate("[fk.SIDES[1].age, fk.rest().filter((t) => t.side === 1 && ECON.wallish(t)).length, ECON.villagersOf(1).length]"), pg.errors[:2]
 
+async def food_rules():
+    """v132 (Nov 30, N596, N597): the farms a side may have by age, and grazing: a rider or an elephant standing still outside winter eats a foot soldier's share; walking, or in winter, its own."""
+    async with run.game(7, test=True) as pg:
+        await run.step(pg, 2)
+        return await pg.evaluate("""(() => { const h = fk.seatOf(0), [rider] = fk.kinds('Riders'), [foot] = fk.kinds('Foot'), [farm] = fk.bought('Soil'), el = Object.keys(fk.SH).find((c) => fk.SH[c].upkeep === 'D211.elephant'), mk = (c) => fk.spawn(c, 0, h.k, fk.rng), U = [mk(rider), mk(foot), mk(el)], per = () => U.map((u) => +((ECON.eats(u) * D.day) / D.upkeep).toFixed(3)), t0 = fk.K.t, last = D.seasons.farm.length - 1;
+          while (fk.season() === last) fk.K.t += D.season; const still = per(); for (const u of U) u.path = [h.k]; const walk = per(); for (const u of U) u.path = null; while (fk.season() !== last) fk.K.t += D.season; const winter = per(); fk.K.t = t0;
+          return { still, walk, winter, shares: [D.shares.mounted, D.shares.foot, D.shares.elephant], caps: Object.values(fk.stat(farm, 0, 'limit')), book: D.caps[farm] }; })()"""), pg.errors[:2]
+
 async def log_card():
     """v129 (Albert, Nov 29, N592), in a game that saves: the log's block on the pause card and the end card (the build and time, Share, every part at once); the share sheet, stubbed, gets one text file that is the whole log; parts copy in any order and light; the wider record is in the log; and each tip fires at its cut-off from the book and is silent one short of it."""
     out = {}
@@ -1139,6 +1147,9 @@ async def check_game():
     rule('the computers-try-to-win test met no error', not cwe, '; '.join(cwe))
     ss, sse = await slow_start()
     rule('a wall-building computer saves its stone for its age: on his map Red is in its third age by minute 15 with no more than 20 wall pieces (it was in its second, with 85)', ss[0] >= 3 and ss[1] <= 20 and not sse, f"age {ss[0]}, wall pieces {ss[1]}, villagers {ss[2]}; {'; '.join(sse)}")
+    fr, fre = await food_rules(); m_, f_, e_ = fr['shares']
+    rule('farms allowed by age are 6, 12, 16, 18, 20 before research (Albert, Nov 30, N596: "6,12,16,18,20 is what I would do")', fr['caps'] == [6, 12, 16, 18, 20] == fr['book'], f"allowed {fr['caps']}; the book {fr['book']}")
+    rule('grazing (N597): a rider and an elephant standing still outside winter eat a foot soldier\'s share; walking, or standing in winter, each eats its own; a foot soldier eats the same throughout', fr['still'] == [f_, f_, f_] and fr['walk'] == [m_, f_, e_] == fr['winter'] and not fre, f"still {fr['still']}, walking {fr['walk']}, in winter {fr['winter']}; shares {fr['shares']}; {'; '.join(fre)}")
     lc, lce = await log_card()
     rule('the pause card and the end card carry the log\'s block: the build and the match time, Share, and every part at once (Albert, Nov 29, N592: "it only shows one copy log button")', lc['plain']['cells'] == ['sharelog| dim', 'copylog|0', 'copylog|1', 'copylog|2'] and ' · ' in lc['plain']['lab'] and lc['plain']['tips'] and lc['end']['cells'][0].startswith('sharelog|') and len(lc['end']['cells']) >= 2, f"pause {lc['plain']}; end {lc['end']}")
     rule('Share hands the phone one text file named with the build, its text the whole log; parts copy in any order, read Copied and light, and the game stays paused', lc['share']['n'] == 1 and lc['share']['name'].startswith('First Keep ') and lc['share']['name'].endswith(' min.txt') and lc['share']['type'] == 'text/plain' and lc['share']['whole'] and lc['share']['joined'] and lc['share']['copied'] == [True, True] and lc['share']['paused'] and lc['after']['cells'] == ['sharelog|', 'copylog|0 lit', 'copylog|1', 'copylog|2 lit'], f"{lc['share']}; tiles {lc['after']['cells']}")
