@@ -11,7 +11,7 @@ for (const s of SIDES) Object.assign(s, fresh());
 let result = null, bell = 0, limit = D.bell, turned, harvest; // E214
 const all = FK.things, things = FK.rest, units = FK.units;
 const shaft = (t) => FK.has(t, 'Shaft') && !!FK.stat('', t.side, 'shaft'), yieldOf = (t) => (t.kind === 'bld' ? ((FK.has(t, 'Field') || FK.has(t, 'Make') || shaft(t)) && up(t) && !t.bare ? t.make || FK.SH[t.code].yield : null) : (KIND[t.kind] || {}).yield);
-const rateOf = (t, side) => { if (FK.has(t, 'Make')) return makeOf(t).rate * FK.stat(yieldOf(t), side, 'make') * scaleOf(t, side); const r = FK.stat(t.code || KIND[t.kind].code, side, 'rate') * scaleOf(t, side) * (FK.season() === D.seasons.farm.length - 1 ? 1 + FK.stat('', side, 'warm') : 1); /* E2743 */ return FK.has(t, 'Flock') ? r * t.sheep : FK.has(t, 'Soil') ? r * D.seasons.farm[FK.season()] * harvest.m * t.fert : r; }; // E291
+const rateOf = (t, side) => { if (FK.has(t, 'Make')) return makeOf(t).rate * FK.stat(yieldOf(t), side, 'make') * scaleOf(t, side); const r = FK.stat(t.code || KIND[t.kind].code, side, 'rate') * scaleOf(t, side) * (winter() ? 1 + FK.stat('', side, 'warm') : 1); /* E2743 */ return FK.has(t, 'Flock') ? r * t.sheep : FK.has(t, 'Soil') ? r * D.seasons.farm[FK.season()] * harvest.m * t.fert : r; }; // E291
 const alive = (t) => !t.gone && !t.bare && (t.kind === 'bld' || t.amount > 0), up = (t) => t.done >= 1; // E215
 const dist = FK.dist;
 const beside = (u, t) => (t.kind === 'bld' ? FK.atB(u, t) : !!u.spot && u.spot.c === t && dist(u, t) <= FK.ring(t).r + FK.SP);
@@ -202,7 +202,7 @@ function assign(side, y, n) { const rank = (v) => (v.att === 'mobile' ? -1 : foc
   return toJob(u, y); }
 function toJob(u, y) { const t = bestFind(u, y); if (!t) return false; u.focus = u.told = null; gatherAt(u, t); return true; } // E1237
 // E348
-const SAY = fromBook('words').say, marchEats = (u) => (u.job === 'march' && u.path && soldier(u.code) ? D.pace.marchDay : 1), eats = (u) => (FK.stat(u.code, u.side, 'eat') * D.upkeep * marchEats(u) * (1 + D.exposure.ration * FK.exposure(u.code, u.side))) / D.day, // E1032
+const SAY = fromBook('words').say, marchEats = (u) => (u.job === 'march' && u.path && soldier(u.code) ? D.pace.marchDay : 1), winter = () => FK.season() === D.seasons.farm.length - 1, grazes = (u) => D.graze.kinds.includes(FK.SH[u.code].upkeep) && !u.path && !winter(), eats = (u) => (FK.stat(u.code, u.side, 'eat') * (grazes(u) ? FK.ref(D.graze.as) / FK.ref(FK.SH[u.code].upkeep) : 1) * D.upkeep * marchEats(u) * (1 + D.exposure.ration * FK.exposure(u.code, u.side))) / D.day, // E1032 E2787
    hungerOf = (side) => (bell - ((SIDES[side] || {}).famine ?? bell) >= D.hunger.days * D.day ? D.hunger.work : 1);
 const reach = (b, t) => Math.abs(b.bx - t.bx) < D.fish.near && Math.abs(b.by - t.by) < D.fish.near, docked = (side, t) => !FK.has(t, 'Catch'), dockFor = (u, t) => FK.blds().filter((b) => b.side === u.side && FK.has(b, 'Shore') && up(b) && alive(b) && reach(b, t)).sort((a, b) => ~~a.wk - ~~b.wk || dist(a, t) - dist(b, t))[0]; // E1088
 const shoal = (b) => things().filter((t) => FK.has(t, 'Catch') && !t.shoal && reach(b, t)).reduce((n, t) => { t.shoal = true; return n + t.amount; }, D.fish.amt * D.fish.dock); // E2063
