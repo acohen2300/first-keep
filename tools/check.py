@@ -921,11 +921,22 @@ async def computers_win():
         return out, pg.errors[:2]
 
 async def slow_start():
-    """v128 (Nov 29, "Build"): on his map (seed 1792591865, Normal, no bell, his side idle) Red, a wall builder, used to lay 85 wall pieces by minute 15 while its age waited on stone; now it lays none while it saves for an age, and is in its third age by minute 15."""
+    """v128 (Nov 29, "Build"): on his map (seed 1792591865, Normal, no bell, his side idle) Red, a wall builder, laid 85 wall pieces by minute 15 while its age waited on stone, and was in its second age with about 20 villagers. v133 (Dec 1, the ramp, N598): the same match, sampled each minute: every computer's villagers and soldiers, and Red's walls and towers while its ramp runs."""
     async with run.game(1792591865, setup=('Normal',)) as pg:
-        await pg.evaluate("fk.pause(false); ECON.setBell(Infinity); 0")
-        for _ in range(15): await run.step(pg, 60)
-        return await pg.evaluate("[fk.SIDES[1].age, fk.rest().filter((t) => t.side === 1 && ECON.wallish(t)).length, ECON.villagersOf(1).length]"), pg.errors[:2]
+        await pg.evaluate("fk.pause(false); ECON.setBell(Infinity); 0"); rows = []
+        for _ in range(15):
+            await run.step(pg, 60)
+            rows.append(await pg.evaluate("(() => { return { t: ECON.time(), age: fk.SIDES[1].age, walls: fk.rest().filter((t) => t.side === 1 && ECON.wallish(t)).length, towers: fk.blds().filter((b) => b.side === 1 && b.code === D.ai.tower).length, v: [1, 2, 3].map((p) => ECON.villagersOf(p).length), s: [1, 2, 3].map((p) => fk.units().filter((u) => u.side === p && ECON.soldier(u.code)).length), ramp: D.ai.ramp }; })()"))
+        return rows, pg.errors[:2]
+
+async def ramp_rules():
+    """v133 (Dec 1, N598): the ramp's three small rules, tried on their own: when it runs, how many soldiers are owed, and when a computer trains one."""
+    async with run.game(7, test=True) as pg:
+        await run.step(pg, 2)
+        return await pg.evaluate("""(() => { const R = D.ai.ramp, mid = (R.turn - R.from) / R.per, E = 9;
+          return { R, owed: [0, R.from, R.from + R.per, R.turn, R.to].map(AI.owed), want: [0, 0, 1, mid, mid + (R.to - R.turn) * R.late],
+            runs: [AI.ramping(R.to - 1, 0), AI.ramping(R.to, 0), AI.ramping(R.to - 1, R.until - 1), AI.ramping(R.to - 1, R.until), AI.ramping(0, R.until)],
+            levy: { none: AI.levy(true, false, true, 0, R.from, E), owedWhileSaving: AI.levy(true, false, true, 0, R.from + R.per, E), met: AI.levy(true, false, false, 1, R.from + R.per, E), attacked: AI.levy(true, true, true, 99, 0, E), after: AI.levy(false, false, false, 0, E, E), afterSaving: AI.levy(false, false, true, 0, E, E), afterFew: AI.levy(false, false, false, 0, E - 1, E) } }; })()"""), pg.errors[:2]
 
 async def food_rules():
     """v132 (Nov 30, N596, N597): the farms a side may have by age, and grazing: a rider or an elephant standing still outside winter eats a foot soldier's share; walking, or in winter, its own."""
@@ -1146,7 +1157,13 @@ async def check_game():
     rule('a side whose army is gone counts as losing to a computer with soldiers, and not the other way round (rule 4: attacked until it falls, refused peace)', cw['lose'] and not cw['back'], f"losing {cw['lose']}, reverse {cw['back']}; armies before {cw['a']}, {cw['b']}")
     rule('the computers-try-to-win test met no error', not cwe, '; '.join(cwe))
     ss, sse = await slow_start()
-    rule('a wall-building computer saves its stone for its age: on his map Red is in its third age by minute 15 with no more than 20 wall pieces (it was in its second, with 85)', ss[0] >= 3 and ss[1] <= 20 and not sse, f"age {ss[0]}, wall pieces {ss[1]}, villagers {ss[2]}; {'; '.join(sse)}")
+    R_ = ss[-1]['ramp']; live = [r for r in ss if r['v'][0] < R_['to'] and r['t'] < R_['until']]; at10 = ss[9]
+    rule('a wall-building computer\'s walls do not hold back its age: on his map Red is in its third age by minute 15 (before v128 it was in its second, with 85 wall pieces, its age waiting on stone); it lays no wall and no tower while its ramp runs (v133, N598: with the ramp it has some 58 villagers there, not 20, and lays its walls after)', ss[-1]['age'] >= 3 and live and all(r['walls'] == 0 and r['towers'] == 0 for r in live) and not sse, f"age {ss[-1]['age']} at minute 15; while the ramp ran (minutes 1 to {len(live)}): walls {[r['walls'] for r in live]}, towers {[r['towers'] for r in live]}; walls at minute 15: {ss[-1]['walls']}; {'; '.join(sse)}")
+    rule('the ramp (Albert, Dec 1, N598): on his map every computer has its 50 villagers by minute 10 and soldiers by then (before it they had some 20 villagers at minute 15)', min(at10['v']) >= R_['to'] and min(at10['s']) >= 1, f"villagers by minute {[r['v'] for r in ss]}; soldiers at minute 10 {at10['s']}")
+    rr, rre = await ramp_rules(); lv = rr['levy']
+    rule('the ramp runs while a computer has fewer than its 50 villagers and the match is under 20 minutes old, and not after either', rr['runs'] == [True, False, True, False, False] and rr['R']['to'] == 50 and rr['R']['until'] == 1200 and not rre, f"{rr['runs']}; {rr['R']}; {'; '.join(rre)}")
+    rule('soldiers owed on the ramp: none to villager 15, one for every two villagers to 45, then three for each villager to 50 (Albert, Dec 1: "2:1 ... starting after villager 15", "3:1 after 45")', rr['owed'] == rr['want'] == [0, 0, 1, 15, 30], f"owed at 0, 15, 17, 45, 50 villagers: {rr['owed']}")
+    rule('on the ramp a computer trains a soldier when one is owed, even while it saves for an age, and at once when attacked; after the ramp its personality\'s rule stands (not while saving, not under its early count)', lv == {'none': False, 'owedWhileSaving': True, 'met': False, 'attacked': True, 'after': True, 'afterSaving': False, 'afterFew': False}, f"{lv}")
     fr, fre = await food_rules(); m_, f_, e_ = fr['shares']
     rule('farms allowed by age are 6, 12, 16, 18, 20 before research (Albert, Nov 30, N596: "6,12,16,18,20 is what I would do")', fr['caps'] == [6, 12, 16, 18, 20] == fr['book'], f"allowed {fr['caps']}; the book {fr['book']}")
     rule('grazing (N597): a rider and an elephant standing still outside winter eat a foot soldier\'s share; walking, or standing in winter, each eats its own; a foot soldier eats the same throughout', fr['still'] == [f_, f_, f_] and fr['walk'] == [m_, f_, e_] == fr['winter'] and not fre, f"still {fr['still']}, walking {fr['walk']}, in winter {fr['winter']}; shares {fr['shares']}; {'; '.join(fre)}")
