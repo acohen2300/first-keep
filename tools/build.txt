@@ -1,7 +1,6 @@
-# Build (Albert, Nov 29 21:52: "Ok tune it. Well do the next one next", on the six changes listed to him at 21:49 after his first v129 log, 44 minutes, was matched against the game's tips): v130, the tips retuned. (1) The food tip blames winter only when the store ran out in winter; otherwise it says how many villagers were on food, and how many farms stand of how many allowed. (2) The age tip names what the next age costs and what he lacks, since when. (3) The refused tip adds one reason up across buttons and never reports a full training line. (4) A new tip, the stockpile: one resource banked high while another he can gather sits near empty. (5) The log records his buildings by kind when they change. (6) A wild killer reads "wild", not -1, and the log's note on snow is put right. No change to play.
-0f071f9
+# Build (Albert, Nov 30 19:09: "Let's do it. Let's do the food rebuild and the small fixes", on the fixes listed to him at 17:55 and 19:02 after his 117 and 267-minute v129 logs): v131, the three wrong tips. (1) The people-cap tip is silent once his cap is within reach of the most a side may hold: homes cannot help there. (2) The raids tip gives all the villagers he lost to rivals and how many the worst rival took, not the total under one name. (3) The food tip names the soldiers that out-eat all his villagers. Not in it: the food rebuild (numbers not yet ruled; the sheet went to him at 19:20), Red joining an attack under way (cause not yet proven). No change to play.
+c159267
 menu.js
-books/measure.js
 books/words.js
 books/comments.js
 books/citations.js
