@@ -1,7 +1,11 @@
-# Build (Albert, Nov 30 19:09: "Let's do it. Let's do the food rebuild and the small fixes", on the fixes listed to him at 17:55 and 19:02 after his 117 and 267-minute v129 logs): v131, the three wrong tips. (1) The people-cap tip is silent once his cap is within reach of the most a side may hold: homes cannot help there. (2) The raids tip gives all the villagers he lost to rivals and how many the worst rival took, not the total under one name. (3) The food tip names the soldiers that out-eat all his villagers. Not in it: the food rebuild (numbers not yet ruled; the sheet went to him at 19:20), Red joining an attack under way (cause not yet proven). No change to play.
-c159267
+# Build (Albert, Nov 30 20:21 to 20:28: "6,12,16,18,20 is what I would do"; "Effect as the third line"; "Grazing we decided didn't we?"; "Let's do grazing as well now", on the sheet sent to him at 19:20 and the grazing rule put to him at 20:23): v132, food. (1) Farms allowed by age are 6, 12, 16, 18, 20 (were 6, 8, 10, 12, 12); research still adds to each. (2) Grazing: a rider or an elephant standing still outside winter eats as a foot soldier, its animal feeding itself; walking, or in winter, it eats its full share. Not in it: the effect line on a research tile, ruled ("Effect as the third line") and tried: a tile is 61 by 46 px, a name of two words already takes two lines above the cost, and the effect was cut off, so it goes back to him with pictures before it is built; a pasture's fodder for winter (no source yet for how many mounts one feeds), pasture milk and meat, beer as a ration (the recipe to read first), shipping food (left as it is), carts. Play changes for every side: the kept match is kept again.
+03e05d4
+index.html
 menu.js
+econ.js
+books/measure.js
 books/words.js
+books/screen.js
 books/comments.js
 books/citations.js
 tools/check.py
