@@ -29,7 +29,7 @@ const fresh = () => { SQ.plan = WD.squads.map(() => ({})); SQ.temper = WD.squads
 const mine = (u) => u.side === ME && u.bn != null, temperOf = (u) => (u.wall ? AR.temper.hold : mine(u) ? SQ.temper[u.bn] : AR.temper.guard), temper = (u) => D.tempers[temperOf(u)], intent = (u) => (mine(u) ? SQ.intent[u.bn] : AR.intent.engage);
 const SP = D.specialty, grit = (u) => (u.stand || u.heart === 'death' ? 0 : u.heart === 'focused' ? 1 / D.courage.focused : 1); // E2662
 const formOf = (u) => { const f = u.form && u.form !== 'line' && (u.form === 'loose' || knows(u.side, 'formations')) ? u.form : null; return f === 'specialty' ? SP.of[clsOf(u.code)] || 'line' : f || (mine(u) && knows(ME, 'formations') ? SHAPES[SQ.form[u.bn]] : 'line'); }; // E2663
-const onMarch = (u) => u.job === 'march', marching = (u) => onMarch(u) && !u.target && !!u.path;
+const onMarch = (u) => u.job === 'march', broken = (u) => u.job === 'rout' && u.routAt != null, /* E2792 */ marching = (u) => onMarch(u) && !u.target && !!u.path;
 const shapeOf = (u) => FM[u.wall ? DI.wall.shape : drillOn(u) ? u.drill.shape : marching(u) && u.form !== 'loose' && knows(u.side, 'formations') ? 'column' : formOf(u)];
 const kiteOf = (u) => !!stat(u).kite || (knows(u.side, 'engage') && (stat(u).tags || []).includes('ranged') && temperOf(u) !== AR.temper.press);
 const dialOf = (key, a) => { const [v, ...more] = a == null ? new Set(SQ[key]) : [SQ[key][a]]; return more.length ? null : v; };
@@ -149,7 +149,9 @@ function nerve(u, dt) { let m = u.mor; const full = MO.full * (1 - D.exposure.ne
   befall(u.ord, 'broke'); Object.assign(u, { job: 'rout', routAt: K.t, target: null, focus: null, path: null, broke: true }); if (u.side === ME && !(K.t - routSaid < MO.say)) { routSaid = K.t; FK.fire('event', 'rout', u, u.bn != null ? WD.squads[u.bn] : WD.all); } }
 let routSaid = -Infinity, homeT = 0, ordT = HU.beat; const sparks = [], tracers = [];
 // E970
-function flee(u) { if (K.t > u.routAt + FK.stat(u.code, u.side, 'rout')) { Object.assign(u, { job: 'idle', routAt: null, mor: MO.after, path: null }); const f = nearest(u, FK.stat(u.code, u.side, 'sight')); if (f) fight(u, f); else if (backOff(u)) u.sent = true; else if (u.goal != null && u.side === ME) Object.assign(u, { job: 'hold', goal: u.k }); else if (u.home) march(u, FK.tileAt(u.home.bx, u.home.by)); return; } // E395
+function steady(u) { Object.assign(u, { job: 'idle', routAt: null, mor: MO.after, path: null }); const f = nearest(u, FK.stat(u.code, u.side, 'sight')); if (f) fight(u, f); else if (backOff(u)) u.sent = true; else if (u.goal != null && u.side === ME) Object.assign(u, { job: 'hold', goal: u.k }); else if (u.home) march(u, FK.tileAt(u.home.bx, u.home.by)); } // E395
+const rally = (S) => S.filter(broken).forEach(steady); // E2792
+function flee(u) { if (K.t > u.routAt + FK.stat(u.code, u.side, 'rout')) return steady(u);
   if (u.path || !due(u.rp)) return; u.rp = D.repath; const f = nearest(u, MO.flee), h = home(u.side) || u, [dx, dy] = f ? dir(u.bx - f.bx, u.by - f.by) : dir(h.bx - u.bx, h.by - u.by);
   if (FK.go(u, FK.tileAt(u.bx + dx * MO.run * T, u.by + dy * MO.run * T))) u.then = 'rout'; }
 function unjam(u, dt) { if (u.job !== 'march' || !u.path || u.target || u.drill || u.goal == null) { u.jam = u.jams = 0; u.best = null; return; } const d = u.path.length - u.at, J = D.jam; // E2670 E2713
@@ -216,9 +218,9 @@ const FR = D.front, bandOn = (u0, t) => { const G = [t]; /* E2676 */ FK.unitsNea
 function frontOf(O) { const B = O.band; if (B.at === K.t) return B; const us = units().filter((v) => v.ord === O && alive(v)), F = B.foes.filter((v) => alive(v) && v.side === B.side && (B.town || !inTown(v))); Object.assign(B, { at: K.t, live: F, c: null }); if (!F.length || !us.length) return B; // E1562
   const c = centreOf(us), f = centreOf(F), [dx, dy] = dir(c.bx - f.bx, c.by - f.by), dt = K.t - B.t0, near = Math.min(...F.map((v) => gap(c, v))); if (dt >= FR.span) Object.assign(B, { come: ((f.bx - B.f.bx) * dx + (f.by - B.f.by) * dy) / T / dt > FR.come, f, t0: K.t }); return Object.assign(B, { c, near, front: F.filter((v) => gap(c, v) <= near + FR.deep) }); } // E1563
 function onFront(u, look) { const B = frontOf(u.ord), h = u.hitBy, F = B.c ? B.front : []; if (h && h.kind === 'unit' && K.t - u.hitT < D.scan && alive(h) && enemies(u, h) && edgeDist(u, h) <= Math.max(stat(u).rng, FL.melee)) return h; if (!look && F.includes(u.focus) && enemies(u, u.focus)) return u.focus; return F.reduce((a, v) => (enemies(u, v) && (!a || gap(u, v) < gap(u, a)) ? v : a), null); } // E1564
-function order(S, t, k, face) { const sol = S.filter(armed), vil = S.filter((u) => FK.has(u, 'Gather')), theirs = t && t.side !== ME; // E413
+function order(S, t, k, face) { const theirs = t && t.side !== ME, fled = theirs ? S.filter((u) => armed(u) && broken(u)) : [], sol = S.filter((u) => armed(u) && !fled.includes(u)), vil = S.filter((u) => FK.has(u, 'Gather')); // E413 E2792
   for (const u of S) { u.go = true; u.wall = false; u.broke = false; } // E946
-  if (theirs && SIDES[t.side] && !atWar(ME, t.side)) { say(WO.foeFirst); return null; }
+  if (theirs && SIDES[t.side] && !atWar(ME, t.side)) { say(WO.foeFirst); return null; } if (fled.length) say(WO.broken, { n: fled.length });
   if (theirs) for (const u of sol) { u.mute = false; if (u.stand && !canStrike(u, t, stat(u))) u.stand = false; } // E2747
   for (const v of vil) v.focus = v.told = null; // E1027
   if (theirs && t.kind === 'unit') { if (FK.has(t, 'Prey')) for (const v of vil) ECON.hunt(ME, t, v); }
@@ -425,5 +427,5 @@ function spring(b, v, kind, E) { const horse = FK.SH[v.code].mount ? 'horse' : '
 FK.on('save', (X) => { X.war = { waves, homeT, routSaid, ordT, ORD, MS, rel, SQ, raid }; }); // E667
 FK.on('load', ({ war: W }) => { ({ homeT, routSaid, ordT } = W); const keep = { waves, ORD, MS, rel, SQ, raid }; for (const k in keep) FK.refill(keep[k], W[k]); });
 const take = (t) => { for (const u of units()) if (u.target === t) u.target = null; FK.vanish(t); }; // E691
-return { defend, landK, ranged, hillReach, standards: STD, take, wild, meet, raids, loot, scout, roulette, guardsLeft, besideK, traps, shown, spring, guard, guardsOf, order, send, go, callHome, everyHome, reinforcePlan, reinforce, stand, onMarch, step, ambushAt, foesNear, status, free, freeWhy, sendable, centreOf, routeK, etaOf, mixOf, chance, homeAll, fallBack, ORD, MS, attack, recall, fight, march, hit, damage, die, armyOf, armyFree, power, power1, odds, waves, armed, troop, attacked, fronts, enemies, isFoe, groupOf, stance, treaty, atWar, friendly, hpMax, stat, vs, fromWhere, reachOf, fly, speedFor, dress, drillOn, rebattalion, plan, squad, lack, cycle, dialOf, temperOf, shapeOf, formOf, kiteOf, reform, grit, SQ, DIAL, SHAPES, bestFoe, canBeat, worth, formHome, wear, dmgOf, knows };
+return { defend, landK, ranged, hillReach, standards: STD, take, wild, meet, raids, loot, scout, roulette, guardsLeft, besideK, traps, shown, spring, guard, guardsOf, order, send, go, callHome, everyHome, reinforcePlan, reinforce, stand, onMarch, step, ambushAt, foesNear, status, free, freeWhy, sendable, centreOf, routeK, etaOf, mixOf, chance, homeAll, fallBack, ORD, MS, attack, recall, fight, march, hit, damage, die, armyOf, armyFree, power, power1, odds, waves, armed, troop, attacked, fronts, enemies, isFoe, groupOf, stance, treaty, atWar, friendly, hpMax, stat, vs, fromWhere, reachOf, fly, speedFor, dress, drillOn, rebattalion, plan, squad, lack, cycle, dialOf, temperOf, shapeOf, formOf, kiteOf, reform, grit, broken, rally, SQ, DIAL, SHAPES, bestFoe, canBeat, worth, formHome, wear, dmgOf, knows };
 })();
