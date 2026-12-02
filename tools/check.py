@@ -251,7 +251,7 @@ async def troops():
         words.append(await pg.evaluate(WORDS))
         for v in ('mwho|Foot|', 'mwho|Foot|', 'mwho|Riders|', 'mwho|new|', 'mwho|new|'): got.append(await pg.evaluate(TAP, v))
         new = [await pg.evaluate(TAP, 'mwho|Archers|'), await pg.evaluate(TAP, 'mhold||')]
-        new.append((await pg.evaluate(WORDS))[0]); await pg.evaluate(TAP, 'mwho|Archers|'); new.append(await pg.evaluate(TAP, 'mwho|new|'))
+        new.append((await pg.evaluate(WORDS))[0]); new.append(await pg.evaluate(TAP, 'mwho|new|'))
         new.append(await pg.evaluate("fk.picked().filter((u) => fk.SH[u.code].class === 'Archers').length"))
         return got, words, new
 
@@ -524,7 +524,7 @@ async def retreats():
     MOVED = "+Math.max(...MEN.map((u, i) => Math.hypot(u.bx - AT[i][0], u.by - AT[i][1]) / fk.D.tile)).toFixed(1)"
     async with run.game(SEED, test=True) as pg:
         await pg.evaluate(CALM); await run.step(pg, 40); await pg.evaluate(OUT); await run.step(pg, 60); was = await pg.evaluate("[...new Set(MEN.map((u) => u.job))].sort().join('+')")
-        for v in ('war||', 'mwho|Foot|', 'mhold||'): await pg.evaluate(TAP, v)
+        for v in ('war||', 'mwho|Foot|', 'mhold||', 'mwho|Foot|'): await pg.evaluate(TAP, v)  # Hold ends the pick (N599): the held foot are picked again
         a = await pg.evaluate(LOOK); await pg.evaluate(TAP, 'mord|retreat|'); b = await pg.evaluate(LOOK)
         await run.step(pg, 6); c = await pg.evaluate(LOOK); await pg.evaluate(TAP, 'mord|retreat|'); d = await pg.evaluate(LOOK)
         await run.step(pg, 20); moved = await pg.evaluate(MOVED); e = await pg.evaluate(LOOK)
@@ -718,7 +718,9 @@ async def modes():
     async with run.game(SEED, test=True) as pg:
         await pg.evaluate(CALM); await run.step(pg, 40)
         for v in ('war||', 'mwho|Foot|', 'mwho|Archers|', 'mwho|Riders|', 'mwho|Engines|'): await pg.evaluate(TAP, v)
-        a = await pg.evaluate(TAP, 'mord|attack|'); b = await pg.evaluate(TAP, 'mmode|heart|death|'); c = b; d = await pg.evaluate(TAP, 'mhold||'); e = await pg.evaluate(TAP, 'mpause||')
+        a = await pg.evaluate(TAP, 'mord|attack|'); b = await pg.evaluate(TAP, 'mmode|heart|death|'); c = b; await pg.evaluate(TAP, 'mhold||')
+        for v in ('mwho|Foot|', 'mwho|Archers|', 'mwho|Riders|', 'mwho|Engines|'): d = await pg.evaluate(TAP, v)  # Hold ends the pick (N599): the army is picked again to read its switches
+        e = await pg.evaluate(TAP, 'mpause||')
         for v in ('mhold||', 'mpause||'): await pg.evaluate(TAP, v)
         await pg.evaluate("MENU.act('mmode', 'form', 'specialty')")  # formations have no button until the formation page is placed (Nov 26): the switch is called straight
         await pg.evaluate(GO); await run.step(pg, 90)
@@ -879,7 +881,7 @@ async def rules_bugs():
         said = []
         for case in ('march', 'still'):
             said.append(await pg.evaluate("""((c) => { Z.tap('war||'); Z.tap('mwho|Foot|'); const F = Z.cls('Foot'); if (c === 'march') { const s = fk.seatOf(0), far = fk.tileAt(s.bx + 14 * D.tile, s.by + 4 * D.tile); for (const u of F) WAR.march(u, far); } Z.tap('mhold||'); const t = MENU.mail.map((m) => m.text).filter((t) => /hold/.test(t)); return [F.every((u) => u.job === 'hold'), t[0] || '']; })""" + f"('{case}')"))
-            await pg.evaluate("Z.tap('mhold||'); Z.tap('war||'); 0"); await run.step(pg, 1)
+            await pg.evaluate("Z.tap('mwho|Foot|'); Z.tap('mhold||'); Z.tap('war||'); 0"); await run.step(pg, 1)
         out['hold'] = said
         out['deer'] = await pg.evaluate("""(() => { fk.fog(false); const s = fk.seatOf(0), T = D.tile, k = fk.tileAt(s.bx + 10 * T, s.by + 10 * T); window.ZA = []; for (let i = 0; i < 4; i++) ZA.push(fk.spawn('UM2', 0, k, fk.rng)); for (const u of ZA) Object.assign(u, { path: null, goal: u.k, job: 'hold', target: null, focus: null, ord: null, stand: true }); window.ZD = fk.spawn('MW3', -1, fk.tileAt(s.bx + 14 * T, s.by + 10 * T), fk.rng); return ZD.hp; })()""")
         out['raid'] = await pg.evaluate("""(() => { const s = fk.seatOf(0); window.ZR = units.filter((u) => u.side < 0 && u.find && fk.stat(u.code, u.side, 'atk') > 0).slice(0, 3); for (const u of ZR) Object.assign(u, { camp: u.home, home: { bx: s.bx, by: s.by }, aggro: null, horde: true, backT: K.t + D.raids.secs }); return ZR.length; })()""")
@@ -906,10 +908,10 @@ async def two_cards():
         CARD = """((c, age) => { const S = MENU.S; let b = fk.rest().find((t) => t.side === 0 && t.code === c && t.done >= 1); if (!b) { const h = fk.seatOf(0); for (let d = 6; !b && d < 30; d++) for (const [x, y] of [[d, 0], [-d, 0], [0, d], [0, -d]]) if (!b) b = ECON.site(0, c, h.i + x, h.j + y); } b.done = 1; const a0 = fk.SIDES[0].age; fk.SIDES[0].age = age; Object.assign(S, { subject: b, cof: null, tab: null, war: false, ghost: null }); fk.select(null); MENU.render(true);
           const tabs = [...document.querySelectorAll('.row2 .gw button')].map((x) => x.textContent.trim()), cells = [...document.querySelectorAll('.mt .cell')].map((x) => [(x.dataset.v || '').split('|')[0], x.classList.contains('hl')]); fk.SIDES[0].age = a0; S.subject = null; return { tabs, cells }; })"""
         out['bar'] = await J(CARD + "('BM1', 0)"); out['stable'] = await J(CARD + "('BM3', 3)")
-        out['war'] = await J("""(() => { Z.tap('war||'); Z.tap('mwho|Foot|'); const F = Z.cls('Foot'); window.ZF = F; const forms = []; for (let i = 0; i < 4; i++) { Z.tap('mform||'); forms.push(F[0].form); } const pad = () => [...document.querySelectorAll('.mt.W .quad .cell')].map((b) => b.dataset.v.split('|').slice(0, 2).join('|')); MENU.render(true); const off = pad(); Z.tap('mhold||'); MENU.render(true); const on = pad(); const why = MENU.VERBS.mstep.whyNot(); Z.tap('mhold||'); return { forms, off, on, why }; })()""")
+        out['war'] = await J("""(() => { Z.tap('war||'); Z.tap('mwho|Foot|'); const F = Z.cls('Foot'); window.ZF = F; const forms = []; for (let i = 0; i < 4; i++) { Z.tap('mform||'); forms.push(F[0].form); } const pad = () => [...document.querySelectorAll('.mt.W .quad .cell')].map((b) => b.dataset.v.split('|').slice(0, 2).join('|')); MENU.render(true); const off = pad(); Z.tap('mhold||'); Z.tap('mwho|Foot|'); MENU.render(true); const on = pad(); const why = MENU.VERBS.mstep.whyNot(); Z.tap('mhold||'); return { forms, off, on, why }; })()""")
         await J("(() => { Z.tap('mform||'); while (ZF[0].form !== 'line') Z.tap('mform||'); const c = ZF.reduce((a, u) => [a[0] + u.bx / ZF.length, a[1] + u.by / ZF.length], [0, 0]); WAR.order(ZF, null, fk.tileAt(c[0] + 8 * D.tile, c[1] + 6 * D.tile)); return 0; })()")
         await run.step(pg, 40)
-        out['steps'] = await J("""(() => { Z.tap('mhold||'); const f = ZF[0].fwd, G = () => { const g = ZF.map((u) => fk.tileMid(u.goal)); return [g.reduce((a, p) => a + p[0] / g.length, 0), g.reduce((a, p) => a + p[1] / g.length, 0)]; }, along = (a, b) => ((b[0] - a[0]) * f[0] + (b[1] - a[1]) * f[1]) / D.tile, g0 = G(); Z.tap('mstep|advance|'); Z.tap('mstep|advance|'); const g2 = G(); Z.tap('mstep|fall|'); const g3 = G(); return [Math.round(along(g0, g2) * 10) / 10, Math.round(along(g2, g3) * 10) / 10, ZF.every((u) => u.stand), ZF.every((u) => Math.abs(u.fx * f[0] + u.fy * f[1]) > 0.9 || u.fx == null)]; })()""")
+        out['steps'] = await J("""(() => { Z.tap('mhold||'); Z.tap('mwho|Foot|'); const f = ZF[0].fwd, G = () => { const g = ZF.map((u) => fk.tileMid(u.goal)); return [g.reduce((a, p) => a + p[0] / g.length, 0), g.reduce((a, p) => a + p[1] / g.length, 0)]; }, along = (a, b) => ((b[0] - a[0]) * f[0] + (b[1] - a[1]) * f[1]) / D.tile, g0 = G(); Z.tap('mstep|advance|'); Z.tap('mstep|advance|'); const g2 = G(); Z.tap('mstep|fall|'); const g3 = G(); return [Math.round(along(g0, g2) * 10) / 10, Math.round(along(g2, g3) * 10) / 10, ZF.every((u) => u.stand), ZF.every((u) => Math.abs(u.fx * f[0] + u.fy * f[1]) > 0.9 || u.fx == null)]; })()""")
         return out, pg.errors[:2]
 
 async def computers_win():
@@ -945,6 +947,50 @@ async def food_rules():
         return await pg.evaluate("""(() => { const h = fk.seatOf(0), [rider] = fk.kinds('Riders'), [foot] = fk.kinds('Foot'), [farm] = fk.bought('Soil'), el = Object.keys(fk.SH).find((c) => fk.SH[c].upkeep === 'D211.elephant'), mk = (c) => fk.spawn(c, 0, h.k, fk.rng), U = [mk(rider), mk(foot), mk(el)], per = () => U.map((u) => +((ECON.eats(u) * D.day) / D.upkeep).toFixed(3)), t0 = fk.K.t, last = D.seasons.farm.length - 1;
           while (fk.season() === last) fk.K.t += D.season; const still = per(); for (const u of U) u.path = [h.k]; const walk = per(); for (const u of U) u.path = null; while (fk.season() !== last) fk.K.t += D.season; const winter = per(); fk.K.t = t0;
           return { still, walk, winter, shares: [D.shares.mounted, D.shares.foot, D.shares.elephant], caps: Object.values(fk.stat(farm, 0, 'limit')), book: D.caps[farm] }; })()"""), pg.errors[:2]
+
+ARMY134 = """(() => { fk.pause(false); ECON.setBell(Infinity); for (const p of D.players.slice(1)) { AI.per(p).bold = D.ai.turn.never; AI.per(p).waveMin = Infinity; } const h = fk.seatOf(0), T = D.tile;
+  window.Y = { at: (dx, dy) => fk.tileAt(h.bx + dx * T, h.by + dy * T), mk: (c, side, dx, dy, n) => Array.from({ length: n }, (_, i) => fk.spawn(c, side, Y.at(dx + (i % 5) * 0.7, dy + Math.floor(i / 5) * 0.7), fk.rng)), live: (U) => U.filter((u) => !u.gone && u.hp > 0),
+    ground: (dx, dy) => { const k = Y.at(dx, dy), [bx, by] = fk.tileMid(k), [vx, vy] = fk.toView(bx, by, fk.H[k]); fk.cam.x = vx; fk.cam.y = vy; MENU.render(true); fk.tap(...fk.toScreen(vx, vy)); MENU.render(true); return [bx, by]; },
+    far: (U, g) => +(U.reduce((s, u) => s + Math.hypot(u.bx - g[0], u.by - g[1]), 0) / U.length / T).toFixed(1), come: (F, U) => { const L = Y.live(U); for (const f of Y.live(F)) if (L.length && !(f.target && L.includes(f.target))) { WAR.fight(f, L.reduce((a, b) => (fk.dist(a, f) < fk.dist(b, f) ? a : b)), true); f.path = null; } },
+    said: (re) => MENU.mail.map((m) => m.text).find((t) => re.test(t)) || '', tile: (v) => { MENU.render(true); const b = [...document.querySelectorAll('[data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith(v)); return b ? [b.classList.contains('dim'), b.classList.contains('lit')] : null; },
+    put: (code) => { const N = fk.N, k0 = fk.tileAt(h.bx, h.by), i0 = k0 % N, j0 = Math.floor(k0 / N); for (let r = 5; r < 30; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[i0 + d, j0 - r], [i0 + d, j0 + r], [i0 - r, j0 + d], [i0 + r, j0 + d]]) if (ECON.canPlace(code, i, j)) { const t = ECON.site(0, code, i, j); t.done = 1; return t; } return null; } }; return 1; })()"""
+
+async def army_fixes():
+    """v134 (Albert, Dec 2, N599), on the map of his 306-minute match (seed 412062127, Normal, the open ground north of his town), by the War card's own buttons with heavy cavalry (his knights' kind): To the death on a march, off again with nobody picked, and with nobody ever ordered; ten held against ten swordsmen who keep coming for 45 s; six broken (their nerve set to nothing while they fight, so the game itself breaks them) sent at a foe, then To the death, then sent again; a quarry, a farm and a tree farm as they are laid."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL)
+        out['never'] = await J("(() => { window.MY = Y.mk('UM3', 0, 6, -12, 10); Z.tap('war||'); return Y.tile('mmode|heart'); })()")
+        await J("(() => { Z.tap('mwho|Riders|'); window.GOAL = Y.ground(6, -30); return 0; })()"); await run.step(pg, 3)
+        out['on'] = await J("(() => { const d0 = Y.far(MY, GOAL); Z.tap('mwho|Riders|'); Z.tap('mmode|heart|death|'); return [MY.filter((u) => u.heart === 'death').length, Y.said(/fight to the death/), fk.picked().length, d0]; })()")
+        await run.step(pg, 20); out['far'] = await J("Y.far(MY, GOAL)")
+        out['off'] = await J("(() => { Z.tap('mwho|Riders|'); const p = fk.picked().length, lit = Y.tile('mmode|heart'); Z.tap('mmode|heart|death|'); return [p, lit, MY.filter((u) => u.heart === 'death').length, Y.said(/To the death is off/)]; })()")
+        out['plots'] = await J("(() => { SIDES[0].age = D.caps[fk.bought('Field').find((c) => D.plot.endless.includes(c))].findIndex((n) => n > 0); const q = Y.put(fk.bought('Field').find((c) => D.plot.endless.includes(c))), f = Y.put(fk.bought('Soil')[0]); return [q.max ?? null, q.amount ?? null, ECON.replantWhy(0, q) === ECON.replantWhy(0, fk.seatOf(0)), f.max > 0 && f.amount === f.max]; })()")
+        e1 = pg.errors[:2]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL)
+        held = await J("(() => { window.MY = Y.mk('UM3', 0, 6, -12, 10); window.FOE = Y.mk(fk.kinds('Foot')[0], 3, 6, -26, 10); Z.tap('war||'); Z.tap('mwho|Riders|'); const p = fk.picked().length; Z.tap('mhold||'); return [p, fk.picked().length, MY.filter((u) => u.stand).length]; })()")
+        for _ in range(45): await run.step(pg, 1); await J("Y.come(FOE, MY)")
+        out['held'] = held + await J("(() => { const hp = (U) => Math.round(100 * U.reduce((s, u) => s + Math.max(0, u.hp), 0) / U.reduce((s, u) => s + u.hpMax, 0)); return [Y.live(MY).length, hp(FOE)]; })()")
+        e2 = pg.errors[:2]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL)
+        await J("(() => { window.MY = Y.mk('UM3', 0, 6, -12, 6); window.FOE = Y.mk(fk.kinds('Foot')[0], 3, 6, -19, 12); Z.tap('war||'); Z.tap('mwho|Riders|'); Z.mt(FOE[0]); return 0; })()"); await run.step(pg, 1)
+        await J("(() => { for (const u of MY) u.mor = 0; return 0; })()"); await run.step(pg, 1)
+        out['broken'] = await J("(() => { const b = Y.live(MY).filter(WAR.broken).length; Z.tap('mwho|Riders|'); const p = fk.picked().length; Z.mt(Y.live(FOE)[0]); return [Y.live(MY).length, b, p, fk.picked().length, Y.live(MY).filter((u) => u.target).length, Y.said(/have broken/)]; })()")
+        out['rally'] = await J("(() => { Z.tap('mmode|heart|death|'); const b = Y.live(MY).filter(WAR.broken).length; Z.mt(Y.live(FOE)[0]); return [b, fk.picked().length, Y.live(MY).filter((u) => u.target).length]; })()")
+        await run.step(pg, 3); out['stay'] = await J("Y.live(MY).filter(WAR.broken).length")
+        return out, e1 + e2 + pg.errors[:2]
+
+async def fx_tiles():
+    """v134 (Albert, Dec 1 and Dec 2, N599): the research tile's third line on the Town Center's card and on a Mill's Learn page, before and after a farm is laid; each line's words, whether it is the red no-such-thing-yet line, and whether it is wider than its tile."""
+    READ = "(() => [...document.querySelectorAll('#ui .cell')].filter((c) => c.querySelector('.fx')).map((c) => { const f = c.querySelector('.fx'); return [f.textContent, f.classList.contains('no'), f.getBoundingClientRect().width <= c.getBoundingClientRect().width && c.scrollHeight <= c.clientHeight + 1]; }))()"
+    async with run.game(7, test=True) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2)
+        tc = await J("(() => { MENU.S.subject = fk.seatOf(0); MENU.render(true); return 0; })()") or await J(READ)
+        await J("(() => { const [farm] = fk.bought('Soil'), mill = Object.keys(fromBook('screen').fromCard).find((c) => fromBook('screen').fromCard[c].includes(farm)); window.FARM = farm; MENU.S.subject = Y.put(mill); MENU.render(true); const L = [...document.querySelectorAll('#ui [data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith('ctab|Learn')); if (L) L.click(); MENU.render(true); return 0; })()")
+        bare = await J(READ); await J("(() => { Y.put(FARM); MENU.render(true); return 0; })()")
+        return {'tc': tc, 'bare': bare, 'farm': await J(READ)}, pg.errors[:2]
 
 async def log_card():
     """v129 (Albert, Nov 29, N592), in a game that saves: the log's block on the pause card and the end card (the build and time, Share, every part at once); the share sheet, stubbed, gets one text file that is the whole log; parts copy in any order and light; the wider record is in the log; and each tip fires at its cut-off from the book and is silent one short of it."""
@@ -1070,7 +1116,7 @@ async def check_game():
     tr, tw, tn = await troops()
     rule('troop boxes (Albert, Nov 26): War opens with nobody picked; a type picks its own, minus trims one and the trim survives adding a type; a lit box tapped again puts its soldiers down, the last one out leaves nobody; New picks every soldier never ordered and a second tap lets them go', tr == [0, 4, 3, 13, 3, 0, 24, 0], f'picked after each tap (War, Cav, minus, Foot, Foot, Cav, New, New): {tr}')
     rule('the troop boxes say how many each would pick, and picked/there on a trimmed type', tw[0] == ['New 24', 'Foot 10', 'Archers 8', 'Cavalry 4', 'Siege 2'] and tw[1][3] == 'Cavalry 3/4', f'as War opens: {tw[0]}; after the trim: {tw[1]}')
-    rule('New is the soldiers never given an order: eight archers put on Hold leave it, and New then picks the other sixteen', tn == [8, 8, 'New 16', 16, 0], f'archers picked, still picked after Hold, the New box, picked by New, archers among them: {tn}')
+    rule('New is the soldiers never given an order: eight archers put on Hold leave it, Hold ends the pick like every other order (Albert, Dec 2, N599), and New then picks the other sixteen', tn == [8, 0, 'New 16', 16, 0], f'archers picked, picked after Hold, the New box, picked by New, archers among them: {tn}')
     W7 = ['Attack', 'Move', 'Hold', 'FormationLine', 'To Death', 'Defend', 'Stop', 'Retreat']  # Form in the gap beside Hold (Albert, Nov 28, N591)
     mr, ma = await missions()
     rule('the War card reads Attack, Move, Hold, Form (showing Line), then the pad To Death, Defend, Stop, Retreat; nothing is lit as it opens, and with nobody picked every box is dim but Attack and Move, which can be armed first (Albert, Nov 26; Nov 27, N585)', mr == W7[:2] + [w + '~' for w in W7[2:]], f'row: {mr}')
@@ -1167,6 +1213,16 @@ async def check_game():
     fr, fre = await food_rules(); m_, f_, e_ = fr['shares']
     rule('farms allowed by age are 6, 12, 16, 18, 20 before research (Albert, Nov 30, N596: "6,12,16,18,20 is what I would do")', fr['caps'] == [6, 12, 16, 18, 20] == fr['book'], f"allowed {fr['caps']}; the book {fr['book']}")
     rule('grazing (N597): a rider and an elephant standing still outside winter eat a foot soldier\'s share; walking, or standing in winter, each eats its own; a foot soldier eats the same throughout', fr['still'] == [f_, f_, f_] and fr['walk'] == [m_, f_, e_] == fr['winter'] and not fre, f"still {fr['still']}, walking {fr['walk']}, in winter {fr['winter']}; shares {fr['shares']}; {'; '.join(fre)}")
+    af, afe = await army_fixes()
+    rule('To the death sets courage and nothing else (Albert, Dec 2, N599): ten cavalry switched to it three seconds into an 18-tile move still arrive (before v134 the switch stopped them where they stood, 17 tiles short), and it says so and keeps the pick', af['on'][0] == 10 and 'fight to the death' in af['on'][1] and af['on'][2] == 10 and af['on'][3] > 10 and af['far'] < 4 and not afe, f"on for {af['on'][0]}, said '{af['on'][1]}', picked {af['on'][2]}, {af['on'][3]} tiles from the place at the tap and {af['far']} twenty seconds on; errors {afe}")
+    rule('To the death with nobody picked sets the soldiers last ordered, lit for them, and a second tap turns it off and says so; with nobody ever ordered the switch is dim (N599)', af['never'] == [True, False] and af['off'][0] == 0 and af['off'][1] == [False, True] and af['off'][2] == 0 and 'is off for 10' in af['off'][3], f"never ordered [dim, lit] {af['never']}; later picked {af['off'][0]}, the tile [dim, lit] {af['off'][1]}, on To the death after the tap {af['off'][2]}, said '{af['off'][3]}'")
+    rule('a held soldier strikes what strikes him (N599): ten held cavalry against ten swordsmen who keep coming keep at least six alive after 45 s and bring the swordsmen under 60% of their health (before v134: wiped out twice in three runs, the swordsmen at 90%); Hold ends the pick', af['held'][:3] == [10, 0, 10] and af['held'][3] >= 6 and af['held'][4] < 60, f"picked {af['held'][0]}, picked after Hold {af['held'][1]}, on Hold {af['held'][2]}; alive {af['held'][3]}, the swordsmen at {af['held'][4]}%")
+    ab = af['broken']
+    rule('an attack order leaves broken soldiers running, says how many and keeps the pick when all of them have broken; To the death turns them round at once and the next attack order goes out (N599)', ab[0] > 0 and ab[1] == ab[0] == ab[2] == ab[3] and ab[4] == 0 and f'{ab[0]} have broken' in ab[5] and af['rally'][0] == 0 and af['rally'][1] == 0 and af['rally'][2] > 0 and af['stay'] == 0, f"alive {ab[0]}, broken {ab[1]}, picked {ab[2]}, picked after the order {ab[3]}, with a target {ab[4]}, said '{ab[5]}'; after To the death: broken {af['rally'][0]}, picked after the next order {af['rally'][1]}, with a target {af['rally'][2]}, broken three seconds on {af['stay']}")
+    rule('a quarry holds no stock and has nothing to replant, as its own note says; a farm is laid with its full stock (N599)', af['plots'] == [None, None, True, True], f"quarry stock at most, now, says the same as a building with no plot, farm full: {af['plots']}")
+    fx, fxe = await fx_tiles()
+    rule('a research tile says what it does in a third line that fits the tile: amount first, then what it reaches or the effect\'s word (Albert, Dec 1: "+10% farming or similar")', len(fx['tc']) > 0 and all(ok and not no for _, no, ok in fx['tc']) and any(t.startswith('−') and t.endswith('research') for t, _, _ in fx['tc']) and not fxe, f"the Town Center: {fx['tc']}; errors {fxe}")
+    rule('a research that reaches only what he has none of says so in red and names it; with a farm laid the same tiles say what they do (Albert, Dec 2: "I do t know what\'s farm or lot")', sum(no for _, no, _ in fx['bare']) >= 2 and all(t == 'no farm yet' for t, no, _ in fx['bare'] if no) and not any(no for _, no, _ in fx['farm']) and any(t.endswith('% farm') for t, _, _ in fx['farm']) and all(ok for _, _, ok in fx['bare'] + fx['farm']), f"the Mill with no farm: {fx['bare']}; with one: {fx['farm']}")
     lc, lce = await log_card()
     rule('the pause card and the end card carry the log\'s block: the build and the match time, Share, and every part at once (Albert, Nov 29, N592: "it only shows one copy log button")', lc['plain']['cells'] == ['sharelog| dim', 'copylog|0', 'copylog|1', 'copylog|2'] and ' · ' in lc['plain']['lab'] and lc['plain']['tips'] and lc['end']['cells'][0].startswith('sharelog|') and len(lc['end']['cells']) >= 2, f"pause {lc['plain']}; end {lc['end']}")
     rule('Share hands the phone one text file named with the build, its text the whole log; parts copy in any order, read Copied and light, and the game stays paused', lc['share']['n'] == 1 and lc['share']['name'].startswith('First Keep ') and lc['share']['name'].endswith(' min.txt') and lc['share']['type'] == 'text/plain' and lc['share']['whole'] and lc['share']['joined'] and lc['share']['copied'] == [True, True] and lc['share']['paused'] and lc['after']['cells'] == ['sharelog|', 'copylog|0 lit', 'copylog|1', 'copylog|2 lit'], f"{lc['share']}; tiles {lc['after']['cells']}")
