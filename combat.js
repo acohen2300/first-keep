@@ -175,8 +175,8 @@ function brain(u, dt, look) { // E396
     if (c && c.kind === 'bld' && u.broke) c = null; // E1279
     if (c && c.kind === 'unit' && ranged(u) && shapeOf(u) === FM.crescent) { let m = null; FK.unitsNear(u, AR.group * T, (v) => { if (!m && v !== u && v.side === u.side && v.form === u.form && v.target && v.target !== c && v.target.kind === 'unit' && alive(v.target) && enemies(u, v.target) && d(v.target) <= s.rng) m = v.target; }); if (m) c = m; } // E2729
     t = c || (t && t.kind === 'bld' ? t : null); }
-  if (t && !u.focus && ((u.stand || (temperOf(u) === AR.temper.hold && u.side === ME && u.job !== 'march' && u.was == null)) || drillOn(u) || u.fb > K.t) && d(t) > s.rng) t = null;
-  if (!t && u.stand && !u.focus) t = nearest(u, s.rng, u, (v) => !tame(u, v)); // E2669
+  if (t && !u.focus && ((u.stand || (temperOf(u) === AR.temper.hold && u.side === ME && u.job !== 'march' && u.was == null)) || drillOn(u) || u.fb > K.t) && !canStrike(u, t, s)) t = null;
+  if (!t && u.stand && !u.focus) t = nearest(u, s.rng + D.near.slack, u, (v) => !tame(u, v)); // E2669 E2789
   if (u.sent && !u.focus && (onMarch(u) || u.was != null)) t = struck(u) ? t || u.hitBy : null; // E1092 E2701
   if (u.mute) t = u.focus = null; // E2747
   if (t && t.kind === 'unit' && !ranged(u) && ranged(t) && !u.chg && u.rush !== t && d(t) > s.rng && d(t) <= stat(t).rng) { u.rush = t; u.chg = K.t + CH.secs; } // E2702
@@ -197,6 +197,7 @@ function fly(v, h) { const k = M.drag / M.kg, P = []; let x = 0, y = h, vx = v *
 function speedFor(d, h) { let lo = 0, hi = D.g; while (fly(hi, h).land < d) hi *= 2; for (let i = FLY.tries; i--; ) { const v = half(lo + hi); if (fly(v, h).land < d) lo = v; else hi = v; } return half(lo + hi); }
 const hillReach = (rng, h, dh) => { const key = [rng, h, Math.round(dh)].join(); if (!reachs.has(key)) reachs.set(key, fly(speedFor(rng * mpt, 0), h + Math.max(0, Math.round(dh))).land / mpt); return reachs.get(key); }; // E983
 const tileOf = (a) => a.k ?? FK.tileAt(a.bx, a.by), dropTo = (a, b) => (FK.H[tileOf(a)] - (b ? FK.H[tileOf(b)] : 0)) / D.upm, reachOf = (t, u = null) => { const w = D.tower[t.code]; return hillReach(w.bow, w.h * mpt, u ? dropTo(t, u) : Math.max(0, dropTo(t))) + FK.stat(t.code, t.side, 'rng'); };
+const canStrike = (u, t, s) => edgeDist(u, t) <= (ranged(u) ? hillReach(s.rng, 0, dropTo(u, t)) : s.rng) + D.near.slack; // E2789
 function shot(a, t, h) { const k = FK.SH[a.code].shot; if (k) tracers.push({ k, lv: +(FK.stat(a.code, a.side, 'fire') >= 1), x: a.bx, y: a.by, u: dir(t.bx - a.bx, t.by - a.by), P: fly(speedFor(gap(a, t) * mpt, h), h), t0: K.t }); }
 // E409
 const say = (w, o = {}) => FK.fire('say', w.replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '')), mid = (k) => { const [bx, by] = FK.tileMid(k); return { bx, by }; }, kOf = (p) => FK.tileAt(p.bx, p.by), far = FK.dist;
@@ -218,7 +219,7 @@ function onFront(u, look) { const B = frontOf(u.ord), h = u.hitBy, F = B.c ? B.f
 function order(S, t, k, face) { const sol = S.filter(armed), vil = S.filter((u) => FK.has(u, 'Gather')), theirs = t && t.side !== ME; // E413
   for (const u of S) { u.go = true; u.wall = false; u.broke = false; } // E946
   if (theirs && SIDES[t.side] && !atWar(ME, t.side)) { say(WO.foeFirst); return null; }
-  if (theirs) for (const u of sol) { u.mute = false; if (u.stand && edgeDist(u, t) > stat(u).rng) u.stand = false; } // E2747
+  if (theirs) for (const u of sol) { u.mute = false; if (u.stand && !canStrike(u, t, stat(u))) u.stand = false; } // E2747
   for (const v of vil) v.focus = v.told = null; // E1027
   if (theirs && t.kind === 'unit') { if (FK.has(t, 'Prey')) for (const v of vil) ECON.hunt(ME, t, v); }
   else if (t && t.kind === 'bld') { for (const v of vil) if (!up(t) || t.hp < t.hpMax - D.repair.within) ECON.buildAt(v, t); else if (ECON.startWork(v, t)) { if (v.att === 'focus') v.focus = v.target; } else walkTo(v, t); } // E1053
@@ -311,7 +312,7 @@ FK.on('tick', (dt) => {
     else if (!armed(u)) { if (u.job !== 'fight') { const w = prey.get(u); if (w && alive(w)) fight(u, w); else continue; } }
     else if (brain(u, dt, look)) continue;
     if (u.job !== 'fight') continue; const t = u.target; if (u.path && armed(u)) u.then = 'fight'; if (!t || !alive(t)) { u.target = null; u.path = null; if (u.was != null && armed(u)) march(u, u.was); else u.job = 'idle'; continue; }
-    if (edgeDist(u, t) <= (ranged(u) ? hillReach(s.rng, 0, dropTo(u, t)) : s.rng) + D.near.slack) { if (u.kT > K.t - D.kite.hold && u.path) continue; u.path = null; [u.fx, u.fy] = dir(t.bx - u.bx, t.by - u.by); u.face = Math.sign(u.fx) || u.face; // E398
+    if (canStrike(u, t, s)) { if (u.kT > K.t - D.kite.hold && u.path) continue; u.path = null; [u.fx, u.fy] = dir(t.bx - u.bx, t.by - u.by); u.face = Math.sign(u.fx) || u.face; // E398
       const f = look && !due(u.cd) && kiteOf(u) && nearest(u, D.kite.near, u, (v) => !ranged(v)); if (f) { const [dx, dy] = dir(u.bx - f.bx, u.by - f.by), x = u.bx + dx * D.kite.back * T, y = u.by + dy * D.kite.back * T, n = Math.ceil(D.kite.back); if (Array.from({ length: n }, (_, s) => FK.tileAt(u.bx + ((x - u.bx) * (s + 1)) / n, u.by + ((y - u.by) * (s + 1)) / n)).every((k) => FK.walkable(k, u))) { Object.assign(u, { path: [[x, y]], at: 0, then: 'fight', kT: K.t }); continue; } } // E1541
       if (due(u.cd)) { hit(u, t); trample(u, t); u.cd = s.rof; } } else if (!u.path && due(u.rp)) { u.rp = D.repath; if (!toward(u, t)) breach(u, t); else if (armed(u)) u.then = 'fight'; } } catch (e) { FK.fault(e); } // E1487
   ordT -= dt; if (due(ordT)) { ordT = HU.beat; FK.safe(ordersTick); FK.safe(fallTick); } if (FK.every(D.beats.natives)) FK.safe(raids); if (FK.every(D.beats.slow)) for (const o of D.players) if (o !== ME) FK.safe(loot, o); // E1435
