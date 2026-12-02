@@ -1,7 +1,11 @@
-# Build (Albert, Dec 1 2026 09:36: "Build", on the list put to him at 09:33 after the tests he asked for: "Why don't we force a villager build out first ... then let their personality take over" (07:47); "The rule should be to start producing villagers from the start" (08:11); soldiers "at a 2:1 villager to solider ratio on the ramp up to 45 starting after villager 15" (08:39); "test to 50 villagers. And increase the soldiers 3:1 after 45" (09:09); "I don't care when they attack" (09:17)): v133, the computers' ramp. Until a computer has 50 villagers or the match is 20 minutes old, villagers come first, ahead of saving for an age; after villager 15 it keeps one soldier for every two villagers, and from 45 three more for each villager; from villager 15 its first barracks comes before farms and camps; attacked, it trains soldiers whatever the count. Then its personality takes over as before. Not in it: any floor on jobs (tested four ways, dropped on his word: "let's forget the floor with numbers"), walls during the ramp (put to him twice, not answered, so left as they are), the winter farm judgment, snow, the effect line. Play changes for every computer: the kept match is kept again.
-2da578a3
-ai.js
+# Build (Albert, Dec 2 2026 05:42: "Ok start", on the list put to him at 01:38 with Claude's order "A first" and the proposal of 01:25 and 01:32, after the tests he asked for at 00:44: "If I do to the death for cavalry.. do they freeze? Check different variations of the commands. Then redo and repeat your proposal please"; he never chose one build or split, so Claude split it by the one-build-between-previews rule and told him at the start): v134, the fixes. To the death no longer stops a march, says on or off, and with nobody picked sets the soldiers last ordered. A held soldier keeps and takes a foe he can strike (his reach plus the slack his attacker has). An attack order leaves broken soldiers running and says so; To the death turns them round at once. A quarry holds no stock and never runs out (its own note, N235). Hold ends the pick like every other order. A research tile says in a third line what it does, or that it does nothing yet when he has none of what it reaches. Not in it: straight ranks, places kept, facing (v135); the attack order that sticks, three on one, hit on a march (v136); cavalry charging (not ruled); a Form change during a march, which stops the group the same way To the death did (goes with v135's re-form). Play changes for every side (held soldiers, quarries): the kept match is kept again if its fingerprint moves.
+12033ef5
+menu.js
+combat.js
+econ.js
 books/measure.js
+books/words.js
+books/screen.js
 books/comments.js
 books/citations.js
 tools/check.py
