@@ -114,6 +114,8 @@ def check_books():
     rule('every comment code in the code is in the Comments book', not lost, f'{len(lost)} missing, e.g. ' + ', '.join(lost[:8]) if lost else f'{len(used)} codes')
     spare = sorted(set(E) - used, key=lambda c: int(c[1:]))
     rule(f'comments the code never uses: no more than {SPARE_COMMENTS} (may only go down)', len(spare) <= SPARE_COMMENTS, f'{len(spare)}' + (', e.g. ' + ', '.join(spare[:8]) if spare else ''))
+    twice = [f'{f}: {n}' for f in CODE if (ROOT / f).exists() for n, k in Counter(re.findall(r'^function\s+([A-Za-z0-9_$]+)', (ROOT / f).read_text(), re.M)).items() if k > 1]
+    rule('no function is declared twice in a file (the later one silently replaces the earlier: in v135 a new reach() in the menu was replaced by the mail\'s own, and only a picture showed it)', not twice, ', '.join(twice))
     cited = {n for b in B.values() for e in b.values() for n in e.get('cite', [])} | {n for e in E.values() for n in re.findall(r'\bN\d+\b', e['text'])}   # an entry's cite, or a comment that names its source in its words
     odd = sorted((c for c, e in N.items() if e.get('kind') not in KINDS), key=lambda c: int(c[1:]))
     rule('every source says its kind: ' + ', '.join(f'{k} ({v})' for k, v in KINDS.items()), not odd, f'{len(odd)} without, e.g. ' + ', '.join(odd[:8]) if odd else f'{len(N)} sources')
@@ -411,8 +413,9 @@ async def struck_on_march():
     SET = "(() => { const h = fk.seatOf(0), N = fk.N, T = fk.D.tile, code = (cls) => units.find((u) => u.side === 0 && fk.SH[u.code].class === cls).code, block = (c, side, k0, n, into) => { for (let d = 0; d < 12 && into.length < n; d++) for (let dx = -d; dx <= d && into.length < n; dx++) for (const dy of [-d, d]) { const k = k0 + dx + dy * N; const e = into.length < n && fk.walkable(k) && !units.some((u) => u.k === k) && fk.spawn(c, side, k, fk.rng); if (e) into.push(e); } return into; }; window.OURS = block(code('Foot'), 0, fk.tileAt(h.bx + 24 * T, h.by + 6 * T), 10, []); window.BOWS = block(code('Archers'), 2, fk.tileAt(h.bx + 38 * T, h.by + 12 * T), 5, []); for (const u of BOWS) Object.assign(u, { job: 'hold', goal: u.k }); window.GOAL = fk.tileAt(h.bx + 56 * T, h.by + 6 * T); WAR.order(OURS, null, GOAL); })()"
     LOOK = "(() => { const O = OURS.filter((u) => units.includes(u)), B = BOWS.filter((u) => units.includes(u)), [gx, gy] = fk.tileMid(GOAL); return [O.length, 5 - B.length, O.filter((u) => Math.hypot(u.bx - gx, u.by - gy) < 4 * fk.D.tile).length]; })()"
     async with run.game(SEED, test=True) as pg:
-        await pg.evaluate("[1, 3].forEach((s) => WAR.treaty(0, s, 'peace'))"); await pg.evaluate(CALM); await run.step(pg, 10); await pg.evaluate(SET); await run.step(pg, 70)
-        return await pg.evaluate(LOOK)
+        await pg.evaluate("[1, 3].forEach((s) => WAR.treaty(0, s, 'peace'))"); await pg.evaluate(CALM); await run.step(pg, 10); await pg.evaluate(SET); await run.step(pg, 4)
+        early = await pg.evaluate("(() => { const O = OURS.filter((u) => units.includes(u)), o = O[0].ord; return [!!(o && o.band), o && o.band ? o.band.G.foes.length : 0, O.filter((u) => u.job === 'fight').length]; })()"); await run.step(pg, 66)
+        return (await pg.evaluate(LOOK)) + [early]
 
 async def rush():
     """Fourteen of our foot are sent at fourteen archers coming on to shoot them: once under the arrows they run in (Herodotus 6.112, Marathon), so they get within 3 tiles of the archers, not stand off at their range."""
@@ -992,6 +995,154 @@ async def fx_tiles():
         bare = await J(READ); await J("(() => { Y.put(FARM); MENU.render(true); return 0; })()")
         return {'tc': tc, 'bare': bare, 'farm': await J(READ)}, pg.errors[:2]
 
+V135 = """(() => { window.Q5 = { still: (F) => { for (const f of F) Object.assign(f, { home: { bx: f.bx, by: f.by }, path: null, job: 'hold', goal: f.k }); }, mute: (F) => { for (const f of F) f.mute = true; }, on: (U, F) => F.map((f) => U.filter((u) => u.target === f && u.hp > 0).length), live: (U) => U.filter((u) => u.hp > 0 && !u.gone), far: (a, b) => +(fk.dist(a, b) / D.tile).toFixed(1),
+  walk: (f, dx, dy) => { const k = Y.at(dx, dy), [bx, by] = fk.tileMid(k); f.home = { bx, by }; WAR.march(f, k); }, pos: (U) => U.map((u) => [Math.round(u.bx), Math.round(u.by)].join()).join(' '), rel: (U) => { const c = WAR.centreOf(U); return U.map((u) => [(u.bx - c.bx) / D.tile, (u.by - c.by) / D.tile]); },
+  look: (dx, dy) => { const k = Y.at(dx, dy), [bx, by] = fk.tileMid(k), [vx, vy] = fk.toView(bx, by, fk.H[k]); fk.cam.x = vx; fk.cam.y = vy; MENU.render(true); }, box: (U) => { const P = U.map((u) => fk.toScreen(u.vx, u.vy)); return [Math.min(...P.map((p) => p[0])), Math.min(...P.map((p) => p[1])), Math.max(...P.map((p) => p[0])), Math.max(...P.map((p) => p[1]))]; },
+  card: () => { MENU.render(true); const txt = (q) => [...document.querySelectorAll(q)].filter((b) => b.offsetParent !== null).map((b) => b.textContent.trim().replace(/\\s+/g, ' ') + (b.querySelector('.has') ? '*' : '') + (b.classList.contains('dim') ? '~' : '') + (b.classList.contains('lit') || b.classList.contains('on') ? '!' : '')); return { six: txt('#base .mctl .six > *'), tiles: txt('#base .mt.W .cell'), tabs: txt('.jb.tabs .fl') }; },
+  block: (c, side, dx, dy, n) => { const U = [], k0 = Y.at(dx, dy), N = fk.N; for (let r = 0; r < 14 && U.length < n; r++) for (let x = -r; x <= r && U.length < n; x++) for (const y of (r ? [-r, r] : [0])) { const k = k0 + x + y * N; if (U.length < n && fk.walkable(k) && !units.some((u) => u.k === k)) { const u = fk.spawn(c, side, k, fk.rng); if (u) U.push(u); } } return U; },
+  drawn: (f) => { const P = CanvasRenderingContext2D.prototype, keep = {}, n = { ellipse: 0, fill: 0, dash: 0, arc: 0 }; for (const [k, m] of [['ellipse', 'ellipse'], ['fill', 'fill'], ['dash', 'setLineDash'], ['arc', 'arc']]) { keep[m] = P[m]; P[m] = function (...a) { if (k !== 'dash' || a[0].length) n[k]++; return keep[m].apply(this, a); }; } try { f(); } finally { for (const m in keep) P[m] = keep[m]; } return n; } };
+  [1, 3].forEach((s) => WAR.treaty(0, s, 'peace')); return 1; })()"""
+async def drag(pg, b, pad=28):
+    """A real box: press, hold past the box hold, drag from one corner of b = [x0, y0, x1, y1] to the other (pad px wider), let go."""
+    hold = await pg.evaluate('D.touch.hold'); x0, y0, x1, y1 = b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad
+    await pg.mouse.move(x0, y0); await pg.mouse.down(); await pg.wait_for_timeout(hold + 60); await pg.mouse.move(x0 + 10, y0 + 10, steps=2); await pg.mouse.move(x1, y1, steps=4); await pg.mouse.up(); await pg.wait_for_timeout(120)
+async def fronts():
+    """v135 (Albert, Dec 2, N600), the group itself, on the open ground north of his town on the map of his 306-minute match: a tap against a box; how twelve swordsmen share five; who joins, who is dropped and which part a split follows (everything made passive, so only the walking decides); the types dropped; stand and chase; a group put beside its own Town Center."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(V135)
+        await J("(() => { Q5.MY = Y.mk('UM6', 0, 6, -12, 12); Q5.FA = Y.mk('UM6', 2, 6, -24, 5); Q5.FB = Y.mk('UM6', 2, 18, -24, 5); Q5.still([...Q5.FA, ...Q5.FB]); Q5.mute(Q5.FB); return 1; })()"); await run.step(pg, 1)
+        out['tap'] = await J("(() => { const O = WAR.order(Q5.MY.slice(0, 2), Q5.FA[0], Q5.FA[0].k); return [O.band === null, Q5.MY.slice(0, 2).filter((u) => u.target === Q5.FA[0] && u.focus === Q5.FA[0]).length, O.label]; })()")
+        out['box'] = await J("(() => { Q5.grp = WAR.group(Q5.FA.slice(0, 3)); const n = Q5.grp.foes.length, other = Q5.grp.foes.some((v) => Q5.FB.includes(v)); Q5.ord = WAR.order(Q5.MY, Q5.grp, Q5.FA[0].k); return [n, other, Q5.ord.label, Q5.ord.band.G === Q5.grp, Q5.grp.how, [...Q5.grp.no].sort().join()]; })()")
+        most, others, spread = 0, 0, 0
+        for _ in range(12):
+            await run.step(pg, 2); on, onb, live, band = await J("[Q5.on(Q5.MY, Q5.FA), Q5.on(Q5.MY, Q5.FB), Q5.live(Q5.FA).filter((v) => !WAR.broken(v)).length, !!Q5.ord.band]")
+            if band: others = max(others, max(onb))
+            if band and live >= 4: most = max(most, max(on)); spread = max(spread, sum(1 for n in on if n))
+        out['share'] = [most, spread, others, await J("[!!Q5.ord.band, Q5.live(Q5.FA).filter((v) => !WAR.broken(v)).length]")]
+        out['errors'] = pg.errors[:2]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(V135)
+        await J("(() => { Q5.MY = Y.mk('UM6', 0, 6, -17, 2); Q5.mute(Q5.MY); for (const u of Q5.MY) u.stand = true; Q5.FA = Y.mk('UM6', 2, 6, -24, 5); Q5.FB = Y.mk('UM6', 2, 20, -24, 5); Q5.still([...Q5.FA, ...Q5.FB]); Q5.mute([...Q5.FA, ...Q5.FB]); return 1; })()"); await run.step(pg, 1)
+        out['made'] = await J("(() => { Q5.grp = WAR.group(Q5.FA); return [Q5.grp.foes.length, +Q5.grp.link.toFixed(1), D.front.join, D.front.leave]; })()")
+        async def until(test, most=30):
+            for i in range(most):
+                await run.step(pg, 1)
+                if await J("(() => { WAR.tend(Q5.grp); return " + test + "; })()"): return await J("(() => { const S = Q5.grp.foes.filter((v) => v !== Q5.w && Q5.FA.concat(Q5.FB).includes(v)); return [Q5.grp.foes.length, +Math.min(...S.map((v) => Q5.far(v, Q5.w))).toFixed(1)]; })()")
+            return None
+        await J("Q5.w = Q5.FB[0]; Q5.walk(Q5.w, 7, -25)"); out['join'] = await until("Q5.grp.foes.includes(Q5.w)")
+        await J("Q5.w = Q5.FA[4]; Q5.walk(Q5.w, 22, -24)"); out['leave'] = await until("!Q5.grp.foes.includes(Q5.w)")
+        await J("Q5.w = Q5.FA[0]; Q5.walk(Q5.FA[0], -8, -24); Q5.walk(Q5.FA[1], -8, -25)"); out['split'] = [await until("!Q5.grp.foes.includes(Q5.FA[0])"), await J("[Q5.grp.foes.includes(Q5.FA[1]), Q5.grp.foes.includes(Q5.FA[2]), Q5.grp.foes.includes(Q5.FA[3]), Q5.grp.foes.includes(Q5.FB[0])]")]
+        out['chase'] = await J("(() => { Q5.g2 = WAR.group(Q5.FB.slice(1)); Q5.g2.how = D.front.how[2]; Q5.walk(Q5.FB[4], 34, -24); return Q5.g2.foes.length; })()")
+        await run.step(pg, 14); out['chase'] = [out['chase'], await J("(() => { WAR.tend(Q5.g2); return [Q5.g2.foes.includes(Q5.FB[4]), Q5.far(Q5.FB[4], Q5.FB[1]) > Q5.g2.link]; })()")]
+        out['types'] = await J("(() => { const A = Y.mk('UM2', 2, 6, -30, 3), s = fk.seatOf(2), b = fk.blds().find((t) => t.side === 2 && t !== s) || s, mixed = WAR.group([...Q5.FB.slice(1, 3), ...A]), withB = WAR.group([Q5.FB[1], b]), onlyB = WAR.group([b]), all = WAR.aimed(mixed).length; mixed.no.add('Foot'); const left = WAR.aimed(mixed).map(WAR.typeOf); for (const a of A) WAR.die(a, null, 'test'); return [all, left.join(), [...withB.no].sort().join(), [...onlyB.no].length, WAR.typeOf(b), WAR.typeOf(Q5.FB[1])]; })()")
+        out['errors'] += pg.errors[:2]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(V135)
+        await J("(() => { Q5.MY = Y.mk('UM2', 0, 6, -12, 6); Q5.mute(Q5.MY); Q5.FA = Y.mk('UM6', 2, 6, -24, 5); Q5.still(Q5.FA); Q5.mute(Q5.FA); return 1; })()"); await run.step(pg, 1)
+        out['stand'] = await J("(() => { Q5.grp = WAR.group(Q5.FA); Q5.grp.how = D.front.how[0]; Q5.p0 = Q5.MY.map((u) => [u.bx, u.by]); Q5.ord = WAR.order(Q5.MY, Q5.grp, Q5.FA[0].k); return [Q5.ord.label, Q5.MY.filter((u) => u.job === 'hold').length]; })()")
+        await run.step(pg, 5); out['stand'] += await J("[Math.max(...Q5.MY.map((u, i) => Math.hypot(u.bx - Q5.p0[i][0], u.by - Q5.p0[i][1]) / D.tile)), Q5.MY.filter((u) => u.target).length, !!Q5.ord.band]")
+        await J("Q5.FA[0].mute = false; Q5.walk(Q5.FA[0], 6, -15)"); shot = 0
+        for _ in range(8): await run.step(pg, 1); shot = max(shot, await J("Q5.MY.filter((u) => u.target === Q5.FA[0]).length"))
+        out['stand'] += [shot, await J("Math.max(...Q5.MY.filter((u) => u.hp > 0).map((u) => Math.hypot(u.bx - Q5.p0[Q5.MY.indexOf(u)][0], u.by - Q5.p0[Q5.MY.indexOf(u)][1]) / D.tile))")]
+        out['town'] = await J("(() => { const F = Y.mk('UM6', 2, 6, -36, 6); Q5.still(F); Q5.mute(F); Q5.FT = F; Q5.M2 = Y.mk('UM6', 0, 10, -12, 6); Q5.g3 = WAR.group(F); Q5.o3 = WAR.order(Q5.M2, Q5.g3, F[0].k); return [Q5.g3.town, !!Q5.o3.band]; })()")
+        await run.step(pg, 3); await J("(() => { const s2 = fk.seatOf(2), [bx, by] = fk.tileMid(WAR.besideK(s2)); for (const v of Q5.FT) { Object.assign(v, { bx, by, path: null, job: 'idle', target: null, focus: null }); fk.place(v); } return 1; })()"); await run.step(pg, 3)
+        out['town'] += await J("[Q5.FT.filter((v) => v.hp > 0).length, Q5.o3.band === null, Q5.M2.filter((u) => Q5.FT.includes(u.target)).length]")
+        out['errors'] += pg.errors[:2]
+    return out
+async def them_card():
+    """v135 (N600), by real drags and the card's own buttons, six of his swordsmen and five of theirs seven tiles apart (both made passive so nothing is decided by fighting): a box over theirs with nobody picked, then a box over his and Attack; the Them card's tiles; a pick first and then the box; one box over both; a tap on one man; an empty box."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL); await J(V135)
+        await J("(() => { Q5.MY = Y.mk('UM6', 0, 6, -17, 6); Q5.mute(Q5.MY); Q5.FA = Y.mk('UM6', 2, 6, -24, 5); Q5.still(Q5.FA); Q5.mute(Q5.FA); Q5.look(7, -20); return 1; })()"); await run.step(pg, 1)
+        arc0 = await J("(() => { draw(); return Q5.drawn(draw).arc; })()")
+        await drag(pg, await J("Q5.box(Q5.FA)")); out['aim'] = await J("[!!MENU.S.aim && !!MENU.S.aim.G, MENU.S.grp && MENU.S.grp.foes.length, MENU.S.them, MENU.S.war, fk.picked().length, MENU.log.taps.at(-1).slice(1, 2).concat(MENU.log.taps.at(-1).slice(4)), Q5.card(), Q5.drawn(draw).arc - " + str(arc0) + "]")
+        await drag(pg, await J("Q5.box(Q5.MY)")); out['pick'] = await J("[fk.picked().length, !!MENU.S.aim && !!MENU.S.aim.G, MENU.S.them, Q5.card().six[1], Q5.card().tabs.join()]")
+        out['go'] = await J("(() => { Z.tap('mord|attack|'); return [Q5.MY.filter((u) => u.ord && u.ord.band).length, Q5.MY[0].ord && Q5.MY[0].ord.label, fk.picked().length, MENU.S.aim, WAR.groups().length, MENU.log.orders.at(-1).slice(1)]; })()"); await run.step(pg, 2)
+        out['card'] = await J("(() => { Z.tap('mside||'); const c = Q5.card(), how = []; for (let i = 0; i < 3; i++) { Z.tap('thow||'); how.push(MENU.S.grp.how); } Z.tap('twho|Foot|'); return [MENU.S.them, c, how, [...MENU.S.grp.no].sort().join(), Q5.card().six[1]]; })()"); await run.step(pg, 2)
+        out['wait'] = await J("[Q5.MY.filter((u) => u.ord && u.ord.band).length, Q5.MY.filter((u) => u.target).length, Q5.MY.filter((u) => u.path).length]")
+        await J("Z.tap('twho|Foot|')"); await run.step(pg, 2); out['wait'] += await J("[Q5.MY.filter((u) => u.target).length]")
+        out['clear'] = await J("(() => { Z.tap('tclear||'); return [MENU.S.grp, MENU.S.them, Q5.MY.filter((u) => u.ord && u.ord.band).length, [...new Set(Q5.MY.map((u) => u.job))].join(), Q5.card().tabs.join()]; })()")
+        await J("(() => { Z.home(); Q5.mute(Q5.MY); Q5.look(7, -20); return 1; })()"); await drag(pg, await J("Q5.box(Q5.MY)")); await drag(pg, await J("Q5.box(Q5.FA)"))
+        out['first'] = await J("[Q5.MY.filter((u) => u.ord && u.ord.band).length, fk.picked().length, MENU.S.grp && MENU.S.grp.foes.length, MENU.log.taps.slice(-2).map((r) => r[4]).join()]")
+        await J("(() => { Z.tap('mside||'); Z.tap('tclear||'); Z.home(); Q5.mute(Q5.MY); Q5.look(7, -20); return 1; })()"); await drag(pg, await J("Q5.box([...Q5.MY, ...Q5.FA])"))
+        out['both'] = await J("[fk.picked().length, !!MENU.S.aim && !!MENU.S.aim.G, MENU.S.them, Q5.MY.filter((u) => u.ord && u.ord.band).length, MENU.log.taps.at(-1).slice(4)]")
+        out['one'] = await J("(() => { Z.mt(Q5.FA[2]); const T = [...new Set(Q5.MY.map((u) => u.target))]; return [T.length, Q5.FA.includes(T[0]), Q5.MY[0].ord.band, fk.picked().length]; })()")
+        await J("(() => { Z.home(); Q5.look(7, -20); return 1; })()"); await drag(pg, [40, 200, 90, 240], 0); out['none'] = await J("MENU.log.taps.at(-1).slice(4)")
+        out['errors'] = pg.errors[:2]
+    return out
+async def forming():
+    """v135 (N600; his four pictures): sixty-five archers in a knot told Hold and Wide, how long until the last stops and how they stand; then twelve swordsmen and eighteen archers moved fourteen tiles, held and stepped forward once."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL); await J(V135)
+        await J("(() => { SIDES[0].techs.add(fk.TK.formations); fk.learn(0, fk.TK.formations); Q5.MY = Q5.block('UM2', 0, 6, -17, 65); Z.tap('war||'); Z.tap('mwho|Archers|'); return 1; })()"); await run.step(pg, 2)
+        await J("(() => { Z.tap('mhold||'); Z.tap('mwho|Archers|'); for (let i = 0; i < 4 && Q5.MY[0].form !== 'wide'; i++) Z.tap('mform||'); Q5.t0 = fk.K.t; return 1; })()")
+        took = None
+        for i in range(60):
+            await run.step(pg, 1)
+            if not await J("Q5.MY.filter((u) => u.job === 'march' || u.path).length"): took = i + 1; break
+        out['knot'] = [took] + await J("(() => { const f = [Q5.MY[0].fx, Q5.MY[0].fy], dep = Q5.MY.map((u) => ((u.bx - Q5.MY[0].bx) * f[0] + (u.by - Q5.MY[0].by) * f[1]) / D.tile).sort((p, q) => p - q), rows = dep.filter((d, i) => !i || d - dep[i - 1] > 0.6).length, off = dep.filter((d, i) => i && d - dep[i - 1] > 0.1 && d - dep[i - 1] <= 0.6).length; return [Q5.MY[0].form, rows, off, Q5.MY.filter((u) => Q5.MY.some((v) => v !== u && fk.dist(u, v) < 0.4 * D.tile)).length, Q5.MY.filter((u) => u.stand).length]; })()")
+        out['errors'] = pg.errors[:2]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL); await J(V135)
+        async def settle(most=90):
+            for i in range(most):
+                await run.step(pg, 1)
+                if not await J("Q5.MY.filter((u) => u.job === 'march' || u.path).length"): return i + 1
+            return None
+        await J("(() => { Q5.MY = [...Y.mk('UM6', 0, 4, -14, 12), ...Y.mk('UM2', 0, 8, -14, 18)]; Q5.look(6, -20); Z.tap('war||'); Z.tap('mwho|Foot|'); Z.tap('mwho|Archers|'); return 1; })()"); await run.step(pg, 1)
+        await J("Y.ground(6, -28)"); t1 = await settle(); a = await J("Q5.rel(Q5.MY)")
+        out['move'] = [t1] + await J("(() => { const u = Q5.MY[0], c = WAR.centreOf(Q5.MY), front = (S) => S.reduce((n, v) => n + (v.bx - c.bx) * u.fx + (v.by - c.by) * u.fy, 0) / S.length / D.tile; return [+(u.fx * u.fwd[0] + u.fy * u.fwd[1]).toFixed(3), +u.fy.toFixed(2), front(Q5.MY.slice(0, 12)) > front(Q5.MY.slice(12))]; })()")
+        await J("(() => { Z.tap('mwho|Foot|'); Z.tap('mwho|Archers|'); Z.tap('mhold||'); Z.tap('mstep|advance|'); return 1; })()"); t2 = await settle(); b = await J("Q5.rel(Q5.MY)")
+        d = [math.hypot(p[0] - q[0], p[1] - q[1]) for p, q in zip(a, b)]
+        out['step'] = [t2, sum(1 for x in d if x <= 0.5), round(max(d), 1)]
+        out['errors'] += pg.errors[:2]
+    return out
+async def rivals_way():
+    """v135 (N600), a rival's wave on his map: where it gathers when its last wave left a mark, the march there and on; the mark a beaten wave leaves; a building inside a closed wall on open ground."""
+    out = {}
+    SITE = "(() => { const N = fk.N, k0 = Y.at(6, -22), i0 = k0 % N, j0 = Math.floor(k0 / N); let at = null; for (let r = 0; r < 6 && !at; r++) for (let d = -r; d <= r && !at; d++) for (const [i, j] of [[i0 + d, j0 - r], [i0 + d, j0 + r]]) if (!at && ECON.canPlace('BI2', i, j)) { at = ECON.site(0, 'BI2', i, j); at.done = 1; } Q5.at = at; Q5.go = Q5.block('UM6', 2, 6 + XX, -22 - 36, NN); return 1; })()"
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(V135); await J(SITE.replace('XX', '5').replace('NN', '12'))
+        out['way'] = await J("(() => { const T = D.tile, at = Q5.at, none = AI.approach(2, 0, at, Q5.go), mark = { bx: at.bx + 3 * T, by: at.by - 8 * T }; AI.mind[2].fell = { 0: [mark] }; const via = AI.approach(2, 0, at, Q5.go), [vx, vy] = fk.tileMid(via), p = { bx: vx, by: vy }, me = fk.seatOf(0); Q5.via = via; return [none, Q5.far(p, at), Q5.far(p, mark), Q5.far(p, me) >= Q5.far(at, me), (fk.H[fk.tileAt(at.bx, at.by)] - fk.H[via]) / D.upm, D.ai.wave.off]; })()")
+        await J("(() => { const mk = fk.tileAt(Q5.at.bx, Q5.at.by), P = AI.per(2); P.bold = 0; WAR.attack(2, Q5.via, Q5.go); Object.assign(WAR.waves[2], { S: Q5.go, to: 0, bid: false, d: Infinity, pt: fk.K.t, at: Q5.at, on: mk }); return 1; })()")
+        seen, near, fell = [], 99, None
+        for i in range(16):
+            await run.step(pg, 4); w, dv, up = await J("(() => { const w = WAR.waves[2], L = Q5.go.filter((u) => !u.gone), [vx, vy] = fk.tileMid(Q5.via); return [w ? (w.on == null ? 'on' : 'via') : 'none', L.reduce((n, u) => n + Math.hypot(u.bx - vx, u.by - vy), 0) / Math.max(1, L.length) / D.tile, Q5.at.hp > 0 && !Q5.at.gone]; })()")
+            if not seen or seen[-1] != w: seen.append(w)
+            if w == 'via': near = min(near, dv)
+            if not up and fell is None: fell = (i + 1) * 4
+        out['march'] = [seen[:2], round(near, 1), fell]
+        out['errors'] = pg.errors[:2]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(V135)
+        await J("(() => { const at = fk.seatOf(0); Q5.go = Q5.block('UM6', 2, 6, -40, 12); const P = AI.per(2); P.bold = 0; WAR.attack(2, fk.tileAt(at.bx, at.by), Q5.go); Object.assign(WAR.waves[2], { S: Q5.go, to: 0, bid: false, d: Infinity, pt: fk.K.t, at, on: null }); fk.on('wave', (side, w, how) => { Q5.how = how; }); return 1; })()"); await run.step(pg, 6)
+        out['mark'] = await J("(() => { const D9 = Q5.go.slice(0, 9), c = WAR.centreOf(D9); for (const u of D9) WAR.die(u, null, 'test'); AI.decideWar(2, AI.per(2)); const F = (AI.mind[2].fell || {})[0] || []; return [Q5.how, F.length, F[0] ? Q5.far(F[0], c) : null, typeof JSON.stringify(AI.mind[2])]; })()")
+        out['errors'] += pg.errors[:2]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(V135); await J(SITE.replace('XX', '4').replace('NN', '30'))
+        out['wall'] = await J("(() => { const N = fk.N, at = Q5.at, R = 4, lead = Q5.go[0], mk = fk.tileAt(at.bx, at.by); let walls = 0, left = 0; for (let d = -R; d < at.n + R; d++) for (const [i, j] of [[at.i + d, at.j - R], [at.i + d, at.j + at.n - 1 + R], [at.i - R, at.j + d], [at.i + at.n - 1 + R, at.j + d]]) { if (fk.blds().some((t) => t.code === 'BW1' && t.i === i && t.j === j)) continue; const t = fk.walkable(j * N + i) && ECON.site(0, 'BW1', i, j); if (t) { t.done = 1; walls++; } else left++; } const P = AI.per(2); Object.assign(P, { bold: 0.3, waveMin: 5, strike: 'near' }); const way = WAR.wayTo(lead.k, mk, lead), odds = WAR.odds(Q5.go, 0), same = AI.struck(2, 0) === at; AI.decideWar(2, P); const w = WAR.waves[2]; return [walls, left, way, +odds.toFixed(2), same, w && fk.SH[w.at.code].name, Object.keys(AI.mind[2].cool || {}).length]; })()")
+        fell = None
+        for i in range(12):
+            await run.step(pg, 5)
+            if not await J("Q5.at.hp > 0 && !Q5.at.gone"): fell = (i + 1) * 5; break
+        out['wall'] += [fell]
+        out['errors'] += pg.errors[:2]
+    return out
+async def signs():
+    """v135 (N600), what is drawn in place of text: the rings of a soldier on Hold, told To the death and broken (counted as the canvas draws them, against the same six soldiers with none of it); the reach line of eight picked archers and of one; the mail and the log when his Town Center and a camp far from it are struck, and how many arrowheads stand at the map's edge."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL); await J(V135)
+        out['rings'] = await J("(() => { Q5.MY = Y.mk('UM6', 0, 4, -16, 6); Q5.mute(Q5.MY); Q5.look(5, -16); draw(); draw(); const a = Q5.drawn(draw); Q5.MY[0].stand = Q5.MY[1].stand = true; Q5.MY[2].heart = 'death'; Q5.MY[3].stand = true; Q5.MY[3].heart = 'death'; const b = Q5.drawn(draw); Object.assign(Q5.MY[4], { job: 'rout', routAt: fk.K.t, path: null }); const c = Q5.drawn(draw); for (const u of Q5.MY) Object.assign(u, { stand: false, heart: 'normal', job: 'hold', routAt: null }); return [b.ellipse - a.ellipse, b.fill - a.fill, c.dash - b.dash, c.fill - b.fill]; })()")
+        out['reach'] = await J("(() => { Q5.AR = Y.mk('UM2', 0, 6, -17, 8); Q5.mute(Q5.AR); Q5.look(6, -17); Z.tap('war||'); Z.tap('mwho|Archers|'); draw(); const R = MENU.S.reach, r = R ? R.H.map((p) => Math.hypot(p[0] - Q5.AR[0].bx, p[1] - Q5.AR[0].by) / D.tile) : [], rng = WAR.stat(Q5.AR[0]).rng; fk.select([Q5.AR[0]]); MENU.render(true); draw(); const one = MENU.S.reach; Z.home(); return [fk.SPRITE.reach.least, R ? R.H.length : 0, +Math.min(...r).toFixed(1), +Math.max(...r).toFixed(1), rng, one]; })()")
+        await J("(() => { const s = fk.seatOf(0), N = fk.N, k0 = Y.at(0, -60), i0 = k0 % N, j0 = Math.floor(k0 / N); let at = null; for (let r = 0; r < 8 && !at; r++) for (let d = -r; d <= r && !at; d++) for (const [i, j] of [[i0 + d, j0 - r], [i0 + d, j0 + r]]) if (!at && ECON.canPlace('BI2', i, j)) { at = ECON.site(0, 'BI2', i, j); Object.assign(at, { done: 1, hp: 1e5, hpMax: 1e5 }); } Q5.camp = at; Q5.m0 = MENU.mail.length; Q5.n0 = MENU.log.news.length; for (const f of Y.mk('UM6', 2, 3, 3, 4)) { WAR.fight(f, s, true); f.path = null; } for (const f of Q5.block('UM6', 2, 2, -63, 3)) { WAR.fight(f, at, true); f.path = null; } Q5.look(0, 20); return 1; })()"); await run.step(pg, 8)
+        out['struck'] = await J("(() => { MENU.render(true); draw(); const L = MENU.S.hit.L, N = MENU.log.news.slice(Q5.n0).map((r) => r[1]), M = MENU.mail.slice(0, MENU.mail.length - Q5.m0).map((m) => m.text); return [L.length, MENU.S.hit.ways.join(), N.filter((t) => /is attacked/.test(t)).length > 0, M.filter((t) => /is attacked/.test(t)).length, !!fk.near, !!document.querySelector('.dot.red')]; })()")
+        out['struck'] += [await J("(() => { const c = Q5.camp; fk.cam.x = c.vx; fk.cam.y = c.vy; MENU.render(true); MENU.S.hit = null; draw(); return MENU.S.hit.ways.join(); })()")]
+        out['errors'] = pg.errors[:2]
+    return out
 async def log_card():
     """v129 (Albert, Nov 29, N592), in a game that saves: the log's block on the pause card and the end card (the build and time, Share, every part at once); the share sheet, stubbed, gets one text file that is the whole log; parts copy in any order and light; the wider record is in the log; and each tip fires at its cut-off from the book and is silent one short of it."""
     out = {}
@@ -1074,10 +1225,11 @@ async def check_game():
     fw = await farway()
     rule('a band ordered at a town centre far round a forest finds the way (his Timberland map, D28 to D4)', fw[0] == 'D4' and len(fw[1]) == 6 and min(fw[1]) > 250,  # 392 steps before the home water moved (Nov 25), 288 since: still the long way round
          f'to {fw[0]}: steps on each soldier\'s way {fw[1]}')
-    fb, fd, fp, fm, ff, ft, fc = await front_line()
-    rule('a tap on one man of a group coming on: nobody goes for the man tapped at the back, every soldier fights a man of its front, never one deeper unless that man is striking him, none of ours past their front, and a minute on we have lost fewer than they have (its own promise, never checked until Nov 23); a group gone back into its own town is let go', fb == 0 and fd == 0 and fc == 0 and fp == 0 and fm < ff, f'on the man tapped: {fb}; most on a man deeper than the front: {fd}; most of ours past their front: {fp}; a minute on, lost {fm} of 20, they lost {ff} of 20' + f'; {ft} of theirs put back in their town, {fc} of ours still on them 3 s later')
+    fb, fd, fp, fm, ff, _, _ = await front_line()
+    rule('a boxed group coming on (v135; a tap on its last man made the group until then): nobody goes for the man at the back, every soldier fights a man of its front, never one deeper unless that man is striking him, none of ours more than a reach past the front rank of the men still fighting, and a minute on we have lost fewer than they have', fb == 0 and fd == 0 and fp == 0 and fm < ff, f'on the man at the back: {fb}; most on a man deeper than the front: {fd}; most of ours past their front: {fp}; a minute on, lost {fm} of 20, they lost {ff} of 20')
     sm = await struck_on_march()
-    rule('a group moved past archers who shoot it kills them and goes on to its spot', sm[1] == 5 and sm[2] >= 1, f'of ours left, archers down of 5, ours at the spot: {sm}')
+    rule('a group moved past archers who shoot it kills them and goes on to its spot', sm[1] == 5 and sm[2] >= 1, f'of ours left, archers down of 5, ours at the spot: {sm[:3]}')
+    rule('struck on a move, the whole group turns on the party that struck it (v135, N600; before, only the man being hit while he was being hit): four seconds in the order has the five archers as its group and at least eight of the ten are fighting', sm[3][0] and sm[3][1] == 5 and sm[3][2] >= 8, f'the order has a group, its size, of ours fighting: {sm[3]}')
     rc = await rush()
     rule('foot sent at archers run in under the arrows and get within 3 tiles of them', rc < 3, f'closest any came: {rc:.1f} tiles')
     et, ef, eo, eb, ea = await elephant()
@@ -1222,6 +1374,29 @@ async def check_game():
     fx, fxe = await fx_tiles()
     rule('a research tile says what it does in a third line that fits the tile: amount first, then what it reaches or the effect\'s word (Albert, Dec 1: "+10% farming or similar")', len(fx['tc']) > 0 and all(ok and not no for _, no, ok in fx['tc']) and any(t.startswith('−') and t.endswith('research') for t, _, _ in fx['tc']) and not fxe, f"the Town Center: {fx['tc']}; errors {fxe}")
     rule('a research that reaches only what he has none of says so in red and names it; with a farm laid the same tiles say what they do (Albert, Dec 2: "I do t know what\'s farm or lot")', sum(no for _, no, _ in fx['bare']) >= 2 and all(t == 'no farm yet' for t, no, _ in fx['bare'] if no) and not any(no for _, no, _ in fx['farm']) and any(t.endswith('% farm') for t, _, _ in fx['farm']) and all(ok for _, _, ok in fx['bare'] + fx['farm']), f"the Mill with no farm: {fx['bare']}; with one: {fx['farm']}")
+    ft = await fronts()
+    rule('a tap on a foe is that one man: the soldiers sent go for him and the order has no group (Albert, Dec 2, N600: "When you tap a singular person, then it\'s just that person"; until v135 a tap made a group of every foe within ten tiles)', ft['tap'] == [True, 2, 'Swordsman'], f"no group, of the two sent on him, the order's name: {ft['tap']}")
+    rule('a box over three of five foes standing together is all five, and not the five standing twelve tiles off (N600: "anything that moves inside that box can become part of that box"); twelve swordsmen sent at it put no more than three on one man while four are left, reach all five, touch none of the other five while the group lasts, and the order is over when none of the group is left fighting', ft['box'] == [5, False, 'their group of 5', True, 'engage', 'bld,folk'] and ft['share'][0] <= 3 and ft['share'][1] == 5 and ft['share'][2] == 0 and ft['share'][3] == [False, 0], f"members, any of the others, the order's name, the order holds the group, pursuit, types dropped: {ft['box']}; most on one man, men of it reached, most on the others, [order still on it, of it still fighting]: {ft['share']}")
+    rule('the group lives: a soldier who walks in within two tiles of one of its men joins it; one who walks off is dropped once he is past the group\'s link from all of it; when two of five walk off together the three stay; under chase a man who walks off stays in it', ft['join'] is not None and ft['join'][0] == 6 and ft['join'][1] < ft['made'][2] and ft['leave'] is not None and ft['leave'][0] == 5 and ft['leave'][1] > ft['made'][1] and ft['split'][0] is not None and ft['split'][0][0] == 3 and ft['split'][1] == [False, True, True, True] and ft['chase'][1] == [True, True], f"boxed [men, link, join, leave]: {ft['made']}; joined [men then, tiles from the nearest]: {ft['join']}; dropped: {ft['leave']}; split: {ft['split']}; chase [still in it, past its link]: {ft['chase'][1]}")
+    rule('types (N600: "you could pick an unpick. You should do the same thing for the enemy"): a group with soldiers in it starts with its people and buildings dropped, one of buildings alone with nothing dropped; a type dropped is not aimed at', ft['types'][0] > 3 and ft['types'][1:] == ['Archers,Archers,Archers', 'bld,folk', 0, 'bld', 'Foot'], f"aimed at with nothing dropped, with Foot dropped, a soldier and a building start with, a building alone starts with, a building's type, a swordsman's: {ft['types']}")
+    rule('Stand moves nobody: six archers sent under stand at a group twelve tiles off stay where they are with no target while the order lasts, and all six shoot a man of it who walks into their reach without stepping toward him', ft['stand'][:2] == ['their group of 5', 6] and ft['stand'][2] < 0.1 and ft['stand'][3] == 0 and ft['stand'][4] is True and ft['stand'][5] == 6 and ft['stand'][6] < 1.5, f"order, standing, most any moved in 5 s (tiles), targets, order still on, most shooting the man who walked in, most any moved by the end: {ft['stand']}")
+    rule('a group boxed outside its town and then back beside its own Town Center is let go: the order is over and nobody is still on it (the promise of Nov 21; the rule that claimed to check it until v135 checked nothing, all twenty were dead before they were moved)', ft['town'] == [False, True, 6, True, 0] and not ft['errors'], f"boxed in town, order on it, alive when moved, order over 3 s later, of ours still on them: {ft['town']}; errors {ft['errors']}")
+    tc = await them_card()
+    rule('a box over theirs with nobody picked aims at them and turns the War card to Them (N600): gold outline, Foot 5 lit, Attack dim until soldiers are picked, Clear where Hold is, Pursuit where Formation is, the Them tab lit, and the log\'s box row says aim and 5', tc['aim'][:6] == [True, 5, True, True, 0, ['x', 'aim', 5]] and tc['aim'][6] == {'six': ['Villagers 0', 'Foot 5*', 'Archers 0', 'Cavalry 0', 'Siege 0', 'Buildings 0'], 'tiles': ['Attack~', '', 'Clear', 'PursuitEngage'], 'tabs': ['Home', 'Jobs', 'Build', 'War!', 'Them!', 'Exit']} and tc['aim'][7] >= 3, f"aimed, members, card on Them, War open, picked, log row: {tc['aim'][:6]}; card {tc['aim'][6]}; arcs the outline added to a frame: {tc['aim'][7]}")
+    rule('then a box over his own picks them, turns the card to Us and keeps the aim ("if you box a group of their people first, then you have to decide who we\'re sending"); Attack on our card sends them at the group, ends the pick, and the order is logged by the group\'s name', tc['pick'] == [6, True, False, 'Foot 6*', 'Home,Jobs,Build,War!,Them,Exit'] and tc['go'] == [6, 'their group of 5', 0, None, 1, ['at', {'Swordsman': 6}, 'their group of 5']], f"pick: {tc['pick']}; sent: {tc['go']}")
+    rule('the Them card on a group soldiers are at: Pursuit steps chase, stand, engage; with its only type dropped the order waits with no target and with the type back they go on; Clear lets the group go, calls them off and turns the card to Us', tc['card'][0] is True and tc['card'][2:] == [['chase', 'stand', 'engage'], 'Foot,bld,folk', 'Foot 5'] and tc['wait'][0] == 6 and tc['wait'][1] == 0 and tc['wait'][3] == 6 and tc['clear'] == [None, False, 0, 'hold', 'Home,Jobs,Build,War!,Them,Exit'], f"card: {tc['card'][2:]}; [orders on it, targets with Foot dropped, walking, targets with Foot back]: {tc['wait']}; clear: {tc['clear']}")
+    rule('the box is a tap on many (N600): his soldiers picked and then a box over theirs sends them at once ("that means to go"); one box over both picks his and aims at theirs and nothing moves, the card on the side with more men; a tap on one man with soldiers picked is that man alone; an empty box does nothing and the log says so', tc['first'] == [6, 0, 5, 'pick,go'] and tc['both'] == [6, True, False, 0, ['both', 5]] and tc['one'] == [1, True, None, 0] and tc['none'] == ['none', 0] and not tc['errors'], f"picked then boxed [sent, still picked, group, log]: {tc['first']}; both in one box [picked, aimed, card on Them, sent, log]: {tc['both']}; tap [targets, one of theirs, group, picked]: {tc['one']}; empty: {tc['none']}; errors {tc['errors']}")
+    fm = await forming()
+    rule('sixty-five archers in a knot told Hold and Wide stand formed within 20 s of game clock (30 s before v135 on the same ground; 2 min 46 s in his four pictures), in six straight ranks, no two on one spot', fm['knot'][0] is not None and fm['knot'][0] <= 20 and fm['knot'][1:3] == ['wide', 6] and fm['knot'][3] <= 8 and fm['knot'][4] == 0 and fm['knot'][5] == 65, f"seconds, formation, ranks, men off their rank, men sharing a spot, on Hold: {fm['knot']}")
+    rule('a moved group forms up facing the way it was sent with its foot in front, and one Advance moves it on without turning it: it settles within 10 s with at least 24 of 30 within half a tile of their own places, the rest beside places that are blocked (21 s and 5 of 30 before v135: it faced away from his Town Center and the first Advance turned it)', fm['move'][0] is not None and fm['move'][1] > 0.99 and fm['move'][3] is True and fm['step'][0] is not None and fm['step'][0] <= 10 and fm['step'][1] >= 24 and fm['step'][2] <= 3 and not fm['errors'], f"move [seconds, facing along its forward, facing north, foot in front]: {fm['move']}; advance [seconds, in their places of 30, worst tiles]: {fm['step']}; errors {fm['errors']}")
+    rw = await rivals_way()
+    rule('a rival\'s first wave goes the short way; with a mark where its last wave fell it gathers off tiles from its target, on the far side from his Town Center and well away from the mark, marches there, and goes on from there to take the target (N600: "not the other end of the town, just a better route. It still has to make sense")', rw['way'][0] is None and abs(rw['way'][1] - rw['way'][5]) <= 1.5 and rw['way'][2] > 8 and rw['way'][3] is True and rw['march'][0] == ['via', 'on'] and rw['march'][1] < 6 and rw['march'][2] is not None, f"with no mark, place [tiles from target, tiles from the mark, far side, climb m, off]: {rw['way']}; march [legs, nearest the wave's middle came to the place, seconds to the target's fall]: {rw['march']}")
+    rule('a wave sent home beaten leaves a mark where its men fell, and the rival\'s memory still saves', rw['mark'][:2] == ['broke', 1] and rw['mark'][2] is not None and rw['mark'][2] < 1 and rw['mark'][3] == 'string', f"how it ended, marks, tiles from where the nine fell: {rw['mark']}")
+    rule('a wave whose target no route reaches goes for the wall and breaks in (the sitting of his v134 match replayed: a building inside a closed ring of forty wall pieces; the rival\'s odds 0.99, no route, and before v135 it cooled off and tried again for ever)', rw['wall'][0] >= 30 and rw['wall'][1] == 0 and rw['wall'][2] is False and rw['wall'][3] > 0.5 and rw['wall'][4] is True and rw['wall'][5] == 'Wall' and rw['wall'][6] == 0 and rw['wall'][7] is not None and not rw['errors'], f"wall pieces, gaps, a way in, odds, the building is its target, the wave goes at, cooling off, seconds until the building fell: {rw['wall']}; errors {rw['errors']}")
+    sg = await signs()
+    rule('rings say what a soldier is doing (N600; drawn, counted on the canvas): three on Hold add three inner rings and two told To the death two filled ones, a broken man a dashed ring and a white flag', sg['rings'] == [5, 2, 1, 1], f"rings added, fills added, dashed rings added, flags added: {sg['rings']}")
+    rule('eight picked archers show one line round what they can reach, nowhere nearer than their reach on flat ground and more than a tile farther downhill; one archer shows none (N600: "the archer marks go by group. Doest apply to single soldiers")', sg['reach'][0] == 2 and sg['reach'][1] >= 8 and sg['reach'][2] >= sg['reach'][4] and sg['reach'][3] > sg['reach'][2] + 1 and sg['reach'][5] is None, f"least archers, corners, nearest and farthest (tiles), reach, with one archer: {sg['reach']}")
+    rule('"Your X is attacked at Y" goes to the match log and not to the mail (535 of his 537 mail lines); with a struck camp off the screen one arrowhead points up to it, and looking at the camp one points down to his struck Town Center; the red dot still stands', sg['struck'][0] == 2 and sg['struck'][1] == '6' and sg['struck'][2] is True and sg['struck'][3] == 0 and sg['struck'][5] is True and sg['struck'][6] == '2' and not sg['errors'], f"things struck, arrowheads' ways (0 east, 2 south, 6 north), in the log, in the mail, a nearest-foes marker, the red dot, ways from the camp: {sg['struck']}; errors {sg['errors']}")
     lc, lce = await log_card()
     rule('the pause card and the end card carry the log\'s block: the build and the match time, Share, and every part at once (Albert, Nov 29, N592: "it only shows one copy log button")', lc['plain']['cells'] == ['sharelog| dim', 'copylog|0', 'copylog|1', 'copylog|2'] and ' · ' in lc['plain']['lab'] and lc['plain']['tips'] and lc['end']['cells'][0].startswith('sharelog|') and len(lc['end']['cells']) >= 2, f"pause {lc['plain']}; end {lc['end']}")
     rule('Share hands the phone one text file named with the build, its text the whole log; parts copy in any order, read Copied and light, and the game stays paused', lc['share']['n'] == 1 and lc['share']['name'].startswith('First Keep ') and lc['share']['name'].endswith(' min.txt') and lc['share']['type'] == 'text/plain' and lc['share']['whole'] and lc['share']['joined'] and lc['share']['copied'] == [True, True] and lc['share']['paused'] and lc['after']['cells'] == ['sharelog|', 'copylog|0 lit', 'copylog|1', 'copylog|2 lit'], f"{lc['share']}; tiles {lc['after']['cells']}")
