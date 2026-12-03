@@ -4,7 +4,7 @@
 #   python3 tools/check.py --accept     keep this build's match as the new one to compare against (for builds meant to change play)
 #   python3 tools/check.py --deep       also replay three longer matches (other peoples, scenarios, every hazard); slow, for builds that touch much
 # Every build first writes tools/build.txt: the commit it starts from on the first line, then each file it may change, one a line. Any other file changed fails.
-import math, asyncio, json, pathlib, re, sys
+import math, asyncio, contextlib, json, pathlib, re, sys
 import run
 from collections import Counter
 
@@ -24,6 +24,15 @@ KINDS = {'science': 'Sourced', 'paper': 'Sourced', 'history': 'Sourced', 'source
 SPARE_COMMENTS, LOOSE_CITATIONS = 0, 0   # comments the code never uses; sources (not his rulings) no entry names
 BUILD = ROOT / 'tools' / 'build.txt'       # the build's own list: the commit it starts from, then every file it may change (rule 11)
 PICTURES_MB = 192             # chosen: half of iPhone Safari's 384 MB ceiling for pictures held in memory
+
+_game = run.game
+@contextlib.asynccontextmanager
+async def _still(*a, **k):
+    """Every test's page: the double-press guard (v135, D246 again) counts real milliseconds, and a test presses as fast as the machine runs, so the page starts with it off and keeps the book's value in AGAIN; the guard's own rule turns it back on."""
+    async with _game(*a, **k) as pg:
+        await pg.evaluate('window.AGAIN = D.touch.again; D.touch.again = 0')
+        yield pg
+run.game = _still
 
 fails = []
 def rule(name, ok, detail=''):
@@ -1136,6 +1145,8 @@ async def signs():
     out = {}
     async with run.game(412062127, setup=('Normal',)) as pg:
         J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL); await J(V135)
+        out['twice'] = await J("(() => { Q5.GU = Y.mk('UM3', 0, 10, -16, 4); Q5.mute(Q5.GU); D.touch.again = AGAIN; Z.tap('war||'); Z.tap('mwho|Riders|'); Z.tap('mmode|heart|death|'); const a = Q5.GU.filter(WAR.toDeath).length; Z.tap('mmode|heart|death|'); return [AGAIN, a, Q5.GU.filter(WAR.toDeath).length]; })()"); await pg.wait_for_timeout(1100)
+        out['twice'] += await J("(() => { Z.tap('mmode|heart|death|'); const off = Q5.GU.filter(WAR.toDeath).length; D.touch.again = 0; Z.home(); for (const u of Q5.GU) WAR.die(u, null, 'test'); return [off]; })()")
         out['rings'] = await J("(() => { Q5.MY = Y.mk('UM6', 0, 4, -16, 6); Q5.mute(Q5.MY); Q5.look(5, -16); draw(); draw(); const a = Q5.drawn(draw); Q5.MY[0].stand = Q5.MY[1].stand = true; Q5.MY[2].heart = 'death'; Q5.MY[3].stand = true; Q5.MY[3].heart = 'death'; const b = Q5.drawn(draw); Object.assign(Q5.MY[4], { job: 'rout', routAt: fk.K.t, path: null }); const c = Q5.drawn(draw); for (const u of Q5.MY) Object.assign(u, { stand: false, heart: 'normal', job: 'hold', routAt: null }); return [b.ellipse - a.ellipse, b.fill - a.fill, c.dash - b.dash, c.fill - b.fill]; })()")
         out['reach'] = await J("(() => { Q5.AR = Y.mk('UM2', 0, 6, -17, 8); Q5.mute(Q5.AR); Q5.look(6, -17); Z.tap('war||'); Z.tap('mwho|Archers|'); draw(); const R = MENU.S.reach, r = R ? R.H.map((p) => Math.hypot(p[0] - Q5.AR[0].bx, p[1] - Q5.AR[0].by) / D.tile) : [], rng = WAR.stat(Q5.AR[0]).rng; fk.select([Q5.AR[0]]); MENU.render(true); draw(); const one = MENU.S.reach; Z.home(); return [fk.SPRITE.reach.least, R ? R.H.length : 0, +Math.min(...r).toFixed(1), +Math.max(...r).toFixed(1), rng, one]; })()")
         await J("(() => { const s = fk.seatOf(0), N = fk.N, k0 = Y.at(0, -60), i0 = k0 % N, j0 = Math.floor(k0 / N); let at = null; for (let r = 0; r < 8 && !at; r++) for (let d = -r; d <= r && !at; d++) for (const [i, j] of [[i0 + d, j0 - r], [i0 + d, j0 + r]]) if (!at && ECON.canPlace('BI2', i, j)) { at = ECON.site(0, 'BI2', i, j); Object.assign(at, { done: 1, hp: 1e5, hpMax: 1e5 }); } Q5.camp = at; Q5.m0 = MENU.mail.length; Q5.n0 = MENU.log.news.length; for (const f of Y.mk('UM6', 2, 3, 3, 4)) { WAR.fight(f, s, true); f.path = null; } for (const f of Q5.block('UM6', 2, 2, -63, 3)) { WAR.fight(f, at, true); f.path = null; } Q5.look(0, 20); return 1; })()"); await run.step(pg, 8)
@@ -1394,6 +1405,7 @@ async def check_game():
     rule('a wave sent home beaten leaves a mark where its men fell, and the rival\'s memory still saves', rw['mark'][:2] == ['broke', 1] and rw['mark'][2] is not None and rw['mark'][2] < 1 and rw['mark'][3] == 'string', f"how it ended, marks, tiles from where the nine fell: {rw['mark']}")
     rule('a wave whose target no route reaches goes for the wall and breaks in (the sitting of his v134 match replayed: a building inside a closed ring of forty wall pieces; the rival\'s odds 0.99, no route, and before v135 it cooled off and tried again for ever)', rw['wall'][0] >= 30 and rw['wall'][1] == 0 and rw['wall'][2] is False and rw['wall'][3] > 0.5 and rw['wall'][4] is True and rw['wall'][5] == 'Wall' and rw['wall'][6] == 0 and rw['wall'][7] is not None and not rw['errors'], f"wall pieces, gaps, a way in, odds, the building is its target, the wave goes at, cooling off, seconds until the building fell: {rw['wall']}; errors {rw['errors']}")
     sg = await signs()
+    rule('a second press on To the death within a second is ignored, and one after a second counts (his v134 log: two taps a game-second apart at 49:08 turned it on and off for two riders)', sg['twice'] == [1000, 4, 4, 0], f"the guard (ms), on after one press, after a second at once, after a third a second later: {sg['twice']}")
     rule('rings say what a soldier is doing (N600; drawn, counted on the canvas): three on Hold add three inner rings and two told To the death two filled ones, a broken man a dashed ring and a white flag', sg['rings'] == [5, 2, 1, 1], f"rings added, fills added, dashed rings added, flags added: {sg['rings']}")
     rule('eight picked archers show one line round what they can reach, nowhere nearer than their reach on flat ground and more than a tile farther downhill; one archer shows none (N600: "the archer marks go by group. Doest apply to single soldiers")', sg['reach'][0] == 2 and sg['reach'][1] >= 8 and sg['reach'][2] >= sg['reach'][4] and sg['reach'][3] > sg['reach'][2] + 1 and sg['reach'][5] is None, f"least archers, corners, nearest and farthest (tiles), reach, with one archer: {sg['reach']}")
     rule('"Your X is attacked at Y" goes to the match log and not to the mail (535 of his 537 mail lines); with a struck camp off the screen one arrowhead points up to it, and looking at the camp one points down to his struck Town Center; the red dot still stands', sg['struck'][0] == 2 and sg['struck'][1] == '6' and sg['struck'][2] is True and sg['struck'][3] == 0 and sg['struck'][5] is True and sg['struck'][6] == '2' and not sg['errors'], f"things struck, arrowheads' ways (0 east, 2 south, 6 north), in the log, in the mail, a nearest-foes marker, the red dot, ways from the camp: {sg['struck']}; errors {sg['errors']}")
