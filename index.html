@@ -540,8 +540,9 @@ return { ...r, top: ry }; } return r; }
 // E294
 let RES = null; const UPA = SPRITE.up, TECHAT = {}; for (const [c, e] of Object.entries(BOOKS.tech)) (TECHAT[e.value.at] = TECHAT[e.value.at] || []).push(c);
 const tierOf = (code, side) => [...(known.get(side) || new Set())].filter((c) => BOOKS.tech[c].value.tier === B[code][3]).length, upOf = (code, side) => { const k = known.get(side) || new Set(), at = TECHAT[code] || [], n = at.filter((c) => k.has(c)).length; return +!!n + +(!!n && n >= at.length * UPA.half); }; // E2401
+const JOIN = { v: null, m: new Set() }, joinOf = (t) => { if (JOIN.v !== WALKV) { JOIN.v = WALKV; JOIN.m.clear(); for (const b of things) if (b.kind === 'bld' && SPRITE[B[b.code][3]]?.level?.join) JOIN.m.add(b.j * N + b.i); } const k = t.j * N + t.i, at = (q) => +JOIN.m.has(q); return '' + at(k + 1) + at(k + N) + at(k - 1) + at(k - N); }; // E2869
 const levelOf = (t) => { const [, , , art] = B[t.code], L = SPRITE[art]?.level;
-  return [!L ? L : L.season ? season() : L.spent ? +!t.amount : L.flock ? t.sheep : L.age ? +((SIDES[t.side] || {}).age >= L.age) : fromKnown(tierOf, t.code, t.side), fromKnown(upOf, t.code, t.side)]; };
+  return [!L ? L : L.join ? joinOf(t) : L.season ? season() : L.spent ? +!t.amount : L.flock ? t.sheep : L.age ? +((SIDES[t.side] || {}).age >= L.age) : fromKnown(tierOf, t.code, t.side), fromKnown(upOf, t.code, t.side)]; };
 function plinth(x0, x1, yf, h, d, k) { if (!RES) return; const { foot: F, shade, line, top, stone: [sw, sh, gap, edge], lift, rim: rl } = UPA;
   P_([[x0, yf], [x1, yf], [x1, yf - F], [x0, yf - F]], STONE, LINE, line); P_([[x1, yf], [x1 + k, yf - d], [x1 + k, yf - d - F], [x1, yf - F]], lit(STONE, shade), LINE, line);
   if (RES === top) for (let y = yf - gap; y > yf - h + edge; y -= gap) for (const x of [x0, x1 - sw]) P_([[x, y], [x + sw, y], [x + sw, y - sh], [x, y - sh]], lit(STONE, lift), LINE, rl); }
@@ -613,6 +614,20 @@ post(C[2][0], C[2][1], 3.8); rail(C[1], C[2]); rail(C[0], C[1]); for (let i = 1;
 post(C[1][0], C[1][1], 3.8); } L_(-w / 2, d / 2, w / 2, d / 2, c, 1); }
 const RG = (x, y, r0, r1, stops) => { const q = g.createRadialGradient(x, y, r0, x, y, r1); stops.forEach((c, i) => q.addColorStop(i / (stops.length - 1), c)); return q; };
 const BLDTOP = Object.fromEntries(Object.entries(SPRITE).filter(([, v]) => v.top).map(([k, v]) => [k, v.top])); // E73
+const sideOn = (x1, yf, f) => { g.save(); g.transform(ART_T * ART_S, -ART_T, 0, 1, x1, yf); f(); g.restore(); }; // E2869
+const teeth = (x0, x1, y, col) => { for (let x = x0 + 0.5; x < x1 - 1.6; x += 3.3) { P_( [ [x, y], [x + 2.1, y], [x + 2.1, y - 2.8], [x, y - 2.8], ], col, LINE, 0.3, ); L_(x + 0.2, y - 2.8, x + 1.9, y - 2.8, 'rgba(255,245,210,.35)', 0.3); } }; // E2869
+const joined = (lv) => [0, 1, 2, 3].map((n) => String(lv || '')[n] === '1'); // E2869
+function rampart(w, h, col, lv, door) { const [nr, nf, nl, nb] = joined(lv), d = w * ART_T, x0 = -w / 2, x1 = w / 2, yf = d / 2, k = d * ART_S, dark = lit(col, -0.3); // E2869
+if (!nb) { g.save(); g.translate(k, -d); teeth(x0, x1, yf - h, lit(col, -0.12)); g.restore(); } if (!nl) sideOn(x0, yf - h, () => teeth(0, w, 0, dark)); sides(x0, x1, yf, h, d, col);
+sideOn(x1, yf, () => { texture('stone', 0, -h, w, 0, col); if (door === 'side') gateway(w / 2, 0, h); }); ao( [ [x1, yf], [x1 + k, yf - d], [x1 + k, yf - d - h], [x1, yf - h], ], yf, h * 0.5, );
+P_( [ [x0, yf], [x1, yf], [x1, yf - h], [x0, yf - h], ], LG(x0, 0, x1, 0, [lit(col, 0.02), lit(col, -0.2)]), LINE, 0.5, ); texture('stone', x0, yf - h, x1, yf, col); if (door === 'front') gateway(0, yf, h);
+ao( [ [x0, yf], [x1, yf], [x1, yf - h], [x0, yf - h], ], yf, h * 0.4, ); rim(x0, yf - h, x1, yf - h, 0.4); if (!nf) teeth(x0, x1, yf - h, lit(col, 0.06)); if (!nr) sideOn(x1, yf - h, () => teeth(0, w, 0, dark)); return { d, k, yf }; }
+function gateway(x, y, h) { const w = 3.2, top = h * 0.62; g.beginPath(); g.moveTo(x - w, y); g.lineTo(x - w, y - top + w); g.quadraticCurveTo(x - w, y - top, x, y - top); g.quadraticCurveTo(x + w, y - top, x + w, y - top + w); g.lineTo(x + w, y); g.closePath(); g.fillStyle = '#1c1410'; g.fill(); // E2869
+P_( [ [x - w + 0.5, y], [x - 0.2, y], [x - 0.2, y - top + 1.6], [x - w + 0.5, y - top + 2.6], ], LG(x - w, 0, x, 0, ['#8a6a44', '#5e4022']), LINE, 0.3, ); P_( [ [x + 0.2, y], [x + w - 0.5, y], [x + w - 0.5, y - top + 2.6], [x + 0.2, y - top + 1.6], ], LG(x, 0, x + w, 0, ['#7a5c3a', '#4e341a']), LINE, 0.3, );
+for (const yy of [0.3, 0.62]) L_(x - w + 0.5, y - top * yy, x + w - 0.5, y - top * yy, '#2a1a0a', 0.5); }
+function stakes(lv, col) { const [nr, nf, nl, nb] = joined(lv), w = 10, d = w * ART_T, k = d * ART_S, along = nr || nl || !(nf || nb), log = (x, y, n) => { const hh = 14.5 + ((n * 7) % 3) * 0.8; P_( [ [x - 1.25, y], [x + 1.25, y], [x + 1.25, y - hh + 2.4], [x, y - hh], [x - 1.25, y - hh + 2.4], ], LG(x - 1.25, 0, x + 1.25, 0, [lit(col, 0.16), lit(col, -0.34)]), LINE, 0.35, ); }, // E2869
+arm = (u0, u1) => sideOn(0, d / 2, () => { for (let u = u1 - 1.2; u >= u0; u -= 2.5) log(u, 0, Math.round(u)); L_(u0, -9.5, u1, -9.5, lit(col, -0.5), 0.8); }), row = (a, b) => { g.save(); g.translate(k / 2, 0); for (let x = a + 1.2; x <= b; x += 2.5) log(x, 0, Math.round(x)); L_(a, -9.5, b, -9.5, lit(col, -0.5), 0.8); g.restore(); };
+if (nb) arm(w / 2, w); if (along) row(nl || !nr ? -w / 2 : 0, nr || !nl ? w / 2 : 0); if (nf) arm(0, w / 2); }
 const ART = {
 keep(c, o, v) { const r = block(50, 22, PLASTER, 'timber', 'gable', TILE, 12); const d = r.d; P_( [ [-26, d / 2 + 1], [26, d / 2 + 1], [26, d / 2 - 4], [-26, d / 2 - 4], ], STONE, LINE, 0.5, );
 texture('stone', -26, d / 2 - 4, 26, d / 2 + 1, STONE); g.save(); g.translate(15, d / 2 - 4); const tk = sides(-5, 5, 0, 40, 10 * ART_T, STONE); P_( [ [-5, 0], [5, 0], [5, -40], [-5, -40], ],
@@ -641,8 +656,7 @@ L_(-9, f - 44, -2, f - 44, c, 2); L_(2, f, 2, f - 30, lit(PLANK, -0.6), 0.8); fo
 abatis(c) { const d = 10 * ART_T, f = d / 2; P_( [ [-6, f - 1], [6, f - 3], [6, f - 6], [-6, f - 4], ], lit('#4a3018', -0.2), LINE, 0.4, ); E_(-7, f - 2, 2.2, 1.3, lit('#5a3c22', -0.3), LINE, 0.3);
 for (const [x, y] of [ [-4, f - 4], [-1, f - 5], [2, f - 5.5], [5, f - 6], ]) { L_(x, y, x + 1.5, y - 5, lit('#4a3018', -0.1), 1.1); L_(x + 1.5, y - 5, x + 3, y - 3, lit('#4a3018', -0.1), 0.9);
 L_(x + 1.2, y - 4, x + 1.5, y - 5, '#e8dcc4', 0.9); L_(x + 2.5, y - 3.6, x + 3, y - 3, '#e8dcc4', 0.8); } },
-palisade(c) { const d = 10 * ART_T, f = d / 2; for (let i = 0; i < 4; i++) { const x = -4.5 + i * 3; P_( [ [x - 1.2, f], [x + 1.2, f], [x + 1.2, f - 13], [x, f - 16], [x - 1.2, f - 13], ],
-lit(PLANK, i === 3 ? -0.45 : 0.05 - i * 0.08), LINE, 0.4, ); } L_(-5.5, f - 9, 5.5, f - 9, lit(PLANK, -0.5), 1.2); },
+palisade(c, o, lv) { stakes(lv, PLANK); },
 house(c) { const r = block(20, 12, PLASTER, 'timber', 'gable', THATCH, 9); door(-4, r.d / 2, 4, 7); win(4.5, r.d / 2 - 4.6, 2, 2.4, true); L_(-10, r.d / 2 - 0.5, 10, r.d / 2 - 0.5, c, 1.2);
 const m = r.k / 2; P_( [ [5 + m, -20], [7.4 + m, -20], [7.4 + m, -25], [5 + m, -25], ], lit('#6a5a4a', -0.2), LINE, 0.3, ); },
 aqueduct(c) { const d = 30 * ART_T; sides(-17, 17, d / 2, 28, 8 * ART_T, STONE); P_( [ [-17, d / 2], [17, d / 2], [17, d / 2 - 28], [-17, d / 2 - 28], ],
@@ -750,19 +764,16 @@ L_(bx - 6, by - 1.5, bx + 6.8, by - 1.5, '#c9a46a', 0.5); post(bx + 0.5, by - 0.
 0.25, ); banner(pw + 0.6, d / 2 - 1.8, c, 6); },
 tower(c, o, tier) { const T = TOWER_LOOK[tier || 0], d = 20 * ART_T, w = T.w, h = T.h, f = d / 2; if (T.batter) { const b = w + 5, dk = 16 * ART_T, k = dk * ART_S; P_( [ [b, f + 2], [b + k, f + 2 - dk],
 [w + k, f - 10 - dk], [w, f - 10], ], lit(STONE, -0.6), LINE, 0.5, ); P_( [ [-b, f + 2], [b, f + 2], [w, f - 10], [-w, f - 10], ], LG(-b, 0, b, 0, [lit(STONE, -0.16), lit(STONE, -0.6)]), LINE, 0.6, );
-texture('stone', -b + 2, f - 10, b - 2, f + 2, STONE); } sides(-w, w, f - (T.batter ? 10 : 0), h - (T.batter ? 10 : 0), 16 * ART_T, T.wall); P_( [ [-w, f - (T.batter ? 10 : 0)],
+texture('stone', -b + 2, f - 10, b - 2, f + 2, STONE); } if (!T.hoard) { g.save(); g.translate(16 * ART_T * ART_S, -16 * ART_T); teeth(-w - 1, w + 1, f - h - 3, lit(T.wall, -0.12)); g.restore(); sideOn(-w - 1, f - h - 3, () => teeth(0, 17, 0, lit(T.wall, -0.3))); } sides(-w, w, f - (T.batter ? 10 : 0), h - (T.batter ? 10 : 0), 16 * ART_T, T.wall); sideOn(w, f - (T.batter ? 10 : 0), () => { texture('stone', 0, -(h - (T.batter ? 10 : 0)), 16, 0, T.wall); if (!T.guns) for (let y = -(h - (T.batter ? 10 : 0)) + 14; y < -8; y += 14) win(8, y, 1.2, 4, '#14100c'); }); /* E2869 */ P_( [ [-w, f - (T.batter ? 10 : 0)],
 [w, f - (T.batter ? 10 : 0)], [w, f - h], [-w, f - h], ], LG(-w, 0, w, 0, [lit(T.wall, -0.08), lit(T.wall, -0.48)]), LINE, 0.6, ); texture('stone', -w, f - h, w, f - (T.batter ? 10 : 0), T.wall);
 if (T.hoard) { P_( [ [-w - 3, f - h], [w + 3, f - h], [w + 3, f - h - 7], [-w - 3, f - h - 7], ], LG(-w, 0, w, 0, [lit(PLANK, 0.08), lit(PLANK, -0.45)]), LINE, 0.5, );
 for (let x = -w; x <= w; x += 4) L_(x, f - h, x, f - h - 7, lit(PLANK, -0.6), 0.6); P_( [ [-w - 4, f - h - 7], [w + 4, f - h - 7], [0, f - h - 19], ],
 LG(-w, 0, w, 0, [lit(SLATE, 0.16), lit(SLATE, -0.4)]), LINE, 0.6, ); } else { P_( [ [-w - 1, f - h], [w + 1, f - h], [w + 1, f - h - 3], [-w - 1, f - h - 3], ], T.wall, LINE, 0.4, );
-crenels(-w - 1, w + 1, f - h - 3, T.wall); } if (T.guns) for (const x of [-w * 0.5, w * 0.5]) { P_( [ [x - 2.6, f - h + 8], [x + 2.6, f - h + 8], [x + 2.6, f - h + 3], [x - 2.6, f - h + 3], ],
+crenels(-w - 1, w + 1, f - h - 3, T.wall); sideOn(w + 1, f - h, () => { P_( [ [0, 0], [17, 0], [17, -3], [0, -3], ], lit(T.wall, -0.4), LINE, 0.4, ); teeth(0, 17, -3, lit(T.wall, -0.4)); }); } if (T.guns) for (const x of [-w * 0.5, w * 0.5]) { P_( [ [x - 2.6, f - h + 8], [x + 2.6, f - h + 8], [x + 2.6, f - h + 3], [x - 2.6, f - h + 3], ],
 '#14100c', LINE, 0.3, ); L_(x, f - h + 5.5, x + 1.5, f - h + 7, '#2e2a26', 1.6); } else for (let y = f - h + 14; y < f - 8; y += 14) win(0, y, 1.2, 4, '#14100c');
 banner(T.hoard ? 0 : w - 2, f - h - (T.hoard ? 19 : 3), c, T.flag); },
-wall(c) { const d = 10 * ART_T; P_( [ [-5, d / 2], [5, d / 2], [5, d / 2 - 18], [-5, d / 2 - 18], ], LG(-5, 0, 5, 0, [lit(STONE, -0.13), lit(STONE, -0.42)]), LINE, 0.5, );
-texture('stone', -5, d / 2 - 18, 5, d / 2, STONE); P_( [ [-5, d / 2 - 18], [5, d / 2 - 18], [5, -d / 2 - 18], [-5, -d / 2 - 18], ], lit(STONE, 0.13), LINE, 0.4, ); P_( [ [-5, d / 2 - 18],
-[-2, d / 2 - 18], [-2, d / 2 - 20.5], [-5, d / 2 - 20.5], ], STONE, LINE, 0.3, ); P_( [ [1, d / 2 - 18], [4, d / 2 - 18], [4, d / 2 - 20.5], [1, d / 2 - 20.5], ], STONE, LINE, 0.3, ); },
-gate(c) { const d = 10 * ART_T; P_( [ [-5, d / 2], [5, d / 2], [5, d / 2 - 20], [-5, d / 2 - 20], ], LG(-5, 0, 5, 0, ['#8a6a44', '#5a3a1c']), LINE, 0.5, );
-L_(-5, d / 2 - 6, 5, d / 2 - 6, '#2a1a0a', 0.7); L_(-5, d / 2 - 14, 5, d / 2 - 14, '#2a1a0a', 0.7); P_( [ [-2, d / 2 - 20], [2, d / 2 - 20], [2, d / 2 - 23], [-2, d / 2 - 23], ], c, ); },
+wall(c, o, lv) { rampart(10, 18, STONE, lv); },
+gate(c, o, lv) { const [nr, nf, nl, nb] = joined(lv), r = rampart(10, 23, lit(STONE, -0.06), lv, nf || nb ? (nr || nl ? 'front' : 'side') : 'front'); P_( [ [-2.2, r.yf - 23], [2.2, r.yf - 23], [2.2, r.yf - 20.6], [-2.2, r.yf - 20.6], ], c, LINE, 0.3, ); },
 farm(c, o, v) { const w = 30, crop = ['#8fb84a', '#e0c266', '#d9a93e', '#a39a86'][v],
 dark = ['#5f8a2e', '#b8962e', '#a67a22', '#7a7262'][v]; field(w, '#7a5e36', c, () => { for (let i = 0; i < 7; i++) { const t0 = (i + 0.08) / 7,
 t1 = (i + 0.92) / 7, a = gpt(w, 0.03, t0), b = gpt(w, 0.97, t0), c2 = gpt(w, 0.97, t1), d2 = gpt(w, 0.03, t1); P_([a, b, c2, d2], LG(0, a[1], 0, d2[1], [i % 2 ? crop : lit(crop, 0.12), dark]));
