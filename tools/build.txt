@@ -1,19 +1,11 @@
-# Build (Albert, Dec 2 2026 20:45: "You can build. Make sure you review the building core values first. Then build build build. As much and as thoroughly as you can. Feel free to fix- clean - optimize - streamline any code things you find elsewhere if you see it during the build."; one build and no split, his call at 20:15: "the things that we split we never ever get to, I'd rather do as much as you can tonight if things break, they break"): v135, attack a front. In order, each part its own commit and cut only if it fails: four small fixes (Hold and Form with nobody picked act on the soldiers last ordered; a second tap on To the death within a moment is ignored; the age tip goes; the food tip counts the farms research allows); a drag box over foes targets them as a group and a tap one man (20:06 "when you do a drag, that's when you target a group. When you tap a singular person, then it's just that person"), the order lasting until the group is gone, his men spread along it up to three on one and not chasing; the group lives (20:09: soldiers who walk in are covered by it; one who walks off is dropped; a split follows the larger part); one outline round the targeted group in place of the ring and line (20:02), and the picked archers' reach as one outline for the group (19:56); the War card's Them side mirroring his (20:15, 20:25): their types and counts to drop or add, Attack, Clear, Pursuit in three steps (Stand, Engage, Chase), and the Us and Them toggle; rivals choose an approach point after a wave breaks (20:39 "not the other end of the town, just a better route. It still has to make sense"); struck on a march, the men striking them are cleared as a group before they march on; forming up without the shared-route knot (his four pictures: 65 archers, 2 min 46 s), a Form change on a march no longer stopping the group; rings for Hold, To the death and broken, and one mark for an attack in place of the "is attacked" lines; the trace of why rivals sit, and their army growing if it is the odds (20:45 "it has to make sense for them. Not an arbitrary rule"). Not in it: Farm in the Build menu (Claude's, withdrawn at his "Why is the farm moving?"), the last charge ("I wouldn't do last charge"), the small map, removing the mailbox, routes weighing slope, cavalry charging (not ruled). Play changes for every side: the kept match is kept again if its fingerprint moves.
-86ca92a2
+# Build (Albert, Dec 7 2026 21:30: "Ok build - go go go." then "do you think you should do all three builds but different commits so if I fall asleep you carry on till you're done? And can you give me the current latest link or one within 30 mins so I can start playing? Ok proceed."): v136, the first of three, the fixes that leave play exactly as it was. Each its own commit: big fights at speed (a soldier's group strength worked out once a look, not once per enemy he weighs: the Dec 7 audit measured 71 ms a step at 180 a side against a 12 ms budget, and the same match move for move with the fix); sound comes back after an interruption (the cooldowns kept the old clock's times when the sound was rebuilt); the screen may sleep while the game is paused; the Paused panel goes when a tap on the map resumes play; the camera glides to where it was sent while paused, and a paused game no longer feeds the quality step-down; the Jobs bar marks its skills learned so the tips stop repeating. v137 (the fixes that change play) and v138 (villagers fight, priests, medics, spies, rally points, tight outlines) follow at their own links.
+befbd70
 index.html
 menu.js
 combat.js
-econ.js
-ai.js
-books/measure.js
-books/words.js
-books/screen.js
-books/sprites.js
+sound.js
 books/comments.js
-books/citations.js
-books/units.js
 tools/check.py
-tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
