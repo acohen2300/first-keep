@@ -141,15 +141,15 @@ function* thinking(side) { const s = SIDES[side], P = per(side), h = home(side),
   if (P.bold < AT.never) decideWar(side, P); if (!WAR.waves[side]) chokeClaim(side, [P.foe, ...D.players].find((p) => WAR.atWar(side, p) && home(p))); // E2463
   yield; if (P.diplo) diplomacy(side, P); allyDuty(side); }
 // E543
-function economy(side, P, h, saving, put) { const s = SIDES[side], R = s.store; if (s.age < EC.age || FK.K.t < EC.at) return;
+function economy(side, P, h, saving, put) { const s = SIDES[side], R = s.store, m = mind[side]; if (!(m.routeT > FK.K.t)) { m.routeT = FK.K.t + EC.route; for (const c of units()) if (c.side === side && FK.has(c, 'Trade') && !c.route) { const f = ECON.bestTarget(side, c); if (f) ECON.setRoute(c, f, true, false); } } // E2827
+  if (s.age < EC.age || FK.K.t < EC.at) return;
   const post = blds(side).find((b) => ECON.idlePost(b) && ECON.yieldOf(b) && ![FOOD, WOOD].includes(ECON.yieldOf(b)) && (!A.plots[b.code] || plotPays(side, b.code))); if (post) { const [u] = ECON.villagersOf(side).filter((v) => !ECON.posted(v)).sort((a, b) => dist(a, post) - dist(b, post)); if (u) ECON.gatherAt(u, post); }
   if (saving) return; const age = ECON.ageCost(side); if (R[GOLD] - of(age && age[GOLD]) > EC.venture.spare && s.ventures.length < EC.venture.most) ECON.venture(side, EC.venture.amt);
   if (ECON.canPay(side, EC.post.cost)) { const [f] = ECON.stops().filter((x) => !ECON.postOn(x) && dist(x, h) < EC.post.far * D.tile).sort((a, b) => dist(a, h) - dist(b, h)); if (f && put(POST, f, RG.post)) return; }
   if (!P.trade) return; if (!count(side, MARKET)) { if (ECON.canPay(side, EC.market)) put(MARKET, h, RG.build); return; }
   const brew = P.name === EC.brew; if (!brew && !count(side, PASTURE) && ECON.canPay(side, EC.pasture)) return put(PASTURE, h, RG.build); // E1407
   if (!count(side, SHOP) && ECON.canPay(side, EC.shop)) { const b = put(SHOP, h, RG.build); if (b) ECON.setMake(b, brew ? EC.beer : EC.cloth); return; }
-  const cs = units().filter((c) => c.side === side && FK.has(c, 'Trade')); if (mine(side, (c) => tick(c, 'Trade')) < EC.caravans) train(side, kindOf('Trade'));
-  if (FK.every(EC.route)) for (const c of cs) if (!c.route) { const f = ECON.bestTarget(side, c); if (f) ECON.setRoute(c, f, true, false); } }
+  if (mine(side, (c) => tick(c, 'Trade')) < EC.caravans) train(side, kindOf('Trade')); }
 // E544
 const freeOf = (side, not = []) => WAR.armyFree(side, 'rout').filter((u) => !u.goal && !u.drill && !u.esc && !not.includes(u)), beset = (side) => !!home(side) && FK.units().some((u) => SIDES[u.side] && WAR.atWar(side, u.side) && ECON.soldier(u.code) && dist(u, home(side)) < DP.help.near * D.tile);
 const losing = ECON.losing, allyGo = (side, q) => { const a = SIDES[side].ally; return a != null && a !== ME && !ECON.fell(a) && WAR.atWar(a, q) && !WAR.waves[a] && home(a) ? freeOf(a) : []; };
