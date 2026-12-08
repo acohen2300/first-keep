@@ -375,7 +375,7 @@ function convert(u, dt) { const t = u.cv, full = !!t && (armed(t) ? ECON.armyFul
   if (!t || !alive(t) || t.inside || !SIDES[t.side] || !atWar(u.side, t.side) || full || u.cvCd > K.t) { Object.assign(u, { job: 'idle', cv: null }); return true; }
   if (gap(u, t) > CV.r) { u.cvT = due(u.cvT - dt) ? null : u.cvT - dt; if (!u.path && due(u.rp)) { u.rp = D.repath; FK.go(u, t.k); } return true; }
   u.path = null; u.cvT = (u.cvT || null) + dt; if (u.cvT < CV.secs * FK.stat(u.code, u.side, 'convert')) return true; const was = t.side;
-  Object.assign(t, { side: u.side, job: 'idle', target: null, focus: null, bn: null, hb: null, path: null, goal: null, was: null, ord: null }); t.hpMax = hpMax(t); t.hp = Math.min(t.hp, t.hpMax);
+  Object.assign(t, { side: u.side, job: 'idle', target: null, focus: null, aimT: null, bn: null, hb: null, home: null, esc: null, path: null, then: null, goal: null, was: null, ord: null, co: null, sent: false, stand: false, holdNext: false, mute: false, wall: false, drill: null, amb: null, hid: false, heart: null, broke: false, go: false, routAt: null }); /* E2825 */ t.hpMax = hpMax(t); t.hp = Math.min(t.hp, t.hpMax);
   Object.assign(u, { cvCd: K.t + CV.cd, cvT: null, job: 'idle', cv: null }); const name = FK.SH[t.code].name.toLowerCase(); if (u.side === ME) { rebattalion(); say(TW.convert.won, { name }); } else if (was === ME) say(TW.convert.lost, { name }); return true; }
 // E982
 function heal(dt) { const H = [...FK.blds().filter((t) => FK.has(t, 'Heal') && up(t)), ...units().filter((u) => FK.has(u, 'Heal') && !u.inside && alive(u))]; if (!H.length) return; // E470
