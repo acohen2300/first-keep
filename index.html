@@ -1568,10 +1568,10 @@ function followCam(dt) { if (cam.follow) { const P = FK.picked().filter((u) => u
 const W1 = () => K.wind / WX.wind.most, rgba = (c, a) => `rgba(${c},${+a})`;
 const kelvinRGB = (k) => { const t = k / KLV.t, [r0, r1, r2] = KLV.r, [g0, g1, g2, g3, g4] = KLV.g, [b0, b1, b2] = KLV.b, lo = t <= KLV.knee;
   return [lo ? KLV.max : r0 * (t - r1) ** r2, lo ? g0 * Math.log(t) + g1 : g2 * (t - g3) ** g4, t >= KLV.knee ? KLV.max : t <= KLV.low ? null : b0 * Math.log(t - b1) + b2].map((v) => Math.round(clamp(v, 0, KLV.max))); };
-const FLAME_RGB = Object.fromEntries(Object.entries(FLM).map(([k, f]) => [k, kelvinRGB(f.K)])), flameLife = (k) => (FLM[k].covered || !(K.rain > 0 || K.snowing > 0) ? 1 : LGT.wet);
+const FLAME_RGB = Object.fromEntries(Object.entries(FLM).map(([k, f]) => [k, kelvinRGB(f.K)])), flameLife = (k) => (FLM[k].covered || !(K.rain > D.air.wet || K.snowing > D.air.wet) ? 1 : LGT.wet); // E2830
 const FLK = LGT.fl, FLW = (Math.PI * 2 * FLK.c) / Math.sqrt(FLK.D), flick = (seed) => { const t = performance.now() / DRW.ms; return (Math.sin(FLW * t + seed) + Math.sin(FLW * FLK.r * t + seed * FLK.r)) / 2; }; // E949
 const GLOWS = new Map(); // E1016
-function glowAt(c, x, y, kind, z, seed = 0) { const dark = Math.max(nightOf(), LGT.rain * (K.rain > 0)), life = flameLife(kind) * (1 + FLK.glow * flick(seed)); if (dark < LGT.dark) return; // E610
+function glowAt(c, x, y, kind, z, seed = 0) { const dark = Math.max(nightOf(), LGT.rain * (K.rain > D.air.wet)), life = flameLife(kind) * (1 + FLK.glow * flick(seed)); if (dark < LGT.dark) return; // E610
   const r = LGT.k * Math.sqrt(FLM[kind].p) * z * life; let cv = GLOWS.get(kind); if (!cv) { const R = Math.ceil(LGT.k * Math.sqrt(FLM[kind].p) * dpr), col = FLAME_RGB[kind], [n, sz] = LGT.falloff, E = (f) => 1 / (f * f + sz * sz), E0 = E(null), Er = E(1); cv = Object.assign(document.createElement('canvas'), { width: R + R, height: Math.ceil((R + R) * TILT) }); const x2 = cv.getContext('2d'), g = x2.createRadialGradient(R, R, 0, R, R, R); // E714
     for (let i = 0; i <= n; i++) { const f = i / n; g.addColorStop(f, rgba(col, (LGT.a * (LGT.bright[kind] || 1) * (E(f) - Er)) / (E0 - Er))); } x2.scale(1, TILT); x2.fillStyle = g; x2.beginPath(); x2.arc(R, R, R, 0, Math.PI * 2); x2.fill(); GLOWS.set(kind, cv); }
   c.globalCompositeOperation = 'lighter'; c.globalAlpha = dark; c.drawImage(cv, x - r, y - r * TILT, r + r, (r + r) * TILT); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
@@ -1580,7 +1580,7 @@ function flame(c, x, y, kind, z, seed) { const F = FLM[kind]; if (!F.s || still(
   c.fillStyle = CLT.heart; c.beginPath(); c.ellipse(x + lean * hx, y - s * hy * fl, s * hw, s * hh * fl, 0, -Math.PI, Math.PI); c.fill();
   if (!F.covered) { const [cr, ca] = LGT.core, R = s * tall * cr * fl, cx2 = x + lean * hx, cy2 = y - s * hy * fl, h = c.createRadialGradient(cx2, cy2, 0, cx2, cy2, R); h.addColorStop(0, rgba(hexRGB(CLT.core).join(), ca)); h.addColorStop(1, rgba(FLAME_RGB[kind], 0)); c.globalCompositeOperation = 'lighter'; c.fillStyle = h; c.beginPath(); c.arc(cx2, cy2, R, 0, Math.PI * 2); c.fill(); c.globalCompositeOperation = 'source-over'; } } // E964
 const CAMPS = []; let campT = -Infinity; // E950
-function lightsOf() { const out = []; if (nightOf() <= LGT.night) { CAMPS.length = 0; campT = -Infinity; } if (nightOf() < LGT.dark && !(K.rain > 0) && !blds().some((t) => t.fire > 0)) return out; // E611
+function lightsOf() { const out = []; if (nightOf() <= LGT.night) { CAMPS.length = 0; campT = -Infinity; } if (nightOf() < LGT.dark && !(K.rain > D.air.wet) && !blds().some((t) => t.fire > 0)) return out; // E611
   for (const t of rest()) { if (t.kind === 'bld') { if (fire('hide', t)) continue; const up = !(t.done < 1);
       if (t.fire > 0 || (up && t.hp < t.hpMax * LGT.hurt)) out.push([t, 'blaze']); else { if (up && LGT.hearth.includes(SH[t.code].look)) out.push([t, 'hearth']); if (up && !has(t, 'Line') && !has(t, 'Field')) out.push([t, 'lantern']); } } // E930
     else if (LGT.looks[(KIND[t.kind] || {}).look]) out.push([t, LGT.looks[KIND[t.kind].look]]); }
