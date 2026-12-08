@@ -433,7 +433,9 @@ const sim = (dt) => { safe(climate, dt); safe(step, dt); each('tick', dt); safe(
 function loop(now) { const wall = (now - last) / 1000; if (wall >= DRW.slack / rate()) { const dt = paused ? null : Math.min(SIM.cap, wall || 0) * (show.fast ? D.fast : show.speed); last = now; frameDt = dt; if (!document.hidden) try { const w0 = performance.now(); if (!paused && play) { const DT = 1 / SIM.hz; acc += dt; let n = 0; while (acc >= DT && n < SIM.catchup && performance.now() - w0 < SIM.budget) { sim(DT); acc -= DT; n++; } if (acc >= DT) acc = 0; DRAW.alpha = clamp(acc / DT, 0, 1); } const w1 = performance.now();
   if (paused) wakeOn(false); // E2814
   followCam(dt ?? Math.min(SIM.cap, wall || 0)); // E2815
-  const cs = [cam.x, cam.y, cam.z].join(); if (!resting() || want || cs !== camSeen) { camSeen = cs; draw(); meter(wall, w1 - w0, performance.now() - w1); } const w2 = performance.now(), due = DRW.ms / rate(), late = Math.min(wall, SIM.cap) * DRW.ms; shed(late > due * DRW.lag ? Math.max(w2 - w1, late - due) : w2 - w1, wall); } catch (e) { fault(e); } } requestAnimationFrame(loop); } // E998
+  const cs = [cam.x, cam.y, cam.z].join(), drew = !resting() || want || cs !== camSeen; if (drew) { camSeen = cs; draw(); meter(wall, w1 - w0, performance.now() - w1); } const w2 = performance.now(), due = DRW.ms / rate(), late = Math.min(wall, SIM.cap) * DRW.ms;
+  if (drew) shed(late > due * DRW.lag ? Math.max(w2 - w1, late - due) : w2 - w1, wall); // E2816
+  } catch (e) { fault(e); } } requestAnimationFrame(loop); } // E998
 // E655
 const SV = D.save, TG = SV.tags, WS = fromBook('words').start, TEST = /[?&]test\b/.test(location.search), FAULTS = new Map(), WARN = { cls: fromBook('words').mail.urgent }, told = (w, key, t) => w.replace(key, () => String(t).replace(/</g, '&lt;')), BASE0 = {}; let fightT = null, failT = -Infinity;
 if (TEST) show.P = true; // E894
