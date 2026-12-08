@@ -1,11 +1,16 @@
-# Build (Albert, Dec 7 2026 21:30: "Ok build - go go go." then "do you think you should do all three builds but different commits so if I fall asleep you carry on till you're done? And can you give me the current latest link or one within 30 mins so I can start playing? Ok proceed."): v136, the first of three, the fixes that leave play exactly as it was. Each its own commit: big fights at speed (a soldier's group strength worked out once a look, not once per enemy he weighs: the Dec 7 audit measured 71 ms a step at 180 a side against a 12 ms budget, and the same match move for move with the fix); sound comes back after an interruption (the cooldowns kept the old clock's times when the sound was rebuilt); the screen may sleep while the game is paused; the Paused panel goes when a tap on the map resumes play; the camera glides to where it was sent while paused, and a paused game no longer feeds the quality step-down; the Jobs bar marks its skills learned so the tips stop repeating. v137 (the fixes that change play) and v138 (villagers fight, priests, medics, spies, rally points, tight outlines) follow at their own links.
-befbd70
+# Build (Albert, Dec 7 2026 21:30: "Ok build - go go go."; "do you think you should do all three builds but different commits so if I fall asleep you carry on till you're done?"): v137, the second of three, the fixes that change play, each proven against v136 first. Orders: one reset for every order (Hold on men fighting mid-Move no longer stops them shooting; after an attack order nobody walks to an old Move spot; a target then a Move no longer blinds them); a Move during a fight means leave; men on an attack order at one man or one building fight back as a group and go back to it. Rivals: a soldier who broke once attacks buildings again on his next order; one who rallied at home is free for the next wave; a party sent to hold a place weighs its own foes; a converted soldier brings none of his old orders; caravans are given routes. World: rain that has all but stopped no longer blunts blades; ground cleared of trees can be built on; a quarry worker with a full load earns. Screen: a picked tile is edged green; the cost fades red to white to light green; one flag an order over its own men; a tap inside a waiting outline lets the group go. v138 (villagers fight, priests, medics, spies, rally points, the follow camera, tight outlines) follows at its own link.
+87530db
 index.html
 menu.js
 combat.js
-sound.js
+econ.js
+ai.js
+books/measure.js
+books/screen.js
 books/comments.js
+books/citations.js
 tools/check.py
+tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
