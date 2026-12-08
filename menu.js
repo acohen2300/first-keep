@@ -145,6 +145,7 @@ const VERBS = {
   mail: { label: () => { const n = mail.filter((m) => m.t > S.mailT).length; return `<span class="t">${SVG.mail}${n ? `<b class="badge">${n}</b>` : ''}</span>`; }, whyNot: () => '', run: () => { S.tab = S.tab === 'Mail' ? null : 'Mail'; S.mailT = FK.K.t; } },
   goto: { label: (i) => { const m = mail[i]; return `<small>${MWD.groups[m.grp] || m.grp}</small>${m.text}${m.times.length > [m].length ? ` ×${m.times.length}` : ''}`; }, whyNot: () => '', run: (i) => { const m = mail[i]; if (m && m.at) { FK.cam.follow = false; FK.camGo(...FK.toView(m.at.bx, m.at.by, D.land)); S.tab = null; } } },
   pause: { label: () => (FK.paused() ? SVG.play : TP_.mark), whyNot: () => '', run: () => { FK.pause(); } }, // E702
+  follow: { label: () => SVG.follow, whyNot: () => '', run: () => { FK.follow(FK.followed() ? null : followWho()); } }, // E2835
   iceMode: { label: (m) => WI.modes[m], whyNot: () => '', run: (m) => { const U = S.ice ? S.ice.U : []; for (const u of U) u.ice = m; if (S.iceKeep) FK.K.iceMem = { mode: m, year: S.iceKeep === 'game' ? -1 : FK.year() }; if (CR.rules[m].avoid && S.ice) WAR.order(U, S.ice.t, S.ice.k); S.ice = null; S.tab = null; letGo(); } }, // E792
   iceClear: { label: () => WI.clear, whyNot: () => '', run: () => { FK.clearIce(ME); S.crack = null; } },
   chev: { label: () => '', whyNot: () => '', run: () => { S.helpOpen = !S.helpOpen; chevs(); } }, // E838
@@ -291,7 +292,8 @@ const nearStop = (c) => ECON.stops().filter((f) => !(f.owner != null && f.owner 
 // E971
 const capCls = (n, room) => (n >= room ? 'capfull' : room - n <= SCR.capNear ? 'capnear' : ''); // E2726
 const TOPCELL = { people: (r) => cell(`<span class="ln ${capCls(r.pop, r.cap)}">${SVG.people}${RIB.people(r)}</span>`, 'two2'), when: (r) => cell(`<span class="ln">${SVG[FK.seasonName().toLowerCase()]}${RIB.bell(r) || RIB.hour()}</span>`, 'two2'), rank: () => cell(`<span class="ln">${RIB.rank()}</span>`, 'two2', ['tab', 'Score']) }; // E701
-const TOPDOT = { pause: () => `<button class="dot ${FK.paused() ? 'on' : ''}" data-v="pause||">${VERBS.pause.label()}</button>`, mail: () => `<button class="dot ${S.tab === 'Mail' ? 'on' : ''}" data-v="mail||">${VERBS.mail.label()}</button>` }; // E1272
+const followWho = () => { const P = FK.picked().filter((u) => u.kind === 'unit' && own(u)); return P.length ? P : lastLed(); }; // E2835
+const TOPDOT = { follow: () => (FK.followed() || followWho().length ? `<button class="dot ${FK.followed() ? 'on' : ''}" data-v="follow||">${SVG.follow}</button>` : ''), pause: () => `<button class="dot ${FK.paused() ? 'on' : ''}" data-v="pause||">${VERBS.pause.label()}</button>`, mail: () => `<button class="dot ${S.tab === 'Mail' ? 'on' : ''}" data-v="mail||">${VERBS.mail.label()}</button>` }; // E1272
 const topbar = (r) => `<div class="strip" style="--n:${SCR.top.length}">${SCR.top.map((c) => (TOPCELL[c] ? TOPCELL[c](r) : cell(`<span class="ln">${SVG[c]}${fmt(r.store[c])}</span>`, 'two2', ['tab', 'Stores']))).join('')}</div><div class="tdots">${SCR.topDots.map((c) => TOPDOT[c]()).join('')}</div>`; // E204
 const RIB = { hour: () => FK.clockOfDay(), bell: (r) => (r.wonder ? `<b style="color: var(--${r.wonder.mine ? 'g1' : 'rr'})">${r.wonder.word}${clock(r.wonder.left)}</b>` : Number.isFinite(r.left) ? WD.short + clock(r.left) : ''), people: (r) => `${r.pop}/${r.cap}`,
   rank: () => WD.daily.ranks[D.players.map((p) => [p, ECON.score(p).total]).sort((a, b) => b[1] - a[1]).findIndex(([p]) => p === ME)] }; // E927
