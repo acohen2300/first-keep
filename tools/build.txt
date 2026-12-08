@@ -1,13 +1,17 @@
-# Build (Albert, Dec 7 2026 21:30: "Ok build - go go go."; priests and spies left to Claude to work out from the older games: "My spy gets killed. What's the point of a spy then?"): v139, the part of v138's promise that was moved out of it. Priests convert by themselves, with one switch on their card; the conversion and the priest's rest are drawn as rings; priests and medics picked with soldiers go with those soldiers; the support units' card loses Build and the villagers' job tiles. A spy lives through what he does, is in plain sight for 15 s after it, rests 120 s with a ring, and takes a fifth of a side's gold at its market. The same rules for every side, so the rivals' priests convert too. Not in this build, from the twelve-line sheet: a Support box on the War card, the tap on one of his own soldiers to follow him, a hidden spy seen by towers and scouts alone, the informer and the dark tower, the ghosted spy. The ice test is overtaken by his rulings of 23:24 and 23:27 and is v140.
-e3b07f1
+# Build (Albert, Dec 7 2026 23:27: "For the ice - I want it based off temperature, weather, ice thickness, vs movement and mass of the army and variable based off the slope of river and the depth and for what is moving across it. Please gather and find all the formulas and math for this and use it, index and citation."; 23:24: an army may gamble on thin ice, "the ice based off personality of the player / ai"; 23:45: "do your best as much as you can as makes sense. Crack on"): v140, what the ice feels. The load on the ice is the army's, not one man's: every unit bends the sheet into a bowl and neighbours' bowls add; a load moving near the critical speed for the depth weighs more; a unit standing two hours weighs double; thawed ice bears less. Thin out becomes the spacing the ice needs, and the computers space themselves by it, each to its nature's risk. The card colours each way to cross by whether the ice holds. The gamble: an order whose only way over the ice is thin offers it, and his answer is the leave. Not in this build: the rivers' current from their slope, measured and shown to him first (by the math nearly none of his rivers would freeze); flooding, mats and sounding; the bridge.
+c5cf377
+index.html
 menu.js
 combat.js
+ai.js
 books/measure.js
+books/units.js
 books/screen.js
 books/words.js
 books/comments.js
 books/citations.js
 tools/check.py
+tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
