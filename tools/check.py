@@ -1174,6 +1174,161 @@ async def log_card():
         out['end'] = await J(CARD.replace('BOX', '#card').replace('BOX', '#card').replace('BOX', '#card'))
         return out, pg.errors[:2]
 
+V137 = """(() => { const T = D.tile; window.T7 = {}; window.Q7 = { live: (U) => U.filter((u) => u.hp > 0 && !u.gone), near: (U, k, r) => { const [x, y] = fk.tileMid(k); return Q7.live(U).filter((u) => Math.hypot(u.bx - x, u.by - y) < r * T).length; },
+  row: (c, side, at, dy, n) => { const m = WAR.centreOf(at); return Array.from({ length: n }, (_, i) => fk.spawn(c, side, fk.tileAt(m.bx + (i - (n - 1) / 2) * T, m.by + dy * T), fk.rng)); },
+  ring: (c, side, k, n) => { const U = [], N = fk.N; for (let d = 0; d < 12 && U.length < n; d++) for (let dx = -d; dx <= d; dx++) for (const dy of d ? [-d, d] : [0]) { const q = k + dx + dy * N; if (U.length < n && fk.walkable(q) && !units.some((u) => u.k === q)) U.push(fk.spawn(c, side, q, fk.rng)); } return U; },
+  kill: (U) => { for (const u of U) if (u.hp > 0) WAR.die(u, null, 'test'); } }; return 1; })()"""
+async def start137(pg):
+    J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL); await J(V135); await J(V137); return J
+
+async def v137_orders():
+    """v137, the orders (Albert, Dec 7: 'Can you fix it all'; the Dec 7 audit), on the map of his 306-minute match. Five games. Ten archers on a Move are struck by four swordsmen and turn; the four are taken off, the archers put on Hold, and six foes stood four tiles off: who shoots. Ten swordsmen on a Move to a far spot are struck by three archers, then sent at one man elsewhere: where they are a minute later. Twenty-five swordsmen a side fighting to the death, then a Move 32 tiles back: one second and eight seconds on, who still has a target and whether the order has made a group of the foe. Ten archers sent at one man 22 tiles off who stays in sight of a watcher, then moved back three tiles; six foes stood four tiles off: who shoots. Twelve swordsmen sent at a rival house (mended each second) and charged by five: how many turn, and who is back on the house afterwards. Each failed against v136 first."""
+    out = {}
+    # Hold on archers fighting mid-Move: they still shoot
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.MY = Y.mk('UM2', 0, 6, -14, 10); WAR.order(T7.MY, null, Y.at(6, -44)); return 1; })()"); await run.step(pg, 3)
+        await J("(() => { T7.HIT = Q7.row('UM6', 2, T7.MY, -3, 4); Q5.still(T7.HIT); return 1; })()")
+        for _ in range(80):
+            await run.step(pg, 0.25)
+            if (await J("Q7.live(T7.MY).filter((u) => u.job === 'fight' && u.was != null).length")) >= 6: break
+        a = await J("(() => { const n = Q7.live(T7.MY).filter((u) => u.job === 'fight' && u.was != null).length; Q7.kill(T7.HIT); WAR.hold(Q7.live(T7.MY)); return n; })()")
+        await run.step(pg, 1.5)
+        await J("(() => { T7.FO = Q7.row('UM6', 2, Q7.live(T7.MY), -4, 6); Q5.still(T7.FO); Q5.mute(T7.FO); return 1; })()"); await run.step(pg, 2)
+        out['hold'] = [a] + await J("[Q7.live(T7.MY).length, Q7.live(T7.MY).filter((u) => u.target && T7.FO.includes(u.target)).length, Q7.live(T7.MY).filter((u) => u.stand).length]")
+        e = pg.errors[:1]
+    # after an attack order, nobody walks to the old Move spot
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.MY = Y.mk('UM6', 0, 6, -14, 10); T7.BOW = Y.mk('UM2', 2, 12, -22, 3); Q5.still(T7.BOW); T7.AA = Y.at(6, -44); T7.YV = Y.mk('UM6', 2, -8, -18, 1); Q5.still(T7.YV); Q5.mute(T7.YV); WAR.order(T7.MY, null, T7.AA); return 1; })()")
+        for _ in range(30):
+            await run.step(pg, 1)
+            if (await J("Q7.live(T7.MY).filter((u) => u.job === 'fight' && u.was != null).length")) >= 5: break
+        a = await J("(() => { const n = Q7.live(T7.MY).filter((u) => u.job === 'fight' && u.was != null).length; Q7.kill(T7.BOW); T7.YK = T7.YV[0].k; WAR.order(Q7.live(T7.MY), T7.YV[0]); return n; })()")
+        await run.step(pg, 60)
+        out['was'] = [a] + await J("[Q7.live(T7.YV).length, Q7.live(T7.MY).length, Q7.near(T7.MY, T7.AA, 8), Q7.live(T7.MY).filter((u) => u.goal === T7.AA || u.was === T7.AA).length, Q7.near(T7.MY, T7.YK, 8)]")
+        e += pg.errors[:1]
+    # a Move during a fight means leave
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.MY = Y.mk('UM6', 0, 6, -20, 25); T7.FO = Y.mk('UM6', 2, 6, -25, 25); for (const u of [...T7.MY, ...T7.FO]) u.heart = 'death'; T7.GOAL = Y.at(6, 12); return 1; })()"); await run.step(pg, 6)
+        a = await J("(() => { const L = Q7.live(T7.MY), r = [L.length, L.filter((u) => u.target).length]; T7.AT = fk.tileAt(WAR.centreOf(L).bx, WAR.centreOf(L).by); T7.ORD = WAR.order(L, null, T7.GOAL); return r; })()")
+        await run.step(pg, 1); b = await J("[!!(T7.ORD && T7.ORD.band), Q7.live(T7.MY).filter((u) => u.target).length]")
+        await run.step(pg, 7); b += await J("[Q7.live(T7.MY).length, Q7.near(T7.MY, T7.AT, 6), Q7.live(T7.MY).filter((u) => u.target).length]")
+        await run.step(pg, 12); b += await J("[T7.ORD.away ?? null]")
+        out['leave'] = a + b
+        e += pg.errors[:1]
+    # a target, then a Move: new foes in reach are shot (the old target stays in sight of a watcher, 30 tiles from the archers)
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.MY = Y.mk('UM2', 0, 6, -26, 10); T7.YV = Y.mk('UM6', 2, 6, -48, 1); Q5.still(T7.YV); Q5.mute(T7.YV); T7.YV[0].hpMax = T7.YV[0].hp = 1e6; T7.EYE = Y.mk('UM6', 0, 10, -48, 1); Q5.still(T7.EYE); Q5.mute(T7.EYE); return 1; })()"); await run.step(pg, 1)
+        await J("WAR.order(T7.MY, T7.YV[0])"); await run.step(pg, 2)
+        await J("WAR.order(Q7.live(T7.MY), null, Y.at(6, -23))"); await run.step(pg, 14)
+        a = await J("[Q7.live(T7.MY).filter((u) => u.focus === T7.YV[0]).length, Q7.live(T7.MY).filter((u) => u.target).length, fk.inSight(T7.YV[0], 0), Math.round(fk.dist(WAR.centreOf(Q7.live(T7.MY)), T7.YV[0]) / D.tile)]")
+        await J("(() => { T7.FO = Q7.row('UM6', 2, Q7.live(T7.MY), -4, 6); Q5.still(T7.FO); Q5.mute(T7.FO); return 1; })()"); await run.step(pg, 3)
+        out['focus'] = a + await J("[Q7.live(T7.MY).length, Q7.live(T7.MY).filter((u) => u.target && T7.FO.includes(u.target)).length]")
+        e += pg.errors[:1]
+    # men on an attack order fight back as a group, and go back to their target (a rival house raised in the open north of his town, mended each second)
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("""(() => { const HC = Object.keys(fk.SH).find((c) => fk.SH[c].name === 'House'), k = Y.at(6, -34), N = fk.N; let b = null; for (let d = 0; d < 12 && !b; d++) for (let a = -d; a <= d && !b; a++) for (const [x, y] of [[k % N + a, Math.floor(k / N) - d], [k % N + a, Math.floor(k / N) + d]]) if (!b && !ECON.placeWhy(0, HC, x, y, true)) b = fk.build(HC, x, y, fk.SIDES[2].col); b.done = 1; b.hp = b.hpMax; T7.B0 = b;
+          T7.MY = Q7.ring('UM6', 0, fk.tileAt(b.bx, b.by + 5 * D.tile), 12); T7.FO = Q7.ring('UM6', 2, fk.tileAt(b.bx + 10 * D.tile, b.by + 5 * D.tile), 5); Q5.still(T7.FO); Q5.mute(T7.FO); WAR.treaty(0, 2, 'war'); return 1; })()"""); await run.step(pg, 1)
+        await J("WAR.order(Q7.live(T7.MY), T7.B0)")
+        for _ in range(8): await run.step(pg, 1); await J("T7.B0.hp = T7.B0.hpMax")
+        a = await J("(() => { const r = [Q7.live(T7.MY).filter((u) => u.target === T7.B0).length]; for (const f of T7.FO) { f.mute = false; WAR.fight(f, T7.MY[0], true); f.path = null; } return r; })()")
+        most = 0
+        for _ in range(60):
+            await run.step(pg, 1); await J("T7.B0.hp = T7.B0.hpMax"); most = max(most, await J("Q7.live(T7.MY).filter((u) => u.target && T7.FO.includes(u.target)).length"))
+            if not await J("Q7.live(T7.FO).length && Q7.live(T7.MY).length"): break
+        for _ in range(8): await run.step(pg, 1); await J("T7.B0.hp = T7.B0.hpMax")
+        out['back'] = a + [most] + await J("[Q7.live(T7.FO).length, Q7.live(T7.MY).length, Q7.live(T7.MY).filter((u) => u.target === T7.B0).length, !T7.B0.gone]")
+        e += pg.errors[:1]
+    return out, e
+
+async def v137_rivals():
+    """v137, the rivals (Dec 7 audit and Google's read). Twelve rival swordsmen who have each broken once are sent as a wave at a house of his: is it down in 40 s. Four stand at their own town, two are broken and left to rally for 90 s: how many the rivals' own count calls free. Eight are sent as a party to hold a place 16 tiles off with the fog lifted, so he sees them: how many stopped short, how many reached it. One on Hold, Pause, To the death and the rest is turned by a priest: what he still carries. Each failed against v136 first."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        # a rival who broke once goes for a building again on his next order
+        r = await J("""(() => { const h = fk.seatOf(0), HC = Object.keys(fk.SH).find((c) => fk.SH[c].name === 'House'); let b = null; for (let d = 22; d < 40 && !b; d++) for (let a = -d; a <= d && !b; a++) for (const [x, y] of [[h.i + a, h.j - d], [h.i + a, h.j + d]]) if (!b && !ECON.placeWhy(0, HC, x, y, true)) b = fk.build(HC, x, y, fk.SIDES[0].col); b.done = 1; if (b.hpMax) b.hp = b.hpMax; T7.B0 = b;
+          for (const u of units.filter((u) => u.side === 0)) if (fk.dist(u, T7.B0) < 14 * D.tile) WAR.die(u, null, 'test');
+          T7.RV = Q7.ring('UM6', 2, fk.tileAt(T7.B0.bx, T7.B0.by - 9 * D.tile), 12); for (const u of T7.RV) u.broke = true; WAR.treaty(0, 2, 'war'); return WAR.attack(2, fk.tileAt(T7.B0.bx, T7.B0.by), T7.RV); })()""")
+        await run.step(pg, 40)
+        out['broke'] = [r] + await J("[Q7.live(T7.RV).length, Q7.live(T7.RV).filter((u) => u.target && u.target.kind === 'bld').length, T7.B0.gone ? 0 : Math.round(T7.B0.hp), Math.round(T7.B0.hpMax)]")
+        e = pg.errors[:1]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        # a rival who broke at home and rallied is free for the next wave
+        await J("(() => { const s = fk.seatOf(2), k = fk.tileAt(s.bx + 5 * D.tile, s.by + 5 * D.tile); T7.RV = [0, 1, 2, 3].map((n) => fk.spawn('UM6', 2, k + n, fk.rng)); return 1; })()"); await run.step(pg, 20)
+        await J("(() => { for (const u of T7.RV.slice(0, 2)) Object.assign(u, { job: 'rout', routAt: fk.K.t, mor: 0, target: null, focus: null, path: null, broke: true }); return 1; })()"); await run.step(pg, 90)
+        out['rally'] = await J("[T7.RV.map((u) => u.job).join(), WAR.armyFree(2, 'rout').filter((u) => T7.RV.includes(u) && !u.goal && !u.drill && !u.esc).length]")
+        # a rival's choke party marches to its place though the player can see its own men around it
+        out['choke'] = await J("(() => { fk.fog(false); const s = fk.seatOf(2), k0 = fk.tileAt(s.bx - 6 * D.tile, s.by + 6 * D.tile), to = fk.tileAt(s.bx - 6 * D.tile, s.by + 22 * D.tile); T7.CK = Q7.ring('UM6', 2, k0, 8); T7.CKTO = to; WAR.treaty(0, 2, 'war'); const ok = !!WAR.dress(T7.CK, to, 'choke', { t0: fk.K.t, until: fk.K.t + 600, cols: 3, f: [0, 1] }); return [ok, fk.walkable(to)]; })()")
+        await run.step(pg, 30)
+        out['choke'] += await J("[T7.CK.filter((u) => u.drill && u.drill.held).length, Q7.near(T7.CK, T7.CKTO, 5), Q7.live(T7.CK).length]")
+        # a converted soldier brings none of his old orders
+        out['convert'] = await J("(() => { const t = fk.spawn('UM6', 2, Y.at(6, -30), fk.rng), pr = fk.spawn('US1', 0, t.k + 1, fk.rng); Q5.still([t]); Object.assign(t, { stand: true, mute: true, sent: true, heart: 'death', holdNext: true, broke: true, wall: true }); pr.job = 'convert'; pr.cv = pr.tid = t; T7.CV = [t, pr]; return 1; })()")
+        for _ in range(60):
+            await run.step(pg, 2)
+            if await J("T7.CV[0].side === 0"): break
+        out['convert'] = await J("(() => { const t = T7.CV[0]; return [t.side, ['stand', 'mute', 'sent', 'holdNext', 'broke', 'wall'].filter((k) => t[k]).join(), t.heart ?? null]; })()")
+        e += pg.errors[:1]
+    return out, e
+
+async def v137_caravans():
+    """v137, the rivals' caravans (Google's read of v135, point 8): 20 minutes of a Hard Conquest match on seed 13 with his side idle, sampled every 10 s: of all the rivals' caravans seen, the share standing with no route. 52% on v136, 2% with the look moved to the head of the turn."""
+    out = {}; e = []
+    async with run.game(13, setup=('Hard', 'Conquest')) as pg:
+        J = pg.evaluate; await J("ECON.setBell(Infinity)")
+        car = idle = 0
+        for _ in range(120):
+            await run.step(pg, 10)
+            c = await J("(() => { const C = units.filter((u) => u.side > 0 && fk.has(u, 'Trade')); return [C.length, C.filter((c) => !c.route).length]; })()")
+            car += c[0]; idle += c[1]
+        out['caravans'] = [car, idle, round(100 * idle / car) if car else None]
+        e += pg.errors[:1]
+    return out, e
+
+async def v137_world():
+    """v137, the world (Dec 7 audit). A swordsman's blade wear read with no rain, with a hundredth of the rain that counts, with twice it, and with a hundredth of the snow that counts. The nearest trees to his Town Center gathered to nothing with every tree within four tiles, and a House asked for on the spot. A villager with a full load of stone sent to a quarry: stone banked in a minute. Each failed against v136 first."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',), test=True) as pg:
+        J = await start137(pg)
+        out['rain'] = await J("(() => { const k = fk.K, S = Y.mk('UM6', 0, 6, -14, 1)[0], keep = [k.rain, k.snowing, k.temp]; k.temp = 10; k.snowing = 0; k.rain = 0; const dry = WAR.wear(S); k.rain = D.air.wet / 100; const after = WAR.wear(S); k.rain = D.air.wet * 2; const wet = WAR.wear(S); k.rain = 0; k.snowing = D.air.wet / 100; const flake = WAR.wear(S); [k.rain, k.snowing, k.temp] = keep; return [dry, after, wet, flake]; })()")
+        out['tree'] = await J("""(() => { const h = fk.seatOf(0), HC = Object.keys(fk.SH).find((c) => fk.SH[c].name === 'House'), N = fk.N, T = things.filter((t) => t.kind === 'tree' && !fk.has(t, 'Regrow')).sort((a, b) => fk.dist(a, h) - fk.dist(b, h)); let got = null;
+          for (const t of T.slice(0, 30)) { if (!things.includes(t)) continue; const i = t.k % N, j = Math.floor(t.k / N), before = ECON.placeWhy(0, HC, i, j, true), near = things.filter((x) => x.kind === 'tree' && Math.abs((x.k % N) - i) <= 4 && Math.abs(Math.floor(x.k / N) - j) <= 4); for (const x of near) fk.take(x, x.amount + 1); const why = ECON.placeWhy(0, HC, i, j, true) || ''; got = [!!before, near.length, near.filter((x) => things.includes(x)).length, near.filter((x) => fk.FOR[x.k]).length, why]; if (!why) break; } return got; })()""")
+        await J("""(() => { const h = fk.seatOf(0), Q = Object.keys(fk.SH).find((c) => fk.SH[c].name === 'Quarry'); let b = null;
+          for (let d = 6; d < 30 && !b; d++) for (let a = -d; a <= d && !b; a++) for (const [x, y] of [[h.i + a, h.j + d], [h.i + a, h.j - d], [h.i + d, h.j + a], [h.i - d, h.j + a]]) if (!b && !ECON.placeWhy(0, Q, x, y, true)) b = fk.build(Q, x, y, fk.SIDES[0].col);
+          b.done = 1; if (b.hpMax) b.hp = b.hpMax; T7.QY = b; const vc = units.find((u) => u.side === 0 && fk.has(u, 'Gather')).code; T7.QV = fk.spawn(vc, 0, fk.tileAt(b.bx, b.by + 3 * D.tile), fk.rng); return 1; })()""")
+        await run.step(pg, 1)
+        await J("(() => { T7.QV.load = D.carry; T7.QV.carry = 'stone'; T7.S0 = SIDES[0].store.stone; ECON.gatherAt(T7.QV, T7.QY); return 1; })()"); await run.step(pg, 60)
+        out['quarry'] = await J("[T7.QV.target === T7.QY, +(SIDES[0].store.stone - T7.S0).toFixed(1), T7.QV.load]")
+        e = pg.errors[:1]
+    return out, e
+
+async def v137_screen():
+    """v137, the screen (Albert, Dec 7). A Spearman tile tapped on a training building's card: its edge against the menu's green and red; its cost read with none, half, 98%, all and three times the first ware it needs. Two groups sent two ways: the flags drawn and how far the nearest is from the middle of each group, in px. Six rival swordsmen boxed with nobody picked, then a tap in the middle of them. Each failed against v136 first."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',), test=True) as pg:
+        J = await start137(pg)
+        # a picked tile on a card is edged green; the cost fades from red through white to light green
+        await J("""(() => { const code = fk.ticked('Spawn').find((c) => !fk.has({ code: c }, 'Seat') && fk.trains(c).some((u) => ECON.soldier(u))); T7.BAR = Y.put(code); const b = T7.BAR; fk.cam.x = b.vx; fk.cam.y = b.vy; MENU.render(true); fk.tap(...fk.toScreen(b.vx, b.vy)); MENU.render(true); T7.tile = () => [...document.querySelectorAll('[data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith('train|UM1')); T7.tile().click(); MENU.render(true); return 1; })()""")
+        out['edge'] = await J("(() => { const t = T7.tile(), probe = document.createElement('i'); document.body.appendChild(probe); const col = (v) => { probe.style.color = v; return getComputedStyle(probe).color; }; const r = [t.classList.contains('sel'), getComputedStyle(t).borderColor, col('var(--rg)'), col('var(--rr)')]; probe.remove(); return r; })()")
+        out['cost'] = await J("""(() => { const st = SIDES[0].store, keep = { ...st }, c = ECON.priceOf(0, 'UM1', T7.BAR), [y, n] = Object.entries(c)[0], read = (have) => { for (const k in c) st[k] = c[k] * 9; st[y] = have; MENU.render(true); const s = T7.tile().querySelector('small[style]'); return s ? getComputedStyle(s).color.replace(/[^0-9,]/g, '') : null; }; const r = [read(0), read(n * 0.5), read(n * 0.98), read(n), read(n * 3)]; Object.assign(st, keep); return r; })()""")
+        # two orders, two flags, each over its own group
+        await J("(() => { Z.tap('mhome||'); T7.MY = Y.mk('UM2', 0, 0, -22, 12); T7.MB = Y.mk('UM6', 0, 14, -22, 12); fk.cam.x = T7.MY[0].vx; fk.cam.y = T7.MY[0].vy; fk.cam.z = Math.max(fk.cam.z, 0.7); WAR.order(T7.MY, null, Y.at(0, -34)); WAR.order(T7.MB, null, Y.at(16, -36)); return 1; })()"); await run.step(pg, 4)
+        out['flags'] = await J("(() => { fk.fog(false); draw(); const S = WAR.standards, far = (U) => { const L = Q7.live(U), x = L.reduce((a, u) => a + u.vx, 0) / L.length, y = L.reduce((a, u) => a + u.vy, 0) / L.length; return Math.round(Math.min(...S.map((f) => Math.hypot(f.vx - x, f.vy - y)))); }; return [S.length, far(T7.MY), far(T7.MB)]; })()")
+        # a tap inside a waiting outline lets it go
+        await J("(() => { T7.FO = Y.mk('UM6', 2, 6, -44, 6); Q5.still(T7.FO); Q5.mute(T7.FO); return 1; })()"); await run.step(pg, 1)
+        box = await J("(() => { Q5.look(6, -44); return Q5.box(T7.FO); })()")
+        hold = await J('D.touch.hold'); x0, y0, x1, y1 = box[0] - 28, box[1] - 28, box[2] + 28, box[3] + 28
+        await pg.mouse.move(x0, y0); await pg.mouse.down(); await pg.wait_for_timeout(hold + 60); await pg.mouse.move((x0 + x1) / 2, (y0 + y1) / 2, steps=4); await pg.mouse.move(x1, y1, steps=4); await pg.mouse.up(); await pg.wait_for_timeout(100)
+        a = await J("[!!(MENU.S.aim && MENU.S.aim.G), !!MENU.S.grp, MENU.S.war, fk.picked().length]")
+        b = await J("(() => { const c = WAR.centreOf(T7.FO), k = fk.tileAt(c.bx, c.by), [vx, vy] = fk.toView(c.bx, c.by, fk.H[k]); fk.tap(...fk.toScreen(vx, vy)); return [!!MENU.S.aim, !!MENU.S.grp, MENU.S.aim ? (MENU.S.aim.t ? 'man' : MENU.S.aim.G ? 'group' : 'ground') : null]; })()")
+        out['outline'] = a + b
+        return out, pg.errors[:2]
+
 async def v136():
     """v136 (Albert, Dec 7: "Ok build - go go go"; the first of three, the fixes that leave play as it was), on the map of his 306-minute match. One game: the Jobs bar's plus; a tap on the map that resumes a paused game; forty swordsmen a side fighting to the death, counting the times the game asks who stands near a man; then, paused and on the game's own clock, the screen lock (a stand-in for the phone's, counting what is let go), the camera sent 238 px off, and the quality level set one step down with its climb shortened to a second. Each was run against v135 first and failed there: nothing learned, the panel still up, 49 looks a man a second, the lock held, the camera not moved, the level back at full."""
     out = {}
@@ -1433,6 +1588,31 @@ async def check_game():
     rule('paused, the camera still glides to where it is sent (v136; Google\'s read of v135): sent over 200 px off while paused, it arrives and stops, the game still paused', v6['cam'][0] > 200 and v6['cam'][1] < 1 and v6['cam'][2:] == [True, True], f"sent {v6['cam'][0]} px off; ended {v6['cam'][1]} px from the spot, arrived {v6['cam'][2]}, still paused {v6['cam'][3]}")
     rule('a pause does not walk the picture back up to full quality (v136; Google\'s read of v135): set one step down and left paused for three times the climb with nothing drawn, it is still one step down', v6['lvl'] == [1, True], f"level {v6['lvl'][0]} after the pause, still paused {v6['lvl'][1]}")
     rule('the v136 tests met no error', not v6e, '; '.join(v6e))
+    o7, o7e = await v137_orders(); h, w, lv, fc, bk = o7['hold'], o7['was'], o7['leave'], o7['focus'], o7['back']
+    rule('Hold on men fighting in the middle of a Move leaves them able to shoot (v137, Dec 7 audit: 0 of 10 shot, they still read as marching past): ten archers struck on a Move and turned, their strikers gone, put on Hold; six foes stood four tiles off are shot by every archer left but one at most', h[0] >= 6 and h[1] >= 8 and h[2] >= h[1] - 1 and h[3] == h[1], f'{h[0]} were fighting with a place to go back to; held: {h[3]} of {h[1]}; shooting the six: {h[2]}')
+    rule('after an attack order nobody walks off to an old Move spot (v137, Dec 7 audit: all ten did): ten swordsmen struck on a Move, then sent at one man elsewhere; a minute on he is dead and none of them is at the old spot or bound for it', w[0] >= 5 and w[1] == 0 and w[3] == 0 and w[4] == 0, f'{w[0]} remembered the old spot when sent; the man alive: {w[1]}; of {w[2]} left, at the old spot {w[3]}, bound for it {w[4]}')
+    rule('a Move during a fight means leave (Albert, Dec 7; before, the first blow after the order turned all of them back within a quarter second): twenty-five swordsmen a side fighting to the death, his sent 32 tiles back: a second later no group has been made of the foe and nobody has a target, eight seconds later still nobody, and once clear the order is an ordinary march again', lv[1] >= 15 and lv[2] is False and lv[3] == 0 and lv[6] == 0 and lv[4] >= lv[0] - 5 and lv[7] is None, f'{lv[1]} of {lv[0]} fighting when sent; after 1 s a group of the foe: {lv[2]}, with a target {lv[3]}; after 8 s {lv[4]} alive, {lv[6]} with a target, {lv[5]} still within six tiles of the fight; leaving flag after 20 s: {lv[7]}')
+    rule('men given a target and then a Move look for new enemies again (v137, Dec 7 audit: they looked at nobody until struck): ten archers sent at a man 22 tiles off who stays in sight, then moved back; none is still aimed at him, and six foes stood four tiles off are shot by every archer left but one at most', fc[0] == 0 and fc[2] and fc[4] >= 6 and fc[5] >= fc[4] - 1, f'still aimed at the old man: {fc[0]} (he is in sight: {fc[2]}, {fc[3]} tiles off); shooting the six: {fc[5]} of {fc[4]}')
+    rule('men on an attack order at one building fight back as a group when soldiers strike them, and go back to it (Albert, Dec 7; before, none turned): twelve swordsmen at a rival house, charged by five; at least six turn on them, and when the five are dead or gone every man left but one at most is back on the house', bk[0] >= 10 and bk[1] >= 6 and bk[3] >= 8 and bk[4] >= bk[3] - 1 and bk[5], f'{bk[0]} on the house when charged; most at once on the five: {bk[1]}; after: {bk[2]} of the five left, {bk[3]} of his, {bk[4]} back on the house (standing: {bk[5]})')
+    rule('the v137 order tests met no error', not o7e, '; '.join(o7e))
+    r7, r7e = await v137_rivals(); cv, cve = await v137_caravans(); cv = cv['caravans']
+    rule('a rival soldier who broke once attacks buildings again on his next order (v137, Dec 7 audit: he never did, for the rest of the match): twelve such men sent as a wave at a house of his have it down within 40 s', r7['broke'][0] == 12 and r7['broke'][3] == 0, f"{r7['broke'][0]} set out; the house: {r7['broke'][3]} of {r7['broke'][4]} hp, {r7['broke'][2]} still on a building")
+    rule('a rival soldier who broke at home and rallied is free for the next wave (v137, Dec 7 audit: he held his spot for good and was never sent again): of four at their town, two broken and left 90 s, all four are free by the rivals\' own count', r7['rally'][1] == 4, f"jobs {r7['rally'][0]}; free: {r7['rally'][1]} of 4")
+    rule('a rival party sent to hold a place gets there though he can see it (v137; Google\'s read of v135: it weighed his foes, which are its own men, and stopped where it stood): of eight, none stops short and at least six are within five tiles of the place 30 s on', r7['choke'][2] == 0 and r7['choke'][3] >= 6, f"stopped short: {r7['choke'][2]}; at the place: {r7['choke'][3]} of {r7['choke'][4]}")
+    rule('a soldier turned by a priest brings none of his old orders (v137; Google\'s read of v135): one on Hold, Pause, To the death, sent, waiting to hold, broken and on the wall is turned, and carries none of them on his new side', r7['convert'] == [0, '', None], f"side {r7['convert'][0]}; still carrying: \"{r7['convert'][1]}\", courage {r7['convert'][2]}")
+    rule('the rivals\' caravans are given routes (v137; Google\'s read of v135, measured: 52% of their caravan time had no route): over 20 minutes of a Hard match with his side idle, sampled every 10 s, under a tenth of the caravans seen have no route', cv[0] >= 40 and cv[2] is not None and cv[2] < 10, f'{cv[1]} of {cv[0]} sightings with no route ({cv[2]}%)')
+    rule('the v137 rival tests met no error', not r7e + cve, '; '.join(r7e + cve))
+    w7, w7e = await v137_world(); rn, tr, qy = w7['rain'], w7['tree'], w7['quarry']
+    rule('rain and snow that have all but stopped no longer blunt blades (v137, Dec 7 audit: after the first shower every blow was 15% weaker for the rest of the match): wear is none with no rain, none at a hundredth of the rain that counts, some at twice it, none at a hundredth of the snow that counts', rn[0] == 1 and rn[1] == 1 and rn[2] < 1 and rn[3] == 1, f'blow kept with no rain {rn[0]}, a trace of rain {rn[1]}, rain {rn[2]}, a trace of snow {rn[3]}')
+    rule('ground cleared of trees can be built on (v137, Dec 7 audit: the tiles stayed forest for ever, "Something is in the way"): the trees round a spot gathered to nothing, none is left, no tile of theirs is forest, and a House may stand there', bool(tr) and tr[0] and tr[2] == 0 and tr[3] == 0 and tr[4] == '', f'{tr[1]} trees gathered, {tr[2]} still there, {tr[3]} tiles still forest; a House there: "{tr[4] or "yes"}"' if tr else 'no tree found')
+    rule('a quarry worker who arrives with a full load of stone earns, and hands the load in (v137, Dec 7 audit: 0 stone in 140 s): in a minute the store gains more than his load, and his hands are empty', qy[0] and qy[1] > 8 and qy[2] == 0, f'at the quarry {qy[0]}; stone gained in 60 s: {qy[1]}; still in his hands: {qy[2]}')
+    rule('the v137 world tests met no error', not w7e, '; '.join(w7e))
+    s7, s7e = await v137_screen(); ed, cs, fl, ol = s7['edge'], s7['cost'], s7['flags'], s7['outline']
+    rule('a tile picked on a card is edged green (Albert, Dec 7: "I don\'t like the red rings when research or spawning is happening"; it was the menu\'s red)', ed[0] and ed[1] == ed[2] and ed[1] != ed[3], f'picked: {ed[0]}; its edge {ed[1]}; the menu\'s green {ed[2]}, red {ed[3]}')
+    rule('the cost on a tile fades with the store (Albert, Dec 7: "It\'s supposed to fade red to green", as Build 80 did; it stepped red, white, green): with none, half, 98% and all of a ware it reads four different colours, the first the menu\'s red; with all and with three times as much, the same light green', len(set(cs[:4])) == 4 and cs[3] == cs[4] and cs[0] == ed[3].replace('rgb(', '').replace(')', '').replace(' ', ''), 'none, half, 98%, all, three times: ' + ' | '.join(cs))
+    rule('one flag an order, over its own men (Albert, Dec 7; two armies sent two ways had one flag between them, 75 px from either): two groups sent two ways each have a flag within 5 px of their middle', fl[0] >= 2 and fl[1] <= 5 and fl[2] <= 5, f'{fl[0]} flags; nearest to the archers {fl[1]} px, to the swordsmen {fl[2]} px')
+    rule('a tap inside the outline of a waiting group lets it go (Albert, Dec 7: "I would figure it unselects it?"; it aimed at the man under the tap): six rivals boxed with nobody picked are aimed at and wait; a tap in the middle of them leaves nothing aimed at', ol == [True, True, True, 0, False, False, None], f'boxed: aimed {ol[0]}, kept {ol[1]}, War open {ol[2]}, picked {ol[3]}; after the tap: aimed {ol[4]}, kept {ol[5]}, at {ol[6]}')
+    rule('the v137 screen tests met no error', not s7e, '; '.join(s7e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
