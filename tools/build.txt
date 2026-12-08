@@ -1,7 +1,12 @@
-# Build (Albert, Dec 8 2026 07:54: "The gradient on when you can not afford something from saturated red to saturated green when you can is going on the whole line.. it should go by RSS so if I have food that should be green and if there is no wood that should be red.. each cost should be dynamic in its own right. And get rid of the underline."): v148, a cost shows what he lacks, resource by resource. Each resource in a price takes its own colour, from red when he has none of it to green when he has all it asks; the one colour for the whole line, set by the scarcest, is gone, and so is the underline under what he lacked. Not in this build: a unit's attack, hit points, range and speed on its train tile (a tile is two lines high and full; they go on a strip under the tiles next); the view's angle, which waits on his word.
-35d0caf
+# Build (Albert, Dec 8 2026 07:54: "something is bugging me about the map angle.. how does age of empires solve this? The angle and the way the buildings sit and the angle of straight lines for walls and in general feels very very off"; 08:11: "Switch angle and when you do that do an artistic and design pass to level up the drawings in general"): v149, the view's angle, the first of two steps. The grid is turned 45 degrees and seen from 30, where it was turned 15 and seen from 41: every tile a diamond twice as wide as tall and both of the grid's directions at the same slope, as in Age of Empires. The buildings follow, being drawn from the projection. The square of tiles is grown from 396 to 454 a side so it reaches the land's corners at the new turn. Checked with it: the camera's limits at the map's edge, the small map, coordinates, and laying walls by thumb. Fixed on the way: a Dock laid for a fish is laid beside it (econ.js). Not in this build: the art pass (units, walls and towers, buildings), which is the second step.
+3ffc81a
+index.html
 menu.js
+econ.js
+books/angles.js
+books/measure.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
