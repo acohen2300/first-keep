@@ -1682,6 +1682,18 @@ async def v146_deal():
         out['sheet'] = await J("""(() => { MENU.S.tab = 'Exchange'; MENU.S.xw = 'wood'; MENU.render(true); const B = [...document.querySelectorAll('#panel .blurb')].map((b) => b.innerText); return [B[0], B.find((t) => t.startsWith('Wood stands')) || '']; })()""")
         return out, pg.errors[:2]
 
+async def v151_stats():
+    """v151 (Albert, Dec 8 07:54: "How come range - hit points - etc isn't listed on unit spawn cards?"): a Range put down and its card opened: what stands under each train tile against the game's own numbers for that unit, and whether each line fits its tile; then a House's card, which trains nobody."""
+    out = {}; e = []
+    async with run.game(SEED, test=True) as pg:
+        await run.step(pg, 2)
+        out['range'] = await pg.evaluate("""(() => { const h = FK.seatOf(0), S = SIDES[0]; for (const k in S.store) S.store[k] = 99999; S.age = 3; const put = (name) => { const c = Object.keys(D.cost).find((x) => FK.B[x] && ECON.nameOf(x) === name); let t = null; for (let r = 4; r < 30 && !t; r++) for (let d = -r; d <= r && !t; d++) for (const [i, j] of [[h.i + d, h.j - r], [h.i + d, h.j + r]]) if (!t && ECON.canPlace(c, i, j, 0)) { t = ECON.site(0, c, i, j); t.done = 1; t.hp = t.hpMax; } return t; }; window.T51 = { r: put('Range'), h: put('House') }; MENU.S.subject = T51.r; MENU.S.tab = null; MENU.render(true);
+          const tiles = [...document.querySelectorAll('.mt:not(.st) [data-v^="train|"]')].filter((b) => b.offsetParent !== null).map((b) => b.dataset.v.split('|')[1]), strip = [...document.querySelectorAll('.st span')].filter((x) => x.offsetParent !== null && x.textContent), one = (x) => +x.toFixed(1), want = tiles.map((c) => { const r = FK.statRow(c, 0); return `${Math.round(r.hp)}hp ${one(r.atk)}atk ${one(r.rng)}rng ${one(FK.stat(c, 0, 'spd'))}spd`; });
+          return [tiles.length, strip.map((x) => x.innerText.replace(/\\s+/g, ' ').trim()), want, strip.every((x) => x.scrollWidth <= x.clientWidth)]; })()""")
+        out['house'] = await pg.evaluate("(() => { MENU.S.subject = T51.h; MENU.render(true); return [...document.querySelectorAll('.st')].filter((x) => x.offsetParent !== null).length; })()")
+        e += pg.errors[:1]
+    return out, e
+
 async def v150_art():
     """v150 (Albert, Dec 8 08:11: "do an artistic and design pass to level up the drawings ... wall and tower drawings feel flat and not substantial ... buildings seem thin"): the frame a building is painted in against a tile's two edges on the screen; a run of five wall pieces with two more turning down from its first, and what each piece knows of its neighbours; then, zoomed far out at his corner, the colour of the screen at a point past the square of tiles and at a point of unseen deep water on it."""
     out = {}; e = []
@@ -2084,6 +2096,9 @@ async def check_game():
     rule('a wall piece knows its neighbours and is drawn by them (v150, E2869; Albert, Dec 8 08:11: "wall and tower drawings feel flat and not substantial"): of five in a row with two more turning down from the first, the corner has one down-right and one down-left, the middle one has both along the row, the last has the one behind it, and the two down the turn have theirs', aj == ['1100', '1010', '0010', '0101', '0001'], f'corner, middle, end, first down the turn, last down the turn (down-right, down-left, up-left, up-right): {aj}')
     rule('the sea past the square of tiles is as dark as unseen sea on it (v150, E2871; on v149 the square stood out as a dark diamond against blue when zoomed far out)', asea[2] is not None and asea[2] <= 12, f'past the tiles {asea[0]}, unseen deep water on them {asea[1]}; the widest gap in a colour {asea[2]}')
     rule('the v150 tests met no error', not a0e, '; '.join(a0e))
+    s1, s1e = await v151_stats(); sr = s1['range']
+    rule('under each train tile stand that unit\'s health, blow, reach and pace (v151; Albert, Dec 8 07:54: "How come range - hit points - etc isn\'t listed on unit spawn cards?"): on a Range\'s card every train tile has its line, each says what the game holds for that unit now, and each fits its tile; a House\'s card, which trains nobody, has no strip', sr[0] >= 3 and sr[1] == sr[2] and sr[3] is True and s1['house'] == 0, f"{sr[0]} train tiles; under them {sr[1]}; the game's numbers {sr[2]}; every line fits {sr[3]}; strips on a House's card {s1['house']}")
+    rule('the v151 tests met no error', not s1e, '; '.join(s1e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
