@@ -1065,8 +1065,8 @@ async def them_card():
     async with run.game(412062127, setup=('Normal',)) as pg:
         J = pg.evaluate; await J(ARMY134); await run.step(pg, 2); await J(CTL); await J(V135)
         await J("(() => { Q5.MY = Y.mk('UM6', 0, 6, -17, 6); Q5.mute(Q5.MY); Q5.FA = Y.mk('UM6', 2, 6, -24, 5); Q5.still(Q5.FA); Q5.mute(Q5.FA); Q5.look(7, -20); return 1; })()"); await run.step(pg, 1)
-        arc0 = await J("(() => { draw(); return Q5.drawn(draw).arc; })()")
-        await drag(pg, await J("Q5.box(Q5.FA)")); out['aim'] = await J("[!!MENU.S.aim && !!MENU.S.aim.G, MENU.S.grp && MENU.S.grp.foes.length, MENU.S.them, MENU.S.war, fk.picked().length, MENU.log.taps.at(-1).slice(1, 2).concat(MENU.log.taps.at(-1).slice(4)), Q5.card(), Q5.drawn(draw).arc - " + str(arc0) + "]")
+        arc0 = await J("(() => { draw(); return Q5.drawn(draw).ellipse; })()")
+        await drag(pg, await J("Q5.box(Q5.FA)")); out['aim'] = await J("[!!MENU.S.aim && !!MENU.S.aim.G, MENU.S.grp && MENU.S.grp.foes.length, MENU.S.them, MENU.S.war, fk.picked().length, MENU.log.taps.at(-1).slice(1, 2).concat(MENU.log.taps.at(-1).slice(4)), Q5.card(), Q5.drawn(draw).ellipse - " + str(arc0) + "]")
         await drag(pg, await J("Q5.box(Q5.MY)")); out['pick'] = await J("[fk.picked().length, !!MENU.S.aim && !!MENU.S.aim.G, MENU.S.them, Q5.card().six[1], Q5.card().tabs.join()]")
         out['go'] = await J("(() => { Z.tap('mord|attack|'); return [Q5.MY.filter((u) => u.ord && u.ord.band).length, Q5.MY[0].ord && Q5.MY[0].ord.label, fk.picked().length, MENU.S.aim, WAR.groups().length, MENU.log.orders.at(-1).slice(1)]; })()"); await run.step(pg, 2)
         out['card'] = await J("(() => { Z.tap('mside||'); const c = Q5.card(), how = []; for (let i = 0; i < 3; i++) { Z.tap('thow||'); how.push(MENU.S.grp.how); } Z.tap('twho|Foot|'); return [MENU.S.them, c, how, [...MENU.S.grp.no].sort().join(), Q5.card().six[1]]; })()"); await run.step(pg, 2)
@@ -1329,6 +1329,95 @@ async def v137_screen():
         out['outline'] = a + b
         return out, pg.errors[:2]
 
+async def v138_villagers():
+    """v138, villagers fight (Albert, Dec 7: 'They should defend themselves no matter what. But if they can gang up on an attacker that's just smart common sense', the same for the rivals' villagers), on the map of his 306-minute match, 30 tiles north of his Town Center and out of its reach. Five games: one villager and a rival cataphract sent at him; eight villagers at work on a bush and one cataphract; eight villagers and three cataphracts; twelve villagers and a war elephant; eight of the rivals' villagers and one of his swordsmen. Each of the first, second and last failed against v137: no villager ever struck a soldier."""
+    out = {}; e = []
+    VIL = "(side, dx, dy, n) => { const k = Y.at(dx, dy), U = Q7.ring('UV', side, k, n); return U; }"
+    # one villager, one swordsman: he strikes back
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.V = Q7.ring('UV', 0, Y.at(6, -30), 1); T7.A = Q7.ring('UM3', 2, Y.at(6, -33), 1); WAR.fight(T7.A[0], T7.V[0], true); T7.hp = T7.A[0].hp; return 1; })()")
+        await run.step(pg, 6)
+        out['one'] = await J("[Q7.live(T7.V).length, +(T7.hp - T7.A[0].hp).toFixed(0), T7.V[0].job, fk.SH[T7.A[0].code].name]")
+        e += pg.errors[:1]
+    # eight villagers at work, one swordsman: they gang up, win, and go back to work
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("""(() => { const bush = things.filter((t) => t.kind !== 'bld' && t.amount > 0 && !fk.has(t, 'Regrow') && t.kind !== 'tree').sort((a, b) => fk.dist(a, { bx: fk.tileMid(Y.at(6, -30))[0], by: fk.tileMid(Y.at(6, -30))[1] }) - fk.dist(b, { bx: fk.tileMid(Y.at(6, -30))[0], by: fk.tileMid(Y.at(6, -30))[1] }))[0]; T7.W = bush; T7.V = Q7.ring('UV', 0, fk.tileAt(bush.bx, bush.by + 2 * D.tile), 8); for (const v of T7.V) ECON.gatherAt(v, bush); return [bush.kind, T7.V.length]; })()""")
+        await run.step(pg, 8)
+        a = await J("(() => { const r = T7.V.filter((v) => v.job === 'gather' || v.job === 'walk' || v.job === 'carry').length; T7.A = Q7.ring('UM3', 2, fk.tileAt(T7.W.bx, T7.W.by - 6 * D.tile), 1); WAR.fight(T7.A[0], T7.V[0], true); return r; })()")
+        most = 0; secs = None; far = None
+        for s in range(40):
+            await run.step(pg, 1); most = max(most, await J("Q7.live(T7.V).filter((v) => v.job === 'fight' && v.target === T7.A[0]).length"))
+            if not await J("Q7.live(T7.A).length"): secs = s + 1; far = await J("Math.round(fk.dist(T7.A[0], fk.seatOf(0)) / D.tile)"); break
+        await run.step(pg, 20)
+        out['gang'] = [a, most, secs, far] + await J("[Q7.live(T7.A).length, Q7.live(T7.V).length, Q7.live(T7.V).filter((v) => ['gather', 'walk', 'carry'].includes(v.job)).length, Q7.live(T7.V).filter((v) => v.inside || v.den).length, Q7.live(T7.V).map((v) => v.job + (v.fought ? 'F' : '') + (v.scared ? 'S' : '')).join()]")
+        e += pg.errors[:1]
+    # eight villagers, four swordsmen: too many, nobody joins; the struck strike back
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.V = Q7.ring('UV', 0, Y.at(6, -30), 8); T7.A = Q7.ring('UM3', 2, Y.at(6, -35), 3); T7.A.forEach((a, i) => WAR.fight(a, T7.V[i], true)); return 1; })()")
+        most = 0
+        for s in range(8):
+            await run.step(pg, 1); most = max(most, await J("(() => { const hit = new Set(T7.A.filter((a) => a.hp > 0 && a.target).map((a) => a.target)); return Q7.live(T7.V).filter((v) => v.job === 'fight' && !hit.has(v)).length; })()"))
+        out['many'] = [most] + await J("[Q7.live(T7.A).length, Q7.live(T7.V).length]")
+        # an elephant: nobody joins
+        e += pg.errors[:1]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.V = Q7.ring('UV', 0, Y.at(6, -30), 12); T7.A = Q7.ring('UM12', 2, Y.at(6, -35), 1); WAR.fight(T7.A[0], T7.V[0], true); return 1; })()")
+        most = 0
+        for s in range(8):
+            await run.step(pg, 1); most = max(most, await J("Q7.live(T7.V).filter((v) => v.job === 'fight' && v !== T7.A[0].target).length"))
+        out['elephant'] = [most] + await J("[Q7.live(T7.A).length, Q7.live(T7.V).length]")
+        e += pg.errors[:1]
+    # the rivals' villagers do the same to one of his
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.V = Q7.ring('UV', 2, Y.at(6, -30), 8); T7.A = Q7.ring('UM6', 0, Y.at(6, -33), 1); WAR.treaty(0, 2, 'war'); WAR.order(T7.A, T7.V[0]); return 1; })()")
+        most = 0
+        for s in range(40):
+            await run.step(pg, 1); most = max(most, await J("Q7.live(T7.V).filter((v) => v.job === 'fight' && v.target === T7.A[0]).length"))
+            if not await J("Q7.live(T7.A).length"): break
+        out['theirs'] = [most] + await J("[Q7.live(T7.A).length, Q7.live(T7.V).length]")
+        e += pg.errors[:1]
+    return out, e
+
+async def v138_follow():
+    """v138, the follow camera (Albert, Dec 7: 'Add follow'). Six swordsmen 20 tiles off with the camera on his Town Center: the round control with nobody to follow, with them picked, after a tap on it; then they are sent 20 tiles farther and the pick ends: where the camera is 14 s on; then a second tap. v137 has no such control."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start137(pg)
+        await J("(() => { T7.MY = Y.mk('UM6', 0, 6, -20, 6); const s = fk.seatOf(0); fk.cam.x = s.vx; fk.cam.y = s.vy; MENU.render(true); T7.dot = () => [...document.querySelectorAll('[data-v=\"follow||\"]')].find((b) => b.offsetParent !== null); return 1; })()")
+        a = await J("[!!T7.dot()]")
+        a += await J("(() => { fk.select(T7.MY); MENU.render(true); const d = T7.dot(), r = [!!d, !!d && d.classList.contains('on')]; if (d) d.click(); MENU.render(true); return [...r, !!T7.dot() && T7.dot().classList.contains('on'), (fk.followed() || []).length]; })()")
+        await J("(() => { WAR.order(T7.MY, null, Y.at(6, -40)); fk.select(null); MENU.render(true); return 1; })()")
+        for _ in range(14): await run.step(pg, 1); await J("followCam(1)")
+        b = await J("(() => { const L = Q7.live(T7.MY), x = L.reduce((s, u) => s + u.vx, 0) / L.length, y = L.reduce((s, u) => s + u.vy, 0) / L.length, s = fk.seatOf(0); return [fk.picked().length, Math.round(Math.hypot(fk.cam.x - x, fk.cam.y - y)), Math.round(Math.hypot(s.vx - x, s.vy - y)), !!T7.dot() && T7.dot().classList.contains('on')]; })()")
+        c = await J("(() => { T7.dot().click(); MENU.render(true); return [fk.followed() === null, !!T7.dot() && T7.dot().classList.contains('on')]; })()")
+        out['follow'] = a + b + c
+        return out, pg.errors[:2]
+
+async def v138_rally():
+    """v138, rally points (Albert, Dec 7: 'We def need rally points'). A training building laid with room for people: Rally on its card, tapped, then a tap on walkable ground seven tiles off; three spearmen queued by its tile; where they are 25 s after the last is trained; then Rally tapped twice. v137 has no Rally."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',), test=True) as pg:
+        J = await start137(pg)
+        out['card'] = await J("""(() => { const code = fk.ticked('Spawn').find((c) => !fk.has({ code: c }, 'Seat') && fk.trains(c).some((u) => ECON.soldier(u))); T7.BAR = Y.put(code); const b = T7.BAR, HC = Object.keys(fk.SH).find((c) => fk.SH[c].name === 'House'); for (let i = 0; i < 8; i++) Y.put(HC); T7.cap = [ECON.popOf(0), ECON.popCap(0)]; fk.cam.x = b.vx; fk.cam.y = b.vy; MENU.render(true); fk.tap(...fk.toScreen(b.vx, b.vy)); MENU.render(true);
+          T7.act = () => [...document.querySelectorAll('[data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith('rally|')); const a = T7.act(); if (!a) return [false]; const w0 = a.textContent.trim(); a.click(); MENU.render(true); const w1 = T7.act().textContent.trim();
+          const N = fk.N, k0 = fk.tileAt(b.bx, b.by - 7 * D.tile); let k = null; for (let d = 0; d < 6 && k == null; d++) for (let x = -d; x <= d && k == null; x++) for (const y of [-d, d]) { const q = k0 + x + y * N; if (k == null && fk.walkable(q) && !fk.OCC[q]) k = q; } T7.K = k; const [mx, my] = fk.tileMid(k), [vx, vy] = fk.toView(mx, my, fk.H[k]); fk.tap(...fk.toScreen(vx, vy)); MENU.render(true);
+          return [true, w0, w1, b.rally === k, T7.act().textContent.trim(), T7.act().classList.contains('grn'), MENU.S.subject === b]; })()""")
+        if out['card'][0]:
+            a = await J("(() => { const tile = () => [...document.querySelectorAll('[data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith('train|UM1')); for (let i = 0; i < 3; i++) { tile().click(); MENU.render(true); } return [(T7.BAR.q || []).length]; })()")
+            n = 0
+            for _ in range(120):
+                await run.step(pg, 2); n = await J("units.filter((u) => u.rb === T7.BAR).length")
+                if n >= 3 and not await J("(T7.BAR.q || []).length"): break
+            await run.step(pg, 25)
+            out['walk'] = a + [n] + await J("(() => { const U = units.filter((u) => u.rb === T7.BAR && u.hp > 0), [x, y] = fk.tileMid(T7.K); return [U.filter((u) => Math.hypot(u.bx - x, u.by - y) < 3 * D.tile).length, U.map((u) => u.job).join(), new Set(U.map((u) => u.co)).size]; })()")
+            out['clear'] = await J("(() => { const a = T7.act(); if (!a) return null; a.click(); MENU.render(true); const w = T7.act().textContent.trim(); T7.act().click(); MENU.render(true); return [w, T7.BAR.rally ?? null, T7.act().classList.contains('grn')]; })()")
+        return out, pg.errors[:2]
+
 async def v136():
     """v136 (Albert, Dec 7: "Ok build - go go go"; the first of three, the fixes that leave play as it was), on the map of his 306-minute match. One game: the Jobs bar's plus; a tap on the map that resumes a paused game; forty swordsmen a side fighting to the death, counting the times the game asks who stands near a man; then, paused and on the game's own clock, the screen lock (a stand-in for the phone's, counting what is let go), the camera sent 238 px off, and the quality level set one step down with its climb shortened to a second. Each was run against v135 first and failed there: nothing learned, the panel still up, 49 looks a man a second, the lock held, the camera not moved, the level back at full."""
     out = {}
@@ -1555,7 +1644,7 @@ async def check_game():
     rule('Stand moves nobody: six archers sent under stand at a group twelve tiles off stay where they are with no target while the order lasts, and all six shoot a man of it who walks into their reach without stepping toward him', ft['stand'][:2] == ['their group of 5', 6] and ft['stand'][2] < 0.1 and ft['stand'][3] == 0 and ft['stand'][4] is True and ft['stand'][5] == 6 and ft['stand'][6] < 1.5, f"order, standing, most any moved in 5 s (tiles), targets, order still on, most shooting the man who walked in, most any moved by the end: {ft['stand']}")
     rule('a group boxed outside its town and then back beside its own Town Center is let go: the order is over and nobody is still on it (the promise of Nov 21; the rule that claimed to check it until v135 checked nothing, all twenty were dead before they were moved)', ft['town'] == [False, True, 6, True, 0] and not ft['errors'], f"boxed in town, order on it, alive when moved, order over 3 s later, of ours still on them: {ft['town']}; errors {ft['errors']}")
     tc = await them_card()
-    rule('a box over theirs with nobody picked aims at them and turns the War card to Them (N600): gold outline, Foot 5 lit, Attack dim until soldiers are picked, Clear where Hold is, Pursuit where Formation is, the Them tab lit, and the log\'s box row says aim and 5', tc['aim'][:6] == [True, 5, True, True, 0, ['x', 'aim', 5]] and tc['aim'][6] == {'six': ['Villagers 0', 'Foot 5*', 'Archers 0', 'Cavalry 0', 'Siege 0', 'Buildings 0'], 'tiles': ['Attack~', '', 'Clear', 'PursuitEngage'], 'tabs': ['Home', 'Jobs', 'Build', 'War!', 'Them!', 'Exit']} and tc['aim'][7] >= 3, f"aimed, members, card on Them, War open, picked, log row: {tc['aim'][:6]}; card {tc['aim'][6]}; arcs the outline added to a frame: {tc['aim'][7]}")
+    rule('a box over theirs with nobody picked aims at them and turns the War card to Them (N600): gold outline, Foot 5 lit, Attack dim until soldiers are picked, Clear where Hold is, Pursuit where Formation is, the Them tab lit, and the log\'s box row says aim and 5', tc['aim'][:6] == [True, 5, True, True, 0, ['x', 'aim', 5]] and tc['aim'][6] == {'six': ['Villagers 0', 'Foot 5*', 'Archers 0', 'Cavalry 0', 'Siege 0', 'Buildings 0'], 'tiles': ['Attack~', '', 'Clear', 'PursuitEngage'], 'tabs': ['Home', 'Jobs', 'Build', 'War!', 'Them!', 'Exit']} and tc['aim'][7] >= 5, f"aimed, members, card on Them, War open, picked, log row: {tc['aim'][:6]}; card {tc['aim'][6]}; bubbles the outline laid in a frame, one a member since v138: {tc['aim'][7]}")
     rule('then a box over his own picks them, turns the card to Us and keeps the aim ("if you box a group of their people first, then you have to decide who we\'re sending"); Attack on our card sends them at the group, ends the pick, and the order is logged by the group\'s name', tc['pick'] == [6, True, False, 'Foot 6*', 'Home,Jobs,Build,War!,Them,Exit'] and tc['go'] == [6, 'their group of 5', 0, None, 1, ['at', {'Swordsman': 6}, 'their group of 5']], f"pick: {tc['pick']}; sent: {tc['go']}")
     rule('the Them card on a group soldiers are at: Pursuit steps chase, stand, engage; with its only type dropped the order waits with no target and with the type back they go on; Clear lets the group go, calls them off and turns the card to Us', tc['card'][0] is True and tc['card'][2:] == [['chase', 'stand', 'engage'], 'Foot,bld,folk', 'Foot 5'] and tc['wait'][0] == 6 and tc['wait'][1] == 0 and tc['wait'][3] == 6 and tc['clear'] == [None, False, 0, 'hold', 'Home,Jobs,Build,War!,Them,Exit'], f"card: {tc['card'][2:]}; [orders on it, targets with Foot dropped, walking, targets with Foot back]: {tc['wait']}; clear: {tc['clear']}")
     rule('the box is a tap on many (N600): his soldiers picked and then a box over theirs sends them at once ("that means to go"); one box over both picks his and aims at theirs and nothing moves, the card on the side with more men; a tap on one man with soldiers picked is that man alone; an empty box does nothing and the log says so', tc['first'] == [6, 0, 5, 'pick,go'] and tc['both'] == [6, True, False, 0, ['both', 5]] and tc['one'] == [1, True, None, 0] and tc['none'] == ['none', 0] and not tc['errors'], f"picked then boxed [sent, still picked, group, log]: {tc['first']}; both in one box [picked, aimed, card on Them, sent, log]: {tc['both']}; tap [targets, one of theirs, group, picked]: {tc['one']}; empty: {tc['none']}; errors {tc['errors']}")
@@ -1613,6 +1702,16 @@ async def check_game():
     rule('one flag an order, over its own men (Albert, Dec 7; two armies sent two ways had one flag between them, 75 px from either): two groups sent two ways each have a flag within 5 px of their middle', fl[0] >= 2 and fl[1] <= 5 and fl[2] <= 5, f'{fl[0]} flags; nearest to the archers {fl[1]} px, to the swordsmen {fl[2]} px')
     rule('a tap inside the outline of a waiting group lets it go (Albert, Dec 7: "I would figure it unselects it?"; it aimed at the man under the tap): six rivals boxed with nobody picked are aimed at and wait; a tap in the middle of them leaves nothing aimed at', ol == [True, True, True, 0, False, False, None], f'boxed: aimed {ol[0]}, kept {ol[1]}, War open {ol[2]}, picked {ol[3]}; after the tap: aimed {ol[4]}, kept {ol[5]}, at {ol[6]}')
     rule('the v137 screen tests met no error', not s7e, '; '.join(s7e))
+    v8, v8e = await v138_villagers(); o1, gg, mn, el, th = v8['one'], v8['gang'], v8['many'], v8['elephant'], v8['theirs']
+    rule('a villager a soldier strikes hand to hand strikes back (Albert, Dec 7: "They should defend themselves no matter what"; before, never): one villager caught by a cataphract has hurt him before he dies', o1[1] >= 3 and o1[2] == 'fight', f'the cataphract lost {o1[1]} health; the villager was last seen in {o1[2]}')
+    rule('villagers who would clearly win gang up (Albert, Dec 7: "if they can gang up on an attacker that\'s just smart common sense"; before, eight died to one man untouched): eight at work and one cataphract come for them: at least six are on him at once, he is dead within 25 s and far from the Town Center\'s arrows, at least four villagers live, and 20 s later none is sheltering and none still fighting', gg[0] >= 6 and gg[1] >= 6 and gg[2] is not None and gg[2] <= 25 and gg[3] >= 20 and gg[4] == 0 and gg[5] >= 4 and gg[7] == 0 and 'fight' not in gg[8], f'{gg[0]} at work; most on him at once {gg[1]}; he died after {gg[2]} s, {gg[3]} tiles from the Town Center; {gg[5]} villagers left, {gg[6]} back at work, {gg[7]} sheltering; jobs {gg[8]}')
+    rule('villagers do not gang up when they would not clearly win, nor on an elephant: against three cataphracts no villager who is not being struck fights, and none of twelve joins against a war elephant', mn[0] == 0 and el[0] == 0 and mn[1] == 3 and el[1] == 1, f'three cataphracts: {mn[0]} joined, {mn[1]} cataphracts and {mn[2]} of 8 villagers left; elephant: {el[0]} joined, {el[2]} of 12 villagers left')
+    rule('the rivals\' villagers do the same (Albert, Dec 7: "Yes same for both"): eight of theirs and one swordsman of his sent at them: at least five turn on him and he is dead', th[0] >= 5 and th[1] == 0, f'most on him at once {th[0]}; he is alive: {th[1]}; {th[2]} of 8 villagers left')
+    f8, f8e = await v138_follow(); fw = f8['follow']
+    rule('the follow camera (Albert, Dec 7: "Add follow"; wanted since Nov 21, and nothing in the game turned it on): the round control is not there with nobody to follow, is there and unlit with six swordsmen picked, lit after a tap; sent 20 tiles on with the pick ended, the camera is still on the middle of them 14 s later; a second tap lets go', fw[:5] == [False, True, False, True, 6] and fw[5] == 0 and fw[6] <= 20 and fw[7] > 150 and fw[8:] == [True, True, False], f'control with nobody {fw[0]}, with a pick {fw[1]} (lit {fw[2]}), after a tap lit {fw[3]} on {fw[4]} men; after the order: picked {fw[5]}, camera {fw[6]} px from their middle, which is {fw[7]} px from where it was, still lit {fw[8]}; after a second tap: let go {fw[9]}, lit {fw[10]}')
+    r8, r8e = await v138_rally(); rc, rw, rx = r8['card'], r8.get('walk'), r8.get('clear')
+    rule('rally points (Albert, Dec 7: "We def need rally points"): a training building\'s card has Rally; a tap arms it (it reads Tap ground), a tap on the ground sets the place and the card stays; three spearmen trained there all stand within three tiles of the flag, holding, as one company; Rally tapped twice clears it', rc[0] and rc[1:] == ['Rally', 'Tap ground', True, 'Rally', True, True] and rw[:3] == [3, 3, 3] and set(rw[3].split(',')) == {'hold'} and rw[4] == 1 and rx == ['Tap ground', None, False], f'card {rc}; queued, trained, at the flag, jobs, companies: {rw}; cleared: {rx}')
+    rule('the v138 tests met no error', not v8e + f8e + r8e, '; '.join(v8e + f8e + r8e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
