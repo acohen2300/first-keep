@@ -19,7 +19,7 @@ DEEP = [  # (seed, labels tapped on the new-game screen, game minutes)
 ]
 NO_UNIT = 0
 # Ceilings that may only go down (Albert, Nov 23: the rules become gates, so drift fails the check on its own)
-TYPED = {'index.html': 4538, 'menu.js': 24, 'econ.js': 9, 'combat.js': 10, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
+TYPED = {'index.html': 4537, 'menu.js': 24, 'econ.js': 9, 'combat.js': 10, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
 KINDS = {'science': 'Sourced', 'paper': 'Sourced', 'history': 'Sourced', 'source': 'Sourced', 'web': 'Sourced', 'note': 'Derived', 'design': 'Chosen', 'chosen': 'Chosen', 'art': 'Chosen', 'game': 'Chosen'}   # a source's kind, and what a number it backs is
 SPARE_COMMENTS, LOOSE_CITATIONS = 0, 0   # comments the code never uses; sources (not his rulings) no entry names
 BUILD = ROOT / 'tools' / 'build.txt'       # the build's own list: the commit it starts from, then every file it may change (rule 11)
@@ -1681,6 +1681,15 @@ async def v146_deal():
         out['sheet'] = await J("""(() => { MENU.S.tab = 'Exchange'; MENU.S.xw = 'wood'; MENU.render(true); const B = [...document.querySelectorAll('#panel .blurb')].map((b) => b.innerText); return [B[0], B.find((t) => t.startsWith('Wood stands')) || '']; })()""")
         return out, pg.errors[:2]
 
+async def v147_winter():
+    """v147, winter in its place and snow that builds (Albert, Dec 8 07:36). The year's weather replayed alone, with the mean air of each quarter of each season; and, on the map of his 64-minute match, how the snow lies by the ground's relief (the land's walking height is a flat shelf; its hills are its relief): the drift on the highest and lowest tenths of the land, and how much of each, and of all the land, a dusting, a fall and a deep snow cover."""
+    async with run.game(2180768437, setup=('Normal',)) as pg:
+        J = pg.evaluate; await run.step(pg, 1)
+        return await J("""(() => { fk.pause(true); const Y = D.year, S = D.season, dt = 0.5, Q = Array.from({ length: 16 }, () => [0, 0]), t0 = K.t; for (let t = 0; t < Y; t += dt) { climate(dt); const q = Math.floor((((K.t + D.startIn * S) % Y) / S) * 4); Q[q][0] += K.temp; Q[q][1]++; } const air = Q.map(([a, n]) => +(a / n).toFixed(1));
+          const N = fk.N, land = []; for (let k = 0; k < N * N; k++) if (H[k] > 0) land.push(k); land.sort((a, b) => RELIEF[a] - RELIEF[b]); const n = Math.floor(land.length / 10), low = land.slice(0, n), high = land.slice(-n), mean = (A, f) => A.reduce((x, k) => x + f(k), 0) / A.length, drift = (A) => { K.snow = 1; return +mean(A, (k) => fk.snowAt ? fk.snowAt(k) : MDRIFT[k]).toFixed(2); }, cover = (A, d) => { K.snow = d; return +mean(A, (k) => +(K.snow * MDRIFT[k] > G.snow.covers)).toFixed(2); };
+          return { air, drift: [drift(low), drift(high)], dusting: [cover(low, 0.3), cover(high, 0.3), cover(land, 0.3)], fall: [cover(low, 1), cover(high, 1), cover(land, 1)], deep: cover(land, G.snow.full), steps: D.paper.snow.steps }; })()"""), pg.errors[:2]
+
+
 
 
 
@@ -2032,6 +2041,10 @@ async def check_game():
     d6, d6e = await v146_deal(); da = d6['after']
     rule('the computers deal at the Market by his own rules (Albert, Dec 8: "Yes - fair is for everyone"): in two minutes red, with a Market, a glut of wood and stone and no gold, sells lots of them and buys nothing; green, with a Market, no food and gold in hand, buys food and only food; white, with the same glut and no Market, deals not at all; red\'s sales lower the price of wood for everyone; and his exchange names the last to deal in wood', d6['set'] == [True, True, True] and da['red'][0] >= 3 and da['red'][1] == 0 and set(da['red'][2]) <= {'wood', 'stone'} and da['green'][0] >= 1 and da['green'][1] == ['food'] and da['white'] == 0 and da['mine'] == 0 and da['wood'][1] < da['wood'][0] and 'last to deal: sold' in d6['sheet'][1], f"red sold {da['red'][0]} lots ({da['red'][2]}), bought {da['red'][1]}; green bought {da['green'][0]} ({da['green'][1]}); white dealt {da['white']}; wood's price {da['wood'][0]} then {da['wood'][1]}; the crier: \"{d6['sheet'][0]}\"; the line: \"{d6['sheet'][1]}\"")
     rule('the v146 tests met no error', not d6e, '; '.join(d6e))
+    w7, w7e = await v147_winter(); wa = w7['air']
+    rule('winter is the cold season (Albert, Dec 8 07:36: "Move to mid winter"): over a replayed year the coldest quarter-season is one of winter\'s two middle quarters and the warmest one of summer\'s two middle quarters; winter\'s two middle quarters are below -4 °C on the mean and its first and last within two degrees of freezing; and winter\'s last quarter is colder than spring\'s first (it used to end at spring\'s 10 °C)', wa.index(min(wa)) in (13, 14) and wa.index(max(wa)) in (5, 6) and wa[13] < -4 and wa[14] < -4 and abs(wa[12]) < 2 and abs(wa[15]) < 2 and wa[15] < wa[0], f"mean air by quarter-season, spring to winter: {wa[0:4]} {wa[4:8]} {wa[8:12]} {wa[12:16]}")
+    rule('snow builds, and the heights whiten first (Albert, Dec 8 07:36: "it needs to accumulate- not just appear ... the higher elevations should get a coating first"): the highest tenth of the land holds more snow than the lowest tenth; a dusting covers more of the heights than of the low ground and under a third of the land in all, where the first drawn step used to whiten most of it; a fall covers more; deep snow covers all but a little; and the cover is drawn in twenty steps', w7['drift'][1] > w7['drift'][0] * 1.2 and w7['dusting'][1] > w7['dusting'][0] and w7['dusting'][2] < 0.33 and w7['fall'][2] > w7['dusting'][2] + 0.2 and w7['deep'] > 0.95 and w7['steps'] == 20, f"drift on the lowest and highest tenth of the land: {w7['drift']}; covered by a dusting (low, high, all): {w7['dusting']}; by a fall: {w7['fall']}; by deep snow, all: {w7['deep']}; steps {w7['steps']}")
+    rule('the v147 tests met no error', not w7e, '; '.join(w7e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
