@@ -1,9 +1,7 @@
-# Build (Albert, Dec 8 2026 07:36: "2.a. Keep it sliding with the weather. B. Move to mid winter"; "Note on snow - it needs to accumulate- not just appear. Even then, the higher elevations should get a coating first. There's always weird black streaks in the snow. Can you fix that too"): v147, winter in its place and snow that builds. One: each season's temperature is now its middle's, not its first day's, so the coldest air is at mid-winter and the warmest at midsummer (the cold used to peak at the turn from autumn into winter and winter ended at 10 degrees). Two: snow lies deeper the higher the ground, so the heights whiten first, and the cover is drawn in twenty steps of depth where it was six, the first of which used to whiten most of the map at once. Three: the dark streaks in the snow were the sheet's own shadow showing through seams where a row's strip of snow was drawn straight across uneven ground; a strip is now only joined across flat ground. His first ruling needs no change: the fields already slide with the weather (v143). Not in this build: trees whitening one by one; the water map.
-de2c747
-index.html
-books/measure.js
+# Build (Albert, Dec 8 2026 07:54: "The gradient on when you can not afford something from saturated red to saturated green when you can is going on the whole line.. it should go by RSS so if I have food that should be green and if there is no wood that should be red.. each cost should be dynamic in its own right. And get rid of the underline."): v148, a cost shows what he lacks, resource by resource. Each resource in a price takes its own colour, from red when he has none of it to green when he has all it asks; the one colour for the whole line, set by the scarcest, is gone, and so is the underline under what he lacked. Not in this build: a unit's attack, hit points, range and speed on its train tile (a tile is two lines high and full; they go on a strip under the tiles next); the view's angle, which waits on his word.
+b0b8f6a
+menu.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
