@@ -1,15 +1,8 @@
-# Build (Albert, Dec 7 2026 23:27: "For the ice - I want it based off temperature, weather, ice thickness, vs movement and mass of the army and variable based off the slope of river and the depth and for what is moving across it. Please gather and find all the formulas and math for this and use it, index and citation."; 23:24: an army may gamble on thin ice, "the ice based off personality of the player / ai"; 23:45: "do your best as much as you can as makes sense. Crack on"): v140, what the ice feels. The load on the ice is the army's, not one man's: every unit bends the sheet into a bowl and neighbours' bowls add; a load moving near the critical speed for the depth weighs more; a unit standing two hours weighs double; thawed ice bears less. Thin out becomes the spacing the ice needs, and the computers space themselves by it, each to its nature's risk. The card colours each way to cross by whether the ice holds. The gamble: an order whose only way over the ice is thin offers it, and his answer is the leave. Not in this build: the rivers' current from their slope, measured and shown to him first (by the math nearly none of his rivers would freeze); flooding, mats and sounding; the bridge.
-c5cf377
+# Build (Albert, Dec 8 2026 00:27: "Time goes by too fast - but there is too much night and it comes to often. Seasons should be slower so the weather is more fun and engaging"): v141, the clock. A day is 8 minutes where it was 4; the sun's clock runs twice as fast from sunset to sunrise, so the night is about a third of the playing time where it was about a half; a season is three days, 24 minutes where it was 6, and a year 96 minutes. Told to him with the numbers before building; a first cut, his to lengthen or shorten after he has played a winter. Nothing else is touched: what is counted in days or seasons (food by season, a bad harvest a year, frost by the day) follows the new lengths.
+57b5bd5
 index.html
-menu.js
-combat.js
-ai.js
 books/measure.js
-books/units.js
-books/screen.js
-books/words.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
