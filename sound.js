@@ -7,7 +7,7 @@ let AC = null, master = null, air = null, NOISE = null, voices = 0, on = true, a
 const mix = Object.fromEntries(Object.keys(HB.mix.names).map((c) => [c, [...HB.mix.steps]])); // E252
 const last = {}, chan = (n) => (HB.chan.amb.includes(n) ? 'amb' : HB.chan.alert.includes(n) ? 'alert' : 'fx');
 function wake() { // E253
-  if (AC && (hurt || (AC.state !== 'running' && (stuck || back)))) { try { AC.close(); } catch (e) {} AC = null; stuck = hurt = false; voices -= voices; } back = false; // E953
+  if (AC && (hurt || (AC.state !== 'running' && (stuck || back)))) { try { AC.close(); } catch (e) {} AC = null; stuck = hurt = false; voices -= voices; for (const k in last) if (k !== 'raid') delete last[k]; } back = false; // E953 E2813
   if (AC) { if (AC.state !== 'running') AC.resume().then(() => { stuck = AC.state !== 'running'; }, () => { stuck = true; }); return; }
   try { if (navigator.audioSession) navigator.audioSession.type = HB.session; } catch (e) {} // E254
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } if (AC.state !== 'running') AC.resume().catch(() => {}); AC.onstatechange = () => { hurt = hurt || (AC && AC.state === 'interrupted'); }; // E723
