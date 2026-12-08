@@ -1,10 +1,10 @@
-# Build (Albert, Dec 8 2026 07:04, after his 64-minute match on v141 and its log: "What's next. Let's do it"; 07:07: "We don't want starvation"): v145, what his log showed. One: the log's list of news was almost all attack notices, because two things struck in turn were never folded into one line; a notice now folds into any of the last few lines that say the same within half a minute. Two: the log showed frames of 0.6 and 1.4 seconds and could not say what ate them; a 45-minute test match did not reproduce them (slowest tick 20 ms with 340 units), so the log now records, for each minute's slowest frame, how long the rules, the drawing and the save's packing took. Three: the ribbon's food turns gold when his people eat more a minute than comes in, and red when the store will not last two more minutes at that rate. Measured, and changed nothing: in a Hard test match no computer was ever in famine in 30 minutes and each was short of a meal for under 2% of it; the computers' empty stores are spending, not starving. Not in this build: any change to eating or to yields; the computers at the Market; the water map.
-b8f15b0
-index.html
+# Build (Albert, Dec 8 2026 07:07, on whether the computers should trade at the Market: "3. Yes - fair is for everyone"): v146, the computers deal at the Market. A computer with a Market buys a lot of food when its store is short and it has the gold, and otherwise, when it is poor in gold, sells a lot of whichever ware it holds well beyond what it is saving for, the dearest first; one deal a turn. It is the same sale and purchase as his, at the same prices, and moves the same prices. The exchange's crier and the line for the ware picked now name who last dealt. Not in this build: the computers sending ventures or debasing; the water map; fishing and boats.
+7fd4bb0
+ai.js
 menu.js
 books/measure.js
+books/words.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
