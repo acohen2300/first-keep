@@ -1418,6 +1418,76 @@ async def v138_rally():
             out['clear'] = await J("(() => { const a = T7.act(); if (!a) return null; a.click(); MENU.render(true); const w = T7.act().textContent.trim(); T7.act().click(); MENU.render(true); return [w, T7.BAR.rally ?? null, T7.act().classList.contains('grn')]; })()")
         return out, pg.errors[:2]
 
+V139 = """(() => { window.T9 = {}; window.Q9 = { put: (side, code, dx, dy) => { const N = fk.N, k0 = Y.at(dx, dy), i0 = k0 % N, j0 = Math.floor(k0 / N); for (let r = 0; r < 12; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[i0 + d, j0 - r], [i0 + d, j0 + r], [i0 - r, j0 + d], [i0 + r, j0 + d]]) if (ECON.canPlace(code, i, j)) { const t = ECON.site(side, code, i, j); t.done = 1; return t; } return null; },
+  one: (c, side, dx, dy) => Q7.ring(c, side, Y.at(dx, dy), 1)[0], calm: (U) => { Q5.still(U); Q5.mute(U); return U; }, acts: () => [...document.querySelectorAll('#base [data-v]')].filter((b) => b.offsetParent !== null).map((b) => b.dataset.v.split('|')[0] + (b.classList.contains('grn') ? '!' : '')) }; return 1; })()"""
+async def start139(pg):
+    J = await start137(pg); await J(V139); return J
+
+async def v139_priests():
+    """v139, priests and medics (Albert, Dec 7: priests to be worked out from the older games; N611), on the map of his 306-minute match, 22 tiles and more north of his Town Center. Five games. One priest and one rival swordsman, held still, six tiles off: how long until the man is his, then a second man during the priest's rest. The same with the switch on his card tapped first, then the priest sent at the man. Two priests and one man. A rival's priest and one swordsman of his. Five swordsmen, a priest and a medic picked together and sent 22 tiles north by a tap on the ground while five other swordsmen, standing beside the two and already marching, go 19 tiles west: where the priest and the medic are 45 s on. Each failed against v138 first, where a priest converts only who he is sent at and nobody picked with soldiers is told anything."""
+    out = {}; e = []
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start139(pg)
+        await J("(() => { T9.P = Q9.one('US1', 0, 6, -30); T9.F = Q9.calm([Q9.one('UM6', 2, 6, -36)]); return 1; })()")
+        secs = None
+        for s in range(40):
+            await run.step(pg, 1)
+            if await J("T9.F[0].side === 0"): secs = s + 1; break
+        ring = await J("(() => { Q5.look(6, -32); draw(); const a = Q5.drawn(draw).ellipse, t = T9.P.cvCd; T9.P.cvCd = null; const b = Q5.drawn(draw).ellipse; T9.P.cvCd = t; return a - b; })()")
+        await J("(() => { T9.G = Q9.calm([Q9.one('UM6', 2, 9, -34)]); return 1; })()"); await run.step(pg, 20)
+        out['auto'] = [secs, ring] + await J("[T9.P.hp > 0, T9.P.cvCd > fk.K.t, T9.G[0].side]")
+        e += pg.errors[:1]
+    async with run.game(412062127, setup=('Normal',), test=True) as pg:
+        J = await start139(pg)
+        await J("(() => { T9.P = Q9.one('US1', 0, 6, -30); T9.F = Q9.calm([Q9.one('UM6', 2, 6, -36)]); fk.select([T9.P]); MENU.render(true); return 1; })()")
+        a = await J("(() => { const b = () => [...document.querySelectorAll('#base [data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith('auto|')), hint = [...document.querySelectorAll('#base .nx')].filter((x) => x.offsetParent !== null).map((x) => x.textContent.trim()).join(''), r = [Q9.acts().join(), document.querySelectorAll('#base .mt.W .cell').length, hint, b() ? b().textContent.trim() : null]; if (b()) b().click(); MENU.render(true); return [...r, Q9.acts().join(), T9.P.manual === true]; })()")
+        await run.step(pg, 25); b = await J("[T9.F[0].side, T9.P.job]")
+        await J("WAR.order([T9.P], T9.F[0])"); secs = None
+        for s in range(40):
+            await run.step(pg, 1)
+            if await J("T9.F[0].side === 0"): secs = s + 1; break
+        out['manual'] = a + b + [secs]
+        e += pg.errors[:1]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start139(pg)
+        await J("(() => { T9.P = [Q9.one('US1', 0, 6, -30), Q9.one('US1', 0, 7, -30)]; T9.F = Q9.calm([Q9.one('UM6', 2, 6, -36)]); return 1; })()")
+        most = 0
+        for s in range(8): await run.step(pg, 1); most = max(most, await J("T9.P.filter((p) => p.job === 'convert').length"))
+        out['two'] = [most]
+        e += pg.errors[:1]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start139(pg)
+        await J("(() => { T9.P = Q9.one('US1', 2, 6, -30); Q5.still([T9.P]); T9.P.job = 'idle'; T9.F = Q9.calm([Q9.one('UM6', 0, 6, -36)]); return 1; })()")
+        secs = None
+        for s in range(40):
+            await run.step(pg, 1)
+            if await J("T9.F[0].side === 2"): secs = s + 1; break
+        out['rival'] = [secs, await J("Y.said(/priest/i)")]
+        e += pg.errors[:1]
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start139(pg)
+        await J("(() => { T9.A = Y.mk('UM6', 0, 14, -30, 5); T9.B = Y.mk('UM6', 0, 3, -28, 5); T9.P = Q9.one('US1', 0, 3, -30); T9.M = Q9.one('US2', 0, 5, -30); T9.P.manual = true; WAR.order(T9.B, null, Y.at(-16, -28)); fk.select([...T9.A, T9.P, T9.M]); MENU.render(true); T9.g = Y.ground(14, -52); return 1; })()")
+        await run.step(pg, 45)
+        out['with'] = await J("[Q5.far(T9.P, WAR.centreOf(T9.A)), Q5.far(T9.M, WAR.centreOf(T9.A)), Q5.far(T9.P, WAR.centreOf(T9.B)), Y.far(T9.A, T9.g)]")
+        e += pg.errors[:1]
+    return out, e
+
+async def v139_spies():
+    """v139, the spy (Albert, Dec 7: 'My spy gets killed. What's the point of a spy then?'; N610). One game: a rival's market with 1,000 gold put in that side's store, his spy four tiles off sent at it: whether he lives, what each side's gold did in the quarter second he acted, how long he is shown and rests; 20 s on, whether he is hidden again and nearer home; sent again at once, where he is 40 s on and whether he has acted; 70 s later, whether he has. In v138 the act kills him and a market is only stalled."""
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = await start139(pg)
+        await J("(() => { T9.B = Q9.put(2, 'BCR1', 6, -40); T9.S = Q9.one('US3', 0, 6, -36); SIDES[2].store.gold = 1000; WAR.order([T9.S], T9.B); return 1; })()")
+        secs = None
+        for s in range(120):
+            await J("(() => { T9.g = [SIDES[0].store.gold, SIDES[2].store.gold]; return 1; })()"); await run.step(pg, 0.25)
+            if await J("T9.S.sabT != null || !(T9.S.hp > 0) || !!T9.S.gone"): secs = (s + 1) / 4; break
+        a = await J("(() => { Q5.look(6, -38); draw(); const n = Q5.drawn(draw).ellipse, t = T9.S.sabT; T9.S.sabT = null; const m = Q5.drawn(draw).ellipse; T9.S.sabT = t; return [T9.S.hp > 0 && !T9.S.gone, Math.round(SIDES[0].store.gold - T9.g[0]), Math.round(T9.g[1] - SIDES[2].store.gold), T9.S.veil === false, Math.round(T9.S.bare - fk.K.t), Math.round(T9.S.sabT - fk.K.t), n - m, Y.said(/spy took/i), Math.floor(T9.g[1] * D.sab.steal)]; })()")
+        await run.step(pg, 20); b = await J("[T9.S.hp > 0, T9.S.veil, Q5.far(T9.S, fk.seatOf(0)) < Q5.far(T9.B, fk.seatOf(0))]")
+        await J("(() => { T9.s1 = T9.S.sabT; WAR.order([T9.S], T9.B); return 1; })()"); await run.step(pg, 40)
+        c = await J("[T9.S.hp > 0, T9.S.job, T9.S.sabT === T9.s1, Q5.far(T9.S, T9.B) < 4]")
+        await run.step(pg, 70); d = await J("[T9.S.hp > 0, T9.S.sabT > T9.s1]")
+        return [secs, a, b, c, d], pg.errors[:2]
+
 async def v136():
     """v136 (Albert, Dec 7: "Ok build - go go go"; the first of three, the fixes that leave play as it was), on the map of his 306-minute match. One game: the Jobs bar's plus; a tap on the map that resumes a paused game; forty swordsmen a side fighting to the death, counting the times the game asks who stands near a man; then, paused and on the game's own clock, the screen lock (a stand-in for the phone's, counting what is let go), the camera sent 238 px off, and the quality level set one step down with its climb shortened to a second. Each was run against v135 first and failed there: nothing learned, the panel still up, 49 looks a man a second, the lock held, the camera not moved, the level back at full."""
     out = {}
@@ -1712,6 +1782,15 @@ async def check_game():
     r8, r8e = await v138_rally(); rc, rw, rx = r8['card'], r8.get('walk'), r8.get('clear')
     rule('rally points (Albert, Dec 7: "We def need rally points"): a training building\'s card has Rally; a tap arms it (it reads Tap ground), a tap on the ground sets the place and the card stays; three spearmen trained there all stand within three tiles of the flag, holding, as one company; Rally tapped twice clears it', rc[0] and rc[1:] == ['Rally', 'Tap ground', True, 'Rally', True, True] and rw[:3] == [3, 3, 3] and set(rw[3].split(',')) == {'hold'} and rw[4] == 1 and rx == ['Tap ground', None, False], f'card {rc}; queued, trained, at the flag, jobs, companies: {rw}; cleared: {rx}')
     rule('the v138 tests met no error', not v8e + f8e + r8e, '; '.join(v8e + f8e + r8e))
+    p9, p9e = await v139_priests(); pa, pm, pt, pr, pw = p9['auto'], p9['manual'], p9['two'], p9['rival'], p9['with']
+    rule('a priest left to himself converts (v139, N611; before, only who he was sent at): the rival swordsman six tiles off is his within 25 s; the priest then rests, with a ring drawn round him, and leaves a second man who comes near alone', pa[0] is not None and pa[0] <= 25 and pa[1] >= 2 and pa[2:] == [True, True, 2], f'converted after {pa[0]} s; rest ring drawn with {pa[1]} strokes; priest alive {pa[2]}, resting {pa[3]}; the second man still on side {pa[4]}')
+    rule('the priest\'s card has one switch, Converts by himself, green while on, and neither Build nor the villagers\' job tiles; tapped off, he leaves the man alone for 25 s and converts him when sent', pm[0] == 'mback,auto!,vgar,exitU' and pm[1] == 0 and pm[2] == '' and pm[3] == 'Converts by himself' and pm[4] == 'mback,auto,vgar,exitU' and pm[5] is True and pm[6] == 2 and pm[8] is not None and pm[8] <= 25, f'card {pm[0]}, {pm[1]} tiles, hint "{pm[2]}", word "{pm[3]}"; after the tap {pm[4]}, off {pm[5]}; 25 s on the man is on side {pm[6]} and the priest {pm[7]}; sent, converted after {pm[8]} s')
+    rule('two priests do not go for one man, and the rivals\' priests convert too (the same rules for every side): of two priests one walks out; a rival\'s priest turns his swordsman and the mail says so', pt == [1] and pr[0] is not None and pr[0] <= 25 and bool(pr[1]), f'priests on the one man at once: {pt[0]}; the rival\'s priest took {pr[0]} s; mail: "{pr[1]}"')
+    rule('a priest and a medic picked with soldiers go with those soldiers (v139; before they were told nothing and trailed whoever marched nearest): 45 s after five swordsmen picked with them are sent 22 tiles north while five nearer ones march west, both are within five tiles of their own group and far from the other', pw[0] <= 5 and pw[1] <= 5 and pw[2] >= 15 and pw[3] <= 3, f'priest {pw[0]} and medic {pw[1]} tiles from their group, the priest {pw[2]} from the other; the group {pw[3]} from its spot')
+    sp, sp9e = await v139_spies()
+    rule('a spy lives through what he does (Albert, Dec 7: "My spy gets killed. What\'s the point of a spy then?"; N610): sent at a rival\'s market he takes a fifth of that side\'s gold (1,000 put in its store) for his own side and is alive; he is in plain sight for 15 s and rests 120 s with a ring drawn round him; 20 s on he is hidden again and nearer home', sp[0] is not None and sp[1][0] is True and sp[1][8] >= 150 and sp[1][1] == sp[1][8] and sp[1][2] == sp[1][8] and sp[1][3] is True and 13 <= sp[1][4] <= 15 and 118 <= sp[1][5] <= 120 and sp[1][6] >= 2 and bool(sp[1][7]) and sp[2] == [True, True, True], f'acted after {sp[0]} s; alive {sp[1][0]}, his gold +{sp[1][1]}, theirs -{sp[1][2]}, a fifth of theirs was {sp[1][8]}, shown {sp[1][3]} for {sp[1][4]} s, rest {sp[1][5]} s, ring strokes {sp[1][6]}, mail "{sp[1][7]}"; 20 s on: alive, hidden, nearer home {sp[2]}')
+    rule('a spy sent again before his rest is over waits beside the building and acts when it is over', sp[3] == [True, 'sab', True, True] and sp[4] == [True, True], f'40 s on: alive, job, not yet acted, beside it: {sp[3]}; 70 s later: alive, acted again: {sp[4]}')
+    rule('the v139 tests met no error', not p9e + sp9e, '; '.join(p9e + sp9e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
