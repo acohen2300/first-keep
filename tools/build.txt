@@ -1,14 +1,10 @@
-# Build (Albert, Dec 7 2026 23:33: "Build bridge - accurate - historical - scientific - and with all formulas and math. Textbook. Math and physics - math - mass and force - gravity - etc."; 23:27: "I really have been wanting a way to build a bride to traverse rivers and lakes"; 23:41, for the record: a bridge is anybody's to walk unless held, and may be broken under those crossing): v142, the timber bridge. A piece of bridge is laid like a wall, by its corners, on water too deep to wade, out from a bank, and built by villagers piece by piece; finished, it is ground for every side. What a bay bears is worked from beam bending with the wood's strength and the logs' size from the books; overloaded it creaks and wears, at the breaking load it falls, and whoever is on a piece that goes is in the water. Not in this build: the boat bridge and the stone arch; ice-breakers and the push of ice or flood on the piles (the plain push of the current works out far too small to matter; what breaks bridges is drift and ice, a later build); lifting the planks; the computers building bridges (they walk and can attack them); the Field engineering line and the Pioneer as engineer.
-d06ea45
+# Build (Albert, Dec 8 2026 00:27: "the diminished output and other logisitcs - war and economic function should scale down to 40% in relation and proportional to the weather. Ebbing and flowing based off the severity of winter. We will need a time / season / weather / precipitation/ wind vane and weather legend.."; 00:31: "All negatives have a positive solution that's historically and realistically accurate ... All negatives and positives (solutions) should be visible"; 00:36: "I think it'll be fun for the solution to be tactical. So part research, and part strategy. If you can see the \"penalty\" you should be able to see how to avoid it and perhaps overcome or master it."): v143, the weather's bite and the weather sheet. One number, the winter's severity, 0 to 1, from the weather there is: how far the felt air (the wind's chill counted) is under freezing, the snow lying, and the snow falling. Outdoor work (gathering, the fields, building) and the march run between full and his 40% by it; the fields' flat winter share goes, the weather taking its place. A side's remedies cut it: Chimney and fireplace, Wool cloaks, Snow clearing. The ribbon's season and clock cell opens a Weather sheet: the time and season, the air and how it feels, the sky, the wind's vane, the snow and ice, what the weather is costing now, and for every penalty of the weather how to avoid it, overcome it and master it, with what he holds marked. Not in this build: new remedies (flooding the ice, mats, sounding); the cold centred on winter (the coldest air comes at the turn from autumn into winter, as the climate was written); the computers planning for it.
+47a2b88
 index.html
 menu.js
 econ.js
-books/shells.js
 books/measure.js
-books/units.js
 books/screen.js
-books/sprites.js
-books/colours.js
 books/words.js
 books/comments.js
 books/citations.js
@@ -17,4 +13,3 @@ tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
-RULES.md
