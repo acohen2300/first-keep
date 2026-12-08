@@ -1174,6 +1174,30 @@ async def log_card():
         out['end'] = await J(CARD.replace('BOX', '#card').replace('BOX', '#card').replace('BOX', '#card'))
         return out, pg.errors[:2]
 
+async def v136():
+    """v136 (Albert, Dec 7: "Ok build - go go go"; the first of three, the fixes that leave play as it was), on the map of his 306-minute match. One game: the Jobs bar's plus; a tap on the map that resumes a paused game; forty swordsmen a side fighting to the death, counting the times the game asks who stands near a man; then, paused and on the game's own clock, the screen lock (a stand-in for the phone's, counting what is let go), the camera sent 238 px off, and the quality level set one step down with its climb shortened to a second. Each was run against v135 first and failed there: nothing learned, the panel still up, 49 looks a man a second, the lock held, the camera not moved, the level back at full."""
+    out = {}
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await J("(() => { window.REL = 0; Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => ({ release: async () => { REL++; } }) } }); return 0; })()")
+        await J(ARMY134); await run.step(pg, 2); await J(CTL)
+        out['jobs'] = await J("(() => { Z.tap('mtab|Jobs|'); MENU.render(true); const b = [...document.querySelectorAll('[data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith('jpm|') && /:1\\b/.test(x.dataset.v) && !x.dataset.v.includes('people')), y = b ? b.dataset.v.split('|')[1].split(':')[0] : null, was = localStorage.getItem('fk.learned'); if (b) b.click(); return [y, was, Object.keys(JSON.parse(localStorage.getItem('fk.learned') || '{}')).sort().join()]; })()")
+        out['panel'] = await J("(() => { const k = Y.at(6, -12), [bx, by] = fk.tileMid(k), [vx, vy] = fk.toView(bx, by, fk.H[k]); fk.cam.x = vx; fk.cam.y = vy; fk.pause(true); Object.assign(MENU.S, { tab: null, war: false, ghost: null }); MENU.render(true); const a = document.getElementById('spd').className; fk.tap(...fk.toScreen(vx, vy)); return [a, fk.paused(), document.getElementById('spd').className]; })()")
+        await J("(() => { fk.pause(false); const c = fk.kinds('Foot')[0]; window.MY = Y.mk(c, 0, 6, -12, 40); window.FOE = Y.mk(c, 3, 6, -15, 40); for (const u of [...MY, ...FOE]) u.heart = 'death'; return 0; })()")
+        for _ in range(3): await run.step(pg, 1); await J("Y.come(FOE, MY)")
+        await J("(() => { const f = fk.unitsNear; window.SCANS = 0; fk.unitsNear = (...a) => { SCANS++; return f(...a); }; window.N0 = Y.live(MY).length + Y.live(FOE).length; return 0; })()")
+        await run.step(pg, 4)
+        out['scans'] = await J("[N0, Math.round(SCANS / N0 / 4), MY.filter((u) => u.target).length]")
+        await run.step(pg, 1); await pg.wait_for_timeout(50); out['lock'] = [await J("!!wakeL")]
+        out['cam'] = [await J("(() => { fk.pause(true); MENU.S.tab = null; const k = Y.at(30, -12), [bx, by] = fk.tileMid(k), [vx, vy] = fk.toView(bx, by, fk.H[k]); window.CAMTO = [vx, vy]; const d0 = Math.hypot(cam.x - vx, cam.y - vy); DRAW.lvl = 0; fk.camGo(vx, vy); window.__release(); return Math.round(d0); })()")]
+        for _ in range(40):
+            await pg.wait_for_timeout(500)
+            if await J("cam.tx === undefined"): break
+        out['cam'] += await J("[Math.round(Math.hypot(cam.x - CAMTO[0], cam.y - CAMTO[1])), cam.tx === undefined, fk.paused()]")
+        out['lock'] += await J("[!!wakeL, REL]")
+        await J("(() => { D.draw.climb = 1; DRAW.lvl = 1; DRAW.ema = DRAW.fast = DRAW.slow = null; return 0; })()"); await pg.wait_for_timeout(3500)
+        out['lvl'] = await J("[DRAW.lvl, fk.paused()]")
+        return out, pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -1401,6 +1425,14 @@ async def check_game():
     ea = tp['out']['eats']; rb = tp['out']['raidsBy']
     rule('the three tips put right from his 117 and 267-minute logs (N595): the people-cap tip is silent with his cap within reach of the most a side may hold; the raids tip gives all the villagers lost to rivals and the worst rival\'s own count, sickness left out; the food tip names the soldiers that out-eat all his villagers, and is silent on them when they do not', tp['out']['cap'][4] == [] and len(tp['out']['cap'][5]) == 1 and len(rb) == 1 and f"{tp['raidsN']} villagers to rivals, {tp['raidsN'] - 3} of them to {tp['foe']}" in rb[0] and len(ea[0]) == 1 and f"{ea[2]}, 1 of them, eat {ea[3]}% of what your town eats" in ea[0][0] and len(ea[1]) == 1 and 'of them' not in ea[1][0], f"cap at the most: {tp['out']['cap'][4:]}; raids: {rb}; eats: {ea}")
     rule('the log-card tests met no error', not lce, '; '.join(lce))
+    v6, v6e = await v136()
+    rule('the Jobs bar teaches what it does (v136; Google\'s read of v135): one tap on its plus for a job marks that job learned, where until v136 nothing was marked and the tips for it came back every match', v6['jobs'][0] is not None and v6['jobs'][2] == f"job,job:{v6['jobs'][0]}", f"plus on {v6['jobs'][0]}: learned before {v6['jobs'][1]}, after \"{v6['jobs'][2]}\"")
+    rule('a tap on the map that resumes a paused game takes the Paused panel down (v136, Dec 7 audit): the panel is up while paused, and after the tap the game runs and the panel is gone', v6['panel'] == ['pz', False, 'pop'], f"panel {v6['panel'][0]} while paused; after the tap paused {v6['panel'][1]}, panel {v6['panel'][2]}")
+    rule('a big fight stays cheap (v136, Dec 7 audit: 71 ms a step at 180 a side): forty swordsmen a side fighting to the death, the game asks who stands near a man under 40 times a man a second (30 with a group\'s strength worked out once a look; 49 when it was worked out again for every enemy weighed, and that count grew with the size of the fight)', v6['scans'][0] >= 60 and v6['scans'][2] >= 20 and v6['scans'][1] < 40, f"{v6['scans'][0]} fighting, {v6['scans'][2]} of his 40 with a target, {v6['scans'][1]} looks a man a second")
+    rule('paused, the screen may sleep (v136; Google\'s read of v135): the lock is held while the match runs, and let go once the game has been paused a moment', v6['lock'] == [True, False, 1], f"held while running {v6['lock'][0]}; paused: held {v6['lock'][1]}, let go {v6['lock'][2]} time(s)")
+    rule('paused, the camera still glides to where it is sent (v136; Google\'s read of v135): sent over 200 px off while paused, it arrives and stops, the game still paused', v6['cam'][0] > 200 and v6['cam'][1] < 1 and v6['cam'][2:] == [True, True], f"sent {v6['cam'][0]} px off; ended {v6['cam'][1]} px from the spot, arrived {v6['cam'][2]}, still paused {v6['cam'][3]}")
+    rule('a pause does not walk the picture back up to full quality (v136; Google\'s read of v135): set one step down and left paused for three times the climb with nothing drawn, it is still one step down', v6['lvl'] == [1, True], f"level {v6['lvl'][0]} after the pause, still paused {v6['lvl'][1]}")
+    rule('the v136 tests met no error', not v6e, '; '.join(v6e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
