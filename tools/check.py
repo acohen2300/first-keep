@@ -1476,7 +1476,7 @@ async def v139_spies():
     """v139, the spy (Albert, Dec 7: 'My spy gets killed. What's the point of a spy then?'; N610). One game: a rival's market with 1,000 gold put in that side's store, his spy four tiles off sent at it: whether he lives, what each side's gold did in the quarter second he acted, how long he is shown and rests; 20 s on, whether he is hidden again and nearer home; sent again at once, where he is 40 s on and whether he has acted; 70 s later, whether he has. In v138 the act kills him and a market is only stalled."""
     async with run.game(412062127, setup=('Normal',)) as pg:
         J = await start139(pg)
-        await J("(() => { T9.B = Q9.put(2, 'BCR1', 6, -40); T9.S = Q9.one('US3', 0, 6, -36); SIDES[2].store.gold = 1000; WAR.order([T9.S], T9.B); return 1; })()")
+        await J("(() => { T9.B = Q9.put(2, 'BCR1', 6, -40); T9.S = Q9.one('US3', 0, 6, -36); SIDES[2].store.gold = 1000; SIDES[2].store.food = 5000; /* v146: fed, so the computer does not go to its Market for food and spend the gold the spy is counting */ WAR.order([T9.S], T9.B); return 1; })()")
         secs = None
         for s in range(120):
             await J("(() => { T9.g = [SIDES[0].store.gold, SIDES[2].store.gold]; return 1; })()"); await run.step(pg, 0.25)
