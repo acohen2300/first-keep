@@ -1,6 +1,7 @@
 # Build (Albert, Dec 8 2026 00:27: "Time goes by too fast - but there is too much night and it comes to often. Seasons should be slower so the weather is more fun and engaging"): v141, the clock. A day is 8 minutes where it was 4; the sun's clock runs twice as fast from sunset to sunrise, so the night is about a third of the playing time where it was about a half; a season is three days, 24 minutes where it was 6, and a year 96 minutes. Told to him with the numbers before building; a first cut, his to lengthen or shorten after he has played a winter. Nothing else is touched: what is counted in days or seasons (food by season, a bad harvest a year, frost by the day) follows the new lengths.
 57b5bd5
 index.html
+econ.js
 books/measure.js
 books/comments.js
 tools/check.py
