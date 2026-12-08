@@ -1,8 +1,9 @@
-# Build (Albert, Dec 8 2026 08:11: "Switch angle and when you do that do an artistic and design pass to level up the drawings in general. Unit drawings level up.. wall and tower drawings feel flat and not substantial... buildings seem thin... just a QC level up on the art"): v150, the art pass on the new angle, the second of two steps. Buildings are painted in the grid's true frame (on v149 their fronts were 41% too long and off the tiles' slope). Walls, gates, towers and palisades are solid blocks that know their neighbours. Every building has a foot shadow and a side wall in its own material; outlines are darker; the figures' rim is heavier. The sea past the square of tiles is painted as unseen. Play is untouched: the kept match stays.
-6db6240
-index.html
-books/sprites.js
+# Build (Albert, Dec 8 2026 07:54: "How come range - hit points - etc isn't listed on unit spawn cards?"): v151, the stats strip. Under each train tile on a building's card: that unit's health and blow, and its reach and pace, as his side has them now. A tile is two lines high and full, so the numbers stand on a strip under the row. Play is untouched: the kept match stays.
+60b2c66
+menu.js
+books/words.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/build.txt
 RULINGS.md
