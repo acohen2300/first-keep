@@ -1300,7 +1300,7 @@ const DOT = Object.fromEntries(Object.entries(SPRITE.nodes.dot).map(([k, v]) => 
 const K = { ev: {}, t: 0, alt: 0, light: 1, temp: D.air.start, wet: 0, rain: 0, snowing: 0, snow: 0, fds: 0, ice: null, iceOn: null, fog: 0, dew: null, storm: 0, flash: 0, flashT: -9, strikeT: 0, bolts: [], hour: 0, wetHour: false };
 const SEASONS = fromBook('words').seasons; // E2280
 const yt = () => K.t + D.startIn * D.season; // E862
-const season = () => Math.floor(yt() / D.season) % 4, dayPhase = () => (K.t % D.day) / D.day;
+const season = () => Math.floor(yt() / D.season) % 4, dayPhase = () => { const x = (K.t % D.day) / D.day, h = D.place.half, d = D.nightPace / (1 + D.nightPace), u = x - d * h; return (D.noon + (u <= d * h ? (u * h) / d : h * h + ((u - d * h) * h) / (1 - d))) % 1; }; // E2850
 const sunPhase = () => (dayPhase() - D.noon + 1 + 2 ** -1) % 1; // E990
 const hhmm = () => { const [h, m] = D.clock; return String(Math.floor(sunPhase() * h)).padStart(String(h).length, '0') + ':' + String(Math.floor((sunPhase() * h * m) % m)).padStart(String(m).length, '0'); }; // E928
 // E123
