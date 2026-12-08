@@ -1,11 +1,20 @@
-# Build (Albert, Dec 8 2026 00:27: "Time goes by too fast - but there is too much night and it comes to often. Seasons should be slower so the weather is more fun and engaging"): v141, the clock. A day is 8 minutes where it was 4; the sun's clock runs twice as fast from sunset to sunrise, so the night is about a third of the playing time where it was about a half; a season is three days, 24 minutes where it was 6, and a year 96 minutes. Told to him with the numbers before building; a first cut, his to lengthen or shorten after he has played a winter. Nothing else is touched: what is counted in days or seasons (food by season, a bad harvest a year, frost by the day) follows the new lengths.
-57b5bd5
+# Build (Albert, Dec 7 2026 23:33: "Build bridge - accurate - historical - scientific - and with all formulas and math. Textbook. Math and physics - math - mass and force - gravity - etc."; 23:27: "I really have been wanting a way to build a bride to traverse rivers and lakes"; 23:41, for the record: a bridge is anybody's to walk unless held, and may be broken under those crossing): v142, the timber bridge. A piece of bridge is laid like a wall, by its corners, on water too deep to wade, out from a bank, and built by villagers piece by piece; finished, it is ground for every side. What a bay bears is worked from beam bending with the wood's strength and the logs' size from the books; overloaded it creaks and wears, at the breaking load it falls, and whoever is on a piece that goes is in the water. Not in this build: the boat bridge and the stone arch; ice-breakers and the push of ice or flood on the piles (the plain push of the current works out far too small to matter; what breaks bridges is drift and ice, a later build); lifting the planks; the computers building bridges (they walk and can attack them); the Field engineering line and the Pioneer as engineer.
+d06ea45
 index.html
+menu.js
 econ.js
+books/shells.js
 books/measure.js
+books/units.js
+books/screen.js
+books/sprites.js
+books/colours.js
+books/words.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
+RULES.md
