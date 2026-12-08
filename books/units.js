@@ -119,5 +119,6 @@ BOOK("units", {
  "UN117": {"word": "tiles² per gold", "name": "land a gold buys"},
  "UN118": {"word": "tiles per √power", "name": "a flame's reach"},
  "UN119": {"word": "tiles × zoom", "name": "tiles as the zoomed screen shows them"},
- "UN120": {"word": "mm per hour", "name": "rain or snow falling"}
+ "UN120": {"word": "mm per hour", "name": "rain or snow falling"},
+ "UN121": {"word": "metres per cm^¾", "name": "an ice sheet's characteristic length from its thickness"}
 });
