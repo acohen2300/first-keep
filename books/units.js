@@ -120,5 +120,6 @@ BOOK("units", {
  "UN118": {"word": "tiles per √power", "name": "a flame's reach"},
  "UN119": {"word": "tiles × zoom", "name": "tiles as the zoomed screen shows them"},
  "UN120": {"word": "mm per hour", "name": "rain or snow falling"},
- "UN121": {"word": "metres per cm^¾", "name": "an ice sheet's characteristic length from its thickness"}
+ "UN121": {"word": "metres per cm^¾", "name": "an ice sheet's characteristic length from its thickness"},
+ "UN122": {"word": "Pa", "name": "pascals: a stress, newtons on a square metre"}
 });

@@ -53,6 +53,7 @@ BOOK("shells", {
  "BW1": {"name": "Wall", "layer": 110, "size": "D170", "style": "Closed", "look": "wall", "material": "stone", "ticks": ["Health", "Line"], "cite": ["N144"]},
  "BW2": {"name": "Gate", "layer": 110, "size": "D170", "style": "Closed", "look": "gate", "material": "stone", "ticks": ["Health", "Gate", "Burn"], "cite": ["N144", "N206"]},
  "BW3": {"name": "Tower", "layer": 110, "size": "D8", "style": "Closed", "look": "tower", "shot": "arrow", "material": "stone", "ticks": ["Shoot", "Health", "Hold", "Research"], "cite": ["N144"]},
+ "BW5": {"name": "Bridge", "layer": 110, "size": "D170", "style": "Open", "look": "bridge", "material": "timber", "ticks": ["Health", "Burn", "Span"], "cite": ["N144", "N615"]},
  "BW4": {"name": "Palisade", "layer": 110, "size": "D170", "style": "Closed", "look": "palisade", "material": "timber", "ticks": ["Health", "Line", "Burn"], "cite": ["N144", "N206"]},
  "BF5": {"name": "Abatis", "layer": 110, "size": "D170", "style": "Closed", "look": "abatis", "material": "timber", "ticks": ["Health", "Burn"], "cite": ["N144", "N198", "N206"]},
  "BF1": {"name": "Pit", "layer": 110, "size": "D170", "style": "Open", "look": "pit", "material": "timber", "ticks": ["Trap", "Health"], "trap": "pit", "cite": ["N144", "N198"]},
