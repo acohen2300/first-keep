@@ -515,7 +515,7 @@ SHADOW = '#1f3a46';
 const hexRGB = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const mix = (a, b, t) => { const A = hexRGB(a), B = hexRGB(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
 const lit = (col, k) => (col[0] !== '#' ? col : k >= 0 ? mix(col, SUN, k) : mix(col, SHADOW, -k));
-const LINE = 'rgba(30,22,16,.35)';
+const LINE = 'rgba(30,22,16,.5)';
 const ao = (pts, y, h) => { g.save(); g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.clip(); const xs = pts.map((p) => p[0]);
 g.fillStyle = LG(0, y, 0, y - h, ['rgba(20,30,40,.42)', 'rgba(20,30,40,0)']); g.fillRect(Math.min(...xs) - 2, y - h, Math.max(...xs) - Math.min(...xs) + 4, h + 2); g.restore(); };
 const rim = (x0, y0, x1, y1, a = 0.5) => L_(x0, y0, x1, y1, `rgba(255,245,210,${a})`, 0.45);
@@ -525,7 +525,7 @@ return k; }
 function block(w, h, wall, tex, roof, roofCol, roofH = w * 0.35, dd) { const d = (dd || w) * ART_T, x0 = -w / 2, x1 = w / 2, yf = d / 2, yb = -d / 2, k = d * ART_S, m = k / 2, ry = -h - roofH,
 over = roof && roof !== 'flat' ? Math.min(2.6, w * 0.08) : 0, far = lit(roofCol || wall, -0.5); if (roof && roof !== 'flat') P_( roof === 'hip' ? [ [x0 - over * 0.5 + k, yb - h + 0.6],
 [x1 + over * 0.5 + k, yb - h + 0.6], [x1 - w * 0.25 + m, ry], [x0 + w * 0.25 + m, ry], ] : [ [x0 - over * 0.5 + k, yb - h + 0.6], [x1 + over * 0.5 + k, yb - h + 0.6], [x1 + over * 0.5 + m, ry],
-[x0 - over * 0.5 + m, ry], ], far, LINE, 0.4, ); sides(x0, x1, yf, h, d, wall, roof === 'flat' || !roof); P_( [ [x0, yf], [x1, yf], [x1, yf - h], [x0, yf - h], ],
+[x0 - over * 0.5 + m, ry], ], far, LINE, 0.4, ); P_( [ [x0 - 1, yf + 1.6], [x1 + 2.2, yf + 1.6], [x1 + k + 2.2, yf - d + 1.6], [x1 + k, yf - d], [x1, yf], [x0, yf], ], 'rgba(16,22,12,.3)', ); sides(x0, x1, yf, h, d, wall, roof === 'flat' || !roof); sideOn(x1, yf, () => texture(tex, 0, -h, dd || w, 0, wall)); /* E2870 */ P_( [ [x0, yf], [x1, yf], [x1, yf - h], [x0, yf - h], ],
 LG(x0, 0, x1, 0, [lit(wall, 0.18), wall, lit(wall, -0.12)]), LINE, 0.45, ); texture(tex, x0, yf - h, x1, yf, wall); ao( [ [x0, yf], [x1, yf], [x1, yf - h], [x0, yf - h], ], yf, h * 0.45, ); ao( [
 [x1, yf], [x1 + k, yf - d], [x1 + k, yf - d - h], [x1, yf - h], ], yf, h * 0.45, ); if (roof === 'flat' || !roof) rim(x0, yf - h, x1, yf - h, 0.45); plinth(x0, x1, yf, h, d, k); const r = { top: yb - h, d, h, k, yf };
 if (roof === 'flat' || !roof) return r; const sag = Math.min(1.4, w * 0.045), rc = roofCol || wall, near = LG(0, yf - h, 0, ry, [lit(rc, -0.15), lit(rc, 0.25)]); if (roof === 'gable') { P_( [
