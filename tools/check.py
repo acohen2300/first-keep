@@ -1669,6 +1669,19 @@ async def v145_log():
         out['empty'] = await J(f"(SIDES[0].store.food = 1, MENU.render(true), [{cls}])")
         return out, pg.errors[:2]
 
+async def v146_deal():
+    """v146, the computers deal at the Market (Albert, Dec 8 07:07: "Yes - fair is for everyone"). A Normal match with the computers playing. Red is given a Market, 5,000 wood, 3,000 stone, food enough and no gold; green a Market, no food and 3,000 gold; white no Market and the same glut as red. Two minutes on: what each holds, the trades told, and what his exchange says of wood."""
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        out = {'set': await J("""(() => { const N = fk.N, [mk] = fk.bought('Trade'), site = (p) => { const h = fk.seatOf(p); for (let r = 4; r < 18; r++) for (let d = -r; d <= r; d++) for (const s of [1, -1]) { const i = h.i + d, j = h.j + s * r; if (ECON.canPlace(mk, i, j, p)) { const t = ECON.site(p, mk, i, j); if (t) { t.done = 1; t.hp = t.hpMax; return true; } } } return false; };
+          window.T6 = { deals: [] }; fk.on('traded', (side, y, how) => T6.deals.push([side, y, how])); const [me, red, green, white] = D.players, ok = [site(me), site(red), site(green)];
+          Object.assign(SIDES[red].store, { wood: 5000, stone: 3000, food: 2000, gold: 0 }); Object.assign(SIDES[green].store, { food: 0, gold: 3000 }); Object.assign(SIDES[white].store, { wood: 5000, stone: 3000, food: 2000, gold: 0 }); T6.w0 = ECON.marketPrice('wood', me); return ok; })()""")}
+        for _ in range(12): await run.step(pg, 10)
+        out['after'] = await J("""(() => { const [me, red, green, white] = D.players, by = (p, how) => T6.deals.filter((d) => d[0] === p && d[2] === how); return { red: [by(red, 'sells').length, by(red, 'buys').length, [...new Set(by(red, 'sells').map((d) => d[1]))].sort()], green: [by(green, 'buys').length, [...new Set(by(green, 'buys').map((d) => d[1]))]], white: T6.deals.filter((d) => d[0] === white).length, mine: T6.deals.filter((d) => d[0] === me).length, wood: [+T6.w0.toFixed(3), +ECON.marketPrice('wood', me).toFixed(3)] }; })()""")
+        out['sheet'] = await J("""(() => { MENU.S.tab = 'Exchange'; MENU.S.xw = 'wood'; MENU.render(true); const B = [...document.querySelectorAll('#panel .blurb')].map((b) => b.innerText); return [B[0], B.find((t) => t.startsWith('Wood stands')) || '']; })()""")
+        return out, pg.errors[:2]
+
+
 
 
 
@@ -2016,6 +2029,9 @@ async def check_game():
     rule('the log can say what ate a frame: the loop keeps the last frame\'s rules, drawing and save-packing times, and the log gives the three beside every minute\'s slowest frame', l5['parts'] == ['draw,save,sim', True, True, True, True], f"parts kept, all numbers, in the log, three a minute, a minute for a minute: {l5['parts']}")
     rule('the ribbon warns before the food runs out (Albert, Dec 8: "We don\'t want starvation"): plain in a match\'s first minute, before there is a rate to go by, and while more comes in than is eaten; gold once his people eat more a minute than is brought in, with a full store; red when the store will not last two more minutes', l5['start'] == 'ln' and l5['fed'] == ['ln', True] and l5['short'][0] == 'ln capnear' and l5['short'][1] < 0 and l5['short'][2] > 1000 and l5['empty'] == ['ln capfull'], f"at the start: '{l5['start']}'; more coming in than eaten: {l5['fed']}; nothing coming in, 5,000 in store: {l5['short']}; one unit of food left: {l5['empty']}")
     rule('the v145 tests met no error', not l5e, '; '.join(l5e))
+    d6, d6e = await v146_deal(); da = d6['after']
+    rule('the computers deal at the Market by his own rules (Albert, Dec 8: "Yes - fair is for everyone"): in two minutes red, with a Market, a glut of wood and stone and no gold, sells lots of them and buys nothing; green, with a Market, no food and gold in hand, buys food and only food; white, with the same glut and no Market, deals not at all; red\'s sales lower the price of wood for everyone; and his exchange names the last to deal in wood', d6['set'] == [True, True, True] and da['red'][0] >= 3 and da['red'][1] == 0 and set(da['red'][2]) <= {'wood', 'stone'} and da['green'][0] >= 1 and da['green'][1] == ['food'] and da['white'] == 0 and da['mine'] == 0 and da['wood'][1] < da['wood'][0] and 'last to deal: sold' in d6['sheet'][1], f"red sold {da['red'][0]} lots ({da['red'][2]}), bought {da['red'][1]}; green bought {da['green'][0]} ({da['green'][1]}); white dealt {da['white']}; wood's price {da['wood'][0]} then {da['wood'][1]}; the crier: \"{d6['sheet'][0]}\"; the line: \"{d6['sheet'][1]}\"")
+    rule('the v146 tests met no error', not d6e, '; '.join(d6e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
