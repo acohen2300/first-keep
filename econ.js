@@ -254,6 +254,7 @@ FK.on('tick', (dt) => {
       if (up(t)) { t.hp = t.hpMax; if (t.side === ME || !FK.fogOn()) FK.wear(t); if (FK.has(t, 'Wonder')) { t.held = bell + D.wonderHold; tell(EW.built[+(t.side !== ME)], { m: Math.round(D.wonderHold / MINUTE), side: EW.sides[t.side] }); } if (t.side === ME) FK.fire('event', wallish(t) || FK.trains(t.code).some((c) => !FK.SH[c].ticks.includes('Gather')) ? 'builtWar' : 'built', t); } }
     else if (u.job === 'board') boardStep(u, t, dt);
     else if (u.job === 'wait') { u.wait -= dt; if (u.wait <= 0) { if (u.load) carry(u); else if (u.lost) look(u); else idle(u); } }
+    else if (isIdle(u) && u.fought) { u.fought = u.scared = false; resume(u); } // E2834
     else if (isIdle(u) && u.load && !u.emg) carry(u); // E1311
   } catch (e) { FK.fault(e); }
   FK.safe(burn, dt); if (FK.every(FD.beat)) FK.safe(finds); if (FK.every(D.minute)) FK.safe(lightning); if (FK.every(D.beats.health)) FK.safe(health);
@@ -283,7 +284,7 @@ function enter(u) { if (u.target) u.stay = posted(u) || u.told === u.target ? u.
   if (!FK.atB(u, b)) { Object.assign(u, { job: 'walk', then: 'shelter', target: null, spot: null }); if (!FK.goBy(u, b)) Object.assign(u, { den: null, job: 'idle' }); return; }
   Object.assign(u, { inside: b, den: null, hid: true, job: 'inside', then: null, path: null, target: null, spot: null }); }
 const out = (u) => Object.assign(u, { inside: null, hid: false, emg: false, scared: false, job: u.job === 'inside' ? 'idle' : u.job }), focused = (u) => !!(u.focus && alive(u.focus)), resume = (u) => { const s = u.stay; u.stay = null; if (s && alive(s)) { if (!u.load) return gatherAt(u, s); u.target = s; return carry(u); } return u.load ? carry(u) : focused(u) ? gatherAt(u, u.focus) : u.carry ? look(u) : idle(u); }; // E1027
-function fright(u, h) { if (!h) return; if (u.inside) { if (!u.emg && !units().some((v) => foeOf(u.side, v) && dist(v, u.inside) < FL.clear * T0)) resume(out(u)); return; } if (posted(u) && !u.emg) { u.scared = false; return; } // E442
+function fright(u, h) { if (!h) return; if (u.fought && u.job === 'fight') return; /* E2834 */ if (u.inside) { if (!u.emg && !units().some((v) => foeOf(u.side, v) && dist(v, u.inside) < FL.clear * T0)) resume(out(u)); return; } if (posted(u) && !u.emg) { u.scared = false; return; } // E442
   // E2500
   if (u.emg === true && !u.den && !u.path && isIdle(u)) { if (!shelter(u) && !FK.atB(u, h)) seat(u); return; } // E1503
   const was = u.scared, r = (was ? FL.flee * FL.wide : FL.flee) * T0; const near = []; FK.unitsNear(u, r, (v) => { if (foeOf(u.side, v) && dist(u, v) < r) near.push(v); }); const foe = near.filter((v) => SIDES[v.side]).length, wild = near.length - foe;

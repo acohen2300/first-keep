@@ -318,6 +318,15 @@ function drawOrders(ctx, s, at, oval) { const O0 = ST.orders, [lw, rw, aw] = O0.
 FK.on('spawn', (u) => { u.hp = u.hpMax = hpMax(u); u.cd = FK.rng(); u.mor = MO.full; if (u.side === ME && armed(u)) rebattalion(); });
 FK.on('start', () => { waves.fill(null); homeT = null; routSaid = -Infinity; ORD.clear(); for (const k in MS) delete MS[k]; ordT = HU.beat; rel.clear(); reachs.clear(); fresh(); sparks.length = tracers.length = 0; for (const u of units()) if (u.hp == null) Object.assign(u, { hp: hpMax(u), hpMax: hpMax(u), mor: MO.full }); for (const t of things()) if (t.kind === 'bld') fill(t); });
 const fill = (t) => { t.hpMax = hpMax(t); t.hp = t.done >= 1 ? t.hpMax : 1; };
+// E2834
+const MB = D.mob, civ = (u) => !!SIDES[u.side] && FK.has(u, 'Gather') && !u.inside && alive(u), ringFor = (a) => (isEl(a) ? MB.ring.elephant : rider(a) ? MB.ring.horse : MB.ring.man);
+const hitBack = (v, a) => { if (v.stay == null && v.job === 'gather' && v.target) v.stay = v.target; Object.assign(v, { den: null, path: null, fought: true }); fight(v, a); };
+function mob() { for (const a of units()) { const v = a.target; if (!v || v.kind !== 'unit' || a.job !== 'fight' || !armed(a) || !alive(a) || !civ(v) || !atWar(a.side, v.side)) continue;
+    if (v.job !== 'fight' && !ranged(a) && canStrike(a, v, stat(a))) hitBack(v, a); if (gap(a, v) > MO.crowd || K.t - (v.mobT ?? -Infinity) < D.scan) continue; v.mobT = K.t; const A = [], G = []; let far = false;
+    FK.unitsNear(v, MO.crowd * T, (w) => { if (!alive(w) || gap(v, w) > MO.crowd) return; if (armed(w) && atWar(w.side, v.side)) { A.push(w); far = far || ranged(w) || !ringFor(w); } else if (w !== v && w.side === v.side && civ(w) && !w.emg && gap(v, w) <= MB.r) G.push(w); }); if (!v.emg) G.push(v);
+    G.sort((x, y) => gap(x, v) - gap(y, v)); const n = Math.min(G.length, sum(A, ringFor)); if (far || !A.length || n * sum(G.slice(0, n), power1) < MB.odds * A.length * sum(A, power1)) continue;
+    const on = new Map(A.map((x) => [x, G.filter((g) => g.job === 'fight' && g.target === x).length]));
+    for (const g of G) { if (g.job === 'fight' && on.has(g.target)) continue; const x = A.filter((y) => on.get(y) < ringFor(y)).reduce(nearer(g), null); if (!x) break; on.set(x, on.get(x) + 1); hitBack(g, x); } } }
 FK.on('tick', (dt) => {
   if (ECON.result()) return; FK.safe(heal, dt); homeT -= dt; if (due(homeT)) { homeT = D.scan; FK.safe(formHome); } // E2757
   for (const t of FK.blds()) try { if (t.hpMax == null) fill(t);
@@ -325,11 +334,12 @@ FK.on('tick', (dt) => {
     if (best) { FK.fire('event', 'shot', t); shot(t, best, tw.h * mpt); hit(t, best, FK.stat(t.code, t.side, 'atk') + ECON.within(t)); t.cd = FK.stat(t.code, t.side, 'rof'); } } catch (e) { FK.fault(e); }
   for (const v of units()) if (v.back != null && !v.path && !FK.onIce(v) && alive(v)) try { const k = v.back; v.back = null; march(v, k); } catch (e) { FK.fault(e); }
   const prey = new Map(); for (const b of units()) if (!SIDES[b.side] && b.job === 'fight' && b.target && !prey.has(b.target)) prey.set(b.target, b); // E1010
+  FK.safe(mob);
   for (const u of units().slice()) try { if (!alive(u) || u.inside || u.den) continue; const s = stat(u); u.cd -= dt; u.rp -= dt; u.sc -= dt; const look = due(u.sc); if (look) { u.sc = D.scan; u.fam = FK.fam(u.side, u.k); } if (u.mps) u.mvT = K.t;
     if (!SIDES[u.side]) { if (wild(u, look)) continue; }
     else if (FK.has(u, 'Scout') && scout(u, look)) continue;
     else if (support(u, dt, look)) continue;
-    else if (!armed(u)) { if (u.job !== 'fight') { const w = prey.get(u); if (w && alive(w)) fight(u, w); else continue; } }
+    else if (!armed(u)) { if (u.job !== 'fight') { const w = prey.get(u); if (w && alive(w)) fight(u, w); else continue; } else if (u.fought && u.target && SIDES[u.target.side] && (routing(u.target) || gap(u, u.target) > MO.crowd)) u.target = null; } // E2834
     else if (brain(u, dt, look)) continue;
     if (u.job !== 'fight') continue; const t = u.target; if (u.path && armed(u)) u.then = 'fight'; if (!t || !alive(t)) { u.target = null; u.path = null; if (u.was != null && armed(u)) march(u, u.was); else u.job = 'idle'; continue; }
     if (canStrike(u, t, s)) { if (u.kT > K.t - D.kite.hold && u.path) continue; u.path = null; [u.fx, u.fy] = dir(t.bx - u.bx, t.by - u.by); u.face = Math.sign(u.fx) || u.face; // E398
