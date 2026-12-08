@@ -121,6 +121,7 @@ function* thinking(side) { const s = SIDES[side], P = per(side), h = home(side),
   yield; const SG = AT.siege, sg = mine(side, (c) => FK.SH[c].class === SG.cls), late = SG.late[s.age - SG.from]; // E537
   if (P.siege && sg < P.siege + Math.floor(armyN / SG.per)) train(side, late && sg % SG.turn === SG.turn - 1 ? late : SG.cycle[sg % SG.cycle.length]);
   if (P.trade && s.age && armyN >= AT.caravan.army && !saving && count(side, MARKET) && mine(side, (c) => tick(c, 'Trade')) < AT.caravan.most && ECON.canPay(side, AT.caravan.cost)) train(side, kindOf('Trade'));
+  if (count(side, MARKET)) { const DL = A.deal, sell = D.market.sells.filter((k) => k !== FOOD && R[k] - (need[k] || 0) > DL.keep).sort((a, b) => ECON.marketPrice(b, side) - ECON.marketPrice(a, side))[0]; if (R[FOOD] < DL.short && R[GOLD] >= ECON.buyPrice(side, FOOD) + DL.purse) ECON.marketTrade(side, FOOD, 'buys', 1); else if (sell && R[GOLD] < DL.rich) ECON.marketTrade(side, sell, 'sells', 1); } // E2861
   yield; economy(side, P, h, saving, put); yield; chaseCrown(side, (c) => put(c, h, RG.build));
   yield; const spy = kindOf('Spy'); if (P.spy && mine(side, is(spy)) < AT.spy.most && ECON.canPay(side, AT.spy.cost)) train(side, spy);
   if (!saving && !P.techs.some((k) => TK[k] && ECON.research(side, firstNeed(side, TK[k]) || TK[k])) && !((m.n = of(m.n) + 1) % AT.research)) Object.keys(BOOKS.tech).some((c) => ECON.research(side, c)); // E538
