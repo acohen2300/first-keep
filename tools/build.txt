@@ -1,14 +1,9 @@
-# Build (Albert, Dec 8 2026 07:54: "something is bugging me about the map angle.. how does age of empires solve this? The angle and the way the buildings sit and the angle of straight lines for walls and in general feels very very off"; 08:11: "Switch angle and when you do that do an artistic and design pass to level up the drawings in general"): v149, the view's angle, the first of two steps. The grid is turned 45 degrees and seen from 30, where it was turned 15 and seen from 41: every tile a diamond twice as wide as tall and both of the grid's directions at the same slope, as in Age of Empires. The buildings follow, being drawn from the projection. The square of tiles is grown from 396 to 454 a side so it reaches the land's corners at the new turn. Checked with it: the camera's limits at the map's edge, the small map, coordinates, and laying walls by thumb. Fixed on the way: a Dock laid for a fish is laid beside it (econ.js). Not in this build: the art pass (units, walls and towers, buildings), which is the second step.
-3ffc81a
+# Build (Albert, Dec 8 2026 08:11: "Switch angle and when you do that do an artistic and design pass to level up the drawings in general. Unit drawings level up.. wall and tower drawings feel flat and not substantial... buildings seem thin... just a QC level up on the art"): v150, the art pass on the new angle, the second of two steps. Buildings are painted in the grid's true frame (on v149 their fronts were 41% too long and off the tiles' slope). Walls, gates, towers and palisades are solid blocks that know their neighbours. Every building has a foot shadow and a side wall in its own material; outlines are darker; the figures' rim is heavier. The sea past the square of tiles is painted as unseen. Play is untouched: the kept match stays.
+6db6240
 index.html
-menu.js
-econ.js
-books/angles.js
-books/measure.js
+books/sprites.js
 books/comments.js
-books/citations.js
 tools/check.py
-tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
