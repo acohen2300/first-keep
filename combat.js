@@ -137,7 +137,7 @@ function places(S, O, fx, fy, spec) { const c = centreOf(S), m = [sum(O, ([x]) =
 function reform(S) { const G = S.filter((u) => armed(u) && alive(u)); if (!G.length || G.some((u) => u.target || u.job === 'rout' || (!u.stand && !u.ord))) return false; const [g] = G, going = G.filter(onMarch), ok = !!dress(G, going.length && g.fwdK != null ? g.fwdK : kOf(centreOf(G)), null, null, [g.fx ?? GR.face[0], g.fy ?? GR.face[1]]); if (ok) for (const u of going) u.sent = true; return ok; } // E2667 E2796
 const tired = (S) => { for (const u of S) u.tire = CH.slow; }; // E806
 const drillOn = (u) => !!(u.drill && (u.drill.until ?? Infinity) > K.t && u.goal === u.drill.k && (u.job === 'march' || u.job === 'hold')); // E393
-function drillHold(u) { const L = u.drill; if (!drillOn(u) || L.held) return; const [x, y] = FK.tileMid(u.goal), mine = far(u, { bx: x, by: y }) / D.upm / FK.pace(u); let foe = Infinity; for (const f of foesNear(u)) foe = Math.min(foe, far(f, u) / D.upm / FK.pace(f));
+function drillHold(u) { const L = u.drill; if (!drillOn(u) || L.held) return; const [x, y] = FK.tileMid(u.goal), mine = far(u, { bx: x, by: y }) / D.upm / FK.pace(u); let foe = Infinity; for (const f of u.side === ME ? foesNear(u) : foesBy(u)) foe = Math.min(foe, far(f, u) / D.upm / FK.pace(f)); // E2824
   if (foe < mine) { L.held = true; L.k = FK.tileAt(u.bx, u.by); Object.assign(u, { path: null, goal: L.k, job: 'hold' }); } }
 function formHome() { const at = new Map(); for (const u of units()) if (armed(u) && !u.esc) { const b = u.hb && alive(u.hb) ? u.hb : home(u.side); if (!b) continue; const H = at.get(b) || at.set(b, new Map()).get(b), k = u.bn ?? u.code; (H.get(k) || H.set(k, []).get(k)).push(u); } // E394
   for (const [b, blocks] of at) { const [fx, fy] = GR.face, out = (half(b.n) + GR.yard) * T, list = [...blocks.keys()].sort((p, q) => String(p).localeCompare(String(q))).map((k) => blocks.get(k).sort((p, q) => ranged(p) - ranged(q)));
@@ -259,6 +259,7 @@ const fronts = () => { const h = FK.seatOf(ME), G = new Map(); for (const u of u
 const mUnits = (m) => units().filter((u) => u.side === ME && u.ord === m.ord && alive(u)), out = (slot) => MS[slot] && !MS[slot].end;
 const hostile = (v) => v.side !== ME && alive(v) && isFoe(ME, v) && (armed(v) || beast(v));
 const foesNear = (c, r = HU.near) => { const F = []; FK.unitsNear(c, r * T, (v) => { if (hostile(v) && FK.inSight(v) && gap(c, v) < r) F.push(v); }); return F; };
+const foesBy = (u, r = HU.near) => { const F = []; FK.unitsNear(u, r * T, (v) => { if (v.side !== u.side && alive(v) && (armed(v) || beast(v)) && enemies(u, v) && gap(u, v) < r) F.push(v); }); return F; }; // E2824
 const chance = (S, F) => { const r = (power(S) / Math.max(HU.least, power(F))) * mixOf(S, F); return (r * r) / (HU.least + r * r); };
 function ordersTick() { const by = new Map(); for (const u of units()) if (u.side === ME && u.ord && alive(u)) (by.get(u.ord) || by.set(u.ord, []).get(u.ord)).push(u); // E415
   for (const O of ORD) { const S = by.get(O); if (!S) { ORD.delete(O); FK.fire('ended', O); continue; } const st = S.map(status), walk = S.filter((u, n) => st[n] === 'march');
