@@ -1326,7 +1326,7 @@ const blizzard = (s) => s.S > 0 && s.gust >= WX.blizzard.wind && s.vis < WX.bliz
 on('start', () => { GUST = fractal(dice(seed ^ WX.wind.seed), WX.wind.k, WX.wind.dim); HAGGLE = fractal(dice(seed ^ D.mood.seed), D.mood.k, D.mood.dim); /* E2856 */ DROPS = Array.from({ length: WX.pool }, () => ({ x: glance() * cw, y: glance() * ch, q: glance(), d: glance() })); });
 // E126
 function climate(dt) {
-  K.t0 = K.t; K.t += dt; const sn = season(), f = (yt() / D.season) % 1, mean = D.temps[sn] + (D.temps[(sn + 1) % 4] - D.temps[sn]) * (0.5 - 0.5 * Math.cos(f * Math.PI)); // E127
+  K.t0 = K.t; K.t += dt; const sn = season(), TN = D.temps.length, mid = yt() / D.season - HALF, at = ((Math.floor(mid) % TN) + TN) % TN, f = mid - Math.floor(mid), mean = D.temps[at] + (D.temps[(at + 1) % TN] - D.temps[at]) * (HALF - HALF * Math.cos(f * Math.PI)); // E127 E2863
   K.alt = sunAlt(); K.light = lightAt(K.alt); K.temp = mean + D.swing * (K.light - D.air.mid);
   const hour = Math.floor(K.t / HOUR), was = K.wetHour, fresh = hour !== K.hour; if (fresh) { K.hour = hour; ahead(was); if (K.wetHour !== was) { const r = K.wetHour ? rnd(-1, 1) : 0; K.I = Math.abs(r); K.dir = Math.sign(r); } K.storm = K.I >= D.stormAt; }
   const falling = K.wetHour ? (K.temp <= 1 ? 'snow' : 'rain') : null; if (fresh) turned(was, falling); // E128
@@ -1714,7 +1714,7 @@ function makeSoil() { // E800
   for (let k = 0; k < N * N; k++) { const h = H[k], s = layerOf(k), open = h > 0 && !FOR[k] && !MARSH[k]; MLAND[k] = +(h > 0); MGRASS[k] = +(open && s === GRASS); if (h > 0) land.push(k); }
   const MLEAN = new Float32Array(N * N), CS = CH.length / (N * N), [, c1, c2] = Array.from({ length: CS }, (_, n) => n); for (const k of land) { const c = k * CS; MLEAN[k] = clamp(MDW.lit * (CH[c + c2] - CH[c + c1] + (D.nature.lift * (RELIEF[k - 1] - RELIEF[k + 1] + RELIEF[k + N] - RELIEF[k - N])) / 2), -D.lay.lean, D.lay.lean); }
   const rel = Float32Array.from(RELIEF); score(rel); score(MTWI);
-  const sg = Math.log(1 + MDW.cv * MDW.cv); MDRIFT.fill(1); for (const k of land) MDRIFT[k] = Math.exp(-Math.sqrt(sg) * rel[k] - sg * half);
+  const sg = Math.log(1 + MDW.cv * MDW.cv); MDRIFT.fill(1); for (const k of land) MDRIFT[k] = Math.exp((MDW.lift - Math.sqrt(sg)) * rel[k] - sg * half); /* E2864 */
   const patch = field(oct()); score(patch); LIGHT.width = LIGHT.height = N; const lx = LIGHT.getContext('2d'), li = lx.createImageData(N, N), [sun, shade] = [SUN, SHADOW].map(hexRGB), A4 = sun.length + 1; // E901
   for (const k of land) { const v = clamp((MLEAN[k] / D.lay.lean) * PL.light.slope + patch[k] * PL.light.patch, -PL.light.shade, PL.light.sun); li.data.set([...(v > 0 ? sun : shade), Math.round(Math.abs(v) * D.meadow.opaque)], k * A4); }
   lx.putImageData(li, 0, 0); SNOWP.clear(); BLOOMY = NaN;
@@ -1730,8 +1730,9 @@ const snowStep = () => Math.min(PL.snow.steps, Math.round((K.snow / G.snow.full)
 function snowPath(s) { if (SNOWP.has(s)) return SNOWP.get(s); // E907
   const T = D.tile, t = (G.snow.covers * PL.snow.steps) / (s * G.snow.full), p = new Path2D(), f = (i, j) => (H[j * N + i] > 0 ? MDRIFT[j * N + i] : 0), at = (x, y, h) => { const [a, b] = V((x + DRW.half) * T, (y + DRW.half) * T, h); return [a + ox, b + oy]; }, hh = (i, j) => Math.max(0, H[j * N + i]);
   for (let j = 0; j < N - 1; j++) { let run = -1; for (let i = 0; i < N; i++) { const q = i < N - 1 ? [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([x, y]) => ({ x, y, v: f(x, y), h: hh(x, y) })) : null, ins = q ? q.map((c) => c.v >= t) : [], all = q && ins.every(Boolean);
-      if (all) { if (run < 0) run = i; continue; }
-      if (run >= 0) { [at(run, j, hh(run, j)), at(i, j, hh(i, j)), at(i, j + 1, hh(i, j + 1)), at(run, j + 1, hh(run, j + 1))].forEach(([x, y], n) => (n ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); run = -1; }
+      const flat = all && q[0].h === q[1].h && q[3].h === q[1 + 1].h, joins = flat && run >= 0 && q[0].h === hh(run, j) && q[3].h === hh(run, j + 1); // E2865
+      if (run >= 0 && !joins) { [at(run, j, hh(run, j)), at(i, j, hh(i, j)), at(i, j + 1, hh(i, j + 1)), at(run, j + 1, hh(run, j + 1))].forEach(([x, y], n) => (n ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); run = -1; }
+      if (flat) { if (run < 0) run = i; continue; }
       if (!q || !ins.some(Boolean)) continue; const poly = []; q.forEach((c, n) => { const d = q[(n + 1) % q.length]; if (ins[n]) poly.push(at(c.x, c.y, c.h)); if (ins[n] !== ins[(n + 1) % q.length]) { const u = (t - c.v) / (d.v - c.v); poly.push(at(c.x + (d.x - c.x) * u, c.y + (d.y - c.y) * u, c.h + (d.h - c.h) * u)); } });
       poly.forEach(([x, y], n) => (n ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); } }
   SNOWP.set(s, p); return p; }
