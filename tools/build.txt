@@ -4,6 +4,7 @@ index.html
 menu.js
 books/measure.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
