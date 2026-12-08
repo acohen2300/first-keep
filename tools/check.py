@@ -1655,6 +1655,21 @@ async def v144_exchange():
         out['coin'] = await J("""(() => { const s = SIDES[0], g0 = s.store.gold, sell0 = ECON.sellPrice(0, 'stone'), buy0 = ECON.buyPrice(0, 'stone'); T4.tap('debase'); const none = [!!s.debased, s.store.gold - g0]; const mint = Object.keys(D.makes).find((c) => D.makes[c].gold); T4.mint = mint && T4.site(mint, 1); MENU.render(true); T4.tap('debase'); MENU.render(true); return { none, mint: !!T4.mint, debased: !!s.debased, gold: s.store.gold - g0, sell: [sell0, ECON.sellPrice(0, 'stone')], buy: [buy0, ECON.buyPrice(0, 'stone')], says: /debased, every price/.test(T4.text()) }; })()""")
         return out, pg.errors[:2]
 
+async def v145_log():
+    """v145, what his Dec 8 log showed. Forty rounds of two attack notices told in turn a second apart, then one more after a quiet minute, read back from the log's news; the frame parts the loop keeps and the log's slowParts; and the ribbon's food while more is eaten than comes in, with a full store and with an empty one."""
+    async with run.game(412062127, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2); out = {}
+        out['news'] = await J("""(() => { const say = (t) => fk.fire('say', t, { grp: 'war', quiet: true }), n0 = JSON.parse(MENU.logText()).news.length, t0 = K.t; for (let i = 0; i < 40; i++) { K.t += 1; say('Your archer is attacked at F26.'); say('Your siege tower is attacked at F25.'); } K.t += 60; say('Your archer is attacked at F26.'); const N = JSON.parse(MENU.logText()).news.slice(n0); K.t = t0; return N.map((x) => [x[1], x[2] || 1]); })()""")
+        await run.step(pg, 3)
+        out['parts'] = await J("""(() => { const P = fk.frameParts(), L = JSON.parse(MENU.logText()); return [Object.keys(P).sort().join(), Object.values(P).every((v) => typeof v === 'number' && v >= 0), 'slowParts' in L, Object.values(L.slowParts).every((v) => Array.isArray(v) && v.length === 3), Object.keys(L.slowParts).join() === Object.keys(L.slowest).join()]; })()""")
+        cls = "document.querySelector('.strip .cell[data-v=\"tab|Stores\"] .ln').className.trim()"
+        out['start'] = await J(f"(MENU.render(true), {cls})"); await run.step(pg, 70)
+        out['fed'] = await J(f"(SIDES[0].rate.food = 10000, SIDES[0].store.food = 5000, MENU.render(true), [{cls}, ECON.netOf(0, 'food') >= 0])")
+        out['short'] = await J(f"(SIDES[0].rate.food = 0, MENU.render(true), [{cls}, Math.round(ECON.netOf(0, 'food')), Math.round(SIDES[0].store.food)])")
+        out['empty'] = await J(f"(SIDES[0].store.food = 1, MENU.render(true), [{cls}])")
+        return out, pg.errors[:2]
+
+
 
 
 async def v136():
@@ -1996,6 +2011,11 @@ async def check_game():
     rule('selling from the sheet is the Market\'s own sale: a lot of wood sold there takes 100 wood, pays the price shown and lowers the price; the bulk sale takes 1,000 and pays what ten lots pay one after another, less than ten times the first; half a minute on the crier calls wood down and says somebody is selling', x4['lot'][0] == 100 and x4['lot'][1] == x4['lot'][2] > 0 and x4['lot'][3] is True and x4['bulk'][0] == 1000 and x4['bulk'][1] == x4['bulk'][2] and 0 < x4['bulk'][1] < 10 * x4['lot'][1] and x4['bulk'][3] >= x4['bulk'][4] and 'Wood' in x4['crier'] and 'down' in x4['crier'] and 'selling' in x4['crier'], f"a lot: -{x4['lot'][0]} wood, +{x4['lot'][1]} gold (shown {x4['lot'][2]}), price fell {x4['lot'][3]}; bulk: -{x4['bulk'][0]} wood, +{x4['bulk'][1]} gold (shown {x4['bulk'][2]}), price now {x4['bulk'][3]}; the crier: \"{x4['crier']}\"")
     rule('ventures and the coin have a way in again (in the engine since Mid with none since the bottom bar was rebuilt): a venture cannot be sent before the Medieval age; in it, Send 100 takes 100 gold and the venture is due in a quarter of the long year, the same 24 minutes as before v141, and the sheet and the mail say so; Debase does nothing without a Mint; with one it pays 600 gold once, every sale then pays less and every purchase costs more, and the sheet says the coin is debased', xv[0] == 0 and xv[1] == 1 and xv[2] == 100 and 1430 <= xv[3] <= 1440 and xv[4] is True and '24 minutes' in xv[5] and xc['none'] == [False, 0] and xc['mint'] and xc['debased'] and xc['gold'] == 600 and xc['sell'][1] < xc['sell'][0] and xc['buy'][1] > xc['buy'][0] and xc['says'], f"ventures out before the age {xv[0]}, after {xv[1]}, gold spent {xv[2]}, due in {xv[3]} s, sheet says so {xv[4]}, mail \"{xv[5]}\"; debase without a Mint {xc['none']}; with one: debased {xc['debased']}, +{xc['gold']} gold, a lot of stone sells {xc['sell']}, buys {xc['buy']}, sheet says so {xc['says']}")
     rule('the v144 tests met no error', not x4e, '; '.join(x4e))
+    l5, l5e = await v145_log()
+    rule('the log\'s news folds two things struck in turn (his Dec 8 log: 204 attack lines in 205): forty rounds of an archer and a siege tower struck a second apart make two lines of forty, not eighty lines; the same notice after a quiet minute starts a new line', l5['news'] == [['Your archer is attacked at F26.', 40], ['Your siege tower is attacked at F25.', 40], ['Your archer is attacked at F26.', 1]], f"{l5['news']}")
+    rule('the log can say what ate a frame: the loop keeps the last frame\'s rules, drawing and save-packing times, and the log gives the three beside every minute\'s slowest frame', l5['parts'] == ['draw,save,sim', True, True, True, True], f"parts kept, all numbers, in the log, three a minute, a minute for a minute: {l5['parts']}")
+    rule('the ribbon warns before the food runs out (Albert, Dec 8: "We don\'t want starvation"): plain in a match\'s first minute, before there is a rate to go by, and while more comes in than is eaten; gold once his people eat more a minute than is brought in, with a full store; red when the store will not last two more minutes', l5['start'] == 'ln' and l5['fed'] == ['ln', True] and l5['short'][0] == 'ln capnear' and l5['short'][1] < 0 and l5['short'][2] > 1000 and l5['empty'] == ['ln capfull'], f"at the start: '{l5['start']}'; more coming in than eaten: {l5['fed']}; nothing coming in, 5,000 in store: {l5['short']}; one unit of food left: {l5['empty']}")
+    rule('the v145 tests met no error', not l5e, '; '.join(l5e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
