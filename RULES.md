@@ -36,6 +36,11 @@ For anything new:
 
 The code's character is rule 9 above. In his words of Nov 18: tight and right, lean and mean, clean and clear, simple and elegant, one home for all, nothing in code and all in books.
 
+## The world (Albert, Dec 8 2026: "there should be a rule in our world")
+
+1. All negatives have a positive solution that is historically and realistically accurate. (Read, and told to him: a remedy people of the period really used; it costs something and softens the loss, it does not erase it for nothing; where no real remedy can be found, say so and invent none.)
+2. All negatives and positives (solutions) are visible: the loss, its remedy, and whether you have the remedy, in the same place.
+
 ## Workflow
 
 - Talk and build are separate. Nothing is built until Albert says "build".

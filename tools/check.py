@@ -1554,6 +1554,47 @@ async def v141_clock():
           for (const at of [0, D.year / 4, D.year / 2, (3 * D.year) / 4]) { let dark = 0; const d0 = Math.floor(at / D.day) * D.day; for (let s = 0; s < D.day; s += 2) { K.t = d0 + s; if (sunAlt() < 0) dark += 2; } out.night.push(Math.round((100 * dark) / D.day)); }
           K.t = t0; return out; })()"""), pg.errors[:2]
 
+V142 = """(() => { const N = fk.N, s = fk.seatOf(0), deep = (k) => H[k] <= -D.wade * D.place.half, land = (k) => H[k] > -D.wade * D.place.half && fk.walkable(k); window.T2 = {}; window.Q2 = {
+  ford: () => { let best = null, bd = Infinity; for (let k = N; k < N * N - N; k++) { if (!land(k)) continue; for (const d of [1, N]) { let q = k + d, n = 0; while (n < 12 && deep(q) && !fk.spanAt(q)) { q += d; n++; } if (n >= 3 && n < 12 && land(q)) { const [x, y] = fk.tileMid(k), dist = Math.hypot(x - s.bx, y - s.by); if (dist < bd) { bd = dist; best = { a: k, b: q, d, cells: Array.from({ length: n }, (_, i) => k + d * (i + 1)) }; } } } } return best; },
+  up: () => { const F = Q2.ford(); T2.F = F; SIDES[0].store.wood = 5000; ECON.spanPlan(F.cells); ECON.lay(0, 'BW5', F.cells); for (const k of F.cells) { const b = fk.spanAt(k); b.done = 1; b.hp = b.hpMax; } fk.walkChanged(); return F; },
+  put: (c, n, at) => Array.from({ length: n }, (_, i) => { const u = fk.spawn(c, 0, T2.F.cells[at + (i % 4)], fk.rng); Object.assign(u, { path: null, job: 'hold', goal: u.k, mute: true }); return u; }),
+  hurt: () => T2.F.cells.map((k) => fk.spanAt(k)).filter((b) => b && b.hp < b.hpMax).length, upN: () => T2.F.cells.filter((k) => fk.spanned(k)).length, live: (U) => U.filter((u) => u.hp > 0 && !u.under).length }; return 1; })()"""
+async def start142(pg):
+    J = await start140(pg); await J(V142); return J
+
+async def v142_bridge():
+    """v142, the timber bridge (Albert, Dec 7 23:33: 'Build bridge - accurate - historical - scientific - and with all formulas and math'; 23:41: anybody may walk it, and it may be broken under those crossing), at the narrowest water, 3 to 11 tiles across, nearest his Town Center on the map of his 306-minute match. Three games. The line's pieces judged as the menu judges them, one of them judged alone, and a piece on land; the line laid and built by his villagers; one of his swordsmen sent across, and a rival's way over. Then a bridge stood finished: what a bay bears by the book, four cataphracts standing on one bay, seven, and twenty-nine. Then one piece killed under a man with another man two pieces on and a third on the bank asking the way across. v141 has no bridge."""
+    out = {}; e = []
+    async with run.game(412062127, setup=('Normal',), test=True) as pg:
+        J = await start142(pg)
+        out['lay'] = await J("(() => { const F = Q2.ford(); T2.F = F; if (!F) return null; SIDES[0].store.wood = 5000; const w0 = SIDES[0].store.wood, ij = (k) => [k % fk.N, Math.floor(k / fk.N)]; ECON.spanPlan(F.cells); const fit = F.cells.filter((k) => ECON.canPlace('BW5', ...ij(k))).length; ECON.spanPlan([]); const alone = ECON.canPlace('BW5', ...ij(F.cells[1])), land = ECON.canPlace('BW5', ...ij(F.a)); ECON.spanPlan(F.cells); const r = ECON.lay(0, 'BW5', F.cells); return [F.cells.length, fit, alone, land, r.built, w0 - SIDES[0].store.wood, F.cells.filter((k) => fk.spanned(k)).length, fk.walkable(F.cells[0])]; })()")
+        if out['lay']:
+            t = None
+            for s in range(40):
+                await run.step(pg, 5)
+                if await J("Q2.upN()") == out['lay'][0]: t = (s + 1) * 5; break
+            out['built'] = [t, await J("Q2.upN()")]
+            out['walk'] = await J("(() => { const F = T2.F; T2.m = fk.spawn('UM6', 0, F.a, fk.rng); const r = fk.spawn('UM6', 2, F.a, fk.rng), p = fk.go(T2.m, F.b), q = fk.go(r, F.b), n = (u) => (u.path || []).filter((k) => !k.length && fk.spanned(k)).length, a = [p, n(T2.m), q, n(r), fk.walkable(F.cells[0], r)]; units.splice(units.indexOf(r), 1); return a; })()")
+            on = False
+            for s in range(60):
+                await run.step(pg, 0.5); on = on or await J("fk.spanned(T2.m.k)")
+                if await J("T2.m.k === T2.F.b"): break
+            out['crossed'] = [on] + await J("[T2.m.k === T2.F.b, T2.m.hp > 0]")
+        e += pg.errors[:1]
+    async with run.game(412062127, setup=('Normal',), test=True) as pg:
+        J = await start142(pg)
+        out['bay'] = await J("(() => { Q2.up(); const B = D.bridge, L = (B.bay * D.tile) / D.upm, S = (Math.PI * B.d ** 3) / 32, ult = (B.logs * B.mor * S * 8) / L / D.g; return [+L.toFixed(2), Math.round(ult), Math.round(fk.bayKg()), Math.round(fk.bayKg() * B.safe), massOf('UM3'), massOf('UM12')]; })()")
+        await J("T2.A = Q2.put('UM3', 4, 1)"); await run.step(pg, 3); a = await J("[Q2.hurt(), Y.said(/creak/i)]")
+        await J("T2.B = Q2.put('UM3', 3, 1)"); await run.step(pg, 3); b = await J("[Q2.hurt(), Y.said(/creak/i), Q2.upN()]")
+        await J("T2.C = Q2.put('UM3', 22, 1)"); await run.step(pg, 2); c = await J("[T2.F.cells.length - Q2.upN(), Y.said(/fallen/i), 29 - Q2.live([...T2.A, ...T2.B, ...T2.C])]")
+        out['load'] = [a, b, c]
+        e += pg.errors[:1]
+    async with run.game(412062127, setup=('Normal',), test=True) as pg:
+        J = await start142(pg)
+        out['cut'] = await J("(() => { const F = Q2.up(), k = F.cells[2], u = fk.spawn('UM6', 0, k, fk.rng), v = fk.spawn('UM6', 0, F.cells[4], fk.rng), far = fk.spawn('UM6', 0, F.a, fk.rng), n = () => (far.path || []).filter((q) => !q.length && fk.spanned(q)).length; fk.go(far, F.b); const w0 = n(); WAR.die(fk.spanAt(k), null, 'test'); const p = fk.go(far, F.b); return [w0, u.hp > 0 && !u.under, v.hp > 0 && !v.under, fk.spanned(k), Q2.upN(), F.cells.length, fk.walkable(k, far), n()]; })()")
+        e += pg.errors[:1]
+    return out, e
+
 async def v136():
     """v136 (Albert, Dec 7: "Ok build - go go go"; the first of three, the fixes that leave play as it was), on the map of his 306-minute match. One game: the Jobs bar's plus; a tap on the map that resumes a paused game; forty swordsmen a side fighting to the death, counting the times the game asks who stands near a man; then, paused and on the game's own clock, the screen lock (a stand-in for the phone's, counting what is let go), the camera sent 238 px off, and the quality level set one step down with its climb shortened to a second. Each was run against v135 first and failed there: nothing learned, the panel still up, 49 looks a man a second, the lock held, the camera not moved, the level back at full."""
     out = {}
@@ -1870,6 +1911,12 @@ async def check_game():
     rule('the economy is kept per minute under the longer clock (Albert, Nov 10: "the day and season doubled to slow the sky, the economy kept per minute"; v141 doubled the day and made the season and year four times as long): what a person eats, how long a famine is borne, the soil\'s loss and rest, spoilage, a plague\'s length, the dry start, the peace before the hidden age, the horde\'s warning, a venture\'s term, what grows back, and the spring\'s mutton and wool are each what they were in v140, by the minute', not ecd and not ece, '; '.join(f"{k}: {ec['now'][k]}" for k in ec['was']) if not ecd else 'changed: ' + '; '.join(f"{k}: {ec['now'].get(k)} (was {ec['was'][k]})" for k in ecd))
     ck, cke = await v141_clock()
     rule('the clock (Albert, Dec 8 00:27: "too much night and it comes to often. Seasons should be slower"): a day is 480 s, a season three days and a year four seasons; the day\'s first two thirds carry the sun from rising through noon to setting and the last third carries the night (phase 0, a quarter, a half, three quarters at 0, a third, two thirds and five sixths of the day); the sun is up at that noon and down at that midnight; a day is dark for no more than 38% of its seconds in spring, summer and autumn and 55% in winter (41%, 37%, 52% and 63% before)', ck['day'] == 480 and ck['season'] == 3 * ck['day'] and ck['year'] == 4 * ck['season'] and ck['pace'] == 2 and ck['phase'] == [0, 0.25, 0.5, 0.75] and ck['noon'] > 30 and ck['midnight'] < -20 and max(ck['night'][:3]) <= 38 and ck['night'][3] <= 55 and not cke, f"day {ck['day']} s, season {ck['season']} s, year {ck['year']} s, night's pace {ck['pace']}; phases {ck['phase']}; sun at noon {ck['noon']}°, at midnight {ck['midnight']}°; dark share of a day, spring to winter: {ck['night']}%; errors {cke}")
+    b2, b2e = await v142_bridge(); bl, bb, bw, bc, by, bd, bx = b2['lay'], b2.get('built'), b2.get('walk'), b2.get('crossed'), b2['bay'], b2['load'], b2['cut']
+    rule('a bridge is laid out from a bank over water too deep to wade (Albert, Dec 7 23:33: "Build bridge"): every piece of a line from bank to bank is accepted, the same piece judged alone in mid-water is not, nor is a piece on land; the line is laid for 12 wood a piece and nothing of it can be walked until built; his villagers build it all, outward from the bank, within 200 s', bl is not None and bl[0] >= 3 and bl[1] == bl[0] and bl[2] is False and bl[3] is False and bl[4] == bl[0] and bl[5] == 12 * bl[0] and bl[6] == 0 and bl[7] is False and bb[0] is not None and bb[1] == bl[0], f'{bl and bl[0]} pieces: accepted {bl and bl[1]}, alone {bl and bl[2]}, on land {bl and bl[3]}; laid {bl and bl[4]} for {bl and bl[5]} wood, walkable before building {bl and bl[7]}; built {bb and bb[1]} after {bb and bb[0]} s')
+    rule('a finished bridge is ground for every side (Albert, Dec 7 23:41: "without guards - would enemies not be able to use others bridges?"): his swordsman\'s way to the far bank runs over every piece and he walks it; a rival\'s soldier is given the same way', bw is not None and bw[0] is True and bw[1] == bl[0] and bw[2] is True and bw[3] == bl[0] and bw[4] is True and bc == [True, True, True], f'his way: found {bw and bw[0]}, over {bw and bw[1]} pieces; the rival\'s: found {bw and bw[2]}, over {bw and bw[3]}, may step on {bw and bw[4]}; he was on the bridge, reached the far bank, is alive: {bc}')
+    rule('what a bay bears is beam bending worked from the book (D471, N616): two oak logs 0.2 m thick over a 5 m bay break under 8 × logs × strength × π d³ / 32 ÷ span, about 14.6 t, and are worked to a fifth of it, 2.9 t; four cataphracts standing on a bay (2.3 t) do nothing to it; seven (4.1 t) make it creak and wear and it still stands; twenty-nine (17 t) bring pieces down at once and those on them are lost', by[0] == 5 and abs(by[1] - by[2]) <= 1 and 14000 < by[2] < 15200 and by[3] == round(by[2] * 0.2) and bd[0] == [0, ''] and bd[1][0] > 0 and bool(bd[1][1]) and bd[1][2] == bl[0] and bd[2][0] > 0 and bool(bd[2][1]) and bd[2][2] > 0, f'bay {by[0]} m; breaking load by hand {by[1]} kg, the game\'s {by[2]} kg, safe {by[3]} kg; a cataphract {by[4]} kg, an elephant {by[5]} kg; four: {bd[0]}; seven: {bd[1]}; twenty-nine: pieces down {bd[2][0]}, "{bd[2][1]}", lost {bd[2][2]}')
+    rule('a bridge can be broken under those crossing (Albert, Dec 7 23:41): a piece killed under a man drops him in the water, a man two pieces on keeps his footing, the other pieces stand, the gap cannot be walked, and a man on the bank is no longer sent across it', bx[0] == bx[5] and bx[1] is False and bx[2] is True and bx[3] is False and bx[4] == bx[5] - 1 and bx[6] is False and bx[7] == 0, f'way over the bridge before: {bx[0]} of {bx[5]} pieces; the man on the piece alive {bx[1]}, the man beyond {bx[2]}; the piece stands {bx[3]}, pieces left {bx[4]}; gap walkable {bx[6]}; way over the bridge after: {bx[7]} pieces')
+    rule('the v142 tests met no error', not b2e, '; '.join(b2e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
