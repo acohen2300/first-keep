@@ -74,9 +74,9 @@ function die(t, by, why) { t.killer = by && by.side; /* E2694 */ t.why = by ? nu
 // E232
 const power1 = (u) => ((u.hp * Math.max(D.leastBlow, dmgOf(u))) / D.odds.per) * (stat(u).bonly ? D.odds.bonly : 1);
 const groupPower = (u) => { let p = power1(u); FK.unitsNear(u, AR.group * T, (v) => { if (v.side === u.side && armed(v) && alive(v)) p += power1(v); }); return p; };
-const canBeat = (u, v) => groupPower(u) * vs(u, v) > power1(v) * vs(v, u); // E389
+const canBeat = (u, v, g = groupPower(u)) => g * vs(u, v) > power1(v) * vs(v, u); // E389 E2812
 const worth = (u, v, d) => { const mine = (dmgOf(u) * vs(u, v)) / stat(u).rof, reach = (Math.max(0, d - stat(u).rng) * T) / D.upm / FK.stat(u.code, u.side, 'spd'); return mine > 0 ? ((stat(v).rof ? (dmgOf(v) * vs(v, u)) / stat(v).rof : null) + AR.least) / (v.hp / mine + reach) : 0; };
-function bestFoe(u, r) { let best = null, bv = -Infinity, bb = false; FK.unitsNear(u, r * T, (v) => { if (!enemies(u, v) || !alive(v) || edgeDist(u, v) > r) return; const beat = canBeat(u, v), V = worth(u, v, edgeDist(u, v)); if ((beat && !bb) || (beat === bb && V > bv)) [best, bv, bb] = [v, V, beat]; }); return best; } // E233
+function bestFoe(u, r) { let best = null, bv = -Infinity, bb = false, gp; FK.unitsNear(u, r * T, (v) => { if (!enemies(u, v) || !alive(v) || edgeDist(u, v) > r) return; const beat = canBeat(u, v, (gp ??= groupPower(u))), V = worth(u, v, edgeDist(u, v)); if ((beat && !bb) || (beat === bb && V > bv)) [best, bv, bb] = [v, V, beat]; }); return best; } // E233
 const nearest = (u, r, at = u, ok = alive) => { let best = null; FK.unitsNear(at, r * T, (v) => { if (enemies(u, v) && alive(v) && ok(v) && gap(at, v) < r && (!best || gap(at, v) < gap(at, best))) best = v; }); return best; };
 const foeBld = (u, r) => { let best = null; FK.bldsNear(u.bx, u.by, (r + D.large) * T, (t) => { if (SIDES[t.side] && enemies(u, t) && alive(t) && edgeDist(u, t) <= r && (!best || edgeDist(u, t) < edgeDist(u, best))) best = t; }); return best; };
 function choose(u, r) { let best = null; FK.unitsNear(u, r * T, (t) => { if (enemies(u, t) && alive(t) && edgeDist(u, t) <= r && (SIDES[t.side] || t.target === u) && (!best || worth(u, t, edgeDist(u, t)) > worth(u, best, edgeDist(u, best)))) best = t; }); return best; }
