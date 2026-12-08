@@ -19,7 +19,7 @@ DEEP = [  # (seed, labels tapped on the new-game screen, game minutes)
 ]
 NO_UNIT = 0
 # Ceilings that may only go down (Albert, Nov 23: the rules become gates, so drift fails the check on its own)
-TYPED = {'index.html': 4537, 'menu.js': 24, 'econ.js': 9, 'combat.js': 10, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
+TYPED = {'index.html': 4544, 'menu.js': 24, 'econ.js': 9, 'combat.js': 10, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
 KINDS = {'science': 'Sourced', 'paper': 'Sourced', 'history': 'Sourced', 'source': 'Sourced', 'web': 'Sourced', 'note': 'Derived', 'design': 'Chosen', 'chosen': 'Chosen', 'art': 'Chosen', 'game': 'Chosen'}   # a source's kind, and what a number it backs is
 SPARE_COMMENTS, LOOSE_CITATIONS = 0, 0   # comments the code never uses; sources (not his rulings) no entry names
 BUILD = ROOT / 'tools' / 'build.txt'       # the build's own list: the commit it starts from, then every file it may change (rule 11)
@@ -1682,6 +1682,19 @@ async def v146_deal():
         out['sheet'] = await J("""(() => { MENU.S.tab = 'Exchange'; MENU.S.xw = 'wood'; MENU.render(true); const B = [...document.querySelectorAll('#panel .blurb')].map((b) => b.innerText); return [B[0], B.find((t) => t.startsWith('Wood stands')) || '']; })()""")
         return out, pg.errors[:2]
 
+async def v150_art():
+    """v150 (Albert, Dec 8 08:11: "do an artistic and design pass to level up the drawings ... wall and tower drawings feel flat and not substantial ... buildings seem thin"): the frame a building is painted in against a tile's two edges on the screen; a run of five wall pieces with two more turning down from its first, and what each piece knows of its neighbours; then, zoomed far out at his corner, the colour of the screen at a point past the square of tiles and at a point of unseen deep water on it."""
+    out = {}; e = []
+    async with run.game(SEED) as pg:
+        await run.step(pg, 2)
+        out['frame'] = await pg.evaluate("""(() => { const T = D.tile, V = (sx, sy) => FK.toView(...FK.toBoard(sx, sy), 0), o = V(FK.MID, FK.MID), a = V(FK.MID + T, FK.MID), b = V(FK.MID, FK.MID - T), r = (x) => +x.toFixed(5); return [[r(COS), r(SKEW)], [r((a[0] - o[0]) / T), r((a[1] - o[1]) / T)], [r(COS * ART_T * ART_S), r(SKEW * ART_T * ART_S - ART_T)], [r((b[0] - o[0]) / T), r((b[1] - o[1]) / T)]]; })()""")
+        out['join'] = await pg.evaluate("""(() => { const h = FK.seatOf(0), N = FK.N; for (const k in SIDES[0].store) SIDES[0].store[k] = 9999; let at = null; for (let r = 6; r < 40 && !at; r++) for (let d = -r; d <= r && !at; d++) { const i = h.i + d, j = h.j - r; if ([0, 1, 2, 3, 4].every((q) => ECON.canPlace('BW1', i + q, j, 0)) && [1, 2].every((q) => ECON.canPlace('BW1', i, j + q, 0))) at = [i, j]; } if (!at) return null;
+          const [i, j] = at, L = (di, dj, n, from = 0) => Array.from({ length: n }, (_, q) => (j + dj * (q + from)) * N + i + di * (q + from)); ECON.lay(0, 'BW1', L(1, 0, 5)); ECON.lay(0, 'BW1', L(0, 1, 2, 1)); const W = (di, dj) => things.find((t) => t.kind === 'bld' && t.i === i + di && t.j === j + dj), lv = (t) => (t ? FK.levelOf(t)[0] : null); return [lv(W(0, 0)), lv(W(2, 0)), lv(W(4, 0)), lv(W(0, 1)), lv(W(0, 2))]; })()""")
+        out['sea'] = await pg.evaluate("""(() => { const [w, hh] = FK.size(), c = FK.toView(FK.B0, FK.B1, 0); FK.cam.z = 0.2; FK.cam.x = c[0]; FK.cam.y = c[1]; FK.keepOn(); MENU.S.tab = null; MENU.render(true); draw(); draw(); const X = expOf(0), cv = canvas, px = (x, y) => [...cv.getContext('2d').getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data].slice(0, 3); let off = null, on = null;
+          for (let y = hh * 0.45; y < hh * 0.8 && !(off && on); y += 12) for (let x = 6; x < w - 6 && !(off && on); x += 12) { const [k, u] = FK.hitAt(x, y); if (u) continue; if (k < 0) off = off || [x, y]; else if (!X[cellK(k)] && H[k] < -D.wade) on = on || [x, y]; } if (!off || !on) return [!!off, !!on, null]; const a = px(...off), b = px(...on); return [a, b, Math.max(...a.map((v, n) => Math.abs(v - b[n])))]; })()""")
+        e += pg.errors[:1]
+    return out, e
+
 async def v149_angle():
     """v149 (Albert, Dec 8 07:54: "something is bugging me about the map angle"; 08:11: "Switch angle"): the grid turned 45 and seen from 30. A tile's four corners as the screen draws them: how wide, how high, and the slope of its two edges. Whether every point of the board lies on a tile, and the site's side against what the turn asks. Then a villager sent to the fish nearest his Town Center with no Dock standing: whether a Dock is laid and how far from the fish, in reaches (D.fish.near); on v148 it was laid 48 tiles off or refused."""
     out = {}; e = []
@@ -2066,6 +2079,11 @@ async def check_game():
     rule('the tiles reach every corner of the land at the grid\'s turn (v149: at 45 the old site cut 18 tiles off each corner and left his Town Center 25 tiles from the world\'s end): no point of the board is off the tiles, and the site\'s side is at least the board\'s × (cos turn + sin turn)', ac[1] == 0 and ac[2] >= ac[3], f'{ac[1]} of {ac[0]} points of the board off the tiles; the site {ac[2]} against {ac[3]} asked; {ac[4]} tiles a side')
     rule('a villager sent to fish with no Dock standing lays it beside the fish (v149, E2867: on v148 the Dock for the fish nearest his Town Center was laid 48 tiles from it, and four of the six nearest fish were refused one)', ad[0] is True and ad[1] is True and ad[2] is not None and ad[2] <= 1.5, f'sent {ad[0]}, a Dock laid {ad[1]}, {ad[2]} reaches from the fish')
     rule('the v149 tests met no error', not a9e, '; '.join(a9e))
+    a0, a0e = await v150_art(); af, aj, asea = a0['frame'], a0['join'], a0['sea']
+    rule('a building is painted in the grid\'s own frame (v150, E2868): a unit along its front lands on the screen where a tile\'s edge does, and a unit of its depth where the tile\'s other edge does (on v149 its front was 41% too long and ran at a slope of 0.35 against the tiles\' 0.5, so buildings overhung their tiles and wall pieces overlapped)', af[0] == af[1] and af[2] == af[3], f'front {af[0]} against the tile\'s edge {af[1]}; depth {af[2]} against the other edge {af[3]}')
+    rule('a wall piece knows its neighbours and is drawn by them (v150, E2869; Albert, Dec 8 08:11: "wall and tower drawings feel flat and not substantial"): of five in a row with two more turning down from the first, the corner has one down-right and one down-left, the middle one has both along the row, the last has the one behind it, and the two down the turn have theirs', aj == ['1100', '1010', '0010', '0101', '0001'], f'corner, middle, end, first down the turn, last down the turn (down-right, down-left, up-left, up-right): {aj}')
+    rule('the sea past the square of tiles is as dark as unseen sea on it (v150, E2871; on v149 the square stood out as a dark diamond against blue when zoomed far out)', asea[2] is not None and asea[2] <= 12, f'past the tiles {asea[0]}, unseen deep water on them {asea[1]}; the widest gap in a colour {asea[2]}')
+    rule('the v150 tests met no error', not a0e, '; '.join(a0e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
