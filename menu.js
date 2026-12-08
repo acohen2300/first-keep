@@ -398,6 +398,7 @@ function heard(k, u, px, py) {
 }
 function askIce(P, t, k) { for (const u of P) u.dare = u.iceSaid = null; /* E2843 E2845 */ const U = P.filter((u) => u.path && u.path.some((q) => !q.length && ((FK.H[q] <= 0 && FK.iced(q)) || (isSoldier(u) && FK.inWoods(q))))), woods = !U.some((u) => u.path.some((q) => !q.length && FK.H[q] <= 0 && FK.iced(q))); const mem = FK.K.iceMem; if (!U.length) { const L = P.find(isSoldier), goal = k ?? (t ? FK.tileAt(t.bx, t.by) : null), cm = L && !(mem && (mem.year < 0 || mem.year === FK.year())) ? FK.dareWay(L, goal) : null; if (cm != null) S.ice = { U: P.filter(isSoldier), t, k, woods: false, dare: cm }; return; } // E2845
   if (mem && (mem.year < 0 || mem.year === FK.year()) && (woods || (FK.iceVerdict(U) || {})[mem.mode] === 'safe')) { for (const u of U) { u.ice = mem.mode; u.iceSaid = true; } if (CR.rules[mem.mode].avoid) WAR.order(U, t, k); return; } /* E2844 */ for (const u of U) u.ice = CR.ask; S.ice = { U, t, k, woods }; } // E794
+FK.on('creaking', (t, mine) => { if (mine) say(WD.say.creak); }); FK.on('bridgeFell', (t) => { if (own(t) || FK.inSight(t)) say(WD.say.fell); }); // E2849
 FK.on('cracking', (k, mine) => { if (!mine) return; const [x, y] = FK.toScreen(...FK.toView(...FK.tileMid(k), 0)); S.crack = { px: x, py: y, t: FK.K.t }; say(WI.crack); render(true); }); // E795
 FK.on('fell', (n) => say(WI.fell.replace('{n}', n)));
 FK.on('tick', () => { if (S.crack && FK.K.t - S.crack.t > CR.show && !units().some((u) => u.side === ME && FK.onIce(u))) { S.crack = null; render(true); } });
