@@ -171,7 +171,9 @@ function brain(u, dt, look) { // E396
   const s = stat(u), sight = FK.stat(u.code, u.side, 'sight'), atHome = isIdle(u) || (u.job === 'fight' && u.was == null), d = (v) => edgeDist(u, v), O = u.ord; let t = u.target;
   if (O && O.away != null) { if (struck(u)) O.away = K.t; else if (K.t - O.away > FR.away) O.away = null; } // E2821
   if (u.sent && O && !O.band && O.away == null && struck(u) && (onMarch(u) || u.was != null)) O.band = { G: group([u.hitBy]), f: centreOf([u.hitBy]), t0: K.t, come: false }; // E2807
-  const B = O && O.band; if (B) { const f = onFront(u, look); if (f) t = u.focus = f; else if (u.focus) t = u.focus = null; } // E1565
+  if (O && !O.band && u.focus && struck(u) && u.hitBy !== u.focus) O.band = { G: group([u.hitBy]), f: centreOf([u.hitBy]), t0: K.t, come: false, aim: true }; // E2820
+  const B = O && O.band; if (B && B.aim && u.aimT == null && u.focus && !B.G.foes.includes(u.focus)) u.aimT = u.focus; else if (!B && u.aimT) { const a = u.aimT; u.aimT = null; if (alive(a) && enemies(u, a)) { fight(u, a, true); u.path = null; t = a; } } // E2820
+  if (B) { const f = onFront(u, look); if (f) t = u.focus = f; else if (u.focus) t = u.focus = null; } // E1565
   if (u.focus && !(alive(u.focus) && enemies(u, u.focus))) { befall(u.ord, alive(u.focus) ? 'lost sight' : 'foe dead'); if (alive(u.focus) && u.was == null) u.was = u.focus.k; u.focus = null; } // E1278
   if (t && !(alive(t) && enemies(u, t) && (t === u.focus || d(t) < sight * AR.leash * temper(u).chase || (atHome && nearHome(u, t))))) t = null;
   if (look && !u.focus) { const it = intent(u), far = it === AR.intent.loose && onMarch(u) ? s.rng + AR.step : sight, cur = t && t.kind === 'unit' ? t : null;
