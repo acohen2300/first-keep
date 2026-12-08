@@ -1,12 +1,13 @@
-# Build (Albert, Dec 7 2026 21:30: "Ok build - go go go."; "do you think you should do all three builds but different commits so if I fall asleep you carry on till you're done?"): v137, the second of three, the fixes that change play, each proven against v136 first. Orders: one reset for every order (Hold on men fighting mid-Move no longer stops them shooting; after an attack order nobody walks to an old Move spot; a target then a Move no longer blinds them); a Move during a fight means leave; men on an attack order at one man or one building fight back as a group and go back to it. Rivals: a soldier who broke once attacks buildings again on his next order; one who rallied at home is free for the next wave; a party sent to hold a place weighs its own foes; a converted soldier brings none of his old orders; caravans are given routes. World: rain that has all but stopped no longer blunts blades; ground cleared of trees can be built on; a quarry worker with a full load earns. Screen: a picked tile is edged green; the cost fades red to white to light green; one flag an order over its own men; a tap inside a waiting outline lets the group go. v138 (villagers fight, priests, medics, spies, rally points, the follow camera, tight outlines) follows at its own link.
-87530db
+# Build (Albert, Dec 7 2026 21:30: "Ok build - go go go."; "do you think you should do all three builds but different commits so if I fall asleep you carry on till you're done?"; 21:53: "Add follow. You have to find a toggle or button on the selected items card I suppose"): v138, the third of three, built on Claude's picks from the research where he left the how to Claude (his to overrule on playing). Villagers fight: struck hand to hand a villager strikes back, and villagers who would clearly win gang up, his and the rivals' alike ("They should defend themselves no matter what. But if they can gang up on an attacker that's just smart common sense"). Rally points for buildings that train soldiers ("We def need rally points"). The follow camera, a round control beside Pause. The outline round a group hugs its men ("tightly hugging the group so you see each soliders movement impacting the actual outline vs a giant catch all"). Priests, medics and spies, the ice test, and the market with vassals, tax and tribute are not in this build: the first two follow as v139, the market waits for his rulings on a one-page sheet.
+9dcc0ef
 index.html
 menu.js
 combat.js
 econ.js
-ai.js
 books/measure.js
 books/screen.js
+books/sprites.js
+books/words.js
 books/comments.js
 books/citations.js
 tools/check.py
