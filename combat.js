@@ -384,7 +384,8 @@ function support(u, dt, look) { if (u.job === 'school') return true; if (FK.has(
   if (u.job === 'convert') return convert(u, dt);
   if (look && FK.has(u, 'Convert') && !u.manual && !(u.cvCd > K.t) && (isIdle(u) || u.job === 'follow') && !ECON.armyFull(u.side)) { const mine = new Set(units().filter((p) => p.side === u.side && p.cv).map((p) => p.cv)), t = nearest(u, CV.auto, u, (v) => armed(v) && !v.inside && !mine.has(v)); if (t) { Object.assign(u, { job: 'convert', cv: t, tid: t, path: null }); return true; } } // E2839
   if (look && (isIdle(u) || u.job === 'follow')) follow(u); return true; }
-function follow(u) { let a = null; FK.unitsNear(u, FO.r * T, (v) => { if (v.side === u.side && armed(v) && alive(v) && (v.job === 'march' || v.job === 'fight') && (!a || gap(u, v) < gap(u, a))) a = v; }); // E468
+function follow(u) { let a = null; if (u.lead) { for (const v of units()) if (v.ord === u.lead && alive(v) && (!a || gap(u, v) < gap(u, a))) a = v; if (!a) u.lead = null; } // E2840
+  if (!a) FK.unitsNear(u, FO.r * T, (v) => { if (v.side === u.side && armed(v) && alive(v) && (v.job === 'march' || v.job === 'fight') && (!a || gap(u, v) < gap(u, a))) a = v; }); // E468
   if (!a) { if (u.job === 'follow' && !u.path) u.job = 'idle'; return; } const k = FK.tileAt(a.bx - (a.fx || 0) * FO.back * T, a.by - (a.fy || 0) * FO.back * T); if (gap(u, mid(k)) > FO.near && FK.go(u, k)) Object.assign(u, { job: 'follow', then: 'follow' }); }
 function convert(u, dt) { const t = u.cv, full = !!t && (armed(t) ? ECON.armyFull(u.side) : ECON.popOf(u.side) >= ECON.popCap(u.side)); if (full && u.side === ME) say(TW.convert.full); // E469
   if (!t || !alive(t) || t.inside || !SIDES[t.side] || !atWar(u.side, t.side) || full || u.cvCd > K.t) { Object.assign(u, { job: 'idle', cv: null }); return true; }
