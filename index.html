@@ -1276,7 +1276,7 @@ function swayOf(u) { // E115
 const figure = (look, col, lv, fr, s, kit) => { const [bw, bh] = LOOKBOX[look] || [26, 30], pad = 3;
   return sprite(look + col + lv + kit + fr, bw + 2 * pad, bh + 2 * pad, bw / 2 + pad, bh + pad - 1, bw / 2 + pad, bh + pad - 1, 0, s, () => { KIT = kit; RIM = true; try { LOOKS[look](col, lv, fr); if (lv && SPRITE[look].elite) sketch(SPRITE.pennant.parts, col, fr); } finally { KIT = 0; RIM = false; } }); };
 const moving = (u) => !!u.path || u.mps > 0; // E753
-function unitSprite(u, s) { const fr = moving(u) ? D.strideFrames[Math.floor((D.strideFrames.length * u.walked) / gait(u.code).stride) % D.strideFrames.length] : u.tool != null ? 10 + u.tool * 2 + (Math.floor(u.t / D.beat) % 2) : 0;
+function unitSprite(u, s) { const fr = moving(u) ? D.strideFrames[Math.floor((D.strideFrames.length * u.walked) / gait(u.code).stride) % D.strideFrames.length] : !still() && K.t - (HIT.get(u) ?? -Infinity) <= DRS.body.lunge[0] ? D.strikePose /* E2876 */ : u.tool != null ? 10 + u.tool * 2 + (Math.floor(u.t / D.beat) % 2) : 0;
   const lk = U[u.code][1]; return figure((u.alt && SPRITE[lk].alt) || lk, u.side >= 0 ? SIDES[u.side].col : C.white, rankOf(u.code, u.side), fr, s, kitOf(u.side, u.code)); }
 // ── The things, drawn each frame back to fro (E117)
 const SPR = new Map(), STEP = Math.SQRT2, ARTH = {}; // E754
