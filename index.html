@@ -45,12 +45,12 @@ const TICKS = Object.fromEntries(SHELLS.map((c) => [c, new Set(SH[c].ticks)])), 
 
 // ── The frames (E6)
 const RAD = Math.PI / 180, N = D.site / D.tile, MID = D.site / 2, B0 = (D.site - D.board) / 2, B1 = B0 + D.board;
-const COS = Math.cos(A.turn * RAD), SIN = Math.sin(A.turn * RAD), TILT = Math.sin(A.rise * RAD), UP = Math.cos(A.rise * RAD);
+const COS = Math.cos(A.turn * RAD), SIN = Math.sin(A.turn * RAD), TILT = Math.sin(A.rise * RAD), UP = Math.cos(A.rise * RAD) * A.lift; // E2884
 const REPOSE = Math.tan(A.repose * RAD) * D.tile; // E7
 const SKEW = TILT * SIN, ART_T = TILT / COS, ART_S = SIN / TILT; // E8 E2868
 const toBoard = (sx, sy) => { const x = sx - MID, y = sy - MID; return [MID + x * COS - y * SIN, MID + x * SIN + y * COS]; };
 const fromBoard = (bx, by) => { const x = bx - MID, y = by - MID; return [MID + x * COS + y * SIN, MID - x * SIN + y * COS]; };
-const toView = (bx, by, h) => [bx, by * TILT - h * UP * A.lift]; // E2884
+const toView = (bx, by, h) => [bx, by * TILT - h * UP];
 const V = (sx, sy, h) => { const [bx, by] = toBoard(sx, sy); return toView(bx, by, h); };
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const shade = (hex, f) => '#' + [1, 3, 5].map((i) => clamp(Math.round(parseInt(hex.slice(i, i + 2), 16) * f), 0, 255).toString(16).padStart(2, '0')).join('');
