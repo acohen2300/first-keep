@@ -1694,7 +1694,7 @@ async def v154_speed():
         e += pg.errors[:1]
     async with run.game(SEED, setup=('Normal',), test=False) as pg:
         await run.step(pg, 2)
-        out['save'] = [await pg.evaluate("MENU.log.saves.ok")]; held = []
+        await pg.evaluate("new Promise((ok) => setTimeout(ok, 600))"); out['save'] = [await pg.evaluate("MENU.log.saves.ok")]; held = []  # the save of the opening beat is stored a moment after it is asked for: let it land before counting
         for _ in range(await pg.evaluate("D.saveBeat[0]") + 5):
             held.append(await pg.evaluate("(() => { const n = ptrs.size; ptrs.set(99, [0, 0, 0, 0]); return n; })()")); await run.step(pg, 1)
         await pg.evaluate("new Promise((ok) => setTimeout(ok, 300))"); out['held'] = sum(held[1:])
