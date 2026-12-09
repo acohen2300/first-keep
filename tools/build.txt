@@ -1,9 +1,11 @@
-# Build (Albert, Dec 8 2026 21:14: "Anyway go and build… do the most and fastest ones first so I can play a link then the rest while I'm playing"; 20:52, of the mock-ups: "B." and "Trees - great"; 21:14: "For the buildings you'll have to fix the shadows.. they are odd shapes that don't make sense"): v153, the look. Trees stand still: a unit deep in a wood is drawn beneath the wood's picture, so no tree is drawn again over its neighbours as he walks (his 20:52: "they flicker in place, disappear sometimes and come back. Mainly when you are walking through it"). Figures and buildings get depth: light from the upper left, a dark keyline, a lean into the stride and the blow (mock-up B). Buildings get weight: a stone footing course, a shadow under the eaves, wider eaves, a fascia; the dark shapes of the mock-up are gone because faint ground takes no keyline. Drawing only: play is untouched and the kept match stays.
-6d0b831
+# Build (Albert, Dec 9 2026 06:34: "You can continue. Build."; Dec 8 20:19 on speed: "Finding what's the biggest offender and figure out novel ways to fix it"; 20:52: "Frame - yes"): v154, speed, the measured offender first. Measured: a frame's script is 2 to 3 ms and the rules 1.4 ms; the stalls are the kept pictures of land, woods and fog being painted whole again every 192 px of scrolling (about 420 ms on the test machine) and the save packing the whole game in one go. A kept picture now slides and paints only the strip that came into view; the frame log gains the averages his phone can report back.
+bc41320
 index.html
-books/sprites.js
+menu.js
+books/measure.js
 books/comments.js
 books/citations.js
+books/words.js
 tools/check.py
 tools/build.txt
 RULINGS.md
