@@ -1274,12 +1274,12 @@ function swayOf(u) { // E115
   return tip * Math.min(1, (lost - c3) / (c4 - c3)) * Math.sin(2 * Math.PI * f * u.t);
 }
 // E116
-const figure = (look, col, lv, fr, s, kit) => { const [bw, bh] = LOOKBOX[look] || [26, 30], pad = 3;
 const DEPTH = SPRITE.depth, depth = (a, line) => { const cv = g.canvas; if (!cv.width || !cv.height) return; const I = g.getImageData(0, 0, cv.width, cv.height), d = I.data, px = d.length / (cv.width * cv.height), ink = hexRGB(DEPTH.ink), cut = DEPTH.solid * D.meadow.opaque; // E2879
   for (let p = 0; p < d.length; p += px) { const on = d[p + px - 1] >= cut; d.set(ink, p); d[p + px - 1] = on ? D.meadow.opaque : 0; } const t = document.createElement('canvas'); t.width = cv.width; t.height = cv.height; t.getContext('2d').putImageData(I, 0, 0);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; const [fx, fy] = DEPTH.from, [tx, ty] = DEPTH.to, lit = hexRGB(DEPTH.light), dark = hexRGB(DEPTH.dark); let G = g.createLinearGradient(cv.width * fx, cv.height * fy, cv.width * tx, cv.height * ty); G.addColorStop(0, rgba(lit, DEPTH.lit * a)); G.addColorStop(DEPTH.mid, rgba(dark, 0)); G.addColorStop(1, rgba(dark, DEPTH.shade * a)); g.fillStyle = G; g.fillRect(0, 0, cv.width, cv.height);
   G = g.createLinearGradient(0, cv.height * DEPTH.low, 0, cv.height); G.addColorStop(0, rgba(dark, 0)); G.addColorStop(1, rgba(dark, DEPTH.ground * a)); g.fillStyle = G; g.fillRect(0, 0, cv.width, cv.height);
   g.globalCompositeOperation = 'destination-over'; const w = Math.max(1, cv.width / line); for (let n = 0; n < DEPTH.ring; n++) g.drawImage(t, Math.cos((n * (Math.PI + Math.PI)) / DEPTH.ring) * w, Math.sin((n * (Math.PI + Math.PI)) / DEPTH.ring) * w); g.restore(); };
+const figure = (look, col, lv, fr, s, kit) => { const [bw, bh] = LOOKBOX[look] || [26, 30], pad = 3;
   return sprite(look + col + lv + kit + fr, bw + 2 * pad, bh + 2 * pad, bw / 2 + pad, bh + pad - 1, bw / 2 + pad, bh + pad - 1, 0, s, () => { KIT = kit; RIM = true; try { g.rotate(fr === D.strikePose ? DEPTH.lean.strike : D.strideFrames.includes(fr) && fr ? DEPTH.lean.stride : 0); /* E2879 */ LOOKS[look](col, lv, fr); if (lv && SPRITE[look].elite) sketch(SPRITE.pennant.parts, col, fr); } finally { KIT = 0; RIM = false; } depth(DEPTH.strength.figure, DEPTH.line.figure); }); };
 const moving = (u) => !!u.path || u.mps > 0; // E753
 function unitSprite(u, s) { const fr = moving(u) ? D.strideFrames[Math.floor((D.strideFrames.length * u.walked) / gait(u.code).stride) % D.strideFrames.length] : !still() && K.t - (HIT.get(u) ?? -Infinity) <= DRS.body.lunge[0] ? D.strikePose /* E2876 */ : u.tool != null ? 10 + u.tool * 2 + (Math.floor(u.t / D.beat) % 2) : 0;
