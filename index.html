@@ -50,7 +50,7 @@ const REPOSE = Math.tan(A.repose * RAD) * D.tile; // E7
 const SKEW = TILT * SIN, ART_T = TILT / COS, ART_S = SIN / TILT; // E8 E2868
 const toBoard = (sx, sy) => { const x = sx - MID, y = sy - MID; return [MID + x * COS - y * SIN, MID + x * SIN + y * COS]; };
 const fromBoard = (bx, by) => { const x = bx - MID, y = by - MID; return [MID + x * COS + y * SIN, MID - x * SIN + y * COS]; };
-const toView = (bx, by, h) => [bx, by * TILT - h * UP];
+const toView = (bx, by, h) => [bx, by * TILT - h * UP * A.lift]; // E2884
 const V = (sx, sy, h) => { const [bx, by] = toBoard(sx, sy); return toView(bx, by, h); };
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const shade = (hex, f) => '#' + [1, 3, 5].map((i) => clamp(Math.round(parseInt(hex.slice(i, i + 2), 16) * f), 0, 255).toString(16).padStart(2, '0')).join('');
@@ -342,6 +342,11 @@ function renderGround() {
   for (let j = Math.max(0, j0 - 1); j < Math.min(N - 1, j1 + 1); j++) for (let i = Math.max(0, i0 - 1); i < Math.min(N - 1, iN + 1); i++) { if (!pure(i, j)) continue; const h = H[j * N + i], flatAt = (x) => H[j * N + x] === h && H[(j + 1) * N + x] === h; let i1 = i; if (flatAt(i) && flatAt(i + 1)) while (i1 + 1 < N - 1 && pure(i1 + 1, j) && flatAt(i1 + 1 + 1)) i1++; const a = cut(i, j, -1, -1), b = cut(i1 + 1, j, 1, -1), c = cut(i1 + 1, j + 1, 1, 1), d = cut(i, j + 1, -1, 1); gm.fillStyle = PC.grass; gm.beginPath(); gm.moveTo(...a); gm.lineTo(...b); gm.lineTo(...c); gm.lineTo(...d); gm.closePath(); gm.fill(); i = i1; }
   for (let p = 0; p < STRATA.length; p++) { g.ph = gm.ph = 'c' + p; for (let j = Math.max(0, j0 - 1); j < Math.min(N - 1, j1 + 1); j++) for (let i = Math.max(0, i0 - 1); i < Math.min(N - 1, iN + 1); i++) contour(i, j, p); } if (masks) ICEM.forEach((m, l) => { const q = m.getContext('2d'); q.fill(ICEP[l]); q.globalCompositeOperation = 'destination-out'; q.fill(ICEP.land); q.globalCompositeOperation = 'source-over'; }); }; // E779
   paintGround(g, 0, N - 1, 0, N - 1, true, gm); makeSoil();
+  g.ph = 'edge'; g.lineCap = 'round'; g.strokeStyle = PC.edge; for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) { const cell = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], v = cell.map(([x, y]) => H[y * N + x]), bs = v.map(stratum), lo = Math.min(...bs), hi = Math.max(...bs); if (lo === hi) continue; // E2885
+    const pts = cell.map(([x, y], n) => ({ x: x + DRW.half, y: y + DRW.half, h: v[n] })), at = ({ x, y }) => P(x * T, y * T, 0);
+    for (let b = lo + 1; b <= hi; b++) { const L = STRATA[b - 1][0], poly = pts.flatMap((q, n) => { const r = pts[(n + 1) % pts.length], out = q.h > L ? [q] : []; if ((q.h > L) !== (r.h > L)) { const t = (L - q.h) / (r.h - q.h); out.push({ x: q.x + (r.x - q.x) * t, y: q.y + (r.y - q.y) * t, h: L, e: 1 }); } return out; }), e = poly.filter((q) => q.e); if (e.length !== 1 + 1) continue;
+      const E = D.paper.edge, w = b === GR ? E.top : E.w, [x1, y1] = at(e[0]), [x2, y2] = at(e[1]), up = poly.filter((q) => !q.e).map(at), cx = up.reduce((t, q) => t + q[0], 0) / (up.length || 1), cy = up.reduce((t, q) => t + q[1], 0) / (up.length || 1), len = Math.hypot(x2 - x1, y2 - y1) || 1; let nx = -(y2 - y1) / len, ny = (x2 - x1) / len; if ((cx - x1) * nx + (cy - y1) * ny > 0) { nx = -nx; ny = -ny; }
+      g.lineWidth = w; g.beginPath(); g.moveTo(x1 + nx * w * DRW.half, y1 + ny * w * DRW.half); g.lineTo(x2 + nx * w * DRW.half, y2 + ny * w * DRW.half); g.stroke(); } }
   g.ph = 'road'; g.lineCap = 'round'; for (const [w, col] of [[D.road.w + D.road.rim, TOP[2]], [D.road.w, TOP[DT]]]) { g.strokeStyle = col; g.lineWidth = w * D.tile; for (const L of ROADS) { g.beginPath(); L.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, ...P(x, y, H[tileAt(x, y)]))); g.stroke(); } } g.lineCap = 'butt'; // E1105
   GOPS = REC.done(); REEDS = RR.done(); GRASSP = new Path2D(); for (const o of RG.done()) if (o.k === 'f') GRASSP.addPath(o.p); // E912
   ground = document.createElement('canvas'); ground.width = Math.ceil(gw * PL.mini); ground.height = Math.ceil(gh * PL.mini); const mg = ground.getContext('2d'); mg.scale(PL.mini, PL.mini); mg.fillStyle = deepest; mg.fillRect(0, 0, gw, gh); replay(mg); // E919

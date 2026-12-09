@@ -8,5 +8,6 @@ BOOK("angles", {
  "A6": {"key":"corner","value":270,"name":"your corner: the board's corners go clockwise a quarter turn apart from the top left of the screen; yours, the first, is this far round, the bottom left, whatever the grid's turn (Albert, Nov 6 16:01)","cite":["N228"],"law":[]},
  "A7": {"key":"axis","value":23.44,"name":"the earth's axis leans this far from upright: the sun's height at noon swings this far either side of the equinox over the year","cite":["N2"],"law":["QA"]},
  "A8": {"key":"fade","value":10,"name":"the sun's height over which its shadows fade in: from the horizon up to this they darken to full (tuning)","cite":["N500"],"law":["QAT"]},
- "A9": {"key":"low","value":2,"name":"the lowest sun or moon a shadow is cast from: lower, the shadow is cast as from this height, so it stays finite and points away (tuning)","cite":["N500"],"law":["QAT"]}
+ "A9": {"key":"low","value":2,"name":"the lowest sun or moon a shadow is cast from: lower, the shadow is cast as from this height, so it stays finite and points away (tuning)","cite":["N500"],"law":["QAT"]},
+ "A10": {"key":"lift","value":0,"name":"how much of a height shows as rise on the screen: none (v155; Albert, Dec 8 20:19: \"depth can just manifest as darker blue and not actual slopes\"; 21:07: \"Why can't different shades carry different heights?\"). The ground is drawn flat; a tile keeps its height as a number, shown by its band of colour and an edge line on the downhill side. 1 before: a height rose up the screen by the cosine of the camera's rise","cite":["N629"],"law":[]}
 });
