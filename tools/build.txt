@@ -1,14 +1,10 @@
-# Build (Albert, Dec 8 2026 21:14: "Anyway go and build… do the most and fastest ones first so I can play a link then the rest while I'm playing"): v152, the fast faults first. A finger the screen still counts after it has lifted is dropped (his 20:52: "the screen registers my finger on the screen when it's not so when I scroll it zooms"). A Save tile on the Pause sheet (his 20:52: "If you want to make a save button"). A unit standing on a building's ground walks off it (his 20:52: "any unit that is in the middle of construction gets trapped when the building is done. They should move out the way when a building foot print is laid"). Debase asks twice (his 20:19: "Add the are you sure to debase"). A soldier shows his striking pose when he lands a blow (his 19:55: "more theatrical and dynamic"). Play changes only for a unit standing on a footprint; the kept match has none, so it stays (kept.json is named in case and is not changed).
-03d495b
+# Build (Albert, Dec 8 2026 21:14: "Anyway go and build… do the most and fastest ones first so I can play a link then the rest while I'm playing"; 20:52, of the mock-ups: "B." and "Trees - great"; 21:14: "For the buildings you'll have to fix the shadows.. they are odd shapes that don't make sense"): v153, the look. Trees stand still: a unit deep in a wood is drawn beneath the wood's picture, so no tree is drawn again over its neighbours as he walks (his 20:52: "they flicker in place, disappear sometimes and come back. Mainly when you are walking through it"). Figures and buildings get depth: light from the upper left, a dark keyline, a lean into the stride and the blow (mock-up B). Buildings get weight: a stone footing course, a shadow under the eaves, wider eaves, a fascia; the dark shapes of the mock-up are gone because faint ground takes no keyline. Drawing only: play is untouched and the kept match stays.
+a5962d6
 index.html
-menu.js
-books/screen.js
-books/words.js
-books/measure.js
+books/sprites.js
 books/comments.js
 books/citations.js
 tools/check.py
-tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
