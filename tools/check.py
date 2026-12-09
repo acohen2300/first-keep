@@ -1278,12 +1278,12 @@ async def v137_rivals():
     return out, e
 
 async def v137_caravans():
-    """v137, the rivals' caravans (Google's read of v135, point 8): 20 minutes of a Hard Conquest match on seed 13 with his side idle, sampled every 10 s: of all the rivals' caravans seen, the share standing with no route. 52% on v136, 2% with the look moved to the head of the turn."""
+    """v137, the rivals' caravans (Google's read of v135, point 8): 30 minutes of a Hard Conquest match on seed 13 with his side idle, sampled every 10 s: of all the rivals' caravans seen, the share standing with no route. 52% on v136, 2% with the look moved to the head of the turn. Thirty minutes since v152: with units walking off building ground the same seed plays out differently and the first rival Market stands at minute 20, not 14, so twenty minutes saw no caravan at all."""
     out = {}; e = []
     async with run.game(13, setup=('Hard', 'Conquest')) as pg:
         J = pg.evaluate; await J("ECON.setBell(Infinity)")
         car = idle = 0
-        for _ in range(120):
+        for _ in range(180):
             await run.step(pg, 10)
             c = await J("(() => { const C = units.filter((u) => u.side > 0 && fk.has(u, 'Trade')); return [C.length, C.filter((c) => !c.route).length]; })()")
             car += c[0]; idle += c[1]
@@ -2039,7 +2039,7 @@ async def check_game():
     rule('a rival soldier who broke at home and rallied is free for the next wave (v137, Dec 7 audit: he held his spot for good and was never sent again): of four at their town, two broken and left 90 s, all four are free by the rivals\' own count', r7['rally'][1] == 4, f"jobs {r7['rally'][0]}; free: {r7['rally'][1]} of 4")
     rule('a rival party sent to hold a place gets there though he can see it (v137; Google\'s read of v135: it weighed his foes, which are its own men, and stopped where it stood): of eight, none stops short and at least six are within five tiles of the place 30 s on', r7['choke'][2] == 0 and r7['choke'][3] >= 6, f"stopped short: {r7['choke'][2]}; at the place: {r7['choke'][3]} of {r7['choke'][4]}")
     rule('a soldier turned by a priest brings none of his old orders (v137; Google\'s read of v135): one on Hold, Pause, To the death, sent, waiting to hold, broken and on the wall is turned, and carries none of them on his new side', r7['convert'] == [0, '', None], f"side {r7['convert'][0]}; still carrying: \"{r7['convert'][1]}\", courage {r7['convert'][2]}")
-    rule('the rivals\' caravans are given routes (v137; Google\'s read of v135, measured: 52% of their caravan time had no route): over 20 minutes of a Hard match with his side idle, sampled every 10 s, under a tenth of the caravans seen have no route', cv[0] >= 40 and cv[2] is not None and cv[2] < 10, f'{cv[1]} of {cv[0]} sightings with no route ({cv[2]}%)')
+    rule('the rivals\' caravans are given routes (v137; Google\'s read of v135, measured: 52% of their caravan time had no route): over 30 minutes of a Hard match with his side idle (20 until v152), sampled every 10 s, some caravans are seen and under a tenth of them have no route', cv[0] >= 40 and cv[2] is not None and cv[2] < 10, f'{cv[1]} of {cv[0]} sightings with no route ({cv[2]}%)')
     rule('the v137 rival tests met no error', not r7e + cve, '; '.join(r7e + cve))
     w7, w7e = await v137_world(); rn, tr, qy = w7['rain'], w7['tree'], w7['quarry']
     rule('rain and snow that have all but stopped no longer blunt blades (v137, Dec 7 audit: after the first shower every blow was 15% weaker for the rest of the match): wear is none with no rain, none at a hundredth of the rain that counts, some at twice it, none at a hundredth of the snow that counts', rn[0] == 1 and rn[1] == 1 and rn[2] < 1 and rn[3] == 1, f'blow kept with no rain {rn[0]}, a trace of rain {rn[1]}, rain {rn[2]}, a trace of snow {rn[3]}')
