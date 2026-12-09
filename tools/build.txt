@@ -1,12 +1,13 @@
-# Build (Albert, Dec 9 2026 06:34: "You can continue. Build."; Dec 8 20:19 on speed: "Finding what's the biggest offender and figure out novel ways to fix it"; 20:52: "Frame - yes"): v154, speed, the measured offender first. Measured: a frame's script is 2 to 3 ms and the rules 1.4 ms; the stalls are the kept pictures of land, woods and fog being painted whole again every 192 px of scrolling (about 420 ms on the test machine) and the save packing the whole game in one go. A kept picture now slides and paints only the strip that came into view; the frame log gains the averages his phone can report back.
-bc41320
+# Build (Albert, Dec 9 2026 17:00: "Ok build"; Dec 8 20:19: "depth can just manifest as darker blue and not actual slopes… All floor can be the same and the color can determine the properties of the tile"; 21:07: "Why can't different shades carry different heights?"; 21:14: "I like the edge lines"): v155, the water map, piece one: the ground drawn flat. A height no longer rises up the screen (the lift angle, 0); every tile keeps its height as a number, for walking, slowing, steepness and arrows as before; the bank shows as its bands of colour, and a dark edge line runs along each band's downhill side, heaviest at the land's rim. Today's map shape, today's rules: play is untouched.
+65cece1
 index.html
-menu.js
+books/angles.js
 books/measure.js
+books/colours.js
 books/comments.js
 books/citations.js
-books/words.js
 tools/check.py
+tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
