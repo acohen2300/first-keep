@@ -1,5 +1,5 @@
 # Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8 19:55: "water round the edges and not such squared off edges"): v160, the coast. The land's corners are rounded on a quarter circle as wide as the home ring, so every home and its first stores stand where they stood; between the homes the shore wanders in bays and headlands several times deeper than before. Play changes: the map is a new shape, so the kept match is recorded again and a game saved before this build does not load.
-9349356
+8e0bef3
 index.html
 books/measure.js
 books/comments.js
