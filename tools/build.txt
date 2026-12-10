@@ -1,9 +1,11 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; 21:58: "Note the thin shadows.. I don't think that was intended"): v159, a thing's cast shadow as wide as the thing. The shadow of a tree, bush or stone was an ellipse as long as the sun made it but only a few pixels across, whatever the thing's width, so a low sun drew thin streaks. It is now as wide as the body that casts it. Drawing only: play is untouched.
-3d7a416
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8 19:55: "water round the edges and not such squared off edges"): v160, the coast. The land's corners are rounded on a quarter circle as wide as the home ring, so every home and its first stores stand where they stood; between the homes the shore wanders in bays and headlands several times deeper than before. Play changes: the map is a new shape, so the kept match is recorded again and a game saved before this build does not load.
+9349356
 index.html
-books/sprites.js
+books/measure.js
 books/comments.js
+books/citations.js
 tools/check.py
+tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
