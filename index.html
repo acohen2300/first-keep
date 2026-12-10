@@ -1343,11 +1343,11 @@ const hhmm = () => { const [h, m] = D.clock; return String(Math.floor(sunPhase()
 // E123
 function sunAlt() { const phi = D.lat * RAD, dec = A.axis * RAD * Math.sin(((K.t / D.year) * 2 * Math.PI)), Hh = (dayPhase() - D.noon) * 2 * Math.PI, alt = (d, h) => Math.asin(Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(h)) / RAD, f = 2 * Math.PI * moonPhase();
   K.moonAlt = alt(dec * Math.cos(f), Hh + f); K.moonLit = (1 - Math.cos(f)) / 2; return alt(dec, Hh); } // E551
+const goldOf = () => (K.alt > 0 ? clamp(1 - K.alt / D.air.gold.alt, 0, 1) : 0); // E2889
 const MO = D.moon, moonPhase = () => (K.t / D.day / MO.month) % 1, nightOf = () => clamp(-K.alt / MO.twilight, 0, 1);
 const RAMP = D.ramp, slopes = () => { const d = RAMP.slice(1).map(([a, l], i) => (l - RAMP[i][1]) / (a - RAMP[i][0])); return RAMP.map((_, i) => (i && i < d.length && d[i - 1] * d[i] > 0 ? 2 / (1 / d[i - 1] + 1 / d[i]) : 0)); }; let RM = null; // E124
 function lightAt(a) { RM = RM || slopes(); const L = RAMP.length - 1; if (a <= RAMP[0][0]) return RAMP[0][1]; if (a >= RAMP[L][0]) return RAMP[L][1]; let i = 1; while (a > RAMP[i][0]) i++; // E991
   const [a0, l0] = RAMP[i - 1], [a1, l1] = RAMP[i], h = a1 - a0, t = (a - a0) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * l0 + (t3 - 2 * t2 + t) * h * RM[i - 1] + (3 * t2 - 2 * t3) * l1 + (t3 - t2) * h * RM[i]; }
-const goldOf = () => (K.alt > 0 ? clamp(1 - K.alt / D.air.gold.alt, 0, 1) : 0); // E2889
 // E125
 const relax = (x, L, tau, dt) => L + (x - L) * Math.exp(-dt / tau);
 const sheet = () => Math.sqrt(K.gfd / D.groundIce.fdd); // E365
