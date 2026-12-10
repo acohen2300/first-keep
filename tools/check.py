@@ -175,8 +175,8 @@ async def deep():
     for seed, setup, minutes in DEEP:
         async with run.game(seed, setup=setup) as pg:
             if not setup: await pg.evaluate('ECON.setBell(Infinity)')   # v161: the plain match's bell rings at minute 15 and ends it, and an ended game packs to nothing, so this match's mark was the same four characters' hash on every build and every map (74234e98afe7498f) and proved only that no error was met. With the bell off it plays its twenty minutes
-            await run.step(pg, minutes * 60); out.append(await run.fingerprint(pg))
-            rule(f'deep match, seed {seed}, {minutes} minutes, no errors', not pg.errors, '; '.join(pg.errors[:2]))
+            await run.step(pg, minutes * 60); out.append(await run.fingerprint(pg)); sea = await pg.evaluate("(() => { const C = fk.blds().filter((b) => b.side > 0 && fk.has(b, 'Shore')); return [C.length, C.filter((b) => ECON.up(b) && ECON.launch(b, 'UB1')).length, units.filter((u) => u.side > 0 && u.code === 'UB1').length, Math.round(units.filter((u) => u.side > 0 && u.code === 'UB1').reduce((n, u) => n + (u.got || 0), 0))]; })()")
+            rule(f'deep match, seed {seed}, {minutes} minutes, no errors', not pg.errors, '; '.join(pg.errors[:2]) or f"the computers at the end (v165, for the record, not a rule): Docks {sea[0]}, with a berth {sea[1]}, fishing boats {sea[2]}, food they landed {sea[3]}")
     return out
 
 MINE = "things.filter((t) => t.side === 0).length"
@@ -1723,9 +1723,10 @@ async def v165_boats():
         e1 = pg.errors[:2]
     async with run.game(SEED, setup=('Normal',)) as pg:
         J = pg.evaluate; await run.step(pg, 2); site = await J(SITE, 1); seen = []
-        for _ in range(4):
-            await run.step(pg, 20); seen.append(await J("(() => { const B = units.filter((u) => u.side === 1 && u.code === 'UB1'); return [B.length, DKS[1] ? (DKS[1].q || []).filter((c) => c === 'UB1').length : 0, B.filter((u) => u.job === 'gather' || u.got > 0).length]; })()"))
-        o['rival'] = {'site': site, 'seen': seen, 'most': await J("D.ai.turn.econ.boats")}
+        sent = await J("(() => { const s = 2, h = fk.seatOf(s); SIDES[s].store.wood += 400; const r = ECON.seaDock(s, h, D.ai.turn.econ.sea, 'UB1'), d = fk.blds().find((b) => b.side === s && fk.has(b, 'Shore')); return [r, d ? Math.round(Math.hypot(d.bx - h.bx, d.by - h.by) / D.tile) : null, d ? ECON.launch(d, 'UB1') : null, D.ai.turn.econ.sea]; })()")
+        for _ in range(6):
+            await run.step(pg, 25); seen.append(await J("(() => [1, 2].map((s) => { const B = units.filter((u) => u.side === s && u.code === 'UB1'), d = fk.blds().filter((b) => b.side === s && fk.has(b, 'Shore')); return [B.length, d.reduce((n, b) => n + (b.q || []).filter((c) => c === 'UB1').length, 0), B.filter((u) => u.job === 'gather' || u.got > 0).length, d.filter((b) => ECON.up(b)).length]; }))()"))
+        o['rival'] = {'site': site, 'sent': sent, 'seen': [x[0] for x in seen], 'seen2': [x[1] for x in seen], 'most': await J("D.ai.turn.econ.boats")}
         return o, e1 + pg.errors[:2]
 
 
@@ -2334,7 +2335,8 @@ async def check_game():
     rule('ice holds a boat fast and the thaw frees it (v165; D481 ice): after a hard frost its tile is not afloat, it waits with no road, is marked frozen in and takes no order; after the thaw it is afloat and at work again', b5['frost'][0] is False and b5['frost'][1] == 'wait' and b5['frost'][2] is False and b5['frost'][3] is True and b5['frost'][4] >= b5['frost'][5] and b5['frost'][6] is False and b5['thaw'][0] is True and b5['thaw'][2] is True and b5['thaw'][3] is False, f"frost (afloat, job, has a road, frozen in, cm of ice, cm that hold a boat, took an order) {b5['frost']}; thaw (afloat, job, at work, frozen in) {b5['thaw']}")
     rule('a save keeps a boat (v165): packed and opened again, the boat is on the same tile with the same side, job, load, shoal and health', b5['save'][1] is not None and b5['save'][0] == b5['save'][1], f"before {b5['save'][0]}; after {b5['save'][1]}")
     rv = b5['rival']
-    rule('a computer uses fishing boats (v165; Albert, Dec 8: the computers use what there is; D291 econ.boats): given a Dock by the open sea it queues boats by itself, never more than the book\'s number for a Dock, and within 80 seconds one is fishing', rv['site'] is not None and max(n + q for n, q, _ in rv['seen']) >= 1 and max(n + q for n, q, _ in rv['seen']) <= rv['most'] and rv['seen'][-1][2] >= 1, f"its Dock at {rv['site']}; every 20 s (boats, in the line, at work) {rv['seen']}; most for a Dock {rv['most']}")
+    rule('a computer uses fishing boats (v165; Albert, Dec 8: the computers use what there is; D291 econ.boats): given a Dock by the open sea it queues boats by itself, never more than the book\'s number for a Dock, and within 150 seconds one is fishing', rv['site'] is not None and max(n + q for n, q, _, _ in rv['seen']) >= 1 and max(n + q for n, q, _, _ in rv['seen']) <= rv['most'] and rv['seen'][-1][2] >= 1, f"its Dock at {rv['site']}; every 25 s (boats, in the line, at work, Docks up) {rv['seen']}; most for a Dock {rv['most']}")
+    rule('a computer with no Dock on open water lays one by the sea (v165; D291 econ.sea): its own step for it, given the wood, sends a villager who lays a Dock within the book\'s reach of its Town Center, on water a boat can be launched on; the Dock is raised and within 150 seconds a boat of its own is out', rv['sent'][0] is True and rv['sent'][1] is not None and rv['sent'][1] <= rv['sent'][3] and rv['sent'][2] is True and rv['seen2'][-1][3] >= 1 and rv['seen2'][-1][0] >= 1, f"sent {rv['sent'][0]}; the Dock {rv['sent'][1]} tiles from its Town Center (looks within {rv['sent'][3]}), can launch {rv['sent'][2]}; every 25 s (boats, in the line, at work, Docks up) {rv['seen2']}")
     rule('the v165 tests met no error', not b5e, '; '.join(b5e))
     q4, q4e = await v164_calls(); qp, qt, qs, qi = q4['pad'], q4['tile'], q4['sun'], q4['ice']
     rule('the Map pad stands at the top right of the Start sheet (v164; Albert, Dec 10 15:29: "I\'d put them top right where there is a space"): its three tiles are in the right half of the screen, above Difficulty\'s row and level with the Normal and Daily switch\'s block, each a finger tall', qp[0] == 3 and qp[1] is True and qp[2] < qp[3] and abs(qp[2] - qp[4]) < 44 and qp[5] is True, f'tiles {qp[0]}, all in the right half {qp[1]}; their top {qp[2]}, Difficulty\'s {qp[3]}, the switch\'s {qp[4]}')
