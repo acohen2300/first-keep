@@ -122,5 +122,6 @@ BOOK("units", {
  "UN120": {"word": "mm per hour", "name": "rain or snow falling"},
  "UN121": {"word": "metres per cm^¾", "name": "an ice sheet's characteristic length from its thickness"},
  "UN122": {"word": "Pa", "name": "pascals: a stress, newtons on a square metre"},
- "UN123": {"word": "m/s", "name": "metres per second, real: the speed of a current"}
+ "UN123": {"word": "m/s", "name": "metres per second, real: the speed of a current"},
+ "UN124": {"word": "cm", "name": "centimetres, real: a thickness of ice"}
 });
