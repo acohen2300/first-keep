@@ -78,7 +78,7 @@ function makeCoast(roll) {
 
 // ── The ground (E17)
 const H = new Float32Array(N * N), DEP = new Float32Array(N * N), CH = new Float32Array(N * N * 4), FOR = new Uint8Array(N * N); // E18
-let coast, seed, lakes = [], RIV = [], GLADES = [], ROADS = []; const MARSH = new Uint8Array(N * N), ROAD = new Uint8Array(N * N), STRIP = new Uint8Array(N * N), LAKER = new Float32Array(N * N), RUN = new Uint8Array(N * N), RELIEF = new Float32Array(N * N); // E19
+let coast, seed, lakes = [], RIV = [], GLADES = [], ROADS = []; const MARSH = new Uint8Array(N * N), ROAD = new Uint8Array(N * N), STRIP = new Uint8Array(N * N), LAKER = new Float32Array(N * N), RUN = new Uint8Array(N * N), RELIEF = new Float32Array(N * N), FLOW = new Float32Array(N * N); // E19
 function depthAt(bx, by) { // E20
   const dl = bx - B0, dr = B1 - bx, dt = by - B0, db = B1 - by, dx = Math.min(dl, dr), dy = Math.min(dt, db);
   const side = dx < dy ? (dl < dr ? 0 : 1) : dt < db ? 2 : 3, pos = clamp(dx < dy ? by - B0 : bx - B0, 0, D.board);
@@ -146,19 +146,19 @@ function makeTerrain(roll) {
     else channel([corner(c, ...P)], D.pondR, D.lakeDeep); }
   // E31
   const n = N * N, T = D.tile, at = (k) => toBoard(((k % N) + half) * T, (Math.floor(k / N) + half) * T), own = fractal2(roll, NA.waves, NA.dim, NA.wave), wild = fractal2(roll, NA.waves, NA.dim, NA.wave), homes = RING.map((_, c) => corner(c, ...D.tc)), flat = new Uint8Array(n);
-  MARSH.fill(0); RUN.fill(0); MTWI.fill(0); lakes = []; RIV = [];
+  MARSH.fill(0); RUN.fill(0); MTWI.fill(0); FLOW.fill(0); lakes = []; RIV = [];
   for (let k = 0; k < n; k++) { const [bx, by] = at(k), b = H[k], ds = homes.map(([x, y]) => Math.hypot(bx - x, by - y)), d = Math.min(...ds), c = ds.indexOf(d), a = (A.corner + c * QT) * RAD, dx = bx - homes[c][0], dy = by - homes[c][1];
     if (b <= 0) { RELIEF[k] = b; continue; } const w = ease(D.zone[2], D.zone[2] + NA.blend, d), r0 = w < 1 ? own(dx * Math.cos(a) + dy * Math.sin(a), dy * Math.cos(a) - dx * Math.sin(a)) : 0, g = 1 - Math.min(ease(D.middle, D.middle + NA.blend, Math.hypot(bx - MID, by - MID)), ease(D.zone[0], D.zone[0] + NA.blend, d)), e = b + NA.relief * (NA.plain + (1 - NA.plain) * w) * (r0 + ((w > 0 ? wild(bx, by) : 0) - r0) * w) * Math.min(1, b / D.land) ** 2;
     RELIEF[k] = e + (D.land - e) * g; flat[k] = g >= 1; }
   // E32
-  const W = new Float32Array(n), to = new Int32Array(n).fill(-1), order = [], Q = heapQ(), S = new Float32Array(n), acc = new Float32Array(n).fill(1), CL = new Float32Array(n), up = new Uint8Array(n), cell = (T / D.upm) ** 2;
+  const W = new Float32Array(n), to = new Int32Array(n).fill(-1), order = [], Q = heapQ(), S = new Float32Array(n), acc = new Float32Array(n).fill(1), CL = new Float32Array(n), up = new Uint8Array(n), cell = (T / D.upm) ** 2, RV = D.river, bed = new Float32Array(n);
   for (let k = 0; k < n; k++) if (H[k] <= 0) { to[k] = k; W[k] = RELIEF[k]; Q.push([W[k], k]); }
   while (Q.size()) { const [lv, k] = Q.pop(); order.push(k); nbr(k, (q, d) => { S[k] = Math.max(S[k], (RELIEF[k] - RELIEF[q]) / d); if (to[q] < 0) { to[q] = k; W[q] = Math.max(RELIEF[q], lv); Q.push([W[q], q]); } }); }
   for (let p = order.length - 1; p >= 0; p--) if (H[order[p]] > 0) acc[to[order[p]]] += acc[order[p]];
   const LK = Uint8Array.from(W, (w, k) => H[k] > 0 && w - RELIEF[k] > NA.lake);
   for (let k = 0; k < n; k++) if (H[k] > 0 && !flat[k] && acc[k] * cell * Math.max(S[k], NA.flat) ** NA.slope >= NA.head) for (let q = k; H[q] > 0 && !CL[q]; q = to[q]) CL[q] = 1;
-  for (let k = 0; k < n; k++) { CL[k] = CL[k] && !LK[k] && !flat[k] ? NA.wide * Math.sqrt(acc[k] * cell) : 0; if (CL[k] < T) CL[k] = 0; else stamp(...at(k), CL[k], (q) => { if (H[q] > 0 && !flat[q] && !LK[q]) RUN[q] = 1; }); }
-  for (let k = 0; k < n; k++) { if (LK[k]) H[k] = RELIEF[k] - W[k]; else if (RUN[k]) H[k] = -D.riverDeep; else if (H[k] > 0) { MTWI[k] = Math.log((acc[k] * cell * D.upm) / T / Math.max(S[k], NA.flat)); MARSH[k] = !flat[k] && MTWI[k] > NA.wet; } if (CL[k] && CL[to[k]]) up[to[k]] = 1; }
+  for (let k = 0; k < n; k++) { CL[k] = CL[k] && !LK[k] && !flat[k] ? NA.wide * Math.sqrt(acc[k] * cell) : 0; if (CL[k] < T) CL[k] = 0; else { const r = CL[k], dm = D.riverDeep * (r / RV.r0) ** RV.deep, vm = RV.v0 * (r / RV.r0) ** RV.fast; stamp(...at(k), r, (q, d) => { if (!(H[q] > 0 && !flat[q] && !LK[q])) return; RUN[q] = 1; const h = RV.full * dm * (1 - (d / r) * (d / r)); if (h > bed[q]) { bed[q] = h; FLOW[q] = vm * (h / dm) ** RV.shear; } }); } } // E2897
+  for (let k = 0; k < n; k++) { if (LK[k]) H[k] = RELIEF[k] - W[k]; else if (RUN[k]) H[k] = -Math.max(bed[k], RV.least); else if (H[k] > 0) { MTWI[k] = Math.log((acc[k] * cell * D.upm) / T / Math.max(S[k], NA.flat)); MARSH[k] = !flat[k] && MTWI[k] > NA.wet; } if (CL[k] && CL[to[k]]) up[to[k]] = 1; }
   const wet = Uint8Array.from(MARSH); for (let k = 0; k < n; k++) if (wet[k]) { let m = 0; nbr(k, (q) => { m += wet[q]; }); MARSH[k] = m >= NA.patch; }
   const bank = spread((k) => H[k] <= 0 && RELIEF[k] > 0, D.bank), inner = spread((k) => !LK[k], Infinity);
   for (let k = 0; k < n; k++) if (H[k] > 0 && bank[k] < D.bank) H[k] = Math.min(H[k], (D.land * bank[k]) / D.bank);
@@ -289,7 +289,7 @@ const WATER = PC.water; // E53
 const STRATA = [[0, D.wetTop, 1], [D.wetTop, D.sandTop, 2], [D.sandTop, D.dirtTop, DT], [D.dirtTop, D.land + D.bare, GR], [D.land + D.bare, Infinity, DT]]; // E55
 
 // ── Drawn once in the view frame (E56)
-let ground, gw, gh, ox, oy; const maskFlood = document.createElement('canvas'), ICE = D.ice, ICEM = Array.from({ length: ICE.steps }, () => document.createElement('canvas')), HOLES = new Map(), CRACK = new Map(), fddDays = () => K.fds / D.day, onsetOf = (k) => ICE.onset.metre * (-H[k] / D.upm) * (1 + (ICE.onset.fetch * LAKER[k]) / ICE.onset.per); // E780
+let ground, gw, gh, ox, oy; const maskFlood = document.createElement('canvas'), ICE = D.ice, ICEM = Array.from({ length: ICE.steps }, () => document.createElement('canvas')), HOLES = new Map(), CRACK = new Map(), fddDays = () => K.fds / D.day, onsetOf = (k) => (ICE.onset.metre * (-H[k] / D.upm) * (1 + (ICE.onset.fetch * LAKER[k]) / ICE.onset.per)) / Math.max(0, 1 - FLOW[k] / ICE.flow); // E780 E2898
 class PB { constructor() { this.s = []; this.c = null; } moveTo(x, y) { this.c = [x, y]; this.s.push(this.c); } lineTo(x, y) { this.c.push(x, y); } closePath() { this.c.z = 1; } } // E911
 class Rec extends PB { constructor() { super(); this.L = new Map(); this.ix = new Map(); this.ph = 'top'; this.fillStyle = this.strokeStyle = null; this.lineWidth = 1; this.lineCap = 'butt'; } beginPath() { this.s = []; } fill(p = this) { this.put('f', this.fillStyle, p.s); } stroke(p = this) { this.put('s', this.strokeStyle, p.s); } // E912
   put(k, st, s) { const L = this.L.get(this.ph) || this.L.set(this.ph, []).get(this.ph), key = k + st + (k === 's' ? this.lineWidth + this.lineCap : ''), o = this.ix.get(this.ph + key), c = s.map((a) => Object.assign(a.slice(), { z: a.z })); if (o && o.key === key) o.s.push(...c); else { const n = { key, k, st, lw: this.lineWidth, cap: this.lineCap, s: c }; L.push(n); this.ix.set(this.ph + key, n); } } // E920
@@ -371,7 +371,7 @@ function renderGround() {
     const fill = (poly, b) => { if (poly.length < cell.length - 1) return; const col = b ? TOP[b] : WATER[0], path = new PB(); poly.forEach((p, n) => (n ? path.lineTo : path.moveTo).call(path, ...at(p))); path.closePath(); for (const x of col === PC.grass ? [g, gm] : [g]) { x.fillStyle = x.strokeStyle = col; x.lineWidth = LAY.seam; x.fill(path); x.stroke(path); } };
     const above = (poly, L) => poly.flatMap((p, n) => { const q = poly[(n + 1) % poly.length], out = p.h > L ? [p] : []; if ((p.h > L) !== (q.h > L)) { const t = (L - p.h) / (q.h - p.h); out.push({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t, h: L }); } return out; });
     const paint = (poly, f) => { if (poly.length < cell.length - 1) return; g.fillStyle = g.strokeStyle = f; g.lineWidth = LAY.seam; g.beginPath(); poly.forEach((p, n) => (n ? g.lineTo : g.moveTo).call(g, ...at(p))); g.closePath(); g.fill(); g.stroke(); };
-    if (MASKS && !pass && !lo && ks.every((k) => DEP[k] >= D.edge)) { const add = (P2, poly) => { if (poly.length < cell.length - 1) return; poly.forEach((p, n) => (n ? P2.lineTo : P2.moveTo).call(P2, ...at(p))); }; const chill = pts.map((p, n) => ({ ...p, h: -onsetOf(ks[n]) })); ICEP.forEach((P2, l) => add(P2, above(chill, (-ICE.span * (l + 1)) / ICE.steps))); add(ICEP.land, above(pts, 0)); } // E782
+    if (MASKS && !pass && !lo && ks.every((k) => DEP[k] >= D.edge)) { const add = (P2, poly) => { if (poly.length < cell.length - 1) return; poly.forEach((p, n) => (n ? P2.lineTo : P2.moveTo).call(P2, ...at(p))); }; const chill = pts.map((p, n) => ({ ...p, h: -Math.min(onsetOf(ks[n]), ICE.span) })); ICEP.forEach((P2, l) => add(P2, above(chill, (-ICE.span * (l + 1)) / ICE.steps))); add(ICEP.land, above(pts, 0)); } // E782
     if (!hi) { if (pass) return; const wb = ks.map(waterBand), a = Math.min(...wb), z = Math.max(...wb), far = pts.map((p, n) => ({ ...p, h: SHORE[ks[n]] })); if (a === z) return; g.ph = 'w' + a; paint(pts, WATER[a]); for (let w = a + 1; w <= z; w++) { g.ph = 'w' + w; paint(above(far, D.paper.water[w - 1]).map((p) => ({ ...p, h: -1 })), WATER[w]); } g.ph = 'c' + pass; return; } // E776
     if (pass < lo || pass > hi) return; if (pass === lo) return fill(pts, lo); for (let b = pass; b === pass; b++) { const L = STRATA[b - 1][0], poly = above(pts, L), edge = poly.filter((p) => p.h === L), SH = D.paper.shadow; if (edge.length > 1 && !ks.some((k) => MARSH[k])) { const [a1, b1] = at(edge[0]), [a2, b2] = at(edge[1]); g.strokeStyle = PC.shadow; g.lineWidth = SH.w; g.lineCap = 'butt'; g.beginPath(); g.moveTo(a1 + SH.dx, b1 + SH.dy); g.lineTo(a2 + SH.dx, b2 + SH.dy); g.stroke(); } fill(poly, b); if (!L && edge.length > 1 && Math.min(...v) < 0) { g.strokeStyle = C.ground.foam; g.lineWidth = LAY.foam; g.beginPath(); g.moveTo(...at(edge[0])); g.lineTo(...at(edge[1])); g.stroke(); } } } // E905
   function face(x1, y1, x2, y2, topL, topR, botL, botR) { g.ph = gm.ph = 'face';
