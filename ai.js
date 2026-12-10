@@ -143,6 +143,7 @@ function* thinking(side) { const s = SIDES[side], P = per(side), h = home(side),
   yield; if (P.diplo) diplomacy(side, P); allyDuty(side); }
 // E543
 function economy(side, P, h, saving, put) { const s = SIDES[side], R = s.store, m = mind[side]; if (!(m.routeT > FK.K.t)) { m.routeT = FK.K.t + EC.route; for (const c of units()) if (c.side === side && FK.has(c, 'Trade') && !c.route) { const f = ECON.bestTarget(side, c); if (f) ECON.setRoute(c, f, true, false); } } // E2827
+  if (!saving) { const c = kindOf('Fish'), [b] = c ? trainers(side, c).filter((d) => ECON.launch(d, c) && ECON.fishNear(d)) : []; if (b && mine(side, is(c)) < EC.boats * ready(side, b.code).length) ECON.queue(b, c); } // E2912
   if (s.age < EC.age || FK.K.t < EC.at) return;
   const post = blds(side).find((b) => ECON.idlePost(b) && ECON.yieldOf(b) && ![FOOD, WOOD].includes(ECON.yieldOf(b)) && (!A.plots[b.code] || plotPays(side, b.code))); if (post) { const [u] = ECON.villagersOf(side).filter((v) => !ECON.posted(v)).sort((a, b) => dist(a, post) - dist(b, post)); if (u) ECON.gatherAt(u, post); }
   if (saving) return; const age = ECON.ageCost(side); if (R[GOLD] - of(age && age[GOLD]) > EC.venture.spare && s.ventures.length < EC.venture.most) ECON.venture(side, EC.venture.amt);
