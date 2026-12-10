@@ -1682,6 +1682,15 @@ async def v146_deal():
         out['sheet'] = await J("""(() => { MENU.S.tab = 'Exchange'; MENU.S.xw = 'wood'; MENU.render(true); const B = [...document.querySelectorAll('#panel .blurb')].map((b) => b.innerText); return [B[0], B.find((t) => t.startsWith('Wood stands')) || '']; })()""")
         return out, pg.errors[:2]
 
+async def v157_pieces():
+    """v157, the grass with no repeat lines and the ground in square pieces (Albert, Dec 9 20:25: "There should not be repeated pattern. Why you randomize them or something"). The grass tiles' shape and marks; the ground painted from only the pieces in view against the ground painted whole."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2)
+        out = await pg.evaluate("""(() => { const tiles = BLADES.map((B, n) => { bladeTile(B, 2); const [tw, th] = B.key.split('x').map(Number); return [tw, th, B.marks.length, D.paper.blade.tiles[n][1]]; });
+          const h = fk.seatOf(0), v = FK.toView(h.bx + 300, h.by - 300, D.land); cam.x = v[0]; cam.y = v[1]; cam.z = 1.3; const [gx, gy] = FK.toScreen(-ox, -oy), z = cam.z, ids = piecesIn(gx, gy, z), mk = (pick) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const x = c.getContext('2d'); x.translate(gx, gy); x.scale(z, z); replay(x, GOPS, pick); return x.getImageData(0, 0, cw, ch).data; }, A2 = mk(ids), B2 = mk(null); let differ = 0, inked = 0; for (let p = 0; p < A2.length; p += 4) { if (B2[p + 3]) inked++; if (Math.abs(A2[p] - B2[p]) + Math.abs(A2[p + 1] - B2[p + 1]) + Math.abs(A2[p + 2] - B2[p + 2]) > 12) differ++; }
+          const all = new Set(); for (const o of GOPS) for (const id of o.c.keys()) all.add(id); return { tiles, grow: D.paper.blade.grow, inView: ids.size, pieces: all.size, differ, inked, px: A2.length / 4 }; })()""")
+        return out, pg.errors[:1]
+
 async def v156_light():
     """v156, the look half of the water map's second piece (Albert, Dec 9 18:49: elevation maps sent "just in case you can pull out anything useful"; 18:51: "some trunks start on canopy's"; 18:52: "the sky is a different color in the morning and maybe that's why the shadow looks off bc there is no other cue"). The hillshade recorded in the ground's picture; the patch of floor at a tree's foot; the golden light by the sun's height."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -2194,6 +2203,10 @@ async def check_game():
     rule('a figure shows its strike when its blow lands (v152; Albert, Dec 8 19:55: "more theatrical and dynamic. More aggressive"): in six seconds of a duel the swordsman is drawn in the strike pose some of the time and standing the rest, and in the strike exactly while his own blow is fresh', fs[0] >= 5 and fs[1] >= 20 and fs[0] + fs[1] == 60 and fs[3] == 60, f"of 60 looks: strike {fs[0]}, stand {fs[1]}, blow fresh {fs[2]}, pose and blow agree {fs[3]}")
     rule('the Pause sheet has Save (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a save button"): the row reads New, Save, Exit and fits; a tap stores the game once and the word reads Saved', fv['word'] == 'Save' and fv['saves'] == 1 and fv['word2'].startswith('Saved') and fv['row'][0] == 'New' and fv['row'][-1] == 'Exit' and len(fv['row']) == 3 and fv['fits'], f"word {fv['word']}; saves made {fv['saves']}; then {fv['word2']}; row {fv['row']}; fits {fv['fits']}")
     rule('the v152 tests met no error', not f2e, '; '.join(f2e))
+    p7, p7e = await v157_pieces()
+    rule('the grass has no lines of repeats (v157; Albert, Dec 9 20:25: "There should not be repeated pattern"): each grass tile is as tall on the screen as it is wide (it was a quarter as tall, so one dark blade came round again every few pixels down the screen and made a column), and holds its marks sixteen times over, each placed by the dice', all(abs(t[0] - t[1]) <= 2 and t[2] == t[3] * p7['grow'][0] * p7['grow'][1] for t in p7['tiles']) and len(p7['tiles']) == 3, f"tiles (wide, tall, marks, marks before): {p7['tiles']}")
+    rule('the ground is painted from its square pieces (v157): the pieces in view are a small part of all of them, and the ground painted from them alone is the ground painted whole', p7['inView'] < p7['pieces'] and p7['differ'] * 500 < p7['px'] and p7['inked'] > p7['px'] / 2, f"{p7['inView']} pieces in view of {p7['pieces']}; pixels that differ {p7['differ']} of {p7['px']}")
+    rule('the v157 tests met no error', not p7e, '; '.join(p7e))
     l6, l6e = await v156_light()
     rule('hillshade: the ground is lit from the upper left by each tile\'s own slope (v156; the elevation maps Albert sent Dec 9 18:49; the cartographer\'s hillshade, sun at 45 degrees in the north-west): the ground\'s picture holds both lit and shaded slopes', l6['lit'] >= 1 and l6['dark'] >= 1, f"groups of lit slopes {l6['lit']}, shaded {l6['dark']}")
     rule('a tree stands on a patch of forest floor (v156; Albert, Dec 9 18:51: "it looks like some trunks start on canopy\'s"; 18:54: the trunks stay, "they are detailed and pretty"): beside the trunk\'s foot the tree\'s picture is dark and part see-through, and past the patch it is clear', l6['foot'][3] > 20 and max(l6['foot'][:3]) < 90 and l6['off'][3] == 0, f"beside the foot {l6['foot']}, past the patch {l6['off']}")
