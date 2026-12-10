@@ -1,10 +1,8 @@
-# Build (Albert, Dec 9 2026 18:58: "Build. Don't forget core values"; "I would do all my comments in 1 piece 2"): v156, the water map's second piece, the look half first. Hillshade: each tile of sloping ground is lit or shaded by its own slope, light from the upper left (the elevation maps he sent). A tree stands on a patch of forest floor (his "some trunks start on canopy's"; the trunks stay). Golden light when the sun is low, on the ground and in the sky band, so a long morning shadow has its cue (his "there is no other cue"). A slid picture's strip is painted from the picture's own camera, so strip and picture line up exactly. Drawing only: play is untouched. The map half (rounded coast, sea all round, wider rivers, the ground in kept pieces) follows as its own build.
-482cc1b
+# Build (Albert, Dec 9 2026 20:25: "There should not be repeated pattern. Why you randomize them or something" and "Build"): v157, the map half's first step, drawing only. The grass: each tile of blades was a quarter as tall as it was wide, so one mark came round again every few pixels down the screen and made the vertical lines he saw; the tiles are now square on the screen and twice as wide, with sixteen times the marks, all placed by the dice. The ground's shapes are kept by square piece and only the pieces in view are replayed. Play is untouched. The coast and the rivers follow as their own build.
+96fd9f6
 index.html
 books/measure.js
-books/colours.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/build.txt
 RULINGS.md
