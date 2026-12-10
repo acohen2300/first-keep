@@ -135,12 +135,12 @@ const nbr = (k, fn) => { const i = k % N; for (const [di, dj] of D.ways) { const
 function spread(src, lim) { const far = new Float32Array(N * N).fill(Infinity), F = []; for (let k = 0; k < N * N; k++) if (src(k)) { far[k] = 0; F.push(k); } for (const k of F) nbr(k, (q, d) => { if ((d += far[k]) < far[q] && d < lim) { far[q] = d; F.push(q); } }); return far; }
 function makeTerrain(roll) {
   // E30
-  const NA = { ...D.nature, ...Object.fromEntries(Object.entries(D.maps[MAPK]).map(([k, x]) => [k, D.nature[k] * x])) }, /* E2901 */ CV = NA.cove, [pu, pv] = D.pond, half = 1 / 2, wadeTo = (x, y, r, d) => stamp(x, y, r, (k) => { H[k] = Math.max(H[k], -d); });
+  const NA = { ...D.nature, ...Object.fromEntries(Object.entries(D.maps[MAPK]).map(([k, x]) => [k, D.nature[k] * x])) }, /* E2901 */ CV = NA.cove, [pu, pv] = D.pond, half = 1 / 2, FORD = D.wade * half * D.mapgen.ford.deep, /* E2906 */ wadeTo = (x, y, r, d) => stamp(x, y, r, (k) => { H[k] = Math.max(H[k], -d); });
   const HW = D.homeWater, hw = dice(seed ^ HW.seed), kind = HW.kinds[Math.floor(hw() * HW.kinds.length)], [tu, tv] = D.tc, R = Math.hypot(pu - tu, pv - tv); // E2738
   const phi = between(hw, HW.at) * RAD, P = [tu + R * Math.cos(phi), tv + R * Math.sin(phi)], toV = P[1] < P[0], L = toV ? P[1] - CV.to : P[0] - CV.to, ph = hw() * A.round * RAD, blobs = Array.from({ length: HW.lake.n }, () => [hw() * A.round * RAD, hw() * D.pondR * HW.lake.spread, between(hw, HW.lake.r)]);
   for (let c = 0; c < 4; c++) {
     const along = (t) => { const w = HW.wave.a * Math.sin((t / HW.wave.len) * A.round * RAD + ph); return toV ? [P[0] + w, P[1] - t] : [P[0] - t, P[1] + w]; }, stream = (most) => { for (let t = 0; t <= most; t += CV.step) channel([corner(c, ...along(t))], CV.w, D.riverDeep); };
-    if (kind === 'creek') { stream(L); channel([corner(c, ...P)], D.pondR, D.lakeDeep); wadeTo(...corner(c, ...along(L * half)), CV.w + D.ford * half, D.wade * half); }
+    if (kind === 'creek') { stream(L); channel([corner(c, ...P)], D.pondR, D.lakeDeep); wadeTo(...corner(c, ...along(L * half)), CV.w + D.ford * half, FORD); }
     else if (kind === 'spring') { stream(L * HW.spring.len); channel([corner(c, ...P)], D.pondR * HW.spring.r, D.lakeDeep); }
     else if (kind === 'lake') { for (const [a, d, r] of blobs) channel([corner(c, P[0] + d * Math.cos(a), P[1] + d * Math.sin(a))], D.pondR * r, D.lakeDeep); }
     else channel([corner(c, ...P)], D.pondR, D.lakeDeep); }
@@ -167,7 +167,7 @@ function makeTerrain(roll) {
     const a = Math.sqrt((all.length * T * T) / Math.PI); for (const q of all) LAKER[q] = a / D.upm; if (all.length >= NA.least) { const [x, y] = at(deep); lakes.push({ x, y, r: inner[deep], a }); } }
   for (let k = 0; k < n; k++) if (CL[k] && !up[k]) { const pts = []; let w = 0; for (let q = k; CL[q]; q = to[q]) { pts.push(at(q)); w += CL[q]; if (up[q] > 1) break; up[q] = 2; } if (pts.length > 1) RIV.push({ pts, w: w / pts.length }); }
   // E33
-  for (const R of RIV) for (const [x, y] of [...R.pts.filter(([x, y]) => laneDist(x, y) < D.lane).filter((p, i) => i % D.mapgen.ford.every === 0), R.pts[Math.floor(between(roll, [R.pts.length * D.mapgen.ford.from, R.pts.length * D.mapgen.ford.to]))]]) wadeTo(x, y, R.w + D.ford * half, D.wade * half);
+  for (const R of RIV) for (const [x, y] of [...R.pts.filter(([x, y]) => laneDist(x, y) < D.lane).filter((p, i) => i % D.mapgen.ford.every === 0), R.pts[Math.floor(between(roll, [R.pts.length * D.mapgen.ford.from, R.pts.length * D.mapgen.ford.to]))]]) wadeTo(x, y, R.w + D.ford * half, FORD);
   for (const L of lakes) { const a = Math.atan2(MID - L.y, MID - L.x), far = L.a * D.lakeFord.reach; for (let d = -far; d <= far; d += T) wadeTo(L.x + Math.cos(a) * d, L.y + Math.sin(a) * d, D.ford * D.lakeFord.wide, D.wade * D.lakeFord.deep); } // E1018
 }
 function makeForest(roll) {
