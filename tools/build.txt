@@ -1,5 +1,5 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop."; next on it, boats; his words on boats, Dec 8, N642): v165, boats, piece one: the fishing boat. A 6.5 m open boat with two crew, trained at a Dock that has open water by it; it goes on water as a walker goes on land, fishes the shoals no Dock has taken and lands the catch at a Dock; a second row of larger shoals lies out at sea for it; the computers train it too. And one fault found on the way: river and creek fords were cut to exactly the depth where wading stops, so none could be waded (N639). Play changes on every map: fords are waded, the sea holds more fish, the computers launch boats.
-9fb5674
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop."; boats, his words of Dec 8, N642: "a 10 m oared war boat with archers", "War boat 10m ok", "like an archer shaped like a boat"): v166, boats, piece two: the war boat. The large Gokstad boat, 9.77 m, with four archers aboard, trained at a Dock from the second age; it shoots as four archers at whatever comes within its reach, goes where it is sent and holds there, and is sent at a foe by a tap. Each boat now has its own draft: a ford floats the fishing boat and stops the war boat. On land a man with no bow no longer goes for a boat. The computers keep war boats while a foe has a boat or a Dock. Play changes: the computers build and send them; soldiers' choice of foe near boats.
+25cf627
 index.html
 menu.js
 econ.js
@@ -9,7 +9,6 @@ books/measure.js
 books/shells.js
 books/mass.js
 books/sprites.js
-books/units.js
 books/words.js
 books/screen.js
 books/comments.js
