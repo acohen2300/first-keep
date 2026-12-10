@@ -1343,6 +1343,7 @@ const MO = D.moon, moonPhase = () => (K.t / D.day / MO.month) % 1, nightOf = () 
 const RAMP = D.ramp, slopes = () => { const d = RAMP.slice(1).map(([a, l], i) => (l - RAMP[i][1]) / (a - RAMP[i][0])); return RAMP.map((_, i) => (i && i < d.length && d[i - 1] * d[i] > 0 ? 2 / (1 / d[i - 1] + 1 / d[i]) : 0)); }; let RM = null; // E124
 function lightAt(a) { RM = RM || slopes(); const L = RAMP.length - 1; if (a <= RAMP[0][0]) return RAMP[0][1]; if (a >= RAMP[L][0]) return RAMP[L][1]; let i = 1; while (a > RAMP[i][0]) i++; // E991
   const [a0, l0] = RAMP[i - 1], [a1, l1] = RAMP[i], h = a1 - a0, t = (a - a0) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * l0 + (t3 - 2 * t2 + t) * h * RM[i - 1] + (3 * t2 - 2 * t3) * l1 + (t3 - t2) * h * RM[i]; }
+const goldOf = () => (K.alt > 0 ? clamp(1 - K.alt / D.air.gold.alt, 0, 1) : 0); // E2889
 // E125
 const relax = (x, L, tau, dt) => L + (x - L) * Math.exp(-dt / tau);
 const sheet = () => Math.sqrt(K.gfd / D.groundIce.fdd); // E365
@@ -1405,7 +1406,7 @@ function drawSky(dt) { // E140
   if (evOn('meteor')) { const e = K.ev.cur, [dx, dy, tail, lw, r] = ER.meteor.streak, f = Math.min(1, (K.t - e.t0) / (e.until - e.t0)), [x1, y1] = toScreen(...toView(...e.at, null)), x = x1 - dx * (1 - f), y = y1 - dy * (1 - f); // E579
     ctx.strokeStyle = ctx.fillStyle = C.wild.streak; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x - dx * tail, y - dy * tail); ctx.lineTo(x, y); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, r, 0, A.round * RAD); ctx.fill(); }
   wash(SKYC.flash, Math.min(STK.cap, Math.max(K.flash, ...K.bolts.map((b) => b.f * boltEnv(b, wallT() - b.w)))));
-  const night0 = MO.dark * (1 - clamp(Math.log(lux() / EYE.floor) / Math.log(EYE.ref / EYE.floor), 0, 1)), dusk = clamp(1 - Math.abs(K.alt) / D.air.dusk.alt, 0, 1) * D.air.dusk.glow; // E143
+  const night0 = MO.dark * (1 - clamp(Math.log(lux() / EYE.floor) / Math.log(EYE.ref / EYE.floor), 0, 1)), dusk = Math.max(clamp(1 - Math.abs(K.alt) / D.air.dusk.alt, 0, 1) * D.air.dusk.glow, goldOf() * D.air.gold.glow); // E143 E2889
   const veil0 = WX.veil * (1 - Math.exp((-WX.k * cw) / px / K.vis)), most = 1 - Math.pow(2, -MO.stops), both = 1 - (1 - Math.min(1, night0)) * (1 - Math.min(1, veil0)), keep = both > most ? most / both : 1, veil = veil0 * keep, night = night0 * keep; wash(SKYC.veil, veil); // E381
   wash(SKYC.glow, dusk); wash(SKYC.blue, night);  if (K.sky === 'frost') wash(SKYC.rime, BD.frost); flushWash(); skyBand(); // E144
 }
@@ -1489,7 +1490,7 @@ function marks() { const z = cam.z, w = cw / z / 2, hh = ch / z / 2; ctx.lineWid
   ctx.stroke(); }
 let TOPB = null; const topOf = () => TOPB ?? (TOPB = document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0); addEventListener('resize', () => { TOPB = null; }); // E729
 function skyBand() { const nt = nightOf(), top = topOf(), [hf, hmax] = BD.h, h = Math.round(Math.min(ch * hf, hmax)), [cast, rainy] = BD.cast; // E561
-  const base = mixC(mixC(rgb(SKYC.day), rgb(SKYC.dusk), BD.dusk * nt * (1 - nt)), rgb(SKYC.night), nt), kind = K.storm && K.wetHour ? 'storm' : K.sky, col = SKYC[kind] ? mixC(base, rgb(SKYC[kind]), kind === 'rain' ? rainy : cast) : base;
+  const base = mixC(mixC(rgb(SKYC.day), rgb(SKYC.dusk), Math.max(BD.dusk * nt * (1 - nt), goldOf() * D.air.gold.band)), rgb(SKYC.night), nt), kind = K.storm && K.wetHour ? 'storm' : K.sky, col = SKYC[kind] ? mixC(base, rgb(SKYC[kind]), kind === 'rain' ? rainy : cast) : base;
   const gr = ctx.createLinearGradient(0, top, 0, top + h); gr.addColorStop(0, css(col, BD.base)); gr.addColorStop(1, css(col, 0)); ctx.fillStyle = css(col, BD.base); ctx.fillRect(0, 0, cw, top); ctx.fillStyle = gr; ctx.fillRect(0, top, cw, h);
   const cover = CL.cover[kind] ?? CL.cover.other, dark = CL.dark[kind] ?? CL.dark.other, [sp, ds] = CL.speed, [xs, xw, xo] = CL.x, [y0, dy] = CL.y, [w0, dw] = CL.w, [t0, dt] = CL.tall, [pf, pu, pw, ph] = CL.puff, [m3, m4, m2] = CL.mod, drift = CL.calm + K.wind / WX.wind.most; // E562
   ctx.fillStyle = css(mixC(mixC(rgb(SKYC.cloud), rgb(SKYC.cloudDark), dark), rgb(SKYC.night), nt * CL.night), CL.a * cover);
