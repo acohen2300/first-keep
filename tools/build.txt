@@ -1,7 +1,9 @@
-# Build (Albert, Dec 9 2026 20:25: "There should not be repeated pattern. Why you randomize them or something" and "Build"): v157, the map half's first step, drawing only. The grass: each tile of blades was a quarter as tall as it was wide, so one mark came round again every few pixels down the screen and made the vertical lines he saw; the tiles are now square on the screen and twice as wide, with sixteen times the marks, all placed by the dice. The ground's shapes are kept by square piece and only the pieces in view are replayed. Play is untouched. The coast and the rivers follow as their own build.
-96fd9f6
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop. Each build on its own commit. If you need me for something move on to the next thing util I come back"; 21:55: "When I tapped a book to tech it froze each time"; 21:57: "I don't want those rows on the bottom to move at all. I will find a different place for stats of units"): v158, faults in what is shipped. The freeze: the keyline of v153 read every new picture's pixels back, which a phone does slowly; it is now made with no reading back. The stats strip under the train tiles is taken out, so the bottom rows do not move (where the stats go is his to say). The log reads a slow frame's parts from that frame, and counts new pictures and whole repaints. Drawing and menu only: play is untouched.
+bc3157c
 index.html
-books/measure.js
+menu.js
+books/sprites.js
+books/words.js
 books/comments.js
 tools/check.py
 tools/build.txt
