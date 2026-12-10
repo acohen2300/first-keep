@@ -1682,6 +1682,14 @@ async def v146_deal():
         out['sheet'] = await J("""(() => { MENU.S.tab = 'Exchange'; MENU.S.xw = 'wood'; MENU.render(true); const B = [...document.querySelectorAll('#panel .blurb')].map((b) => b.innerText); return [B[0], B.find((t) => t.startsWith('Wood stands')) || '']; })()""")
         return out, pg.errors[:2]
 
+async def v159_shadows():
+    """v159 (Albert, Dec 9 21:58: "Note the thin shadows.. I don't think that was intended"). A low sun over the home ground: every ellipse the shadow painter draws for a tree, bush or stone, its length and its width."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2)
+        out = await pg.evaluate("""(() => { fk.pause(true); const b = things.find((t) => t.kind === 'bush'); cam.x = b.vx; cam.y = b.vy; cam.z = 1.8; const a0 = K.alt; K.alt = 7; const real = ctx.ellipse, E = []; let n = 0; ctx.ellipse = function (x, y, rx, ry, ...r) { E.push([rx, ry]); return real.call(this, x, y, rx, ry, ...r); }; try { drawShadows(cam.z); } finally { ctx.ellipse = real; K.alt = a0; }
+          const W = PDR.nodeW, z = cam.z, wide = E.filter(([, ry]) => ry >= W.stone * z * 0.6); return { ellipses: E.length, wide: wide.length, widest: +Math.max(...E.map((e) => e[1])).toFixed(1), bush: +(W.bush * z).toFixed(1), longer: wide.every(([rx, ry]) => rx >= ry) }; })()""")
+        return out, pg.errors[:1]
+
 async def v158_freeze():
     """v158 (Albert, Dec 9 21:55: "When I tapped a book to tech it froze each time"; 21:57: "I don't want those rows on the bottom to move at all"). New pictures: twenty figures and six buildings made at a zoom never used, counting every reading back of pixels while they are made. The card: a tap on the town centre opens its card with its train tiles; what stands under them. The log's frame row."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -2198,6 +2206,9 @@ async def check_game():
     rule('a figure shows its strike when its blow lands (v152; Albert, Dec 8 19:55: "more theatrical and dynamic. More aggressive"): in six seconds of a duel the swordsman is drawn in the strike pose some of the time and standing the rest, and in the strike exactly while his own blow is fresh', fs[0] >= 5 and fs[1] >= 20 and fs[0] + fs[1] == 60 and fs[3] == 60, f"of 60 looks: strike {fs[0]}, stand {fs[1]}, blow fresh {fs[2]}, pose and blow agree {fs[3]}")
     rule('the Pause sheet has Save (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a save button"): the row reads New, Save, Exit and fits; a tap stores the game once and the word reads Saved', fv['word'] == 'Save' and fv['saves'] == 1 and fv['word2'].startswith('Saved') and fv['row'][0] == 'New' and fv['row'][-1] == 'Exit' and len(fv['row']) == 3 and fv['fits'], f"word {fv['word']}; saves made {fv['saves']}; then {fv['word2']}; row {fv['row']}; fits {fv['fits']}")
     rule('the v152 tests met no error', not f2e, '; '.join(f2e))
+    h9, h9e = await v159_shadows()
+    rule('a cast shadow is as wide as the thing that casts it (v159; Albert, Dec 9 21:58: "Note the thin shadows.. I don\'t think that was intended"): under a low sun the shadows of the finds on the home ground are as wide as their bodies, the widest at least a bush across, and none is wider than it is long', h9['wide'] >= 3 and h9['widest'] >= h9['bush'] * 0.8 and h9['longer'], f"{h9['ellipses']} shadows drawn, {h9['wide']} body-wide, the widest {h9['widest']} px half across (a bush {h9['bush']}); long ones longer than wide {h9['longer']}")
+    rule('the v159 tests met no error', not h9e, '; '.join(h9e))
     z8, z8e = await v158_freeze()
     rule('a new picture is made without reading its pixels back (v158; Albert, Dec 9 21:55: "When I tapped a book to tech it froze each time"; the keyline of v153 read every new picture back, which a phone\'s graphics canvas does slowly): twenty figures and six buildings made at a new zoom are counted as made and read nothing back', z8['made'] >= 26 and z8['reads'] == 0, f"pictures made {z8['made']}, readings back {z8['reads']}")
     rule('nothing stands under the train tiles, so the bottom rows do not move (v158; Albert, Dec 9 21:57: "I don\'t want those rows on the bottom to move at all. I will find a different place for stats of units"; the strip of v151 is out): a tap on the town centre opens its card with train tiles and no strip', z8['train'] >= 1 and z8['strips'] == 0, f"train tiles {z8['train']}, strips {z8['strips']}")
