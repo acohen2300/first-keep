@@ -1,9 +1,7 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop. Each build on its own commit. If you need me for something move on to the next thing util I come back"; 21:55: "When I tapped a book to tech it froze each time"; 21:57: "I don't want those rows on the bottom to move at all. I will find a different place for stats of units"): v158, faults in what is shipped. The freeze: the keyline of v153 read every new picture's pixels back, which a phone does slowly; it is now made with no reading back. The stats strip under the train tiles is taken out, so the bottom rows do not move (where the stats go is his to say). The log reads a slow frame's parts from that frame, and counts new pictures and whole repaints. Drawing and menu only: play is untouched.
-bc3157c
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; 21:58: "Note the thin shadows.. I don't think that was intended"): v159, a thing's cast shadow as wide as the thing. The shadow of a tree, bush or stone was an ellipse as long as the sun made it but only a few pixels across, whatever the thing's width, so a low sun drew thin streaks. It is now as wide as the body that casts it. Drawing only: play is untouched.
+3d7a416
 index.html
-menu.js
 books/sprites.js
-books/words.js
 books/comments.js
 tools/check.py
 tools/build.txt
