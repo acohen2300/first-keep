@@ -1,9 +1,11 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8 19:55: "water round the edges and not such squared off edges"): v160, the coast. The land's corners are rounded on a quarter circle as wide as the home ring, so every home and its first stores stand where they stood; between the homes the shore wanders in bays and headlands several times deeper than before. Play changes: the map is a new shape, so the kept match is recorded again and a game saved before this build does not load.
-8e0bef3
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8: "wider rivers", "Rivers freeze sure by size bigger no smaller yes", from the banks inward): v161, the rivers. Twice as wide, so a trunk river is 12 to 17 m across and a 10 m boat can pass; a bed across each (deep in the middle, waded at the edges) where every river tile was a flat metre; a current over each tile from the river's size and the tile's depth; water running at 0.6 m/s or more holds no ice, so small rivers freeze over and big ones freeze from the banks and keep an open middle. Also, found while examining a test that failed on the new map and fixed in its own commit: a soldier queued behind his own men who are still moving is no longer stood down by the jam rule (N636). Play changes: every seed lays a new map (the rivers take about twice the ground), soldiers at the back of a moving group keep coming, the kept match is recorded again.
+c8925ba
 index.html
+combat.js
 books/measure.js
 books/comments.js
 books/citations.js
+books/units.js
 tools/check.py
 tools/kept.json
 tools/build.txt
