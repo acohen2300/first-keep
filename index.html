@@ -72,7 +72,7 @@ function makeCoast(roll) {
   return (side, pos) => { // E15
     const s = Math.min(pos, D.board - pos), w = clamp((s - Z3) / BLEND, 0, 1);
     const out = (1 - w) * home((s / Z3) * Math.PI) + w * free[side]((pos / D.board) * 2 * Math.PI); // E16
-    return [D.wander * out, clamp((out - D.mapgen.wander.from) / D.mapgen.wander.span, 0, 1)];
+    return [(D.wander + w * (D.coast.free - D.wander)) * out, clamp((out - D.mapgen.wander.from) / D.mapgen.wander.span, 0, 1)]; // E2892
   };
 }
 
@@ -83,7 +83,7 @@ function depthAt(bx, by) { // E20
   const dl = bx - B0, dr = B1 - bx, dt = by - B0, db = B1 - by, dx = Math.min(dl, dr), dy = Math.min(dt, db);
   const side = dx < dy ? (dl < dr ? 0 : 1) : dt < db ? 2 : 3, pos = clamp(dx < dy ? by - B0 : bx - B0, 0, D.board);
   const [wander, e] = coast(side, pos);
-  return [Math.min(dx, dy) - wander, e];
+  const R = D.coast.round; return [(dx < R && dy < R ? R - Math.hypot(R - dx, R - dy) : Math.min(dx, dy)) - wander, e]; // E2892
 }
 function makeGround(sd, saved = false) {
   seed = sd; const roll = dice(sd); coast = makeCoast(roll); ROAD.fill(0); STRIP.fill(0); LAKER.fill(0);
