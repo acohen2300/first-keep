@@ -1,13 +1,11 @@
-# Build (Albert, Dec 9 2026 17:00: "Ok build"; Dec 8 20:19: "depth can just manifest as darker blue and not actual slopes… All floor can be the same and the color can determine the properties of the tile"; 21:07: "Why can't different shades carry different heights?"; 21:14: "I like the edge lines"): v155, the water map, piece one: the ground drawn flat. A height no longer rises up the screen (the lift angle, 0); every tile keeps its height as a number, for walking, slowing, steepness and arrows as before; the bank shows as its bands of colour, and a dark edge line runs along each band's downhill side, heaviest at the land's rim. Today's map shape, today's rules: play is untouched.
-65cece1
+# Build (Albert, Dec 9 2026 18:58: "Build. Don't forget core values"; "I would do all my comments in 1 piece 2"): v156, the water map's second piece, the look half first. Hillshade: each tile of sloping ground is lit or shaded by its own slope, light from the upper left (the elevation maps he sent). A tree stands on a patch of forest floor (his "some trunks start on canopy's"; the trunks stay). Golden light when the sun is low, on the ground and in the sky band, so a long morning shadow has its cue (his "there is no other cue"). A slid picture's strip is painted from the picture's own camera, so strip and picture line up exactly. Drawing only: play is untouched. The map half (rounded coast, sea all round, wider rivers, the ground in kept pieces) follows as its own build.
+482cc1b
 index.html
-books/angles.js
 books/measure.js
 books/colours.js
 books/comments.js
 books/citations.js
 tools/check.py
-tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
