@@ -1,13 +1,9 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8: "wider rivers", "Rivers freeze sure by size bigger no smaller yes", from the banks inward): v161, the rivers. Twice as wide, so a trunk river is 12 to 17 m across and a 10 m boat can pass; a bed across each (deep in the middle, waded at the edges) where every river tile was a flat metre; a current over each tile from the river's size and the tile's depth; water running at 0.6 m/s or more holds no ice, so small rivers freeze over and big ones freeze from the banks and keep an open middle. Also, found while examining a test that failed on the new map and fixed in its own commit: a soldier queued behind his own men who are still moving is no longer stood down by the jam rule (N636). Play changes: every seed lays a new map (the rivers take about twice the ground), soldiers at the back of a moving group keep coming, the kept match is recorded again.
-c8925ba
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8 19:55: frame rate is critical, find the biggest offender): v162, the zoom stall. After a zoom settles the land, the woods and the fog were each painted whole in one frame (about 200 ms on the test machine). Each is now painted in four strips on a spare sheet, one strip a frame, the old picture shown stretched meanwhile, and swapped in when done; the land's ten-second repaint goes the same way. Drawing only: play is untouched. One more sheet is kept in memory. This is the list's "the ground kept as pictures per zoom step" built another way: pieces kept for every zoom step would need two zooms' pieces in memory at once, and the kept pictures already use 140 of the 192 MB the check allows.
+f74adeb
 index.html
-combat.js
 books/measure.js
 books/comments.js
-books/citations.js
-books/units.js
 tools/check.py
-tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
