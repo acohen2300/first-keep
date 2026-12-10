@@ -1,8 +1,12 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8 19:55: frame rate is critical, find the biggest offender): v162, the zoom stall. After a zoom settles the land, the woods and the fog were each painted whole in one frame (about 200 ms on the test machine). Each is now painted in four strips on a spare sheet, one strip a frame, the old picture shown stretched meanwhile, and swapped in when done; the land's ten-second repaint goes the same way. Drawing only: play is untouched. One more sheet is kept in memory. This is the list's "the ground kept as pictures per zoom step" built another way: pieces kept for every zoom step would need two zooms' pieces in memory at once, and the kept pictures already use 140 of the 192 MB the check allows.
-f74adeb
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8: maps to choose, Coast, Rivers, Plains, Random, "Freedom here"): v163, map choices. A match is laid on one of three kinds of land: Coast, the land as it was; Rivers, more and wider rivers; Plains, low relief, a few streams and hardly a lake. A Map pad on the Start sheet in Scenario's pattern: three tiles, none lit is Random, drawn by the seed. The save keeps the kind. With no kind named the land is Coast, so the kept match is the same; a match he starts from the Start sheet is Random unless he lights a tile. Islands waits for a boat that carries people.
+ee282a8
 index.html
+menu.js
 books/measure.js
 books/comments.js
+books/citations.js
+books/words.js
+books/screen.js
 tools/check.py
 tools/build.txt
 RULINGS.md
