@@ -161,8 +161,8 @@ function flee(u) { if (K.t > u.routAt + FK.stat(u.code, u.side, 'rout')) return 
   if (u.path || !due(u.rp)) return; u.rp = D.repath; const f = nearest(u, MO.flee), h = home(u.side) || u, [dx, dy] = f ? dir(u.bx - f.bx, u.by - f.by) : dir(h.bx - u.bx, h.by - u.by);
   if (FK.go(u, FK.tileAt(u.bx + dx * MO.run * T, u.by + dy * MO.run * T))) u.then = 'rout'; }
 function unjam(u, dt) { if (u.job !== 'march' || !u.path || u.target || u.drill || u.goal == null) { u.jam = u.jams = 0; u.best = null; return; } const d = u.path.length - u.at, J = D.jam; // E2670 E2713
-  if (u.best == null || d < u.best - J.gain) { u.best = d; u.jam = 0; return; } if (!u.mps || (u.jam += dt * Math.min(1, (u.mps * D.upm * J.secs) / (J.walk * T))) < J.secs) return; u.jam = 0; u.best = null; // E2759
-  if (!u.jams++) march(u, u.goal); else Object.assign(u, { path: null, goal: u.k, job: 'hold', jams: 0 }); }
+  if (u.best == null || d < u.best - J.gain) { u.best = d; u.jam = 0; if (u.ord) u.ord.gained = K.t; return; } if (!u.mps || (u.jam += dt * Math.min(1, (u.mps * D.upm * J.secs) / (J.walk * T))) < J.secs) return; u.jam = 0; u.best = null; // E2759
+  if (!u.jams++) march(u, u.goal); else if (u.ord && K.t - u.ord.gained < J.secs) u.jams = 1; /* E2899 */ else Object.assign(u, { path: null, goal: u.k, job: 'hold', jams: 0 }); }
 const struck = (u) => !!(u.hitBy && u.hitBy.kind === 'unit' && K.t - u.hitT < D.scan && alive(u.hitBy) && enemies(u, u.hitBy)); // E2703
 function brain(u, dt, look) { // E396
   if (u.job === 'rout') { if (routing(u)) { flee(u); if (isEl(u)) amok(u); } else if (!u.path) u.job = 'idle'; return true; }
