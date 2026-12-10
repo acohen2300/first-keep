@@ -1,11 +1,19 @@
-# Build (Albert, Dec 10 2026 15:29, four calls, then "Go and build"): v164. (1) The Map pad on the Start sheet moves to the top right, "where there is a space". (2) Train tiles lose the unit's picture and carry its numbers in their bottom row: health, damage a second, reach ("remove the pics move all up and put it at the bottom or between the cost and name"). (3) A sun mark by the clock ("Yes you were supposed to do the sun a while ago"). (4) Ice over a shoal of fish is walked ("Walkable like a farm"). The corners stay as built ("I'd leave as is for now"). Play changes: only (4), on ice and beside shoals.
-b8a7328
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop."; next on it, boats; his words on boats, Dec 8, N642): v165, boats, piece one: the fishing boat. A 6.5 m open boat with two crew, trained at a Dock that has open water by it; it goes on water as a walker goes on land, fishes the shoals no Dock has taken and lands the catch at a Dock; a second row of larger shoals lies out at sea for it; the computers train it too. And one fault found on the way: river and creek fords were cut to exactly the depth where wading stops, so none could be waded (N639). Play changes on every map: fords are waded, the sea holds more fish, the computers launch boats.
+9fb5674
 index.html
 menu.js
+econ.js
+combat.js
+ai.js
+books/measure.js
+books/shells.js
+books/mass.js
+books/sprites.js
+books/units.js
+books/words.js
 books/screen.js
 books/comments.js
 books/citations.js
-books/words.js
 tools/check.py
 tools/kept.json
 tools/build.txt
