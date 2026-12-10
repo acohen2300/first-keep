@@ -1,12 +1,11 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop"; Dec 8: maps to choose, Coast, Rivers, Plains, Random, "Freedom here"): v163, map choices. A match is laid on one of three kinds of land: Coast, the land as it was; Rivers, more and wider rivers; Plains, low relief, a few streams and hardly a lake. A Map pad on the Start sheet in Scenario's pattern: three tiles, none lit is Random, drawn by the seed. The save keeps the kind. With no kind named the land is Coast, so the kept match plays the same; its mark is recorded again only because a save now carries the kind and the Start sheet's choice (proved: with those fields taken out the mark is the kept one); a match he starts from the Start sheet is Random unless he lights a tile. Islands waits for a boat that carries people.
-ee282a8
+# Build (Albert, Dec 10 2026 15:29, four calls, then "Go and build"): v164. (1) The Map pad on the Start sheet moves to the top right, "where there is a space". (2) Train tiles lose the unit's picture and carry its numbers in their bottom row: health, damage a second, reach ("remove the pics move all up and put it at the bottom or between the cost and name"). (3) A sun mark by the clock ("Yes you were supposed to do the sun a while ago"). (4) Ice over a shoal of fish is walked ("Walkable like a farm"). The corners stay as built ("I'd leave as is for now"). Play changes: only (4), on ice and beside shoals.
+b8a7328
 index.html
 menu.js
-books/measure.js
+books/screen.js
 books/comments.js
 books/citations.js
 books/words.js
-books/screen.js
 tools/check.py
 tools/kept.json
 tools/build.txt
