@@ -190,7 +190,7 @@ function makeForest(roll) {
   for (let k = 0; k < N * N; k++) if (FOR[k] === 2) FOR[k] = 0;
 }
 // ── Floor 3, non-movables (E40)
-const KIND = {}; for (const c of SHELLS) { const e = SH[c]; if (e.layer === 100) KIND[e.find] = { code: c, look: e.look, yield: e.yield || null, amount: e.amount ? ref(e.amount) : 0, r: e.room ? ref(e.room) : 0, open: e.style === 'Open' }; } // E41
+const KIND = {}; for (const c of SHELLS) { const e = SH[c]; if (e.layer === 100) KIND[e.find] = { code: c, look: e.look, yield: e.yield || null, amount: e.amount ? ref(e.amount) : 0, r: e.room ? ref(e.room) : 0, open: e.style === 'Open', under: e.ticks.includes('Catch') }; } // E41
 // E42
 const PK = D.pocket, age1 = D.age.cost[PK.age], z1Need = { food: age1.food + PK.back.vils * D.cost.UV.food, wood: age1.wood + PK.back.houses * D.cost.BR1.wood }; // E711
 const pocketOf = (kind) => { const [n, each] = PK.home[kind], y = KIND[kind].yield, back = PK.back[y === 'food' ? 'bushes' : y === 'wood' ? 'trees' : ''] || null; return { n: n + back, amount: each * n * PK.rich * PK.homeRich * PK.findSize[kind] + (z1Need[y] || null) }; };
@@ -199,12 +199,12 @@ const OCC = new Uint8Array(N * N), FN = D.finds, rowOf = (t) => FN.rows[(KIND[t.
 const TREEAMT = new Map(), BLDS = { v: NaN, list: [] }, blds = () => { if (BLDS.v !== TV || BLDS.n !== things.length) { BLDS.v = TV; BLDS.n = things.length; BLDS.list = things.filter((t) => t.kind === 'bld'); } return BLDS.list; }; // E709
 const WOODS = new Set(SHELLS.filter((c) => SH[c].body === SH[KIND.tree.code].body).map((c) => SH[c].find)), REST = { v: NaN, list: [] }, rest = () => { if (REST.v !== TV || REST.n !== things.length) { REST.v = TV; REST.n = things.length; REST.list = things.filter((t) => !WOODS.has(t.kind)); } return REST.list; }; // E1007
 const flatAt = (k) => k >= 0 && H[k] >= D.land && CH[k * 4] === CH[k * 4 + 1] && CH[k * 4] === CH[k * 4 + 2] && CH[k * 4] === CH[k * 4 + 3];
-const SOLID = 2, free = (k) => flatAt(k) && !OCC[k] && !FOR[k]; // E2875
+const SOLID = 2, OPENED = 3, free = (k) => flatAt(k) && !OCC[k] && !FOR[k]; // E2875
 const clear = (bx, by, r) => { let ok = true; stamp(bx, by, r, (k) => { if (!free(k)) ok = false; }); return ok; };
 const nearest = (bx, by, r) => { let best = null; stamp(bx, by, r, (k, d) => { if (free(k) && (!best || d < best[0])) best = [d, k]; }); return best ? best[1] : -1; }; // E44
 function put(kind, k, roll, size = 1, v = Math.floor(roll() * 3), amount = KIND[kind].amount) { // E45
   const i = k % N, j = (k - i) / N, [bx, by] = toBoard((i + 0.5) * D.tile + (roll() * 2 - 1) * D.jitter, (j + 0.5) * D.tile + (roll() * 2 - 1) * D.jitter), [vx, vy] = toView(bx, by, H[k]);
-  TV++; things.push({ kind, k, bx, by, vx, vy, amount, size, v }); WALKV++; OCC[k] = +!KIND[kind].open; if (KIND[kind].r) stamp(bx, by, KIND[kind].r, (q) => { OCC[q] = 1; });
+  TV++; things.push({ kind, k, bx, by, vx, vy, amount, size, v }); WALKV++; OCC[k] = KIND[kind].under ? OPENED : +!KIND[kind].open; /* E2905 */ if (KIND[kind].r) stamp(bx, by, KIND[kind].r, (q) => { OCC[q] = 1; });
 }
 const reachOf = (n) => Math.sqrt(n / Math.PI) * D.tile + D.reachPad * D.tile;
 function cluster(kind, bx, by, n, roll, total) { // E46
@@ -1069,7 +1069,7 @@ const B = {}; for (const c of SHELLS) { const e = SH[c]; if (e.layer === 110) B[
 function build(code, i, j, col = C.blue) {
   const [, n] = B[code]; if (i < 0 || j < 0 || i + n > N || j + n > N) return null;
   const shore = SH[code].ticks.includes('Shore'), wall = SH[code].ticks.includes('Line') || SH[code].ticks.includes('Gate'), span = SH[code].ticks.includes('Span'); for (let y = j; y < j + n; y++) for (let x = i; x < i + n; x++) if (span ? OCC[y * N + x] || H[y * N + x] > -D.wade * D.place.half : wall ? OCC[y * N + x] || FOR[y * N + x] || H[y * N + x] <= -D.wade * D.place.half : shore ? OCC[y * N + x] || FOR[y * N + x] : !free(y * N + x) || H[y * N + x] !== H[j * N + i]) return null; /* E2736 */ // E1069
-  for (let y = j; y < j + n; y++) for (let x = i; x < i + n; x++) OCC[y * N + x] = B[code][2] ? 3 : SOLID; WALKV++; labKeep();
+  for (let y = j; y < j + n; y++) for (let x = i; x < i + n; x++) OCC[y * N + x] = B[code][2] ? OPENED : SOLID; WALKV++; labKeep();
   const [bx, by] = toBoard((i + n / 2) * D.tile, (j + n / 2) * D.tile), [vx, vy] = span ? toView(...toBoard(i * D.tile, j * D.tile), 0) : toView(bx, by, H[j * N + i]), t = { kind: 'bld', code, i, j, n, bx, by, vx, vy, col, side: SIDES.findIndex((q) => q.col === col), size: 1, done: 1 };
   if (has(t, 'Gate')) GATES.set(j * N + i, t.side); if (span) SPAN.set(j * N + i, t); /* E2846 */ { const at = things.findIndex((x) => x.vy > t.vy); things.splice(at < 0 ? things.length : at, 0, t); } TV++; return t; // E710
 }
@@ -1116,7 +1116,7 @@ const GATES = new Map(); // E328
 const iceChoice = (u) => u.ice || (u.side === ME ? (K.iceMem && (K.iceMem.year < 0 || K.iceMem.year === year()) ? K.iceMem.mode : null) : SIDES[u.side] && window.AI && AI.per(u.side) ? CROSS.pers[AI.per(u.side).name] || null : null), /* E2735 */ risk = (who) => (who && who.side !== ME && SIDES[who.side] && window.AI && AI.per(who.side) ? IL.risk[AI.per(who.side).name] || 0 : 0), dare = (who) => (who ? who.dare ?? risk(who) : 0), dareWay = (u, k) => { if (!K.iceOn || k == null) return null; const p = findPath(u.k, (q) => q === k, k, null, { ...u, dare: 1, ice: null }); let cm = Infinity; for (const q of p || []) if (!q.length && H[q] <= 0 && iced(q) && !bears(q, u, 'safe')) cm = Math.min(cm, thick(q)); return cm < Infinity ? cm : null; }, dares = (k, who) => { const d = dare(who), h = thick(k); return d > 0 && (ICE.load.safe + d * (ICE.load.fail - ICE.load.safe)) * soft() * h * h >= massOf(who.code); }, /* E2845 */ bears = (k, who, at) => ICE.load[at] * soft() * thick(k) ** 2 >= (who ? massOf(who.code) * (iceChoice(who) ? 1 : CROSS.ai) : W.person.kg), onIceOk = (k, who) => !CRACK.has(k) && (bears(k, who, 'safe') || (!!who && dares(k, who)) || (!!who && onIce(who) && !bears(who.k, who, 'safe') && bears(k, who, 'fail'))) && !(who && !onIce(who) && (who.shy > K.t || (iceChoice(who) && CROSS.rules[iceChoice(who)].avoid))); // E1540
 const inWoods = (k) => !!FOR[k] && OCC[k] === 1, woodsIn = (who) => !!(who && who.code && (D.woods.enter[SH[who.code].mount || SH[who.code].body] || has(who, 'Fell')) && !(who.side === ME && iceOf(who) === 'around')), woodsDeep = (k) => { let n = 0; for (const [dx, dy] of D.ways) if (FOR[k + dy * N + dx]) n++; return n / D.ways.length; }; // E863
 const crossAt = (k) => iced(k) || inWoods(k), inCross = (u) => onIce(u) || inWoods(u.k); // E874
-const walkable = (k, who) => k >= 0 && (H[k] > -D.wade / 2 || spanned(k) || (iced(k) && onIceOk(k, who))) && (OCC[k] === 0 || OCC[k] === 3 || (inWoods(k) && woodsIn(who)) || (GATES.has(k) && !fire('shut', GATES.get(k), who))) && !(flooded(k) && !(who && stat('', who.side, 'flood')));
+const walkable = (k, who) => k >= 0 && (H[k] > -D.wade / 2 || spanned(k) || (iced(k) && onIceOk(k, who))) && (OCC[k] === 0 || OCC[k] === OPENED || (inWoods(k) && woodsIn(who)) || (GATES.has(k) && !fire('shut', GATES.get(k), who))) && !(flooded(k) && !(who && stat('', who.side, 'flood')));
 const stepOk = (h, b, who) => walkable(b, who) && Math.abs(h - hAt(b)) <= REPOSE; // E2080
 const [ME] = D.players, PACE = D.pace, PAN = D.pace.pandolf, NEED = G.step, SLIP = G.slip; // E88
 function footing(u, to = u.k) { // E360
@@ -1156,7 +1156,7 @@ function reach(side) { const h = things.find((t) => t.side === side && has(t, 'S
   for (const k of Q) around(k, (q) => { if (!seen[q]) { seen[q] = true; Q.push(q); } }, who);
   const set = { has: (k) => !!seen[k] }; REACH.set(side, { key, set, seen, who, v: WALKV, t: K.t }); return set; }
 function opened(k) { labOpen(k); for (const r of REACH.values()) { const { seen, who } = r; if (seen[k] || !walkable(k, who)) continue; let joined = false; around(k, (q) => { joined = joined || !!seen[q]; }, who); if (!joined) continue; const Q = [k]; seen[k] = true; for (const p of Q) around(p, (q) => { if (!seen[q]) { seen[q] = true; Q.push(q); } }, who); } } // E978
-const LAB = new Int32Array(N * N), LABQ = new Int32Array(N * N), LDX = D.ways.map(([x]) => x), LDY = D.ways.map(([, y]) => y); let LABV = -1, LABI = null; const mayWalk = (k, top, a2) => (H[k] > -D.wade / 2 || spanned(k) || (H[k] <= 0 && DEP[k] >= D.edge && ICE.load.fail * a2 * Math.max(0, top - onsetOf(k)) >= W.person.kg)) && (OCC[k] === 0 || OCC[k] === 3 || inWoods(k) || GATES.has(k)), ICEA = () => Math.max(ICE.alpha.bare, ICE.alpha.snow) ** 2; // E2580
+const LAB = new Int32Array(N * N), LABQ = new Int32Array(N * N), LDX = D.ways.map(([x]) => x), LDY = D.ways.map(([, y]) => y); let LABV = -1, LABI = null; const mayWalk = (k, top, a2) => (H[k] > -D.wade / 2 || spanned(k) || (H[k] <= 0 && DEP[k] >= D.edge && ICE.load.fail * a2 * Math.max(0, top - onsetOf(k)) >= W.person.kg)) && (OCC[k] === 0 || OCC[k] === OPENED || inWoods(k) || GATES.has(k)), ICEA = () => Math.max(ICE.alpha.bare, ICE.alpha.snow) ** 2; // E2580
 function regions() { const s = Math.floor(fddDays() / ICE.key); if (LABV === WALKV && LABI === s) return LAB; LABV = WALKV; LABI = s; // E2581
   const top = (s + 1) * ICE.key, a2 = ICEA(); let id = 0;
   for (let k = 0; k < N * N; k++) LAB[k] = mayWalk(k, top, a2) ? -1 : 0;
