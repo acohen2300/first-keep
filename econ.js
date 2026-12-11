@@ -330,7 +330,7 @@ function fright(u, h) { if (!h) return; if (u.fought && u.job === 'fight') retur
   else if (!u.scared && was && u.den) { u.den = null; resume(u); } }
 const danger = (u) => units().some((v) => foeOf(u.side, v) && dist(u, v) < FL.flee * FL.wide * T0); // E820
 function garrison(S, b) { const AW = fromBook('words').alarm, B = [b, ...things().filter((t) => t.kind === 'bld' && t !== b && t.side === b.side && up(t) && alive(t) && hold(t) > inN(t)).sort((p, q) => dist(p, b) - dist(q, b))]; let n = 0, on = 0, i = 0, room = hold(b) - inN(b); // E1039 E2926
-  for (const u of S) { while (room <= 0 && ++i < B.length) room = hold(B[i]) - inN(B[i]); const t = B[i]; if (!t) { Object.assign(u, { job: 'walk', then: 'idle', target: null }); FK.goBy(u, b); continue; } Object.assign(u, { den: t, ord: null, target: null }); enter(u); room--; n++; if (i) on++; }
+  for (const u of S) { while (room <= 0 && ++i < B.length) room = hold(B[i]) - inN(B[i]); const t = B[i]; if (!t) { Object.assign(u, { job: 'walk', then: 'idle', target: null }); FK.goBy(u, b); continue; } if (u.esc) Object.assign(u, { esc: null, home: null }); Object.assign(u, { den: t, ord: null, target: null }); enter(u); room--; n++; if (i) on++; }
   if (S.length && S[0].side === ME) { if (S.length > n) tell(AW.full.replace('{n}', S.length - n)); else if (on) tell(AW.next.replace('{n}', on)); } return n; }
 const runsAt = (u, b, f) => { const ex = b.bx - u.bx, ey = b.by - u.by, s = Math.max(0, Math.min(1, ((f.bx - u.bx) * ex + (f.by - u.by) * ey) / (ex * ex + ey * ey || 1))), d = Math.hypot(u.bx + s * ex - f.bx, u.by + s * ey - f.by); return d < DG.near * T0 && d < dist(u, f); }; // E1500
 // E2503
