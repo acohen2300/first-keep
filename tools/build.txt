@@ -1,10 +1,13 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop."; research, his words of Dec 8, N645: a sentence for each research, "Looks pretty good"; the researches that do nothing assigned to new things (bridges, ice crossing, boat speed, fishing) or to why they exist): v168, research. Each research has one sentence saying what it does, its numbers written from the research book; it is said when the research is bought, when its tile refuses, and in Help; no row of the bottom bar moves. The four researches that did nothing get a use, and Sails speed the boats. Play changes: Battalions, Pioneer corps, Plumbing, Remounts (Mongol) and Sails now do what their sentences say; nothing else.
-39a47b6
+# Build (Albert, Dec 10 2026, N651: "villagers can fish anywhere and the whole water has fish", "I was never into certain spots", "fishing shouldn't run out", "There has to be real world math for fishing vs farming production rates by a single person / vessel", "Fish can be drawn out of the water that's fun", "Build build keep going"): v169, fishing by real math. No fish spots are laid: fish are in all water and never run out. A tap on water sends villagers to fish from the nearest shore; a fishing boat fishes wherever it is sent. The Dock has no worker and no fish of its own: it builds boats and takes fish in. What a shore fisher and a boat land is worked out from sources (D484) against a farm hand; the more that fish one water the less each lands (Schaefer's curve as fitted on Guam), and Nets lift a fished-down water. Play changes: a shore fisher lands 0.066 food a second (a Dock's villager landed 0.8), a boat 0.44 (was 2.4); berries and hunting are unchanged.
+971ddc7
+index.html
 menu.js
-combat.js
-books/tech.js
-books/words.js
+econ.js
 books/measure.js
+books/shells.js
+books/words.js
+books/units.js
+books/screen.js
 books/comments.js
 books/citations.js
 tools/check.py
