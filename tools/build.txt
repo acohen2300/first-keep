@@ -1,10 +1,10 @@
-# Build (Albert, Dec 8 2026, N661: "All negatives have a positive solution that's historically and realistically accurate ... All negatives and positives (solutions) should be visible"; ice remedies "tactile and visible"; settled as flooding, plank mats and sounding; his list of Dec 9 23:31): v172, the ice worked, the first two of the three. Villagers picked and frozen water tapped: they bore the ice along the line to the tap, each hole's reading drawn on the ice, then flood a strip either side of it a lift at a time. A lift is ice once the frost has frozen it through, and then counts in what the ice bears. Sources opened Dec 11: the Swedish march across the Belts in 1658 (drill samples of the ice), two US Army engineer articles on ice bridges (a 2-inch lift a day; test holes), Alberta's guide to working on ice (flood ice frozen through bears as lake ice). Plank mats are the next build.
-e0bd6a2
+# Build (Albert, N662: Nov 23 2026, everything has a sound and each must make sense; his list of Dec 9 23:31, "sound"; Dec 11 05:58 "Start and proceed"): v173, sound. The eight sounds written for the first game and never played are each put on what the book said they were waiting for: the rumble on a stampede starting and a sinkhole, hooves on the herd trampling, the jingle on the circus, the roar on wolves at a flock, the rising call on zeal, the bell on tribute, the hand gun on an arquebusier firing and the blast on a bombard. No sound was written or changed. Not in this build: the sound going dead on his phone (needs him to catch what comes just before); sounds for the warnings that have none (hunger, famine, a rout, spoiled food), which would have to be written by ear.
+9b40fe6
 index.html
 econ.js
-menu.js
-books/words.js
-books/measure.js
+combat.js
+sound.js
+books/sound.js
 books/comments.js
 books/citations.js
 tools/check.py
