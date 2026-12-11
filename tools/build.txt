@@ -1,12 +1,13 @@
-# Build (Albert, Dec 8 2026, N664: "the computers use everything, each ability in the same build as the player's visible cue"; his list of Dec 9 23:31; Dec 11 05:58 "Start and proceed"): v175, the computers' side of what he was given in v170 to v174. A computer answers a raid on one of its buildings by posting guards on it (the Defend ring's own rule), mans its towers and Town Center with its archers when outmatched at home (the mass garrison's own rule), and takes and uses vassals (the rule his Yield tile asks; it levies and demands; never him, and never an ally). Not in this build: the computers working the ice (measured: it would not open a crossing for them; RULINGS), and a computer asking him to yield (his to rule).
-589be6a
-ai.js
-econ.js
+# Build (Albert, Dec 8 2026, N668, in Claude's words in RULINGS: trees whiten by a real snow formula; his list of Dec 9 23:31; Dec 11 05:58 "Start and proceed"): v176, snow on the trees by a formula. The weather keeps a load of snow on the woods: it fills as snow falls by Hedstrom and Pomeroy's rule and sheds in wind and in mild air by Roesch's. The trees take three looks, each whiter, by how full they are. Trees and ground are no longer white and dark together. Drawing only: nothing in play reads the load. With it, a document and no code: the named list of the functions nobody has sorted (docs/log/Functions-2026-12-11.md), the last thing on his list that does not wait on him.
+04f876d
+index.html
 books/measure.js
-books/comments.js
+books/units.js
 books/citations.js
+books/comments.js
 tools/check.py
 tools/kept.json
 tools/build.txt
+docs/log/Functions-2026-12-11.md
 RULINGS.md
 LIST.md
