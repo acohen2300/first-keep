@@ -1,11 +1,12 @@
-# Build (Albert, N656: Nov 21 "tap Defend, then the unit or building; the defended one shows it is defended"; Nov 26, the ring with its count of guards, yellow, any number of guards on any number of things; Dec 8 "a very cool and useful idea. You should work to make it work"; his list of Dec 9 23:31): v171, the Defend ring. With nothing of his under attack, Defend lights and the next tap on one of his finished buildings or units posts the picked soldiers as its guards. A ring and the number of guards are drawn on it. Guards keep to it, meet whoever comes at it and go back; any order releases a guard. When something of his is being struck, Defend goes right to the attack as before (Nov 11). No row and no box is added.
-257f869
-combat.js
+# Build (Albert, Dec 8 2026, N661: "All negatives have a positive solution that's historically and realistically accurate ... All negatives and positives (solutions) should be visible"; ice remedies "tactile and visible"; settled as flooding, plank mats and sounding; his list of Dec 9 23:31): v172, the ice worked, the first two of the three. Villagers picked and frozen water tapped: they bore the ice along the line to the tap, each hole's reading drawn on the ice, then flood a strip either side of it a lift at a time. A lift is ice once the frost has frozen it through, and then counts in what the ice bears. Sources opened Dec 11: the Swedish march across the Belts in 1658 (drill samples of the ice), two US Army engineer articles on ice bridges (a 2-inch lift a day; test holes), Alberta's guide to working on ice (flood ice frozen through bears as lake ice). Plank mats are the next build.
+e0bd6a2
+index.html
 econ.js
 menu.js
 books/words.js
 books/measure.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
