@@ -1,17 +1,10 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop."; boats, his words of Dec 8, N642: a transport; N637: an Islands map "once a boat carries people", "Freedom here"): v167, boats, piece three: the ferry and the Islands land. The ferry is Skuldelev 6, 11.2 m, trained at a Dock; people board it by a tap, it carries two tons of them, and sent at a shore it sets them down. A computer whose wave has no way by land crosses by ferry. Islands is a fourth kind of land on the Map pad: two straits through the middle, a home on each island. Play changes: on Islands everything; elsewhere a computer walled off or cut off by water now comes by sea.
-ca8b87f
-index.html
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop."; research, his words of Dec 8, N645: a sentence for each research, "Looks pretty good"; the researches that do nothing assigned to new things (bridges, ice crossing, boat speed, fishing) or to why they exist): v168, research. Each research has one sentence saying what it does, its numbers written from the research book; it is said when the research is bought, when its tile refuses, and in Help; no row of the bottom bar moves. The four researches that did nothing get a use, and Sails speed the boats. Play changes: Battalions, Pioneer corps, Plumbing, Remounts (Mongol) and Sails now do what their sentences say; nothing else.
+39a47b6
 menu.js
-econ.js
 combat.js
-ai.js
-books/measure.js
-books/shells.js
-books/mass.js
-books/sprites.js
-books/units.js
+books/tech.js
 books/words.js
-books/screen.js
+books/measure.js
 books/comments.js
 books/citations.js
 tools/check.py
