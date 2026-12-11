@@ -124,5 +124,10 @@ BOOK("units", {
  "UN122": {"word": "Pa", "name": "pascals: a stress, newtons on a square metre"},
  "UN123": {"word": "m/s", "name": "metres per second, real: the speed of a current"},
  "UN124": {"word": "cm", "name": "centimetres, real: a thickness of ice"},
- "UN125": {"word": "kg", "name": "kilograms, real: a weight carried"}
+ "UN125": {"word": "kg", "one": "kg", "name": "kilograms, real: a weight carried, a catch"},
+ "UN126": {"word": "bushels", "one": "bushel", "name": "bushels of wheat, real: 60 lb"},
+ "UN127": {"word": "kcal", "name": "kilocalories, real: food energy"},
+ "UN128": {"word": "acres", "one": "acre", "name": "acres, real: land sown"},
+ "UN129": {"word": "hectares", "one": "hectare", "name": "hectares, real: land or water"},
+ "UN130": {"word": "man-hours", "one": "man-hour", "name": "hours of one person's work, real"}
 });

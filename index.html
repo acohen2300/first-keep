@@ -237,7 +237,6 @@ function makeThings(roll) {
   openWays(fixed);
   makeTrees(roll);
   for (const t of things) if (t.kind in D.Z3.finds && !fixed.has(t.k)) t.amount = Math.round(t.amount * (LD.amt[KIND[t.kind].yield] ?? 1)); // E654
-  makeFish(roll, fr);
   things.sort((a, b) => a.vy - b.vy); // E50
 }
 function makeRoads(roll, at) {
@@ -258,17 +257,6 @@ function makeTrees(roll) {
   // E49
   const [lo, span] = D.forest.size, own = KIND.tree.amount; for (let k = 0; k < N * N; k++) if (FOR[k]) { const sc = lo + roll() * span, v = treeKindAt(k, roll), given = TREEAMT.get(k); put('tree', k, roll, sc, v, given ?? own * sc ** D.forest.solid); if (given) things.at(-1).wide = D.forest.broad; } TREEAMT.clear(); TV++; // E1097
   for (const t of things) if (t.kind === 'tree') deepen(t); // E51
-}
-function makeFish(roll, fr) {
-  for (const L of lakes) for (let m = Math.round(L.r / D.fish.per), n = m; m--; ) { const a = (m / n) * A.round * RAD, [cx, cy] = [Math.cos(a), Math.sin(a)]; let d = D.fish.inset; // E344
-    while (d < L.r + D.beach && !stratum(H[tileAt(L.x + cx * d, L.y + cy * d)])) d += D.fish.inset; const k = tileAt(L.x + cx * (d - D.fish.inset), L.y + cy * (d - D.fish.inset)); if (!OCC[k] && !stratum(H[k])) { put('fish', k, roll); things.at(-1).amount = things.at(-1).max = Math.round((D.fish.amt * L.r) / D.fish.r0); } }
-  for (const R of RIV) { const gap = A.round * RAD * D.fish.per, amt = Math.round((FOUR * R.w * D.fish.amt) / D.fish.r0); let run = 0, side = 1; // E1067
-    for (let n = 1; n < R.pts.length; n++) { const [x0, y0] = R.pts[n - 1], [x, y] = R.pts[n], seg = Math.hypot(x - x0, y - y0); run += seg; if (run < gap || !seg) continue; run = 0; side = -side; const cx = (-(y - y0) / seg) * side, cy = ((x - x0) / seg) * side; let d = 0;
-      while (d < R.w + D.bank && !stratum(H[tileAt(x + cx * d, y + cy * d)])) d += D.fish.inset; const k = tileAt(x + cx * (d - D.fish.inset), y + cy * (d - D.fish.inset)); if (d && !OCC[k] && !stratum(H[k])) { put('fish', k, fr); things.at(-1).amount = things.at(-1).max = amt; } } }
-  const laid = (q) => { put('fish', q, fr); const t = things.at(-1); for (let i = 0, at; (at = spotAt(t, i)); i++) { const z = tileAt(...at); if (H[z] > -D.wade / 2 && !OCC[z]) return t; } OCC[q] = 0; things.pop(); return null; }; // E1083
-  { const gap = A.round * RAD * D.fish.per * D.fish.sea, at = [(p, d) => [B0 + d, B0 + p], (p, d) => [B1 - d, B0 + p], (p, d) => [B0 + p, B0 + d], (p, d) => [B0 + p, B1 - d]]; // E1077
-    for (let side = 0; side < at.length; side++) for (let p = D.beach; p <= D.board - D.beach; p += gap) { const [wd] = coast(side, p); let d = wd + D.beach; while (d > wd - D.beach && stratum(H[tileAt(...at[side](p, d))])) d -= D.fish.inset; let t = null; for (const o of [D.fish.inset, 0]) { const q = tileAt(...at[side](p, d - o)); if (!t && !OCC[q] && !stratum(H[q])) t = laid(q); } if (t) t.amount = t.max = D.fish.amt; }
-    const DS = D.fish.deep; for (let side = 0; side < at.length; side++) for (let p = D.beach + gap * DS.from; p <= D.board - D.beach; p += gap * DS.every) { const [wd] = coast(side, p), q = tileAt(...at[side](p, wd - DS.off)); if (q < 0 || OCC[q] || H[q] > -DS.least * D.upm) continue; put('fish', q, fr, DS.size); Object.assign(things.at(-1), { amount: D.fish.amt * DS.times, max: D.fish.amt * DS.times, far: true }); } } // E2910
 }
 function openWays(fixed) { // E652
   const cost = new Float64Array(N * N), back = new Int32Array(N * N), step = [1, -1, N, -N], quarter = (t) => { const d = CORNERS.map(([x, y]) => Math.hypot(t.bx - x, t.by - y)); return d.indexOf(Math.min(...d)); };
@@ -1833,6 +1821,8 @@ on('back', (g, t, x, y, s) => { if (!has(t, 'Span')) return; const A = SPRITE.br
   g.save(); g.globalAlpha = t.done >= 1 ? 1 : A.site; if ((t.i + t.j) % BRG.bay === 0) { g.strokeStyle = C.pole; g.lineWidth = A.post * s; for (const [px, py] of Q) { g.beginPath(); g.moveTo(px, py); g.lineTo(px, py + A.pile * s); g.stroke(); } }
   g.fillStyle = C.deck; g.strokeStyle = C.shade; g.lineWidth = A.line * s; g.beginPath(); Q.forEach(([px, py], n) => (n ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); g.fill(); g.stroke();
   for (let n = 1; n < A.planks; n++) { g.beginPath(); g.moveTo(...mid(qa, qb, n / A.planks)); g.lineTo(...mid(qd, qc, n / A.planks)); g.stroke(); } g.restore(); });
+// E2922
+const LEAP = D.fish.leap, leap = (t, x, y, s) => { if (!(K.t - t.leapT < LEAP.every)) return; const T = LEAP.every / Math.max(t.rich || 1, LEAP.secs / LEAP.every), p = ((wallT() + (t.k % LEAP.every)) % T) / LEAP.secs; if (p >= 1) return; const a = Math.PI * p; ctx.save(); ctx.translate(x + (p - D.place.half) * LEAP.long * s, y - Math.sin(a) * LEAP.high * s); ctx.rotate(Math.atan2(-Math.cos(a) * Math.PI * LEAP.high, LEAP.long)); ctx.fillStyle = DOT.fish; ctx.beginPath(); ctx.ellipse(0, 0, LEAP.size * s, LEAP.size * LEAP.thin * s, 0, 0, Math.PI + Math.PI); ctx.fill(); ctx.restore(); };
 function drawThings() {
   const s = cam.z, dots = s * D.tile < D.lod, m = 70 * s, us = units.slice().sort((a, b) => a.vy - b.vy), PK = new Set(pick); let n = 0;
   const unit = (u, low) => { if (!low && UNDER.has(u)) return; /* E2878 */ if (!show.U || u.inside || (u.side !== 0 && (!inSight(u) || u.veil))) return; const [x, y] = toScreen(...vAt(u)); if (x < -m || x > cw + m || y < -m || y > ch + m) return;
@@ -1848,7 +1838,7 @@ function drawThings() {
     if (t.kind === 'bld') { if (!show.B || fire('hide', t)) continue; if (has(t, 'Trap')) { if (!dots) trapArt(x, y, s, t); continue; } fire('back', ctx, t, x, y, s); drawBld(t, x, y, s, dots); if (!dots && t.done >= 1) hides(bldSprite(t.code, t.col, s, ...levelOf(t), true, SIDES[t.side] && SIDES[t.side].civ), x, y, s); }
     else if (!show.T) continue;
     else if (GIFT[KIND[t.kind].look]) { if (!dots) GIFT[KIND[t.kind].look](x, y, s * artOf(t.kind), t, s); }
-    else if (dots) rect(x - 1, y - 1, 2, 2, DOT[t.kind]); else { const z = s * artOf(t.kind) * t.size * (LEFT + GROW * Math.min(1, t.amount / (t.full ?? KIND[t.kind].amount))); const sp = nodeSprite(t.kind, t.v, z, t.wide); blit(sp, x, y, z); hides(sp, x, y, z); if (K.burn.has(t)) blaze(x, y, s, 1, t.size); } // E305
+    else if (dots) rect(x - 1, y - 1, 2, 2, DOT[t.kind]); else { const z = s * artOf(t.kind) * t.size * (LEFT + GROW * Math.min(1, t.amount / (t.full ?? KIND[t.kind].amount))); const sp = nodeSprite(t.kind, t.v, z, t.wide); blit(sp, x, y, z); hides(sp, x, y, z); if (t.cast) leap(t, x, y, s); if (K.burn.has(t)) blaze(x, y, s, 1, t.size); } // E305
   }
   while (n < us.length) unit(us[n++]);
 }
