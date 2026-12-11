@@ -1278,7 +1278,7 @@ function impact(a, t) { // E112
   const v = (ms * vs) / (ms + massOf(t.code)), dx = t.bx - a.bx, dy = t.by - a.by, dd = Math.hypot(dx, dy) || 1;
   t.slide = { vx: (dx / dd) * v, vy: (dy / dd) * v };
   if (v >= D.jolt.from && inSight(t)) jolt = { t: D.jolt.s, px: Math.min(D.jolt.max, v * D.jolt.px) };
-  fire('event', v >= D.jolt.from ? 'impact' : stat(a.code, a.side, 'rng') > D.flanking.melee ? 'hitRanged' : 'hit', t); return v; // E727
+  fire('event', v >= D.jolt.from ? 'impact' : stat(a.code, a.side, 'rng') > D.flanking.melee ? 'hitRanged' : 'hit', t, a); return v; // E727 E2930
 }
 function slide(u, dt) { // E113
   const sp = Math.hypot(u.slide.vx, u.slide.vy), dec = groundAt(u.k).mu * D.g * dt;
@@ -1477,7 +1477,7 @@ function crack(b) { if (!scarX) return; const [r, a0, a1, l0, l1, jit, bend, seg
 function events(roll = rng) { const V = K.ev; if (V.next == null) V.next = K.t + wait(roll, EV.mean, EV.min); // E573
   if (V.cur) { V.cur.s = -~V.cur.s; const f = EVS[V.cur.kind]; if (f.tick) f.tick(V.cur); if (K.t >= V.cur.until) { if (f.end) f.end(V.cur); V.cur = null; V.next = K.t + wait(roll, EV.mean, EV.min); } }
   else if (!V.warned && K.t >= V.next - EV.warn) { V.warned = pickEv(roll); const [warn] = WL.events[V.warned]; fire('say', warn); }
-  else if (V.warned && K.t >= V.next) { const k = V.warned; V.warned = null; if (!canEv(k)) V.next = K.t + EV.retry; else { const e = (V.cur = { kind: k, t0: K.t, until: K.t + (ER[k].secs || FLD.secs) }); V.last = k; if (EVS[k].start) EVS[k].start(e); if (!EVS[k].says) fire('say', WL.events[k][1].replace('{n}', J.joins[ER.wagon.code]), WL.why[k]); } }
+  else if (V.warned && K.t >= V.next) { const k = V.warned; V.warned = null; if (!canEv(k)) V.next = K.t + EV.retry; else { const e = (V.cur = { kind: k, t0: K.t, until: K.t + (ER[k].secs || FLD.secs) }); V.last = k; if (EVS[k].start) EVS[k].start(e); fire('event', 'ev.' + k, (e.units && e.units[0]) || null); /* E2930 */ if (!EVS[k].says) fire('say', WL.events[k][1].replace('{n}', J.joins[ER.wagon.code]), WL.why[k]); } }
   horde(roll); arrivals(); for (const u of units.filter((u) => u.herd && !u.path)) if (u.k === u.to || !leg(u)) vanish(u); }
 function horde(roll) { const H = HZD.horde, W = WL.horde; if (!hz('horde') || K.horde === false) return; // E574
   if (!K.horde) { K.horde = { at: wait(roll, H.mean, H.min), said: null }; return; } const left = K.horde.at - K.t;
@@ -1488,7 +1488,7 @@ function horde(roll) { const H = HZD.horde, W = WL.horde; if (!hz('horde') || K.
   fire('say', W.at(-1)); K.horde = false; }
 function arrivals() { if (K.t < K.wayT) return; K.wayT = K.t + J.every; const e = J.edge * D.tile, E = [[MID, B0 + e], [B1 - e, MID], [MID, B1 - e], [B0 + e, MID]], a = E[K.wayI++ % E.length]; // E575
   if (walker(J.code, a, far(a))) fire('say', WL.wayfarer.come); }
-function trample() { const R = ER.stampede, r = R.r * D.tile; for (const b of K.ev.cur.units) if (!b.gone) { unitsNear(b, r, (v) => { if (v.herd || !(v.hp > 0) || v.inside || dist(v, b) >= r) return; harm(v, R.trample, 'stampede'); v.hurtT = K.t; shove(v, (v.bx - b.bx) * R.shove, (v.by - b.by) * R.shove); if (v.hp <= 0) WAR.die(v, null, 'stampede'); }); // E577
+function trample() { const R = ER.stampede, r = R.r * D.tile, lead = K.ev.cur.units.find((b) => !b.gone); if (lead) fire('event', 'trample', lead); /* E2930 */ for (const b of K.ev.cur.units) if (!b.gone) { unitsNear(b, r, (v) => { if (v.herd || !(v.hp > 0) || v.inside || dist(v, b) >= r) return; harm(v, R.trample, 'stampede'); v.hurtT = K.t; shove(v, (v.bx - b.bx) * R.shove, (v.by - b.by) * R.shove); if (v.hp <= 0) WAR.die(v, null, 'stampede'); }); // E577
   bldsNear(b.bx, b.by, R.field * D.tile, (t) => has(t, 'Soil') && t.done >= 1 && dist(t, b) < R.field * D.tile && !!(t.fert = Math.max(stat(t.code, t.side, 'soil'), t.fert - R.fert))); } }
 // E558
 const RP = D.ripples, RR = D.rings, BD = D.band, SKYC = C.sky, CL = BD.clouds, WASH = [], wash = (col, a) => { if (a >= BD.least) WASH.push([rgb(col), Math.min(1, a)]); }, flushWash = () => { if (!WASH.length) return; let a = 0, c = [0, 0, 0]; for (const [col, ai] of WASH) { c = c.map((v, i) => col[i] * ai + v * (1 - ai)); a = ai + a * (1 - ai); } ctx.fillStyle = css(c.map((v) => v / a), a); ctx.fillRect(0, 0, cw, ch); WASH.length = 0; }, RGBS = new Map(), rgb = (h) => RGBS.get(h) || RGBS.set(h, h.match(/\w\w/g).map((x) => parseInt(x, 16))).get(h), mixC = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f), css = (c, a) => `rgba(${c.map(Math.round)},${a})`;

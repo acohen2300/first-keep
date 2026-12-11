@@ -221,7 +221,7 @@ function speedFor(d, h) { let lo = 0, hi = D.g; while (fly(hi, h).land < d) hi *
 const hillReach = (rng, h, dh) => { const key = [rng, h, Math.round(dh)].join(); if (!reachs.has(key)) reachs.set(key, fly(speedFor(rng * mpt, 0), h + Math.max(0, Math.round(dh))).land / mpt); return reachs.get(key); }; // E983
 const tileOf = (a) => a.k ?? FK.tileAt(a.bx, a.by), dropTo = (a, b) => (FK.H[tileOf(a)] - (b ? FK.H[tileOf(b)] : 0)) / D.upm, reachOf = (t, u = null) => { const w = D.tower[t.code]; return hillReach(w.bow, w.h * mpt, u ? dropTo(t, u) : Math.max(0, dropTo(t))) + FK.stat(t.code, t.side, 'rng'); };
 const canStrike = (u, t, s) => edgeDist(u, t) <= (ranged(u) ? hillReach(s.rng, 0, dropTo(u, t)) : s.rng) + D.near.slack; // E2789
-function shot(a, t, h) { const k = FK.SH[a.code].shot; if (k) tracers.push({ k, lv: +(FK.stat(a.code, a.side, 'fire') >= 1), x: a.bx, y: a.by, u: dir(t.bx - a.bx, t.by - a.by), P: fly(speedFor(gap(a, t) * mpt, h), h), t0: K.t }); }
+function shot(a, t, h) { const k = FK.SH[a.code].shot; if (k) FK.fire('event', 'loose', a); /* E2930 */ if (k) tracers.push({ k, lv: +(FK.stat(a.code, a.side, 'fire') >= 1), x: a.bx, y: a.by, u: dir(t.bx - a.bx, t.by - a.by), P: fly(speedFor(gap(a, t) * mpt, h), h), t0: K.t }); }
 // E409
 const say = (w, o = {}) => FK.fire('say', w.replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '')), mid = (k) => { const [bx, by] = FK.tileMid(k); return { bx, by }; }, kOf = (p) => FK.tileAt(p.bx, p.by), far = FK.dist;
 const centreOf = (S) => ({ bx: sum(S, (u) => u.bx) / S.length, by: sum(S, (u) => u.by) / S.length }), tl = (a, b) => Math.hypot((a % N) - (b % N), Math.floor(a / N) - Math.floor(b / N));
