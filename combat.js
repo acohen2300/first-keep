@@ -30,7 +30,7 @@ const mine = (u) => u.side === ME && u.bn != null, temperOf = (u) => (u.wall ? A
 const SP = D.specialty, toDeath = (u) => u.heart === 'death', grit = (u) => (u.stand || toDeath(u) ? 0 : u.heart === 'focused' ? 1 / D.courage.focused : 1); // E2662
 const formOf = (u) => { const f = u.form && u.form !== 'line' && (u.form === 'loose' || knows(u.side, 'formations')) ? u.form : null; return f === 'specialty' ? SP.of[clsOf(u.code)] || 'line' : f || (mine(u) && knows(ME, 'formations') ? SHAPES[SQ.form[u.bn]] : 'line'); }; // E2663
 const onMarch = (u) => u.job === 'march', broken = (u) => u.job === 'rout' && u.routAt != null, /* E2792 */ marching = (u) => onMarch(u) && !u.target && !!u.path;
-const shapeOf = (u) => FM[u.wall ? DI.wall.shape : drillOn(u) ? u.drill.shape : marching(u) && u.form !== 'loose' && knows(u.side, 'formations') ? 'column' : formOf(u)];
+const shapeOf = (u) => FM[u.wall ? DI.wall.shape : drillOn(u) ? u.drill.shape : marching(u) && u.form !== 'loose' && knows(u.side, 'command') /* E2921 */ ? 'column' : formOf(u)];
 const kiteOf = (u) => !!stat(u).kite || (knows(u.side, 'engage') && (stat(u).tags || []).includes('ranged') && temperOf(u) !== AR.temper.press);
 const dialOf = (key, a) => { const [v, ...more] = a == null ? new Set(SQ[key]) : [SQ[key][a]]; return more.length ? null : v; };
 const cycle = (key, a) => { const nx = ((dialOf(key, a) ?? -1) + 1) % DIAL[key].length; if (a == null) SQ[key] = SQ[key].map(() => nx); else SQ[key][a] = nx; };
