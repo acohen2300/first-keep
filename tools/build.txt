@@ -1,5 +1,5 @@
-# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop."; boats, his words of Dec 8, N642: "a 10 m oared war boat with archers", "War boat 10m ok", "like an archer shaped like a boat"): v166, boats, piece two: the war boat. The large Gokstad boat, 9.77 m, with four archers aboard, trained at a Dock from the second age; it shoots as four archers at whatever comes within its reach, goes where it is sent and holds there, and is sent at a foe by a tap. Each boat now has its own draft: a ford floats the fishing boat and stops the war boat. On land a man with no bow no longer goes for a boat. The computers keep war boats while a foe has a boat or a Dock. Play changes: the computers build and send them; soldiers' choice of foe near boats.
-25cf627
+# Build (Albert, Dec 9 2026 23:31: "Build the list in order. Keep going. Dont stop."; boats, his words of Dec 8, N642: a transport; N637: an Islands map "once a boat carries people", "Freedom here"): v167, boats, piece three: the ferry and the Islands land. The ferry is Skuldelev 6, 11.2 m, trained at a Dock; people board it by a tap, it carries two tons of them, and sent at a shore it sets them down. A computer whose wave has no way by land crosses by ferry. Islands is a fourth kind of land on the Map pad: two straits through the middle, a home on each island. Play changes: on Islands everything; elsewhere a computer walled off or cut off by water now comes by sea.
+ca8b87f
 index.html
 menu.js
 econ.js
@@ -9,6 +9,7 @@ books/measure.js
 books/shells.js
 books/mass.js
 books/sprites.js
+books/units.js
 books/words.js
 books/screen.js
 books/comments.js
