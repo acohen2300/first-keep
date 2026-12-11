@@ -1,10 +1,11 @@
-# Build (Albert, Dec 8 2026 evening, N656, and his list of Dec 9 23:31: "control (dismiss, mass garrison, pick by kind; Defend ring, hit back)"): v170, control, the two pieces that need no call of his. Mass garrison: soldiers picked and a building that holds people tapped, they go in up to its room and the rest go on to the next nearest with room ("all go in up to its room, the rest to the next nearest"). Pick by kind: a type's box on the War card steps through all, each kind alone, none ("leave the trebs but move the seige towers"); minus and plus keep to the kind; a label too long for its box is drawn to fit. No row and no box is added (his Dec 10 22:14: "I don't want rows to move ever"). Not in this build, each waiting on him or on its own build: Dismiss for a soldier (no free box), the Defend ring, hit back.
-cfd0c93
-menu.js
+# Build (Albert, N656: Nov 21 "tap Defend, then the unit or building; the defended one shows it is defended"; Nov 26, the ring with its count of guards, yellow, any number of guards on any number of things; Dec 8 "a very cool and useful idea. You should work to make it work"; his list of Dec 9 23:31): v171, the Defend ring. With nothing of his under attack, Defend lights and the next tap on one of his finished buildings or units posts the picked soldiers as its guards. A ring and the number of guards are drawn on it. Guards keep to it, meet whoever comes at it and go back; any order releases a guard. When something of his is being struck, Defend goes right to the attack as before (Nov 11). No row and no box is added.
+257f869
+combat.js
 econ.js
+menu.js
 books/words.js
+books/measure.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
