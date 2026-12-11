@@ -1701,23 +1701,23 @@ async def v172_ice():
     async with run.game(SEED, setup=('Normal',)) as pg:
         J = await start140(pg); await J(V143); await J("(T3.hold(-5), 1)")
         out['sent'] = await J(SET, 8); await run.step(pg, 14)
-        out['bored'] = await J("(() => { const F = Q9.find().flood, R = F.line.map((q) => fk.SOUND.get(q)); return [F.bored, R.filter(Boolean).length, R.filter((r) => r && r[1]).length, R.every((r) => r && r[0] >= 7 && r[0] <= 10), fk.WET.size > 0, fk.FLOODED.size, [...fk.WET.keys()].every((q) => F.strip.some(([x]) => x === q))]; })()")
+        out['bored'] = await J("(() => { const F = Q9.find().flood, R = F.line.map((q) => fk.BORED.get(q)); return [F.bored, R.filter(Boolean).length, R.filter((r) => r && r[1]).length, R.every((r) => r && r[0] >= 7 && r[0] <= 10), fk.WET.size > 0, fk.FLOODED.size, [...fk.WET.keys()].every((q) => F.strip.some(([x]) => x === q))]; })()")
         await run.step(pg, 34)
         out['poured'] = await J("(() => { const F = Q9.find().flood, q = F.strip[3][0]; Q9.q = q; return [fk.WET.size, F.strip.filter(([x]) => fk.iced(x)).length, fk.WET.has(q), +fk.thick(q).toFixed(1), fk.iceBears(q), fk.FLOODED.size, fk.massOf('UM3'), fk.massOf('UV')]; })()")
         await J("Q9.frost()"); await run.step(pg, 2)
-        out['frozen'] = await J("(() => { const q = Q9.q, wet0 = fk.WET.has(q), fl = fk.FLOODED.get(q) || 0, h = fk.thick(q); return [fl, wet0, fk.FLOODED.size, D.ice.load.safe * (h - fl) * (h - fl) >= fk.massOf('UM3'), D.ice.load.safe * h * h >= fk.massOf('UM3'), Math.abs(fk.SOUND.get(Q9.find().flood.line[0])[0] - Math.round(fk.thick(Q9.find().flood.line[0]))) <= 1]; })()")
+        out['frozen'] = await J("(() => { const q = Q9.q, wet0 = fk.WET.has(q), fl = fk.FLOODED.get(q) || 0, h = fk.thick(q); return [fl, wet0, fk.FLOODED.size, D.ice.load.safe * (h - fl) * (h - fl) >= fk.massOf('UM3'), D.ice.load.safe * h * h >= fk.massOf('UM3'), Math.abs(fk.BORED.get(Q9.find().flood.line[0])[0] - Math.round(fk.thick(Q9.find().flood.line[0]))) <= 1]; })()")
         await run.step(pg, 12)
         out['again'] = await J("[fk.WET.size > 0, fk.FLOODED.size, [...fk.WET.keys()].filter((q) => !fk.FLOODED.has(q)).length]")
-        out['save'] = await J("(() => { const a = [fk.FLOODED.size, fk.WET.size, fk.SOUND.size], S = JSON.parse(pack()); fk.resume(S); return [a, [fk.FLOODED.size, fk.WET.size, fk.SOUND.size]]; })()")
+        out['save'] = await J("(() => { const a = [fk.FLOODED.size, fk.WET.size, fk.BORED.size], S = JSON.parse(pack()); fk.resume(S); return [a, [fk.FLOODED.size, fk.WET.size, fk.BORED.size]]; })()")
         await J("(() => { T3.hold(9); K.fds = 0; return 1; })()"); await run.step(pg, 3)
-        out['thaw'] = await J("[fk.FLOODED.size, fk.WET.size, fk.SOUND.size, things.filter((x) => x.flood).length, fk.iced(Q9.k)]")
+        out['thaw'] = await J("[fk.FLOODED.size, fk.WET.size, fk.BORED.size, things.filter((x) => x.flood).length, fk.iced(Q9.k)]")
         out['errors'] += pg.errors[:2]
     async with run.game(SEED, setup=('Normal',)) as pg:
         J = await start140(pg); await J(V143); await J("(T3.hold(-0.2), 1)")
         a = await J(SET, 3); await run.step(pg, 12)
-        b = await J("(() => { const F = Q9.find().flood; Q9.last = F.line[F.bored - 1]; return [F.bored, fk.SOUND.size, fk.iceBears(Q9.last), [...fk.WET.keys()].every((q) => F.strip.find(([x]) => x === q)[1] < F.bored), fk.WET.size > 0]; })()")
+        b = await J("(() => { const F = Q9.find().flood; Q9.last = F.line[F.bored - 1]; return [F.bored, fk.BORED.size, fk.iceBears(Q9.last), [...fk.WET.keys()].every((q) => F.strip.find(([x]) => x === q)[1] < F.bored), fk.WET.size > 0]; })()")
         await J("Q9.frost()"); await run.step(pg, 14)
-        c = await J("(() => { const F = Q9.find().flood; return [F.bored, fk.iceBears(Q9.last), fk.SOUND.get(Q9.last)[0], fk.FLOODED.get(Q9.last) || 0]; })()")
+        c = await J("(() => { const F = Q9.find().flood; return [F.bored, fk.iceBears(Q9.last), fk.BORED.get(Q9.last)[0], fk.FLOODED.get(Q9.last) || 0]; })()")
         out['thin'] = [a[:3], b, c]
         out['errors'] += pg.errors[:2]
     return out, out['errors']
