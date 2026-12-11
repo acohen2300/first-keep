@@ -1,10 +1,8 @@
-# Build (Albert, N662: Nov 23 2026, everything has a sound and each must make sense; his list of Dec 9 23:31, "sound"; Dec 11 05:58 "Start and proceed"): v173, sound. The eight sounds written for the first game and never played are each put on what the book said they were waiting for: the rumble on a stampede starting and a sinkhole, hooves on the herd trampling, the jingle on the circus, the roar on wolves at a flock, the rising call on zeal, the bell on tribute, the hand gun on an arquebusier firing and the blast on a bombard. No sound was written or changed. Not in this build: the sound going dead on his phone (needs him to catch what comes just before); sounds for the warnings that have none (hunger, famine, a rout, spoiled food), which would have to be written by ear.
-9b40fe6
-index.html
-econ.js
-combat.js
-sound.js
-books/sound.js
+# Build (Albert, Dec 8 2026, N663: "Vassals and tributes must return.. along with the natives and their traps.. and the bribes"; his list of Dec 9 23:31; Dec 11 05:58 "Start and proceed"): v174, vassals and tribute return. The trace found the first game's vassal code whole in the economy and nothing calling it. On the Relations tab of his Town Center's card, with a rival picked, the four tiles now follow what the rival is to him: at war the first is Yield, allied it is Overlord, and a vassal of his has Demand, Tribute, Levy and Cut ties. No row and no tile is added. Not in this build: the Natives and their traps, which in the first game were a citadel in the middle of the map with the Throne, never brought into this game; that changes every map and is his to rule.
+1466847
+menu.js
+books/words.js
+books/screen.js
 books/comments.js
 books/citations.js
 tools/check.py
