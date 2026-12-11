@@ -139,8 +139,8 @@ function* thinking(side) { const s = SIDES[side], P = per(side), h = home(side),
     const all = total(Y, (y) => M[y]) || 1, [[top, gap], ...rest] = Y.map((y) => [y, (M[y] / all) * vs.length - plan[y].n]).sort((a, b) => b[1] - a[1]), [low] = rest.at(-1); if (idle) move(idle, top); else if (gap >= 1) move(giver(low), top); }
   yield; s.rally = first || FOOD; for (const v of vs) if ((v.job === 'wait' && (!v.target || v.lost)) || isIdle(v)) { yield; const by = (r) => { const f = ECON.bestFind(v, r); return of(f && ECON.forage(v, f, FK.dropFor(v, r))); }, y = order.find((r) => ECON.bestFind(v, r)) || Y.slice().sort((a, b) => by(b) - by(a)).find(by); if (y) move(v, y); } // E542
   yield; for (const u of WAR.armyOf(side)) if (u.job === 'hold' && ((u.drill && u.drill.until <= FK.K.t) || (u.helpT != null && FK.K.t - u.mvT > DP.help.stay))) Object.assign(u, { job: 'idle', drill: null, goal: null, helpT: null }); // E688
-  if (P.bold < AT.never) decideWar(side, P); if (!WAR.waves[side]) chokeClaim(side, [P.foe, ...D.players].find((p) => WAR.atWar(side, p) && home(p))); // E2463
-  yield; if (P.diplo) diplomacy(side, P); allyDuty(side); }
+  posts(side, P); man(side, h); /* E2932 */ if (P.bold < AT.never) decideWar(side, P); if (!WAR.waves[side]) chokeClaim(side, [P.foe, ...D.players].find((p) => WAR.atWar(side, p) && home(p))); // E2463
+  yield; if (P.diplo) diplomacy(side, P); allyDuty(side); lordship(side); /* E2933 */ }
 // E543
 function economy(side, P, h, saving, put) { const s = SIDES[side], R = s.store, m = mind[side]; if (!(m.routeT > FK.K.t)) { m.routeT = FK.K.t + EC.route; for (const c of units()) if (c.side === side && FK.has(c, 'Trade') && !c.route) { const f = ECON.bestTarget(side, c); if (f) ECON.setRoute(c, f, true, false); } } // E2827
   if (!saving) { const c = kindOf('Fish'), [b] = c ? trainers(side, c).filter((d) => ECON.launch(d, c) && ECON.fishNear(d)) : []; if (b && mine(side, is(c)) < EC.boats * ready(side, b.code).length) ECON.queue(b, c); } // E2912
@@ -157,6 +157,17 @@ function economy(side, P, h, saving, put) { const s = SIDES[side], R = s.store, 
 // E544
 const freeOf = (side, not = []) => WAR.armyFree(side, 'rout').filter((u) => !u.goal && !u.drill && !u.esc && !not.includes(u)), beset = (side) => !!home(side) && FK.units().some((u) => SIDES[u.side] && WAR.atWar(side, u.side) && ECON.soldier(u.code) && dist(u, home(side)) < DP.help.near * D.tile);
 const losing = ECON.losing, allyGo = (side, q) => { const a = SIDES[side].ally; return a != null && a !== ME && !ECON.fell(a) && WAR.atWar(a, q) && !WAR.waves[a] && home(a) ? freeOf(a) : []; };
+// E2932
+const HD = A.home, postOf = (side, b) => WAR.guardsOf(b).filter((u) => u.side === side && !u.gone && u.hp > 0), standing = (b) => !!b && !b.gone && b.hp > 0;
+FK.on('event', (e, t, a) => { if (e !== 'struck' || !t || t.kind !== 'bld' || t.side === ME || !SIDES[t.side] || !a || a.kind !== 'unit' || !WAR.isFoe(t.side, a)) return; mind[t.side].raid = { b: t, t: FK.K.t }; });
+function posts(side, P) { const m = mind[side], t = FK.K.t, r = m.raid; if (m.post && (!standing(m.post) || t - m.postT > HD.secs)) { WAR.homeAll(postOf(side, m.post)); m.post = null; }
+  if (!r) return; if (!standing(r.b) || t - r.t > HD.fresh) { m.raid = null; return; } if (m.post === r.b) { m.postT = r.t; return; } const b = r.b, foes = []; FK.unitsNear(b, HD.near * D.tile, (u) => { if (u.hp > 0 && !u.inside && WAR.isFoe(side, u) && (SIDES[u.side] ? ECON.soldier(u.code) : u.target === b)) foes.push(u); });
+  const most = Math.ceil(WAR.armyOf(side).length * P.guard), need = WAR.power(foes) * HD.edge, S = []; for (const u of freeOf(side).filter((v) => !v.inside && !v.den && !v.target).sort((p, q) => dist(p, b) - dist(q, b))) { if (S.length >= most || WAR.power(S) > need) break; S.push(u); }
+  if (!foes.length || WAR.power(S) <= need) return; if (m.post) WAR.homeAll(postOf(side, m.post)); WAR.ward(S, b); Object.assign(m, { post: b, postT: t, nPost: of(m.nPost) + 1 }); }
+function man(side, h) { const m = mind[side], t = FK.K.t, r = AT.threat * D.tile, foes = [], own = []; FK.unitsNear(h, r, (u) => { if (u.inside || !(u.hp > 0) || dist(u, h) >= r) return; if (u.side === side) { if (ECON.soldier(u.code)) own.push(u); } else if (SIDES[u.side] && ECON.soldier(u.code) && WAR.isFoe(side, u)) foes.push(u); });
+  if (!foes.length) { if (m.manT != null && t - m.manT > HD.secs) { m.manT = null; for (const u of units()) if (u.side === side && u.inside && ECON.soldier(u.code) && !FK.has(u.inside, 'Ferry')) u.job = 'idle'; } return; }
+  m.manT = t; if (WAR.power(foes) <= WAR.power(own)) return; const c = WAR.centreOf(foes), B = blds(side).filter((b) => up(b) && ECON.roomIn(b) > 0 && dist(b, h) < r).sort((p, q) => dist(p, c) - dist(q, c)), [b0] = B; if (!b0) return;
+  const R = own.filter((u) => WAR.ranged(u) && FK.SH[u.code].class !== AT.siege.cls && !u.esc && !u.den && !u.goal).sort((p, q) => dist(p, b0) - dist(q, b0)).slice(0, total(B, ECON.roomIn)); if (R.length) { ECON.garrison(R, b0); m.nMan = of(m.nMan) + R.length; } }
 // E2918
 function landing(side, to, b, man) { const N = FK.N, W = FK.waters(FK.draftOf(b)), lab = W[b.k], k0 = tileOf(to), i0 = k0 % N, j0 = (k0 - i0) / N, R = EC.landR, C = []; if (!lab) return null;
   for (let j = Math.max(0, j0 - R); j <= Math.min(N - 1, j0 + R); j++) for (let i = Math.max(0, i0 - R); i <= Math.min(N - 1, i0 + R); i++) { const q = j * N + i; if (W[q] !== lab || ![[i + EC.shore, j], [i - EC.shore, j], [i, j + EC.shore], [i, j - EC.shore]].some(([x, y]) => x >= 0 && y >= 0 && x < N && y < N && FK.H[y * N + x] > 0)) continue; const l = FK.freeBy(q, man, true); if (l != null) C.push([Math.hypot((l % N) - i0, Math.floor(l / N) - j0), l]); }
@@ -193,6 +204,10 @@ function diplomacy(side, P) { const s = SIDES[side], rivals = D.players.filter((
 function allyDuty(side) { const s = SIDES[side]; if (s.ally == null || FK.K.t - (helped.get(side) ?? -Infinity) < DP.help.gap) return; const ak = home(s.ally), mk = home(side);
   const near = (k, o) => !!k && FK.units().some((u) => SIDES[u.side] && WAR.atWar(o, u.side) && ECON.soldier(u.code) && dist(u, k) < DP.help.near * D.tile);
   if (ak && mk && !near(mk, side) && near(ak, s.ally)) { helped.set(side, FK.K.t); ECON.sendHelp(side, ak, s.ally === ME); } }
+// E2933
+function lordship(side) { const s = SIDES[side], m = mind[side], VAS = D.vassal; if (s.lord != null) return; for (const q of D.players) if (q !== side && q !== ME && !ECON.fell(q) && SIDES[q].lord !== side && (WAR.atWar(side, q) ? ECON.demandSurrender(side, q) : SIDES[q].lord == null && ECON.offerOverlord(side, q))) return;
+  const war = D.players.some((q) => q !== side && !ECON.fell(q) && WAR.atWar(side, q)); for (const v of ECON.vassalsOf(side)) { if (!ECON.ruled(side, v)) continue; const held = ECON.levyOf(side, v).length, n = ECON.levyRoom(side, v), y = m.need; if (!war) { if (held) ECON.releaseAll(side, v); continue; }
+    if (!held && inArmy(side) < aim(side) && !ECON.levyWhy(side, v, n)) ECON.levy(side, v, n); if (y && SIDES[v].loyal - ECON.demandCost(v) >= VAS.tribute.push * VAS.calm && !ECON.demandWhy(side, v, y)) ECON.demand(side, v, y); } }
 function leagueTick() { const S = D.players.filter((p) => !ECON.fell(p) && !(SIDES[p].lord != null && !SIDES[p].rebel)).sort((a, b) => score(b) - score(a)), W = fromBook('words').realm.league, sides = fromBook('words').end.sides; if (S.length < LG.least) return; // E523
   const [lead, next] = S, ratio = score(lead) / Math.max(LG.floor, score(next));
   if (league == null) { if (ratio < LG.lead) return; league = lead; } else if (league !== lead || ratio < LG.release) { league = null; ECON.tell(W.off); return; }
@@ -205,5 +220,5 @@ FK.on('start', () => { rates.clear(); rings.clear(); // E683
 FK.on('tick', (dt) => { if (ECON.result()) return; if (FK.every(D.beats.slow)) leagueTick(); for (const side of D.players) { if (side === ME) continue; clock[side] += dt; if (clock[side] >= DF.react) { clock[side] -= DF.react; FK.task('think' + side, home(side) ? whileHome(side, thinking(side)) : ECON.fell(side) ? (function* () {})() : rebuilding(side)); } } }); // E2731
 FK.on('save', (X) => { X.ai = { clock, rings, claimT, helped, league, mind, hand }; }); // E668 E2674
 FK.on('load', ({ ai: M }) => { league = M.league; if (M.hand && M.hand.seed === FK.seed()) { hand = M.hand; naming(); } const keep = { clock, rings, claimT, helped, mind }; for (const k in keep) FK.refill(keep[k], M[k]); rates.clear(); level(); });
-return { think: (side) => FK.finish(thinking(side)), seaWave, ferryWave, landing, mind, spot, raise, wallPlan, gapOnRoad, chokeClaim, peaceAll, diplomacy, allyDuty, leagueTick, bestCounter, goalOf, needOf, runsOut, rateFrom, plotPays, decideWar, struck, cap, aim, per, ramping, owed, levy, goal: (side) => (goalOf(side, per(side), false) || {}).what || null }; // E1401
+return { think: (side) => FK.finish(thinking(side)), posts, man, lordship, seaWave, ferryWave, landing, mind, spot, raise, wallPlan, gapOnRoad, chokeClaim, peaceAll, diplomacy, allyDuty, leagueTick, bestCounter, goalOf, needOf, runsOut, rateFrom, plotPays, decideWar, struck, cap, aim, per, ramping, owed, levy, goal: (side) => (goalOf(side, per(side), false) || {}).what || null }; // E1401
 })();
