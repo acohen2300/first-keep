@@ -129,5 +129,6 @@ BOOK("units", {
  "UN127": {"word": "kcal", "name": "kilocalories, real: food energy"},
  "UN128": {"word": "acres", "one": "acre", "name": "acres, real: land sown"},
  "UN129": {"word": "hectares", "one": "hectare", "name": "hectares, real: land or water"},
- "UN130": {"word": "man-hours", "one": "man-hour", "name": "hours of one person's work, real"}
+ "UN130": {"word": "man-hours", "one": "man-hour", "name": "hours of one person's work, real"},
+ "UN131": {"word": "m³", "one": "m³", "name": "cubic metres, real: what a kilogram of fresh snow fills"}
 });
