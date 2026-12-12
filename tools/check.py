@@ -1710,6 +1710,17 @@ async def v177_taps():
           return { staged: staged.length, off, made: fk.made() - m0, tc: r[0] === t.j * n + t.i && r[1] == null }; })()""")
         return out, pg.errors[:1]
 
+async def v177_twin():
+    """v177 (N670; the outside audit's finding 5), Midwives at the population cap. His people are brought to two under the cap, Midwives learned, two villagers put in the Town Center's line (which fills the cap), and one training time and two seconds are played. In v176 one villager was out by then; the research cut out whenever people and lines came within one of the cap."""
+    async with run.game(SEED) as pg:
+        await run.step(pg, 2)
+        a = await pg.evaluate("""(() => { const tc = fk.seatOf(0), mid = Object.keys(BOOKS.tech).find((c) => BOOKS.tech[c].key === 'midwives'); FK.SIDES[0].techs.add(mid); FK.learn(0, mid); SIDES[0].store.food = 9999; const cap = ECON.popCap(0);
+          for (const u of ECON.villagersOf(0)) if (ECON.popOf(0) > cap - 2) WAR.die(u, null, 'test'); while (ECON.popOf(0) < cap - 2) fk.spawn('UV', 0, fk.tileAt(tc.bx, tc.by + 6 * D.tile), fk.rng);
+          tc.q = []; const q = [!!ECON.queue(tc, 'UV'), !!ECON.queue(tc, 'UV')]; window.Z7 = { tc, n0: ECON.villagersOf(0).length }; return { cap, people: ECON.popOf(0), queued: q, secs: tc.qt }; })()""")
+        await run.step(pg, a['secs'] + 2)
+        a['out'] = await pg.evaluate("ECON.villagersOf(0).length - Z7.n0")
+        return a, pg.errors[:2]
+
 async def v176_snow():
     """v176 (N668; D488), snow on the trees by a formula. With the game paused the rule is stepped by hand: light snow in calm air at 6 degrees of frost against the closed form of the source's rule, and the looks it passes; a wind of 10 m/s, then of 4; air at 2 degrees; the hold at a step; a spruce's and a bare oak's picture at each look, by their white; ground white and trees dark, and the other way round; a save; then two seconds of play with snow falling."""
     out = {'errors': []}
@@ -2668,6 +2679,9 @@ async def check_game():
     t7, t7e = await v177_taps()
     rule('a tap makes no pictures (v177; Albert, Dec 12, N670; the outside audit\'s finding 13): with each rival owning one of every building on the Build menus, all of them seen by him and none on the screen, six taps on open ground and one on his Town Center make no picture (v176 made one of every such building at the first tap, 148 in a late game, every tap), and the tap on the Town Center still answers the Town Center', t7['staged'] >= 100 and t7['off'] >= 100 and t7['made'] == 0 and t7['tc'] is True, f"rival buildings staged {t7['staged']}, known to him and off the screen {t7['off']}; pictures made by the seven taps {t7['made']}; the Town Center answered {t7['tc']}")
     rule('the v177 tap test met no error', not t7e, '; '.join(t7e))
+    tw, twe = await v177_twin()
+    rule('Midwives works at the population cap (v177; Albert, Dec 12, N670; the outside audit\'s finding 5; the Nov 27 audit\'s "twin villagers stalling at the cap", recorded then as not reproduced): with his people two under the cap and two villagers in the Town Center\'s line, which fills the cap, both are out after one training time (v176: one; the second clock did not run within one of the cap)', tw['people'] == tw['cap'] and tw['queued'] == [True, True] and tw['out'] == 2, f"cap {tw['cap']}, people and line {tw['people']}, both taken into the line {tw['queued']}; villagers out after one training time: {tw['out']}")
+    rule('the v177 Midwives test met no error', not twe, '; '.join(twe))
     w6, w6e = await v176_snow()
     rule('snow gathers on the trees by the source\'s rule (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; Hedstrom and Pomeroy 1998, N665): a wood can hold about 18 mm of water in hard frost, less in milder air; in light calm snow at 6 degrees of frost the load follows the rule\'s closed form to the last digit for five hundred seconds, each fall filling a share of the room left; and the trees pass through their three looks one at a time, none skipped', 17 <= w6['book'][0] <= 19 and w6['book'][2] < w6['book'][1] < w6['book'][0] and w6['fill'][0] is True and w6['fill'][1][0] < w6['fill'][1][1] < w6['fill'][1][2] < 1 and [x[1] for x in w6['fill'][2]] == [1, 2, 3] and w6['fill'][3] == 3, f"the most a wood holds in hard frost, at 6 of frost, at freezing (mm of water), the game's seconds an hour, the sky's heaviest snow (mm an hour): {w6['book']}; follows the closed form, the load's share after 20, 100 and 500 seconds, the looks' steps [second, look, share]: {w6['fill']}")
     rule('the trees shed it by wind and by warmth, by real seconds (Roesch 2001, N666): a hundred seconds of wind at 10 m/s leaves the share the rule gives, wind under 5 m/s takes nothing; a hundred seconds of air at 2 degrees leaves the share the rule gives, air at 3 degrees of frost takes nothing', w6['wind'][0] == w6['wind'][1] and 0.2 < w6['wind'][0] < 0.5 and w6['wind'][2] is True and w6['warm'][0] == w6['warm'][1] and 0.5 < w6['warm'][0] < 0.8 and w6['warm'][2] is True, f"wind [left, by the rule, 4 m/s takes nothing]: {w6['wind']}; warmth [left, by the rule, 3 of frost takes nothing]: {w6['warm']}")
