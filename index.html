@@ -1478,7 +1478,7 @@ const EVS = { // E571
 on('over', (c) => { const e = K.ev.cur; if (e && EVS[e.kind].draw) EVS[e.kind].draw(c, e); }); // E746
 function crack(b) { if (!scarX) return; const [r, a0, a1, l0, l1, jit, bend, segs, mid, lw] = ER.sinkhole.crack, rn = NS_rng(b.k || tileAt(b.bx, b.by)), [x, y] = onGround(b.bx, b.by), n = a0 + Math.floor(rn() * a1); // E572
   scarX.strokeStyle = SCAR.crack; scarX.lineWidth = lw; scarX.beginPath(); for (let i = n; i--; ) { let a = (i / n) * A.round * RAD + rn() * jit, px = x, py = y; const len = r * (l0 + rn() * l1); scarX.moveTo(px, py);
-    for (let j = segs; j--; ) { a += (rn() - mid) * bend; px += (Math.cos(a) * len) / segs; py += (Math.sin(a) * len * TILT) / segs; scarX.lineTo(px, py); } } scarX.stroke(); }
+    for (let j = segs; j--; ) { a += (rn() - mid) * bend; px += (Math.cos(a) * len) / segs; py += (Math.sin(a) * len * TILT) / segs; scarX.lineTo(px, py); } } scarX.stroke(); } // E2939
 function events(roll = rng) { const V = K.ev; if (V.next == null) V.next = K.t + wait(roll, EV.mean, EV.min); // E573
   if (V.cur) { V.cur.s = -~V.cur.s; const f = EVS[V.cur.kind]; if (f.tick) f.tick(V.cur); if (K.t >= V.cur.until) { if (f.end) f.end(V.cur); V.cur = null; V.next = K.t + wait(roll, EV.mean, EV.min); } }
   else if (!V.warned && K.t >= V.next - EV.warn) { V.warned = pickEv(roll); const [warn] = WL.events[V.warned]; fire('say', warn); }

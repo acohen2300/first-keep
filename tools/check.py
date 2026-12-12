@@ -101,6 +101,45 @@ def check_rules():
     stray = sorted(changed - named)
     rule(f'rule 11: only the files the build names changed since {since}; every other file is untouched by diff', not stray, ', '.join(stray[:8]) if stray else f'{len(changed)} changed, all named')
 
+def lists_read():
+    """Where the code takes numbers from a list in a book by position ([a, b, c] = D.x.y), the list holds at least as many as the code takes. The path is followed through the code's own short names (ER = D.events.rows), a name counted only where every line that sets it in its file says the same. Returns the takes that ask for more than the book holds, and how many takes were followed to a book."""
+    B = books(); from_book = {}
+    for name, b in B.items():
+        o = {}
+        for e in b.values():
+            if 'key' not in e or 'value' not in e: continue
+            p, t = e['key'].split('.'), o
+            for k in p[:-1]: t = t.setdefault(k, {})
+            t[p[-1]] = e['value']
+        from_book[name] = o
+    PATH = r'[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*|\[\d+\])*'
+    take = re.compile(r'(?<![\w$\])])\[([^\[\]{}=()]*)\]\s*=\s*(' + PATH + r')\s*(?=[,;)\n])')
+    setto = re.compile(r'(?<![\w$.])([A-Za-z_$][\w$]*)\s*=\s*(fromBook\(\'\w+\'\)(?:\.[A-Za-z_$][\w$]*)*|' + PATH + r')\s*(?=[,;\n])')
+    over, followed = [], 0
+    for f in CODE:
+        s = re.sub(r'//[^\n]*|/\*.*?\*/', '', scripts(f), flags=re.S); names = {}
+        for m in setto.finditer(s): names.setdefault(m.group(1), set()).add(m.group(2))
+        names.setdefault('D', {"fromBook('measure')"})
+        def value(path, depth=0):
+            m = re.match(r"fromBook\('(\w+)'\)", path)
+            if m: v, rest = from_book.get(m.group(1)), path[m.end():]
+            else:
+                head = re.match(r'[A-Za-z_$][\w$]*', path).group(0); says = names.get(head, set())
+                if len(says) != 1 or depth > 8: return None
+                v, rest = value(next(iter(says)), depth + 1), path[len(head):]
+            for k in re.findall(r'\.([A-Za-z_$][\w$]*)|\[(\d+)\]', rest):
+                if isinstance(v, dict) and k[0] in v: v = v[k[0]]
+                elif isinstance(v, list) and k[1] and int(k[1]) < len(v): v = v[int(k[1])]
+                else: return None
+            return v
+        for m in take.finditer(s):
+            if '...' in m.group(1): continue
+            n, v = len(m.group(1).split(',')), value(m.group(2))
+            if not isinstance(v, list): continue
+            followed += 1
+            if n > len(v): over.append(f"{f}: [{m.group(1).strip()}] = {m.group(2)} takes {n}, the book holds {len(v)}")
+    return over, followed
+
 def check_books():
     B = books(); N, Q, E = B['citations'], B['laws'], B['comments']
     # the picture stays sharp and the rate steady (Albert, Nov 25, after Build 41 beside v111): the draw budget may shed shadows and motion, never pixels, and holds one frame rate
@@ -126,6 +165,9 @@ def check_books():
     rule(f'comments the code never uses: no more than {SPARE_COMMENTS} (may only go down)', len(spare) <= SPARE_COMMENTS, f'{len(spare)}' + (', e.g. ' + ', '.join(spare[:8]) if spare else ''))
     twice = [f'{f}: {n}' for f in CODE if (ROOT / f).exists() for n, k in Counter(re.findall(r'^function\s+([A-Za-z0-9_$]+)', (ROOT / f).read_text(), re.M)).items() if k > 1]
     rule('no function is declared twice in a file (the later one silently replaces the earlier: in v135 a new reach() in the menu was replaced by the mail\'s own, and only a picture showed it)', not twice, ', '.join(twice))
+    over, followed = lists_read()
+    rule('the code takes no more numbers from a list than the book holds (v177; Albert, Dec 12, N670; the outside audit\'s finding 2: the sinkhole\'s crack took ten from a list of eight from v100 to v176 and drew nothing): of the places where the code takes a book\'s list apart by position and the path can be followed to the book, none asks for more than the list has, and at least a hundred are followed', not over and followed >= 100, '; '.join(over[:4]) if over else f'{followed} takes followed to their lists')
+    # (v177 rules of the code and the books end here)
     cited = {n for b in B.values() for e in b.values() for n in e.get('cite', [])} | {n for e in E.values() for n in re.findall(r'\bN\d+\b', e['text'])}   # an entry's cite, or a comment that names its source in its words
     odd = sorted((c for c, e in N.items() if e.get('kind') not in KINDS), key=lambda c: int(c[1:]))
     rule('every source says its kind: ' + ', '.join(f'{k} ({v})' for k, v in KINDS.items()), not odd, f'{len(odd)} without, e.g. ' + ', '.join(odd[:8]) if odd else f'{len(N)} sources')
@@ -1745,6 +1787,14 @@ async def v177_stall():
         out['after'] = await J("""(() => { const { b } = Z8, now = SIDES[2].store, was = JSON.parse(Z8.store); return [Z8.S.sabT != null, b.stall > fk.K.t, b.q.length, b.qt2 == null, Math.abs(b.qt - Z8.whole) < 1, Object.keys(now).some((y) => now[y] > was[y] + 20)]; })()""")
         return out, pg.errors[:2]
 
+async def v177_crack():
+    """v177 (N670; the outside audit's finding 2), the sinkhole's crack. The crack is laid under his Town Center the way a sinkhole lays it, and the ground's memory is read round the place before and after: how dark it is in all. In v176 the code took ten numbers from a list of eight, every bend came out as no number, and the memory was left as it was."""
+    async with run.game(SEED) as pg:
+        await run.step(pg, 2)
+        a = await pg.evaluate("""(() => { const b = fk.seatOf(0), L = D.events.rows.sinkhole.crack, q = D.scars.res, R = L[0] + 4, [x, y] = onGround(b.bx, b.by), dark = () => { const d = scarX.getImageData(Math.round((x - R) * q), Math.round((y - R) * q), Math.round(2 * R * q), Math.round(2 * R * q)).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; return s; };
+          const before = dark(); crack(b); return { numbers: L.length, allNumbers: L.every((v) => typeof v === 'number'), before, after: dark() }; })()""")
+        return a, pg.errors[:2]
+
 async def v176_snow():
     """v176 (N668; D488), snow on the trees by a formula. With the game paused the rule is stepped by hand: light snow in calm air at 6 degrees of frost against the closed form of the source's rule, and the looks it passes; a wind of 10 m/s, then of 4; air at 2 degrees; the hold at a step; a spruce's and a bare oak's picture at each look, by their white; ground white and trees dark, and the other way round; a save; then two seconds of play with snow falling."""
     out = {'errors': []}
@@ -2712,6 +2762,9 @@ async def check_game():
     sp, spe = await v177_stall()
     rule('a spy\'s stall takes the first out of a line the way Back does, with nothing paid back, and clears the second clock (v177; Albert, Dec 12, N670; the outside audit\'s finding 6): at a rival\'s Training tent with three villagers in its line and Midwives, the second clock running, his spy acts; the tent is stalled, the line is two, the second clock is cleared, the next villager has its whole time, and nothing came back to the rival\'s stores (v176: the second clock was left running from before)', sp['set'] == ['stall', True, True] and sp['before'] == [3, True] and sp['after'] == [True, True, 2, True, True, False], f"the tent [a spy's act there, Midwives, room]: {sp['set']}; before [line, second clock running]: {sp['before']}; after [he acted, stalled, line, second clock cleared, first clock whole, paid back]: {sp['after']}")
     rule('the v177 stall test met no error', not spe, '; '.join(spe))
+    ck, cke = await v177_crack()
+    rule('a sinkhole cracks the ground (v177; Albert, Dec 12, N670; the outside audit\'s finding 2): the book\'s list for the crack holds the ten numbers the code takes, and laying the crack under his Town Center darkens the ground\'s memory round it (v176: eight numbers, and the memory unchanged: no crack was ever drawn)', ck['numbers'] == 10 and ck['allNumbers'] is True and ck['after'] > ck['before'] + 1000, f"numbers in the list {ck['numbers']}; the memory's darkness round the place before {ck['before']}, after {ck['after']}")
+    rule('the v177 crack test met no error', not cke, '; '.join(cke))
     w6, w6e = await v176_snow()
     rule('snow gathers on the trees by the source\'s rule (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; Hedstrom and Pomeroy 1998, N665): a wood can hold about 18 mm of water in hard frost, less in milder air; in light calm snow at 6 degrees of frost the load follows the rule\'s closed form to the last digit for five hundred seconds, each fall filling a share of the room left; and the trees pass through their three looks one at a time, none skipped', 17 <= w6['book'][0] <= 19 and w6['book'][2] < w6['book'][1] < w6['book'][0] and w6['fill'][0] is True and w6['fill'][1][0] < w6['fill'][1][1] < w6['fill'][1][2] < 1 and [x[1] for x in w6['fill'][2]] == [1, 2, 3] and w6['fill'][3] == 3, f"the most a wood holds in hard frost, at 6 of frost, at freezing (mm of water), the game's seconds an hour, the sky's heaviest snow (mm an hour): {w6['book']}; follows the closed form, the load's share after 20, 100 and 500 seconds, the looks' steps [second, look, share]: {w6['fill']}")
     rule('the trees shed it by wind and by warmth, by real seconds (Roesch 2001, N666): a hundred seconds of wind at 10 m/s leaves the share the rule gives, wind under 5 m/s takes nothing; a hundred seconds of air at 2 degrees leaves the share the rule gives, air at 3 degrees of frost takes nothing', w6['wind'][0] == w6['wind'][1] and 0.2 < w6['wind'][0] < 0.5 and w6['wind'][2] is True and w6['warm'][0] == w6['warm'][1] and 0.5 < w6['warm'][0] < 0.8 and w6['warm'][2] is True, f"wind [left, by the rule, 4 m/s takes nothing]: {w6['wind']}; warmth [left, by the rule, 3 of frost takes nothing]: {w6['warm']}")
