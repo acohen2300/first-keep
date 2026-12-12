@@ -154,6 +154,83 @@ def said_of_game():
         odd += [f'{k} says {p}%; the research book has {nums}' for p in re.findall(r'(\d+(?:\.\d+)?)\s*%', note) if not any(abs(float(p) / 100 - v) < 1e-9 for v in nums)]
     return odd, read
 
+def names_twice(src):
+    """Every list of names in braces ({ a: 1, b, c() {} }) in which a name is written twice: the later one silently replaces the earlier. A small reader of JavaScript: it steps over comments, strings, templates (their ${} parts are code) and patterns between slashes, keeps a stack of the brackets it is inside, and takes a { for a list of names when it follows something that wants a value. Returns the doubles as (line, name), and how many lists and names it read. On v176 it reads the lists and names a full parser (acorn) reads, but for two patterns after a comma in a const, and finds the same three doubles."""
+    WORD, SPACE = re.compile(r'[A-Za-z_$][\w$]*'), ' \t\r\n'
+    WANTS = {'return', 'typeof', 'case', 'in', 'of', 'new', 'delete', 'void', 'throw', 'yield', 'await', 'else', 'do', 'instanceof'}   # words a value follows
+    LIST_AFTER = {'(', '[', ',', '=', '?', ':', '?:', '...', '&&', '||', '??', '+', '!', 'return', 'yield', 'await', 'typeof', 'in', 'of', 'new'}
+    out, stack, base, i, n, prev, lists, names = [], [], [0], 0, len(src), '', 0, 0
+    # stack: ['{', it is a list, {name: [kinds]}, a name may start here, its line, open ?] | ['(', open ?] | ['[', open ?] | ['${', open ?] | ['`', 0] (a template's text); base: the open ? outside every bracket
+    def after(j):
+        while j < n and src[j] in SPACE: j += 1
+        return j
+    def name(top, w, kind):
+        nonlocal names
+        top[2].setdefault(w, []).append(kind); names += 1
+    while i < n:
+        c = src[i]
+        if stack and stack[-1][0] == '`':                                     # a template's text
+            if c == '\\': i += 2
+            elif c == '`': stack.pop(); prev = 'str'; i += 1
+            elif src.startswith('${', i): stack.append(['${', 0]); prev = '{'; i += 2
+            else: i += 1
+            continue
+        if c in SPACE: i += 1; continue
+        if src.startswith('//', i): i = src.find('\n', i); i = n if i < 0 else i; continue
+        if src.startswith('/*', i): i = src.find('*/', i + 2); i = n if i < 0 else i + 2; continue
+        top = stack[-1] if stack else None
+        start = bool(top and top[0] == '{' and top[1] and top[3])              # a name of this list may start here
+        if start and c != '*': top[3] = False
+        if c in '\'"':
+            j = i + 1
+            while j < n and src[j] != c and src[j] != '\n': j += 2 if src[j] == '\\' else 1
+            if start and src[after(j + 1):after(j + 1) + 1] == ':': name(top, src[i + 1:j], 'init')
+            prev = 'str'; i = j + 1; continue
+        if c == '`': stack.append(['`', 0]); i += 1; continue
+        if c == '/' and (prev == '' or prev in WANTS or (prev not in ('word', 'num', 'str') and prev[-1:] not in ')]}')):   # a pattern between slashes, not a division
+            j, cls = i + 1, False
+            while j < n and (src[j] != '/' or cls) and src[j] != '\n':
+                if src[j] == '\\': j += 1
+                elif src[j] == '[': cls = True
+                elif src[j] == ']': cls = False
+                j += 1
+            j += 1
+            while j < n and src[j].isalpha(): j += 1
+            prev = 'str'; i = j; continue
+        m = WORD.match(src, i) if (c.isalpha() or c in '_$') else None
+        if m:
+            w, j = m.group(0), m.end()
+            if start:
+                kind, m2 = 'init', WORD.match(src, after(j)) if w in ('get', 'set', 'async') else None
+                if m2: kind, w, j = ('init' if w == 'async' else w), m2.group(0), m2.end()
+                if src[after(j):after(j) + 1] in (':', ',', '}', '('): name(top, w, kind)
+            prev = w if w in WANTS else 'word'; i = j; continue
+        if c.isdigit() or (c == '.' and src[i + 1:i + 2].isdigit()):
+            j = i + 1
+            while j < n and (src[j].isalnum() or src[j] in '._'): j += 1
+            if start and src[after(j):after(j) + 1] == ':': name(top, src[i:j], 'init')
+            prev = 'num'; i = j; continue
+        if c == '{':
+            is_list = prev in LIST_AFTER and not (prev == ':' and not (top and top[0] == '{' and top[1]))   # after a colon only inside a list (a name's value); a ternary's colon is '?:'
+            lists += is_list; stack.append(['{', is_list, {}, True, src.count('\n', 0, i) + 1, 0]); prev = '{'; i += 1; continue
+        if c in '([': stack.append([c, 0]); prev = c; i += 1; continue
+        if c in ')]}':
+            if stack:
+                t = stack.pop()
+                if t[0] == '{' and t[1]: out += [(t[4], k) for k, kinds in t[2].items() if len(kinds) > 1 and sorted(kinds) != ['get', 'set']]
+            prev = c; i += 1; continue
+        if c == ',':
+            if top and top[0] == '{' and top[1]: top[3] = True
+            prev = ','; i += 1; continue
+        for op in ('...', '=>', '&&', '||', '??', '==', '!=', '<=', '>=', '++', '--'):
+            if src.startswith(op, i): prev = op; i += len(op); break
+        else:
+            here = top or base
+            if c == '?' and not (src[i + 1:i + 2] == '.' and not src[i + 2:i + 3].isdigit()): here[-1] += 1    # a ternary opens (?. before a name is not one)
+            if c == ':' and here[-1] > 0: here[-1] -= 1; prev = '?:'; i += 1; continue                       # and closes
+            prev = c; i += 1
+    return sorted(set(out)), lists, names
+
 def check_books():
     B = books(); N, Q, E = B['citations'], B['laws'], B['comments']
     # the picture stays sharp and the rate steady (Albert, Nov 25, after Build 41 beside v111): the draw budget may shed shadows and motion, never pixels, and holds one frame rate
@@ -183,6 +260,10 @@ def check_books():
     rule('the code takes no more numbers from a list than the book holds (v177; Albert, Dec 12, N670; the outside audit\'s finding 2: the sinkhole\'s crack took ten from a list of eight from v100 to v176 and drew nothing): of the places where the code takes a book\'s list apart by position and the path can be followed to the book, none asks for more than the list has, and at least a hundred are followed', not over and followed >= 100, '; '.join(over[:4]) if over else f'{followed} takes followed to their lists')
     odd, read = said_of_game()
     rule('what a research\'s history line says of the game agrees with the research book (v177; Albert, Dec 12, N670; the outside audit\'s finding 8: Remounts\' line said "for now it does nothing" from v168, when the research was given its 10% for riders): no line says its research does nothing while the book gives it an effect, every percent a line states is one of the book\'s numbers for that research, and at least twenty such lines are read', not odd and read >= 20, '; '.join(odd[:4]) if odd else f'{read} lines read')
+    twice, lists, names = [], 0, 0
+    for f in CODE:
+        t, l, k = names_twice(scripts(f)); twice += [f'{f} line {ln} of its script: {name}' for ln, name in t]; lists += l; names += k
+    rule('no name is written twice in one list in braces: the later one silently replaces the earlier (v177; Albert, Dec 12, N670; the outside audit\'s findings 4 and 12: an old follow under the new one in the menu\'s verbs, trader twice among the menu\'s tests, bestFind twice in what the economy hands out). The reader is checked against a full parser on v176: the same lists and names but for two patterns, and the same three doubles; it must read at least a thousand lists', not twice and lists >= 1000, '; '.join(twice[:6]) if twice else f'{lists} lists, {names} names')
     # (v177 rules of the code and the books end here)
     cited = {n for b in B.values() for e in b.values() for n in e.get('cite', [])} | {n for e in E.values() for n in re.findall(r'\bN\d+\b', e['text'])}   # an entry's cite, or a comment that names its source in its words
     odd = sorted((c for c, e in N.items() if e.get('kind') not in KINDS), key=lambda c: int(c[1:]))
