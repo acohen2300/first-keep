@@ -140,6 +140,20 @@ def lists_read():
             if n > len(v): over.append(f"{f}: [{m.group(1).strip()}] = {m.group(2)} takes {n}, the book holds {len(v)}")
     return over, followed
 
+def said_of_game():
+    """A research's history line (the Words book, why) may end by saying what it does in the game ("Game: ..."). That note agrees with the research book: it does not say the research does nothing while the book gives it an effect, and every percent it states is one of the book's numbers for that research. Returns the lines that disagree, and how many notes were read."""
+    B = books(); T = {e['key']: e for e in B['tech'].values() if 'key' in e}
+    why = next(e['value'] for e in B['words'].values() if e.get('key') == 'why')
+    odd, read = [], 0
+    for k, s in why.items():
+        e = T.get(k.split(':')[-1])
+        if not e or 'Game:' not in s: continue
+        note, fx = s.split('Game:', 1)[1], e['value'].get('fx') or []; read += 1
+        nums = [abs(f[x]) for f in fx for x in ('p', 'c', 'a') if isinstance(f.get(x), (int, float)) and not isinstance(f.get(x), bool)]
+        if fx and re.search(r'does nothing|no effect|nothing but', note): odd.append(f'{k} says it does nothing; the research book gives it {len(fx)} effect' + ('s' if len(fx) > 1 else ''))
+        odd += [f'{k} says {p}%; the research book has {nums}' for p in re.findall(r'(\d+(?:\.\d+)?)\s*%', note) if not any(abs(float(p) / 100 - v) < 1e-9 for v in nums)]
+    return odd, read
+
 def check_books():
     B = books(); N, Q, E = B['citations'], B['laws'], B['comments']
     # the picture stays sharp and the rate steady (Albert, Nov 25, after Build 41 beside v111): the draw budget may shed shadows and motion, never pixels, and holds one frame rate
@@ -167,6 +181,8 @@ def check_books():
     rule('no function is declared twice in a file (the later one silently replaces the earlier: in v135 a new reach() in the menu was replaced by the mail\'s own, and only a picture showed it)', not twice, ', '.join(twice))
     over, followed = lists_read()
     rule('the code takes no more numbers from a list than the book holds (v177; Albert, Dec 12, N670; the outside audit\'s finding 2: the sinkhole\'s crack took ten from a list of eight from v100 to v176 and drew nothing): of the places where the code takes a book\'s list apart by position and the path can be followed to the book, none asks for more than the list has, and at least a hundred are followed', not over and followed >= 100, '; '.join(over[:4]) if over else f'{followed} takes followed to their lists')
+    odd, read = said_of_game()
+    rule('what a research\'s history line says of the game agrees with the research book (v177; Albert, Dec 12, N670; the outside audit\'s finding 8: Remounts\' line said "for now it does nothing" from v168, when the research was given its 10% for riders): no line says its research does nothing while the book gives it an effect, every percent a line states is one of the book\'s numbers for that research, and at least twenty such lines are read', not odd and read >= 20, '; '.join(odd[:4]) if odd else f'{read} lines read')
     # (v177 rules of the code and the books end here)
     cited = {n for b in B.values() for e in b.values() for n in e.get('cite', [])} | {n for e in E.values() for n in re.findall(r'\bN\d+\b', e['text'])}   # an entry's cite, or a comment that names its source in its words
     odd = sorted((c for c, e in N.items() if e.get('kind') not in KINDS), key=lambda c: int(c[1:]))
