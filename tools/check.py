@@ -1892,6 +1892,35 @@ async def v177_crack():
           const before = dark(); crack(b); return { numbers: L.length, allNumbers: L.every((v) => typeof v === 'number'), before, after: dark() }; })()""")
         return a, pg.errors[:2]
 
+async def v177_offline():
+    """v177 (N670; the outside audit's finding 9, one point of its four), the offline copy keeps only good answers. A small page is served with the game's own sw.js: opened twice, so the worker keeps a good copy; then the server answers every request with an error page and the page is opened again; then the server is stopped and the page is opened with no signal. What the phone shows each time. In v176 the error page was kept over the good copy, and with no signal the phone showed the error page."""
+    import http.server, tempfile, threading, shutil
+    with tempfile.TemporaryDirectory() as tmp:
+        site = pathlib.Path(tmp); shutil.copy(ROOT / 'sw.js', site / 'sw.js')
+        (site / 'index.html').write_text("<!DOCTYPE html><meta charset=\"utf-8\"><title>t</title><body><p>GOOD COPY</p><script>navigator.serviceWorker.register('sw.js')</script>", encoding='utf-8')
+        mode = {'error': False}
+        class H(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **k): super().__init__(*a, directory=str(site), **k)
+            def log_message(self, *a): pass
+            def do_GET(self):
+                if not mode['error']: return super().do_GET()
+                body = b'<!DOCTYPE html><title>t</title><body><p>ERROR PAGE</p>'; self.send_response(503); self.send_header('Content-Type', 'text/html'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start(); url = f'http://127.0.0.1:{srv.server_address[1]}/index.html'; up = True
+        try:
+            async with run.async_playwright() as p:
+                b = await p.chromium.launch(channel='chrome', args=['--no-sandbox']); pg = await (await b.new_context()).new_page(); seen = []
+                text = lambda: pg.evaluate("document.querySelector('p') ? document.querySelector('p').textContent : ''")
+                await pg.goto(url); await pg.evaluate("navigator.serviceWorker.ready.then(() => new Promise((ok) => (navigator.serviceWorker.controller ? ok(1) : navigator.serviceWorker.addEventListener('controllerchange', () => ok(1)))))")
+                await pg.goto(url); await pg.wait_for_timeout(400); seen.append(await text())                       # the worker answers this one and keeps it
+                kept = await pg.evaluate("caches.match(location.href).then((r) => (r ? r.status : null))")
+                mode['error'] = True; await pg.goto(url); await pg.wait_for_timeout(400); seen.append(await text())   # the server's error page, with a signal
+                srv.shutdown(); srv.server_close(); up = False
+                try: await pg.goto(url); await pg.wait_for_timeout(300); seen.append(await text())                    # no signal: the kept copy
+                except Exception as e: seen.append('nothing: ' + str(e)[:60])
+                await b.close(); return {'seen': seen, 'kept': kept}
+        finally:
+            if up: srv.shutdown(); srv.server_close()
+
 async def v176_snow():
     """v176 (N668; D488), snow on the trees by a formula. With the game paused the rule is stepped by hand: light snow in calm air at 6 degrees of frost against the closed form of the source's rule, and the looks it passes; a wind of 10 m/s, then of 4; air at 2 degrees; the hold at a step; a spruce's and a bare oak's picture at each look, by their white; ground white and trees dark, and the other way round; a save; then two seconds of play with snow falling."""
     out = {'errors': []}
@@ -2862,6 +2891,8 @@ async def check_game():
     ck, cke = await v177_crack()
     rule('a sinkhole cracks the ground (v177; Albert, Dec 12, N670; the outside audit\'s finding 2): the book\'s list for the crack holds the ten numbers the code takes, and laying the crack under his Town Center darkens the ground\'s memory round it (v176: eight numbers, and the memory unchanged: no crack was ever drawn)', ck['numbers'] == 10 and ck['allNumbers'] is True and ck['after'] > ck['before'] + 1000, f"numbers in the list {ck['numbers']}; the memory's darkness round the place before {ck['before']}, after {ck['after']}")
     rule('the v177 crack test met no error', not cke, '; '.join(cke))
+    of = await v177_offline()
+    rule('the offline copy keeps only good answers (v177; Albert, Dec 12, N670; the outside audit\'s finding 9, one point of its four): a page served with the game\'s own sw.js is kept when it is opened with a signal; when the server answers with an error page the phone shows that page; with no signal after that it shows the good copy (v176: the error page had been kept over the good copy, and that is what the phone showed)', of['seen'] == ['GOOD COPY', 'ERROR PAGE', 'GOOD COPY'] and of['kept'] == 200, f"shown with a signal, at the server's error, with no signal: {of['seen']}; the kept copy's status {of['kept']}")
     w6, w6e = await v176_snow()
     rule('snow gathers on the trees by the source\'s rule (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; Hedstrom and Pomeroy 1998, N665): a wood can hold about 18 mm of water in hard frost, less in milder air; in light calm snow at 6 degrees of frost the load follows the rule\'s closed form to the last digit for five hundred seconds, each fall filling a share of the room left; and the trees pass through their three looks one at a time, none skipped', 17 <= w6['book'][0] <= 19 and w6['book'][2] < w6['book'][1] < w6['book'][0] and w6['fill'][0] is True and w6['fill'][1][0] < w6['fill'][1][1] < w6['fill'][1][2] < 1 and [x[1] for x in w6['fill'][2]] == [1, 2, 3] and w6['fill'][3] == 3, f"the most a wood holds in hard frost, at 6 of frost, at freezing (mm of water), the game's seconds an hour, the sky's heaviest snow (mm an hour): {w6['book']}; follows the closed form, the load's share after 20, 100 and 500 seconds, the looks' steps [second, look, share]: {w6['fill']}")
     rule('the trees shed it by wind and by warmth, by real seconds (Roesch 2001, N666): a hundred seconds of wind at 10 m/s leaves the share the rule gives, wind under 5 m/s takes nothing; a hundred seconds of air at 2 degrees leaves the share the rule gives, air at 3 degrees of frost takes nothing', w6['wind'][0] == w6['wind'][1] and 0.2 < w6['wind'][0] < 0.5 and w6['wind'][2] is True and w6['warm'][0] == w6['warm'][1] and 0.5 < w6['warm'][0] < 0.8 and w6['warm'][2] is True, f"wind [left, by the rule, 4 m/s takes nothing]: {w6['wind']}; warmth [left, by the rule, 3 of frost takes nothing]: {w6['warm']}")
