@@ -418,7 +418,7 @@ function spy(u, look) { if (look) { u.veil = !(u.bare > K.t) && veilOf(u); // E2
   return true; }
 function sabotage(u, b) { const how = SA.how[b.code], W = TW.sab, name = FK.SH[b.code].name; if (!how) { u.job = 'idle'; return; } let n = SA.stall; // E474 E2838
   if (how === 'burn') { FK.harm(b, b.hpMax * SA.burn, 'sabotage'); if (!alive(b)) die(b, null); else ECON.ignite(b, 'sabotage'); } else if (how === 'steal') { n = Math.floor(SIDES[b.side].store.gold * SA.steal); ECON.spend(b.side, 'gold', n, 'stolen'); ECON.earn(u.side, 'gold', n, 'stolen', false); }
-  else { b.stall = K.t + SA.stall; const c = (b.q || []).shift(); if (c && D.ages.includes(c)) SIDES[b.side].aging = null; const [nx] = b.q || []; if (nx) b.qt = ECON.timeOf(b.side, nx); }
+  else { b.stall = K.t + SA.stall; ECON.unqueue(b, 0, false); } // E2938
   if (b.side === ME) say(W[how], { at: MENU.coord(b.bx, b.by), name, n }); else if (u.side === ME) say(W[{ burn: 'didBurn', steal: 'didSteal' }[how] || 'didStall'], { name: name.toLowerCase(), n });
   Object.assign(u, { job: 'idle', tid: null, sabT: K.t + SA.rest, bare: K.t + SA.shown, veil: false }); const h = home(u.side); if (h && FK.goBy(u, h)) u.then = 'idle'; }
 // E582
