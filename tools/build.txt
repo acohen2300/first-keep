@@ -1,13 +1,16 @@
-# Build (Albert, Dec 8 2026, N668, in Claude's words in RULINGS: trees whiten by a real snow formula; his list of Dec 9 23:31; Dec 11 05:58 "Start and proceed"): v176, snow on the trees by a formula. The weather keeps a load of snow on the woods: it fills as snow falls by Hedstrom and Pomeroy's rule and sheds in wind and in mild air by Roesch's. The trees take three looks, each whiter, by how full they are. Trees and ground are no longer white and dark together. Drawing only: nothing in play reads the load. With it, a document and no code: the named list of the functions nobody has sorted (docs/log/Functions-2026-12-11.md), the last thing on his list that does not wait on him.
-04f876d
+# Build (Albert, Dec 12 2026, N670: the outside audit of v176, sorted with him; 14:51 "So is it 2, 4, 5, 6, 8, 12 and 13? Or more?", told nine; 14:54 "Build"): v177, the audit's fixes. (13) A tap no longer asks for a picture of every building he knows of; only of one whose box holds the finger. (5) Midwives no longer cuts out within one of the population cap. (2) The sinkhole's crack is drawn: its two missing numbers are in the book. (8) Remounts' history line says what it does. (4, 12) Three names written twice in one list: follow, trader, bestFind. (14) A demand on a vassal that would take nothing is refused. (6) A spy's stall clears the line's second clock. (9) The offline copy keeps only good answers. Four rules in the check: a tap makes no pictures; no name twice in one list; the code takes no more numbers from a list than the book holds; a research's history line agrees with the research book.
+d6472bc
 index.html
+menu.js
+econ.js
+combat.js
+sw.js
 books/measure.js
-books/units.js
+books/words.js
 books/citations.js
 books/comments.js
 tools/check.py
 tools/kept.json
 tools/build.txt
-docs/log/Functions-2026-12-11.md
 RULINGS.md
 LIST.md
