@@ -1921,6 +1921,17 @@ async def v177_offline():
         finally:
             if up: srv.shutdown(); srv.server_close()
 
+async def v178_boat():
+    """v178 (N671; the evening's measuring, item 3), the boat question in path finding. One villager's path to a tile thirty tiles off is searched while the traits book's entry for his kind counts how often it is asked for 'Float'; then the answer `floats` gives is compared with the book's for every kind of unit, asked in turn with nothing and a bare thing between, and for one thing whose kind is changed under it. In v177 the book was asked for every tile the search weighed, some thousands of times a path."""
+    async with run.game(SEED) as pg:
+        await run.step(pg, 2)
+        a = await pg.evaluate("""(() => { const u = ECON.villagersOf(0)[0], S = TICKS[u.code], h = S.has; let n = 0; S.has = function (x) { if (x === 'Float') n++; return h.call(this, x); };
+          let to = null; for (let d = 30; d > 8 && to == null; d--) for (const [x, y] of [[d, 0], [0, d], [-d, 0], [0, -d]]) { const k = fk.tileAt(u.bx + x * D.tile, u.by + y * D.tile); if (to == null && FK.walkable(k, u)) to = k; } n = 0; const p = FK.searchPath(u.k, (k) => k === to, to, D.tries.far, u), asked = n; delete S.has;
+          const kinds = Object.keys(TICKS), wrong = []; for (const c of kinds) { FK.floats(null); FK.floats({}); if (FK.floats({ code: c }) !== TICKS[c].has('Float')) wrong.push(c); } for (const c of kinds) if (FK.floats({ code: c }) !== TICKS[c].has('Float')) wrong.push(c);
+          const boat = kinds.find((c) => TICKS[c].has('Float')), o = { code: u.code }, turn = [FK.floats(o)]; o.code = boat; turn.push(FK.floats(o)); o.code = u.code; turn.push(FK.floats(o));
+          return { asked, path: p ? p.length : 0, kinds: kinds.length, boats: kinds.filter((c) => TICKS[c].has('Float')).length, wrong, turn, none: [FK.floats(null), FK.floats(undefined), FK.floats({})] }; })()""")
+        return a, pg.errors[:2]
+
 async def v176_snow():
     """v176 (N668; D488), snow on the trees by a formula. With the game paused the rule is stepped by hand: light snow in calm air at 6 degrees of frost against the closed form of the source's rule, and the looks it passes; a wind of 10 m/s, then of 4; air at 2 degrees; the hold at a step; a spruce's and a bare oak's picture at each look, by their white; ground white and trees dark, and the other way round; a save; then two seconds of play with snow falling."""
     out = {'errors': []}
@@ -2891,6 +2902,9 @@ async def check_game():
     ck, cke = await v177_crack()
     rule('a sinkhole cracks the ground (v177; Albert, Dec 12, N670; the outside audit\'s finding 2): the book\'s list for the crack holds the ten numbers the code takes, and laying the crack under his Town Center darkens the ground\'s memory round it (v176: eight numbers, and the memory unchanged: no crack was ever drawn)', ck['numbers'] == 10 and ck['allNumbers'] is True and ck['after'] > ck['before'] + 1000, f"numbers in the list {ck['numbers']}; the memory's darkness round the place before {ck['before']}, after {ck['after']}")
     rule('the v177 crack test met no error', not cke, '; '.join(cke))
+    bo, boe = await v178_boat()
+    rule('path finding asks once whether a unit is a boat (v178; Albert, Dec 12, N671; the evening\'s measuring, item 3): while one villager\'s path is searched the traits book is asked for his \'Float\' at most once (v177: once for every tile weighed, 522 times for a path of 23 tiles, and 23% of the rules\' time in a battle of 600); the path is found; and the remembered answer is the book\'s for every kind of unit, for nothing, for a thing of no kind, and for a thing whose kind changes under it', bo['asked'] <= 1 and bo['path'] > 1 and bo['boats'] > 0 and not bo['wrong'] and bo['turn'] == [False, True, False] and bo['none'] == [False, False, False], f"asked {bo['asked']} times for a path of {bo['path']} tiles; kinds {bo['kinds']}, boats among them {bo['boats']}, answered wrongly {bo['wrong']}; land, then the same thing as a boat, then land again {bo['turn']}; nothing, undefined, a bare thing {bo['none']}")
+    rule('the v178 boat test met no error', not boe, '; '.join(boe))
     of = await v177_offline()
     rule('the offline copy keeps only good answers (v177; Albert, Dec 12, N670; the outside audit\'s finding 9, one point of its four): a page served with the game\'s own sw.js is kept when it is opened with a signal; when the server answers with an error page the phone shows that page; with no signal after that it shows the good copy (v176: the error page had been kept over the good copy, and that is what the phone showed)', of['seen'] == ['GOOD COPY', 'ERROR PAGE', 'GOOD COPY'] and of['kept'] == 200, f"shown with a signal, at the server's error, with no signal: {of['seen']}; the kept copy's status {of['kept']}")
     w6, w6e = await v176_snow()
