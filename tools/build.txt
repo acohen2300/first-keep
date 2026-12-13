@@ -1,14 +1,8 @@
-# Build (Albert, Dec 12 2026, N670: the outside audit of v176, sorted with him; 14:51 "So is it 2, 4, 5, 6, 8, 12 and 13? Or more?", told nine; 14:54 "Build"): v177, the audit's fixes. (13) A tap no longer asks for a picture of every building he knows of; only of one whose box holds the finger. (5) Midwives no longer cuts out within one of the population cap. (2) The sinkhole's crack is drawn: its two missing numbers are in the book. (8) Remounts' history line says what it does. (4, 12) Three names written twice in one list: follow, trader, bestFind. (14) A demand on a vassal that would take nothing is refused. (6) A spy's stall clears the line's second clock. (9) The offline copy keeps only good answers. Four rules in the check: a tap makes no pictures; no name twice in one list; the code takes no more numbers from a list than the book holds; a research's history line agrees with the research book.
-d6472bc
+# Build (Albert, Dec 12 2026, N671: four measuring steps on v177 that evening, read-only, gave a list of four; 20:02 "Build. Go."): v178, two of the four. (3) Path finding no longer looks a unit up in the traits book for every tile it weighs, to learn whether it is a boat; it remembers the answer for the unit it was last asked about. Play is unchanged. (1) The moon no longer runs backward against the sun: a waxing moon is up in the evening and a waning moon before dawn, and its shadow falls from where it stands. This changes which hours of a night are moonlit, so what is seen by night, so play: the kept matches are recorded anew. Left for his word: the picture store's cliff (2), the second of upkeep skipped on load (4).
+f274f18
 index.html
-menu.js
-econ.js
-combat.js
-sw.js
-books/measure.js
-books/words.js
-books/citations.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
