@@ -1,7 +1,10 @@
-# Build (Albert, Dec 12 2026, N671: four measuring steps on v177 that evening, read-only, gave a list of four; 20:02 "Build. Go."): v178, two of the four. (3) Path finding no longer looks a unit up in the traits book for every tile it weighs, to learn whether it is a boat; it remembers the answer for the unit it was last asked about. Play is unchanged. (1) The moon no longer runs backward against the sun: a waxing moon is up in the evening and a waning moon before dawn, and its shadow falls from where it stands. This changes which hours of a night are moonlit, so what is seen by night, so play: the kept matches are recorded anew. (Hold; his words 20:04 to 20:18, N672: "They should be the same there shouldn't be two there is no point", "Build.") Hold is one button on the bar and on the War card: a tap puts the picked soldiers on hold where they stand and stops any marching at once; a tap when all are on hold takes it off; the pick is kept, so a tap on the map then sends them and they hold where they arrive. This takes back N599 (Hold ends the pick) and the last-led holding only where their order ends. Left for his word: the picture store's cliff (2), the second of upkeep skipped on load (4).
-f274f18
+# Build (Albert, Dec 12 2026, N673: 21:23 "It's difficult to load - and I don't know what the capacity is - it doesn't give you any info. And it's difficult to get off. Also why can't my villagers build on an enemy island?"; his four rulings at 21:31; 21:35 "Build."): v179, the ferry and the island. (1) A site can be built on wherever one of his villagers can walk, not only where his Town Center's ground reaches. (2) The ferry's card says the weight aboard against what it carries, and who is aboard; a ring on a boat with people aboard, gold with room and red when full; an enemy boat in sight shows its weight aboard. (3) Soldiers or villagers sent at a ferry are met: the ferry comes toward them, at most `come` tiles. A ferry of his that is picked and lying still casts a light on the ground as far as people can board from, green with room, gold when nearly full, red when full. (4) Sent at land, the ferry sets everyone down when it arrives, and where the land tapped is too far, on the nearest land in reach; sent at water it only moves (as it was).
+24d8449
 index.html
 menu.js
+econ.js
+books/measure.js
+books/words.js
 books/comments.js
 books/citations.js
 tools/check.py
