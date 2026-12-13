@@ -250,7 +250,7 @@ function onFront(u, look) { const B = frontOf(u.ord), h = u.hitBy, s = stat(u), 
 function order(S, t, k, face) { S.forEach(unpost); /* E2928 */ const G = t && t.foes ? tend(t) : null, A = G && aimed(G); if (G) { const U = S.filter(armed); t = U.length ? A.reduce(nearer(centreOf(U)), null) : null; if (!t) return null; } const still = !!G && G.how === STAND, theirs = t && t.side !== ME, fled = theirs ? S.filter((u) => armed(u) && broken(u)) : [], sol = S.filter((u) => armed(u) && !fled.includes(u)), vil = S.filter((u) => FK.has(u, 'Gather')); // E413 E2792
   for (const u of S) { u.go = true; u.wall = false; u.broke = false; u.holdNext = false; } // E946 E2795
   if (theirs && SIDES[t.side] && !atWar(ME, t.side)) { say(WO.foeFirst); return null; } if (fled.length) say(WO.broken, { n: fled.length });
-  if (theirs) for (const u of sol) { u.mute = false; if (u.stand && !still && !(A || [t]).some((v) => canStrike(u, v, stat(u)))) u.stand = false; } // E2747 E2800
+  if (theirs) for (const u of sol) u.mute = false; // E2747 E2952
   for (const v of vil) v.focus = v.told = null; // E1027
   if (theirs && t.kind === 'unit') { if (FK.has(t, 'Prey')) for (const v of vil) ECON.hunt(ME, t, v); }
   else if (t && t.kind === 'bld') { for (const v of vil) if (!up(t) || t.hp < t.hpMax - D.repair.within) ECON.buildAt(v, t); else if (ECON.startWork(v, t)) { if (v.att === 'focus') v.focus = v.target; } else walkTo(v, t); } // E1053
