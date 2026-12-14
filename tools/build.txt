@@ -1,9 +1,8 @@
-# Build (Albert, Dec 13 2026, N675: "Boats need the same control as units"; "Box around boats grab the boats. Same as units."; 22:00 "Go. Build"): v181, boats take the controls soldiers have. A box picks war boats and ferries, with any soldiers in it; a tap adds a boat to soldiers or boats already picked; soldiers and boats picked together take one tap as one order. Boats sent together take a tile of water each. War boats can be sent at a boxed group. Picked war boats are in the dashed reach line, and their told target wears the ring. No War card cell (the type row is full; his "Ok"). Fishing boats left out (his word).
-a79eeb2
-index.html
+# Build (Albert, Dec 13 2026, N676: "On the move.. if held or not.. to the death or not ... it should all be the same rules"; "only a few should separate not them all"; "to the death is only an attack command"; "There is no hold function in the game except the drag box"; 22:00 "Go. Build"): v182, on the move, Hold and To the death. A soldier sent somewhere strikes what is within his reach as he walks and does not stop for it. Struck on the move, a detachment turns, as many as are a threat and half again; the rest walk on. The detachment is for threats only: an enemy after one of them or with one of them in his reach; with none left it marches on. To the death lasts one attack. Fall back and Defend leave hold as set; Retreat takes it off. Hold does nothing with nobody picked.
+f05bc4e
 menu.js
 combat.js
-econ.js
+books/measure.js
 books/comments.js
 books/citations.js
 tools/check.py
