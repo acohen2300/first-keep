@@ -1,8 +1,9 @@
-# Build (Albert, Dec 13 2026, N674: "The hold has to be sticky. Maybe we should make a release button?"; "We can't add rows."; his log of 159 minutes read for how he uses Hold; 00:03 "Build"): v180, Hold as a stance. Hold only sets and never takes off. Nothing but Release takes it off: a move keeps it and so does an attack, to which held soldiers go, strike, and are on hold still. Release stands where Stop does in the War card's pad whenever a soldier the card is for is on hold. A held soldier of his wears a gold bar under his feet. Defend, Retreat, Fall back and the shield wall still take hold off, being stances of their own.
-b063d55
+# Build (Albert, Dec 13 2026, N675: "Boats need the same control as units"; "Box around boats grab the boats. Same as units."; 22:00 "Go. Build"): v181, boats take the controls soldiers have. A box picks war boats and ferries, with any soldiers in it; a tap adds a boat to soldiers or boats already picked; soldiers and boats picked together take one tap as one order. Boats sent together take a tile of water each. War boats can be sent at a boxed group. Picked war boats are in the dashed reach line, and their told target wears the ring. No War card cell (the type row is full; his "Ok"). Fishing boats left out (his word).
+a79eeb2
+index.html
 menu.js
 combat.js
-books/words.js
+econ.js
 books/comments.js
 books/citations.js
 tools/check.py
