@@ -16,7 +16,7 @@ DEEP = [  # (seed, labels tapped on the new-game screen, game minutes)
     (11, [], 20),
     (12, ['Easy', 'Han', '30 min', 'Siege'], 20),
     (13, ['Hard', 'Persian', 'Conquest', 'Silk Road', 'Hardest', 'Famine', 'Weather', 'Drought', 'Outlaws', 'Plague'], 25),
-    (7, ['Normal'], 32, 'islands'),  # v167: the Islands land; his side idle, his Town Center mended each minute so the match is not over when the first wave lands
+    (7, ['Normal'], 36, 'islands'),  # v186: 36 minutes, was 32: with the sinkhole parked the dice fall otherwise and the first wave lands at minute 34 on this seed (played out to see; at minute 32 on v185). v167: the Islands land; his side idle, his Town Center mended each minute so the match is not over when the first wave lands
 ]
 NO_UNIT = 0
 # Ceilings that may only go down (Albert, Nov 23: the rules become gates, so drift fails the check on its own)
