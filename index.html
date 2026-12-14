@@ -1464,7 +1464,7 @@ const EVS = { // E571
   flood: { start() { flood(); } },
   meteor: { says: true, start(e) { e.at = wildSpot(); }, end(e) { const k = near1(e.at, NEAR); if (!~k) return; put('meteor', k, rng); const t = things.at(-1); if (scarX) blot(t.vx + ox, t.vy + oy, ...SC.strike, SCAR.strike); fire('event', 'strike', t); fire('say', WL.events.meteor[1], WL.why.meteor); } },
   sinkhole: { start() { const B = things.filter((b) => b.kind === 'bld' && b.done >= 1 && SIDES[b.side] && !has(b, 'Line') && !has(b, 'Gate') && !has(b, 'Seat')), b = B[Math.floor(rng() * B.length)]; if (!b) return; harm(b, b.hpMax * ER.sinkhole.hit, 'sinkhole'); crack(b);
-    if (b.side === ME) fire('say', WL.sinkhole.replace('{b}', SH[b.code].name.toLowerCase()).replace('{at}', MENU.coord(b.bx, b.by))); if (b.hp <= 0) WAR.die(b); } },
+    if (b.side === ME) fire('say', WL.sinkhole.replace('{b}', SH[b.code].name.toLowerCase()).replace('{at}', MENU.coord(b.bx, b.by))); if (b.hp <= 0) WAR.die(b); } }, // E2971
   quicksand: { start(e) { const [bx, by] = wildSpot(); K.sand = { bx, by, r: ER.quicksand.r * D.tile }; }, tick() { for (const u of units) u.sand = !!K.sand && dist(u, K.sand) < K.sand.r; }, end() { K.sand = null; for (const u of units) u.sand = false; } },
   wagon: { start(e) { const a = edgeSpot(); e.units = [walker(ER.wagon.code, a, far(a))].filter(Boolean); } },
   mercs: { start(e) { const k = near1(edgeSpot(), NEAR); if (!~k) return; put('mercs', k, rng); e.f = things.at(-1); guard(e.f, rng); }, end(e) { if (!e.f) return; for (const u of [...units]) if (u.find === e.f && !SIDES[u.side]) vanish(u); if (!e.f.gone) drop(e.f); } },

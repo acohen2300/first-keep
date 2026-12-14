@@ -1,6 +1,10 @@
-# Build (Albert, Dec 13 2026, N676: "we need a way to show visible lines or markers for ambush - and high ground and low ground - mud - wind rain etc. all good or bad things ... floating words and they disappear"; "D. Build it."; 22:00 "Go. Build"): v185, floating words. Each group of his soldiers that walks, fights or lies hidden has what has just become true of it said once over it, rising and fading: red for what hurts, green for what helps.
-4648647
+# Build (Albert, Dec 13 2026, N676: "Remove the hazard"; "I asked for 3 markers - empty - some - full and a weight marker that shows how much is left open from the capacity"; "I ruled on this a while ago and I want it"; "Do best practice"; 22:00 "Go. Build"): v186, small fixes. The sinkhole never comes by itself. The ferry flies a flag, green empty, gold some, red full, with the kilograms free beside it. The ferry's light lies on the land within the plank's reach and on no water. A server's error is answered with the kept copy.
+e5fb182
+index.html
 menu.js
+ai.js
+sw.js
+books/measure.js
 books/sprites.js
 books/words.js
 books/comments.js

@@ -5,4 +5,5 @@
 const KEEP = 'first-keep-v100';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => { if (r.ok) { const c = r.clone(); caches.open(KEEP).then((k) => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }))); });
+// A server's error is answered with the kept copy when there is one (v186; Albert, Dec 13, N676: "Do best practice"): the error page is shown only when nothing is kept.
+self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; const kept = () => caches.match(e.request, { ignoreSearch: true }); e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => { if (!r.ok) return kept().then((c) => c || r); const c = r.clone(); caches.open(KEEP).then((k) => k.put(e.request, c)); return r; }).catch(kept)); });
