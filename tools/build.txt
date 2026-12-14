@@ -1,10 +1,9 @@
-# Build (Albert, Dec 13 2026, N676: "On the move.. if held or not.. to the death or not ... it should all be the same rules"; "only a few should separate not them all"; "to the death is only an attack command"; "There is no hold function in the game except the drag box"; 22:00 "Go. Build"): v182, on the move, Hold and To the death. A soldier sent somewhere strikes what is within his reach as he walks and does not stop for it. Struck on the move, a detachment turns, as many as are a threat and half again; the rest walk on. The detachment is for threats only: an enemy after one of them or with one of them in his reach; with none left it marches on. To the death lasts one attack. Fall back and Defend leave hold as set; Retreat takes it off. Hold does nothing with nobody picked.
-f05bc4e
+# Build (Albert, Dec 13 2026, N676: "The enemy fronts get that cool red boarder but I'm not sure my people have a cool boarder for a group"; "if I make a box and select 10 men they should get a boarder around the group - but a tight one like the enemies have"; "Drop rings yes."; 22:00 "Go. Build"): v183, a line round his own picked group. Two or more of his soldiers and boats picked together get one hugging line round them in the pick colour, and their single pick rings are left off.
+7f0bd25
+index.html
 menu.js
-combat.js
-books/measure.js
+books/sprites.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
