@@ -1,8 +1,7 @@
-# Build (Albert, Dec 13 2026, N676: "The enemy fronts get that cool red boarder but I'm not sure my people have a cool boarder for a group"; "if I make a box and select 10 men they should get a boarder around the group - but a tight one like the enemies have"; "Drop rings yes."; 22:00 "Go. Build"): v183, a line round his own picked group. Two or more of his soldiers and boats picked together get one hugging line round them in the pick colour, and their single pick rings are left off.
-7f0bd25
-index.html
-menu.js
-books/sprites.js
+# Build (Albert, Dec 13 2026, N676: "13. Agree. Fix it."; "they try different routes ... It needs to play like a smart real player. If they are getting crushed going up hill that's part of it too."; 22:00 "Go. Build"): v184, the rivals. A town with fewer villagers than its early count trains them whatever it earns. A wave that breaks leaves a note of where it stood; the next mark is a building no nearer than twenty tiles to the last two notes, and of the nearest three the one that climbs least.
+058d804
+ai.js
+books/measure.js
 books/comments.js
 tools/check.py
 tools/kept.json
