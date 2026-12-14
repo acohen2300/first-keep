@@ -1,7 +1,8 @@
-# Build (Albert, Dec 13 2026, N676: "13. Agree. Fix it."; "they try different routes ... It needs to play like a smart real player. If they are getting crushed going up hill that's part of it too."; 22:00 "Go. Build"): v184, the rivals. A town with fewer villagers than its early count trains them whatever it earns. A wave that breaks leaves a note of where it stood; the next mark is a building no nearer than twenty tiles to the last two notes, and of the nearest three the one that climbs least.
-058d804
-ai.js
-books/measure.js
+# Build (Albert, Dec 13 2026, N676: "we need a way to show visible lines or markers for ambush - and high ground and low ground - mud - wind rain etc. all good or bad things ... floating words and they disappear"; "D. Build it."; 22:00 "Go. Build"): v185, floating words. Each group of his soldiers that walks, fights or lies hidden has what has just become true of it said once over it, rising and fading: red for what hurts, green for what helps.
+4648647
+menu.js
+books/sprites.js
+books/words.js
 books/comments.js
 tools/check.py
 tools/kept.json
