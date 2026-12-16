@@ -2754,7 +2754,7 @@ async def v152_fast():
         seen = [0, 0, 0, 0]
         for _ in range(60):
             await run.step(pg, 0.1)
-            q = await pg.evaluate("(() => { const u = T52s.a, lk = U[u.code][1], look = (u.alt && SPRITE[lk].alt) || lk, col = SIDES[u.side].col, sp = unitSprite(u, 1), pose = (fr) => sp === figure(look, col, rankOf(u.code, u.side), fr, 1, kitOf(u.side, u.code)), ha = K.t - (HIT.get(u) ?? -Infinity), fresh = !moving(u) && ha <= DRS.body.lunge[0]; return [pose(D.strikePose), pose(0), fresh, pose(D.strikePose) === fresh]; })()")
+            q = await pg.evaluate("(() => { const u = T52s.a, lk = U[u.code][1], look = (u.alt && SPRITE[lk].alt) || lk, col = SIDES[u.side].col, sp = unitSprite(u, 1), X = PIC[lk], pose = (fr) => sp === (X && X.poses ? picOf(X.poses[PX.pose[fr]], 1, X.q || PX.fig, col) /* v189: a look with pictures strikes in its striking picture */ : figure(look, col, rankOf(u.code, u.side), fr, 1, kitOf(u.side, u.code))), ha = K.t - (HIT.get(u) ?? -Infinity), fresh = !moving(u) && ha <= DRS.body.lunge[0]; return [pose(D.strikePose), pose(0), fresh, pose(D.strikePose) === fresh]; })()")
             seen = [a + int(b) for a, b in zip(seen, q)]
         out['strike'] = seen; e += pg.errors[:1]
     async with run.game(SEED, setup=('Normal',), test=False) as pg:
