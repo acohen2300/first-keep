@@ -413,10 +413,10 @@ async def troops():
         return got, words, new
 
 async def site_taps():
-    """A tap on one's own site, twice: the site stands, its card is open, no trash pops up by the finger and no word 'undefined' shows anywhere."""
+    """A tap on one's own site, twice: the site stands, its card is open, no trash pops up by the finger and no word 'undefined' shows anywhere. Since v188 the site is looked for all along the south of the Town Center before the north of it: the first place found used to be five tiles straight behind the Town Center, and his picture of it stands a quarter taller than the drawing (76 against 62), so its tower covers that site on the screen and a tap there is, rightly, the Town Center's (v188's second whole check failed this rule so; RULINGS)."""
     async with run.game(SEED, test=True) as pg:
         await run.step(pg, 5)
-        await pg.evaluate("""(() => { const h = fk.seatOf(0), N = fk.N, k0 = fk.tileAt(h.bx, h.by); for (let r = 8; r < 30; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[k0 % N + d, Math.floor(k0 / N) - r], [k0 % N + d, Math.floor(k0 / N) + r]]) if (ECON.canPlace('BR1', i, j)) { window.ZQS = ECON.site(0, 'BR1', i, j); return; } })()""")
+        await pg.evaluate("""(() => { const h = fk.seatOf(0), N = fk.N, k0 = fk.tileAt(h.bx, h.by); for (const way of [1, -1]) for (let r = 8; r < 30; r++) for (let d = -r; d <= r; d++) { const i = k0 % N + d, j = Math.floor(k0 / N) + way * r; if (ECON.canPlace('BR1', i, j)) { window.ZQS = ECON.site(0, 'BR1', i, j); return; } } })()""")
         xy = await pg.evaluate("(() => { fk.cam.x = ZQS.vx; fk.cam.y = ZQS.vy; MENU.render(true); return fk.toScreen(ZQS.vx, ZQS.vy); })()")
         for _ in range(2):
             await pg.evaluate("([x, y]) => { fk.tap(x, y); MENU.render(true); }", xy); await pg.wait_for_timeout(700)
