@@ -1,13 +1,14 @@
-# Build (Albert, Dec 13 2026, N676: "Remove the hazard"; "I asked for 3 markers - empty - some - full and a weight marker that shows how much is left open from the capacity"; "I ruled on this a while ago and I want it"; "Do best practice"; 22:00 "Go. Build"): v186, small fixes. The sinkhole never comes by itself. The ferry flies a flag, green empty, gold some, red full, with the kilograms free beside it. The ferry's light lies on the land within the plank's reach and on no water. A server's error is answered with the kept copy.
-e5fb182
+# Build (Albert, Dec 15 2026, N677: "This is a real issue. You can't tap them and they can even disappear beyond the edge. You also can't scroll there. So make it scrollable or give them a hard limit boundary."; "Held men should kill everything in reach."; "If slid up and closed the browser for a call. It didn't come back."; 21 "Yes"; 5 and 6 "this one is in your court"; 18:41 "Up to you." to Claude's "Do you want me to build number 1, the fix build, as v187?"): v187, the fix build. Boats keep to the sea within 25 tiles of the board and the camera reaches all of it. A held man of a detachment on the move answers as a man not held does. The first touch after the page comes back makes a new sound player. Random is a tile on the Map pad. The log keeps its frame numbers through a save, says when the page was opened again, why villagers left a job, and how many pictures were made a second time.
+d7c17a8
 index.html
 menu.js
-ai.js
-sw.js
+econ.js
+combat.js
+sound.js
 books/measure.js
-books/sprites.js
 books/words.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
