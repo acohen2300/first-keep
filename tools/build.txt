@@ -1,5 +1,5 @@
-# Build (Albert, Dec 16 2026, N679: "Ok build it let’s see what happens. The art is nice."): v189, his unit pictures. The 36 unit strips he made with an image model after v188 (four poses each: standing, walking, running, striking) are drawn in place of the game’s own drawing of those units, the blue repainted in each side’s colour. With the Cataphract of v188 that is 37 of the 39 unit looks; the Boar and Bison, not made, stay as drawn. The repainted copies are kept within a room so a long match does not fill the phone. Trees, berries, rocks, fields, walls and gates stay as drawn.
-20bd46b
+# Build (Albert, Dec 16 2026, N680: "It’s missing the black outlines. That’s the issue"; "The outline bolder. Whatever is cream color - lighten it. You have to establish more contrast and cleaner outlines"; "Build"): v190, the look of his pictures. Every picture, unit and building, gets a bold clean keyline cut on a hard edge; the pictures themselves are toned as the mock he chose: creams lifted toward white, contrast up, cloth’s colour up. All are resized to four pixels to a unit, the most his screen shows (v188 and v189 carried six and more).
+1d61c9b
 index.html
 books/art.js
 books/measure.js
