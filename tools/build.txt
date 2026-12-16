@@ -1,12 +1,8 @@
-# Build (Albert, Dec 15 2026, N677: "This is a real issue. You can't tap them and they can even disappear beyond the edge. You also can't scroll there. So make it scrollable or give them a hard limit boundary."; "Held men should kill everything in reach."; "If slid up and closed the browser for a call. It didn't come back."; 21 "Yes"; 5 and 6 "this one is in your court"; 18:41 "Up to you." to Claude's "Do you want me to build number 1, the fix build, as v187?"): v187, the fix build. Boats keep to the sea within 25 tiles of the board and the camera reaches all of it. A held man of a detachment on the move answers as a man not held does. The first touch after the page comes back makes a new sound player. Random is a tile on the Map pad. The log keeps its frame numbers through a save, says when the page was opened again, why villagers left a job, and how many pictures were made a second time.
-d7c17a8
+# Build (Albert, Dec 16 2026, N678: "Let’s get all these photos in the game. So do what you need. I want to see it on the next link. Let’s get going"; "Can you figure out a novel way to get the knight in there?"; "Ok let’s try it and I want to see"): v188, his pictures. The 37 buildings he made with an image model are drawn in place of the game’s own drawing of them, each on its lot, with the side’s colour as a band along the base. The Cataphract is drawn as his knight, in four pictures the game moves. Walls, gates, fields, traps and every other unit stay as drawn.
+c18e46f
 index.html
-menu.js
-econ.js
-combat.js
-sound.js
+books/art.js
 books/measure.js
-books/words.js
 books/comments.js
 books/citations.js
 tools/check.py
