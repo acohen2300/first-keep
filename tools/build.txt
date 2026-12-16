@@ -1,5 +1,5 @@
-# Build (Albert, Dec 16 2026, N678: "Let’s get all these photos in the game. So do what you need. I want to see it on the next link. Let’s get going"; "Can you figure out a novel way to get the knight in there?"; "Ok let’s try it and I want to see"): v188, his pictures. The 37 buildings he made with an image model are drawn in place of the game’s own drawing of them, each on its lot, with the side’s colour as a band along the base. The Cataphract is drawn as his knight, in four pictures the game moves. Walls, gates, fields, traps and every other unit stay as drawn.
-c18e46f
+# Build (Albert, Dec 16 2026, N679: "Ok build it let’s see what happens. The art is nice."): v189, his unit pictures. The 36 unit strips he made with an image model after v188 (four poses each: standing, walking, running, striking) are drawn in place of the game’s own drawing of those units, the blue repainted in each side’s colour. With the Cataphract of v188 that is 37 of the 39 unit looks; the Boar and Bison, not made, stay as drawn. The repainted copies are kept within a room so a long match does not fill the phone. Trees, berries, rocks, fields, walls and gates stay as drawn.
+20bd46b
 index.html
 books/art.js
 books/measure.js
