@@ -1,5 +1,5 @@
-# Build (Albert, Dec 16 2026, N680: "It’s missing the black outlines. That’s the issue"; "The outline bolder. Whatever is cream color - lighten it. You have to establish more contrast and cleaner outlines"; "Build"): v190, the look of his pictures. Every picture, unit and building, gets a bold clean keyline cut on a hard edge; the pictures themselves are toned as the mock he chose: creams lifted toward white, contrast up, cloth’s colour up. All are resized to four pixels to a unit, the most his screen shows (v188 and v189 carried six and more).
-1d61c9b
+# Build (Albert, Dec 16 2026, N681: "they all sort of blend into this brown blob"; "Tell it to redo units also"; "Build now."): v191, his units redrawn flat. 33 unit looks take the pictures he had redrawn (heavy line, flat colour, one large block of the side's colour); the Boar and Bison get pictures for the first time; looks that take no side keep their own colours; the Fishing boat keeps its sail up. Six looks wait on pictures (Wayfarer, Legionary, Immortal, Mali horseman, Chariot, War elephant) and keep v190's.
+f41850b
 index.html
 books/art.js
 books/measure.js
