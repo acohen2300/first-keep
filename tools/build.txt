@@ -1,10 +1,18 @@
-# Build (Albert, Dec 16 2026, N682: "They look to be from a different game"; "I'd do berries and finds first"; "Limit hit. Want start building"): v192, the last six units and the finds. The Wayfarer, Legionary, Immortal, Mali horseman, Chariot and War elephant take pictures redrawn flat from their first paintings' costumes, so every unit is of one hand; eleven finds (berry bush, stone, gold and iron outcrops, carcass, ruins, cemetery, campfire, treasure, bear den, fallen star) are drawn from his pictures. Waiting, in hand: four of twelve trees, stumps, sheep, piles, a standard and pennant, a trade stall.
-5bdbb54
+# Build (Albert, Dec 17 2026, N683: "Yes flat is approved"; "The ages should advance the buildings.. the tech advances the units from level one to their final level"; "I want one build but with walls too. Also I want to make sure the names are consistent"): v193, all of his flat pictures in one build. The 37 buildings redrawn flat; early looks for eight of them and the tower's four looks by age and research; the farm by season, the tree farm, the pasture with its flock, the quarry, the fishing spot, the abatis and the four traps; the look-alike units fixed, the eight upgraded soldiers shown by research, the Villager's tool by his job and the woman as every other Villager; twelve kinds of tree through the year; walls, gates and palisades joined from his kit; piles, the army standard, the elite pennant, the trade stall, the felled log. And the names: one name for each building and unit wherever it is shown.
+04b6295
 index.html
+menu.js
+combat.js
+econ.js
 books/art.js
 books/measure.js
+books/sprites.js
 books/comments.js
 books/citations.js
+books/tech.js
+books/units.js
+books/shells.js
+books/words.js
 tools/check.py
 tools/kept.json
 tools/build.txt
