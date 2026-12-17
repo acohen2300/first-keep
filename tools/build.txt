@@ -1,5 +1,5 @@
-# Build (Albert, Dec 16 2026, N681: "they all sort of blend into this brown blob"; "Tell it to redo units also"; "Build now."): v191, his units redrawn flat. 33 unit looks take the pictures he had redrawn (heavy line, flat colour, one large block of the side's colour); the Boar and Bison get pictures for the first time; looks that take no side keep their own colours; the Fishing boat keeps its sail up. Six looks wait on pictures (Wayfarer, Legionary, Immortal, Mali horseman, Chariot, War elephant) and keep v190's.
-f41850b
+# Build (Albert, Dec 16 2026, N682: "They look to be from a different game"; "I'd do berries and finds first"; "Limit hit. Want start building"): v192, the last six units and the finds. The Wayfarer, Legionary, Immortal, Mali horseman, Chariot and War elephant take pictures redrawn flat from their first paintings' costumes, so every unit is of one hand; eleven finds (berry bush, stone, gold and iron outcrops, carcass, ruins, cemetery, campfire, treasure, bear den, fallen star) are drawn from his pictures. Waiting, in hand: four of twelve trees, stumps, sheep, piles, a standard and pennant, a trade stall.
+5bdbb54
 index.html
 books/art.js
 books/measure.js
