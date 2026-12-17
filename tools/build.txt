@@ -13,6 +13,7 @@ books/tech.js
 books/units.js
 books/shells.js
 books/words.js
+books/screen.js
 tools/check.py
 tools/kept.json
 tools/build.txt
