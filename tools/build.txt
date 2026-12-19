@@ -1,13 +1,11 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 15, N677: "We should build the throne when we do the house relaying"; the first game's Throne, his locked decisions D-004 and D-070 there): P06, second build: the Throne. THIS BUILD CHANGES MAP-MAKING: a Throne stands at the middle of a map whose middle is dry land, held by the Natives with a garrison that grows back; they lay hidden traps on the four lanes to it; a side that breaks the Throne down holds it and takes a tenth of what every other side gathers. The trap loop is on.
-e496fdc
+# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 8, N637: his "no water desert"): P06, third build: a Desert. THIS BUILD CHANGES MAP-MAKING for the new kind only: a sixth land, Desert, with no river, lake or marsh, a third of the trees and sand where the grass was; each home keeps its pond, an oasis. Random can draw it. The Map pad has six tiles.
+e6806d2
 index.html
-combat.js
-econ.js
 books/measure.js
-books/sides.js
 books/comments.js
-books/words.js
 books/citations.js
+books/words.js
+books/screen.js
 tools/check.py
 tools/kept.json
 tools/build.txt

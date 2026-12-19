@@ -88,8 +88,9 @@ function depthAt(bx, by) { // E20
   const R = D.coast.round, d = (dx < R && dy < R ? R - Math.hypot(R - dx, R - dy) : Math.min(dx, dy)) - wander, IS = D.straits; if (!IS.kinds.includes(MAPK)) return [d, e]; // E2892
   const turn = (p) => ((p - B0) / D.board) * A.round * RAD; return [Math.min(d, Math.abs(bx - MID) - IS.half - IS.wander * coast.strait[0](turn(by)), Math.abs(by - MID) - IS.half - IS.wander * coast.strait[1](turn(bx))), e]; // E2919
 }
+const DRY = () => D.desert.kinds.includes(MAPK); // E3036
 function makeGround(sd, saved = false) {
-  seed = sd; const roll = dice(sd); coast = makeCoast(roll); makeStraits(sd); ROAD.fill(0); STRIP.fill(0); LAKER.fill(0);
+  seed = sd; const roll = dice(sd); TOP[GR] = DRY() ? C.sand : PC.grass; /* E3036 */ coast = makeCoast(roll); makeStraits(sd); ROAD.fill(0); STRIP.fill(0); LAKER.fill(0);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const [bx, by] = toBoard((i + 0.5) * D.tile, (j + 0.5) * D.tile), [depth, e] = depthAt(bx, by), run = D.beach + (D.cliff - D.beach) * e;
     DEP[j * N + i] = depth;
@@ -188,7 +189,7 @@ function makeForest(roll) {
   RING.forEach((_, c) => { const T = [];
     for (let v = D.edge + FR.edge; v < MID; v += FR.step) for (let u = D.edge + FR.edge; u < MID; u += FR.step) { const tu = u + jit(FR.jitter), tv = v + jit(FR.jitter), [bx, by] = corner(c, tu, tv), k = tileAt(bx, by);
       if (k < 0 || H[k] !== D.land || MARSH[k] || Math.hypot(bx - MID, by - MID) < D.middle || DEP[k] < D.edge + D.tile || far(tu, tv) < FR.home || OPENED[k]) continue; T.push([field(bx, by, tu, tv), k]); }
-    T.sort(([a], [b]) => b - a); for (const [, k] of T.slice(0, FR.trees)) FOR[k] = 1; });
+    T.sort(([a], [b]) => b - a); for (const [, k] of T.slice(0, Math.round(FR.trees * (DRY() ? D.desert.trees : 1)))) FOR[k] = 1; }); // E3036
   for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { const k = j * N + i; if (FOR[k] && [k - 1, k + 1, k - N, k + N].some((q) => H[q] !== D.land)) FOR[k] = 2; } // E39
   for (let k = 0; k < N * N; k++) if (FOR[k] === 2) FOR[k] = 0;
 }
@@ -331,7 +332,7 @@ function renderGround() {
     }
   }
   for (let w = 0; w < BANDS; w++) g.L.set('w' + w, g.L.get('w' + w) || []); // E921
-  const pure = (i, j) => [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].every(([x, y]) => x < N && y < N && stratum(H[y * N + x]) === GR), cut = (i, j, sx, sy) => P((i + DRW.half) * T + sx * LAY.seam, (j + DRW.half) * T + sy * LAY.seam, H[j * N + i]); gm.ph = 'g'; // E922
+  const pure = (i, j) => !DRY() /* E3036 */ && [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].every(([x, y]) => x < N && y < N && stratum(H[y * N + x]) === GR), cut = (i, j, sx, sy) => P((i + DRW.half) * T + sx * LAY.seam, (j + DRW.half) * T + sy * LAY.seam, H[j * N + i]); gm.ph = 'g'; // E922
   for (let j = Math.max(0, j0 - 1); j < Math.min(N - 1, j1 + 1); j++) for (let i = Math.max(0, i0 - 1); i < Math.min(N - 1, iN + 1); i++) { if (!pure(i, j)) continue; const h = H[j * N + i], flatAt = (x) => H[j * N + x] === h && H[(j + 1) * N + x] === h; let i1 = i; if (flatAt(i) && flatAt(i + 1)) while (i1 + 1 < N - 1 && pure(i1 + 1, j) && flatAt(i1 + 1 + 1)) i1++; const a = cut(i, j, -1, -1), b = cut(i1 + 1, j, 1, -1), c = cut(i1 + 1, j + 1, 1, 1), d = cut(i, j + 1, -1, 1); gm.fillStyle = PC.grass; gm.beginPath(); gm.moveTo(...a); gm.lineTo(...b); gm.lineTo(...c); gm.lineTo(...d); gm.closePath(); gm.fill(); i = i1; }
   for (let p = 0; p < STRATA.length; p++) { g.ph = gm.ph = 'c' + p; for (let j = Math.max(0, j0 - 1); j < Math.min(N - 1, j1 + 1); j++) for (let i = Math.max(0, i0 - 1); i < Math.min(N - 1, iN + 1); i++) contour(i, j, p); } if (masks) ICEM.forEach((m, l) => { const q = m.getContext('2d'); q.fill(ICEP[l]); q.globalCompositeOperation = 'destination-out'; q.fill(ICEP.land); q.globalCompositeOperation = 'source-over'; }); }; // E779
   paintGround(g, 0, N - 1, 0, N - 1, true, gm); makeSoil();
@@ -371,7 +372,7 @@ function renderGround() {
     for (const [lo, hi, s] of STRATA) {
       const tl = clamp(topL, lo, hi), bl = clamp(botL, lo, hi), tr = clamp(topR, lo, hi), br = clamp(botR, lo, hi);
       if (tl - bl < 0.01 && tr - br < 0.01) continue;
-      quad(P(x1, y1, tl), P(x2, y2, tr), P(x2, y2, br), P(x1, y1, bl), lit(TOP[s], LAY.face), s === GR);
+      quad(P(x1, y1, tl), P(x2, y2, tr), P(x2, y2, br), P(x1, y1, bl), lit(TOP[s], LAY.face), s === GR && !DRY() /* E3036 */);
     }
   }
 }
@@ -1814,7 +1815,7 @@ function makeSoil() { // E800
   const field = (o) => { const out = new Float32Array(N * N), xs = o.map(([kx, , px]) => Float32Array.from({ length: N }, (_, i) => Math.sin(i * kx + px))), ys = o.map(([, ky, , py, w]) => Float32Array.from({ length: N }, (_, j) => w * Math.cos(j * ky + py)));
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = 0; for (let n = o.length; n--; ) v += xs[n][i] * ys[n][j]; out[j * N + i] = v; } return out; };
   const score = (a) => { let s = 0, q = 0; for (const k of land) { s += a[k]; q += a[k] * a[k]; } const m = s / land.length, sd = Math.sqrt(Math.max(0, q / land.length - m * m)) || 1; for (const k of land) a[k] = (a[k] - m) / sd; };
-  for (let k = 0; k < N * N; k++) { const h = H[k], s = layerOf(k), open = h > 0 && !FOR[k] && !MARSH[k]; MLAND[k] = +(h > 0); MGRASS[k] = +(open && s === GRASS); if (h > 0) land.push(k); }
+  for (let k = 0; k < N * N; k++) { const h = H[k], s = layerOf(k), open = h > 0 && !FOR[k] && !MARSH[k]; MLAND[k] = +(h > 0); MGRASS[k] = +(open && s === GRASS && !DRY()); /* E3036 */ if (h > 0) land.push(k); }
   const MLEAN = new Float32Array(N * N), CS = CH.length / (N * N), [, c1, c2] = Array.from({ length: CS }, (_, n) => n); for (const k of land) { const c = k * CS; MLEAN[k] = clamp(MDW.lit * (CH[c + c2] - CH[c + c1] + (D.nature.lift * (RELIEF[k - 1] - RELIEF[k + 1] + RELIEF[k + N] - RELIEF[k - N])) / 2), -D.lay.lean, D.lay.lean); }
   const rel = Float32Array.from(RELIEF); score(rel); score(MTWI);
   const sg = Math.log(1 + MDW.cv * MDW.cv); MDRIFT.fill(1); for (const k of land) MDRIFT[k] = Math.exp((MDW.lift - Math.sqrt(sg)) * rel[k] - sg * half); /* E2864 */
