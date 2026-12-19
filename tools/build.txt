@@ -1,8 +1,10 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P10, first build: his new-look buildings, traps and fields. The nine early looks he settled (the Mill in dark wood) and every later building (31 and the Castle) drawn from his new sheets, each sized against the picture it replaces, the Dock 1.6 times its lot, the four Tower looks and the Camp tower brought down to 1.35 times a House of their age; the Farm in four seasons, the Tree farm grown and replanted, the Pasture with his sheep; the five traps, the Net and Caltrops lightened to show on dark grass; the Quarry darkened and warmed. A building's picture now takes its side's colour (his blue flags fly each side's own). Cut and sized by a helper from the v193 tools, checked by eye.
-b8c8ca1
-index.html
-books/art.js
+# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P29, first build: small fixes to cards and buttons, built by a helper on its own copy and brought onto the main line: the running ring alone and emptying clockwise, waiting lines thin in the same green for units and research; the cost's colour in tenths, red to white at exactly enough to deepening green; the Pasture places one after another; a building picked in the settle keeps its ghost; a second Town Center can be taken down; Town Center in the end words; the Rules' Random is Surprise; the Train tile keeps a tenth under ten (items 1, 2, 3, 6, 7, 9, 31, 106, 123).
+3437800
+menu.js
 books/comments.js
+books/screen.js
+books/shells.js
+books/words.js
 tools/check.py
 tools/kept.json
 tools/build.txt
