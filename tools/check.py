@@ -3172,6 +3172,20 @@ async def v195_bridge():
         return out, pg.errors[:2]
 
 
+async def v195_pioneer():
+    """v195, P08 (the open list, item 137: a wall that ends at a wood can be walked round through the trees; Albert, Dec 19 15:28: "We shouldn't have walls go through trees. Because that's not how life works. We need the pioneer to go in and get the trees out of the way."; E1091, N367). On the kept seed's map, by his Town Center: the first place where open ground meets a row of eight trees. Whether a Wall may stand on the first tree. Then a Pioneer of his, stood on the open tile, is sent along the row to its far end: forty seconds on, for each tile of the row, whether it is out of the woods, whether its tree lies there felled with its wood, and whether a Wall may stand there now; then Walls are laid along the row, and a rival's soldier tries each tile."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        out = await J("""(() => { const N = fk.N, h = fk.seatOf(0), k0 = fk.tileAt(h.bx, h.by), i0 = k0 % N, j0 = (k0 - i0) / N, isTree = (t) => t.kind !== 'bld' && t.kind !== 'unit', tree = (k) => !!fk.FOR[k] && fk.OCC[k] === 1 && fk.things().some((t) => t.k === k && isTree(t)), row = (k) => [0, 1, 2, 3, 4, 5, 6, 7].every((d) => tree(k + d)); let T = -1;
+          for (let r = 4; r < 70 && T < 0; r++) for (let d = -r; d <= r && T < 0; d++) for (const [i, j] of [[i0 + d, j0 - r], [i0 + d, j0 + r], [i0 - r, j0 + d], [i0 + r, j0 + d]]) { const k = j * N + i; if (row(k) && fk.walkable(k - 1, { code: 'UM23', side: 0 }) && ECON.canPlace('BW1', i - 1, j, 0, true)) T = k; }
+          if (T < 0) return null; window.ZT0 = T; const i = T % N, j = (T - i) / N; const before = ECON.placeWhy(0, 'BW1', i, j); const P = fk.spawn('UM23', 0, T - 1, fk.rng); window.ZP = P; const sent = FK.go(P, T + 7); return { before, sent: !!sent, fell: D.woods.fell.lane / D.tile }; })()""")
+        if out and out.get('sent'):
+            await run.step(pg, 40)
+            out['after'] = await J("""(() => { const N = fk.N, R = [0, 1, 2, 3, 4, 5, 6, 7].map((d) => ZT0 + d), isTree = (t) => t.kind !== 'bld' && t.kind !== 'unit', log = (k) => fk.things().find((t) => t.k === k && isTree(t)); return { woods: R.map((k) => !!fk.FOR[k]), logs: R.map((k) => { const t = log(k); return !!t && !!t.down && t.amount > 0; }), wall: R.map((k) => ECON.placeWhy(0, 'BW1', k % N, (k - (k % N)) / N)), pioneer: [Math.round(fk.dist(ZP, { bx: fk.tileMid(ZT0 + 7)[0], by: fk.tileMid(ZT0 + 7)[1] }) / D.tile), !!ZP.path] }; })()""")
+            out['walls'] = await J("""(() => { const N = fk.N, S = SIDES[0].store; S.stone = S.wood = 5000; for (const u of fk.units().filter((v) => v.code === 'UM23')) fk.vanish(u); const R = [0, 1, 2, 3, 4, 5, 6, 7].map((d) => ZT0 + d), laid = R.map((k) => ECON.plan(0, 'BW1', k % N, (k - (k % N)) / N)); return { laid: laid.map((t) => (t ? t.code : null)), closed: R.map((k) => !fk.walkable(k, { code: 'UM1', side: 2 })), faults: [...fk.faults()].length }; })()""")
+        return out, pg.errors[:2]
+
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -3893,6 +3907,9 @@ async def check_game():
     rule('it lays and pays for the bridge and sets a crew to it, and he is told (v195, P07; E3046): a piece for every tile, each its own Bridge and unfinished, paid in wood piece by piece, its nearest villagers set to build it up to D499\'s crew', bp.get('ok') is True and bp.get('sites') == bp.get('n') and bp.get('own') and bp.get('paid') == bp.get('n', 0) * bp.get('each', 0) and 1 <= bp.get('crew', 0) <= bp.get('crewMost', 0), str(bp))
     rule('ten minutes on the bridge is across and its waves can go by land (v195, P07; E3046): every piece finished, its home and his one walking region, a soldier of its finds a way to his Town Center, and the plan is cleared; his match log has the word that it was begun toward him and that it is across, once each (by the time news takes to reach him)', bb[0] == bb[1] > 0 and bb[2] is True and bb[3] is True and bb[4] is True and bb[5] == 1 and bb[6] == 1, f'finished, pieces, one region, plan cleared, a soldier\'s way, told begun, told across: {bb}')
     rule('where a way by land is open no bridge is laid (v195, P07): on Coast, no crossing and no bridge; and the test met no error or fault', bg.get('coast', [1, 1, 1]) == [None, False, None] and not bge and not bg.get('faults'), f"coast {bg.get('coast')}; errors {bge}; faults {bg.get('faults')}")
+    pn, pne = await v195_pioneer(); pn = pn or {}; pa = pn.get('after', {}); pw = pn.get('walls', {})
+    rule('a Pioneer clears the way for a wall through a wood (v195, P08; the open list, item 137; Albert, Dec 19 15:28: "We need the pioneer to go in and get the trees out of the way"; E1091): by his Town Center, where open ground meets a row of eight trees, a Wall may not stand on the first tree; a Pioneer sent along the row reaches its end, and forty seconds on every tile of the row is out of the woods, its tree lying felled with its wood for villagers to gather, and a Wall may stand there', bool(pn.get('before')) and pn.get('sent') is True and pa.get('woods') == [False] * 8 and pa.get('logs') == [True] * 8 and pa.get('wall') == [''] * 8 and pa.get('pioneer', [99])[0] <= 1, str(pn)[:1500])
+    rule('the wall then laid along the Pioneer\'s row closes it (v195, P08; E1091): a Wall laid on each of the eight cleared tiles, and each tile closed to a rival\'s soldier; the test met no error or fault', pw.get('laid') == ['BW1'] * 8 and pw.get('closed') == [True] * 8 and not pne and not pw.get('faults'), f"{pw}; errors {pne}")
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None

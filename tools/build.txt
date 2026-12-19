@@ -1,12 +1,5 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; the open list, item 25: the computers drown their soldiers and never build bridges): P07, second build: computers that bridge water. A computer whose foe it cannot reach by land lays a bridge across the narrowest water between its land and his, pays for it, sets a crew to build it piece by piece from its own shore, and waits; with the bridge across, its waves go by land. Only when no bridge can be laid does it use ferries, as before. He is told when a bridge is being laid toward him and where.
-5d55a93
-index.html
-ai.js
-econ.js
-books/measure.js
-books/comments.js
-books/words.js
-books/citations.js
+# Build (Albert, Dec 19 2026, 15:28: "We shouldn't have walls go through trees. Because that's not how life works. We need the pioneer to go in and get the trees out of the way."): P08, first build: the wood at a wall's end, his way. No change to walls: they keep off trees. The Pioneer (N367, E1091) already fells the trees in its lane, leaving clear ground with the logs lying for villagers; a test now proves a wall can be laid where it cleared, and that the wall closes the row.
+15e8b0f
 tools/check.py
 tools/kept.json
 tools/build.txt
