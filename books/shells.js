@@ -113,5 +113,5 @@ BOOK("shells", {
  "UB1": {"name": "Fishing boat", "layer": 120, "look": "fboat", "pace": "D86.row", "body": "boat", "ticks": ["Walk", "Float", "Fish", "Health"], "upkeep": "D211.boat", "cite": ["N640", "N641", "N642"]},
  "UB2": {"name": "War boat", "layer": 120, "age": "Bronze", "look": "wboat", "shot": "arrow", "pace": "D86.oars", "body": "warboat", "ticks": ["Walk", "Float", "Volley", "Health"], "voice": "pickTwang", "upkeep": "D211.warboat", "cite": ["N643", "N644", "N642"]},
  "UB3": {"name": "Ferry", "layer": 120, "look": "ferry", "pace": "D86.sail", "body": "ferry", "ticks": ["Walk", "Float", "Ferry", "Health"], "upkeep": "D211.ferry", "cite": ["N644", "N642"]},
- "MH5": {"name": "Pirates", "layer": 120, "look": "wboat", "shot": "arrow", "pace": "D86.oars", "body": "warboat", "ticks": ["Walk", "Float", "Volley", "Health"], "cite": ["N684", "N694"]}
+ "MH9": {"name": "Pirates", "layer": 120, "look": "wboat", "shot": "arrow", "pace": "D86.oars", "body": "warboat", "ticks": ["Walk", "Float", "Volley", "Health"], "cite": ["N684", "N694"]}
 });

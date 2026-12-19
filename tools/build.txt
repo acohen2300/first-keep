@@ -1,8 +1,8 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 15, N677, of the homes moved inward for a rounder island: "Do you have a better way."; of the coast varied: "Sure why not."): P06, first build: the homes moved in and the island rounded. THIS BUILD CHANGES MAP-MAKING: every seed lays a new map. The corner's frame, in which a home and its first stores are laid, starts 200 in from the land's corner; the corners are rounded on a quarter circle of 1000 where it was 300; the shore between the homes wanders up to 150 either way where it wandered 110.
-26e0c64
-index.html
+# Build (a mend, Dec 19 2026): in P05 the pirates' galley was given the code MH5, which the Wayfarers already had; the later entry took the earlier one's place, so a Wayfarer would have been a boat. The pirates are MH9; the Wayfarers' entry and numbers are as they were; the check now refuses a code used twice in a book.
+405bcb2
+books/shells.js
+books/sides.js
 books/measure.js
-books/comments.js
 tools/check.py
 tools/kept.json
 tools/build.txt
