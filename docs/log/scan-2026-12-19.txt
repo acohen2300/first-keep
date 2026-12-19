@@ -1,0 +1,499 @@
+ok    villagers keep to the find they were sent to, and a worker at a farm stays when raiders come
+ok    fields may touch each other, a house keeps one tile from a house and two from the rest
+ok    your workplaces show who works them: the board draws the flags, glow and idle marks with no error
+ok    the copy log says how a band order ended and what killed anyone with no killer
+ok    a villager whose find runs out goes idle, and a minute idle walks home to the town center
+ok    a tap on your own site only picks it: two taps leave it standing with its card open, no trash by the finger, no "undefined"
+ok    every word floating over the map has its dark patch at the book strength, and a redrawn card keeps them in place; a box that carries its own shade has
+ok    a tapped button is pressed when the finger lands and let go after; a tap that redraws it still shows the press; nothing stays pressed
+ok    a band ordered at a town centre far round a forest finds the way (his Timberland map, D28 to D4)
+ok    a boxed group coming on (v135; a tap on its last man made the group until then): nobody goes for the man at the back, every soldier fights a man of it
+ok    a group moved past archers who shoot it fights them and goes on to its spot: at the end none of the five is left within bowshot of ours, at least thre
+ok    struck on a move, a detachment turns on the party that struck it and the rest walk on (v182; Albert, Dec 13, N676: "only a few should separate not the
+ok    foot sent at archers run in under the arrows and get within 3 tiles of them
+ok    the war elephant: its blow tramples more than the one man it strikes, enemy foot near it lose nerve, arrows shake it, and gone amok it tramples its ow
+ok    Wide takes half of an arrow that Line takes whole (Albert's Nov 21 Wide, derived from its spacing)
+ok    a computer with no wood and 9,000 iron takes hands off iron for wood within a minute and a half
+ok    the people cell reads people over room before the cap (Albert, Nov 24: caps showing)
+ok    the villager card has Build, and its job tile says how many work that job
+ok    fishing needs no Dock (v169; Albert, Dec 10, N651: "villagers can fish anywhere"; before, Nov 24: sent to fish with no Dock they laid one): two villag
+ok    a wall piece stands on a bank and in wading water, never in deep water, so a wall can run to the water with no gap (Albert, Nov 24)
+ok    the research that did nothing now moves what the game reads: warmth, push, guides, twin; with Midwives two villagers train in the time of one
+ok    a wave leaves only on a whole route to its mark, and turns home at once when it stands with no way on
+ok    a side's last Town Center falls: the felling side takes the whole store, the fallen keep what every side starts with and fight on; with its last villa
+ok    a Train tap on a full line goes to the least busy barracks with room, says so in a note, and is refused only when every line is full
+ok    thin ice: at four fifths of the thickness that bears him safely no soldier of any side gets a way onto the ice (since v140 a computer may by its natur
+ok    the alarm leaves nobody idle in the open: every building with room fills, the rest gather beside the town center
+ok    a soldier with no way to its foe strikes the enemy wall or gate in the way, and goes back to the foe once a piece falls (D400)
+ok    taking the first item out of a queue restarts the clock: Back on a Town Center queue of a villager then an age leaves the age-up its whole time, not a
+ok    a camp piece raised by soldiers alone rises at their hands, as a villager's would: its crew does not grow step on step
+ok    a side whose Town Center falls while raising the age, with another standing, can start the age-up again at the other
+ok    a villager with no path to a farm leaves no one counted on it: it shows idle and the next villager sent works it
+ok    troop boxes (Albert, Nov 26): War opens with nobody picked; a type picks its own, minus trims one and the trim survives adding a type; a lit box tappe
+ok    the troop boxes say how many each would pick, and picked/there on a trimmed type
+ok    New is the soldiers never given an order: eight archers put on Hold leave it, Hold keeps the pick (Albert, Dec 12, N672, taking back N599), and New th
+ok    the War card reads Attack, Move, Hold, Form (showing Line), then the pad To Death, Defend, Stop, Retreat; nothing is lit as it opens, and with nobody 
+ok    with nobody picked, Retreat does nothing (Albert, Nov 22: it sent the whole army); Move picks nobody, sends nobody and lights (N585)
+ok    Retreat is a switch (Albert, Nov 26): on, the picked foot walk home, the box lit, Hold off and the pick kept; tapped again they stop where they stand,
+ok    the log records what the thumbs did (N584): a tap on a soldier is an add, a tap on ground with him picked an order, a tap on ground with nobody picked
+ok    the copied log carries the taps, the screen and the tap counts, keeps the whole match (no cap a match can reach), and copies in parts that put back to
+ok    the building ghost, held one tile past the smallest gap a pair may keep and a row off, snaps to that gap: 1 between houses (it stopped at 2), 0 betwee
+ok    after a building the next ghost continues the pattern at the smallest gap the pair may keep (Albert, Nov 27, N586): beside a lone house at 1 tile (it 
+ok    Attack and Move arm (Albert, Nov 27, N585): the command first, with nobody picked, lights and picks nobody; the troops picked after it send nobody and
+ok    the troops first: Move with no target lights and sends nobody; the next tap on the map sends them all and puts the light out
+ok    an armed command tapped again goes out; the other one takes the light; closing War puts it out
+ok    with Move lit a tap on an enemy still attacks it, and the light goes out
+ok    Help opens: its six tabs and text on the glass, a Close on its title row, and Close shuts it (N585: it opened blank from v114 to v118)
+ok    a second fault pauses the game and leaves the bar and the pause screen on the glass (N585: it set a tab that does not exist and the bar went)
+ok    picking on the map (N582): a tap on a soldier picks him and opens War, a tap on another adds him and the card shows both (picked/there), a tap on one 
+ok    with soldiers picked a tap on the map is the order, no button: on ground they march there, on an enemy they are sent at it; the pick ends
+ok    with nobody picked a tap on an enemy primes it and opens War with no card; soldiers picked, Attack fires at it, the target is dropped and the pick end
+ok    open ground primes only while War is open, and a second tap on it lets it go; Move with no target sends nobody and keeps the pick (it is armed: the ru
+ok    a tap on your own building is never a troop order: the held foot stay, the pick is let go, War closes and the building's card opens
+ok    the box starts after a quarter-second hold and takes soldiers only when it holds any
+ok    soldiers sent at an enemy unit by a tap seek him while he walks away (Albert, Nov 26)
+ok    courage on the War card: eight foot set upon by sixteen; Normal ones break, Focused hold three times the losses, To death never run
+ok    Hold is die in place: the held foot neither move from their spot nor break with twenty foes on them
+ok    the War card lights the whole box of a switch that is on, To Death, Hold and Stop for the picked group (with Hold lit the pad shows Advance and Fall b
+ok    Hold survives a Move, and an Attack out of reach too (v180, N674; before, the attack ended it); paused archers take no target with foes in range, and 
+ok    Specialty: foot in front, archers behind them, siege at the back, cavalry off the right flank
+ok    a big army moved at once arrives: no soldier walks in place short of his spot
+ok    the Store's Steward (Albert, Nov 23): six tiles, Idle & new sends idle villagers to work, All workers moves workers to match the mix
+ok    Fall back: the picked foot walk away from a nearby enemy group, re-form, then go back in at the enemies they left
+ok    an error is kept once by the line that failed, however often it comes: said in the mail with the match going on, and in the copied log with its count 
+ok    a failed save says why and is kept as an error: with no storage, and with a part that will not pack (N587: "Storage may be full" was a guess)
+ok    a tick answer that fails every step stops nothing: sim never throws, the answer after it runs every step, villagers gather, and the picture is still d
+ok    one failing soldier, villager, building queue or healer cannot stop the rest: the nine foot beside a soldier whose every blow fails kill their enemy, 
+ok    time in the pause menu is not a slow frame: after a pause of a second and a half the slowest frame the log keeps is under a second (N587: it logged 1.
+ok    ring sizes at the feet: 7 on foot, 11 mounted, 15 elephants and engines; the Scout, drawn on foot, and the wild's animals keep 7 (Albert, Nov 28, N588
+ok    the rings one frame draws: the wild's grey and dashed and never whole, a rival's its side's colour and whole, his own blue or yellow and thin on foot 
+ok    War open draws no second ring round his picked soldiers (N588: ten green rings round ten picked foot before)
+ok    the ring round a target is broken, four arcs: red round a soldier he is sent at and round a building he is sent at, gold round one tapped and waiting;
+ok    a new order wipes the jam memory: engines told again while walking, a jam already counted against each, start the new road clean (Albert, Nov 28, N589
+ok    engines climb a bank and arrive: on his map, four engines sent from U31 to T29 over a 27% bank are all there 170 s on, none stood down short, and the 
+ok    wind does not slow a walker (Albert, Nov 25; audit F2): a villager's pace in no wind and in 12 m/s each way
+ok    a villager delivers only to a finished drop site, and with no finished Town Center the villager button says so (audit N7, N12)
+ok    with Alliances off no alliance can be asked for and nothing is paid (audit N8)
+ok    Hold pressed on a march says the march is stopped, and standing still says holding (Albert, Nov 28: "Yes"; audit A6)
+ok    a held archer leaves the wild alone: four held archers 4 tiles from a deer, 70 s (found Nov 28: they shot it)
+ok    native raiders keep their go-home time and go home when it runs out (found Nov 28 in his v120 log: they never did)
+ok    a side falls only with no Town Center, no unit and no finished building that can make one, and its other buildings stay (Albert, Nov 28)
+ok    the rules-bugs tests met no error
+ok    Train and Learn at once on a building card: the Barracks shows its units, a hairline, then its research, and has no Learn tab (Albert, Nov 28: "Both a
+ok    where Train and Learn do not fit in six tiles the last tile opens the research: the Stable in the third age (N591)
+ok    Form steps Loose, Line, Specialty, Wide; the pad shows To Death and Defend with Hold off, Advance and Fall back with Hold on, and men never moved are 
+ok    two Advances take a held group about 10 tiles along its last Move and a Fall back about 5 back, still facing forward and holding (N591: a step is 5 ti
+ok    the two-cards tests met no error
+ok    difficulty is thinking speed only: Easy, Normal and Hard keep only the seconds between turns (2, 1, 0.5) and the safe start, 6 minutes on Easy alone (
+ok    a side whose army is gone counts as losing to a computer with soldiers, and not the other way round (rule 4: attacked until it falls, refused peace)
+ok    the computers-try-to-win test met no error
+ok    a wall-building computer's walls do not hold back its age: on his map Red is in its third age by minute 15, or in its second with the third bought and
+ok    the ramp (Albert, Dec 1, N598): on his map every computer has its 50 villagers by minute 10 and soldiers by then (before it they had some 20 villagers
+ok    the ramp runs while a computer has fewer than its 50 villagers and the match is under 20 minutes old, and not after either
+ok    soldiers owed on the ramp: none to villager 15, one for every two villagers to 45, then three for each villager to 50 (Albert, Dec 1: "2:1 ... startin
+ok    on the ramp a computer trains a soldier when one is owed, even while it saves for an age, and at once when attacked; after the ramp its personality's 
+ok    farms allowed by age are 6, 12, 16, 18, 20 before research (Albert, Nov 30, N596: "6,12,16,18,20 is what I would do")
+ok    grazing (N597): a rider and an elephant standing still outside winter eat a foot soldier's share; walking, or standing in winter, each eats its own; a
+ok    To the death sets courage and nothing else (Albert, Dec 2, N599): ten cavalry switched to it three seconds into an 18-tile move still arrive (before v
+ok    To the death with nobody picked sets the soldiers last ordered, lit for them, and a second tap turns it off and says so; with nobody ever ordered the 
+ok    a held soldier strikes what strikes him (N599): ten held cavalry against ten swordsmen who keep coming keep at least six alive after 45 s and bring th
+ok    an attack order leaves broken soldiers running, says how many and keeps the pick when all of them have broken; To the death turns them round at once a
+ok    a quarry holds no stock and has nothing to replant, as its own note says; a farm is laid with its full stock (N599)
+ok    a research tile says what it does in a third line that fits the tile: amount first, then what it reaches or the effect's word (Albert, Dec 1: "+10% fa
+ok    a research that reaches only what he has none of says so in red and names it; with a farm laid the same tiles say what they do (Albert, Dec 2: "I do t
+ok    a tap on a foe is that one man: the soldiers sent go for him and the order has no group (Albert, Dec 2, N600: "When you tap a singular person, then it
+FAIL  a box over three of five foes standing together is all five, and not the five standing twelve tiles off (N600: "anything that moves inside that box ca
+      members, any of the others, the order's name, the order holds the group, pursuit, types dropped: [5, False, 'their group of 5', True, 'engage', 'bld,folk']; most on one man, men of it reached, most on the others, [order still on it, of it still fighting]: [3, 4, 0, [False, 0]]
+ok    the group lives: a soldier who walks in within two tiles of one of its men joins it; one who walks off is dropped once he is past the group's link fro
+ok    types (N600: "you could pick an unpick. You should do the same thing for the enemy"): a group with soldiers in it starts with its people and buildings
+ok    Stand moves nobody: six archers sent under stand at a group twelve tiles off stay where they are with no target while the order lasts, and all six sho
+ok    a group boxed outside its town and then back beside its own Town Center is let go: the order is over and nobody is still on it (the promise of Nov 21;
+ok    a box over theirs with nobody picked aims at them and turns the War card to Them (N600): gold outline, Foot 5 lit, Attack dim until soldiers are picke
+ok    then a box over his own picks them, turns the card to Us and keeps the aim ("if you box a group of their people first, then you have to decide who we'
+ok    the Them card on a group soldiers are at: Pursuit steps chase, stand, engage; with its only type dropped the order waits with no target and with the t
+ok    the box is a tap on many (N600): his soldiers picked and then a box over theirs sends them at once ("that means to go"); one box over both picks his a
+ok    sixty-five archers in a knot told Hold and Wide stand formed within 20 s of game clock (30 s before v135 on the same ground; 2 min 46 s in his four pi
+ok    a queue is not a jam (v161, N636; Albert, Dec 6: "Armies ignoring orders"): when twelve swordsmen and eighteen archers are moved fourteen tiles as one
+ok    a moved group forms up facing the way it was sent with its foot in front, and one Advance moves it on without turning it: it settles within 10 s with 
+ok    a wave whose target no route reaches goes for the wall and breaks in (the sitting of his v134 match replayed: a building inside a closed ring of forty
+ok    a second press on To the death within a second is ignored, and one after a second counts (his v134 log: two taps a game-second apart at 49:08 turned i
+ok    rings say what a soldier is doing (N600; drawn, counted on the canvas): three on Hold add three inner rings and two told To the death two filled ones,
+ok    eight picked archers show one line round what they can reach, nowhere nearer than their reach on flat ground and more than a tile farther downhill; on
+FAIL  "Your X is attacked at Y" goes to the match log and not to the mail (535 of his 537 mail lines); with a struck camp off the screen one arrowhead point
+      things struck, arrowheads' ways (0 east, 2 south, 6 north), in the log, in the mail, a nearest-foes marker, the red dot, ways from the camp: [2, '6', True, 0, True, True, '']; errors []
+ok    the pause card and the end card carry the log's block: the build and the match time, Share, and every part at once (Albert, Nov 29, N592: "it only sho
+ok    Share hands the phone one text file named with the build, its text the whole log; parts copy in any order, read Copied and light, and the game stays p
+ok    the log records its page, the time limit, saves with their size, research, tips, the units, the sky and who is at war each minute, a computer's jobs a
+ok    each tip fires at its cut-off from the book and is silent one short of it (D466): the cap, idle, food, upkeep, losses, raids, the reason most refused 
+ok    the food tip counts winter minutes and says the least the weather leaves the fields, from the book (v143: it was the fields' flat winter share); the c
+ok    the retuned tips say what was seen in his first v129 log (N594): the food tip gives the villagers on food and the farms standing of those allowed, and
+ok    the three tips put right from his 117 and 267-minute logs (N595): the people-cap tip is silent with his cap within reach of the most a side may hold; 
+ok    the log-card tests met no error
+ok    the Jobs bar teaches what it does (v136; Google's read of v135): one tap on its plus for a job marks that job learned, where until v136 nothing was ma
+ok    a tap on the map that resumes a paused game takes the Paused panel down (v136, Dec 7 audit): the panel is up while paused, and after the tap the game 
+ok    a big fight stays cheap (v136, Dec 7 audit: 71 ms a step at 180 a side): forty swordsmen a side fighting to the death, the game asks who stands near a
+ok    paused, the screen may sleep (v136; Google's read of v135): the lock is held while the match runs, and let go once the game has been paused a moment
+ok    paused, the camera still glides to where it is sent (v136; Google's read of v135): sent over 200 px off while paused, it arrives and stops, the game s
+ok    a pause does not walk the picture back up to full quality (v136; Google's read of v135): set one step down and left paused for three times the climb w
+ok    the v136 tests met no error
+ok    Hold on men fighting in the middle of a Move leaves them able to shoot (v137, Dec 7 audit: 0 of 10 shot, they still read as marching past): ten archer
+ok    after an attack order nobody walks off to an old Move spot (v137, Dec 7 audit: all ten did): ten swordsmen struck on a Move by three archers, at least
+ok    a Move during a fight means leave (Albert, Dec 7; before, the first blow after the order turned all of them back within a quarter second): twenty-five
+ok    men given a target and then a Move look for new enemies again (v137, Dec 7 audit: they looked at nobody until struck): ten archers sent at a man 22 ti
+ok    men on an attack order at one building fight back as a group when soldiers strike them, and go back to it (Albert, Dec 7; before, none turned): twelve
+ok    the v137 order tests met no error
+CRASH cv = cv['caravans']
+      cannot access local variable 'cv' where it is not associated with a value
+ok    a rival soldier who broke once attacks buildings again on his next order (v137, Dec 7 audit: he never did, for the rest of the match): twelve such men
+ok    a rival soldier who broke at home and rallied is free for the next wave (v137, Dec 7 audit: he held his spot for good and was never sent again): of fo
+ok    a rival party sent to hold a place gets there though he can see it (v137; Google's read of v135: it weighed his foes, which are its own men, and stopp
+ok    a soldier turned by a priest brings none of his old orders (v137; Google's read of v135): one on Hold, Pause, To the death, sent, waiting to hold, bro
+CRASH rule('the rivals\' caravans are given routes (v137; Google\'s read of v135, measured: 52% 
+      0
+ok    the v137 rival tests met no error
+ok    rain and snow that have all but stopped no longer blunt blades (v137, Dec 7 audit: after the first shower every blow was 15% weaker for the rest of th
+ok    ground cleared of trees can be built on (v137, Dec 7 audit: the tiles stayed forest for ever, "Something is in the way"): the trees round a spot gathe
+ok    a quarry worker who arrives with a full load of stone earns, and hands the load in (v137, Dec 7 audit: 0 stone in 140 s): in a minute the store gains 
+ok    the v137 world tests met no error
+ok    a tile picked on a card is edged green (Albert, Dec 7: "I don't like the red rings when research or spawning is happening"; it was the menu's red)
+ok    the cost on a tile fades with the store (Albert, Dec 7: "It's supposed to fade red to green", as Build 80 did; it stepped red, white, green): with non
+ok    each resource in a price takes its own colour and none is underlined (Albert, Dec 8 07:54: "if I have food that should be green and if there is no woo
+ok    one flag an order, over its own men (Albert, Dec 7; two armies sent two ways had one flag between them, 75 px from either): two groups sent two ways e
+ok    a tap inside the outline of a waiting group lets it go (Albert, Dec 7: "I would figure it unselects it?"; it aimed at the man under the tap): six riva
+ok    the v137 screen tests met no error
+ok    a villager a soldier strikes hand to hand strikes back (Albert, Dec 7: "They should defend themselves no matter what"; before, never): one villager ca
+ok    villagers who would clearly win gang up (Albert, Dec 7: "if they can gang up on an attacker that's just smart common sense"; before, eight died to one
+ok    villagers do not gang up when they would not clearly win, nor on an elephant: against three cataphracts no villager who is not being struck fights, an
+ok    the rivals' villagers do the same (Albert, Dec 7: "Yes same for both"): eight of theirs and one swordsman of his sent at them: at least five turn on h
+ok    the follow camera (Albert, Dec 7: "Add follow"; wanted since Nov 21, and nothing in the game turned it on): the round control is not there with nobody
+ok    rally points (Albert, Dec 7: "We def need rally points"): a training building's card has Rally; a tap arms it (it reads Tap ground), a tap on the grou
+ok    the v138 tests met no error
+ok    a priest left to himself converts (v139, N611; before, only who he was sent at): the rival swordsman six tiles off is his within 25 s; the priest then
+ok    the priest's card has one switch, Converts by himself, green while on, and neither Build nor the villagers' job tiles; tapped off, he leaves the man a
+ok    two priests do not go for one man, and the rivals' priests convert too (the same rules for every side): of two priests one walks out; a rival's priest
+ok    a priest and a medic picked with soldiers go with those soldiers (v139; before they were told nothing and trailed whoever marched nearest): 45 s after
+ok    a spy lives through what he does (Albert, Dec 7: "My spy gets killed. What's the point of a spy then?"; N610): sent at a rival's market he takes a fif
+ok    a spy sent again before his rest is over waits beside the building and acts when it is over
+ok    the v139 tests met no error
+ok    the ice's numbers (v140, D470): the characteristic length of 10 cm ice is 2.6 m; the bowl is 1, 0.63, 0.258, 0.065, 0 at 0 to 4 lengths and nothing be
+ok    the ice feels the army, not the man (Albert, Dec 7 23:27; before, a tile bore whoever stood on it): 25 swordsmen standing a tile apart on ice that bea
+ok    room at the shore (v140): with three men standing a tile from where he would step on, his swordsman waits in Thin out, in One at a time and when he ha
+ok    the gamble (Albert, Dec 7 23:24: "the ice based off personality of the player / ai"): on ice at four fifths of what bears a swordsman safely his own d
+ok    the card's verdict by mode (v140): for 25 swordsmen on 8 cm, Normal breaks, single file is risky, Thin out and One at a time are safe and Go around is
+ok    the gamble is offered, never taken for him (Albert, Dec 7 23:24; Nov 21: his soldiers drowned on ice a mode let them onto): a swordsman tapped onto ic
+ok    the v140 tests met no error
+ok    the economy is kept per minute under the longer clock (Albert, Nov 10: "the day and season doubled to slow the sky, the economy kept per minute"; v141
+ok    the clock (Albert, Dec 8 00:27: "too much night and it comes to often. Seasons should be slower"): a day is 480 s, a season three days and a year four
+ok    a bridge is laid out from a bank over water too deep to wade (Albert, Dec 7 23:33: "Build bridge"): every piece of a line from bank to bank is accepte
+ok    a finished bridge is ground for every side (Albert, Dec 7 23:41: "without guards - would enemies not be able to use others bridges?"): his swordsman's
+ok    what a bay bears is beam bending worked from the book (D471, N616): two oak logs 0.2 m thick over a 5 m bay break under 8 × logs × strength × π d³ / 3
+ok    a bridge can be broken under those crossing (Albert, Dec 7 23:41): a piece killed under a man drops him in the water, a man two pieces on keeps his fo
+ok    the v142 tests met no error
+ok    the felt air is the weather services' wind chill (N618): 0 °F in a 15 mph wind feels like -19 °F (-28.3 °C, to within half a degree); above 10 °C, or 
+ok    the winter's severity (Albert, Dec 8 00:27: "scale down to 40% in relation and proportional to the weather"): fair weather costs nothing; frost alone 
+ok    every one of those losses has its remedy, and it works (Albert, Dec 8 00:31: "All negatives have a positive solution"): in the worst weather Chimney a
+ok    the share is what gathering, the fields and the march are multiplied by: in the hard snowstorm a tree and a field give the work share of what they giv
+ok    a building rises by the same share: two villagers raising a timber building, timed over 4 s in fair air and 4 s in a held frost of -8 °C, add to it in
+ok    the Weather sheet (Albert, Dec 8 00:27: "a time / season / weather / precipitation/ wind vane and weather legend"): the ribbon's season and clock cell
+ok    every penalty shows how to avoid it, overcome it and master it, and what he holds (Albert, Dec 8 00:36: "you should be able to see how to avoid it and
+ok    the v143 tests met no error
+ok    the Market haggles (Albert, Dec 7: "stock market like ... Dynamic"): at rest every one of the six wares stands within the day's wobble of its normal p
+ok    a Market price answers to the world (N621): a failed harvest doubles grain and lifts ale by the square root of two, a poor one lifts grain by 43%, a n
+ok    the exchange is opened from the Market (Albert, Dec 7: "the market used to be exciting"): the first tile of the Market's card as it opens, and of its 
+ok    selling from the sheet is the Market's own sale: a lot of wood sold there takes 100 wood, pays the price shown and lowers the price; the bulk sale tak
+ok    ventures and the coin have a way in again (in the engine since Mid with none since the bottom bar was rebuilt): a venture cannot be sent before the Me
+ok    the v144 tests met no error
+ok    the log's news folds two things struck in turn (his Dec 8 log: 204 attack lines in 205): forty rounds of an archer and a siege tower struck a second a
+ok    the log can say what ate a frame: the loop keeps the last frame's rules, drawing and save-packing times, and the log gives the three beside every minu
+ok    the ribbon warns before the food runs out (Albert, Dec 8: "We don't want starvation"): plain in a match's first minute, before there is a rate to go b
+ok    the v145 tests met no error
+ok    the computers deal at the Market by his own rules (Albert, Dec 8: "Yes - fair is for everyone"): in two minutes red, with a Market, a glut of wood and
+ok    the v146 tests met no error
+ok    winter is the cold season (Albert, Dec 8 07:36: "Move to mid winter"): over a replayed year the coldest quarter-season is one of winter's two middle q
+ok    snow builds, and the heights whiten first (Albert, Dec 8 07:36: "it needs to accumulate- not just appear ... the higher elevations should get a coatin
+ok    the v147 tests met no error
+ok    a tile is drawn a diamond twice as wide as it is high, its two edges rising one in two, one to the left and one to the right (Albert, Dec 8 08:11: "Sw
+ok    the tiles reach every corner of the land at the grid's turn (v149: at 45 the old site cut 18 tiles off each corner and left his Town Center 25 tiles f
+ok    a villager sent to fish casts by the shore nearest the tap (v169; before, v149: with no Dock standing she laid one beside the fish): she is sent, no D
+ok    the v149 tests met no error
+ok    a building is painted in the grid's own frame (v150, E2868): a unit along its front lands on the screen where a tile's edge does, and a unit of its de
+ok    a wall piece knows its neighbours and is drawn by them (v150, E2869; Albert, Dec 8 08:11: "wall and tower drawings feel flat and not substantial"): of
+ok    the sea past the square of tiles is as dark as unseen sea on it (v150, E2871; on v149 the square stood out as a dark diamond against blue when zoomed 
+ok    the v150 tests met no error
+ok    a finger the screen still counts after it has lifted is dropped (v152; Albert, Dec 8 20:52: "the screen registers my finger on the screen when it's no
+ok    a unit standing on a building's ground walks off it (v152; Albert, Dec 8 20:52: "any unit that is in the middle of construction gets trapped when the 
+ok    a figure shows its strike when its blow lands (v152; Albert, Dec 8 19:55: "more theatrical and dynamic. More aggressive"): in six seconds of a duel th
+ok    the Pause sheet has Save (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a save button"): the row reads New, Save, Exit and fit
+ok    the v152 tests met no error
+ok    a tap makes no pictures (v177; Albert, Dec 12, N670; the outside audit's finding 13): with each rival owning one of every building on the Build menus,
+ok    the v177 tap test met no error
+ok    Midwives works at the population cap (v177; Albert, Dec 12, N670; the outside audit's finding 5; the Nov 27 audit's "twin villagers stalling at the ca
+ok    the v177 Midwives test met no error
+ok    a demand that would take nothing is refused (v177; Albert, Dec 12, N670; the outside audit's finding 14): of a vassal holding half a unit of wood ther
+ok    the v177 demand test met no error
+ok    a spy's stall takes the first out of a line the way Back does, with nothing paid back, and clears the second clock (v177; Albert, Dec 12, N670; the ou
+ok    the v177 stall test met no error
+ok    a sinkhole cracks the ground (v177; Albert, Dec 12, N670; the outside audit's finding 2): the book's list for the crack holds the ten numbers the code
+ok    the v177 crack test met no error
+ok    path finding asks once whether a unit is a boat (v178; Albert, Dec 12, N671; the evening's measuring, item 3): while one villager's path is searched t
+ok    the v178 boat test met no error
+ok    a ferry comes to meet people sent to board it (v179; Albert, Dec 12 21:31, N673: "If you tap units and tap a boat it goes to the boat and the boat hel
+ok    a ferry says what it carries by weight (v179, N673: "Do it by weight"; "or atleast the weight of the enemy boat"): its own card gives the weight aboar
+FAIL  a ferry sent at land too far from the water sets its people down on the nearest land (v179, N673: "it's difficult to get off"): sent at land 10 to 14 
+      the land's tiles from the water, aboard when sent, sent to set down there: [10.6, 10, True]; when it stopped: aboard 1, on land by it 11, all on land they can walk True, still under way False
+ok    the v179 ferry test met no error
+ok    a villager can build where he can walk (v179; Albert, Dec 12 21:23, N673: "why can't my villagers build on an enemy island?"): on the Islands land, a 
+ok    the v179 island test met no error
+ok    Hold is a stance that only Release takes off, here by the card (v178, N672: one button; v180; Albert, Dec 13, N674: "The hold has to be sticky. Maybe 
+ok    Hold is a stance that only Release takes off, here by the bar (v178, N672: one button; v180; Albert, Dec 13, N674: "The hold has to be sticky. Maybe w
+ok    the v178 Hold test met no error
+ok    the moon stands a quarter turn from the sun at its quarters, on the right side (v178; Albert, Dec 12, N671; the evening's measuring, item 1): a waxing
+ok    the moon's shadow falls from where the moon stands (v178, N671): at nine in the evening under a waxing quarter the moon casts a shadow, and it points 
+ok    the v178 moon test met no error
+ok    the offline copy keeps only good answers, and a server's error is answered with it (v177; Albert, Dec 12, N670; the outside audit's finding 9, one poi
+ok    snow gathers on the trees by the source's rule (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; Hedstrom and Pomeroy 1998, N665): a wo
+ok    the trees shed it by wind and by warmth, by real seconds (Roesch 2001, N666): a hundred seconds of wind at 10 m/s leaves the share the rule gives, win
+ok    a look holds near its step, so the woods are not painted over and over: two hundredths under the second step the trees keep the look they had, whichev
+ok    each look is whiter than the last on a spruce, a pine, a cypress and a bare oak, and with no load none of them carries any snow (v193: in the game's o
+ok    the trees and the ground are two things now: with snow lying and nothing on the trees the trees are dark, and with bare ground and loaded trees they a
+ok    the v176 tests met no error
+ok    the computers take vassals, by the rule his Yield tile asks (v175; Albert, Nov 27: vassals need "the computers using it"; Dec 8, N664): the Raiders, a
+ok    a computer lord levies and sends home: at war and under the army it aims for, the Raiders call up half of the Red Raiders' six spearmen at home; at pe
+ok    a computer lord demands the ware it is short of only while the vassal stays loyal enough that unrest does not grow: with the vassal's loyalty at 60 an
+ok    a computer does not make an ally its vassal: the Rivals, allied to the Raiders, who have more than twice their army, have no lord after the Raiders' r
+ok    the v175 vassal tests met no error
+ok    the computers use the Defend ring (v175; Albert, Dec 8, N664: "the computers use everything"): one of his swordsmen strikes a rival's lumber camp fift
+ok    the guards meet the raider, a save keeps the post, and a minute after the last blow they are freed and go home
+ok    a wave is not a raid: eight of his swordsmen on the same camp are more than its guard share can outweigh, and no soldier is posted
+ok    the computers use the mass garrison (v175): one swordsman of his standing in reach of a rival's Town Center sends nobody in; twelve cataphracts there 
+ok    the v175 tests met no error
+ok    vassals return (v174; Albert, Dec 8, N663: "Vassals and tributes must return"): on the Relations tab of his Town Center's card a rival at war shows Yi
+ok    a vassal has its own four tiles, Demand, Tribute, Levy and Cut ties; its name tile reads its loyalty and the Tribute tile its unrest
+ok    tribute returns: Demand names the ware the vassal holds most of and takes a hundred of it for five of loyalty; Tribute, with his soldiers at their tow
+ok    Levy calls up half of the vassal's soldiers at home, the same tile then sends them home, and Cut ties asks twice and is war
+ok    the eight sounds written and never played each have their event (v173; Albert, Nov 23, N662: everything has a sound, and each must make sense): a stam
+ok    no sound in the book is left unplayed: every recipe is on an event, a missile, a find, a unit's voice or the air (eight were not before v173)
+ok    the world says when its happenings start and the herd says when it tramples: a stampede forced raises its start once and tramples again and again; a s
+ok    gunfire, zeal and tribute are raised in play: an arquebusier and a bombard sent at rivals each raise a shot loosed and a ranged blow that names them (
+ok    the ice worked (v172; Albert, Dec 8, N661: ice remedies "tactile and visible"; flooding, plank mats and sounding): three villagers picked and a lake f
+ok    sounding: within fourteen seconds every tile of the line has been bored and keeps a reading of the ice there, some of them drawn; then the flooding st
+ok    flooding: three quarters of a minute on, every iced tile of the strip has one lift on it and no more, and a wet lift is not ice yet (the tile is no th
+ok    once the first lift has frozen a second goes on; a save keeps flood ice, wet lifts and readings, and a thaw takes them all and the work place with the
+ok    thin ice is worked from the bank outward, as far as it bears a man: with 3 cm in the middle of the lake the boring stops at the first hole whose ice d
+ok    the Defend ring (v171; Albert, N656: "tap Defend, then the unit or building; the defended one shows it is defended"): with eight swordsmen picked and 
+ok    the guards walk to what they guard and stand by it, and it shows them: a ring round it and their number under it
+ok    guards meet whoever comes at what they guard and go back to it: four rival swordsmen sent at the Tower are met by at least six of the eight within fou
+ok    a save keeps the guards, and any order releases a guard: of eight, a Move frees three, Hold two more, and one sent into the Town Center goes in and is
+ok    a unit can be guarded and its guards keep up with it: three swordsmen posted on an archer who is then moved eighteen tiles are his guards still and wi
+ok    a type's box on the War card steps through its kinds (v170; Albert, Dec 8, N656: "leave the trebs but move the seige towers"): with three siege towers
+ok    with one kind picked alone, minus and plus take and add men of that kind only, and plus is dim when he has no more of it
+ok    an order goes to the kind picked and to nobody else of its type: the towers and the swordsmen are moved, the trebuchets are left
+ok    no label on the War card's thin row runs out of its box, a kind's long name included (it is drawn narrower to fit; before v170 the row had no fitting)
+ok    mass garrison (v170; Albert, Dec 8, N656: "all go in up to its room, the rest to the next nearest"): sixteen swordsmen picked and his damaged Town Cen
+ok    when no building of his has room the men left over walk to the tapped one and he is told how many; a building that holds nobody opens its card as befo
+ok    fishing stands on the sources (v169; Albert, Dec 10, N651: "real world math for fishing vs farming production rates by a single person / vessel"; D484
+ok    the Dock is no fish farm (v169; N651: "Having more then 1 dock doesn't make sense especially if it's a single worker"): it has no worker's place and n
+ok    a tap on open water sends villagers to fish from the shore (v169; E2925; N651: "villagers can fish anywhere and the whole water has fish"): four picke
+ok    a shore fisher lands what the book says, standing on land (v169; E2923): a minute after the tap all four are fishing with their feet on ground they ca
+ok    fish carried home count as food and the water is not used up (v169; N651: "fishing shouldn't run out"): in an ordinary match two villagers sent to the
+ok    the more that fish one water, the less each lands (v169; E2924; Katnik's Schaefer fit, N649): the share falls in a straight line with the fishers for 
+ok    Nets lift a fished-down water (v169; N649: a cast net lands 0.44 kg a man-hour against a line's 0.10 on heavily fished flats): six villagers on a pond
+ok    a cast nobody works goes (v169; E2922; D218 idle)
+ok    fish leap where someone fishes (v169; N651: "Fish can be drawn out of the water that's fun"): over sixteen redraws a fifth of a second apart at a cast
+ok    with nothing else to eat, a villager looking for food goes to the shore (v169; E2923): every bush and beast gone, the search for food gives a cast
+ok    the v169 tests met no error
+ok    every research has its sentence (v168; Albert, Dec 8, N645: a sentence for each research, "Looks pretty good"; J65): each research a tile can show has
+ok    a sentence takes its numbers from the research book (v168; E2920): a share is said as a percent, an add as it stands, a counted thing with its word, o
+ok    a research bought says what it does (v168; E2920): the note is its name and its sentence
+ok    a research tile that refuses says why, then what the research would do (v168; E2920): Calendar without Writing is not bought, and the note is the reas
+ok    Help says the sentence on a research step's page (v168)
+ok    no research does nothing (v168; Albert, Dec 8, N645: the dead ones assigned to new things or to why they exist): every research either moves a number 
+ok    Sails speed the boats (v168; N645: boat speed): after it each of the three boats is faster by the research's own share and fish come in as before the 
+ok    Pioneer corps builds bridges faster and stronger (v168; N645: bridges)
+ok    Plumbing gives houses room, as it gave apartments (v168; N645: why it existed) and Remounts speed the riders (v168)
+ok    Battalions puts an army on the march in column (v168; E2921): a soldier marching in line is in column only once Battalions is known, Formations unknow
+ok    the v168 tests met no error
+ok    the Dock trains the ferry (v167; Albert, Dec 8: a transport): its card has a third train tile, the ferry's, with three lines that fit
+ok    people board a ferry by a tap on it (v167; E2917): six swordsmen, two villagers and a rider picked and the ferry tapped: all nine are sent to it, 15 s
+ok    a ferry carries two tons and no more (v167; N644: Skuldelev 6, cargo about 2 tons): of three more riders sent aboard only those whose weight still fit
+ok    a ferry sent at dry land sets everyone down there (v167): ordered at a shore 40 to 70 tiles off it leaves with all aboard; when it stops nobody is abo
+ok    a picked ferry's card has Unload and says what is aboard, by weight and by kind (v167; by weight since v179, N673)
+ok    a ferry that sinks drowns all aboard (v167)
+ok    a computer's wave crosses by sea (v167; E2918): its own sea-wave step, given two ferries and twelve swordsmen at its Dock, takes them: it picks a land
+FAIL  the Islands land (v167; Albert, Dec 8: Islands "once a boat carries people"; D483): the homes stand on the same tiles as on Coast, each on a land of i
+      homes 0,224,394;2,224,54; their lands [1, 5], of [18491, 18886] tiles; the sea 47932 tiles; the middle is deep and of that sea [True, True]; each home's tiles to it [29, 33]
+ok    the v167 tests met no error
+ok    boats keep to the sea round the board (v187; Albert, Dec 15, N677: "they can even disappear beyond the edge ... give them a hard limit boundary"; D489
+ok    a boat sent at water beyond the limit goes to the sailed water nearest the tap (v187; E2973 inSea): a war boat a hundred past the board's edge, sent a
+ok    the camera reaches all the sea a boat may sail (v187; Albert, Dec 15, N677: "You also can't scroll there. So make it scrollable"; D489 show; E2974): a
+ok    the catch at sea is what it was before boats were bounded (v187; E2980; found by playing the long matches on v186 and v187 side by side): the water be
+FAIL  a held man of a detachment on the move answers as a man not held does (v187; Albert, Dec 15, N677: "held men just getting killed if they were going to
+      held: archers left 2, his left 9, blows unanswered 0 of 62 struck, on hold at the end 9; not held: archers left 0, his left 9, unanswered 0 of 81; errors []
+ok    held men at rest strike whatever stands within their reach and walk to nobody (v187; Albert, Dec 15, N677: "Held men should kill everything in reach."
+ok    the first touch after the page comes back makes a new sound player (v187; Albert, Dec 15, N677: "If slid up and closed the browser for a call. It didn
+ok    the log keeps its frame numbers through a save and says when the page was opened again (v187; Albert, Dec 15, N677: his 47-minute log held one minute 
+ok    the log counts pictures made a second time and how full the picture store is (v187; Albert, Dec 15, N677: "this one is in your court"; E2977; v158's r
+ok    the log says why a villager left a job (v187; Albert, Dec 15, N677: "I wonder if the woodcutters left bc of an enemy or if they left because they were
+ok    his buildings are drawn from his pictures (v188; Albert, Dec 16, N678: "Let's get all these photos in the game. So do what you need. I want to see it 
+ok    each picture sits on its own lot (v188): the left edge of its base is no longer than the lot's edge and no shorter than two fifths of it (v193: of eve
+ok    what he made no picture for is drawn as before (v188; v193: that is now the Bridge alone, whose deck the ground carries): it is the game's own drawing
+ok    a picture is drawn from the smallest copy that is still sharp, and never sharper than the drawing it replaces (v188; D490): a House far off, in the mi
+ok    a picture that will not open leaves the game's own drawing in its place (v188; E2981)
+ok    the side's colour runs along a picture's base (v188; E2984): on the player's Town Center as drawn on screen, the middle of the band is nearer the side
+ok    the Knight, a Cataphract whose side has learned Knighthood (v193), is his knight, in its side's colour (v188; Albert, Dec 16, N678: "Ok let's try it a
+ok    four pictures carry the knight (v188; E2985): standing gives the same picture each time; walking, moving at a foe and the moment of a blow each give a
+ok    a tap is tried against the picture that is drawn (v188, E2986; v188's first whole check failed v138's rally rule, the tap having read the picture at t
+ok    the v188 test met no error
+ok    his units are drawn from his pictures (v189; Albert, Dec 16, N679: "Ok build it let's see what happens. The art is nice."; v191, N681: the Boar and Bi
+ok    a side's colour is on every unit that fights for a side (v189; D490 tint; v191, N681: "they all sort of blend into this brown blob"): each of the 30 l
+ok    a look that takes no side keeps its own colours (v191, E2991; Albert, Dec 16, N681; before it the repaint took a robber's purple cloak for a side's bl
+ok    the side's colour is one large block and not washed out (v191; Albert, Dec 16, N681; the redrawn pictures' blue is brought to the level the repaint ex
+ok    a Villager at work swings (v189; D490 work; v188 drew a tool's poses as standing): over four beats with a tool in hand he is given two pictures, his s
+ok    the finds are drawn from his pictures (v192, E2992; Albert, Dec 16, N682: "I'd do berries and finds first. It's only 11 and should be fairly straight 
+ok    the six small finds are their pictures and nothing more (v192, E2992): the ruins, cemetery, campfire, treasure, bear den and fallen star each paint th
+ok    the v192 test met no error
+ok    a fallen man keeps his picture (v189, E2988; v191, E2991): the picture a Villager falls as is his standing picture, and a Robber of no side falls as h
+ok    repainted pictures are kept within their room (v189, E2987; Albert, Dec 16: "Is 4mg too big for a game?"): every pose of every look asked for in all f
+ok    the v189 test met no error
+ok    every picture has the bold clean line round it (v190; Albert, Dec 16, N680: "It's missing the black outlines. That's the issue"; "The outline bolder .
+ok    no picture is stored sharper than the screen can show (v190; D490 q; v188 and v189 held six pixels and more to a unit where the screen shows four, Cla
+ok    the v190 test met no error
+FAIL  the Pictures book of v193 is read whole (v193; Albert, Dec 17, N683: "I want one build but with walls too"): it holds 135 entries: 49 buildings, 39 lo
+      entries, buildings, unit looks, rank and job looks, finds, trees, props, pictures, read: [137, 49, 39, 17, 13, 13, 6, 456, 456]
+ok    the ages advance the buildings (v193, E2993; Albert, Dec 17, N683: "The ages should advance the buildings"): the eight buildings with two looks (Town 
+ok    a Farm, a Tree farm and a Pasture show their state from his pictures (v193, E2993): a Farm is given the picture of the season, of four that differ; a 
+ok    walls join from his kit (v193, E2993, E2996; Albert, Dec 17, N683: "one build but with walls too"): four Wall pieces laid as a T are each given the pi
+ok    a built trap is his picture, a foe's keeps its mark (v193, E2997): the Pit, Net, Stakes and Caltrops of the player's own side each paint their one pic
+ok    the trade stop is his stall in its ware's colour, the fishing spot his fish (v193, E2998): a stop no side holds paints one picture, the stall repainte
+ok    piles, the pennant and the standard are his pictures (v193, E2999 to E3001): a Lumber camp with a full store paints his pile of logs and with none pai
+ok    the tech advances the units, and the name with the look (v193, E2994; Albert, Dec 17, N683: "the tech advances the units from level one to their final
+FAIL  a Villager holds the tool of his work, and every other one is the woman (v193, E2994): a man with no work yet has his axe; sent to stone he holds a pi
+      the man ['vil', 'vil_pick', 'vil_pick', 'vil_pick', 'vil', 'vil_sickle', 'vil_sickle', 'vil_mallet', 'vil_mallet', 'vil_mallet']; the woman ['vilw', 'vilw_pick', 'vilw_pick', 'vilw_pick', 'vilw', 'vilw_sickle', 'vilw_sickle', 'vilw_mallet', 'vilw_mallet', 'vilw_mallet']; four born in a row (1 the woman) [1, 0, 1, 0]; looks of a rank or job in the book and reached 17, 15
+ok    the trees are his, through the year (v193, E2995): each of the twelve kinds has a picture read for every part of the year and every snow look, and the
+ok    a tree stands as tall as it did and is stored no sharper than a building (v193, E2995; D490): each kind's summer picture, foot to top, is between seve
+ok    one name for a thing wherever it is shown (v193, E3002, E3003; Albert, Dec 17, N683: "I want to make sure the names are consistent, on the building, s
+ok    the v193 test met no error
+ok    the sinkhole never comes by itself (v186; Albert, Dec 13, N676: "Remove the hazard"; D308 need; E2971): it may not come, and three hundred draws of th
+ok    the ferry's light lies on the land and not on the water (v186; Albert, Dec 12, N673: "cast a light or beam onto the ground"; Dec 13: "I want it"; E297
+ok    the ferry flies a flag and says the weight still free (v186; Albert, Dec 13, N676: "3 markers - empty - some - full and a weight marker that shows how
+ok    a floating word says what the ground does to a group, once (v185; Albert, Dec 13, N676: "visible lines or markers for ... mud ... all good or bad thin
+ok    High ground is said in green and Low ground in red (v185; Albert: "high ground and low ground"; the reach rule, E983): three archers shooting a man a 
+ok    a town with almost no villagers trains them whatever it earns (v184; Albert, Dec 13, N676: "13. Agree. Fix it."; E2966; in his 171-minute match White 
+ok    the rivals vary their mark (v184; Albert, Dec 13, N676: "they try different routes ... If they are getting crushed going up hill that's part of it too
+ok    a wave that breaks leaves a note of where it stood (v184; E2967): ten swordsmen sent as a wave at his camp and eight of them gone; six seconds on the 
+ok    his own picked group wears one line and no pick rings (v183; Albert, Dec 13, N676: "a boarder around the group - but a tight one like the enemies have
+ok    a soldier sent somewhere strikes what is within his reach as he walks (v182; Albert, Dec 13, N676: "Held men on a move can fire or kill enemies on the
+ok    the detachment is as many as the threat and half again (v182; D420 det; E2959): twenty swordsmen on a Move struck by four, over twelve seconds: the or
+ok    the detachment is for threats only (v182; Albert: "Only chase till it's not a threat"; E2960): the four stood fourteen tiles off, after nobody and wit
+ok    To the death lasts one attack (v182; Albert: "to the death is only an attack command"; E2962): set on six and sent at one man all six have it; when he
+ok    Hold is for the soldiers picked (v182; Albert: "There is no hold function in the game except the drag box. Why add one?"; E2964; before, it held the m
+ok    Defend and the step back leave hold on, Retreat takes it off (v182; Albert: "Fall back - keeps hold ... Defend can have hold or not.. retreat is relea
+ok    a box round boats picks the boats (v181; Albert, Dec 13: "Box around boats grab the boats. Same as units."; E2956): a real box round two war boats and
+ok    a tap on a second boat adds it to the first (v181; E2956): one war boat picked, a tap on another, and both are picked
+ok    picked war boats show their reach as archers do (v181; Albert, Dec 12: "the walking lines, circle and target rules that archers and army units have"; 
+ok    boats sent together take a tile each (v181; Albert, Dec 13: "you can't mass ship them somewhere"; E2954): three boats sent to one tile of sea all set 
+ok    war boats can be sent at a boxed group (v181; E2955): two war boats sent at a group of three swordsmen on the shore each take one of the group as thei
+ok    soldiers and boats picked together take one order (v181; Albert, Dec 13: "if you select them by box, tap, or on the card they go"; E2956): a swordsman
+ok    each boat has its own draft (v166; E2914): a ford is waded by a villager and floats the fishing boat, which draws less than the ford is deep, and stop
+ok    the Dock trains the war boat from the second age (v166; Albert, Dec 8: "a 10 m oared war boat with archers"): in the first age its tile says the age i
+ok    a war boat is not a soldier of the army (v166; E2915): it has no class, the army's count is the same before and after one is launched, and it is launc
+ok    on watch a war boat shoots what comes within its reach, and men with no bow leave it alone (v166; Albert: "like an archer shaped like a boat"): four t
+ok    a war boat sent to a spot at sea rows there and holds (v166)
+ok    a tap on a foe with a war boat picked sends it at him (v166; the tap table, SN43): tapped on a rival's fishing boat 14 tiles off, the war boat has it 
+ok    sent at a rival's Dock the war boat rows within reach and shoots it (v166)
+ok    a computer uses war boats (v166; D291 econ.warBoats): in its second age with a Dock by the open sea, at war with a side that has a boat, it queues war
+ok    the v166 tests met no error
+CRASH b5, b5e = await v165_boats()
+      Page.evaluate: TypeError: Cannot read properties of undefined (reading 'bx')
+CRASH bf, bw, bb, bc, bl, br, bo, bp = b5['fords'], b5['fish'], b5['berth'], b5['card'], b5['lau
+      name 'b5' is not defined
+CRASH rule('a ford can be waded (v165; N639: fords were cut to exactly the depth where wading st
+      name 'bf' is not defined
+CRASH rule('no fish are laid with the land (v169; Albert, Dec 10, N651: "the whole water has fis
+      list indices must be integers or slices, not str
+CRASH rule('a boat is launched where there is open water (v165; D481 jetty, room): a Dock laid b
+      name 'b5' is not defined
+CRASH rule('the Dock trains the fishing boat (v165): its card has a Train tile for it with three
+      'list' object has no attribute 'get'
+CRASH rule('left alone the boat fishes (v165; v169: in open water, with no spots): new, it sets 
+      list indices must be integers or slices, not str
+CRASH rule('a boat takes orders by the same tap as any unit (v165; v169: a tap on open water mak
+      'far'
+CRASH rule('a picked boat has its own card (v165): Dismiss, and no job tiles, no Garrison, no Bu
+      name 'bp' is not defined
+CRASH rule('struck, a boat drops its shoal and makes for its Dock (v165)', b5['struck'][0] == 'w
+      name 'b5' is not defined
+CRASH rule('ice holds a boat fast and the thaw frees it (v165; D481 ice): after a hard frost its
+      name 'b5' is not defined
+CRASH rule('a save keeps a boat (v165): packed and opened again, the boat is on the same tile wi
+      name 'b5' is not defined
+CRASH rv = b5['rival']
+      name 'b5' is not defined
+CRASH rule('a computer uses fishing boats (v165; Albert, Dec 8: the computers use what there is;
+      name 'rv' is not defined
+CRASH rule('a computer with no Dock on open water lays one by the sea (v165; D291 econ.sea): its
+      name 'rv' is not defined
+CRASH rule('the v165 tests met no error', not b5e, '; '.join(b5e))
+      name 'b5e' is not defined
+ok    the Map pad stands at the top right of the Start sheet (v164; Albert, Dec 10 15:29: "I'd put them top right where there is a space"): its three tiles 
+ok    a train tile has no picture and carries the unit's numbers in its bottom row (v164; Albert, Dec 10 15:29: "remove the pics move all up and put it at t
+ok    a sun mark stands by the clock (v164; Albert, Dec 10 15:29: "Yes you were supposed to do the sun a while ago"): at noon a disc in the middle of the ma
+ok    ice over a place fished is walked like a farm (v164; Albert, Dec 10 15:29: "Walkable like a farm"; v169: fish are no longer laid in spots, so the plac
+ok    the v164 tests met no error
+ok    a match can be laid on three kinds of land (v163; Albert, Dec 8: maps to choose, Coast, Rivers, Plains, Random; D480): with no kind named the land is 
+ok    a Desert (v195, P06; D497; E3036; N637, his "no water desert"): the kept seed laid as Desert has no river tile, no river, no lake tile and no marsh, b
+ok    Random draws the land by the seed, and the save keeps the kind (v163; v195: five kinds with the Desert): over seeds 1 to 40 (24 until v195; the Desert
+ok    the Map pad on the Start sheet (v163; v187: Random is a tile of its own, Albert, Dec 15, N677: "21. Yes"; E2976; v195: six, with Desert): six tiles, R
+ok    the v163 tests met no error
+ok    a zoom no longer paints the land, the woods and the fog whole in one frame (v162; Albert, Dec 8 19:55: frame rate is critical; before, about 200 ms in
+ok    the land's ten-second repaint goes in strips too (v162; before, the land was painted whole every ten seconds): after its time has passed the land is p
+ok    the v162 tests met no error
+ok    rivers are wider and have a bed (v161; Albert, Dec 8: "wider rivers", for boats; D479): the widest river is at least as far across as the 10 m war boa
+ok    moving water holds no ice (v161; D350 flow, N634): in a frost without end no river tile whose current is the limit or more has ice or can be walked, u
+ok    rivers freeze by size and from the banks inward (Albert, Dec 8: "Rivers freeze sure by size bigger no smaller yes"): after two freezing degree-days th
+ok    the v161 tests met no error
+ok    the coast is rounded (v160; Albert, Dec 8 19:55: "water round the edges and not such squared off edges"): at each of the four corners a point that a s
+ok    a home and its first stores stand where they stood (v160, D478): the same seed laid with a square coast puts every Town Center, and every find but the
+ok    the v160 tests met no error
+ok    a cast shadow is as wide as the thing that casts it (v159; Albert, Dec 9 21:58: "Note the thin shadows.. I don't think that was intended"): under a lo
+ok    the v159 tests met no error
+ok    a new picture is made without reading its pixels back (v158; Albert, Dec 9 21:55: "When I tapped a book to tech it froze each time"; the keyline of v1
+ok    nothing stands under the train tiles, so the bottom rows do not move (v158; Albert, Dec 9 21:57: "I don't want those rows on the bottom to move at all
+ok    the log counts pictures made and whole repaints (v158): a minute's frame row holds six numbers, the fifth the pictures made so far (v187: eight, with 
+ok    the v158 tests met no error
+ok    the grass has no lines of repeats (v157; Albert, Dec 9 20:25: "There should not be repeated pattern"): each grass tile is as tall on the screen as it 
+ok    the ground is painted from its square pieces (v157): the pieces in view are a small part of all of them, and the ground painted from them alone is the
+ok    the v157 tests met no error
+ok    hillshade: the ground is lit from the upper left by each tile's own slope (v156; the elevation maps Albert sent Dec 9 18:49; the cartographer's hillsh
+ok    a tree stands on a patch of forest floor (v156; Albert, Dec 9 18:51: "it looks like some trunks start on canopy's"; 18:54: the trunks stay, "they are 
+ok    golden light when the sun is low (v156; Albert, Dec 9 18:52: "the sky is a different color in the morning and maybe that's why the shadow looks off bc
+ok    the v156 tests met no error
+ok    the ground is drawn flat and keeps its heights (v155; Albert, Dec 8 20:19: "depth can just manifest as darker blue and not actual slopes"; 21:07: "Why
+ok    edge lines run along the downhill side of every band of height, heaviest at the land's rim (v155; Albert, Dec 8 21:14: "I like the edge lines"): the g
+ok    the v155 tests met no error
+ok    a kept picture slides and paints only the strip that came into view (v154; Albert, Dec 8 20:19: "Finding what's the biggest offender"; measured: land,
+ok    the timed save waits for the finger to lift (v154): with a finger held on the map across a save beat no save is made; two seconds after it lifts, one 
+ok    the log carries each minute's frame averages (v154): the shared log names the columns, holds a row of numbers for the minute played (four in v154, six
+ok    the v154 tests met no error
+ok    trees stand still (v153; Albert, Dec 8 20:52: "they flicker in place, disappear sometimes and come back. Mainly when you are walking through it"): wit
+ok    depth: a keyline under what is solid, none under faint ground, light from the upper left (v153; Albert, Dec 8 20:52: "B."; 21:14: "they are odd shapes
+ok    the v153 tests met no error
+ok    a rowed boat loses to a headwind and gains from a following one, and loses nothing in a calm (v194; QCX): in still air every boat rows at its own pace
+ok    the Ferry sails by the wind's strength and her course (v194; QCW; N644, N685, N686): at half the strong breeze she makes her average with the wind abe
+ok    the waves stand as the manual has them, and take from a short boat most (v194; QCY; N687): a 10 m/s wind is 12.06 m/s as the waves feel it and raises 
+ok    land gives a lee, and the lee moves with the wind (v194; E3006): of the sea a boat can sail, with the wind from the left over a thousand tiles lie ope
+ok    a war boat on open water is slower into the wind than before it, by what the wind and the waves leave (v194; E3008): with the breeze held at 9 m/s to 
+ok    his boat's words float over it (v194; E3011; Albert, Dec 13, N676, the floating words): rowed into the 9 m/s wind on open water it says Headwind and R
+ok    the Weather sheet has a row for the sea and its cost, three costs to a row (v194; E3012; N620: every penalty shows how to avoid it, overcome it and ma
+ok    in a calm the sea costs nothing (v194): the breeze let drop, the sea's row says Calm, its cost is not marked and says at full, a war boat keeps its wh
+ok    the v194 tests met no error
+ok    a boat's freeboard is her kind's, the Ferry rides higher light, and she holds what sinks her to the gunwale (v194, P02; QDA; D492): the fishing boat a
+ok    the water shipped is the formula's (v194, P02; QCZ): on open water, laden and dry, at 5.3, 10, 15 and 24 m/s each kind ships what Rayleigh's law and t
+ok    a holed hull leaks by Torricelli (v194, P02; QDA): a war boat at a quarter of her health leaks what the hole and her draft give, more than her crew ba
+ok    a sea takes time to rise (v194, P02; E3018; QCY): from flat water under a 20 m/s wind, the waves on open water are higher after each game hour, under 
+ok    a boat left to herself runs for flat water when the sea beats her bailing, and he is told (v194, P02; E3015): on open water in a 15 m/s wind with its 
+ok    a boat under his order holds her course, he is warned, and she founders (v194, P02; E3015): a war boat rowed across open water in a 24 m/s wind does n
+ok    a Ferry that founders takes all aboard with her (v194, P02; E2917's rule for a ferry lost): a Ferry lying on open water with two soldiers aboard and h
+ok    a holed boat left to herself makes for her Dock, and at the Dock a boat ships nothing and is mended (v194, P02; E3014, E3015): a war boat at a tenth o
+ok    the Weather sheet has the eighth cost, Heavy seas, and a boat's card shows the water aboard (v194, P02; E3017): eight costs (nine since P03), three to
+ok    the P02 tests met no error
