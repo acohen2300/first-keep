@@ -1,17 +1,10 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P09, second build: the independent review's findings mended. A look in frames whose pictures are not read yet is drawn by the game instead of throwing; a Medic tends only a man truly hurt (healing never quite ends) and whoever heals him most; ramps let down and taken up by degrees; tending and chopping on each unit's own clock; the Pioneer's history line; the Caravan's blow told truly; stale texts brought up to date.
-1fe66a7
+# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P10, first build: his new-look buildings, traps and fields. The nine early looks he settled (the Mill in dark wood) and every later building (31 and the Castle) drawn from his new sheets, each sized against the picture it replaces, the Dock 1.6 times its lot, the four Tower looks and the Camp tower brought down to 1.35 times a House of their age; the Farm in four seasons, the Tree farm grown and replanted, the Pasture with his sheep; the five traps, the Net and Caltrops lightened to show on dark grass; the Quarry darkened and warmed. A building's picture now takes its side's colour (his blue flags fly each side's own). Cut and sized by a helper from the v193 tools, checked by eye.
+b8c8ca1
 index.html
-books/words.js
-combat.js
 books/art.js
-books/measure.js
-books/shells.js
-books/sprites.js
 books/comments.js
 tools/check.py
 tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
-tools/scope.py
-tools/guard.sh
