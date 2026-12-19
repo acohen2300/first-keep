@@ -1,5 +1,7 @@
-# Build (Albert, Dec 19 2026, 15:28: "We shouldn't have walls go through trees. Because that's not how life works. We need the pioneer to go in and get the trees out of the way."): P08, first build: the wood at a wall's end, his way. No change to walls: they keep off trees. The Pioneer (N367, E1091) already fells the trees in its lane, leaving clear ground with the logs lying for villagers; a test now proves a wall can be laid where it cleared, and that the wall closes the row.
-15e8b0f
+# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P07, third build: a crossing counted. A computer has crossed the water to a foe when a ferry wave of its lands (as before) or when it sets out by land against the side its own finished bridge was laid toward. The Islands long match's rule reads this count; it had counted ferries only, and v195's match showed one computer ferrying where v194 had two, as bridges come first now.
+3f2e29d
+ai.js
+books/comments.js
 tools/check.py
 tools/kept.json
 tools/build.txt
