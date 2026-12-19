@@ -1,7 +1,9 @@
-# Build (Albert, Dec 19 2026, N684: "Build all. Follow the "rules". Do your best."; Dec 10, the sea "one system a build"): P01 of the pipeline, the sea's wind and waves. A breeze at sea in dry weather too, added to the weather's wind; rowed boats slowed by a headwind and helped by a following one; the Ferry sails, by the wind's strength and her course, and beats or rows inside 60 degrees of the wind; waves by the wind and the open water it has crossed, flat in the lee of land, slowing short boats most. Shown: a row for the sea and a seventh cost on the Weather sheet, and floating words over his boats.
-0111893
+# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 10: "the fluid and buoyancy math of ships and of their sinking", "storms"): P02 of the pipeline, the sea's second system: a boat's sides and what the waves put over them. Freeboard by her kind and her load; water shipped by the waves' height against it; the crew bails; a holed hull leaks; water aboard sinks her lower, slows her, and she founders when her sides are under. A boat at her Dock ships nothing. Unordered fishing boats and the computers' boats run for flat water and wait there. Shown: an eighth cost on the Weather sheet, words over his boats, a message, the water aboard on her card.
+eaea12b
 index.html
 menu.js
+econ.js
+ai.js
 books/measure.js
 books/laws.js
 books/citations.js
