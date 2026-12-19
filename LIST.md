@@ -26,6 +26,7 @@ How it runs:
 - New art is on the branch `gemini-art` (ground/, buildings/, units/); the map from his pictures' file names to what they are is its README.
 
 The order (hardest and longest first; a later phase may be pulled forward only where an earlier one needs it):
+- [x] His Dec 19 17:39 report (N710; his v193 Rivers log of 270 minutes): green stood 83 minutes on one unit, most likely a veiled Spy no one could reach, so the match could not end. Built: the fall rule (no Town Center, no villager, no soldier and no building that can train is out), the log's line of a side's last five or fewer units (kind, tile, how hidden), and a failed save keeps its real reason ("the phone gave no reason" was our bug). Open: whether a veiled Spy should be findable (he had no way to reach it).
 - [x] P01 The sea, wind and waves (82): built Dec 19 (D491; RULINGS.md "P01 as built" and "P01, Claude's calls"). Not yet in a published link; the whole check was run once on it.
 - [x] P02 The sea, a boat's sides: freeboard, water shipped, bailing, leaks, foundering, a sea that takes time to rise, running for shelter, mending at the Dock (82): built Dec 19, commit 5053e0a (D492; RULINGS.md "P02 as built"). P01 is commit eaea12b.
 - [x] P03 The sea, currents, fog and night; the sea's researches (82): built Dec 19 (D493; RULINGS.md "P03 as built").
