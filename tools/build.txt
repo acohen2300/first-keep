@@ -1,7 +1,9 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P25, first build: a soldier jammed in a crowd stands and the order can arrive. Found by the big-army test on Dec 19: five of 74 men sent into a pocket by the Town Center walked in place for minutes, because a jammed man's own fresh reckoning after each jam counted as his order gaining. Only true progress counts now; a man behind others still moving still waits his turn.
-a213b94
-combat.js
+# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P10, second build (by a helper, brought onto the main line): the Wall, Gate and Palisade from his new kit, joined by their neighbours (32 looks each), and runs straight across or up the screen drawn straight with his across and up pieces (his item 77: "All those walls and bridges are stepped and look stupid"); the Bridge drawn from his wooden pieces, ramps at the ends and middles between, along the tiles and across and up the screen.
+2ad881d
+index.html
+books/art.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
