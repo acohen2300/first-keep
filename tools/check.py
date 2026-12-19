@@ -3153,6 +3153,25 @@ async def v195_rival():
         return out, e1 + pg.errors[:2]
 
 
+async def v195_bridge():
+    """v195, P07 (the open list, item 25: the computers drown their soldiers and never build bridges; D499; E3045, E3046; N698). On the kept seed laid as Islands: a computer at war with him, he on another island, given wood. Its crossing: how many tiles, whether every one is water a bridge piece can stand in, whether the first is beside its land and the last beside his, each beside the one before, and how long the search took. Its bridge: whether it is laid, a piece for every tile, each its own and unfinished, what it paid, how many of its villagers build it, and what he was told. Then the match is run ten minutes, the computer's own thinking left on: how many pieces stand finished, whether its home and his are one walking region, whether a soldier of its finds a way to his Town Center, whether the plan is cleared. On Coast, where a way by land is open: no crossing and no bridge."""
+    out = {}
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        J = pg.evaluate
+        await J(f"fk.reset({SEED}, 'islands'); fk.pause(true);")
+        out['plan'] = await J("""(() => { const s = D.players[1], q = 0, L = FK.regions(), reg = (t, side) => { const k = fk.freeBy(fk.tileAt(t.bx, t.by), { code: 'UV', side }, true); return k == null ? 0 : L[k]; }, h = fk.seatOf(s), me = fk.seatOf(q);
+          if (!h || !me || reg(h, s) === reg(me, q)) return { same: true }; WAR.treaty(s, q, 'war'); SIDES[s].store.wood += 3000; window.ZBS = s; window.ZBQ = q; const w0 = SIDES[s].store.wood, t0 = performance.now(), C = AI.crossing(s, me), ms = Math.round(performance.now() - t0); if (!C) return { none: true, ms };
+          const N = fk.N, nb = (k) => [k - 1, k + 1, k - N, k + N]; window.ZN0 = MENU.log.news.length; const ok = AI.bridgeWave(s, me, q), m = AI.mind[s].bridge; window.ZBR = m;
+          return { ms, n: C.length, most: D.ai.bridge.most, wet: C.every((k) => fk.H[k] <= -D.wade * D.place.half), first: nb(C[0]).some((k) => L[k] === reg(h, s)), last: nb(C.at(-1)).some((k) => L[k] === reg(me, q)), step: C.every((k, i) => !i || nb(C[i - 1]).includes(k)), ok, sites: m ? m.sites.length : 0, own: !!m && m.sites.every((t) => t.side === s && t.code === 'BW5' && !(t.done >= 1)), paid: Math.round(w0 - SIDES[s].store.wood), each: D.cost.BW5.wood, crew: ECON.villagersOf(s).filter((u) => m && m.sites.includes(u.target)).length, crewMost: D.ai.bridge.crew }; })()""")
+        if out['plan'] and out['plan'].get('ok'):
+            for _ in range(12): await run.step(pg, 50)
+            out['built'] = await J("""(() => { const m = ZBR, L = FK.regions(), at = (t, side, code) => fk.freeBy(fk.tileAt(t.bx, t.by), { code, side }, true), h = fk.seatOf(ZBS), me = fk.seatOf(ZBQ), a = at(h, ZBS, 'UV'), b = at(me, ZBQ, 'UV'), w = at(h, ZBS, 'UM1');
+              return [m.sites.filter((t) => t.done >= 1 && !t.gone).length, m.sites.length, a != null && b != null && L[a] === L[b], AI.mind[ZBS].bridge == null, w != null && !!fk.findPath(w, fk.byB(me), fk.tileAt(me.bx, me.by), undefined, { code: 'UM1', side: ZBS }), MENU.log.news.slice(ZN0).map((r) => r[1]).filter((t) => /laying a bridge toward you/.test(t)).length, MENU.log.news.slice(ZN0).map((r) => r[1]).filter((t) => /bridge is across/.test(t)).length]; })()""")
+        out['coast'] = await J(f"(() => {{ fk.reset({SEED}, 'coast'); fk.pause(true); const s = D.players[1]; WAR.treaty(s, 0, 'war'); SIDES[s].store.wood += 3000; return [AI.crossing(s, fk.seatOf(0)), AI.bridgeWave(s, fk.seatOf(0), 0), AI.mind[s].bridge || null]; }})()")
+        out['faults'] = await J("[...fk.faults()].length")
+        return out, pg.errors[:2]
+
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -3869,6 +3888,11 @@ async def check_game():
     rj = rv.get('junk', [False] * 10)
     rule('Rival mode survives a corrupt record (v195, QC; E3044; Albert, Dec 19: "implement built in safety nets"): with garbage saved as the play log, the playbook and the match in hand, a Rival match still starts, every computer is dealt, nothing is read from the garbage (no match on record, the playbook back to its starter lessons, a line saying so), the Playbook sheet opens with its rows, no history line reads undefined, and thirty seconds on there is no fault and the computers are at work', rj[0] is True and rj[1] is True and rj[2] == 0 and rj[3] == 0 and rj[4] == rv.get('empty', [0, 0, 0, 14])[3] and rj[5] == 1 and isinstance(rj[6], int) and rj[6] >= 14 and rj[7] is False and rj[8] == 0 and rj[9] is True, f"record, dealt, matches, games, lessons, lines, sheet rows, a bad history line, faults 30 s on, computers at work: {rj}")
     rule('the v195 Rival test met no error or fault', not rve and not rv.get('faults'), '; '.join(rve) + str(rv.get('faults', '')))
+    bg, bge = await v195_bridge(); bp = bg.get('plan') or {}; bb = bg.get('built', [0, 1, False, False, False, 0, 0])
+    rule('a computer finds the narrowest water between its land and his (v195, P07; D499; E3045; the open list, item 25): on Islands, a computer at war with him on another island finds a crossing of no more than D499\'s most tiles, every tile water a bridge piece stands in, the first beside its land and the last beside his, each beside the one before, in under half a second', bool(bp) and not bp.get('same') and not bp.get('none') and 0 < bp.get('n', 0) <= bp.get('most', 0) and bp.get('wet') and bp.get('first') and bp.get('last') and bp.get('step') and bp.get('ms', 9999) < 500, str(bp))
+    rule('it lays and pays for the bridge and sets a crew to it, and he is told (v195, P07; E3046): a piece for every tile, each its own Bridge and unfinished, paid in wood piece by piece, its nearest villagers set to build it up to D499\'s crew', bp.get('ok') is True and bp.get('sites') == bp.get('n') and bp.get('own') and bp.get('paid') == bp.get('n', 0) * bp.get('each', 0) and 1 <= bp.get('crew', 0) <= bp.get('crewMost', 0), str(bp))
+    rule('ten minutes on the bridge is across and its waves can go by land (v195, P07; E3046): every piece finished, its home and his one walking region, a soldier of its finds a way to his Town Center, and the plan is cleared; his match log has the word that it was begun toward him and that it is across, once each (by the time news takes to reach him)', bb[0] == bb[1] > 0 and bb[2] is True and bb[3] is True and bb[4] is True and bb[5] == 1 and bb[6] == 1, f'finished, pieces, one region, plan cleared, a soldier\'s way, told begun, told across: {bb}')
+    rule('where a way by land is open no bridge is laid (v195, P07): on Coast, no crossing and no bridge; and the test met no error or fault', bg.get('coast', [1, 1, 1]) == [None, False, None] and not bge and not bg.get('faults'), f"coast {bg.get('coast')}; errors {bge}; faults {bg.get('faults')}")
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None

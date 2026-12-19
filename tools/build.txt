@@ -1,7 +1,12 @@
-# Build (Albert, Dec 19 2026, 13:15: "please QC your work and implement built in safety nets"): QC, second build. Rival mode's safety net: the game runs its start-of-match and event code unguarded, so a corrupt saved play log or playbook would have stopped a match from starting or ending. Every read of the saved records is checked for shape; a record that fails is dropped and the match goes on as an ordinary one. A rule feeds it garbage and checks the match starts, the computers think, and the sheet opens.
-3989bae
+# Build (Albert, Dec 19 2026, N684: "Build all"; the open list, item 25: the computers drown their soldiers and never build bridges): P07, second build: computers that bridge water. A computer whose foe it cannot reach by land lays a bridge across the narrowest water between its land and his, pays for it, sets a crew to build it piece by piece from its own shore, and waits; with the bridge across, its waves go by land. Only when no bridge can be laid does it use ferries, as before. He is told when a bridge is being laid toward him and where.
+5d55a93
+index.html
 ai.js
+econ.js
+books/measure.js
 books/comments.js
+books/words.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
