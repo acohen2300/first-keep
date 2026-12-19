@@ -17,9 +17,9 @@ How it runs:
 The order (hardest and longest first; a later phase may be pulled forward only where an earlier one needs it):
 - [x] P01 The sea, wind and waves (82): built Dec 19 (D491; RULINGS.md "P01 as built" and "P01, Claude's calls"). Not yet in a published link; the whole check was run once on it.
 - [x] P02 The sea, a boat's sides: freeboard, water shipped, bailing, leaks, foundering, a sea that takes time to rise, running for shelter, mending at the Dock (82): built Dec 19, commit 5053e0a (D492; RULINGS.md "P02 as built"). P01 is commit eaea12b.
-- [ ] P03 The sea, fog and night (82)
+- [x] P03 The sea, currents, fog and night; the sea's researches (82): built Dec 19 (D493; RULINGS.md "P03 as built").
 - [ ] P04 The sea, fire on boats, towers and guns against boats, and the War boat's three steps with the cannon's fire (82, 37, 13 for ships)
-- [ ] P05 The sea, pirates and taking a boat; war boats in the army, chase, ram and board; ship controls; boats' flag, a frozen boat cut free, escorts and guarded shores (82, 112, 113, 14)
+- [ ] P05 The sea, pirates and taking a boat; war boats in the army, chase, ram and board; ship controls; boats' flag, a frozen boat cut free, escorts and guarded shores (82, 112, 113, 14) Also from his Dec 10 list and not yet anywhere: voyages and sickness at sea, and seamen's journals as sources.
 - [ ] P06 The map build: homes moved in, coast varied, the Throne and citadel, the Natives and their traps; trade stops on Islands; a Desert; the computers on Rivers and Plains (78, 126, 114, 115)
 - [ ] P07 Rival mode: the play log and playbook page; the Champion and the briefing; the Counter; the Mirror; computers that bridge (40, 41, 42, 43, 25)
 - [ ] P08 Rivals and walls: go round, bring siege, build their own; paths that weigh slope and danger; the wood at a wall's end (79, 110, 137)

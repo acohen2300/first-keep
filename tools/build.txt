@@ -1,14 +1,13 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 10: "the fluid and buoyancy math of ships and of their sinking", "storms"): P02 of the pipeline, the sea's second system: a boat's sides and what the waves put over them. Freeboard by her kind and her load; water shipped by the waves' height against it; the crew bails; a holed hull leaks; water aboard sinks her lower, slows her, and she founders when her sides are under. A boat at her Dock ships nothing. Unordered fishing boats and the computers' boats run for flat water and wait there. Shown: an eighth cost on the Weather sheet, words over his boats, a message, the water aboard on her card.
-eaea12b
+# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 10: "currents, fog ... night at sea"): P03 of the pipeline, the sea's third system: currents, fog and night. The tide runs up and down the screen and turns every 6.2 game hours; rivers run to the sea; a boat makes good what she rows plus the stream along her course. A boat that cannot see far feels her way: slower in fog and on dark nights. The sea's researches now do what their names say: Decked boats keep half the sea out, Harbour works mend twice as fast, the Compass keeps a boat's pace in fog and dark, the Lighthouse guides boats within its light. Shown: the tide on the Weather sheet's sea row, a ninth cost, words over his boats.
+5053e0a
 index.html
 menu.js
-econ.js
-ai.js
 books/measure.js
 books/laws.js
 books/citations.js
 books/comments.js
 books/words.js
+books/tech.js
 tools/check.py
 tools/kept.json
 tools/build.txt
