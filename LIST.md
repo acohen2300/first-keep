@@ -15,7 +15,7 @@ How it runs:
 - New art is on the branch `gemini-art` (ground/, buildings/, units/); the map from his pictures' file names to what they are is its README.
 
 The order (hardest and longest first; a later phase may be pulled forward only where an earlier one needs it):
-- [ ] P01 The sea, wind and waves (82)
+- [x] P01 The sea, wind and waves (82): built Dec 19 (D491; RULINGS.md "P01 as built" and "P01, Claude's calls"). Not yet in a published link; the whole check was run once on it.
 - [ ] P02 The sea, loading, buoyancy, sinking and storms (82)
 - [ ] P03 The sea, fog and night (82)
 - [ ] P04 The sea, fire on boats, towers and guns against boats, and the War boat's three steps with the cannon's fire (82, 37, 13 for ships)
