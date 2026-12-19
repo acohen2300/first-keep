@@ -16,7 +16,7 @@ How it runs:
 
 The order (hardest and longest first; a later phase may be pulled forward only where an earlier one needs it):
 - [x] P01 The sea, wind and waves (82): built Dec 19 (D491; RULINGS.md "P01 as built" and "P01, Claude's calls"). Not yet in a published link; the whole check was run once on it.
-- [ ] P02 The sea, loading, buoyancy, sinking and storms (82)
+- [x] P02 The sea, a boat's sides: freeboard, water shipped, bailing, leaks, foundering, a sea that takes time to rise, running for shelter, mending at the Dock (82): built Dec 19, commit 5053e0a (D492; RULINGS.md "P02 as built"). P01 is commit eaea12b.
 - [ ] P03 The sea, fog and night (82)
 - [ ] P04 The sea, fire on boats, towers and guns against boats, and the War boat's three steps with the cannon's fire (82, 37, 13 for ships)
 - [ ] P05 The sea, pirates and taking a boat; war boats in the army, chase, ram and board; ship controls; boats' flag, a frozen boat cut free, escorts and guarded shores (82, 112, 113, 14)
