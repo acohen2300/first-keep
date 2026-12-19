@@ -1,8 +1,8 @@
 # First Keep to-do list
 
-Saved Saturday, December 19, 2026, 8:45 am. It covers everything raised since v193, the last build. Nothing has been built since, and nothing gets built until you say "build".
+Saved Saturday, December 19, 2026, 9:00 am. It holds everything open and not done: 77 items raised since v193, the last build, and 74 older ones carried over from the project's notes. Nothing has been built since v193, and nothing gets built until you say "build".
 
-There are 76 numbered items in nine parts, then the calls that are yours and the order I'd build in. Items 1 to 30 keep the numbers I gave you on December 18.
+Items 1 to 30 keep the numbers I gave you on December 18. Parts 12 and 13 are copied from notes written at the time and I have not re-checked them, so a few may already be fixed.
 
 ## 1. Your 30 items from playing v193
 
@@ -45,7 +45,7 @@ There are 76 numbered items in nine parts, then the calls that are yours and the
 
 24. Villagers quitting with "nowhere to carry the load". In the 95-minute match, 17 to 30 food villagers at a time in minutes 47 to 55, right after you reached the Gunpowder age. In the 250-minute match, iron villagers 14 times in minutes 59 to 75. The cause is not found yet.
 25. Computers drown their soldiers and never build bridges. 136 drowned in the 95-minute match, 40 in the 250-minute one.
-26. Nobody reached the last age. All four sides were in Gunpowder by minute 40 of the 250-minute match and stayed there for 210 minutes. You ended with about 100,000 stone, 55,000 gold and 24,000 food unspent.
+26. Nobody reached the last age. All four sides were in Gunpowder by minute 40 of the 250-minute match and stayed there for 210 minutes. This is explained, and I was wrong to call it a mystery: the last age needs a year with no two living sides at war, and the rivals never make peace. You parked that on November 30. It stays unreachable until that rule changes. You ended with about 100,000 stone, 55,000 gold and 24,000 food unspent.
 27. Refusals. "No room: build a dwelling" 63 times in one match and 73 in the other. "That line is full" 33 and 47 times.
 28. Slow frames in snow, about a quarter of a second each at minutes 172 to 174, all of it drawing. Three stalls of about half a second at minutes 184, 229 and 240 that were neither drawing nor rules. Saving is the suspect.
 
@@ -92,11 +92,11 @@ Limits: it lives in that browser on that phone, it only learns the kinds of less
 42. The Counter.
 43. The Mirror. It needs computers that can bridge and cross water first (item 25).
 
-## 5. Art still to get from Gemini
+## 5. Art from Gemini
 
-Everything else is in hand and saved at https://github.com/acohen2300/first-keep/tree/gemini-art : the 9 early buildings, the 40 later ones, the 5 traps, 49 kinds of unit, the walls, gate and palisade, and the fields.
+In hand and saved at https://github.com/acohen2300/first-keep/tree/gemini-art : the 9 early buildings, the 40 later ones, the 5 traps, 49 kinds of unit, the walls, gate and palisade, the fields, and the bridge in wood and in stone.
 
-44. The bridge pieces at the game's angle, in wood and in stone. They came drawn from the side. The note for Gemini is written.
+44. The bridge pieces at the game's angle arrived on December 19. I mirror them for the other direction and repeat the middle to cross wide water.
 45. The Rider scout and each civilisation's elite unit have no picture of their own. Decide whether to ask for them.
 
 ## 6. Work on the pictures, on my side
@@ -132,7 +132,7 @@ Everything else is in hand and saved at https://github.com/acohen2300/first-keep
 
 69. The full upgrade-line table for item 16, before anything is built. It also settles whether two near-identical Archers are a problem.
 70. A code read of items 1 to 30, to sort what is broken from what was never built. Say "look". It covers Hold (item 11) and the dotted ring (item 17).
-71. Items 24, 26 and 28 need their cause found before they can be fixed.
+71. Items 24 and 28 need their cause found before they can be fixed.
 72. "jsel 41 of 104" among the refusals in the log is unexplained.
 73. Rival mode written up as a one-page plan, if you want it.
 
@@ -141,6 +141,105 @@ Everything else is in hand and saved at https://github.com/acohen2300/first-keep
 74. I have never tried any build on a real phone. Only you have.
 75. Gemini's history citations are unverified. That matters only if its text goes into the game.
 76. Gemini told you the pictures are free to use. I haven't read the terms for the Gemini plan you're on, and purely AI-made pictures probably can't be copyrighted in the US. Have a lawyer look before you sell the game.
+
+## 10. Raised after the list was first sent
+
+77. Walls and bridges that run straight across or straight up the screen come out stepped and "look stupid". The map is turned, so a straight line on your phone is a diagonal in the game. It has three parts:
+   - Art: a wall, palisade, gate and bridge drawn for a run straight across the screen and for a run straight up it. The side-view bridges Gemini drew earlier already fit the run across.
+   - A code read: how a diagonal run of wall is stored, and whether anything can slip through the steps.
+   - Drawing: the game picks the straight piece when a run goes that way.
+
+## 11. Ruled by you before v193 and not built
+
+These are your answers of December 15 to the whole open list.
+
+78. The map build: homes moved in from the corners, the coast varied, and the Throne and citadel in the middle with the Natives and their traps.
+79. Rivals that go round walls, bring siege to walls and build walls of their own. Your words: "They aren't trying really to beat me."
+80. The market and trade routes: trace what broke, mock it up, then rebuild. You asked what happened to the busy market, and I have not traced it.
+81. Garrison and Shelter, with boarding up. Shelter and Prep have had no button since November 26. Item 10 is part of this.
+82. The sea, one system a build: wind and waves; loading, buoyancy and sinking; storms; fog and night; fire on boats; towers and guns against boats; pirates and taking a boat.
+83. A computer may make you its vassal. It needs a rule sheet and a card.
+84. Work on the ice gets a card to choose between boring holes and flooding.
+85. Snow on the ground by real accumulation and melt, and men seen falling on ice. It needs sources.
+86. Cards for the Priest, the Medic and the Spy, with the spy by night and what a spy may damage.
+87. The training line, and men breaking in bulk.
+88. Food by kind: fish, grain and meat kept apart, with variety. A proposal comes to you first. The Herdsman (item 39) belongs with it.
+89. Five parked lines, numbered 29 to 33 on the December 14 list, and "the shares". Your answer was "if I parked it I want it". The notes kept your answer but not the lines, so I have to pull them from that chat.
+
+## 12. Waiting on your word from before v193
+
+90. Dismiss for a soldier. The War card has no free box. My offer was the Form tile in two halves, and you said "Not sure." Item 8 is the villagers' side of this.
+91. The reach tech: show the enemy archers' reach, or drop it. You said you don't remember it.
+92. Defend: one cell for both of its uses or two, and the ring's colour.
+93. Whether Hold is too loose, and how big the detachment that answers an attack should be. Item 11 is part of this.
+94. Whether Defend, Retreat, Fall back and the shield wall keep Hold.
+95. The formation page, which you said on November 26 you would design. Item 12 is part of this.
+96. The last age (item 26): change the peace rule, or leave it parked.
+97. The clock: longer days, seasons and years. You ruled it on November 19 and then called it "too complex for now".
+98. A cut list for a 1.0. I offered it on December 14.
+99. Sending logs from other players. Your words: "We aren't ready yet."
+100. The ending. Your words: it can wait.
+101. Your hundred small complaints, dropped for now on your word. Three are written down: the controller's second row is too thin, three colours show during research (item 2), and the see-through buttons are too light.
+
+## 13. Known gaps recorded under each build, v161 to v192
+
+Not re-checked.
+
+102. A small building straight behind a tall one is covered and can't be tapped. The new tall towers make this more likely.
+103. Pictures don't carry rank marks, snow on roofs, lit windows or a style per civilisation.
+104. The hitch about once a minute, and pictures being made a second time (your v187 log). It goes with item 68.
+105. Sound: nobody has listened to the eight sounds; sound dies after a phone call and comes back at random; hunger, famine, a rout and spoiled food have no sound.
+106. Two tiles are called Random on the Start sheet.
+107. The long Islands test match ends before it proves any play.
+108. The formula check's findings: one law's text still counts wind in the pace; one villager rule is not a number; fifteen laws are named by no number; the coast law is rougher than it says. Tracing each law to its line of code was never done.
+109. Floating words: none for wind, an enemy ambush, villagers or boats, and no remedy beside the word.
+110. Paths that weigh slope and danger, for you and for the rivals. A rival that always strikes the Town Center. Two villagers found standing and waiting.
+111. A line round a group that is ordered but not picked, and the shimmer.
+112. War boats are not part of the army: no formation, no place on the War card. They don't chase, ram or board, their strength is untuned, and the computers send them one at a time. Item 14 is part of this.
+113. Boats have no flag of their own, a frozen boat can't be cut free, and the computers don't escort ferries or guard their shores.
+114. The Islands map has no trade stops or natives' camps and comes in one shape.
+115. The computers have never played a long match on Rivers or Plains. There is no Desert map.
+116. A river's open water has a stepped edge. Bridges, fish and roads were not re-tuned for the wider rivers.
+117. The first frame after a zoom is still slow.
+118. Stepped grass beside water, and square window lights.
+119. The sinkhole's crack is faint. Firelight at night asks for pictures beyond the screen. Four tallies of earning and spending are read by nothing.
+120. Snow on trees: the rates and the three steps are yours to tune.
+121. Ice: a research to gate flooding, or none. Plank mats over weak ice need a sourced number. The computers don't work the ice.
+122. Vassals: no ring on a rival's guarded building.
+123. The Train tile doesn't show pace, and it rounds, so 1.5 damage reads as 2.
+124. The Dock's price.
+125. Nineteen functions that nothing calls, and the rest of the unsorted functions.
+126. The trap code runs but nothing lays a trap until the Natives exist. It goes with item 78.
+
+## 14. Oldest notes, from November
+
+Not re-checked. Some of these are balance calls and some may be fixed.
+
+127. Rivals went over the people cap.
+128. Warnings don't reach you. You never opened the news feed in a 155-minute match.
+129. Upkeep took about 70% of income at a full army, and you starved holding 13,900 stone.
+130. A rival sat on huge stores with no goal. The computers don't sell surplus or try new things.
+131. Your Mints may turn stone into gold you don't need.
+132. Easy is too easy.
+133. The alarm sends the whole town into hiding for one raid on one camp.
+134. Groups break at about 30% losses, and archer-heavy armies broke in every fight.
+135. Archers strike spearmen twice as hard. Your call.
+136. The computers never board up or ring the alarm.
+137. A wall that ends at a wood can be walked round through the trees.
+138. The colour talk: what red, green, blue, gold and cream mean, the white outlines on boxes, and text sizes. Items 2 and 3 are part of this.
+139. "Tap to move and they don't move." Never reproduced.
+140. Tapping one of your own soldiers while giving an order changes the pick.
+141. A soldier whose chase finds no way drops his target and stands.
+142. The computers place fields against any building.
+143. A villager sent to a find runs from robbers there and goes back, over and over.
+144. The workplace flag's place and size.
+145. Three calls from November 22: the season rhythm, a forward base, and Idle pulling a posted group.
+146. A test that plays your side through every age, building, unit, card and button.
+147. Looked-up values waiting for your call: wading depth, wolf packs of about six, mortar's frost line, the boar's weight, the day's temperature swing, the winter low, and what a unit of food weighs.
+148. Zeal and priests: "to be fixed, not the priority".
+149. From the November audit: the follow camera, the small map, Charge and the Trade post to keep and fix; Gift to build or remove; a camera snap to idle soldiers; how long an undefended player should last on each difficulty; outlaws and natives only ever fight you.
+150. Muster redesigned: one per class, in that class's building.
+151. Crowns, parked.
 
 ## Calls that are yours
 
@@ -159,13 +258,29 @@ Everything else is in hand and saved at https://github.com/acohen2300/first-keep
 - The Herdsman (item 39): a productivity bonus or cheaper upkeep, and when.
 - The GitHub branch is public, so anyone who finds it can download the originals. Keep it or delete it.
 
-## The order I'd build in
+## Today's 12 hours, as I'd spend them
+
+Each build gets its own link. A build that fails its check is skipped and reported, as on the night of December 13. Each check takes about 75 minutes, so 12 hours is about five builds. It is not the whole list.
+
+1. v194, the fixes that need no ruling: items 1, 3, 4, 6, 7, 8, 9, 11, 20, 24, 30 and 31.
+2. v195, the new buildings, walls, fields and bridges, with side colour: items 21, 22, 23, 38, 44, 54, 55, 60 and 61.
+3. v196, the new units with real walk frames, and the three-step War boat: items 18, 19, 37 and 62 to 66.
+4. v197, the walking line (item 15) and the ships (item 14).
+5. v198, the upgrade lines (item 16) and the Mill bonus (item 5).
+
+Not today: Rival mode, the map build, the sea, the market, garrison, formations and straight walls. Straight walls wait for Gemini's pieces.
+
+Where a build needs a call you haven't made, I'll use these and say so in the notes:
+
+- Red roofs stay.
+- Upgrade lines follow my proposal in item 16. You told me to sort it out by history.
+- Mass dismiss works from the Villager card on everyone picked.
+- The Mill bonus is 15% for farms within a few tiles, with a glow.
+- The War boat's two upgrades get researches at the Dock, named by me.
+
+## The order for everything
 
 1. Fixes that need no ruling: items 1, 3, 4, 6, 7, 8, 9, 11, 20, 24, 30 and 31.
 2. The new buildings, walls and fields, with side colour: items 21, 22, 23, 38, 54, 55, 60 and 61.
 3. The new units, with real walk frames and the three-step War boat: items 18, 19, 37 and 62 to 66.
-4. The rest as you rule on each: items 2, 5, 10, 12 to 17, 25 to 29 and 32 to 36, then Rival mode.
-
-## Not in this list
-
-Work that was open before v193 is still open in the project's own list on GitHub: a map build, rivals that deal with walls, the market and trade routes, garrison and Shelter, and the sea. You set that order on December 15 and only the first step was done.
+4. The rest as you rule on each: items 2, 5, 10, 12 to 17, 25 to 29, 32 to 36 and 77, then Rival mode, then parts 11 to 14.

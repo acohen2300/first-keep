@@ -15,7 +15,7 @@ The new-look art drawn by Gemini on December 18 and 19, 2026, saved as it was se
   - Sheet 7: Courthouse, Hall, Throne, Wonder
   - Traps: Abatis, Pit, Net, Stakes, Caltrops
 - `units/`: 49 kinds of unit, one sheet for each action.
-- `ground/`: the Farm in four seasons, the Tree farm in two stages, the Pasture and a sheep, the walls, gate and palisade, and the bridge pieces (drawn from the side; to be redrawn at the game's angle).
+- `ground/`: the Farm in four seasons, the Tree farm in two stages, the Pasture and a sheep, the walls, gate and palisade, and the bridge in wood and in stone, each as two ramps and a middle that repeats.
 
 A name marked "unlabelled" is a reading of a sheet that came without a name.
 
