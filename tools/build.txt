@@ -1,11 +1,6 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 8, N637: his "no water desert"): P06, third build: a Desert. THIS BUILD CHANGES MAP-MAKING for the new kind only: a sixth land, Desert, with no river, lake or marsh, a third of the trees and sand where the grass was; each home keeps its pond, an oasis. Random can draw it. The Map pad has six tiles.
-e6806d2
-index.html
+# Build (Albert, Dec 19 2026, N684: "a failing build gets one bounded mend, else reverted, logged, skipped", as his order was taken): the homes are moved back out. THIS BUILD CHANGES MAP-MAKING back to what v193 lays: the corner's frame starts at the corner again (inset 0), the rounding is 300 and the free ground 110. The Throne and the Desert stay. The check's tests re-sited for the moved homes are put back, and the homes test is taken out.
+ca6de3c
 books/measure.js
-books/comments.js
-books/citations.js
-books/words.js
-books/screen.js
 tools/check.py
 tools/kept.json
 tools/build.txt
