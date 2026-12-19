@@ -3241,6 +3241,16 @@ async def v197_cards():
         out['seat'] = await J("""(() => { MENU.S.ghost = null; const h = fk.seatOf(0), c = h.code, free = (i, j) => ECON.canPlace(c, i, j, 0, true); let o = null; for (let r = 14; r < 80 && !o; r++) for (const [dx, dy] of [[r, -r], [-r, r], [r, 0], [0, r]]) if (!o && free(h.i + dx, h.j + dy)) o = [h.i + dx, h.j + dy]; const t2 = fk.build(c, o[0], o[1], fk.SIDES[0].col) || fk.blds().find((b) => b.side === 0 && b.code === c && b !== h); t2.done = 1; const W = MENU.VERBS.scrap.whyNot, two = [W(h), W(t2)]; ECON.cancel(h); const left = fk.seatOf(0); return [two, left === t2, W(t2), fk.blds().filter((b) => b.side === 0 && fk.has(b, 'Seat')).length]; })()""")
         out['start'] = await J("""(() => { MENU.S.tab = 'Start'; MENU.render(true); const L = [...document.querySelectorAll('[data-v]')].filter((b) => b.offsetParent).map((b) => b.textContent.trim()); MENU.S.tab = null; MENU.render(true); return [L.filter((w) => w === 'Random').length, L.filter((w) => w === 'Surprise').length]; })()""")
         return out, pg.errors[:2]
+
+async def v197_jam():
+    """v197, P25 (the open list's controls; found Dec 19 by the big-army test: 74 soldiers sent into a pocket by the Town Center, 69 stood and five walked in place for minutes, the order never arriving; E3058, D454). The jam step run on a marcher held in place: alone in his order he stands after his second jam; with a man of his order truly gaining he waits his turn; and his own fresh reckoning after a jam is no gain."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        return await J("""(() => { const J = D.jam, T = D.tile, step = J.secs / 60, mk = (ord) => ({ kind: 'unit', job: 'march', path: new Array(40).fill(0), at: 0, goal: 7, k: 3, target: null, drill: false, mps: (J.walk * T) / (D.upm * J.secs), ord, best: null, jam: 0, jams: 1 }), run = (u, secs, each) => { for (let t = 0; t < secs; t += step) { if (each) each(); WAR.unjam(u, step); if (u.job !== 'march') return Math.round(t * 10) / 10; } return null; };
+  const alone = mk({ gained: -Infinity }), a = run(alone, J.secs * 5); const O = { gained: -Infinity }, queued = mk(O), q = run(queued, J.secs * 5, () => { O.gained = K.t; }); const own = mk({ gained: -Infinity }); run(own, J.secs * 0.5); const ownGain = own.ord.gained;
+  return { alone: [a, alone.job], queued: [q, queued.job, queued.jams], own: ownGain === -Infinity }; })()""")
+
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -3990,6 +4000,8 @@ async def check_game():
     fl = f6.get('flag') or [[0, 0], [0, 0], '', '']
     rule('a building flies its own side\'s colour (v197, P10; E3055; the open list, items 21 and 44: his new buildings carry his blue on flags, banners and awnings): the player\'s Castle has the side\'s blue on its picture, and a red rival\'s Castle has nine tenths of that blue gone and red come in its place', fl[0][0] > 200 and fl[1][0] <= fl[0][0] * 0.1 and fl[1][1] > fl[0][1] + fl[0][0] * 0.5, f"the player's ({fl[2]}) blue and red pixels {fl[0]}; the rival's ({fl[3]}) {fl[1]}")
     rule('the v196 test met no error', not f6e, '; '.join(f6e))
+    jm = await v197_jam() or {}
+    rule('a soldier jammed in a crowd stands, and the order can arrive (v197, P25; found Dec 19 by the big-army test: five men walked in place in a pocket by the Town Center for minutes; E3058; D454): a marcher held in place, alone in his order with no one gaining, stands where he is after his second jam (within three jam times); with a man of his order truly coming further all the while he keeps waiting his turn (v161); and his own fresh reckoning after a jam is not counted as his order gaining (before the mend it was, so a jammed man refreshed the order himself and walked in place for ever)', bool(jm) and jm['alone'][1] == 'hold' and jm['alone'][0] is not None and jm['alone'][0] <= 3 * 6 + 1 and jm['queued'][1] == 'march' and jm['own'] is True, str(jm))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None

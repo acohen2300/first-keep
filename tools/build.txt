@@ -1,10 +1,7 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P29, first build: small fixes to cards and buttons, built by a helper on its own copy and brought onto the main line: the running ring alone and emptying clockwise, waiting lines thin in the same green for units and research; the cost's colour in tenths, red to white at exactly enough to deepening green; the Pasture places one after another; a building picked in the settle keeps its ghost; a second Town Center can be taken down; Town Center in the end words; the Rules' Random is Surprise; the Train tile keeps a tenth under ten (items 1, 2, 3, 6, 7, 9, 31, 106, 123).
-3437800
-menu.js
+# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P25, first build: a soldier jammed in a crowd stands and the order can arrive. Found by the big-army test on Dec 19: five of 74 men sent into a pocket by the Town Center walked in place for minutes, because a jammed man's own fresh reckoning after each jam counted as his order gaining. Only true progress counts now; a man behind others still moving still waits his turn.
+a213b94
+combat.js
 books/comments.js
-books/screen.js
-books/shells.js
-books/words.js
 tools/check.py
 tools/kept.json
 tools/build.txt
