@@ -1,6 +1,11 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P07, third build: a crossing counted. A computer has crossed the water to a foe when a ferry wave of its lands (as before) or when it sets out by land against the side its own finished bridge was laid toward. The Islands long match's rule reads this count; it had counted ferries only, and v195's match showed one computer ferrying where v194 had two, as bridges come first now.
-3f2e29d
-ai.js
+# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P09, first build: his new-look units in frames. Every sheet he made for a unit (stand and four walking, four striking or working) is cut, cleaned of its haze and name, levelled to one blue, sized against the Villager (every man on foot at the Villager's scale, the Horseman up to the other riders) and set on its feet; the game plays four walking frames to a stride, the strike in time with each blow, the Villager's work by tool, the Priest's and Medic's tending, the Ferry's and Siege tower's ramp, the Fishing boat's net; a frame makes only a few new pictures; the Pioneer is his axeman.
+c000e7e
+index.html
+combat.js
+books/art.js
+books/measure.js
+books/shells.js
+books/sprites.js
 books/comments.js
 tools/check.py
 tools/kept.json
