@@ -1,15 +1,8 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 10: "pirates and commandeering"): P05, second build: taking a boat, and pirates. A war boat that comes alongside a rival's fishing boat or empty ferry takes her instead of sinking her; she closes to do it and does not shoot a boat she means to take. Pirates: a wild galley comes in from the open sea after one of his unarmed boats, takes her if she gets alongside, and sails off.
-3fe57f4
-index.html
-menu.js
-combat.js
-books/measure.js
-books/comments.js
-books/words.js
-books/screen.js
+# Build (a mend, Dec 19 2026): in P05 the pirates' galley was given the code MH5, which the Wayfarers already had; the later entry took the earlier one's place, so a Wayfarer would have been a boat. The pirates are MH9; the Wayfarers' entry and numbers are as they were; the check now refuses a code used twice in a book. (This copy is the sea's build, P01 to P05, without the map build that follows it on the branch.)
+3e10f3d
 books/shells.js
 books/sides.js
-books/citations.js
+books/measure.js
 tools/check.py
 tools/kept.json
 tools/build.txt
