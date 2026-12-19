@@ -21,7 +21,7 @@ const canPay = (side, cost) => YIELDS.every((y) => SIDES[side].store[y] >= (cost
 // E268
 const add = (o, k, n) => (o[k] = (o[k] || 0) + n), by = (o, y) => o[y] || (o[y] = {});
 const addRes = (a, c, f = 1) => { for (const y in c || {}) add(a, y, c[y] * f); return a; };
-function earn(side, y, n, why, counts = true) { if (!(n > 0)) return; const s = SIDES[side]; s.store[y] += n; if (counts) s.gathered += n; add(s.flow, y, n); add(s.ledger.in, why, n); add(by(s.flowBy, y), why, n); }
+function earn(side, y, n, why, counts = true) { if (!(n > 0)) return; const T = why === 'gather' ? FK.throneOf() : null; if (T && SIDES[T.side] && T.side !== side) { const cut = n * D.throne.tithe; earn(T.side, y, cut, 'tribute', counts); n -= cut; } /* E3034 */ const s = SIDES[side]; s.store[y] += n; if (counts) s.gathered += n; add(s.flow, y, n); add(s.ledger.in, why, n); add(by(s.flowBy, y), why, n); }
 function spend(side, y, n, why) { if (!(n > 0)) return; const s = SIDES[side]; s.store[y] -= n; add(s.spent1, y, n); add(s.ledger.out, why, n); add(by(s.spentBy, y), why, n); }
 const pay = (side, cost, why) => { for (const y in cost) spend(side, y, cost[y], why); };
 function payBack(side, cost, why) { const s = SIDES[side]; for (const y in cost) if (cost[y] > 0) { s.store[y] += cost[y]; s.spent1[y] = Math.max(0, add(s.spent1, y, -cost[y])); s.ledger.out[why] = Math.max(0, add(s.ledger.out, why, -cost[y])); } } // E269
@@ -414,7 +414,7 @@ function graduate(u) { const f = u.hp / u.hpMax; u.code = teachTo(u); u.hpMax = 
 // E461
 let prisoners = []; FK.on('start', () => { prisoners = []; });
 const ransomOf = (c) => Math.round(Math.max(PR.least, sumCost(D.cost[c]) * PR.ransom)), prisonersOf = (side) => prisoners.filter((x) => x.o === side), nameOf1 = (c, side) => FK.rankName(c, side).toLowerCase(); // E3002
-function takePrisoner(by, v) { const x = { o: v.side, by, code: v.code, t: FK.K.t, ransom: ransomOf(v.code) }; prisoners.push(x); WAR.take(v); if (v.side === ME) tell(TW.prison.lost, { side: EW.sides[by], name: nameOf1(v.code, v.side), n: x.ransom }); else if (by === ME) tell(TW.prison.taken, { name: nameOf1(v.code, v.side) }); }
+function takePrisoner(by, v) { const x = { o: v.side, by, code: v.code, t: FK.K.t, ransom: ransomOf(v.code) }; prisoners.push(x); WAR.take(v); if (v.side === ME) tell(TW.prison.lost, { side: EW.sides[by] ?? fromBook('words').wild.throne.natives, name: nameOf1(v.code, v.side), n: x.ransom }); else if (by === ME) tell(TW.prison.taken, { name: nameOf1(v.code, v.side) }); }
 const home1 = (side, c) => FK.seatOf(side) && spawnBy(FK.seatOf(side), c);
 function payRansom(side, i) { const x = prisonersOf(side)[i]; if (!x || SIDES[side].store.gold < x.ransom || !home1(side, x.code)) return false; spend(side, 'gold', x.ransom, 'ransom'); if (SIDES[x.by]) earn(x.by, 'gold', x.ransom, 'ransom'); prisoners = prisoners.filter((p) => p !== x); if (side === ME) tell(TW.prison.paid, { name: nameOf1(x.code, x.o) }); return true; }
 // E462
@@ -422,7 +422,7 @@ const zealCost = (side, t) => ({ gold: Math.round(ZE.cost.gold * FK.stat(t.code,
 const zealWhy = (side, t, list) => { const W = TW.zeal; return !up(t) ? W.temple : SIDES[side].zealT > FK.K.t ? W.rest.replace('{n}', Math.ceil(SIDES[side].zealT - FK.K.t)) : !canPay(side, zealCost(side, t)) ? W.cost : !list.length ? W.none : !units().some((p) => p.side === side && FK.has(p, 'Convert') && list.some((v) => dist(p, v) < ZE.near * D.tile)) ? W.priest : ''; };
 function zeal(side, t, list) { if (zealWhy(side, t, list)) return false; pay(side, zealCost(side, t), 'zeal'); SIDES[side].zealT = FK.K.t + ZE.cd * FK.stat(t.code, side, 'zealcd'); for (const u of list) u.zeal = FK.K.t + ZE.secs + FK.stat(t.code, side, 'zealsecs'); FK.fire('event', 'zeal', side === ME ? null : t); /* E2930 */ if (side === ME) tell(TW.zeal.on, { n: ZE.secs }); return true; }
 FK.on('tick', () => { for (const u of units().slice()) if (u.job === 'school' && FK.K.t >= u.schoolT) graduate(u); // E463
-  for (const x of prisoners.slice()) if (FK.K.t - x.t > PR.secs) { prisoners = prisoners.filter((p) => p !== x); if (!fell.has(x.by)) home1(x.by, x.code); if (x.o === ME) tell(TW.prison.turned, { name: nameOf1(x.code, x.o), side: EW.sides[x.by] }); } });
+  for (const x of prisoners.slice()) if (FK.K.t - x.t > PR.secs) { prisoners = prisoners.filter((p) => p !== x); if (!fell.has(x.by)) home1(x.by, x.code); if (x.o === ME) tell(TW.prison.turned, { name: nameOf1(x.code, x.o), side: EW.sides[x.by] ?? fromBook('words').wild.throne.natives }); } });
 function intel(side, of) { if (side !== ME) return; const army = {}; for (const u of units()) if (u.side === of && WAR.armed(u)) army[u.code] = -~army[u.code]; SIDES[side].intel[of] = { t: FK.K.t, store: { ...SIDES[of].store }, age: SIDES[of].age, techs: SIDES[of].techs.size, army }; } // E464
 // E478
 const MK = D.market, PC = D.price, GD = D.goods, TR = D.trade, VE = D.venture, MW = fromBook('words').trade, [SLOW] = D.beats.slow, SPICE = Object.keys(GD).find((k) => GD[k].buy); let stock = {};

@@ -6,5 +6,5 @@ BOOK("sides", {
  "I4": {"key": "beasts", "value": ["MW3", "MW4", "MW6", "MW7", "MW8"], "name": "the animals: everyone's foe, always, bound by no stance", "cite": ["N158", "N170"], "law": []},
  "I5": {"key": "names", "value": {"nat": "Natives", "out": "Outlaws", "ban": "Bandits", "rob": "Robbers", "pir": "Pirates"}, "name": "the wild's groups by name (Mid's GANG)", "cite": ["N198"], "law": []},
  "I6": {"key": "words", "value": {"war": "Foe", "peace": "Neutral", "ally": "Friend"}, "name": "each stance's word, in the Relations card's order (Mid's REL_WORD)", "cite": ["N198"], "law": []},
- "I7": {"key": "seat", "value": {"nat": "BS1"}, "name": "a group whose gifts need its seat standing: the Natives' the Throne (Mid's giftWhy; the Throne waits for Albert: nothing places it yet, so the Natives take no gift)", "cite": ["N198"], "law": []}
+ "I7": {"key": "seat", "value": {"nat": "BS1"}, "name": "a group whose gifts need its seat standing: the Natives' the Throne (Mid's giftWhy; since v195, P06, the Throne stands at the middle of a map whose middle is dry land, D496; on a map without one the Natives take no gift)", "cite": ["N198"], "law": []}
 });

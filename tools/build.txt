@@ -1,8 +1,13 @@
-# Build (a mend, Dec 19 2026): in P05 the pirates' galley was given the code MH5, which the Wayfarers already had; the later entry took the earlier one's place, so a Wayfarer would have been a boat. The pirates are MH9; the Wayfarers' entry and numbers are as they were; the check now refuses a code used twice in a book.
-405bcb2
-books/shells.js
-books/sides.js
+# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 15, N677: "We should build the throne when we do the house relaying"; the first game's Throne, his locked decisions D-004 and D-070 there): P06, second build: the Throne. THIS BUILD CHANGES MAP-MAKING: a Throne stands at the middle of a map whose middle is dry land, held by the Natives with a garrison that grows back; they lay hidden traps on the four lanes to it; a side that breaks the Throne down holds it and takes a tenth of what every other side gathers. The trap loop is on.
+e496fdc
+index.html
+combat.js
+econ.js
 books/measure.js
+books/sides.js
+books/comments.js
+books/words.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
