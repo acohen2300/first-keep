@@ -1,6 +1,7 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P09, first build: his new-look units in frames. Every sheet he made for a unit (stand and four walking, four striking or working) is cut, cleaned of its haze and name, levelled to one blue, sized against the Villager (every man on foot at the Villager's scale, the Horseman up to the other riders) and set on its feet; the game plays four walking frames to a stride, the strike in time with each blow, the Villager's work by tool, the Priest's and Medic's tending, the Ferry's and Siege tower's ramp, the Fishing boat's net; a frame makes only a few new pictures; the Pioneer is his axeman.
-c000e7e
+# Build (Albert, Dec 19 2026, N684: "Build all"; QC): P09, second build: the independent review's findings mended. A look in frames whose pictures are not read yet is drawn by the game instead of throwing; a Medic tends only a man truly hurt (healing never quite ends) and whoever heals him most; ramps let down and taken up by degrees; tending and chopping on each unit's own clock; the Pioneer's history line; the Caravan's blow told truly; stale texts brought up to date.
+1fe66a7
 index.html
+books/words.js
 combat.js
 books/art.js
 books/measure.js
@@ -12,3 +13,5 @@ tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
+tools/scope.py
+tools/guard.sh
