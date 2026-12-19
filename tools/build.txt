@@ -1,13 +1,19 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 10: "currents, fog ... night at sea"): P03 of the pipeline, the sea's third system: currents, fog and night. The tide runs up and down the screen and turns every 6.2 game hours; rivers run to the sea; a boat makes good what she rows plus the stream along her course. A boat that cannot see far feels her way: slower in fog and on dark nights. The sea's researches now do what their names say: Decked boats keep half the sea out, Harbour works mend twice as fast, the Compass keeps a boat's pace in fog and dark, the Lighthouse guides boats within its light. Shown: the tide on the Weather sheet's sea row, a ninth cost, words over his boats.
-5053e0a
+# Build (Albert, Dec 19 2026, N684: "Build all"; "Maybe use both cannon ships. A first and an upgrade."; Dec 10: "fires from fire arrows, cannon towers and cannons"; Dec 17, his v193 play: "the cannonballs that come out of the ships"): P04 of the pipeline, the sea's fourth system: fire and guns. A boat hit by fire arrows or a gun's shot can catch fire; her crew fights it. The War boat in three steps: with Ship's guns she is a Carrack and fires cannon, with Broadside a Galleon; each has his picture. A gun's shot shows its flash and smoke. Towers and guns against boats, tested.
+aa6fbf0
 index.html
 menu.js
+econ.js
+combat.js
 books/measure.js
 books/laws.js
 books/citations.js
 books/comments.js
 books/words.js
 books/tech.js
+books/art.js
+books/sprites.js
+books/shells.js
+sound.js
 tools/check.py
 tools/kept.json
 tools/build.txt

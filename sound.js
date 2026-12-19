@@ -40,7 +40,7 @@ function play(name, where, delay = 0) {
   last[name] = AC.currentTime; const at = AC.currentTime + delay, to = out(pan);
   for (const [kind, ...a] of r.slice(1)) { if (kind === 'tone') a[3] *= v; else if (kind === 'hiss') a[1] *= v; else a[2] *= v; PART[kind](at, to, ...a); }
 }
-const gun = (x) => (x && SH[x.code] && HB.missile[SH[x.code].shot]) || null, soundFor = (name, t, u) => (name === 'work' ? t && t.kind !== 'bld' && SH[KIND[t.kind].code].sound : name === 'pick' ? t && SH[t.code].voice : name === 'loose' ? gun(t) && gun(t)[0] : name === 'hitRanged' && gun(u) ? gun(u)[1] : HB.on[name]); // E2930
+const gun = (x) => (x && SH[x.code] && HB.missile[FK.shotOf(x.code, x.side) /* E3024 */]) || null, soundFor = (name, t, u) => (name === 'work' ? t && t.kind !== 'bld' && SH[KIND[t.kind].code].sound : name === 'pick' ? t && SH[t.code].voice : name === 'loose' ? gun(t) && gun(t)[0] : name === 'hitRanged' && gun(u) ? gun(u)[1] : HB.on[name]); // E2930
 FK.on('event', (name, t, u) => {
   if (name === 'raid') { if (Math.abs(FK.K.t - (last.raid ?? -Infinity)) < HB.alarm[0]) return; last.raid = FK.K.t; t = u = null; } // E2744
   const s = soundFor(name, t, u);
