@@ -1,5 +1,5 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 17, his v193 play, N683's evening: no trail lines for ships, "war boats don't attack war boats automatically", no hold, "are they siege or are they archers?"): P05, first build: ship controls. A war boat lying still goes after a rival boat she sees, to a leash, and comes back to her post; under way she shoots what she passes; Hold on her card keeps her where she is; a dashed line shows where each of his boats is going; her card says what she is.
-a315757
+# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 10: "pirates and commandeering"): P05, second build: taking a boat, and pirates. A war boat that comes alongside a rival's fishing boat or empty ferry takes her instead of sinking her; she closes to do it and does not shoot a boat she means to take. Pirates: a wild galley comes in from the open sea after one of his unarmed boats, takes her if she gets alongside, and sails off.
+3fe57f4
 index.html
 menu.js
 combat.js
@@ -7,6 +7,9 @@ books/measure.js
 books/comments.js
 books/words.js
 books/screen.js
+books/shells.js
+books/sides.js
+books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
