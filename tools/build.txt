@@ -1,6 +1,12 @@
-# Build (Albert, Dec 19 2026, N684: "a failing build gets one bounded mend, else reverted, logged, skipped", as his order was taken): the homes are moved back out. THIS BUILD CHANGES MAP-MAKING back to what v193 lays: the corner's frame starts at the corner again (inset 0), the rounding is 300 and the free ground 110. The Throne and the Desert stay. The check's tests re-sited for the moved homes are put back, and the homes test is taken out.
-ca6de3c
+# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 17 and 18, N697: Rival mode): P07, first build: Rival mode. A play log of every match (what each side did: its villagers' jobs, its first soldier, its first strike, its army, its classes, its walls); the last three kept; a playbook of lessons with tallies that fade, read in the game from the Score sheet, sent with the copied log, and reset there; a Rival rule on the Start sheet: side 1 the Champion plays as the last match's best computer did, side 2 the Mirror plays as he does, side 3 the Counter plays against how he plays, one choice in four an experiment; a briefing in the mail.
+3b0e2e8
+ai.js
+menu.js
 books/measure.js
+books/comments.js
+books/words.js
+books/citations.js
+books/screen.js
 tools/check.py
 tools/kept.json
 tools/build.txt
