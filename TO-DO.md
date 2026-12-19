@@ -168,6 +168,10 @@ The pictures are saved on GitHub: https://github.com/acohen2300/first-keep/tree/
 - Designs still to settle: formations (item 12), the Mill bonus (item 5) and ship rules (item 14).
 - Rival mode: my additions in section 2, and where it sits in the order.
 
+## Parked
+
+- Herdsman (December 19): a unit with a small herd of cattle that follows him, as a mobile pasture, so people have meat. Your version: dearer up front, cheaper in the long run because people stay full longer and work harder. My version: dearer and less food than a Farm, but meat-fed people work and fight about 10% better. Not ruled. No art asked for.
+
 ## 6. The order I'd build in
 
 1. Fixes that need no ruling: items 1, 3, 4, 6, 7, 8, 9, 11, 20 and 24.
