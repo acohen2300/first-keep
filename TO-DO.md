@@ -2,7 +2,7 @@
 
 Saved Saturday, December 19, 2026, 9:00 am. It holds everything open and not done: 77 items raised since v193, the last build, and 74 older ones carried over from the project's notes. Nothing has been built since v193, and nothing gets built until you say "build".
 
-Items 1 to 30 keep the numbers I gave you on December 18. Parts 12 and 13 are copied from notes written at the time and I have not re-checked them, so a few may already be fixed.
+Items 1 to 30 keep the numbers I gave you on December 18. Parts 13 and 14 are copied from notes written at the time and I have not re-checked them, so a few may already be fixed.
 
 ## 1. Your 30 items from playing v193
 
