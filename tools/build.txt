@@ -1,21 +1,9 @@
-# Build (Albert, Dec 19 2026, 13:15, on switching to Opus: "please QC your work and implement built in safety nets and QC standards and protocols"): QC, first build. The commit guard (tools/guard.sh, installed as the pre-commit hook: the check file parses, every script and book parses, the static rules pass, the build list names every changed file); the static rules runnable alone (tools/static.py); the QC protocol written into LIST.md; the register of rules eased; then the six rules that failed in the last scan, traced and mended.
-c60fbc1
-tools/guard.sh
-tools/static.py
-tools/build.txt
+# Build (Albert, Dec 19 2026, 13:15: "please QC your work and implement built in safety nets"): QC, second build. Rival mode's safety net: the game runs its start-of-match and event code unguarded, so a corrupt saved play log or playbook would have stopped a match from starting or ending. Every read of the saved records is checked for shape; a record that fails is dropped and the match goes on as an ordinary one. A rule feeds it garbage and checks the match starts, the computers think, and the sheet opens.
+3989bae
+ai.js
+books/comments.js
 tools/check.py
 tools/kept.json
-index.html
-menu.js
-econ.js
-combat.js
-ai.js
-books/measure.js
-books/comments.js
-books/words.js
-books/citations.js
-books/art.js
-books/shells.js
-docs/log/scan-2026-12-19.txt
+tools/build.txt
 RULINGS.md
 LIST.md

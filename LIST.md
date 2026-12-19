@@ -15,7 +15,8 @@ How it runs:
 - A build that fails: one bounded try to mend it, else its commits are reverted, it is written here as failed with why, and the next begins.
 - QC protocol (Dec 19 13:15, his words on switching to Opus: "please QC your work and implement built in safety nets and QC standards and protocols"):
   1. The guard: tools/guard.sh runs before every commit as the pre-commit hook. It refuses the commit if tools/check.py does not parse, any script or book has a syntax error, or the static rules fail (rule 11 among them: the build list names every changed file). It is never bypassed with --no-verify.
-  2. Every build: its own rule groups pass on the build's tree before it is committed, by tools/check.py's own rules run for that part; anything drawn is looked at in a picture.
+  2. Every build: its own rule groups pass on the build's tree before it is committed, by tools/check.py's own rules run for that part, and so do the groups of the earlier builds of the same phase (P05 broke a P04 rule unseen until the scan); anything drawn is looked at in a picture.
+  6. A rule written for a safety net is proved by running it once against the code without the net: it must fail there.
   3. A game fault found by a test is fixed or put on this list. A rule is eased, or a test moved, only with the reason in the rule's own text and a line in RULINGS.md's "Rules eased or tests moved" register. Easing a rule to hide a fault in the game is not allowed.
   4. A publish: the whole check is scanned on the commit first (each test on its own, so one broken test does not hide the rest), then tools/publish.py --accept --deep runs it whole from a clean worktree. After it, the link is opened and looked at.
   5. A change that moves map-making is flagged in its commit and in RULINGS.md before it is published.
