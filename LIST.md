@@ -2,6 +2,50 @@
 
 Open work only. Calls live in RULINGS.md; what was done and why is in `docs/log/` (the old list up to Nov 23: `docs/log/LIST-to-2026-11-23.md`) and in the commits.
 
+## The pipeline (Dec 19, his "Build all": read this first; it is the order of work and where it stands)
+
+His words, Dec 19 08:51 and 08:58 (N684): "make the pipeline cover every single open item"; "arrange in order from hardest / longest / most complex at the start to ending with the easiest and most simple"; "Each build it's own commit"; "Don't do intensive testing every round - only when it makes sense"; "I don't want you to get stuck or pause. I want you to keep going unless I interrupt. Don't stall out or punt waiting on a decision on me. Use the build rules as a stand in for me and what I would answer"; "Build all. Follow the \"rules\". Do your best." The numbers in brackets are the items of docs/log/Open-2026-12-19.md, the whole open list as he was given it (151 items).
+
+How it runs:
+- One phase at a time, top to bottom. A phase is one or more builds; each build is its own commit (or commits) on `fresh`, pushed.
+- Every build: tools/build.txt first; the books' rules (static check) and the tests it touches; a short played match with no error. The whole check and a link (publish.py --accept --deep) at a checkpoint: the end of a phase, or sooner after a build that changes much.
+- A call that is his: made from RULES.md and RULINGS.md, written in RULINGS.md as Claude's call for him to overturn. Never a stop.
+- A build that fails: one bounded try to mend it, else its commits are reverted, it is written here as failed with why, and the next begins.
+- Each line below is marked: [ ] not begun, [~] in work (with where it stands), [x] done (with its commit or link), [!] failed or left (with why).
+- New art is on the branch `gemini-art` (ground/, buildings/, units/); the map from his pictures' file names to what they are is its README.
+
+The order (hardest and longest first; a later phase may be pulled forward only where an earlier one needs it):
+- [ ] P01 The sea, wind and waves (82)
+- [ ] P02 The sea, loading, buoyancy, sinking and storms (82)
+- [ ] P03 The sea, fog and night (82)
+- [ ] P04 The sea, fire on boats, towers and guns against boats, and the War boat's three steps with the cannon's fire (82, 37, 13 for ships)
+- [ ] P05 The sea, pirates and taking a boat; war boats in the army, chase, ram and board; ship controls; boats' flag, a frozen boat cut free, escorts and guarded shores (82, 112, 113, 14)
+- [ ] P06 The map build: homes moved in, coast varied, the Throne and citadel, the Natives and their traps; trade stops on Islands; a Desert; the computers on Rivers and Plains (78, 126, 114, 115)
+- [ ] P07 Rival mode: the play log and playbook page; the Champion and the briefing; the Counter; the Mirror; computers that bridge (40, 41, 42, 43, 25)
+- [ ] P08 Rivals and walls: go round, bring siege, build their own; paths that weigh slope and danger; the wood at a wall's end (79, 110, 137)
+- [ ] P09 The new units: sheets cut, sized and levelled; five walk frames and four work frames; job and action strips; the picture store and the page's weight (18, 19, 45 to 53, 56, 59, 62 to 68, 104)
+- [ ] P10 The new buildings, walls, fields and bridges, with the side's colour; straight runs across and up the screen; a covered building can be tapped (21, 22, 23, 29, 38, 44, 50, 54, 55, 57, 58, 60, 61, 77, 102)
+- [ ] P11 The market and trade routes; the computers sell surplus; Mints (80, 130, 131)
+- [ ] P12 Food by kind, the Herdsman, the Mill's bonus, farms that stay worked (88, 39, 5, 4)
+- [ ] P13 Snow on the ground by accumulation and melt; men falling on ice; snow's rates (85, 120)
+- [ ] P14 Garrison and Shelter, boarding up; the computers board up and ring the alarm; the alarm's reach (81, 10, 136, 133)
+- [ ] P15 Formations and their page; Hold, the detachment, what keeps Hold (12, 95, 11, 93, 94)
+- [ ] P16 The upgrade lines by history, with the table; archers against spearmen (16, 69, 135)
+- [ ] P17 A computer makes him its vassal: sheet, card, the ring on a guarded building (83, 122)
+- [ ] P18 The training line and men breaking in bulk; the full line (87, 134, 27)
+- [ ] P19 Cards for the Priest, Medic and Spy; zeal; the ice card, flooding's research, plank mats (86, 148, 84, 121)
+- [ ] P20 The clock and the season rhythm (97, 145)
+- [ ] P21 The last age made reachable; the ending; Crowns (96, 26, 100, 151)
+- [ ] P22 The walking line coloured by what slows; floating words for wind, ambush, villagers, boats, with the remedy; a line for an ordered group, the shimmer (15, 109, 111)
+- [ ] P23 Shots, fire and water from pictures or bigger by code; fire on volleys, trebuchets, gun towers (13, 36)
+- [ ] P24 Sound heard through; warnings that reach him (105, 128)
+- [ ] P25 Controls: Dismiss for a soldier, mass dismiss, the reach tech, Defend's cells, the pick bug, the chase with no way, tap-to-move, Muster, the follow camera, small map, Charge, Gift, a forward base, Idle (90, 8, 91, 92, 140, 141, 139, 150, 149, 145)
+- [ ] P26 Balance and the computers' oddities: the people cap, upkeep, Easy, fields against buildings, the villager and the robbers, the looked-up values, an undefended player's minutes, outlaws against the computers (127, 129, 132, 142, 143, 147, 149)
+- [ ] P27 Frames: the first frame at a zoom, snow's slow frames and the stalls, firelight's pictures, tree flicker (117, 28, 119, 20)
+- [ ] P28 Looks: stepped grass and river edge, window lights, the crack, rank marks, snow on roofs, a people's style, evergreens, the conifer stump, the tree's shadow, the side's blue, the workplace flag (118, 116, 119, 103, 32, 33, 34, 35, 144)
+- [ ] P29 Small fixes to cards and buttons: the train ring, queue colours, cost colour, Pasture chaining, the second ghost, the second Town Center, the dotted ring, research names, "your keep", the Train tile's pace and rounding, two Randoms, the Dock's price, the colour talk, his three written complaints, "nowhere to carry", refusals (1, 2, 3, 6, 7, 9, 17, 30, 31, 123, 106, 124, 138, 101, 24, 27)
+- [ ] P30 Housekeeping: the formula check's findings, functions nothing calls, the tallies, the Islands test, a test that plays his side through, a cut list, sending logs, the five parked lines and the shares, what was owed and never checked (108, 125, 119, 107, 146, 98, 99, 89, 70 to 76)
+
 ## Start here (written Nov 28 for a new chat; the handoffs below are the detail)
 - Latest build: v193, https://acohen2300.github.io/first-keep/fresh/v193/ . Branch `fresh`. Each build has its own link; v113 to v158 all stand
 - What v193 is (Dec 17; RULINGS, N683): every picture he had made, in one build. All buildings flat, eight with an early look before Medieval and the Tower in four; farm, plots, quarry, traps, fishing spot, trade stall; the upgraded soldiers shown by research and the Villager's tool by his work, the woman as every other Villager; trees through the year; walls, gates and palisades joined from his kit; piles, standard, pennant; one name for each thing on every card. Open from it, his to rule: a Halberdier turning Swordsman at the next age (age upgrade against research upgrade); the Pioneer drawn as a ram; "keep" for the Town Center in the end words; the new Cataphract's 6% of side colour; walls low and thick as the kit drew them; research names still cut in narrow cells; the page at 6.3 MB (a phone log for load time and memory); whether the side's blue should be darker; ground, water and shots are still the game's own drawing.
