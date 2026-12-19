@@ -168,14 +168,16 @@ function unjam(u, dt) { if (u.job !== 'march' || !u.path || u.target || u.drill 
   if (u.best == null || d < u.best - J.gain) { u.best = d; u.jam = 0; if (u.ord) u.ord.gained = K.t; return; } if (!u.mps || (u.jam += dt * Math.min(1, (u.mps * D.upm * J.secs) / (J.walk * T))) < J.secs) return; u.jam = 0; u.best = null; // E2759
   if (!u.jams++) march(u, u.goal); else if (u.ord && K.t - u.ord.gained < J.secs) u.jams = 1; /* E2899 */ else Object.assign(u, { path: null, goal: u.k, job: 'hold', jams: 0 }); }
 const struck = (u) => !!(u.hitBy && u.hitBy.kind === 'unit' && K.t - u.hitT < D.scan && alive(u.hitBy) && enemies(u, u.hitBy)); // E2703
-function boatBrain(u, look) { const s = stat(u); let t = u.target; if (u.job === 'march' && !u.path) Object.assign(u, { job: 'hold', goal: u.k }); // E2915
-  if (t && !(alive(t) && enemies(u, t))) t = u.focus = null; if (t && t !== u.focus && !canStrike(u, t, s)) t = null;
-  if (!t && look && !u.path) { const c = nearest(u, s.rng + D.near.slack, u) || foeBld(u, s.rng); if (c && canStrike(u, c, s)) t = c; }
+function boatBrain(u, look) { const s = stat(u), NV = D.navy, near = (k) => u.post == null || tl(u.post, k) <= NV.leash; let t = u.target; if (u.job === 'march' && !u.path) Object.assign(u, { job: 'hold', goal: u.k }); // E2915
+  if (t && !(alive(t) && enemies(u, t))) t = u.focus = null; if (t && t !== u.focus && !canStrike(u, t, s) && !(u.hunt === t && !u.stand && gap(u, t) <= s.sight + NV.lose && near(t.k))) t = null; // E3026
+  if (!t && look && !u.path) { const c = nearest(u, s.rng + D.near.slack, u) || foeBld(u, s.rng); if (c && canStrike(u, c, s)) t = c; else if (!u.stand) { const b = nearest(u, s.sight, u, (v) => FK.has(v, 'Float') && near(v.k) && FK.afloat(v.k, u)); if (b) { t = u.hunt = b; if (u.post == null) u.post = u.k; } } } // E3026
+  if (u.path && u.job !== 'fight' && due(u.cd)) { const f = nearest(u, s.rng + D.near.slack, u); if (f && canStrike(u, f, s)) { hit(u, f); u.cd = s.rof; } } // E3026
+  if (!t && u.post != null && !u.path && u.job !== 'march') { const k = u.post; u.post = u.hunt = null; if (k !== u.k && FK.afloat(u.k, u) && FK.go(u, k)) { Object.assign(u, { job: 'march', goal: k, target: null }); return true; } } // E3026
   if (t !== u.target) { if (t) { fight(u, t, t === u.focus); u.path = null; } else u.target = null; } if (!t && u.job === 'fight') Object.assign(u, { job: 'hold', goal: u.k, path: null });
   if (u.job !== 'fight') return true; if (canStrike(u, t, s)) return false;
-  if (!u.path && due(u.rp)) { u.rp = D.repath; if (FK.afloat(u.k, u) && toward(u, t)) u.then = 'fight'; else { if (u.side === ME) say(WO.noWater); Object.assign(u, { focus: null, target: null, job: 'hold', goal: u.k }); } } return true; }
+  if (!u.path && due(u.rp)) { u.rp = D.repath; if (FK.afloat(u.k, u) && toward(u, t)) u.then = 'fight'; else { if (u.side === ME && u.hunt !== t) say(WO.noWater); Object.assign(u, { focus: null, target: null, job: 'hold', goal: u.k }); } } return true; }
 function passing(u, s, look) { if (!(u.sent && onMarch(u) && u.path) || u.mute || !due(u.cd)) return; let f = u.pass; if (!(f && alive(f) && enemies(u, f) && canStrike(u, f, s))) f = look ? nearest(u, s.rng + D.near.slack, u, (v) => !tame(u, v)) : null; u.pass = f && canStrike(u, f, s) ? f : null; if (u.pass) { hit(u, u.pass); u.cd = s.rof; } } // E2961
-function boatAt(u, t, k, taken) { u.focus = null; if (!FK.afloat(u.k, u)) { if (u.side === ME) say(WO.noWater); return false; } if (t && alive(t) && enemies(u, t)) { fight(u, t, true); u.path = null; u.rp = 0; return true; } // E2915
+function boatAt(u, t, k, taken) { u.focus = u.post = u.hunt = null; /* E3026 */ if (!FK.afloat(u.k, u)) { if (u.side === ME) say(WO.noWater); return false; } if (t && alive(t) && enemies(u, t)) { fight(u, t, true); u.path = null; u.rp = 0; return true; } // E2915
   let q = k ?? kOf(t); if (!FK.walkable(q, u) || (taken && taken.has(q))) q = FK.freeBy(q, u, false, taken); /* E2954 */ u.target = null; if (q == null || !FK.go(u, q)) { if (u.side === ME) say(WO.noWater); return false; } if (taken) taken.add(q); Object.assign(u, { mvT: K.t, job: 'march', goal: q, then: 'march' }); return true; }
 function brain(u, dt, look) { // E396
   if (u.job === 'rout') { if (routing(u)) { flee(u); if (isEl(u)) amok(u); } else if (!u.path) u.job = 'idle'; return true; }

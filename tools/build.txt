@@ -1,19 +1,12 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; "Maybe use both cannon ships. A first and an upgrade."; Dec 10: "fires from fire arrows, cannon towers and cannons"; Dec 17, his v193 play: "the cannonballs that come out of the ships"): P04 of the pipeline, the sea's fourth system: fire and guns. A boat hit by fire arrows or a gun's shot can catch fire; her crew fights it. The War boat in three steps: with Ship's guns she is a Carrack and fires cannon, with Broadside a Galleon; each has his picture. A gun's shot shows its flash and smoke. Towers and guns against boats, tested.
-aa6fbf0
+# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 17, his v193 play, N683's evening: no trail lines for ships, "war boats don't attack war boats automatically", no hold, "are they siege or are they archers?"): P05, first build: ship controls. A war boat lying still goes after a rival boat she sees, to a leash, and comes back to her post; under way she shoots what she passes; Hold on her card keeps her where she is; a dashed line shows where each of his boats is going; her card says what she is.
+a315757
 index.html
 menu.js
-econ.js
 combat.js
 books/measure.js
-books/laws.js
-books/citations.js
 books/comments.js
 books/words.js
-books/tech.js
-books/art.js
-books/sprites.js
-books/shells.js
-sound.js
+books/screen.js
 tools/check.py
 tools/kept.json
 tools/build.txt

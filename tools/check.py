@@ -3025,6 +3025,30 @@ async def v194_guns():
         return o, pg.errors[:2]
 
 
+async def v194_ships():
+    """v194, P05, ship controls (Albert, Dec 17, of v193: no trail lines for ships, "war boats don't attack war boats automatically", no hold, "are they siege or are they archers?"; E3026, E3027; D494). On the kept seed's map, in a calm. A war boat of his lying still and a rival's fishing boat 13 tiles off, beyond her reach and within her sight: whether she goes after it, sinks it, and comes back to where she lay. The same with Hold on. A war boat sent on a course that passes a rival's fishing boat within reach: whether she shoots and keeps going. Her card: the Hold button, what tapping it does, the line that says what she is. The dashed line: drawn while one of his boats is under way, not when all lie still."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2); await J(CALM); o = {}
+        o['spot'] = await J("""(() => { fk.fog(false); WAR.treaty(0, 1, 'war'); const N = fk.N, b = { code: 'UB2', side: 0 }, off = (k, dx, dy) => { const [x, y] = fk.tileMid(k); return fk.tileAt(x + dx, y + dy); }, clear = (k) => [5, 9, 13, 17, 22, 26].every((n) => { const q = off(k, n * D.tile, 0); return q >= 0 && afloat(q, b) && !RUN[q]; });
+          let k = -1; for (let q = 0; q < N * N && k < 0; q += 5) if (afloat(q, b) && !LAKER[q] && !RUN[q] && clear(q)) k = q; window.ZK = k; window.ZOFF = off; const u = fk.spawn('UB2', 0, k, fk.rng); Object.assign(u, { job: 'hold', goal: k, path: null, target: null }); window.ZU = u; const f = fk.spawn('UB1', 1, off(k, 13 * D.tile, 0), fk.rng); f.job = 'wait'; f.wait = 999; window.ZF = f; return [k, Math.round(Math.hypot(u.bx - f.bx, u.by - f.by) / D.tile), fk.statRow('UB2', 0).rng, D.stats.UB2.sight]; })()""")
+        seen = []
+        for _ in range(12):
+            await run.step(pg, 3); seen.append(await J("[ZU.job, !!ZU.path, ZU.target === ZF, ZF.gone ? 0 : Math.round(ZF.hp), Math.round(Math.hypot(ZU.bx - fk.tileMid(ZK)[0], ZU.by - fk.tileMid(ZK)[1]) / D.tile)]"))
+            if seen[-1][3] == 0 and seen[-1][4] <= 1 and seen[-1][0] == 'hold': break
+        o['chase'] = seen
+        o['held'] = [await J("""(() => { fk.pause(false); FK.select([ZU]); MENU.render(true); const V = () => [...document.querySelectorAll('[data-v]')].filter((x) => x.offsetParent !== null), b = V().find((x) => x.dataset.v.startsWith('bhold|')), was = b ? b.textContent : null, line = (document.querySelector('.mline .nx') || {}).textContent; if (b) b.click(); MENU.render(true); const b2 = V().find((x) => x.dataset.v.startsWith('bhold|')); const f = fk.spawn('UB1', 1, ZOFF(ZU.k, 13 * D.tile, 0), fk.rng); f.job = 'wait'; f.wait = 999; window.ZF2 = f; return [was, ZU.stand === true, b2 ? b2.textContent : null, line, Math.round(f.hp)]; })()""")]
+        await run.step(pg, 15); o['held'].append(await J("[ZU.job, !!ZU.path, Math.round(ZF2.hp), Math.round(Math.hypot(ZU.bx - fk.tileMid(ZK)[0], ZU.by - fk.tileMid(ZK)[1]) / D.tile)]"))
+        DASH = "(() => { const P = CanvasRenderingContext2D.prototype, k = P.setLineDash; let n = 0; P.setLineDash = function (a) { if (a.length) n++; return k.call(this, a); }; try { draw(); } finally { P.setLineDash = k; } return n; })()"
+        await J("(() => { FK.select(null); MENU.render(true); fk.harm(ZF2, ZF2.hp); WAR.die(ZF2, null, 'test'); ZU.stand = false; })()"); still = await J(DASH)
+        o['pass'] = [await J("""(() => { const f = fk.spawn('UB1', 1, ZOFF(ZU.k, 13 * D.tile, 5 * D.tile), fk.rng); f.job = 'wait'; f.wait = 999; window.ZF3 = f; WAR.order([ZU], null, ZOFF(ZU.k, 26 * D.tile, 0)); return [ZU.job, !!ZU.path, Math.round(f.hp)]; })()""")]
+        await run.step(pg, 1); under = await J(DASH); o['dash'] = [still, under]
+        for _ in range(8):
+            await run.step(pg, 3)
+            if await J("!ZU.path"): break
+        o['pass'].append(await J("[ZU.job, !!ZU.path, ZF3.gone ? 0 : Math.round(ZF3.hp), Math.round(Math.hypot(ZU.bx - fk.tileMid(ZK)[0], ZU.by - fk.tileMid(ZK)[1]) / D.tile)]"))
+        return o, pg.errors[:2]
+
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -3708,6 +3732,11 @@ async def check_game():
     gc = g9['carrack']
     rule('a Carrack fires her guns at what she is sent at (v194, P04): sent at a rival\'s fishing boat twelve tiles off, the fishing boat is sunk within sixteen seconds', gc[0] == 'Galleon' and gc[1] > 0 and gc[3][-1] == 0, f"(her name, the fishing boat's health, tiles off, its health every two seconds) {gc}")
     rule('the P04 tests met no error', not g9e, '; '.join(g9e))
+    n9, n9e = await v194_ships(); nc, nh, npass = n9['chase'], n9['held'], n9['pass']
+    rule('a war boat lying still goes after a rival boat she sees and comes back (v194, P05; E3026; his Dec 17 "war boats don\'t attack war boats automatically"): a rival\'s fishing boat lies 12 or 13 tiles off, beyond her reach and within her sight; she sets off after it, sinks it, and within 36 seconds lies holding within a tile of where she lay', n9['spot'][2] + 1 < n9['spot'][1] <= n9['spot'][3] and any(x[2] for x in nc) and nc[-1][3] == 0 and nc[-1][0] == 'hold' and nc[-1][4] <= 1 and max(x[4] for x in nc) >= 2, f"(where, tiles off, her reach, her sight) {n9['spot']}; every 3 s (job, under way, after it, its health, tiles from her post) {nc}")
+    rule('Hold keeps a war boat where she lies (v194, P05; E3027; his Dec 17 "no hold"): her card has a Hold button; tapped, she is held and it reads Release; a rival\'s fishing boat 13 tiles off is left alone and she has not moved fifteen seconds on; her card says she is archers afloat', nh[0][0] == 'Hold' and nh[0][1] is True and nh[0][2] == 'Release' and 'Archers afloat' in (nh[0][3] or '') and nh[1][0] == 'hold' and nh[1][1] is False and nh[1][2] == nh[0][4] and nh[1][3] <= 1, f"the button {nh[0][0]!r}, held {nh[0][1]}, then {nh[0][2]!r}; her card's line {nh[0][3]!r}; 15 s on (job, under way, the fishing boat's health, tiles from her post) {nh[1]}, its health before {nh[0][4]}")
+    rule('a war boat under way shoots what she passes and keeps her course, and a dashed line shows where she is going (v194, P05; E3026, E3027; his Dec 17 "no trail lines"): sent 26 tiles across open water past a rival\'s fishing boat lying five tiles off her course, the fishing boat is hit and she arrives where she was sent; one more dashed line is drawn while she is under way than while she lies still', npass[0][0] == 'march' and npass[0][1] is True and npass[1][2] < npass[0][2] and npass[1][1] is False and npass[1][3] >= 24 and n9['dash'][1] == n9['dash'][0] + 1, f"sent (job, under way, the fishing boat's health) {npass[0]}; arrived (job, under way, its health, tiles from the start) {npass[1]}; dashed lines drawn lying still {n9['dash'][0]}, under way {n9['dash'][1]}")
+    rule('the P05 ship control tests met no error', not n9e, '; '.join(n9e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
