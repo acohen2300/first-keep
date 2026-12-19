@@ -160,6 +160,7 @@ The pictures are saved on GitHub: https://github.com/acohen2300/first-keep/tree/
 - The red roof on about 28 of the 40 later buildings. I'm treating your silence as a yes.
 - Buildings with only one picture (Range, Stable, Temple, School, Store and others) will stand red-roofed beside the thatched early town until you reach Medieval. Leave it, or ask Gemini for early looks.
 - The upgrade table, once I send it. It also settles whether two near-identical Archers are a problem.
+- Ruled December 19: the War boat has three steps. The longship, then the first gunship (one sail, three guns), then the upgraded gunship (three sails, four guns). The game needs a research for each step.
 - Which game unit the Man-at-arms replaces.
 - Whether the Spy may look like a villager.
 - Whether the muzzle flash drawn on the Musketeer and Arquebusier stays.
