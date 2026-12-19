@@ -1,15 +1,8 @@
-# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 10: "pirates and commandeering"): P05, second build: taking a boat, and pirates. A war boat that comes alongside a rival's fishing boat or empty ferry takes her instead of sinking her; she closes to do it and does not shoot a boat she means to take. Pirates: a wild galley comes in from the open sea after one of his unarmed boats, takes her if she gets alongside, and sails off.
-3fe57f4
+# Build (Albert, Dec 19 2026, N684: "Build all"; Dec 15, N677, of the homes moved inward for a rounder island: "Do you have a better way."; of the coast varied: "Sure why not."): P06, first build: the homes moved in and the island rounded. THIS BUILD CHANGES MAP-MAKING: every seed lays a new map. The corner's frame, in which a home and its first stores are laid, starts 200 in from the land's corner; the corners are rounded on a quarter circle of 1000 where it was 300; the shore between the homes wanders up to 150 either way where it wandered 110.
+26e0c64
 index.html
-menu.js
-combat.js
 books/measure.js
 books/comments.js
-books/words.js
-books/screen.js
-books/shells.js
-books/sides.js
-books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt

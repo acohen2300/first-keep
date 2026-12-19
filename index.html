@@ -109,7 +109,7 @@ function makeGround(sd, saved = false) {
 }
 
 // ── Floor 2, terrain (E22)
-const RING = [[B0, B0], [B1, B0], [B1, B1], [B0, B1]], QT = A.round / RING.length, CORNERS = RING.map((_, c) => RING[(c + A.corner / QT) % RING.length]); // E650
+const RING = [[B0, B0], [B1, B0], [B1, B1], [B0, B1]], QT = A.round / RING.length, CORNERS = RING.map((_, c) => RING[(c + A.corner / QT) % RING.length]).map(([x, y]) => [x + Math.sign(MID - x) * D.coast.inset, y + Math.sign(MID - y) * D.coast.inset]); /* E3030 */ // E650
 const corner = (c, u, v) => { const [cx, cy] = CORNERS[c], a = (A.corner + c * QT) * RAD; return [cx + u * Math.cos(a) - v * Math.sin(a), cy + u * Math.sin(a) + v * Math.cos(a)]; }; // E23
 const cornerDist = (bx, by) => Math.min(...CORNERS.map(([cx, cy]) => Math.hypot(bx - cx, by - cy)));
 const segDist = (px, py, ax, ay, bx, by) => { const vx = bx - ax, vy = by - ay, t = clamp(((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy), 0, 1); return Math.hypot(px - ax - t * vx, py - ay - t * vy); };
