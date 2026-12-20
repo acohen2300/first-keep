@@ -1,6 +1,5 @@
-# Build (found by the v196 release check): a computer does not ring its alarm against a raid its villagers there would clearly win by ganging up (his Dec 7 rule, for both sides; since P14 the computers rang for one swordsman and their villagers went inside instead of killing him); the square-law test in one place (WAR.mobWins).
-e583f2d
-combat.js
-ai.js
-books/comments.js
+# Build (found by the v196 release check): the computer alarm test raids with more than its villagers could beat by ganging up; the release line recorded.
+095e807
+tools/check.py
+RULINGS.md
 tools/build.txt
