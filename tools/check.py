@@ -3478,6 +3478,21 @@ async def v198_hunger():
         await run.step(pg, 3); out['told'] = await J(told)
         await run.step(pg, 3); out['told2'] = await J(told)
         return out, pg.errors[:2]
+async def v198_techbook():
+    """The research book's checks (Dec 19, a read-only checker's findings; E3260, E3261, N740). On the kept seed, his side put in the Pioneer's age with stores to spare, a Siege workshop and a Foundry stood by his Town Center. Which researches wait on a step of a later age, and what the Pioneer corps waits on. The Pioneer: whether the workshop trains him, the book's gate, then the train tile's reason and a queue before Pioneer corps is learned and after. Charcoal burning: the iron a Foundry makes, its share and its rate, before and after. Arrow slits, Star fort and Beacons: every unit's reach, sight and health, and the Tower's, before and after. The Han crossbowman and the Mongol horse archer: reach, blow and fire before and after the archers' four shared steps. Engraved dies: its age and the Mint's."""
+    async with run.game(SEED) as pg:
+        await run.step(pg, 2)
+        return await pg.evaluate("""(() => { const S = SIDES[0], T = BOOKS.tech, TK = fk.TK, P = 'UM23', PC = TK.pioneers, tc = fk.seatOf(0), out = {}; for (const y of ['food', 'wood', 'stone', 'gold', 'iron']) S.store[y] = 9999; S.age = D.ages.indexOf(fk.SH[P].age);
+  const site = (c) => { for (let r = 6; r < 40; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[tc.i + d, tc.j + r], [tc.i + d, tc.j - r], [tc.i + r, tc.j + d], [tc.i - r, tc.j + d]]) if (ECON.canPlace(c, i, j, 0, true)) { const b = fk.build(c, i, j, S.col); if (b) { b.done = 1; return b; } } return null; };
+  const learn = (k) => { S.techs.add(TK[k]); fk.learn(0, TK[k]); }, W = site('BM4');
+  out.late = Object.keys(T).filter((c) => !T[c].value.given && ECON.needsOf(c).some((n) => (T[n].value.age || 0) > (T[c].value.age || 0))).map((c) => T[c].name); out.need = ECON.needsOf(PC).map((n) => T[n].name);
+  const try1 = () => { const why = MENU.VERBS.train.whyNot(P, W) || '', q = ECON.queue(W, P), n = (W.q || []).filter((c) => c === P).length; W.q = []; W.qt = 0; return [why, !!q, n]; };
+  out.pioneer = [!!W && FK.trains('BM4', 0).includes(P), D.bldTech[P], S.techs.has(PC), ...try1()]; learn('pioneers'); out.pioneer.push(...try1());
+  const F = site('BI7'), mk = () => [FK.stat('iron', 0, 'make'), F ? ECON.rateOf(F, 0) : null], m0 = mk(); learn('charcoal'); out.charcoal = [m0, mk()];
+  const U = Object.keys(fk.SH).filter((c) => fk.SH[c].layer === fk.SH.UM2.layer && D.stats[c]), row = (c) => JSON.stringify(['rng', 'sight', 'hp'].map((k) => FK.stat(c, 0, k))), u0 = U.map(row), t0 = row('BW3');
+  for (const k of ['slits', 'starfort', 'beacons']) learn(k); out.walls = [U.length, U.filter((c, i) => row(c) !== u0[i]).map((c) => fk.SH[c].name), t0 !== row('BW3')];
+  const cr = (c) => ['rng', 'atk', 'fire'].map((k) => FK.stat(c, 0, k)), c0 = ['UM18', 'UM20'].map(cr); for (const k of ['composite', 'firearrows', 'bodkin', 'xbowdrill']) learn(k); out.civ = [c0, ['UM18', 'UM20'].map(cr)];
+  out.dies = [T[TK.dies].value.age, D.bldAge[T[TK.dies].value.at]]; return out; })()"""), pg.errors[:2]
 
 
 async def check_game():
@@ -4310,6 +4325,14 @@ async def check_game():
     tl, tl2 = hg.get('told') or [0, 0, False, ''], hg.get('told2') or [0, 0, False, '']
     rule('he is told once, and the log has a line of a computer\'s last units (v198; N735; E3205; J105): a minute after red began to starve the log\'s news has one line of red\'s last units (its Spearman and Spy); his own side, every building gone and its store emptied, starves, and he is told once in his mail and the log\'s news, the loss and its remedy in one line, and not again three seconds later', len(hg.get('log') or []) == 1 and hg['log'][0].startswith('red ') and 'Spearman' in hg['log'][0] and 'Spy' in hg['log'][0] and (hg.get('me') or 0) > 0 and tl[:3] == [1, 1, True] and tl2[:3] == [1, 1, True] and 'building' in tl[3], f"the log's lines: {hg.get('log')}; his people left {hg.get('me')}; told (news, mail, starving) {tl[:3]}, three seconds later {tl2[:3]}: {tl[3]}")
     rule('the v198 hunger test met no error', not hge, '; '.join(hge))
+    tb, tbe = await v198_techbook(); tb = tb or {}; tp = tb.get('pioneer') or [None] * 9; tc = tb.get('charcoal') or [[0, 0], [0, 0]]; tw = tb.get('walls') or [0, ['?'], False]; tv = tb.get('civ') or [[[0] * 3] * 2] * 2
+    rule('no research waits on a step of a later age (Dec 19, the research book checks: Pioneer corps, a Classical step, waited through the Siege workshop\'s "Engines" line on Petards, Limbers and Corned powder of the Gunpowder age), and Pioneer corps waits on nothing', tb.get('late') == [] and tb.get('need') == [], str({k: tb.get(k) for k in ('late', 'need')}))
+    rule('a unit a research names cannot be trained before it, and can after (Albert, Nov 14, N367: "Not just age, tech needs to unlock it as well"; D286; E3260, E3261): in the Pioneer\'s age with stores to spare, the Siege workshop trains him and the book names Pioneer corps for him; before it is learned his train tile is greyed with the research named and a queue is refused; once it is learned the tile is open and he is queued', tp[:3] == [True, 'pioneers', False] and bool(tp[3]) and 'Pioneer corps' in str(tp[3]) and tp[4:6] == [False, 0] and tp[6:9] == ['', True, 1], str(tp))
+    rule('Charcoal burning raises the iron a Foundry makes (Dec 19, the research book checks: it raised a rate no Foundry reads): once it is learned the Foundry\'s share of iron is 15% higher, and so is its rate', tc[1][0] > tc[0][0] and abs(tc[1][0] / tc[0][0] - 1.15) < 1e-9 and (tc[1][1] or 0) > (tc[0][1] or 0), str(tc))
+    rule('Arrow slits, Star fort and Beacons reach buildings that shoot and no unit (Dec 19, the research book checks: keyed to the Shoot tick they gave archers, engines and horse archers two tiles of reach, six of sight and 30% health): learned, they change the Tower\'s reach, sight or health and no unit\'s', tw[0] > 0 and tw[1] == [] and tw[2] is True, str(tw))
+    rule('the Han crossbowman and the Mongol horse archer take the archers\' shared steps (Dec 19, the research book checks: Composite bow, Fire arrows and Bodkin points skipped both, Crossbow drill the Han crossbowman): learned, each one\'s reach, blow and fire are higher', all(b > a for x, y in zip(tv[0], tv[1]) for a, b in zip(x, y)), str(tv))
+    rule('Engraved dies is learned in the Mint\'s own age (Dec 19, the research book checks: it waited for the Medieval age while the Mint opens in the Classical; its date, 500 BC, is Classical)', tb.get('dies', [0, 1])[0] == tb.get('dies', [0, 1])[1], str(tb.get('dies')))
+    rule('the v198 research book test met no error', not tbe, '; '.join(tbe))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None

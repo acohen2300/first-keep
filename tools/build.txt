@@ -1,11 +1,11 @@
-# Build (by a helper on branch hunger, brought onto the main line; Albert, Dec 19 18:14: "nothing to eat, no where to sleep. Eventually a spy has to die or be discovered.. or wander off to a town looking for food and shelter"): a side that cannot pay its food upkeep and has no finished building starves; its units eating from the store lose health to die in ten minutes; a starving Spy loses his veil and walks to the nearest other Town Center; v198_hunger.
-6021615
+# Build (the research book's checks, by a helper on branch techfix, brought onto the main line): the Pioneer corps on a line of its own in the Classical age (Tacitus, Annals 1.61) and the Pioneer trained only after it; Charcoal raises a Foundry's iron; the wall researches raise only the shooting buildings; the Han and Mongol shooters get the shared steps; Dies in the Mint's age (its history line no longer says it waits); v198_techbook.
+18d2100
 RULINGS.md
 books/citations.js
 books/comments.js
-books/measure.js
+books/tech.js
 books/words.js
-combat.js
 econ.js
+menu.js
 tools/build.txt
 tools/check.py
