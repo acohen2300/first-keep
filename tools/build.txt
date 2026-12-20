@@ -1,4 +1,4 @@
-# Build (the Dec 20 handoff note: his other chats; no game file changed)
-382d608
+# Build (the Dec 20 handoff note: mud and the floating words; no game file changed)
+8de1bdc
 docs/log/Handoff-2026-12-20.md
 tools/build.txt
