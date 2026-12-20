@@ -3495,6 +3495,20 @@ async def v198_techbook():
   out.dies = [T[TK.dies].value.age, D.bldAge[T[TK.dies].value.at]]; return out; })()"""), pg.errors[:2]
 
 
+async def v199_small():
+    """P29b (Dec 19, a helper on branch p29b; P29's open part, the open list's small fixes to cards). On the kept seed, his Town Center's card in test mode. Item 30 (research names clipped at the sides of their cells): every research a tile can show, its name as the tile shows it (the Words book's short form where it has one, J58), set in a research tile's own name line and measured: drawn at the dock's squeeze (SN44) it must fit inside the cell; and the Market's tiles as drawn, each name's drawn width inside its cell."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2); await J(CTL); out = {}
+        out['names'] = await J("""(() => { const T = BOOKS.tech, S = SIDES[0], tc = fk.seatOf(0); for (const y of ['food', 'wood', 'stone', 'gold']) S.store[y] = 99999; Z.home(); Z.mt(tc); MENU.render(true);
+  const e = [...document.querySelectorAll('[data-v^="research|"]')].find((x) => x.offsetParent), sp = e && e.querySelector(':scope > span'); if (!sp) return null; const F = MENU.SCR.dock.fit, w = e.clientWidth - MENU.SCR.css.edge, B = MENU.WD.brief;
+  const L = Object.keys(T).filter((c) => !T[c].value.given).map((c) => { const s = B[T[c].name] || T[c].name; sp.style.transform = ''; sp.textContent = s; return [T[c].name, s, sp.offsetWidth]; }); MENU.render(true);
+  const site = (c) => { for (let r = 6; r < 60; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[tc.i + d, tc.j + r], [tc.i + d, tc.j - r], [tc.i + r, tc.j + d], [tc.i - r, tc.j + d]]) if (ECON.canPlace(c, i, j, 0, true)) { const b = fk.build(c, i, j, S.col); if (b) { b.done = 1; b.hp = b.hpMax; return b; } } return null; };
+  const m = site(Object.keys(fk.SH).find((k) => fk.SH[k].name === 'Market')); Z.home(); Z.mt(m); MENU.render(true);
+  const drawn = [...document.querySelectorAll('[data-v^="research|"]')].filter((x) => x.offsetParent).map((x) => { const q = x.querySelector(':scope > span'), r = q.getBoundingClientRect(), b = x.getBoundingClientRect(); return [q.textContent, r.left >= b.left - 0.5 && r.right <= b.right + 0.5]; });
+  return { F, w, n: L.length, over: L.filter(([, , n]) => n * F > w), drawn }; })()""")
+        return out, pg.errors[:2]
+
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -4333,6 +4347,9 @@ async def check_game():
     rule('the Han crossbowman and the Mongol horse archer take the archers\' shared steps (Dec 19, the research book checks: Composite bow, Fire arrows and Bodkin points skipped both, Crossbow drill the Han crossbowman): learned, each one\'s reach, blow and fire are higher', all(b > a for x, y in zip(tv[0], tv[1]) for a, b in zip(x, y)), str(tv))
     rule('Engraved dies is learned in the Mint\'s own age (Dec 19, the research book checks: it waited for the Medieval age while the Mint opens in the Classical; its date, 500 BC, is Classical)', tb.get('dies', [0, 1])[0] == tb.get('dies', [0, 1])[1], str(tb.get('dies')))
     rule('the v198 research book test met no error', not tbe, '; '.join(tbe))
+    sm, sme = await v199_small(); sm = sm or {}; nm = sm.get('names') or {}
+    rule('no research name is clipped at the sides of its tile (P29b; the open list item 30: "Eleven research names are clipped at the sides of their cells (Elephant armour, Armed caravans and others)"; the Words book\'s short names, J58, by his rule of Nov 15, N385: "Shorten them as needed. Use & for and if required"): every research a tile shows, its name as the tile shows it, fits its cell at the dock\'s squeeze (SN44), and the Market\'s tiles as drawn keep each name inside the cell', bool(nm.get('n')) and nm.get('over') == [] and bool(nm.get('drawn')) and all(ok for _, ok in nm.get('drawn', [])), str({k: nm.get(k) for k in ('n', 'w', 'F', 'over', 'drawn')})[:1500])
+    rule('the v199 small fixes test met no error', not sme, '; '.join(sme))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None

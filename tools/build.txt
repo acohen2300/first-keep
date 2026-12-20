@@ -1,6 +1,7 @@
-# Build (his answers, Dec 19 19:30, N769): the Market and the Smith hold 2100 health, as Age of Empires II's Market and Blacksmith (D139; they held 1800); armour's lowest-min rule stays; recorded in RULINGS.
-41f72f6
-books/measure.js
-books/citations.js
+# Build (P29b by a helper on branch p29b, brought onto the main line; the open list, item 30; his Nov 15 rule "Shorten them as needed. Use & for and"): short forms for the 36 research names too wide for their tiles (Claude's calls, his to overturn, listed in RULINGS); the other open P29 items left with why; v199_small.
+e005c7e
+LIST.md
 RULINGS.md
+books/words.js
 tools/build.txt
+tools/check.py
