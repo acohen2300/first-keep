@@ -1,14 +1,11 @@
-# Build (P14 by a helper on branch p14, brought onto the main line; the open list, items 10, 81, 133, 136): Shelter and All clear one switch with Prep beside it on the Town Center card; All clear on Jobs during an alarm; Garrison lit green with a foe near; the alarm's reach (only villagers near the raid hide); the computers ring their own alarm and board up for an army at their gates; sheltered villagers come out with their Town Center gone (the code audit); v198_shelter.
-3b42ff0
-LIST.md
+# Build (by a helper on branch hunger, brought onto the main line; Albert, Dec 19 18:14: "nothing to eat, no where to sleep. Eventually a spy has to die or be discovered.. or wander off to a town looking for food and shelter"): a side that cannot pay its food upkeep and has no finished building starves; its units eating from the store lose health to die in ten minutes; a starving Spy loses his veil and walks to the nearest other Town Center; v198_hunger.
+6021615
 RULINGS.md
-ai.js
 books/citations.js
 books/comments.js
 books/measure.js
-books/screen.js
 books/words.js
+combat.js
 econ.js
-menu.js
 tools/build.txt
 tools/check.py
