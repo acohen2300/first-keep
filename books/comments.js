@@ -1676,5 +1676,8 @@ BOOK("comments", {
  "E3306": {"text": "P19: Heal, the medic's rate and reach and how many of his hurt are in it; Hidden, the distances a foe's soldier and a shooting building see a spy at, and whether he is unseen now or seen and for how long."},
  "E3307": {"text": "P19: one tile for each way a spy may damage a building, from the sabotage book (burn, steal, stall): its share or its seconds, ready or resting, green while he is on his way to do it."},
  "E3308": {"text": "P19: the tile row's facts and lists for the card: whether a skill is at work, and the skills of the unit's ticks in the screen book's order (SN110)."},
- "E3309": {"text": "P19: the skill tile: its name, its numbers and what it is doing now, three lines as a Train tile has; a tap on Zeal calls it, a tap on any other tells how it is done."}
+ "E3309": {"text": "P19: the skill tile: its name, its numbers and what it is doing now, three lines as a Train tile has; a tap on Zeal calls it, a tap on any other tells how it is done."},
+ "E3310": {"text": "P19, item 84, the ice card: a work set to Sound ends once its holes are bored as far as the ice bears a man or the line goes; each worker is then let go (idle), and nothing is flooded. A work set to Flood goes on as built in v172."},
+ "E3311": {"text": "P19, item 84: the ice work's card: picked, it is named Ice work, its control row reads what has been bored and its tile row holds the two works of the screen book (SN111), Sound and Flood, the one they are on lit."},
+ "E3312": {"text": "P19, item 84: a tap on Sound or Flood sets the work and tells him what they will do; a work that has gone (the ice thawed) refuses."}
 });

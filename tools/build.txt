@@ -1,12 +1,10 @@
-# Build (P19, items 86 and 148): the Priest, Medic and Spy each get a card of their own (a tile for each thing he can do, its numbers and what it is doing now); zeal blesses only the soldiers a priest stands with, and the Priest's card can call it; v199_cards
-41f72f6
-menu.js
+# Build (P19, item 84): the ice work's card, Sound (holes only) or Flood (holes, then flooding, as built), the one they are on lit; a Sound work lets its workers go once bored; v199_ice (the v172 ice set-up shared, not copied)
+6bab9e3
 econ.js
+menu.js
 books/words.js
 books/screen.js
 books/comments.js
-books/measure.js
-books/citations.js
 tools/check.py
 tools/build.txt
 RULINGS.md

@@ -2399,13 +2399,13 @@ async def v173_sound():
         out['tribute'] = await J("(() => { const a = Q3.n('tribute'); ECON.makeVassal(2, 0); return [Q3.n('tribute') - a, SIDES[2].lord]; })()")
         out['errors'] += pg.errors[:2]
     return out, out['errors']
+ICE172 = """(cm) => { const N = fk.N, k = Q0.lake(), h = Q0.set(k, cm); let z = null; for (let r = 1; r < 40 && z == null; r++) for (let d = -r; d <= r && z == null; d++) for (const q of [k + d - r * N, k + d + r * N, k - r + d * N, k + r + d * N]) if (z == null && !ECON.isSea(q) && fk.walkable(q)) z = q; window.Q9 = { k, z, V: [0, 1, 2].map(() => fk.spawn('UV', 0, z, fk.rng)), tap: (q) => { const [bx, by] = fk.tileMid(q), [vx, vy] = fk.toView(bx, by, 0); fk.cam.x = vx; fk.cam.y = vy; MENU.render(true); fk.tap(...fk.toScreen(vx, vy)); MENU.render(true); }, frost: () => { const a = D.iceWork.lift / D.ice.alpha.bare; K.temp = -5; K.warm = 0; K.fds += a * a * D.day * 2; }, find: () => things.find((x) => x.flood) }; fk.select(Q9.V); MENU.render(true); Q9.tap(k); const t = Q9.find(); return [h, !!t, t ? t.flood.line.length : 0, t ? t.flood.strip.length : 0, Q9.V.filter((u) => u.target === t).length, Y.said(/sound the ice/), fk.picked().length]; }"""  # the v172 ice work set up: a lake iced to cm, three villagers on its shore sent at it by a tap (used by v172_ice and v199_ice)
 async def v172_ice():
     """v172 (N661; D486), the ice worked. The air is held at 5 degrees of frost. On the lake nearest his Town Center, frozen to 8 cm: three villagers picked and the ice tapped; the holes bored and their readings; the lifts poured, never on a wet tile; a day's frost and what the flooded ice is and bears; a save; then the same on ice that does not bear a man, and a thaw."""
     out = {'errors': []}
-    SET = """(cm) => { const N = fk.N, k = Q0.lake(), h = Q0.set(k, cm); let z = null; for (let r = 1; r < 40 && z == null; r++) for (let d = -r; d <= r && z == null; d++) for (const q of [k + d - r * N, k + d + r * N, k - r + d * N, k + r + d * N]) if (z == null && !ECON.isSea(q) && fk.walkable(q)) z = q; window.Q9 = { k, z, V: [0, 1, 2].map(() => fk.spawn('UV', 0, z, fk.rng)), tap: (q) => { const [bx, by] = fk.tileMid(q), [vx, vy] = fk.toView(bx, by, 0); fk.cam.x = vx; fk.cam.y = vy; MENU.render(true); fk.tap(...fk.toScreen(vx, vy)); MENU.render(true); }, frost: () => { const a = D.iceWork.lift / D.ice.alpha.bare; K.temp = -5; K.warm = 0; K.fds += a * a * D.day * 2; }, find: () => things.find((x) => x.flood) }; fk.select(Q9.V); MENU.render(true); Q9.tap(k); const t = Q9.find(); return [h, !!t, t ? t.flood.line.length : 0, t ? t.flood.strip.length : 0, Q9.V.filter((u) => u.target === t).length, Y.said(/sound the ice/), fk.picked().length]; }"""
     async with run.game(SEED, setup=('Normal',)) as pg:
         J = await start140(pg); await J(V143); await J("(T3.hold(-5), 1)")
-        out['sent'] = await J(SET, 8); await run.step(pg, 14)
+        out['sent'] = await J(ICE172, 8); await run.step(pg, 14)
         out['bored'] = await J("(() => { const F = Q9.find().flood, R = F.line.map((q) => fk.BORED.get(q)); return [F.bored, R.filter(Boolean).length, R.filter((r) => r && r[1]).length, R.every((r) => r && r[0] >= 7 && r[0] <= 10), fk.WET.size > 0, fk.FLOODED.size, [...fk.WET.keys()].every((q) => F.strip.some(([x]) => x === q))]; })()")
         await run.step(pg, 34)
         out['poured'] = await J("(() => { const F = Q9.find().flood, q = F.strip[3][0]; Q9.q = q; return [fk.WET.size, F.strip.filter(([x]) => fk.iced(x)).length, fk.WET.has(q), +fk.thick(q).toFixed(1), fk.iceBears(q), fk.FLOODED.size, fk.massOf('UM3'), fk.massOf('UV')]; })()")
@@ -2419,7 +2419,7 @@ async def v172_ice():
         out['errors'] += pg.errors[:2]
     async with run.game(SEED, setup=('Normal',)) as pg:
         J = await start140(pg); await J(V143); await J("(T3.hold(-0.2), 1)")
-        a = await J(SET, 3); await run.step(pg, 12)
+        a = await J(ICE172, 3); await run.step(pg, 12)
         b = await J("(() => { const F = Q9.find().flood; Q9.last = F.line[F.bored - 1]; return [F.bored, fk.BORED.size, fk.iceBears(Q9.last), [...fk.WET.keys()].every((q) => F.strip.find(([x]) => x === q)[1] < F.bored), fk.WET.size > 0]; })()")
         await J("Q9.frost()"); await run.step(pg, 14)
         c = await J("(() => { const F = Q9.find().flood; return [F.bored, fk.iceBears(Q9.last), fk.BORED.get(Q9.last)[0], fk.FLOODED.get(Q9.last) || 0]; })()")
@@ -3518,6 +3518,18 @@ async def v199_cards():
         out['far'] = await J("""(() => { SIDES[0].zealT = 0; return [ECON.zealWhy(0, P9.T, P9.far), ECON.zealWhy(0, P9.T, [...P9.far, P9.near[1]]), fromBook('words').troops.zeal.priest]; })()""")
         out['rest'] = await J("""(() => { P9.S.sabT = fk.K.t + 50; P9.S.bare = fk.K.t + 9; P9.S.veil = false; P9.pick([P9.S]); return P9.cells(); })()""")
         return out, pg.errors[:2]
+async def v199_ice():
+    """v199, P19: the ice work's card (the open list's item 84: "Work on the ice gets a card to choose between boring holes and flooding"; Albert, Dec 15, N677, to one tap for both or a card to choose: "Card"; E3310 to E3312; SN111; J116). As in v172: a lake iced to 8 cm in a held frost, three villagers on its shore sent at it by a tap. Read: the work's card as it begins (its tiles and which is lit); a tap on Sound (the work, the lit tile); 14 s on, what is bored, what is wet and who is still on it. In v172 the work has no card and every work floods once its holes are bored."""
+    out = {}
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        J = await start140(pg); await J(V143); await J("(T3.hold(-5), 1)")
+        out['sent'] = await J(ICE172, 8)
+        cells = "[...document.querySelectorAll('#base .mt .cell')].filter((x) => x.offsetParent !== null).map((x) => [x.dataset.v ? x.dataset.v.split('|').slice(0, 2).join('|') : '', x.innerText.replace(/\\n/g, ' / ').trim(), x.classList.contains('on')])"
+        out['card'] = await J("(() => { fk.select(null); MENU.S.tab = null; MENU.S.subject = Q9.find(); MENU.render(true); return " + cells + "; })()")
+        out['tap'] = await J("(() => { const b = document.querySelector('#base [data-v^=\"iceJob|sound|\"]'); if (b) b.click(); MENU.render(true); const m = MENU.mail.find((x) => x.text.startsWith('Ice work:')); return [!!b, !!(Q9.find() && Q9.find().flood.sound), " + cells + ", m ? m.text : '']; })()")
+        await run.step(pg, 14)
+        out['after'] = await J("(() => { const t = Q9.find(), F = t && t.flood; return [F ? F.bored : null, F ? F.line.length : null, fk.WET.size, Q9.V.filter((u) => u.target === t).length, Q9.V.map((u) => u.job)]; })()")
+        return out, pg.errors[:2]
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -4366,6 +4378,10 @@ async def check_game():
     rule('zeal asked for soldiers no priest stands with is refused with the distance (v199; E3300): the three away alone are refused with "A priest has to stand within 12 tiles of them."; with one of the three by the priest among them it is granted', zf[0] == 'A priest has to stand within 12 tiles of them.' and zf[1] == '', str(zf))
     rule('the Spy\'s card says when he can act again (v199; E3307): while he rests after an act, Burn, Steal and Stall read Rests 50 s and Hidden reads Seen 9 s', [c[1].split(' / ')[-1] for c in (cd.get('rest') or [])] == ['Seen 9 s', 'Rests 50 s', 'Rests 50 s', 'Rests 50 s'], str(cd.get('rest')))
     rule('the v199 cards test met no error', not cde, '; '.join(cde or []))
+    ic, ice9 = await v199_ice(); ic = ic or {}; icd, ict, ica = ic.get('card') or [], ic.get('tap') or [False, False, [], ''], ic.get('after') or [None] * 5
+    rule('the ice work has a card to choose between boring holes and flooding (v199, P19, the open list item 84; Albert, Dec 15, N677: "Card"; E3311; SN111; J116): picked as it begins, its tile row reads Sound (holes only) and Flood (then 5 cm lifts), Flood lit, the work as built', icd == [['iceJob|sound', 'Sound / holes only', False], ['iceJob|flood', 'Flood / then 5 cm lifts', True]], str(icd))
+    rule('a tap on Sound sets the work to holes only and says so; 14 s on the holes are bored, nothing is wet, and the three villagers have come off it, idle (v199; E3310, E3312; in v172 every work flooded once bored)', ict[0] is True and ict[1] is True and [c[2] for c in ict[2]] == [True, False] and ict[3].startswith('Ice work: they bore the holes') and (ica[0] or 0) > 0 and ica[2] == 0 and ica[3] == 0 and ica[4] == ['idle'] * 3, str([ict, ica, ic.get('sent')]))
+    rule('the v199 ice test met no error', not ice9, '; '.join(ice9 or []))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
