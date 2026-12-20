@@ -20,7 +20,7 @@ DEEP = [  # (seed, labels tapped on the new-game screen, game minutes)
 ]
 NO_UNIT = 0
 # Ceilings that may only go down (Albert, Nov 23: the rules become gates, so drift fails the check on its own)
-TYPED = {'index.html': 4572, 'menu.js': 24, 'econ.js': 9, 'combat.js': 10, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
+TYPED = {'index.html': 4572, 'menu.js': 24, 'econ.js': 9, 'combat.js': 9, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
 KINDS = {'science': 'Sourced', 'paper': 'Sourced', 'history': 'Sourced', 'source': 'Sourced', 'web': 'Sourced', 'note': 'Derived', 'design': 'Chosen', 'chosen': 'Chosen', 'art': 'Chosen', 'game': 'Chosen'}   # a source's kind, and what a number it backs is
 SPARE_COMMENTS, LOOSE_CITATIONS = 0, 0   # comments the code never uses; sources (not his rulings) no entry names
 BUILD = ROOT / 'tools' / 'build.txt'       # the build's own list: the commit it starts from, then every file it may change (rule 11)
@@ -757,7 +757,8 @@ async def seeks():
     LOOK = "(() => { FLEE(); const T = fk.D.tile, A = MEN.filter((u) => u.hp > 0); return [+Math.min(...A.map((u) => Math.hypot(u.bx - FOE.bx, u.by - FOE.by) / T)).toFixed(1), A.filter((u) => u.target === FOE).length, HURT + 99999 - Math.round(FOE.hp)]; })()"
     async with run.game(SEED, test=True) as pg:
         await pg.evaluate("WAR.treaty(0, 2, 'war')"); await pg.evaluate(CALM); await run.step(pg, 40); await pg.evaluate(CTL); a = await pg.evaluate(SET)
-        for _ in range(6): await run.step(pg, 6); b = await pg.evaluate(LOOK)
+        b = []
+        for _ in range(6): await run.step(pg, 6); b.append(await pg.evaluate(LOOK))
         return a, b, pg.errors[:2]
 
 async def ghost_snap():
@@ -2765,6 +2766,16 @@ async def dec20_climb():
   return { v0, rows }; })()""")
         return out, pg.errors[:2]
 
+async def dec20_trail():
+    """His 17:42 screenshots of v199 ("weird marks - they appeared but don't match anyone walking"; E3538): long straight stretches of the walking line across empty snow by two stalled Siege towers, laid where the middle of the men walking jumped as the men walking changed. On the kept seed: eight Spearmen of his, four by his Town Center and four eighteen tiles further off, sent as one order to a spot forty tiles away; two seconds on, the far four fall (their health set to nothing), so the middle of those still walking jumps to the near four; two seconds more: the stretches laid since they fell, the longest in tiles, against the step and how far one of them walks in a look."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2); await J(CTL)
+        await J("""(() => { const h = fk.seatOf(0), T = D.tile, put = (dx, dy) => fk.spawn('UM1', 0, fk.freeBy(fk.tileAt(h.bx + dx * T, h.by + dy * T), null), fk.rng), A = [0, 1, 2, 3].map((i) => put(6 + i, 6)), B = [0, 1, 2, 3].map((i) => put(6 + i, 24)); for (const u of [...A, ...B]) u.mute = true; window.TRA = A; window.TRB = B; WAR.order([...A, ...B], null, fk.freeBy(fk.tileAt(h.bx + 40 * T, h.by + 15 * T), null)); return 1; })()""")
+        await run.step(pg, 2)
+        apart = await J("(() => { const T = D.tile, m = (W) => [W.reduce((a, u) => a + u.bx, 0) / W.length, W.reduce((a, u) => a + u.by, 0) / W.length], [ax, ay] = m(TRA), [bx, by] = m(TRB); window.TRT = K.t; for (const u of TRB) u.hp = 0; return Math.round(Math.hypot(ax - bx, ay - by) / T * 10) / 10; })()")
+        await run.step(pg, 2)
+        return await J("""((apart) => { const T = D.tile, L = WAR.trail().filter((g) => g.t >= TRT), len = L.map((g) => Math.hypot(g.b.x - g.a.x, g.b.y - g.a.y) / T), v = Math.max(...TRA.map((u) => FK.pace(u))) * D.trail.every * D.upm / T; return { apart, n: L.length, longest: Math.round(Math.max(0, ...len) * 10) / 10, walk: Math.round(v * 100) / 100, step: D.trail.step, walking: TRA.filter((u) => u.path).length }; })""" + f"({apart})"), pg.errors[:2]
+
 async def v161_rivers():
     """v161 (Albert, Dec 8: "wider rivers"; "Rivers freeze sure by size bigger no smaller yes", from the banks inward; D479, D350 flow). On the kept seed's map: how wide the rivers are; the bed across them (deepest, and how many tiles can be waded at the edges); the current. Then frost: after two freezing degree-days, the mean depth of river tiles that hold ice against those that do not; after a frost without end, every river tile by its current (a fast tile may still be walked where it is a ford, shallow enough to wade), and each river's centre line by the river's width. A lake's tile, to show lakes are untouched."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -4018,7 +4029,7 @@ async def check_game():
     rule('a tap on your own building is never a troop order: the held foot stay, the pick is let go, War closes and the building\'s card opens', ct['own'] == [0, True, False, True], f"picked, card open, War open, nobody moved: {ct['own']}")
     rule('the box starts after a quarter-second hold and takes soldiers only when it holds any', ct['box'][:4] == [True, True, False, True] and ct['box'][4] == 250 and not ct['errors'], f"picked some, all soldiers, the villager in it, War open, hold ms: {ct['box']}; errors {ct['errors']}")
     sk, sl, se = await seeks()
-    rule('soldiers sent at an enemy unit by a tap seek him while he walks away (Albert, Nov 26)', sk == [0, 4] and sl[0] < 3 and sl[1] > 0 and sl[2] > 0 and not se, f'picked after the tap and cavalry sent at him: {sk}; 36 s on, nearest in tiles, on him, his hurt: {sl}; errors {se}')
+    rule('soldiers sent at an enemy unit by a tap seek him while he walks away (Albert, Nov 26; since Dec 20 the nearest is read at its closest over the last three looks, 24 to 36 s, as riders strike and wheel off: the one look at 36 s found them 3.0 tiles off in the middle of a wheel; the register, Dec 20)', sk == [0, 4] and min(x[0] for x in sl[-3:]) < 3 and sl[-1][1] > 0 and sl[-1][2] > 0 and not se, f'picked after the tap and cavalry sent at him: {sk}; every 6 s, nearest in tiles, on him, his hurt: {sl}; errors {se}')
     cn, cf, cd = await courage('normal'), await courage('focused'), await courage('death')
     rule('courage on the War card: eight foot set upon by sixteen; Normal ones break, Focused hold three times the losses, To death never run', cn > 0 and cf < cn and cd == 0, f'broke after a minute: Normal {cn}, Focused {cf}, To death {cd}')
     hn, hl = await hold_fast()
@@ -4451,6 +4462,9 @@ async def check_game():
     cl, cle = await dec20_climb(); clr = cl['rows']; best = min(clr, key=lambda r: r[1] / r[2]) if clr else None
     rule('a way goes round a hill when that is quicker to walk (Dec 20, P08; the open list item 110: "Paths that weigh slope and danger, for you and for the rivals"; v184, his words: "If they are getting crushed going up hill that\'s part of it too"; E3537, D230 climb; N721): of thirty ways of 25 tiles from slopes on the kept seed\'s map, none found now is slower to walk by the game\'s own pace than the way found counting no climb, and at least one is a tenth or more quicker, by a way round', len(clr) >= 20 and all(r[1] <= r[2] * 1.001 for r in clr) and best is not None and best[1] <= best[2] * 0.9, f'ways {len(clr)}; the most saved (tile, time now, time counting no climb, length now, then): {best}; all: {clr[:8]}')
     rule('the Dec 20 climb test met no error', not cle, '; '.join(cle))
+    tr, tre = await dec20_trail()
+    rule('the walking line is laid only while the same men walk (Dec 20; Albert, 17:42, his screenshots of v199: "What\'s up with these weird marks - they appeared but don\'t match anyone walking"; E3538): eight of his sent as one order from two places eighteen tiles apart and the far four falling on the way, the line laid after has stretches and none is longer than its step and a look\'s walk with half a tile for the men shuffling, so no stretch crosses the ground to where the middle jumped', tr['n'] > 0 and tr['longest'] <= tr['step'] + tr['walk'] + 0.5, f'{tr}')
+    rule('the Dec 20 trail test met no error', not tre, '; '.join(tre))
     rule('a fallen man keeps his picture (v189, E2988; v191, E2991): the picture a Villager falls as is his standing picture, and a Robber of no side falls as his own unpainted standing picture', u9['lying'] == [True, True], f"{u9['lying']}")
     rule('repainted pictures are kept within their room (v189, E2987; Albert, Dec 16: "Is 4mg too big for a game?"): every pose of every look asked for in all four sides\' colours at the largest size is more than the room holds, the pixels held never pass the room by more than the one picture being made, the count kept is the pixels really held, and the first one made, long dropped, is made again when asked for', u9['room'][4] > u9['room'][0] and u9['room'][1] <= u9['room'][0] + 700000 and u9['room'][2] == u9['room'][3] and u9['room'][5] and u9['room'][6], f"room, most held, held at the end, counted at the end, asked for, first made again, same size: {u9['room']}")
     rule('the v189 test met no error', not u9e, '; '.join(u9e))

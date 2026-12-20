@@ -1,9 +1,9 @@
-# Build (P08 item 110: a search weighs a climb at the walker's own pace, so ways go round hills when quicker)
-b604d2f
-index.html
-books/measure.js
+# Build (his 17:42 'weird marks': the walking line drawn only while the same men walk; the chase rule read at its closest over its last three looks; the handoff brought up to date)
+48cedfd
+combat.js
 books/comments.js
 tools/check.py
 RULINGS.md
 LIST.md
+docs/log/Handoff-2026-12-20.md
 tools/build.txt
