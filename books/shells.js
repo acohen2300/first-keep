@@ -87,7 +87,7 @@ BOOK("shells", {
  "UT1": {"name": "Caravan", "layer": 120, "look": "caravan", "pace": "D86.horse", "body": "person", "ticks": ["Walk", "Trade", "Health"], "mount": "horse", "kit": ["load"], "voice": "pickHoof", "upkeep": "D211.cart", "cite": ["N144", "N170", "N195"]},
  "UT2": {"name": "Small camp wagon", "layer": 120, "look": "wagon", "pace": "D86.cart", "body": "person", "ticks": ["Walk", "Unpack", "Health"], "mount": "horse", "kit": ["load"], "voice": "pickHoof", "cite": ["N144", "N199", "N198"], "camp": "D287.small", "age": "Bronze"},
  "UT4": {"name": "Large camp wagon", "layer": 120, "look": "wagon", "pace": "D86.push", "body": "person", "ticks": ["Walk", "Unpack", "Health"], "mount": "horse", "kit": ["load"], "voice": "pickHoof", "cite": ["N144", "N199", "N198"], "camp": "D287.large", "age": "Classical"},
- "MH1": {"name": "Outlaws", "layer": 120, "look": "bandit", "pace": "D86.bandit", "body": "person", "ticks": ["Walk", "Fight", "Health"], "cite": ["N144", "N205"]},
+ "MH1": {"name": "Bandits", "layer": 120, "look": "bandit", "pace": "D86.bandit", "body": "person", "ticks": ["Walk", "Fight", "Health"], "cite": ["N144", "N205", "N772"]},
  "MH3": {"name": "Robbers", "layer": 120, "look": "robber", "pace": "D86.robber", "body": "person", "ticks": ["Walk", "Fight", "Health"], "cite": ["N144", "N205"]},
  "MH4": {"name": "Vagabonds", "layer": 120, "look": "vagabond", "pace": "D86.vagabond", "body": "person", "ticks": ["Walk", "Health"], "cite": ["N144", "N205"]},
  "MH5": {"name": "Wayfarers", "layer": 120, "look": "wayfarer", "pace": "D86.wayfarer", "body": "person", "ticks": ["Walk", "Join", "Health"], "cite": ["N144", "N205"]},
