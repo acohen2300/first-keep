@@ -1,15 +1,6 @@
-# Build (the next release: the Stores sheet's Net column (his 13:19 ask); P24's open part: six world events and a repair short of stock heard, a rout marked on the map, a rival's Wonder told, heard and marked; P16: Men-at-arms on a line of its own, no unit taught into another kind; P27 item 28: a layer whose look changed repainted in bands)
-680b184
-index.html
-menu.js
-econ.js
-books/words.js
-books/comments.js
-books/sound.js
-books/tech.js
-books/shells.js
-tools/check.py
+# Build (the v199 record: published, the whole check's count, the match kept)
+0289e22
+tools/kept.json
 RULINGS.md
 LIST.md
-docs/log/Handoff-2026-12-20.md
 tools/build.txt
