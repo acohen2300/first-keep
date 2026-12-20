@@ -1,6 +1,8 @@
-# Build (the v199 record: published, the whole check's count, the match kept)
-0289e22
-tools/kept.json
+# Build (P27 item 117: the first frame after a zoom; a kept picture stretched within twice its zoom, then painted again in bands)
+c5708ba
+index.html
+books/comments.js
+tools/check.py
 RULINGS.md
 LIST.md
 tools/build.txt
