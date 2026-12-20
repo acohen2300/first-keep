@@ -1,5 +1,12 @@
-# Build (QC before the release check): the priest's card rule (v139) reads its tiles with P14's green Garrison light taken off (item 10: lit while a foe is near); in the eased-rules register.
-9b23ede
-tools/check.py
+# Build (P24 by a helper on branch p24, brought onto the main line; the open list, items 105 and 128): sound back after a phone call (a new player when the old one's restart never answers); the bell when a side rings its alarm or boards up, and word when a computer does; a sound for hunger, famine, spoiled food and starving, and one for a rout; loudness set by recording against the raid alarm; v199_sound.
+9c0a3b9
+LIST.md
 RULINGS.md
+books/citations.js
+books/comments.js
+books/sound.js
+books/words.js
+econ.js
+sound.js
 tools/build.txt
+tools/check.py
