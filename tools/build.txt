@@ -1,8 +1,12 @@
-# Build (box his buildings and Demolish takes them all behind the tap-again guard (his Dec 19 20:55 item 3); by a helper on branch groupdemo)
-920c7f6
+# Build (a computer can make him its vassal: his lord's card, dues, demands, the rising; guarded buildings show their ring (P17); by a helper on branch p17)
+10d1466
+LIST.md
 RULINGS.md
+ai.js
 books/comments.js
+books/screen.js
 books/words.js
+econ.js
 menu.js
 tools/check.py
 tools/build.txt
