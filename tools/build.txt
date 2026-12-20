@@ -1,6 +1,8 @@
-# Build (v196 published, Dec 20): the record of the release, the list's line, and the match kept by the release check.
-6fe1221
+# Build (Z4's gold piles 12 to 18, his rule of Dec 19 20:55, N776; a map-making change: every seed lays a new map), with the map tests re-sited.
+5879329
+books/measure.js
+tools/check.py
+tools/kept.json
 RULINGS.md
 LIST.md
-tools/kept.json
 tools/build.txt
