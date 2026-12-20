@@ -1,12 +1,11 @@
-# Build (P12 by a helper on branch p12, brought onto the main line; the open list, items 4 and 5; his Dec 17 words, N745): farms stay worked (an idle field is the first job for its kind of work; the builder works the field he raised; a worn-out field is resown when the store can pay, or its worker waits beside it); a farm near a finished Mill yields 15% more and glows gold; v199_farms.
-b2f574b
+# Build (P19 by a helper on branch p19, brought onto the main line; the open list, items 86, 148, 84): the Priest, the Medic and the Spy each have a card of their own (what each can do and is doing, green while doing it; a tap explains); zeal blesses only soldiers within 12 tiles of a priest, for every side, and the Priest's card can call it; the ice work's card (Sound, Flood); the priest's card rule reads past the new tiles; v199_cards, v199_ice.
+68b4088
 LIST.md
 RULINGS.md
-books/citations.js
-books/colours.js
 books/comments.js
-books/measure.js
+books/screen.js
+books/words.js
 econ.js
-index.html
+menu.js
 tools/build.txt
 tools/check.py
