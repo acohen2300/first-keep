@@ -1,18 +1,7 @@
-# Build (his 21:49 "Save everything"): the working kit saved into the repo so the next session has it (tools/kit, with a README).
-153a3db
+# Build (the v196 release check, Dec 19 night): the six rules it failed. Three older tests hold off P17's demand for his surrender; three rules brought up to the evening's merges; the register; a one-test runner in the kit. No game file changed.
+77a6651
+tools/check.py
+RULINGS.md
+tools/kit/call.py
 tools/kit/README.md
-tools/kit/boot.py
-tools/kit/ev.py
-tools/kit/fish.py
-tools/kit/fishlog.py
-tools/kit/keepboth.py
-tools/kit/lab.py
-tools/kit/merge3.py
-tools/kit/mergebranch.py
-tools/kit/rules.py
-tools/kit/runtest.py
-tools/kit/scan.py
-tools/kit/shot.py
-tools/kit/snapcheck.sh
-tools/kit/yield.sh
 tools/build.txt

@@ -10,3 +10,4 @@ Paths in them assume the repo at /home/claude/first-keep and this folder at /hom
 - scan.py, ev.py, shot.py, lab.py, runtest.py, snapcheck.sh — older probes: scan a file's statements, evaluate in a game page, take a screenshot, run a game in the lab, run one test, check the publishing copy.
 - yield.sh — lowers every browser not under tools/publish.py to nice 19 every 5 s (Chromium renderers ignore the parent's nice).
 - fish.py REPO — runs v165_boats and prints the fishing round (shoal -1 = the cast shoal was lost); fishlog.py REPO logs every boatTo and WAR.order on the boat (for the load-dependent fishing failure).
+- call.py 'expression' — evaluates one Python expression inside the checker (for example "await courage('normal')"), to run one test and print what it returns.
