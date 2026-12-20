@@ -1,6 +1,10 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
-RULINGS.md
-LIST.md
+# Build (his ruling, Dec 19 20:55, N773, "a spy harder to see at night?": "Harder."): the distances at which a foe sees through a spy's veil shrink with the night as the eye's range does (D650; E3390 to E3394); test v199_spynight.
+62fb806
+index.html
+combat.js
+books/measure.js
 books/citations.js
+books/comments.js
+tools/check.py
 tools/build.txt
+RULINGS.md

@@ -3600,6 +3600,21 @@ async def v199_ice():
         await run.step(pg, 14)
         out['after'] = await J("(() => { const t = Q9.find(), F = t && t.flood; return [F ? F.bored : null, F ? F.line.length : null, fk.WET.size, Q9.V.filter((u) => u.target === t).length, Q9.V.map((u) => u.job)]; })()")
         return out, pg.errors[:2]
+async def v199_spynight():
+    """v199, a spy by night (Albert, Dec 19 2026 20:55, N773, asked "a spy harder to see at night?": "Harder."; D650; E3390 to E3394). On the kept seed, 25 tiles from his Town Center toward the middle: his own Spy, and a computer's Swordsman spawned three and a half tiles off (D267: a soldier sees through the veil within 4.5 tiles by day); then, the Swordsman gone, a finished tower of the same computer's about ten tiles off (14 by day). Each read at noon and at midnight of the first day, both units spawned afresh for each reading and one second stepped: the Spy's veil, the eye's share in that light (E3390), the distance between them."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        out = {'set': await J("""(() => { MENU.S.tab = null; const tc = fk.seatOf(0), T = D.tile, N = fk.N, d = Math.hypot(fk.MID - tc.bx, fk.MID - tc.by), k0 = fk.tileAt(tc.bx + ((fk.MID - tc.bx) / d) * 25 * T, tc.by + ((fk.MID - tc.by) / d) * 25 * T); window.SN9 = { k0, made: [] };
+  SN9.clear = () => { for (const u of SN9.made) if (!u.gone) u.kind === 'bld' ? fk.unbuild(u) : fk.vanish(u); SN9.made = []; };
+  SN9.at = (f) => { fk.K.t = Math.max(fk.K.t, f * D.day); };
+  SN9.soldier = () => { SN9.clear(); const S = fk.spawn('US3', 0, k0, fk.rng), k = fk.tileAt(S.bx + 3.5 * T, S.by), G = fk.spawn('UM1', 1, fk.walkable(k) ? k : fk.freeBy(k, S), fk.rng); G.stand = true; SN9.made.push(S, G); SN9.S = S; SN9.G = G; return Math.round((fk.dist(S, G) / T) * 100) / 100; };
+  SN9.tower = () => { SN9.clear(); const S = fk.spawn('US3', 0, k0, fk.rng), i0 = k0 % N, j0 = Math.floor(k0 / N); let B = null; for (let r = 9; r < 12 && !B; r++) for (let q = -r; q <= r && !B; q++) for (const [i, j] of [[i0 + r, j0 + q], [i0 - r, j0 + q], [i0 + q, j0 + r], [i0 + q, j0 - r]]) if (!B && ECON.canPlace('BW3', i, j)) { B = fk.build('BW3', i, j, fk.SIDES[1].col); if (B) { B.done = 1; B.hp = B.hpMax = WAR.hpMax(B); } } SN9.made.push(S); if (B) SN9.made.push(B); SN9.S = S; SN9.B = B; return B ? Math.round((fk.dist(S, B) / T) * 100) / 100 : null; };
+  SN9.read = (o) => ({ veil: !!SN9.S.veil, share: Math.round(FK.eyeShare() * 1000) / 1000, alt: Math.round(fk.K.alt), gone: !!SN9.S.gone, foesNear: fk.units().filter((u) => u.side !== 0 && fk.SIDES[u.side] && u !== SN9.G && !u.gone && fk.dist(u, SN9.S) < 6 * D.tile).length });
+  return [k0, D.sab.seen, D.spynight]; })()""")}
+        for name, setup, f in (('dayG', 'SN9.soldier()', 1 / 3), ('nightG', 'SN9.soldier()', 5 / 6), ('dayB', 'SN9.tower()', 4 / 3), ('nightB', 'SN9.tower()', 11 / 6)):
+            await J(f"(SN9.at({f}), 1)"); await run.step(pg, 1); d = await J(setup); await run.step(pg, 1); out[name] = [d, await J("SN9.read()")]
+        await J("(SN9.clear(), 1)")
+        return out, pg.errors[:2]
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -4473,6 +4488,10 @@ async def check_game():
     rule('the ice work has a card to choose between boring holes and flooding (v199, P19, the open list item 84; Albert, Dec 15, N677: "Card"; E3311; SN111; J116): picked as it begins, its tile row reads Sound (holes only) and Flood (then 5 cm lifts), Flood lit, the work as built', icd == [['iceJob|sound', 'Sound / holes only', False], ['iceJob|flood', 'Flood / then 5 cm lifts', True]], str(icd))
     rule('a tap on Sound sets the work to holes only and says so; 14 s on the holes are bored, nothing is wet, and the three villagers have come off it, idle (v199; E3310, E3312; in v172 every work flooded once bored)', ict[0] is True and ict[1] is True and [c[2] for c in ict[2]] == [True, False] and ict[3].startswith('Ice work: they bore the holes') and (ica[0] or 0) > 0 and ica[2] == 0 and ica[3] == 0 and ica[4] == ['idle'] * 3, str([ict, ica, ic.get('sent')]))
     rule('the v199 ice test met no error', not ice9, '; '.join(ice9 or []))
+    sn, sne = await v199_spynight(); sn = sn or {}; nG, dG, nB, dB = (sn.get(k) or [None, {}] for k in ('nightG', 'dayG', 'nightB', 'dayB'))
+    rule('a spy is harder to see at night (Albert, Dec 19 20:55, N773, asked "a spy harder to see at night?": "Harder."; D650; E3391, E3394): his Spy three and a half tiles from a computer\'s Swordsman (within D267\'s 4.5) is seen through at noon and veiled at midnight, the eye\'s share at midnight less than his distance over 4.5 and at noon the whole', dG[0] is not None and 3 <= dG[0] < 4.5 and nG[0] is not None and 3 <= nG[0] < 4.5 and (dG[1] or {}).get('veil') is False and (nG[1] or {}).get('veil') is True and (dG[1] or {}).get('share') == 1 and (nG[1] or {}).get('share', 1) < nG[0] / 4.5 and not (dG[1] or {}).get('foesNear') and not (nG[1] or {}).get('foesNear'), f"noon {dG}; midnight {nG}")
+    rule('a watching tower sees him nearer at night too (D650; E3391, E3392): a finished tower of the same computer about ten tiles off (within D267\'s 14) sees through his veil at noon and not at midnight', dB[0] is not None and 8 <= dB[0] < 14 and nB[0] is not None and 8 <= nB[0] < 14 and (dB[1] or {}).get('veil') is False and (nB[1] or {}).get('veil') is True, f"noon {dB}; midnight {nB}")
+    rule('the v199 spy by night test met no error', not sne, '; '.join(sne or []))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
