@@ -1,5 +1,6 @@
-# Build (QC before the release check): the priest's card rule (v139) reads its tiles with P14's green Garrison light taken off (item 10: lit while a foe is near); in the eased-rules register.
-9b23ede
-tools/check.py
-RULINGS.md
+# Build (the v196 release, on the checked line 9c0a3b9; found by its release check): a computer does not ring its alarm against a raid its villagers there would clearly win by ganging up (his Dec 7 rule, for both sides); the square-law test in one place (WAR.mobWins). The same change is 095e807 on the main line.
+9c0a3b9
+combat.js
+ai.js
+books/comments.js
 tools/build.txt
