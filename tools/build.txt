@@ -1,6 +1,13 @@
-# Build (QC before the v198 release check): two rules brought up to his later rulings (the War boat tile's rounding, P29 item 123; the War boat's frames, P09), the merges recorded in RULINGS and LIST.
-62cfe80
+# Build (P19, items 86 and 148): the Priest, Medic and Spy each get a card of their own (a tile for each thing he can do, its numbers and what it is doing now); zeal blesses only the soldiers a priest stands with, and the Priest's card can call it; v199_cards
+41f72f6
+menu.js
+econ.js
+books/words.js
+books/screen.js
+books/comments.js
+books/measure.js
+books/citations.js
 tools/check.py
+tools/build.txt
 RULINGS.md
 LIST.md
-tools/build.txt
