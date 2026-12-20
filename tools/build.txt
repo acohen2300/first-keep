@@ -1,11 +1,14 @@
-# Build (P25 controls by a helper on branch p25b, brought onto the main line; the open list, items 8, 90, 139, 140, 141): mass dismiss on the Villager card behind the tap-again guard; Dismiss for soldiers in the War card's Formation tile, split in two; a tap on his own man sets the lit order's spot; a soldier whose chase finds no way goes round or back to his order; a tap on ground the soldiers can walk is kept as tapped; v198_controls.
-a40093c
+# Build (P14 by a helper on branch p14, brought onto the main line; the open list, items 10, 81, 133, 136): Shelter and All clear one switch with Prep beside it on the Town Center card; All clear on Jobs during an alarm; Garrison lit green with a foe near; the alarm's reach (only villagers near the raid hide); the computers ring their own alarm and board up for an army at their gates; sheltered villagers come out with their Town Center gone (the code audit); v198_shelter.
+3b42ff0
 LIST.md
 RULINGS.md
+ai.js
 books/citations.js
 books/comments.js
+books/measure.js
+books/screen.js
 books/words.js
-combat.js
+econ.js
 menu.js
 tools/build.txt
 tools/check.py
