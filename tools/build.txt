@@ -1,9 +1,7 @@
-# Build (his 17:42 'weird marks': the walking line drawn only while the same men walk; the chase rule read at its closest over its last three looks; the handoff brought up to date)
-48cedfd
-combat.js
+# Build (the record of his 17:42 marks: his screenshots were taken at 14:53 in his 73-minute v197 match, not of v199)
+6dffb41
 books/comments.js
 tools/check.py
 RULINGS.md
 LIST.md
-docs/log/Handoff-2026-12-20.md
 tools/build.txt
