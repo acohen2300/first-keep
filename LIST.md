@@ -41,7 +41,7 @@ The order (hardest and longest first; a later phase may be pulled forward only w
 - [ ] P12 Food by kind, the Herdsman, the Mill's bonus, farms that stay worked (88, 39, 5, 4)
 - [ ] P13 Snow on the ground by accumulation and melt; men falling on ice; snow's rates (85, 120)
 - [x] P14 Garrison and Shelter, boarding up; the computers board up and ring the alarm; the alarm's reach (81, 10, 136, 133): built Dec 19 on branch p14 (RULINGS.md "P14 as built"), not yet on the main line
-- [ ] P15 Formations and their page; Hold, the detachment, what keeps Hold (12, 95, 11, 93, 94)
+- [~] P15 Formations and their page; Hold, the detachment, what keeps Hold (12, 95, 11, 93, 94). Built Dec 19 (v198): items 12 and 11 (Loose, Line, Diamond, Wedge, Square, Shield wall, Crescent, Wide, Specialty; a man forming walks onto his place; Hold sticky again); 93 and 94 Claude's calls in RULINGS; open: the formation page (95), a Diamond bonus, double time.
 - [ ] P16 The upgrade lines by history, with the table; archers against spearmen (16, 69, 135)
 - [ ] P17 A computer makes him its vassal: sheet, card, the ring on a guarded building (83, 122)
 - [ ] P18 The training line and men breaking in bulk; the full line (87, 134, 27)
