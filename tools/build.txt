@@ -1,6 +1,7 @@
-# Build (P27 item 117: the first frame after a zoom; a kept picture stretched within twice its zoom, then painted again in bands)
-c5708ba
+# Build (P08 item 110: a search weighs a climb at the walker's own pace, so ways go round hills when quicker)
+b604d2f
 index.html
+books/measure.js
 books/comments.js
 tools/check.py
 RULINGS.md
