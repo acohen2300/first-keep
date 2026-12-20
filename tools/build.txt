@@ -1,4 +1,4 @@
-# Build (the Dec 20 build, his three small fixes: the walk pinned to one body line, the tool's strip only while the work runs, a tile with a work ring wears no picked edge)
+# Build (the Dec 20 build, his three small fixes and his 13:10 'add to list': the walk pinned to one body line, the tool's strip only while the work runs, a tile with a work ring wears no picked edge, the control row's words never overlap)
 dc365da
 econ.js
 menu.js
