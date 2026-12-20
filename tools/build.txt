@@ -1,7 +1,5 @@
-# Build (P29b by a helper on branch p29b, brought onto the main line; the open list, item 30; his Nov 15 rule "Shorten them as needed. Use & for and"): short forms for the 36 research names too wide for their tiles (Claude's calls, his to overturn, listed in RULINGS); the other open P29 items left with why; v199_small.
-e005c7e
-LIST.md
-RULINGS.md
-books/words.js
-tools/build.txt
+# Build (QC before the release check): the priest's card rule (v139) reads its tiles with P14's green Garrison light taken off (item 10: lit while a foe is near); in the eased-rules register.
+9b23ede
 tools/check.py
+RULINGS.md
+tools/build.txt
