@@ -11,7 +11,7 @@ for (const s of SIDES) Object.assign(s, fresh());
 let result = null, bell = 0, limit = D.bell, turned, harvest; // E214
 const all = FK.things, things = FK.rest, units = FK.units;
 const shaft = (t) => FK.has(t, 'Shaft') && !!FK.stat('', t.side, 'shaft'), yieldOf = (t) => (t.kind === 'bld' ? ((FK.has(t, 'Field') || FK.has(t, 'Make') || shaft(t)) && up(t) && !t.bare ? t.make || FK.SH[t.code].yield : null) : (KIND[t.kind] || {}).yield);
-const rateOf = (t, side) => { if (FK.has(t, 'Make')) return makeOf(t).rate * FK.stat(yieldOf(t), side, 'make') * scaleOf(t, side); const r = FK.stat(t.code || KIND[t.kind].code, side, 'rate') * scaleOf(t, side) * (winter() ? 1 + FK.stat('', side, 'warm') : 1) * FK.weatherShare('', side); /* E2743, E2852 */ return FK.has(t, 'Flock') ? r * t.sheep : FK.has(t, 'Soil') ? r * D.seasons.farm[FK.season()] * harvest.m * t.fert : t.cast ? r * press(t.k, side) /* E2924 */ : r; }; // E291
+const rateOf = (t, side) => { if (FK.has(t, 'Make')) return makeOf(t).rate * FK.stat(yieldOf(t), side, 'make') * scaleOf(t, side); const r = FK.stat(t.code || KIND[t.kind].code, side, 'rate') * scaleOf(t, side) * (winter() ? 1 + FK.stat('', side, 'warm') : 1) * FK.weatherShare('', side); /* E2743, E2852 */ return FK.has(t, 'Flock') ? r * t.sheep : FK.has(t, 'Soil') ? r * D.seasons.farm[FK.season()] * harvest.m * t.fert * (t.mill ? 1 + D.mill.share : 1) /* E3285 */ : t.cast ? r * press(t.k, side) /* E2924 */ : r; }; // E291
 const alive = (t) => !t.gone && !t.bare && (t.kind === 'bld' || t.amount > 0), up = (t) => t.done >= 1; // E215
 const dist = FK.dist;
 const beside = (u, t) => (t.kind === 'bld' ? FK.atB(u, t) : !!u.spot && u.spot.c === t && dist(u, t) <= FK.ring(t).r + FK.SP);
@@ -151,6 +151,7 @@ const forageNow = (u) => jobOf(u) && jobOf(u) !== 'build' && alive(u.target) && 
 const searchR = (u) => (SR.from + SR.grow * Math.min(1, (bell - (u.lost?.t ?? bell)) / SR.tau)) * D.upm;
 const inBox = (t, r) => t.bx >= r.x0 && t.bx <= r.x1 && t.by >= r.y0 && t.by <= r.y1;
 const post = (t) => FK.has(t, 'Field') || FK.has(t, 'Make') || shaft(t), posted = (u) => !!jobOf(u) && jobOf(u) !== 'build' && post(u.target), idlePost = (b) => post(b) && up(b) && !b.wk;
+const gap = (a, b) => Math.max(0, a.i - (b.i + b.n), b.i - (a.i + a.n), a.j - (b.j + b.n), b.j - (a.j + a.n)); // E3286
 const ownField = (u, y) => (u.patch ? null : FK.blds().filter((b) => b.side === u.side && FK.has(b, 'Field') && up(b) && !b.wk && yieldOf(b) === y && !(spent(b) && replantWhy(u.side, b)) && rateOf(b, u.side) > 0 && !barOf(u, b)).sort((p, q) => dist(u, p) - dist(u, q))[0] || null); // E3280
 // E221
 const woodBy = (x, y, r) => { const out = things().filter((t) => yieldOf(t) === KIND.tree.yield && alive(t) && (t.kind !== 'bld' || (SIDES[t.side] && !(t.amount <= 0)))); FK.woodsNear(x, y, r, (t) => { if (alive(t)) out.push(t); }); return out; }; // E1013
@@ -290,6 +291,7 @@ const replantWhy = (side, t) => (!t.max ? SAY.none : t.amount ? SAY.growing : ca
 function replant(side, t) { if (replantWhy(side, t)) return false; pay(side, replantCost(t), 'buildings'); t.amount = t.max; return true; }
 function reseed(u, t) { if (u.load) return carry(u); if (replant(u.side, t)) return; idle(u); u.seed = t; u.park = u.k; } // E3283
 function seeds() { for (const u of units()) { const t = u.seed; if (!t) continue; if (!isIdle(u) || u.inside || u.path || t.gone || !up(t) || !beside(u, t)) { u.seed = null; continue; } if (!spent(t) || replant(u.side, t)) { u.seed = null; gatherAt(u, t); } } } // E3284
+const ML = D.mill; function mills() { const M = FK.blds().filter((m) => m.code === ML.at && up(m) && !m.gone); for (const t of FK.blds()) if (FK.has(t, 'Soil')) t.mill = up(t) && M.some((m) => m.side === t.side && gap(t, m) <= ML.reach); } // E3285
 const cutOut = (side, at) => things().filter((q) => q.side === side && q.max && !q.amount && (FK.SH[at.code].drop || []).includes(yieldOf(q))), replantAll = (side, at) => cutOut(side, at).sort((a, b) => dist(a, at) - dist(b, at)).filter((q) => replant(side, q)).length;
 function hunt(side, a, v) { const free = (q) => idleU(q), u = v || villagersOf(side).filter((q) => !posted(q) && jobOf(q) !== 'build').sort((p, q) => free(q) - free(p) || dist(p, a) - dist(q, a)).shift(); if (u) { WAR.fight(u, a); u.then = 'fight'; } return u; } // E354
 const stroke = (u, t, ev) => { u.face = t.bx < u.bx ? -1 : 1; const beat = Math.floor(u.t / D.beat); if (beat !== u.beat && beat % 2 === 0) FK.fire('event', ev, t, u); u.beat = beat; }; // E224
@@ -316,7 +318,7 @@ FK.on('tick', (dt) => {
     else if (isIdle(u) && u.load && !u.emg) carry(u); // E1311
   } catch (e) { FK.fault(e); }
   FK.safe(burn, dt); if (FK.every(FD.beat)) FK.safe(finds); if (FK.every(D.minute)) FK.safe(lightning); if (FK.every(D.beats.health)) FK.safe(health);
-  if (FK.every(DG.beat)) { FK.safe(dangerMap); FK.safe(watch); FK.safe(sites); FK.safe(homeIdle); FK.safe(seeds); } if (FK.every(DG.look)) FK.safe(leave); if (FK.every(FL.look)) for (const u of units()) if (FK.has(u, 'Gather') && SIDES[u.side]) FK.safe(fright, u, FK.seatOf(u.side)); if (FK.every(D.peaceBeat)) FK.safe(judge);
+  if (FK.every(DG.beat)) { FK.safe(dangerMap); FK.safe(watch); FK.safe(sites); FK.safe(homeIdle); FK.safe(seeds); FK.safe(mills); } if (FK.every(DG.look)) FK.safe(leave); if (FK.every(FL.look)) for (const u of units()) if (FK.has(u, 'Gather') && SIDES[u.side]) FK.safe(fright, u, FK.seatOf(u.side)); if (FK.every(D.peaceBeat)) FK.safe(judge);
 });
 FK.on('gone', (t) => { t.gone = true; if (t.kind === 'unit' && FK.has(t, 'Ferry')) for (const u of units().slice()) if (u.inside === t) { Object.assign(u, { inside: null, hid: false }); FK.harm(u, u.hp); WAR.die(u, null, 'drowned'); } /* E2917 */ if (SIDES[t.side] && (t.q || []).some((c) => D.ages.includes(c))) SIDES[t.side].aging = 0; }); // E2561
 FK.on('gone', (t) => { if (FK.has(t, 'Wonder') && t.held != null) tell(EW.lost[+(t.side !== ME)], { side: EW.sides[t.side] }); if (result || !FK.has(t, 'Seat') || !D.players.includes(t.side) || fell.has(t.side) || things().some((q) => FK.has(q, 'Seat') && q.side === t.side)) return; sack(t.side, t.killer); }); // E2709 E2732
