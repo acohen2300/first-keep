@@ -1,14 +1,5 @@
-# Build (the Dec 20 build, his three small fixes and his 13:10 'add to list': the walk pinned to one body line, the tool's strip only while the work runs, a tile with a work ring wears no picked edge, the control row's words never overlap)
-dc365da
-econ.js
-menu.js
-books/comments.js
-books/art.js
+# Build (the Dec 7 picked-tile rule brought up to his Dec 20 ring ruling: never red, and a training tile wears its running ring alone; the v198 check stopped on it)
+8e858e3
 tools/check.py
-tools/kit/pin.py
-tools/kit/README.md
 RULINGS.md
-LIST.md
-docs/log/Handoff-2026-12-20.md
-tools/kept.json
 tools/build.txt
