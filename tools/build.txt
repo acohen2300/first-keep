@@ -1,5 +1,6 @@
-# Build (the record at wrap-up, Dec 19): what was merged tonight, why no release, and the next session's first step.
-1d939f0
-RULINGS.md
+# Build (his 21:49 "Save everything - catalogue - record audits and findings. Prepare the pipeline of done and not done"): the pipeline of done and not done with where everything is (docs/log/Pipeline-2026-12-19.md), the evening's findings added to the audit, the list's doubled phase lines merged and tonight's phases marked.
+6534f8e
 LIST.md
+docs/log/Audit-2026-12-19.md
+docs/log/Pipeline-2026-12-19.md
 tools/build.txt
