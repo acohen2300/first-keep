@@ -1,9 +1,11 @@
-# Build (tree flicker on zoom fixed: a tree keeps its picture size until the zoom moves past it (P27, item 20); by a helper on branch p27)
-1a04146
+# Build (shots drawn big enough to read, burning shots, muzzle flash and smoke for guns (P23); by a helper on branch p23)
+800c9d6
 LIST.md
 RULINGS.md
+books/citations.js
+books/colours.js
 books/comments.js
 books/measure.js
-index.html
+combat.js
 tools/check.py
 tools/build.txt
