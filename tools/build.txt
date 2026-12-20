@@ -1,5 +1,6 @@
-# Build (found by the v196 release check): the computer alarm test raids with more than its villagers could beat by ganging up; the release line recorded.
-095e807
-tools/check.py
+# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
+f360a9c
 RULINGS.md
+LIST.md
+books/citations.js
 tools/build.txt
