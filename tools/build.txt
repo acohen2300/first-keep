@@ -1,9 +1,9 @@
-# Build (P15 by a helper on branch p15, brought onto the main line; the open list, items 11 and 12; his Dec 17 and 18 words, N715): formations that form fast, stay tight and look different (Loose, Line, Diamond, Wedge, Square, Shield wall, Crescent, Wide, Specialty on the Form tile); a man forming up walks onto his exact place; Hold sticky again (a held man off his place walks back); v198_form.
-7245c8d
+# Build (P25 controls by a helper on branch p25b, brought onto the main line; the open list, items 8, 90, 139, 140, 141): mass dismiss on the Villager card behind the tap-again guard; Dismiss for soldiers in the War card's Formation tile, split in two; a tap on his own man sets the lit order's spot; a soldier whose chase finds no way goes round or back to his order; a tap on ground the soldiers can walk is kept as tapped; v198_controls.
+a40093c
+LIST.md
 RULINGS.md
 books/citations.js
 books/comments.js
-books/measure.js
 books/words.js
 combat.js
 menu.js
