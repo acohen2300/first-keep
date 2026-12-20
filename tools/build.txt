@@ -1,6 +1,8 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
-RULINGS.md
-LIST.md
-books/citations.js
+# Build (his ruling, Dec 19 20:55): a box over his buildings picks them, and Demolish takes them all down behind the tap-again guard
+62fb806
+menu.js
+books/words.js
+books/comments.js
+tools/check.py
 tools/build.txt
+RULINGS.md
