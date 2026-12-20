@@ -317,7 +317,7 @@ FK.on('tick', (dt) => {
     else if (isIdle(u) && u.load && !u.emg) carry(u); // E1311
   } catch (e) { FK.fault(e); }
   FK.safe(burn, dt); if (FK.every(FD.beat)) FK.safe(finds); if (FK.every(D.minute)) FK.safe(lightning); if (FK.every(D.beats.health)) FK.safe(health);
-  if (FK.every(DG.beat)) { FK.safe(dangerMap); FK.safe(watch); FK.safe(sites); FK.safe(homeIdle); FK.safe(seeds); FK.safe(mills); } if (FK.every(DG.look)) FK.safe(leave); if (FK.every(FL.look)) for (const u of units()) if (FK.has(u, 'Gather') && SIDES[u.side]) FK.safe(fright, u, FK.seatOf(u.side)); if (FK.every(D.peaceBeat)) FK.safe(judge);
+  for (const [i, s] of D.players.entries()) if (FK.every([DG.beat[0], DG.beat[1] + (i * D.fps) / D.step.hz])) FK.safe(dangerMap, s); /* E3531 */ if (FK.every(DG.beat)) { FK.safe(watch); FK.safe(sites); FK.safe(homeIdle); FK.safe(seeds); FK.safe(mills); } if (FK.every(DG.look)) FK.safe(leave); if (FK.every(FL.look)) for (const u of units()) if (FK.has(u, 'Gather') && SIDES[u.side]) FK.safe(fright, u, FK.seatOf(u.side)); if (FK.every(D.peaceBeat)) FK.safe(judge);
 });
 FK.on('gone', (t) => { t.gone = true; if (t.kind === 'unit' && FK.has(t, 'Ferry')) for (const u of units().slice()) if (u.inside === t) { Object.assign(u, { inside: null, hid: false, sank: 'ferry', sankAt: { bx: t.bx, by: t.by } }); FK.harm(u, u.hp); WAR.die(u, null, 'drowned'); } /* E2917 E3400 */ if (SIDES[t.side] && (t.q || []).some((c) => D.ages.includes(c))) SIDES[t.side].aging = 0; }); // E2561
 FK.on('gone', (t) => { if (FK.has(t, 'Wonder') && t.held != null) tell(EW.lost[+(t.side !== ME)], { side: EW.sides[t.side] }); if (result || !FK.has(t, 'Seat') || !D.players.includes(t.side) || fell.has(t.side) || things().some((q) => FK.has(q, 'Seat') && q.side === t.side)) return; sack(t.side, t.killer); }); // E2709 E2732
@@ -329,7 +329,7 @@ const DG = D.danger, FL = D.flee, AL = D.alarm, AW = fromBook('words').alarm, EW
 const tell = (w, o = {}, m) => FK.fire('say', w.replace(/\{(\w+)\}/g, (_, x) => o[x] ?? ''), m);
 const threat = (v) => !v.gone && !v.inside && FK.has(v, 'Fight') && !FK.has(v, 'Gather') && !FK.has(v, 'Prey') && !WAR.stat(v).bonly && (!!soldier(v.code) || !SIDES[v.side]), foeOf = (side, v) => threat(v) && WAR.isFoe(side, v); // E437
 const unsafe = (t, side) => t.kind !== 'bld' && (FK.DANGER[side] || [])[FK.tileAt(t.bx, t.by)] >= DG.unsafe, tower = (side, t) => D.tower[t.code] && up(t) && SIDES[t.side] && WAR.atWar(side, t.side);
-function dangerMap() { for (const s of D.players) { const M = (FK.DANGER[s] = FK.DANGER[s]?.length === N * N ? FK.DANGER[s].fill(0) : new Uint8Array(N * N)), put = (p, r, lv) => FK.stamp(p.bx, p.by, r * T0, (k) => { if (M[k] < lv) M[k] = lv; }); // E438
+function dangerMap(s) { { const M = (FK.DANGER[s] = FK.DANGER[s]?.length === N * N ? FK.DANGER[s].fill(0) : new Uint8Array(N * N)), put = (p, r, lv) => FK.stamp(p.bx, p.by, r * T0, (k) => { if (M[k] < lv) M[k] = lv; }); // E438
   for (const v of units()) if (foeOf(s, v)) put(v, DG.near, DG.foe); for (const t of things()) if (tower(s, t)) put(t, WAR.reachOf(t) + DG.reach, DG.foe);
   scares[s] = scares[s].filter((q) => q.t > bell); for (const q of scares[s]) put(q, DG.mem, DG.scare); } }
 function dangerWhy(t, side) { const v = units().find((q) => foeOf(side, q) && dist(q, t) <= (DG.near + DG.pad) * T0), b = !v && things().find((q) => tower(side, q) && dist(q, t) <= (WAR.reachOf(q) + DG.reach + DG.pad) * T0); // E439
