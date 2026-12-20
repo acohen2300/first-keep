@@ -1,9 +1,13 @@
-# Build (Albert, Dec 19 18:22: one helper per book, one for the formulas and citations): the book checks' fixes, built by a helper on branch bookfix and brought onto the main line. Names, units, citations and history lines made true to the code and the sources; no number the code reads changed; the unit card's state given plain words for every job; his open questions in RULINGS.
-d97caf1
+# Build (P22 by a helper on branch p22, brought onto the main line; the open list, items 15, 109, 111): the walking line trails behind his groups coloured by what slowed them (brown mud, green uphill, darker green downhill, his colour when nothing did); a remedy beside each red floating word; Trap, Pirates and Attacked said once on their events; a line round his ordered groups that are not picked; v198_trail.
+2c975aa
+LIST.md
 RULINGS.md
 books/citations.js
-books/laws.js
+books/colours.js
+books/comments.js
 books/measure.js
-books/units.js
 books/words.js
+combat.js
+menu.js
 tools/build.txt
+tools/check.py
