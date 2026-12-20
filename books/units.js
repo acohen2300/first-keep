@@ -13,7 +13,7 @@ BOOK("units", {
  "UN11": {"word": "beats", "one": "beat", "name": "one beat of the game's slow clock"},
  "UN12": {"word": "frames", "one": "frame", "name": "one drawing of the screen"},
  "UN13": {"word": "tiles", "one": "tile", "name": "the board's square"},
- "UN14": {"word": "world units", "name": "the world's own length: ten to a tile (D12)"},
+ "UN14": {"word": "world units", "one": "world unit", "name": "the world's own length: ten to a tile (D12)"},
  "UN15": {"word": "screen units", "name": "the picture's own length before zoom"},
  "UN16": {"word": "pixels", "name": "a dot of the screen"},
  "UN17": {"word": "metres", "one": "metre", "name": "real length; D85 turns it into world units"},
@@ -115,7 +115,6 @@ BOOK("units", {
  "UN113": {"word": "°C·days per metre", "name": "freezing needed per metre of ice"},
  "UN114": {"word": "Pa per hPa ×1000", "name": "a pressure conversion as its formula takes it"},
  "UN115": {"word": "seconds per hour ÷ 1000", "name": "a rate conversion as its formula takes it"},
- "UN116": {"word": "per m³ per mm (×10⁴)", "name": "raindrops by size, Marshall and Palmer"},
  "UN117": {"word": "tiles² per gold", "name": "land a gold buys"},
  "UN118": {"word": "tiles per √power", "name": "a flame's reach"},
  "UN119": {"word": "tiles × zoom", "name": "tiles as the zoomed screen shows them"},
@@ -130,5 +129,7 @@ BOOK("units", {
  "UN128": {"word": "acres", "one": "acre", "name": "acres, real: land sown"},
  "UN129": {"word": "hectares", "one": "hectare", "name": "hectares, real: land or water"},
  "UN130": {"word": "man-hours", "one": "man-hour", "name": "hours of one person's work, real"},
- "UN131": {"word": "m³", "one": "m³", "name": "cubic metres, real: what a kilogram of fresh snow fills"}
+ "UN131": {"word": "m³", "one": "m³", "name": "cubic metres, real: what a kilogram of fresh snow fills"},
+ "UN132": {"word": "°C·days", "one": "°C·day", "name": "freezing degree-days: degrees below freezing summed over the days"},
+ "UN133": {"word": "wood", "name": "wood"}
 });

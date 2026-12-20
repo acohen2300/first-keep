@@ -1,14 +1,9 @@
-# Build (Albert, Dec 19 2026: "One helper can check math formulas and citations"; QC): the code audit's fixes. Thirteen read-only checkers read every line of the code and books on Dec 19; this build mends the clearest faults in play: a load carried to the next drop when the nearest cannot be reached (his item 24), a side's reach never walked by a boat, a research no longer undoing a boarded building's health, the Save button and Garrison no longer throwing, a new match forgetting the last one's ice answer, mail, War card and reach, the pirates' clock saved, a computer's wave recalled when its rebellion's lord falls, the fog painted on load, a second fault while paused told, the frame's draw events guarded.
-54f75a2
-index.html
-menu.js
-econ.js
-combat.js
-ai.js
-books/comments.js
-tools/check.py
-tools/kept.json
-tools/build.txt
+# Build (Albert, Dec 19 18:22: one helper per book, one for the formulas and citations): the book checks' fixes, built by a helper on branch bookfix and brought onto the main line. Names, units, citations and history lines made true to the code and the sources; no number the code reads changed; the unit card's state given plain words for every job; his open questions in RULINGS.
+d97caf1
 RULINGS.md
-LIST.md
-docs/log/Audit-2026-12-19.md
+books/citations.js
+books/laws.js
+books/measure.js
+books/units.js
+books/words.js
+tools/build.txt
