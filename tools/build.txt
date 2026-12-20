@@ -1,11 +1,11 @@
-# Build (shots drawn big enough to read, burning shots, muzzle flash and smoke for guns (P23); by a helper on branch p23)
-800c9d6
-LIST.md
+# Build (every drowning gives its cause and remedy at the spot and in the log; a warning over cracking ice (his item 25; Dec 19 20:55 item 12); by a helper on branch drown)
+96b6416
 RULINGS.md
-books/citations.js
-books/colours.js
 books/comments.js
-books/measure.js
+books/words.js
 combat.js
+econ.js
+index.html
+menu.js
 tools/check.py
 tools/build.txt
