@@ -3536,6 +3536,35 @@ async def v199_small():
         return out, pg.errors[:2]
 
 
+async def v199_farms():
+    """P12, farms that stay worked and the Mill's bonus (the open list, items 4 and 5; Albert, Dec 17 of v193, N745: "Workers stay on the farms you build and don't leave for berries"; "farms near the Mill give about 15% more, with a glow so you can see it"; E3280 to E3287; D600, D601, C63). On the kept seed, his side with stores to spare. (a) A finished farm nobody works, 15 tiles from his Town Center: a woodcutter sent to food by the Jobs row's + goes to it. (b) A second idle farm and his berry pickers untold: 45 s later one of them works it. (c) Every villager busy, a farm laid with no builder picked: the one pulled off his bush to raise it farms it when it stands. (d) His farm run down to nothing with wood in store: its farmer sows it again and works on, the seed's wood spent; run down again with no wood: he stands idle beside it, not on a bush, still there 70 s later, and back at work within 5 s of wood coming in. (e) A finished Mill two tiles from a farm (the nearest the game lets one stand): the farm's rate 15% higher, the same farm's season and soil counted out; a farm three tiles off and his farm by a rival's Mill have none. (f) A frame drawn over the milled farm paints its glow in the Mill's gold."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        J = pg.evaluate; await run.step(pg, 2); out = {}
+        out['a'] = await J("""(() => { const S = fk.SIDES[0], tc = fk.seatOf(0); for (const y of ['food', 'wood', 'stone', 'gold', 'iron']) S.store[y] = 5000;
+  window.ZSP = (c, r0, side = 0) => { for (let r = r0; r < 40; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[tc.i + d, tc.j + r], [tc.i + d, tc.j - r], [tc.i + r, tc.j + d], [tc.i - r, tc.j + d]]) if (ECON.canPlace(c, i, j, side, true)) return [i, j]; return null; };
+  window.ZF = (c, i, j, side = 0) => { const f = ECON.site(side, c, i, j); if (f) { f.done = 1; f.hp = f.hpMax; } return f; };
+  window.ZJ = (u) => [u.job, ECON.jobOf(u), u.target ? u.target.code || u.target.kind : null];
+  window.ZF1 = ZF('BCL1', ...ZSP('BCL1', 9)); const u = ECON.villagersOf(0).find((v) => ECON.jobOf(v) === 'wood'); const before = ZJ(u); ECON.toJob(u, 'food');
+  return [before, ZJ(u), u.target === ZF1, Math.round(fk.dist(ZF1, tc) / D.tile)]; })()""")
+        await J("""(() => { window.ZF2 = ZF('BCL1', ...ZSP('BCL1', 9)); for (const v of ECON.villagersOf(0)) if (ECON.jobOf(v) === 'food' && v.target && v.target.kind !== 'bld') v.told = v.focus = null; })()""")
+        await run.step(pg, 45); out['b'] = await J("ECON.villagersOf(0).filter((v) => v.target === ZF2).map(ZJ)")
+        out['c0'] = await J("""(() => { const vs = ECON.villagersOf(0); for (const v of vs) if (!ECON.jobOf(v)) ECON.toJob(v, 'food'); window.ZF3 = ECON.site(0, 'BCL1', ...ZSP('BCL1', 9)); ECON.autoBuilder(0, ZF3); window.ZU3 = vs.find((v) => v.target === ZF3); const w = ZU3 && ZU3.was; return [vs.filter((v) => !ECON.jobOf(v)).length, !!ZU3, w ? [w.y, w.back, w.t && (w.t.code || w.t.kind)] : null]; })()""")
+        await run.step(pg, 60); out['c'] = await J("[ZF3.done, ZJ(ZU3), ZU3.target === ZF3]")
+        out['d0'] = await J("(() => { window.ZW0 = fk.SIDES[0].store.wood; ZF3.amount = 0.3; return [ECON.replantCost(ZF3), ZF3.max]; })()")
+        await run.step(pg, 40); out['d1'] = await J("""(() => { const r = [Math.round(ZF3.amount), Math.round(ZW0 - fk.SIDES[0].store.wood), ZJ(ZU3), ZU3.target === ZF3]; ZF3.amount = 0.3; for (const y of Object.keys(ECON.replantCost(ZF3))) fk.SIDES[0].store[y] = 0; return r; })()""")
+        st = "[ZJ(ZU3), fk.atB(ZU3, ZF3), ZU3.seed === ZF3, Math.round(ZF3.amount)]"
+        await run.step(pg, 30); out['d2'] = await J(st)
+        await run.step(pg, 70); out['d3'] = await J(st); await J("fk.SIDES[0].store.wood = 500")
+        await run.step(pg, 5); out['d4'] = await J("[ZJ(ZU3), ZU3.target === ZF3, Math.round(ZF3.amount), fk.SIDES[0].store.wood]")
+        out['e0'] = await J("""(() => { const S = fk.SIDES[0]; S.store.wood = 5000; const [i, j] = ZSP('BCL1', 14), F4 = ZF('BCL1', i, j), n = F4.n; window.ZF4 = F4; window.ZR0 = [ECON.rateOf(F4, 0), F4.fert];
+  const at = (side, f, g) => [[f.i + n + g, f.j], [f.i - n - g, f.j], [f.i, f.j + n + g], [f.i, f.j - n - g]].filter(([a, b]) => ECON.canPlace('BI1', a, b, side, true));
+  const near = [0, 1].map((g) => at(0, F4, g).length), [m] = at(0, F4, D.mill.reach); window.ZM = ZF('BI1', ...m);
+  const f5 = [[ZM.i + n + 3, ZM.j], [ZM.i - n - 3, ZM.j], [ZM.i, ZM.j + n + 3], [ZM.i, ZM.j - n - 3]].find(([a, b]) => ECON.canPlace('BCL1', a, b, 0, true)); window.ZF5 = f5 ? ZF('BCL1', ...f5) : null;
+  const [r] = at(1, ZF2, D.mill.reach); window.ZRM = r ? ZF('BI1', ...r, 1) : null; return [near, !!ZM, !!ZF5, !!ZRM, ZRM && ZRM.side]; })()""")
+        await run.step(pg, 3); out['e'] = await J("""(() => { const F4 = ZF4, r1 = ECON.rateOf(F4, 0); return [F4.mill === true, (r1 / ZR0[0]) * (ZR0[1] / F4.fert), ZF5 && ZF5.mill, ZF2.mill]; })()""")
+        out['f'] = await J("""(() => { fk.camGo(...fk.vAt(ZF4)); fk.cam.z = 1.6; const P = CanvasGradient.prototype, o = P.addColorStop, seen = []; P.addColorStop = function (p, c) { seen.push(c); return o.call(this, p, c); }; try { draw(); } finally { P.addColorStop = o; } return seen.filter((c) => c === fromBook('colours').millGlow).length; })()""")
+        return out, pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -4386,6 +4415,15 @@ async def check_game():
     sl = s99.get('listen') or {}; al = sl.get('alarm') or [0, 0]
     rule('the new warnings are heard on a phone\'s speaker about as loud as the raid alarm (P24; the open list item 105: "nobody has listened"; Claude cannot hear, so each is played through the game\'s own player into a recording): the bell, the falling horn and the empty barrel each reach at least half the alarm\'s loudest moment above 300 Hz, the low end a phone\'s speaker hardly plays, and none peaks over twice the alarm; so does the rumble of v173, the warning of a stampede or a sinkhole, which had a quarter', al[1] > 0 and all(sl.get(k) and sl[k][1] >= al[1] / 2 and sl[k][0] <= al[0] * 2 for k in ('bell', 'retreat', 'want')) and bool(sl.get('rumble')) and sl['rumble'][1] >= al[1] / 2, str(sl))
     rule('the v199 sound test met no error', not s99e, '; '.join(s99e))
+    fm, fme = await v199_farms(); fm = fm or {}; FB = fm.get('b') or []; FA, FC0, FC, FD0, FD1, FD2, FD3, FD4, FE0, FE = (fm.get(k) or [None] * 6 for k in ('a', 'c0', 'c', 'd0', 'd1', 'd2', 'd3', 'd4', 'e0', 'e'))
+    rule('a farm of his that nobody works is the first food job (P12, the open list item 4; Albert, Dec 17, N745: "Workers stay on the farms you build and don\'t leave for berries"; E3280): a woodcutter sent to food by the Jobs row\'s + goes to his idle farm 15 tiles out, not to a bush', FA[2] is True and FA[1][1:] == ['food', 'BCL1'], str(FA))
+    rule('a berry picker takes his idle farm at a drop-off (P12, item 4; E3281): with a second farm of his standing idle and his berry pickers sent by the game, not told, one of them works it 45 s on', len(FB) >= 1 and all(x[1:] == ['food', 'BCL1'] for x in FB), str(FB))
+    rule('the villager pulled to raise a farm farms it (P12, item 4; E3282; E324): every villager busy, a farm laid with no builder picked takes one off his bush; when it stands he works it and does not go back to the bush', FC0[0] == 0 and FC0[1] is True and (FC0[2] or [None])[:2] == ['food', True] and FC[0] == 1 and FC[2] is True and (FC[1] or [None])[1:] == ['food', 'BCL1'], str([FC0, FC]))
+    rule('a worn-out farm is sown again by its farmer (P12, item 4; N745, N746; E3283): his farm run down to nothing with wood in store, its farmer sows it again for its seed\'s price and works on', FD0[0] and FD1[0] > FD0[1] // 2 and FD1[1] == sum(FD0[0].values()) and FD1[3] is True and (FD1[2] or [None] * 2)[1] == 'food', str([FD0, FD1]))
+    rule('with no seed to pay for he waits by his farm, idle, and goes back to work when it can be paid (P12, item 4; Nov 22: villagers on a spent field show idle; E3283, E3284): run down again with no wood, its farmer stands idle beside it and not on a bush, still there 70 s later, and works it again within 5 s of wood coming in, its seed paid', FD0[0] and (FD2[0] or [None])[0] == 'idle' and FD2[1] is True and FD2[2] is True and (FD3[0] or [None])[0] == 'idle' and FD3[1] is True and FD4[1] is True and (FD4[0] or [None] * 2)[1] == 'food' and FD4[2] > FD0[1] // 2 and FD4[3] == 500 - sum(FD0[0].values()), str([FD2, FD3, FD4]))
+    rule('the Mill\'s bonus (P12, the open list item 5; Albert, Dec 17, N745: "farms near the Mill give about 15% more"; D600; E3285, E3286): a finished Mill of his two tiles from a farm (no nearer may stand) raises its rate by 15%, its season and soil counted out; a farm three tiles off has none, nor his farm by a rival\'s Mill', FE0[0] == [0, 0] and FE0[1:4] == [True, True, True] and FE0[4] == 1 and FE[0] is True and abs((FE[1] or 0) - 1 - 0.15) < 1e-6 and FE[2] is False and FE[3] is False, str([FE0, FE]))
+    rule('the Mill\'s glow (P12, item 5; N745: "with a glow so you can see it"; D601, C63; E3287): a frame drawn over his milled farm paints its glow in the Mill\'s gold', (fm.get('f') or 0) >= 1, str(fm.get('f')))
+    rule('the v199 farms test met no error', not fme, '; '.join(fme))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None

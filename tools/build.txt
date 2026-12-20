@@ -1,12 +1,12 @@
-# Build (P24 by a helper on branch p24, brought onto the main line; the open list, items 105 and 128): sound back after a phone call (a new player when the old one's restart never answers); the bell when a side rings its alarm or boards up, and word when a computer does; a sound for hunger, famine, spoiled food and starving, and one for a rout; loudness set by recording against the raid alarm; v199_sound.
-9c0a3b9
+# Build (P12 by a helper on branch p12, brought onto the main line; the open list, items 4 and 5; his Dec 17 words, N745): farms stay worked (an idle field is the first job for its kind of work; the builder works the field he raised; a worn-out field is resown when the store can pay, or its worker waits beside it); a farm near a finished Mill yields 15% more and glows gold; v199_farms.
+b2f574b
 LIST.md
 RULINGS.md
 books/citations.js
+books/colours.js
 books/comments.js
-books/sound.js
-books/words.js
+books/measure.js
 econ.js
-sound.js
+index.html
 tools/build.txt
 tools/check.py
