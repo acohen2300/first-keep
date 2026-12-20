@@ -1,9 +1,10 @@
-# Build (the reach drawn in his colour as a measured range, with the 1541 Act's marks as its source (his Dec 19 20:55 item 2); by a helper on branch reachring)
-a9885c9
+# Build (a spy harder to spot at night (his Dec 19 20:55 item 8); by a helper on branch spynight)
+60a02ac
 RULINGS.md
 books/citations.js
 books/comments.js
-books/sprites.js
-menu.js
+books/measure.js
+combat.js
+index.html
 tools/check.py
 tools/build.txt
