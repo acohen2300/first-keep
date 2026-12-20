@@ -1,6 +1,11 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
+# Build P17 (the open list items 83, 122): a computer may make him its vassal; his lord's card under Relations (Dues, Demands, Levied, Rise), the terms told in one mail; a rival's guarded building shows its ring and count
+62fb806
+ai.js
+econ.js
+menu.js
+books/words.js
+books/comments.js
+books/screen.js
+tools/check.py
 RULINGS.md
 LIST.md
-books/citations.js
-tools/build.txt
