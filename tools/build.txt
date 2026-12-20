@@ -1,6 +1,4 @@
-# Build (v197 published, Dec 20): the record of the release, the list's line, and the match kept by the release check.
-2261ebb
-RULINGS.md
-LIST.md
-tools/kept.json
+# Build (the Dec 20 handoff note; no game file changed)
+a951845
+docs/log/Handoff-2026-12-20.md
 tools/build.txt
