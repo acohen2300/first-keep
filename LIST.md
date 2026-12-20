@@ -25,7 +25,7 @@ How it runs:
 - Each line below is marked: [ ] not begun, [~] in work (with where it stands), [x] done (with its commit or link), [!] failed or left (with why).
 - New art is on the branch `gemini-art` (ground/, buildings/, units/); the map from his pictures' file names to what they are is its README.
 
-- Dec 20, 00:35: v196 is published (https://acohen2300.github.io/first-keep/fresh/v196/, 693 rules, none failing; commit 6fe1221): everything on the main line. Z4's gold is 12 to 18 on the main line (Dec 20), for v197. Next: the phases not begun, hardest first.
+- Dec 20, 00:35: v196 is published (https://acohen2300.github.io/first-keep/fresh/v196/, 693 rules, none failing; commit 6fe1221): everything on the main line. v197 is published (Dec 20: https://acohen2300.github.io/first-keep/fresh/v197/, 694 rules, none failing; commit 2261ebb): Z4's gold 12 to 18. Next: the phases not begun, hardest first (P11, P13, P18, P20, P21, P26, P28, P30), then the open parts of the others.
 
 The order (hardest and longest first; a later phase may be pulled forward only where an earlier one needs it):
 - [x] His Dec 19 17:39 report (N710; his v193 Rivers log of 270 minutes): green stood 83 minutes on one unit, most likely a veiled Spy no one could reach, so the match could not end. Built: the fall rule (no Town Center, no villager, no soldier and no building that can train is out), the log's line of a side's last five or fewer units (kind, tile, how hidden), and a failed save keeps its real reason ("the phone gave no reason" was our bug). Open: whether a veiled Spy should be findable (he had no way to reach it).
