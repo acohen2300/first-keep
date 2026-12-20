@@ -1,6 +1,9 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
+# Build (his ruling, Dec 19 20:55, N776): the five open book questions decided by overt RTS practice and what nature, math and the world solved (windmill 1185; Z4 gold 12 to 18; boat need 400 kept; idle 15 kept; bush r 8 kept); his item 4 recorded, the helpers' numbers on the list under P26 to review.
+62fb806
+books/tech.js
+books/words.js
+books/measure.js
+books/citations.js
 RULINGS.md
 LIST.md
-books/citations.js
 tools/build.txt
