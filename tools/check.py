@@ -3495,6 +3495,28 @@ async def v198_techbook():
   out.dies = [T[TK.dies].value.age, D.bldAge[T[TK.dies].value.at]]; return out; })()"""), pg.errors[:2]
 
 
+async def v199_farms():
+    """P12, farms that stay worked (the open list, item 4; Albert, Dec 17 of v193, N745: "Workers stay on the farms you build and don't leave for berries"; E3280 to E3284). On the kept seed, his side with stores to spare. (a) A finished farm nobody works, 15 tiles from his Town Center: a woodcutter sent to food by the Jobs row's + goes to it. (b) A second idle farm and his berry pickers untold: 45 s later one of them works it. (c) Every villager busy, a farm laid with no builder picked: the one pulled off his bush to raise it farms it when it stands. (d) His farm run down to nothing with wood in store: its farmer sows it again and works on, the seed's wood spent; run down again with no wood: he stands idle beside it, not on a bush, still there 70 s later, and back at work within 5 s of wood coming in."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        J = pg.evaluate; await run.step(pg, 2); out = {}
+        out['a'] = await J("""(() => { const S = fk.SIDES[0], tc = fk.seatOf(0); for (const y of ['food', 'wood', 'stone', 'gold', 'iron']) S.store[y] = 5000;
+  window.ZSP = (c, r0, side = 0) => { for (let r = r0; r < 40; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[tc.i + d, tc.j + r], [tc.i + d, tc.j - r], [tc.i + r, tc.j + d], [tc.i - r, tc.j + d]]) if (ECON.canPlace(c, i, j, side, true)) return [i, j]; return null; };
+  window.ZF = (c, i, j, side = 0) => { const f = ECON.site(side, c, i, j); if (f) { f.done = 1; f.hp = f.hpMax; } return f; };
+  window.ZJ = (u) => [u.job, ECON.jobOf(u), u.target ? u.target.code || u.target.kind : null];
+  window.ZF1 = ZF('BCL1', ...ZSP('BCL1', 9)); const u = ECON.villagersOf(0).find((v) => ECON.jobOf(v) === 'wood'); const before = ZJ(u); ECON.toJob(u, 'food');
+  return [before, ZJ(u), u.target === ZF1, Math.round(fk.dist(ZF1, tc) / D.tile)]; })()""")
+        await J("""(() => { window.ZF2 = ZF('BCL1', ...ZSP('BCL1', 9)); for (const v of ECON.villagersOf(0)) if (ECON.jobOf(v) === 'food' && v.target && v.target.kind !== 'bld') v.told = v.focus = null; })()""")
+        await run.step(pg, 45); out['b'] = await J("ECON.villagersOf(0).filter((v) => v.target === ZF2).map(ZJ)")
+        out['c0'] = await J("""(() => { const vs = ECON.villagersOf(0); for (const v of vs) if (!ECON.jobOf(v)) ECON.toJob(v, 'food'); window.ZF3 = ECON.site(0, 'BCL1', ...ZSP('BCL1', 9)); ECON.autoBuilder(0, ZF3); window.ZU3 = vs.find((v) => v.target === ZF3); const w = ZU3 && ZU3.was; return [vs.filter((v) => !ECON.jobOf(v)).length, !!ZU3, w ? [w.y, w.back, w.t && (w.t.code || w.t.kind)] : null]; })()""")
+        await run.step(pg, 60); out['c'] = await J("[ZF3.done, ZJ(ZU3), ZU3.target === ZF3]")
+        out['d0'] = await J("(() => { window.ZW0 = fk.SIDES[0].store.wood; ZF3.amount = 0.3; return [ECON.replantCost(ZF3), ZF3.max]; })()")
+        await run.step(pg, 40); out['d1'] = await J("""(() => { const r = [Math.round(ZF3.amount), Math.round(ZW0 - fk.SIDES[0].store.wood), ZJ(ZU3), ZU3.target === ZF3]; ZF3.amount = 0.3; for (const y of Object.keys(ECON.replantCost(ZF3))) fk.SIDES[0].store[y] = 0; return r; })()""")
+        st = "[ZJ(ZU3), fk.atB(ZU3, ZF3), ZU3.seed === ZF3, Math.round(ZF3.amount)]"
+        await run.step(pg, 30); out['d2'] = await J(st)
+        await run.step(pg, 70); out['d3'] = await J(st); await J("fk.SIDES[0].store.wood = 500")
+        await run.step(pg, 5); out['d4'] = await J("[ZJ(ZU3), ZU3.target === ZF3, Math.round(ZF3.amount), fk.SIDES[0].store.wood]")
+        return out, pg.errors[:2]
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -4333,6 +4355,13 @@ async def check_game():
     rule('the Han crossbowman and the Mongol horse archer take the archers\' shared steps (Dec 19, the research book checks: Composite bow, Fire arrows and Bodkin points skipped both, Crossbow drill the Han crossbowman): learned, each one\'s reach, blow and fire are higher', all(b > a for x, y in zip(tv[0], tv[1]) for a, b in zip(x, y)), str(tv))
     rule('Engraved dies is learned in the Mint\'s own age (Dec 19, the research book checks: it waited for the Medieval age while the Mint opens in the Classical; its date, 500 BC, is Classical)', tb.get('dies', [0, 1])[0] == tb.get('dies', [0, 1])[1], str(tb.get('dies')))
     rule('the v198 research book test met no error', not tbe, '; '.join(tbe))
+    fm, fme = await v199_farms(); fm = fm or {}; FB = fm.get('b') or []; FA, FC0, FC, FD0, FD1, FD2, FD3, FD4 = (fm.get(k) or [None] * 6 for k in ('a', 'c0', 'c', 'd0', 'd1', 'd2', 'd3', 'd4'))
+    rule('a farm of his that nobody works is the first food job (P12, the open list item 4; Albert, Dec 17, N745: "Workers stay on the farms you build and don\'t leave for berries"; E3280): a woodcutter sent to food by the Jobs row\'s + goes to his idle farm 15 tiles out, not to a bush', FA[2] is True and FA[1][1:] == ['food', 'BCL1'], str(FA))
+    rule('a berry picker takes his idle farm at a drop-off (P12, item 4; E3281): with a second farm of his standing idle and his berry pickers sent by the game, not told, one of them works it 45 s on', len(FB) >= 1 and all(x[1:] == ['food', 'BCL1'] for x in FB), str(FB))
+    rule('the villager pulled to raise a farm farms it (P12, item 4; E3282; E324): every villager busy, a farm laid with no builder picked takes one off his bush; when it stands he works it and does not go back to the bush', FC0[0] == 0 and FC0[1] is True and (FC0[2] or [None])[:2] == ['food', True] and FC[0] == 1 and FC[2] is True and (FC[1] or [None])[1:] == ['food', 'BCL1'], str([FC0, FC]))
+    rule('a worn-out farm is sown again by its farmer (P12, item 4; N745, N746; E3283): his farm run down to nothing with wood in store, its farmer sows it again for its seed\'s price and works on', FD0[0] and FD1[0] > FD0[1] // 2 and FD1[1] == sum(FD0[0].values()) and FD1[3] is True and (FD1[2] or [None] * 2)[1] == 'food', str([FD0, FD1]))
+    rule('with no seed to pay for he waits by his farm, idle, and goes back to work when it can be paid (P12, item 4; Nov 22: villagers on a spent field show idle; E3283, E3284): run down again with no wood, its farmer stands idle beside it and not on a bush, still there 70 s later, and works it again within 5 s of wood coming in, its seed paid', FD0[0] and (FD2[0] or [None])[0] == 'idle' and FD2[1] is True and FD2[2] is True and (FD3[0] or [None])[0] == 'idle' and FD3[1] is True and FD4[1] is True and (FD4[0] or [None] * 2)[1] == 'food' and FD4[2] > FD0[1] // 2 and FD4[3] == 500 - sum(FD0[0].values()), str([FD2, FD3, FD4]))
+    rule('the v199 farms test met no error', not fme, '; '.join(fme))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None

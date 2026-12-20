@@ -1,6 +1,11 @@
-# Build (QC before the v198 release check): two rules brought up to his later rulings (the War boat tile's rounding, P29 item 123; the War boat's frames, P09), the merges recorded in RULINGS and LIST.
-62cfe80
+# Build P12 (Dec 19, Opus, branch p12): farms that stay worked (the open list, item 4) and the Mill's bonus with its glow (item 5); the Herdsman (39) and food by kind (88) written up, not built.
+41f72f6
+econ.js
+index.html
+books/measure.js
+books/comments.js
+books/citations.js
+books/colours.js
 tools/check.py
 RULINGS.md
 LIST.md
-tools/build.txt
