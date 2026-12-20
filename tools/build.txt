@@ -1,6 +1,10 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
+# Build (his ruling, Dec 19 20:55, the open list item 25): his men drowned get a visual warning: the red floating word of the cause and its remedy at the spot, the log's line of it, and Ice cracking before the ice breaks.
+62fb806
+index.html
+combat.js
+econ.js
+menu.js
+books/words.js
+books/comments.js
 RULINGS.md
-LIST.md
-books/citations.js
-tools/build.txt
+tools/check.py

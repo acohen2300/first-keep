@@ -3600,6 +3600,21 @@ async def v199_ice():
         await run.step(pg, 14)
         out['after'] = await J("(() => { const t = Q9.find(), F = t && t.flood; return [F ? F.bored : null, F ? F.line.length : null, fk.WET.size, Q9.V.filter((u) => u.target === t).length, Q9.V.map((u) => u.job)]; })()")
         return out, pg.errors[:2]
+async def v199_drown():
+    """v199, P25 (the open list item 25: his men drown and he does not see why; Albert, Dec 19 20:55: "Needs a visual warning"; E3400 to E3403; J145). As in v140: 25 swordsmen of his standing a tile apart on ice that bears three of them on one spot; each second for four, what floats over them (the word, red or green, its remedy), then who drowned and his log's lines. Then a ferry of his sunk with three swordsmen aboard: who lives, the floating words at her spot, the log's line. In v198 nothing floats over a man drowned and the log has no line of the cause."""
+    out = {}
+    FL = "MENU.floats().map((f) => [f.w, f.good, MENU.WD.floatFix.fix[f.w] || ''])"
+    LN = "[MENU.mail.filter((m) => / drowned at /.test(m.text)).map((m) => m.text), MENU.log.news.filter((L) => / drowned at /.test(L[1])).length]"
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = await start140(pg)
+        await J("(() => { T0.k = Q0.lake(); T0.cm = Q0.set(T0.k, Math.sqrt((3 * massOf('UM6')) / D.ice.load.safe)); T0.U = Q0.still(Q0.block('UM6', 0, T0.k, 25)); return 1; })()")
+        seen = []
+        for _ in range(4):
+            await run.step(pg, 1); seen += await J(FL)
+        out['ice'] = [sorted(set(tuple(x) for x in seen)), await J("Q0.drowned"), await J(LN)]
+        out['ferry'] = await J("(() => { const k = Q0.lake(), b = fk.spawn('UB3', 0, k, fk.rng), land = fk.freeBy(k, { code: 'UM6', side: 0 }, true) ?? k, M = [0, 1, 2].map(() => fk.spawn('UM6', 0, land, fk.rng)); for (const u of M) Object.assign(u, { inside: b, hid: true }); window.FM9 = M; fk.harm(b, b.hp); WAR.die(b, null, 'test'); return [M.filter((u) => u.hp > 0).length, " + FL + ".filter(([w]) => w === 'ferry')]; })()")
+        await run.step(pg, 1); out['ferry'].append(await J(LN))
+        return out, pg.errors[:2]
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -4473,6 +4488,11 @@ async def check_game():
     rule('the ice work has a card to choose between boring holes and flooding (v199, P19, the open list item 84; Albert, Dec 15, N677: "Card"; E3311; SN111; J116): picked as it begins, its tile row reads Sound (holes only) and Flood (then 5 cm lifts), Flood lit, the work as built', icd == [['iceJob|sound', 'Sound / holes only', False], ['iceJob|flood', 'Flood / then 5 cm lifts', True]], str(icd))
     rule('a tap on Sound sets the work to holes only and says so; 14 s on the holes are bored, nothing is wet, and the three villagers have come off it, idle (v199; E3310, E3312; in v172 every work flooded once bored)', ict[0] is True and ict[1] is True and [c[2] for c in ict[2]] == [True, False] and ict[3].startswith('Ice work: they bore the holes') and (ica[0] or 0) > 0 and ica[2] == 0 and ica[3] == 0 and ica[4] == ['idle'] * 3, str([ict, ica, ic.get('sent')]))
     rule('the v199 ice test met no error', not ice9, '; '.join(ice9 or []))
+    dr, dre = await v199_drown(); dr = dr or {}; di, dn, dl = (dr.get('ice') or [[], 0, [[], 0]]); df = dr.get('ferry') or [None, [], [[], 0]]; dis = [tuple(x) for x in di]
+    rule('his men going through the ice: before it breaks the red word Ice cracking with its remedy (Clear off the ice) floats over the crack, and as they go under the red word Through the ice with its remedy (Go around, or cross Single file) at the spot (v199, P25; the open list item 25; Albert, Dec 19 20:55: "Needs a visual warning"; E3400, E3402, E3403; J145)', ('cracking', False, 'Clear off the ice') in dis and ('ice', False, 'Go around, or cross Single file') in dis and dn > 0, str([di, dn]))
+    rule('the log records it: a line of how many drowned, where, the cause and its remedy, in the war news the copy log keeps (v199, P25; E3402)', bool(dl[0]) and all(t.endswith(': Through the ice: Go around, or cross Single file.') for t in dl[0]) and dl[1] > 0, str(dl))
+    rule('a ferry of his sunk with three aboard: the three drown, the red word Ferry lost with its remedy floats at her spot, and the log says 3 drowned there, Ferry lost and its remedy (v199, P25; E3400 to E3402)', df[0] == 0 and [list(x) for x in df[1]][:1] == [['ferry', False, 'keep her off rough water, escort her']] and any(t.startswith('3 drowned at ') and t.endswith(': Ferry lost: keep her off rough water, escort her.') for t in df[2][0]), str(df))
+    rule('the v199 drown test met no error', not dre, '; '.join(dre or []))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
