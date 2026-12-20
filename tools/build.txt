@@ -1,9 +1,7 @@
-# Build (P22 by a helper on branch p22, brought onto the main line; the open list, items 15, 109, 111): the walking line trails behind his groups coloured by what slowed them (brown mud, green uphill, darker green downhill, his colour when nothing did); a remedy beside each red floating word; Trap, Pirates and Attacked said once on their events; a line round his ordered groups that are not picked; v198_trail.
-2c975aa
-LIST.md
+# Build (P15 by a helper on branch p15, brought onto the main line; the open list, items 11 and 12; his Dec 17 and 18 words, N715): formations that form fast, stay tight and look different (Loose, Line, Diamond, Wedge, Square, Shield wall, Crescent, Wide, Specialty on the Form tile); a man forming up walks onto his exact place; Hold sticky again (a held man off his place walks back); v198_form.
+7245c8d
 RULINGS.md
 books/citations.js
-books/colours.js
 books/comments.js
 books/measure.js
 books/words.js
