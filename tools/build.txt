@@ -1,11 +1,8 @@
-# Build (every drowning gives its cause and remedy at the spot and in the log; a warning over cracking ice (his item 25; Dec 19 20:55 item 12); by a helper on branch drown)
-96b6416
+# Build (box his buildings and Demolish takes them all behind the tap-again guard (his Dec 19 20:55 item 3); by a helper on branch groupdemo)
+920c7f6
 RULINGS.md
 books/comments.js
 books/words.js
-combat.js
-econ.js
-index.html
 menu.js
 tools/check.py
 tools/build.txt
