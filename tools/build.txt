@@ -1,6 +1,15 @@
-# Build (QC before the v198 release check): two rules brought up to his later rulings (the War boat tile's rounding, P29 item 123; the War boat's frames, P09), the merges recorded in RULINGS and LIST.
-62cfe80
+# Build (P29b, Dec 19, a helper on branch p29b: P29's open part, the small fixes to cards smallest and surest first; the open list items 30, then what else needs no ruling of his): short names for the research names too wide for their tiles, the v199_small test, RULINGS and LIST.
+41f72f6
+books/words.js
+books/comments.js
+books/screen.js
+books/measure.js
+books/sprites.js
+books/colours.js
+menu.js
+combat.js
+econ.js
+index.html
 tools/check.py
 RULINGS.md
 LIST.md
-tools/build.txt
