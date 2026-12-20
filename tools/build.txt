@@ -1,10 +1,9 @@
-# Build (a spy harder to spot at night (his Dec 19 20:55 item 8); by a helper on branch spynight)
-60a02ac
+# Build (tree flicker on zoom fixed: a tree keeps its picture size until the zoom moves past it (P27, item 20); by a helper on branch p27)
+1a04146
+LIST.md
 RULINGS.md
-books/citations.js
 books/comments.js
 books/measure.js
-combat.js
 index.html
 tools/check.py
 tools/build.txt

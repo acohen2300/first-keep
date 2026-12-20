@@ -3340,6 +3340,18 @@ async def v197_fall():
         return out, pg.errors[:2]
 
 
+async def v199_frames():
+    """P27 (the open list, item 20, Albert, Dec 17 of v193: "Trees flicker when you zoom"; items 117 and 28, the first frame at a zoom and the slow frames; D690; E3490 to E3492). On the kept seed's map, paused, the camera over the wood nearest his Town Center: a pinch that zooms in from 0.5 to 3 times over 90 frames and wavers 4% either way, each frame drawn. For each tree on the screen, how many times its picture changed and how many of those went back to a picture it had shown before; then each frame's drawing time."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2)
+        return await pg.evaluate("""(async () => { const wait = (ms) => new Promise((ok) => setTimeout(ok, ms)); await wait(300); const o = {}, h = fk.seatOf(0); fk.pause && fk.pause(true);
+  const woods = things.filter((t) => t.kind === 'tree' && t.deep), near = woods.map((t) => [Math.hypot(t.bx - h.bx, t.by - h.by), t]).sort((a, b) => a[0] - b[0]), c = near[Math.min(near.length - 1, 40)][1]; cam.follow = false; cam.x = c.vx; cam.y = c.vy;
+  const z0 = 0.5, z1 = 3, n = 90, path = Array.from({ length: n }, (_, k) => z0 * (z1 / z0) ** (k / (n - 1)) * (1 + 0.04 * Math.sin(k * 1.7)));
+  cam.z = z0; draw(); const seen = woods.filter((t) => { const [x, y] = toScreen(t.vx, t.vy); return x > -40 && y > -40 && x < cw + 40 && y < ch + 40; }).slice(0, 400), last = new Map(), shown = new Map(), swaps = new Map(), back = new Map(), ms = [];
+  for (const z of path) { cam.z = Math.min(Math.max(z, zmin), zmax); const t0 = performance.now(); draw(); ms.push(performance.now() - t0);
+    for (const t of seen) { const pc = nodeSprite(t.kind, t.v, cam.z * treeZ(t), t.wide, t.down, t), was = last.get(t); if (!shown.has(t)) shown.set(t, new Set()); if (was && pc !== was) { swaps.set(t, (swaps.get(t) || 0) + 1); if (shown.get(t).has(pc)) back.set(t, (back.get(t) || 0) + 1); } shown.get(t).add(pc); last.set(t, pc); } }
+  const S = [...ms].sort((a, b) => a - b); o.trees = seen.length; o.swaps = [...swaps.values()].reduce((a, b) => a + b, 0); o.back = [...back.values()].reduce((a, b) => a + b, 0); o.backTrees = back.size; o.most = Math.max(0, ...swaps.values()); o.ms = [+S[S.length >> 1].toFixed(1), +S[Math.floor(S.length * 0.9)].toFixed(1), +S[S.length - 1].toFixed(1)]; o.z = [zmin, zmax, D.picHold];
+  return o; })()"""), pg.errors[:2]
 async def v198_audit():
     """v198, the code audit of Dec 19 (Albert, Dec 19 18:22: "One helper can check math formulas and citations to make sure they're legit"; thirteen read-only checkers read every line of the code and books; E3220 to E3249). Each mend tried on the kept seed's opening: a boarded Town Center keeps its added health through a research (E3235); a villager whose nearest drop cannot be reached carries to the next (the open list, item 24; E3229); a save whose store connection dropped opens it again (E3241); a felled tree does not force a recount of the sight heights (E3240); a building gone is forgotten by every side's memory (E3244); a meteor placed in a match takes its place in the depth order (E3246); Save with nothing to save and Garrison with no villager picked do not throw (E3220, E3221); the pirates' clock is saved (E3232)."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -4394,6 +4406,9 @@ async def check_game():
     rule('the pirates\' clock is saved with the war (v198; E3232): after a reopen a galley no longer comes within seconds', au.get('pirate') is True, str(au.get('pirate')))
     rule('a building gone is forgotten by every side\'s memory of buildings seen (v198; E3244): it is not written into every save for the rest of the match', au.get('mem') is True, str(au.get('mem')))
     rule('the v198 audit test met no error', not aue, '; '.join(aue))
+    fr, fre = await v199_frames(); fr = fr or {}
+    rule('a tree\'s picture does not swap back and forth while zooming (P27; the open list, item 20, Albert, Dec 17 of v193: "Trees flicker when you zoom"; D690; E3490): a pinch from 0.5 to 3 times over 90 frames that wavers 4% either way, over the wood nearest his Town Center: no tree on the screen goes back to a picture it showed before, and none changes picture more than the two times the three sizes allow', (fr.get('trees') or 0) >= 20 and fr.get('back') == 0 and (fr.get('most') or 0) <= 2, str(fr))
+    rule('the v199 frames test met no error', not fre, '; '.join(fre))
 
     w98, w98e = await v198_trail(); f9, m9 = w98['find'], w98.get('mid') or [None] * 4
     behind9 = lambda m: m is not None and len(m[2]) >= 1 and all(d >= m[1] - 0.5 for d in m[2]) and m[3] is not None and m[3] <= 1.5
