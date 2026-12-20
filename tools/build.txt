@@ -1,12 +1,11 @@
-# Build (a computer can make him its vassal: his lord's card, dues, demands, the rising; guarded buildings show their ring (P17); by a helper on branch p17)
-10d1466
+# Build (every unit on its own line, no change of kind at an age-up; Halberdier before Pikeman by date (his Dec 19 rulings, N770; P16); by a helper on branch p16)
+30603e9
 LIST.md
 RULINGS.md
-ai.js
+books/art.js
 books/comments.js
-books/screen.js
-books/words.js
+books/tech.js
 econ.js
-menu.js
+index.html
 tools/check.py
 tools/build.txt
