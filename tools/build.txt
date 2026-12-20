@@ -1,6 +1,6 @@
-# Build (QC before the v198 release check): two rules brought up to his later rulings (the War boat tile's rounding, P29 item 123; the War boat's frames, P09), the merges recorded in RULINGS and LIST.
-62cfe80
-tools/check.py
+# Build (his answers, Dec 19 19:30, N769): the Market and the Smith hold 2100 health, as Age of Empires II's Market and Blacksmith (D139; they held 1800); armour's lowest-min rule stays; recorded in RULINGS.
+41f72f6
+books/measure.js
+books/citations.js
 RULINGS.md
-LIST.md
 tools/build.txt
