@@ -1,11 +1,4 @@
-# Build (P19 by a helper on branch p19, brought onto the main line; the open list, items 86, 148, 84): the Priest, the Medic and the Spy each have a card of their own (what each can do and is doing, green while doing it; a tap explains); zeal blesses only soldiers within 12 tiles of a priest, for every side, and the Priest's card can call it; the ice work's card (Sound, Flood); the priest's card rule reads past the new tiles; v199_cards, v199_ice.
-68b4088
+# Build (the record): the list marks the evening's merges (P12, P14, P19, P22, P24 on the main line; which are in the v196 link and which in the next).
+ab4748a
 LIST.md
-RULINGS.md
-books/comments.js
-books/screen.js
-books/words.js
-econ.js
-menu.js
 tools/build.txt
-tools/check.py
