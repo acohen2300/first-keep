@@ -1,13 +1,6 @@
-# Build (his 13:40 "Bad freezing this game" and 14:54 "Lost": long path searches weighted, the building list and seats kept, the footing memo and the reach flood, the danger maps a step apart, a sideless building's health bar; N792, N793)
-a1b5900
-index.html
-books/measure.js
-books/comments.js
-books/citations.js
-econ.js
-combat.js
-tools/check.py
+# Build (the v198 record: published, the whole check's count, the match kept)
+dfec9af
+tools/kept.json
 RULINGS.md
 LIST.md
-docs/log/Handoff-2026-12-20.md
 tools/build.txt
