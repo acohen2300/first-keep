@@ -1,14 +1,14 @@
-# Build (Albert, Dec 19 2026 17:39, N710: his v193 Rivers match, green wiped out by minute 187 but never fell): the fall rule and the log's line of a side's last units, built by a helper on its own copy and brought onto the main line. A side with no Town Center, no villager, no soldier and no building that can train is out, whatever else it has left (a villager or soldier inside a building or aboard still counts); when a side is down to five or fewer units the log names each one's kind, tile and how it is hidden, once a drop. A failed save now keeps the browser's own reason ("the phone gave no reason" was our reading of the error before the browser had filled it in).
-ca96f92
-econ.js
+# Build (Albert, Dec 19 2026: "One helper can check math formulas and citations"; QC): the code audit's fixes. Thirteen read-only checkers read every line of the code and books on Dec 19; this build mends the clearest faults in play: a load carried to the next drop when the nearest cannot be reached (his item 24), a side's reach never walked by a boat, a research no longer undoing a boarded building's health, the Save button and Garrison no longer throwing, a new match forgetting the last one's ice answer, mail, War card and reach, the pirates' clock saved, a computer's wave recalled when its rebellion's lord falls, the fog painted on load, a second fault while paused told, the frame's draw events guarded.
+54f75a2
 index.html
 menu.js
-books/measure.js
-books/words.js
+econ.js
+combat.js
+ai.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
+docs/log/Audit-2026-12-19.md

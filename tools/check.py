@@ -3292,6 +3292,26 @@ async def v197_fall():
         return out, pg.errors[:2]
 
 
+async def v198_audit():
+    """v198, the code audit of Dec 19 (Albert, Dec 19 18:22: "One helper can check math formulas and citations to make sure they're legit"; thirteen read-only checkers read every line of the code and books; E3220 to E3249). Each mend tried on the kept seed's opening: a boarded Town Center keeps its added health through a research (E3235); a villager whose nearest drop cannot be reached carries to the next (the open list, item 24; E3229); a save whose store connection dropped opens it again (E3241); a felled tree does not force a recount of the sight heights (E3240); a building gone is forgotten by every side's memory (E3244); a meteor placed in a match takes its place in the depth order (E3246); Save with nothing to save and Garrison with no villager picked do not throw (E3220, E3221); the pirates' clock is saved (E3232)."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        o = await J("""(async () => { const o = {}, h = fk.seatOf(0), T = () => fk.things();
+  const add = FK.stat(h.code, 0, 'hp') / 2; h.board = { add }; h.hpMax = FK.stat(h.code, 0, 'hp') + add; h.hp = h.hpMax; fk.learn(0, Object.values(fk.TK)[5]); const M1 = FK.stat(h.code, 0, 'hp') + add; o.board = [Math.abs(h.hpMax - M1) < 1e-6, Math.abs(h.hp - h.hpMax) < 1e-6, h.hpMax, M1]; h.board = null; h.hpMax = h.hp = FK.stat(h.code, 0, 'hp');
+  const codes = Object.keys(FK.B), seats = FK.ticked('Seat'), mill = codes.find((c) => (FK.B[c][4] || []).includes('food') && !seats.includes(c)); let m = null;
+  for (let r = 4; r < 40 && !m; r++) for (let d = -r; d <= r && !m; d++) for (const [i, j] of [[h.i + d, h.j - r], [h.i + d, h.j + r], [h.i - r, h.j + d], [h.i + r, h.j + d]]) if (!m && ECON.canPlace(mill, i, j)) { m = fk.build(mill, i, j, SIDES[0].col); if (m) { m.done = 1; m.side = 0; } }
+  let k9 = null; for (let r = 10; r < 30 && k9 == null; r++) for (let d = -r; d <= r && k9 == null; d++) { const q = fk.tileAt(h.bx + d * D.tile, h.by + r * D.tile); if (fk.walkable(q) && fk.H[q] >= D.land) k9 = q; } const u = fk.spawn('UV', 0, k9, fk.rng); u.carry = 'food'; u.load = 3; u.path = null; u.job = 'carry'; const near = FK.dropFor(u, 'food'), other = near === m ? h : m, nd = () => (MENU.log.left.food || {}).nodrop || 0, n0 = nd(), go = FK.goBy; let asked = [];
+  FK.goBy = (v, t) => { asked.push(t === near ? 'near' : t === other ? 'other' : 'else'); return t === near ? false : go(v, t); }; try { ECON.carry(u); } finally { FK.goBy = go; } o.carry = [!!m, u.job, u.then, nd() - n0, asked];
+  const d0 = DB.db; if (!d0) o.db = 'no store'; else { d0.close(); try { await dbDo('readwrite', (s) => s.put('x', 'v198')); o.db = [DB.db !== d0, !!DB.db]; await dbDo('readwrite', (s) => s.delete('v198')); } catch (e) { o.db = 'failed: ' + (e && (e.name || e.message)); } }
+  const tr = T().find((x) => x.kind === 'tree' && !x.down && x.amount > 0), before = topN, gap = topKey() - topN; fell(tr); o.fell = [before >= 0, topKey() - topN === gap, gap, topKey() - topN];
+  const k = fk.tileAt(h.bx + 300, h.by + 200); put('meteor', k, rng); const t = inDepth(), at = T().indexOf(t); o.depth = [at > 0 && T()[at - 1].vy <= t.vy, at < T().length - 1 && T()[at + 1].vy >= t.vy];
+  const sv = FK.saveNow; let e1 = null; FK.saveNow = () => null; try { MENU.VERBS.savenow.run(); } catch (e) { e1 = String(e); } finally { FK.saveNow = sv; } const p = fk.spawn('UM23', 0, fk.tileAt(h.bx + 60, h.by + 60), fk.rng); FK.select([p]); let e2 = null, why = ''; try { why = MENU.VERBS.vgar.whyNot(); } catch (e) { e2 = String(e); } o.menu = [e1, e2, !!why];
+  const X = {}; fire('save', X); o.pirate = !!X.war && 'pirateAt' in X.war;
+  if (m) { memOf(1).add(m); fire('gone', m); o.mem = !memOf(1).has(m); }
+  return o; })()""")
+        return o, pg.errors[:3]
+
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -4060,6 +4080,17 @@ async def check_game():
     fb2, fc2 = B.get('few', [[]] * 4), C.get('few', [[]] * 4)
     rule('the line is written once a drop, not every beat, and again when the number changes (v197; N710; E3101): a beat later no side has a second line; with the Spearman gone green has a second line with the Ferry alone', [len(x) for x in fb2] == [1, 1, 1, 1] and len(fc2[1]) == 2 and [u[0] for u in fc2[1][1][2]] == ['Ferry'] and [len(fc2[p]) for p in (0, 2, 3)] == [1, 1, 1], f"lines a beat later {[len(x) for x in fb2]}; after the Spearman went {[len(x) for x in fc2]}, green's last {fc2[1][-1:] if len(fc2) > 1 else None}")
     rule('the v197 fall test met no error', not fae, '; '.join(fae))
+    au, aue = await v198_audit(); au = au or {}
+    rule('a research keeps a boarded building\'s added health (v198, the code audit of Dec 19; E3235): his Town Center boarded up for the alarm, a research learned keeps the board\'s added health on its maximum and its health full, so the all-clear takes the board\'s share off once', (au.get('board') or [0, 0])[:2] == [True, True], str(au.get('board')))
+    c = au.get('carry') or [None] * 5
+    rule('a villager whose nearest drop cannot be reached carries to the next (v198; the open list, item 24: villagers quitting with "nowhere to carry the load", 17 to 30 at a time in his matches; E3229): with the nearest drop for his food unreachable and a Mill beside the Town Center he walks to the other, and no "nowhere to carry" is logged', c[0] is True and (c[1] == 'carry' or (c[1] == 'walk' and c[2] == 'carry')) and c[3] == 0 and c[4][:2] == ['near', 'other'], str(c))
+    rule('a save whose store connection dropped opens the store again and saves (v198; his v193 log, "the phone gave no reason" at 228:51 and 260:41; E3241): the save store\'s connection closed under it, a write opens a new connection and is kept', au.get('db') == [True, True], str(au.get('db')))
+    rule('a felled tree does not force a recount of the whole map\'s sight heights (v198; E3240, E979): a Pioneer\'s felling leaves the count of standing things as it was against the world', (au.get('fell') or [0, 0])[:2] == [True, True], str(au.get('fell')))
+    rule('a meteor placed in a match takes its place in the depth order (v198; E3246): the things before it lie no lower on the screen and the things after it no higher', au.get('depth') == [True, True], str(au.get('depth')))
+    rule('Save with nothing to save and Garrison with no villager picked do not throw (v198; E3220, E3221): the Save button\'s "Not saved" shows, and Garrison with a Pioneer picked is greyed with its reason', (au.get('menu') or [1, 1, 0]) == [None, None, True], str(au.get('menu')))
+    rule('the pirates\' clock is saved with the war (v198; E3232): after a reopen a galley no longer comes within seconds', au.get('pirate') is True, str(au.get('pirate')))
+    rule('a building gone is forgotten by every side\'s memory of buildings seen (v198; E3244): it is not written into every save for the rest of the match', au.get('mem') is True, str(au.get('mem')))
+    rule('the v198 audit test met no error', not aue, '; '.join(aue))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
