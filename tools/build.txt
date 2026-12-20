@@ -1,6 +1,11 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
+# Build (P16; his ruling, Dec 19 20:47 and 20:55, N770): every unit on its own line; no unit changes kind at an age-up; each line climbs by its own ranks' research, upgrading every man in place; the Spearman's ranks in date order (Hoplite, Halberdier, Pikeman); test v199_lines.
+62fb806
+tools/build.txt
+econ.js
+index.html
+books/tech.js
+books/art.js
+books/comments.js
+tools/check.py
 RULINGS.md
 LIST.md
-books/citations.js
-tools/build.txt
