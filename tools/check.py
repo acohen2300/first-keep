@@ -231,6 +231,31 @@ def names_twice(src):
             prev = c; i += 1
     return sorted(set(out)), lists, names
 
+BODY = (0.2, 0.55)   # the body's band down a figure, from its top to its feet: below the head, above the legs (Dec 20, the walk pinned)
+def body_x(src):
+    """The middle of a figure's body across its picture, in the picture's own pixels: the mean column of its painted pixels in the BODY band (Dec 20; Albert: the head popped side to side as the units walked)."""
+    import base64, io
+    import numpy as np
+    from PIL import Image
+    a = np.array(Image.open(io.BytesIO(base64.b64decode(src.split(',', 1)[1]))).convert('RGBA'))[:, :, 3] > 40
+    ys = a.any(axis=1).nonzero()[0]; top, bot = int(ys[0]), int(ys[-1]); h = bot - top
+    return float(a[int(top + BODY[0] * h):int(top + BODY[1] * h) + 1].nonzero()[1].mean())
+
+def walk_lines(B):
+    """For each picture with a walk strip: the body's place across the screen in its standing, walking and carrying frames, relative to the standing frame (picture pixels), and so how far it swings. Boats stay on their hull: they float, so the hull is the body and the sail is what moves."""
+    art = {e['key']: e['value'] for e in B['art'].values() if isinstance(e.get('value'), dict) and 'key' in e}
+    floats = {e['look'] for e in B['shells'].values() if 'Float' in e.get('ticks', []) and e.get('look')}
+    for k in list(floats):
+        X = art.get(k) or {}
+        floats |= set(X.get('ranks') or []) | ({X['alt']} if X.get('alt') else set())
+    out = {}
+    for k, X in art.items():
+        St = X.get('strips') or {}
+        if not St.get('walk') or k in floats or not isinstance(X['poses'].get('stand'), dict): continue
+        st = X['poses']['stand']; ref = body_x(st['src']) - st['at'][0]
+        out[k] = {n: body_x(X['poses'][n]['src']) - X['poses'][n]['at'][0] - ref for n in St['walk'] + St.get('carry', []) if isinstance(X['poses'][n], dict)}
+    return out, floats
+
 def check_books():
     B = books(); N, Q, E = B['citations'], B['laws'], B['comments']
     # the picture stays sharp and the rate steady (Albert, Nov 25, after Build 41 beside v111): the draw budget may shed shadows and motion, never pixels, and holds one frame rate
@@ -303,6 +328,11 @@ def check_books():
     twice = sorted(w for w in words if sum(1 for e in B['units'].values() if e['word'] == w) > 1)
     spare = sorted(w for w in words if not any(u == w or u.startswith(w + ' per ') for u in said) and not any(e['word'] == w and e.get('one') and any(u.endswith('per ' + e['one']) or (' per ' + e['one'] + ' per ') in u for u in said) for e in B['units'].values()))
     rule('units: no word twice, none unused', not twice and not spare, ', '.join(twice + spare))
+    # the walk keeps one body line (Albert, Dec 20, from his screen recording of v197: "Head pop: align all frames in a strip to one shared foot line and one shared head/hip height"): each walking or carrying frame's anchor is set so the body stands where the standing frame's body stands; the feet already share one line (each frame's lowest painted row sits one pixel above its anchor)
+    try:
+        WL, fl = walk_lines(B); sw = {k: max([0] + list(v.values())) - min([0] + list(v.values())) for k, v in WL.items()}; bad = sorted((k for k in sw if sw[k] > 1), key=lambda k: -sw[k])
+        rule('the walk keeps one body line: in every walking and carrying strip the body stands where it stands at rest, to a pixel of the picture, so it no longer swings side to side as the feet move (Albert, Dec 20, from his screen recording of v197: the head popped; the anchors were set at the middle of the feet, so the body swung about 12 pixels of a 96-pixel figure); boats stay on their hull', len(WL) >= 40 and not bad, ', '.join(f'{k} {sw[k]:.1f}' for k in bad[:6]) if bad else f'{len(WL)} strips, the widest swing {max(sw.values()):.1f} px; {len(fl)} floating looks left on their hull')
+    except ImportError as e: rule('the walk keeps one body line (needs PIL and numpy to read the pictures)', False, str(e))
 
 async def play(after_another=False):
     async with run.game(SEED) as pg:
@@ -3192,6 +3222,41 @@ async def v195_pioneer():
         return out, pg.errors[:2]
 
 
+async def dec20_fixes():
+    """Dec 20 (Albert, from his phone on v197): a builder sent off and left with nothing to go back to stands with empty hands, not the mallet; the Villager tile he tapped to train wears the running ring alone, no green edge under it, while it runs and after."""
+    out = {}
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        out['site'] = await J("""(() => { const h = fk.seatOf(0), house = Object.keys(fk.SH).find((x) => fk.SH[x].name === 'House'), free = (i, j) => ECON.canPlace(house, i, j, 0, true); let o = null; for (let r = 6; r < 40 && !o; r++) for (const [dx, dy] of [[r, 0], [0, r], [-r, 0], [0, -r]]) if (!o && free(h.i + dx, h.j + dy)) o = [h.i + dx, h.j + dy];
+  const t = fk.build(house, o[0], o[1], fk.SIDES[0].col) || fk.blds().find((b) => b.side === 0 && b.code === house && b.i === o[0] && b.j === o[1]); t.done = 0; t.hp = 1; const u = fk.units().filter((v) => v.side === 0 && fk.has(v, 'Gather')).sort((a, b) => fk.dist(a, t) - fk.dist(b, t))[0]; ECON.buildAt(u, t); window.ZB = { u, t }; return [!!t, u.code]; })()""")
+        for _ in range(30):
+            await run.step(pg, 1)
+            b = await J("[ZB.u.job, ZB.u.tool]")
+            if b[0] == 'build' and b[1] is not None: break
+        out['building'] = b
+        out['sent'] = await J("""(() => { const u = ZB.u, T = fk.D.tile; for (const [dx, dy] of [[6, 0], [-6, 0], [0, 6], [0, -6]]) { const k = fk.tileAt(u.bx + dx * T, u.by + dy * T); if (fk.walkable(k, u) && !fk.things().some((x) => x !== u && x.k === k)) { WAR.order([u], null, k); ZB.t.done = 1; ZB.t.hp = ZB.t.hpMax; return [u.job, u.tool]; } } return null; })()""")
+        for _ in range(40):
+            await run.step(pg, 0.5)
+            if await J("!ZB.u.path && !moving(ZB.u)"): break
+        await run.step(pg, 2)
+        out['stood'] = await J("(() => { const u = ZB.u; return [u.job, u.tool, !moving(u), stripAt(u, lookPic(u))[0]]; })()")
+        return out, pg.errors[:2]
+
+async def dec20_ring():
+    """The Villager tile tapped with a finger (a real click on the page): while the Villager trains it wears one ring, the running one, and no green edge; once he is out, still no edge."""
+    out = {}
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2); await J(CTL)
+        await J("""(() => { const h = fk.seatOf(0), v = fk.trains(h.code)[0]; for (const u of fk.units().filter((u) => u.side === 0).slice(4)) WAR.die(u, null, 'test'); fk.SIDES[0].store.food = 9999; h.q = []; Z.mt(h); MENU.render(true); window.ZV = v; })()""")
+        TILE = """(() => { MENU.render(true); draw(); const b = [...document.querySelectorAll('[data-v^="train|' + ZV + '|"]')].find((x) => x.offsetParent), cs = getComputedStyle(b), clear = (c) => /rgba\\(.*, 0\\)$|transparent/.test(c); return { sel: b.classList.contains('sel'), rings: b.querySelectorAll(':scope > svg.rg path').length, edge: !clear(cs.borderTopColor) && parseFloat(cs.borderTopWidth) > 0, glow: cs.boxShadow !== 'none', q: fk.seatOf(0).q.length, x: b.getBoundingClientRect().x + b.getBoundingClientRect().width / 2, y: b.getBoundingClientRect().y + b.getBoundingClientRect().height / 2 }; })()"""
+        t0 = await J(TILE); await pg.mouse.click(t0['x'], t0['y']); await pg.wait_for_timeout(300)
+        await run.step(pg, 2); out['running'] = await J(TILE)
+        for _ in range(40):
+            await run.step(pg, 1)
+            if not await J("fk.seatOf(0).q.length"): break
+        await run.step(pg, 1); out['after'] = await J(TILE)
+        return out, pg.errors[:2]
+
 def PAGE_MB():
     """The page's weight: index.html and every script, book, style and manifest it names, in MB (v196, P09; the open list, item 67)."""
     import re as _re
@@ -4249,6 +4314,12 @@ async def check_game():
     rule('the words (v197, P29; the open list items 31 and 106): the end of a match calls the Town Center by its name, not "your keep"; the Start sheet has one tile called Random, the Map\'s, and the Rules\' hazards by lot are Surprise', 'Town Center' in c7['words'][0] and 'keep' not in c7['words'][0] and c7['start'] == [1, 1], f"{c7['words']} {c7['start']}")
     rule('the Train tile keeps a tenth under ten (v197, P29; the open list item 123: "it rounds, so 1.5 damage reads as 2"; SN45 whole): the Swordsman\'s blow of 6.7 a second reads 6.7, and his reach 1.2', any(x[0] == 'UM6' and x[2] and '6.7' in x[2] and '1.2' in x[2] for x in c7['tenth']), f"{c7['tenth']}")
     rule('the v197 cards test met no error', not c7e, '; '.join(c7e))
+    d0, d0e = await dec20_fixes()
+    rule('the tool in hand is the work being done (Dec 20; Albert, from his screen recording of v197: "a woman Villager plays the mallet (build) strip in open grass with no site nearby. Confirm the build strip only plays while actually building"; E3521): a Villager building a House, sent off with a walk order while the House is finished behind her, stands where she was sent with empty hands and no work strip; before, the mallet stayed in her hand for good', d0['building'] == ['build', 2] and d0['stood'][2] and d0['stood'][1] is None and d0['stood'][3] is None, f"{d0}")
+    rule('the Dec 20 tool test met no error', not d0e, '; '.join(d0e))
+    r0, r0e = await dec20_ring()
+    rule('a tile that is training wears the running ring alone (Dec 20; Albert, 07:48, his screenshot of v197: "there are like two green rings or something because one recedes and one doesn\'t"; Claude\'s call, his to overturn, E3522): the Villager tile tapped with a real click is the tapped tile, and while the Villager trains it shows one ring and no green edge or glow under it; once he is out it shows no edge either, so an emptied ring is never followed by a full green edge that reads as the next one starting', r0['running']['sel'] and r0['running']['q'] == 1 and r0['running']['rings'] == 1 and not r0['running']['edge'] and not r0['running']['glow'] and r0['after']['q'] == 0 and not r0['after']['edge'] and not r0['after']['glow'], f"{r0}")
+    rule('the Dec 20 ring test met no error', not r0e, '; '.join(r0e))
     rule('a fallen man keeps his picture (v189, E2988; v191, E2991): the picture a Villager falls as is his standing picture, and a Robber of no side falls as his own unpainted standing picture', u9['lying'] == [True, True], f"{u9['lying']}")
     rule('repainted pictures are kept within their room (v189, E2987; Albert, Dec 16: "Is 4mg too big for a game?"): every pose of every look asked for in all four sides\' colours at the largest size is more than the room holds, the pixels held never pass the room by more than the one picture being made, the count kept is the pixels really held, and the first one made, long dropped, is made again when asked for', u9['room'][4] > u9['room'][0] and u9['room'][1] <= u9['room'][0] + 700000 and u9['room'][2] == u9['room'][3] and u9['room'][5] and u9['room'][6], f"room, most held, held at the end, counted at the end, asked for, first made again, same size: {u9['room']}")
     rule('the v189 test met no error', not u9e, '; '.join(u9e))

@@ -1,4 +1,14 @@
-# Build (the Dec 20 handoff note: mud and the floating words; no game file changed)
-8de1bdc
+# Build (the Dec 20 build, his three small fixes: the walk pinned to one body line, the tool's strip only while the work runs, a tile with a work ring wears no picked edge)
+dc365da
+econ.js
+menu.js
+books/comments.js
+books/art.js
+tools/check.py
+tools/kit/pin.py
+tools/kit/README.md
+RULINGS.md
+LIST.md
 docs/log/Handoff-2026-12-20.md
+tools/kept.json
 tools/build.txt
