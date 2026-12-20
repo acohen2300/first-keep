@@ -1,6 +1,12 @@
-# Build (QC before the v198 release check): two rules brought up to his later rulings (the War boat tile's rounding, P29 item 123; the War boat's frames, P09), the merges recorded in RULINGS and LIST.
-62cfe80
+# Build P24 (the open list, items 105 and 128): sound heard through a phone call (a resume that never answers counts as failed after a beat, so the next touch makes a new player); the bell rung when an alarm is rung or a town boards up, his own heard wherever he looks and a computer's from its Town Center, and he is told when a computer rings or boards up; hunger, famine, spoiled food, starving and a rout get sounds, a rout heard wherever he looks
+41f72f6
+sound.js
+econ.js
+books/sound.js
+books/words.js
+books/comments.js
+books/citations.js
 tools/check.py
+tools/build.txt
 RULINGS.md
 LIST.md
-tools/build.txt

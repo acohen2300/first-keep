@@ -3,14 +3,15 @@
 // E251
 window.SOUND = (() => {
 const { HB, D, SH, KIND, cam } = FK, SY = HB.synth;
-let AC = null, master = null, air = null, NOISE = null, voices = 0, on = true, ambT = 0, stuck = false, back = false, hurt = false;
+let AC = null, master = null, air = null, NOISE = null, voices = 0, on = true, ambT = 0, stuck = false, back = false, hurt = false, askT = null;
 const mix = Object.fromEntries(Object.keys(HB.mix.names).map((c) => [c, [...HB.mix.steps]])); // E252
 const last = {}, chan = (n) => (HB.chan.amb.includes(n) ? 'amb' : HB.chan.alert.includes(n) ? 'alert' : 'fx');
+const ask = () => { askT = askT ?? performance.now(); return AC.resume(); }, unanswered = () => AC.state !== 'running' && askT != null && performance.now() - askT > HB.resume.ms; // E3320
 function wake() { // E253
-  if (AC && (hurt || back || (AC.state !== 'running' && stuck))) { try { AC.close(); } catch (e) {} AC = null; stuck = hurt = false; voices -= voices; for (const k in last) if (k !== 'raid') delete last[k]; } back = false; // E953 E2813 E2975
-  if (AC) { if (AC.state !== 'running') AC.resume().then(() => { stuck = AC.state !== 'running'; }, () => { stuck = true; }); return; }
+  if (AC && (hurt || back || unanswered() || (AC.state !== 'running' && stuck))) { try { AC.close(); } catch (e) {} AC = null; askT = null; stuck = hurt = false; voices -= voices; for (const k in last) if (k !== 'raid') delete last[k]; } back = false; // E953 E2813 E2975 E3321
+  if (AC) { if (AC.state !== 'running') ask().then(() => { stuck = !!AC && AC.state !== 'running'; }, () => { stuck = true; }); return; }
   try { if (navigator.audioSession) navigator.audioSession.type = HB.session; } catch (e) {} // E254
-  try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } if (AC.state !== 'running') AC.resume().catch(() => {}); AC.onstatechange = () => { hurt = hurt || (AC && AC.state === 'interrupted'); }; // E723
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } if (AC.state !== 'running') ask().catch(() => {}); AC.onstatechange = () => { hurt = hurt || (AC && AC.state === 'interrupted'); if (AC && AC.state === 'running') askT = null; }; // E723 E3320
   const lim = AC.createDynamicsCompressor(); for (const [k, v] of Object.entries(HB.limiter)) lim[k].value = v; lim.connect(AC.destination); // E255
   air = AC.createBiquadFilter(); air.type = 'lowpass'; air.frequency.value = HB.muffle.open; air.connect(lim);
   master = AC.createGain(); master.gain.value = SY.master; master.connect(air);
@@ -43,6 +44,7 @@ function play(name, where, delay = 0) {
 const gun = (x) => (x && SH[x.code] && HB.missile[FK.shotOf(x.code, x.side) /* E3024 */]) || null, soundFor = (name, t, u) => (name === 'work' ? t && t.kind !== 'bld' && SH[KIND[t.kind].code].sound : name === 'pick' ? t && SH[t.code].voice : name === 'loose' ? gun(t) && gun(t)[0] : name === 'hitRanged' && gun(u) ? gun(u)[1] : HB.on[name]); // E2930
 FK.on('event', (name, t, u) => {
   if (name === 'raid') { if (Math.abs(FK.K.t - (last.raid ?? -Infinity)) < HB.alarm[0]) return; last.raid = FK.K.t; t = u = null; } // E2744
+  if (HB.everywhere.includes(name)) t = u = null; // E3322
   const s = soundFor(name, t, u);
   if (s) play(s, t || u);
   const ms = HB.haptic[name]; if (ms && navigator.vibrate && on) try { navigator.vibrate(ms); } catch (e) {}

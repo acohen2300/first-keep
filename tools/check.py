@@ -3494,6 +3494,27 @@ async def v198_techbook():
   const cr = (c) => ['rng', 'atk', 'fire'].map((k) => FK.stat(c, 0, k)), c0 = ['UM18', 'UM20'].map(cr); for (const k of ['composite', 'firearrows', 'bodkin', 'xbowdrill']) learn(k); out.civ = [c0, ['UM18', 'UM20'].map(cr)];
   out.dies = [T[TK.dies].value.age, D.bldAge[T[TK.dies].value.at]]; return out; })()"""), pg.errors[:2]
 
+async def v199_sound():
+    """P24 (the open list, items 105 and 128; N662: warnings belong in sound and on the map; N349, N677: after a call the sound did not come back, then came back at random; E3320 to E3325). On the kept seed. The player: a touch makes it, then it is made to sleep with a resume that never answers, as a phone's can after a call; a touch at once, then one after the book's beat. The sounds: the player is made to say it runs and its clock to move on, and the tones and noises it makes are counted for each act. His alarm rung, then his Prep; his people hungry, a famine, food spoiled, his side starving; a rout of his men with the camera far away from them, beside a blow there that should be too far to hear. Then a Spearman of his is stood by green's Town Center and the camera put on it: green rings its alarm, then boards up; what he is told and whether the bell is heard; then white's alarm with the camera far from it. Last, his buildings are taken down and his food emptied: whether his side starving raises its warning."""
+    async with run.game(SEED) as pg:
+        J = pg.evaluate; await run.step(pg, 1)
+        o = {'resume': await J("""(async () => { const tap = () => dispatchEvent(new Event('pointerdown')); tap(); const a = SOUND.ctx(); if (!a) return null; Object.defineProperty(a, 'state', { configurable: true, get: () => 'suspended' }); a.resume = () => new Promise(() => {}); tap(); const kept = SOUND.ctx() === a;
+  await new Promise((r) => setTimeout(r, (fk.HB.resume || { ms: 1500 }).ms + 300)); tap(); const b = SOUND.ctx(); return [kept, !!b && b !== a]; })()""")}
+        o['mine'] = await J("""(() => { const c = SOUND.ctx(); if (!c) return null; let n = 0, ct = 0; Object.defineProperty(c, 'state', { configurable: true, get: () => 'running' }); Object.defineProperty(c, 'currentTime', { configurable: true, get: () => ct });
+  for (const k of ['createOscillator', 'createBufferSource']) { const f = c[k].bind(c); c[k] = (...a) => { n++; return f(...a); }; }
+  window.ZHD = (fn) => { ct += 100; const n0 = n; fn(); return n - n0; }; window.ZEV = []; FK.on('event', (e, t, a) => { if (e === 'rung' || e === 'starve') ZEV.push([e, t ? t.side : null, a ?? null]); }); MENU.S.tab = null;
+  const out = { alarm: ZHD(() => ECON.alarm('shelter')) }; ECON.allClear(); out.prep = ZHD(() => ECON.prep()); ECON.allClear();
+  for (const e of ['hungry', 'famine', 'spoiled', 'starve']) out[e] = ZHD(() => FK.fire('event', e, null)); out.sounds = ['rung', 'hungry', 'famine', 'spoiled', 'starve', 'rout'].map((e) => SOUND.soundFor(e));
+  const u = fk.units().find((v) => v.side === 0), cx = fk.cam.x, cy = fk.cam.y; fk.cam.x = u.vx + 1e6; fk.cam.y = u.vy + 1e6; out.rout = ZHD(() => FK.fire('event', 'rout', u, 'x')); out.blow = ZHD(() => FK.fire('event', 'hit', u)); fk.cam.x = cx; fk.cam.y = cy; out.evs = ZEV.slice(); return out; })()""")
+        o['set'] = await J("""(() => { const h = fk.seatOf(2); window.ZH = h; window.ZU = fk.spawn('UM1', 0, fk.freeBy(fk.tileAt(h.bx, h.by), null), fk.rng); fk.cam.x = h.vx; fk.cam.y = h.vy; return [fk.dist(ZU, h) / D.tile, MENU.colName(2)]; })()""")
+        await run.step(pg, 1)
+        o['them'] = await J("""(() => { const h = ZH, W = fromBook('words').bells, name = MENU.colName(2), told = (w) => MENU.mail.filter((m) => m.text === w.replace('{side}', name)).length; ZEV.length = 0; fk.cam.x = h.vx; fk.cam.y = h.vy;
+  const out = { sight: FK.inSight(h, 0), alarm: ZHD(() => ECON.alarm('shelter', 2, { bx: h.bx, by: h.by })) }; out.toldRang = W ? told(W.rang) : null; ECON.allClear(2); out.prep = ZHD(() => ECON.prep(2)); out.toldBoard = W ? told(W.board) : null; ECON.allClear(2);
+  const h3 = fk.seatOf(3); fk.cam.x = h3.vx + 1e6; fk.cam.y = h3.vy + 1e6; out.far = ZHD(() => ECON.alarm('shelter', 3, { bx: h3.bx, by: h3.by })); ECON.allClear(3); out.evs = ZEV.slice(); return out; })()""")
+        await J("(() => { for (const t of fk.rest().filter((t) => t.side === 0 && t.kind === 'bld')) fk.unbuild(t); fk.SIDES[0].store.food = 0; ZEV.length = 0; MENU.S.tab = null; })()")
+        await run.step(pg, 3); o['starving'] = await J("[!!fk.SIDES[0].starve, ZEV.filter(([e]) => e === 'starve')]")
+        return o, pg.errors[:2]
+
 
 async def check_game():
     a, gathered, people, errs = await play()
@@ -4333,6 +4354,13 @@ async def check_game():
     rule('the Han crossbowman and the Mongol horse archer take the archers\' shared steps (Dec 19, the research book checks: Composite bow, Fire arrows and Bodkin points skipped both, Crossbow drill the Han crossbowman): learned, each one\'s reach, blow and fire are higher', all(b > a for x, y in zip(tv[0], tv[1]) for a, b in zip(x, y)), str(tv))
     rule('Engraved dies is learned in the Mint\'s own age (Dec 19, the research book checks: it waited for the Medieval age while the Mint opens in the Classical; its date, 500 BC, is Classical)', tb.get('dies', [0, 1])[0] == tb.get('dies', [0, 1])[1], str(tb.get('dies')))
     rule('the v198 research book test met no error', not tbe, '; '.join(tbe))
+    s99, s99e = await v199_sound(); s99 = s99 or {}; sr, sm, st = s99.get('resume') or [None, None], s99.get('mine') or {}, s99.get('them') or {}
+    rule('sound comes back after a call, at the second touch (P24; Albert, Nov 13, N349, Dec 15, N677: "It randomly comes back later"; E3320): a sound player asleep with a resume that never answers is kept at a touch at once, and the first touch after the book\'s beat makes a new one', sr == [True, True], str(sr))
+    rule('the bell has a sound (P24; the P14 helper\'s open point): his alarm rung and his Prep each ring it, heard wherever he looks, and the event names no place', (sm.get('alarm') or 0) > 0 and (sm.get('prep') or 0) > 0 and sm.get('evs', [])[:2] == [['rung', None, 0], ['rung', None, 0]], str({k: sm.get(k) for k in ('alarm', 'prep', 'evs')}))
+    rule('hunger, famine, spoiled food and starving have a sound, the food store failing (P24; the open list item 105), and his side starting to starve raises it', all((sm.get(k) or 0) > 0 for k in ('hungry', 'famine', 'spoiled', 'starve')) and (sm.get('sounds') or [None])[1:5] == ['want'] * 4 and s99.get('starving') == [True, [['starve', None, None]]], str({**{k: sm.get(k) for k in ('hungry', 'famine', 'spoiled', 'starve', 'sounds')}, 'starving': s99.get('starving')}))
+    rule('a rout of his men has a sound and is heard wherever he looks (P24; item 105; N662): with the camera far from them the rout is heard and a blow there is not', (sm.get('rout') or 0) > 0 and sm.get('blow') == 0 and (sm.get('sounds') or [None] * 6)[5] == 'retreat', str({k: sm.get(k) for k in ('rout', 'blow', 'sounds')}))
+    rule('he is told when a computer rings its alarm or boards up, and hears its bell from its Town Center (P24; the P14 helper\'s open point; E3323): with a man of his beside green\'s Town Center and the camera on it, each is told once in the mail and the bell is heard, the event naming its Town Center; white\'s bell is not heard with the camera far away', st.get('sight') is True and (st.get('alarm') or 0) > 0 and (st.get('prep') or 0) > 0 and st.get('toldRang') == 1 and st.get('toldBoard') == 1 and st.get('far') == 0 and (st.get('evs') or [None])[:2] == [['rung', 2, 2], ['rung', 2, 2]], str(st))
+    rule('the v199 sound test met no error', not s99e, '; '.join(s99e))
     rule('no test met an error it was not looking for (a failing step is guarded now, so an error no longer stops a test by itself)', not run.LEFT, f'{len(run.LEFT)}: ' + ' | '.join(run.LEFT[:3]) if run.LEFT else '')
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     d = await deep() if '--deep' in sys.argv else None
