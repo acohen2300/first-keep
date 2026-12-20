@@ -1,6 +1,5 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
+# Build (his answers, Dec 19 20:55, N791): recorded in RULINGS.
+62fb806
 RULINGS.md
-LIST.md
 books/citations.js
 tools/build.txt
