@@ -1,6 +1,9 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
-RULINGS.md
-LIST.md
+# Build (his answer 2, Dec 19 20:55, N781): the reach of two or more picked archers or war boats (P56, E2805) redrawn as a range in his side's colour, a soft band inside its edge and archers' marks across it, grounded in the 1541 Act's marks (N782).
+62fb806
+menu.js
+books/sprites.js
+books/comments.js
 books/citations.js
+tools/check.py
 tools/build.txt
+RULINGS.md
