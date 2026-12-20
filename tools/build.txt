@@ -1,6 +1,11 @@
-# Build (his ruling, Dec 19 20:47, N770): every unit on its own line, climbing it by research, never by an age-up; recorded for P16.
-f360a9c
+# Build P23 (the open list, items 13 and 36): shots drawn big enough to read on a phone, fire on burning volleys and trebuchet shots, a gun's flash and smoke at Gun towers, Bombards, hand guns and ship guns; drawing only.
+62fb806
+combat.js
+books/measure.js
+books/colours.js
+books/citations.js
+books/comments.js
+tools/check.py
+tools/build.txt
 RULINGS.md
 LIST.md
-books/citations.js
-tools/build.txt
