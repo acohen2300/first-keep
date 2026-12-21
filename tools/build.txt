@@ -1,13 +1,5 @@
-# Build (the handoff note: v203, the profile on its code, the morale probe, his side played through by taps; the night's probes kept in tools/probes)
-71c84f2
+# Build (the record: what v203 changes for a walled town, measured against v202)
+e5c3899
+RULINGS.md
 docs/log/Handoff-2026-12-20.md
 tools/build.txt
-tools/probes/morale.py
-tools/probes/packsize.py
-tools/probes/packtime.py
-tools/probes/playthrough.py
-tools/probes/prof4.py
-tools/probes/prof5.py
-tools/probes/ramp.py
-tools/probes/slowsearch.py
-tools/probes/wavewall.py
