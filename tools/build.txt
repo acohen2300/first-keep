@@ -1,6 +1,8 @@
-# Build (the squeeze limited to his own men walking or marching on his orders: with every side squeezing, a computer missed the ramp rule)
-a1aa3ac
-index.html
-books/measure.js
+# Build (P27, the stalls: the builders' sweep and the wall crew count in one pass over the units; his v199 log's wall-building stalls)
+76e7273
+econ.js
+books/comments.js
+tools/check.py
 RULINGS.md
+LIST.md
 tools/build.txt
