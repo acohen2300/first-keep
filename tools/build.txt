@@ -1,10 +1,6 @@
-# Build (P31e part 3, item 161 for the computers: a wave at a walled target boards its siege towers and docks them at the piece; its men on a foe's wall are sent on to the target by the stair that gets them there soonest; only thrown stones and cannonballs break stone; E3561, D716)
-3fb9245
-ai.js
-combat.js
-books/comments.js
-tools/check.py
+# Build (the v204 record: published about 13:35 Dec 21, 752 rules and none failing, the match it plays kept)
+11917c9
+tools/kept.json
 tools/build.txt
 RULINGS.md
 LIST.md
-books/measure.js
