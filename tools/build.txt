@@ -1,4 +1,4 @@
-# Build (the handoff note: the main line's whole check with the play-through rule, 745 rules; the morning's summary sent)
-1ecb3cc
+# Build (the handoff note: one long match's fingerprint differed between two checks of the same game code; to look at)
+d667097
 docs/log/Handoff-2026-12-20.md
 tools/build.txt
