@@ -1,8 +1,9 @@
-# Build (P31h part 1, P06's citadel: a ring of the Natives' stone wall round the Throne, a wall tower at each corner and a gateway three tiles wide in the middle of each side; E3566, D720)
-a28f303
-books/measure.js
+# Build (P31h part 2, item 192: the campaign on the War card: against the rival he last fought, his men lost and their price, theirs killed and their price, and the odds of his army against theirs; E3567)
+bb0c486
+books/words.js
 books/comments.js
-index.html
+combat.js
+menu.js
 tools/check.py
 tools/build.txt
 RULINGS.md
