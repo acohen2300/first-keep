@@ -1,7 +1,8 @@
-# Build (the Dec 21 record: his go, N809)
-80bc3f5
-books/citations.js
-RULINGS.md
-LIST.md
-docs/log/Talk-2026-12-21.md
+# Build (P31a, P20 item 190: the clock for real spans, law QDC; E3551, D708)
+16d9a9a
+index.html
+books/measure.js
+books/laws.js
+books/comments.js
+tools/check.py
 tools/build.txt
