@@ -1,7 +1,6 @@
-# Build (the squeeze-past entry keyed apart from the food warning's cover, which it had taken the place of; a rule that no book gives one key to two entries)
-010eef5
-index.html
-books/measure.js
-tools/check.py
+# Build (the v201 record: published about 23:08, 730 rules and none failing, the match it plays kept)
+672982f
+tools/kept.json
 RULINGS.md
+LIST.md
 tools/build.txt
