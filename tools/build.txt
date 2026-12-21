@@ -1,16 +1,11 @@
-# Build (P31c, items 153, 155, 157: men on the wall walk, posted by a tap, up and down at a gate or a wall tower; the wall tower; E3554, E3555, D711, D712, N811 to N813)
-f500722
+# Build (P31d, items 154 and 164: reach from height by real proportions, wind on arrows; shooting buildings shoot only with men inside; E3556, E3557, law QDD)
+9597bdc
 index.html
 combat.js
 menu.js
 books/measure.js
 books/shells.js
-books/art.js
-books/sprites.js
-books/screen.js
-books/words.js
-books/tech.js
-books/citations.js
+books/laws.js
 books/comments.js
 tools/check.py
 tools/build.txt
