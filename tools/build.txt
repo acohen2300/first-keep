@@ -1,6 +1,8 @@
-# Build (the v202 record: published about 00:57 Dec 21, 738 rules and none failing, the match it plays kept)
-39e61f4
-tools/kept.json
+# Build (P27, the stalls: the land's regions learn that a wall has closed, a foe's gate is wall to him, no corner-to-corner flood)
+54fd3d3
+index.html
+books/comments.js
+tools/check.py
 RULINGS.md
 LIST.md
 tools/build.txt
