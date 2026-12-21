@@ -1,8 +1,6 @@
-# Build (the record of the Dec 21 talk: his answers to the six questions and what grew from them; phases P31 to P36, items 152 to 192, N796 to N814; nothing in the game changes)
-349f1de
+# Build (the Dec 21 record: the order of work set hardest first by his rule; how bleeding is seen and picked, Claude's calls; N803)
+b84e214
 books/citations.js
-RULINGS.md
 LIST.md
 docs/log/Talk-2026-12-21.md
-docs/log/Handoff-2026-12-20.md
 tools/build.txt
