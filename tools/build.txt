@@ -1,6 +1,4 @@
-# Build (the v201 record: published about 23:08, 730 rules and none failing, the match it plays kept)
-672982f
-tools/kept.json
-RULINGS.md
-LIST.md
+# Build (the handoff brought up to date at about 23:10)
+6253b2f
+docs/log/Handoff-2026-12-20.md
 tools/build.txt
