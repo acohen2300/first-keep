@@ -1,5 +1,7 @@
-# Build (the record of his 17:42 marks: his screenshots were taken at 14:53 in his 73-minute v197 match, not of v199)
-6dffb41
+# Build (P27 item 119: the rim light at night asks for a building's picture only within the drawing's own margin, now a book entry; P19's plank mats dropped on his word)
+4750e9d
+index.html
+books/measure.js
 books/comments.js
 tools/check.py
 RULINGS.md

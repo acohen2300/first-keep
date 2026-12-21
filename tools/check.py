@@ -20,7 +20,7 @@ DEEP = [  # (seed, labels tapped on the new-game screen, game minutes)
 ]
 NO_UNIT = 0
 # Ceilings that may only go down (Albert, Nov 23: the rules become gates, so drift fails the check on its own)
-TYPED = {'index.html': 4572, 'menu.js': 24, 'econ.js': 9, 'combat.js': 9, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
+TYPED = {'index.html': 4571, 'menu.js': 24, 'econ.js': 9, 'combat.js': 9, 'ai.js': 3, 'sound.js': 16}  # numbers other than 0 and 1 typed in the code (rule 1; most of index.html's are the art)
 KINDS = {'science': 'Sourced', 'paper': 'Sourced', 'history': 'Sourced', 'source': 'Sourced', 'web': 'Sourced', 'note': 'Derived', 'design': 'Chosen', 'chosen': 'Chosen', 'art': 'Chosen', 'game': 'Chosen'}   # a source's kind, and what a number it backs is
 SPARE_COMMENTS, LOOSE_CITATIONS = 0, 0   # comments the code never uses; sources (not his rulings) no entry names
 BUILD = ROOT / 'tools' / 'build.txt'       # the build's own list: the commit it starts from, then every file it may change (rule 11)
@@ -2776,6 +2776,12 @@ async def dec20_trail():
         await run.step(pg, 2)
         return await J("""((apart) => { const T = D.tile, L = WAR.trail().filter((g) => g.t >= TRT), len = L.map((g) => Math.hypot(g.b.x - g.a.x, g.b.y - g.a.y) / T), v = Math.max(...TRA.map((u) => FK.pace(u))) * D.trail.every * D.upm / T; return { apart, n: L.length, longest: Math.round(Math.max(0, ...len) * 10) / 10, walk: Math.round(v * 100) / 100, step: D.trail.step, walking: TRA.filter((u) => u.path).length }; })""" + f"({apart})"), pg.errors[:2]
 
+async def dec20_rims():
+    """P27 item 119 (the open list of Dec 19: "Firelight at night asks for pictures beyond the screen"; E3539, D705). On the kept seed, paused, at zoom one: the camera put so his Town Center lies three quarters of a screen past the right edge, past the margin the drawing draws within; the rim light called for one light in the screen's middle at full night. Counted: the building pictures it asked for, the buildings it should look at (within the margin) and those past the margin but within a screen of the edge."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        return await J("""(() => { fk.pause(true); const h = fk.seatOf(0); cam.z = 1; cam.x = h.vx - (cw * 1.25) / cam.z; cam.y = h.vy; const B0 = bldSprite; let n = 0; bldSprite = function (...a) { n++; return B0.apply(this, a); }; try { rims([[cw / 2, ch / 2, 'hearth']], cam.z, 1); } finally { bldSprite = B0; } const m = (D.past ?? 70) * cam.z, L = blds().filter((t) => !(t.done < 1 || has(t, 'Trap') || fire('hide', t))).map((t) => toScreen(t.vx, t.vy)), within = L.filter(([x, y]) => x >= -m && y >= -m && x <= cw + m && y <= ch + m).length, past = L.filter(([x, y]) => !(x >= -m && y >= -m && x <= cw + m && y <= ch + m) && x >= -cw && y >= -ch && x <= cw + cw && y <= ch + ch).length, [tx] = toScreen(h.vx, h.vy); return { asked: n, within, past, tcAt: Math.round(tx / cw * 100) / 100 }; })()"""), pg.errors[:2]
+
 async def v161_rivers():
     """v161 (Albert, Dec 8: "wider rivers"; "Rivers freeze sure by size bigger no smaller yes", from the banks inward; D479, D350 flow). On the kept seed's map: how wide the rivers are; the bed across them (deepest, and how many tiles can be waded at the edges); the current. Then frost: after two freezing degree-days, the mean depth of river tiles that hold ice against those that do not; after a frost without end, every river tile by its current (a fast tile may still be walked where it is a ford, shallow enough to wade), and each river's centre line by the river's width. A lake's tile, to show lakes are untouched."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -4465,6 +4471,9 @@ async def check_game():
     tr, tre = await dec20_trail()
     rule('the walking line is laid only while the same men walk (Dec 20; Albert, 17:42, his screenshots of his 73-minute v197 match: "What\'s up with these weird marks - they appeared but don\'t match anyone walking"; E3538): eight of his sent as one order from two places eighteen tiles apart and the far four falling on the way, the line laid after has stretches and none is longer than its step and a look\'s walk with half a tile for the men shuffling, so no stretch crosses the ground to where the middle jumped', tr['n'] > 0 and tr['longest'] <= tr['step'] + tr['walk'] + 0.5, f'{tr}')
     rule('the Dec 20 trail test met no error', not tre, '; '.join(tre))
+    rm, rme = await dec20_rims()
+    rule('the rim light at night asks for no building picture past the margin the drawing draws within (Dec 20, P27 item 119, the open list of Dec 19: "Firelight at night asks for pictures beyond the screen"; E3539, D705): his Town Center three quarters of a screen past the right edge, one light in the middle, the pictures asked for are no more than the buildings within the margin, with buildings past it to tempt it', rm['past'] > 0 and rm['asked'] <= rm['within'], f'{rm}')
+    rule('the Dec 20 rim test met no error', not rme, '; '.join(rme))
     rule('a fallen man keeps his picture (v189, E2988; v191, E2991): the picture a Villager falls as is his standing picture, and a Robber of no side falls as his own unpainted standing picture', u9['lying'] == [True, True], f"{u9['lying']}")
     rule('repainted pictures are kept within their room (v189, E2987; Albert, Dec 16: "Is 4mg too big for a game?"): every pose of every look asked for in all four sides\' colours at the largest size is more than the room holds, the pixels held never pass the room by more than the one picture being made, the count kept is the pixels really held, and the first one made, long dropped, is made again when asked for', u9['room'][4] > u9['room'][0] and u9['room'][1] <= u9['room'][0] + 700000 and u9['room'][2] == u9['room'][3] and u9['room'][5] and u9['room'][6], f"room, most held, held at the end, counted at the end, asked for, first made again, same size: {u9['room']}")
     rule('the v189 test met no error', not u9e, '; '.join(u9e))
