@@ -1,12 +1,13 @@
-# Build (P31g, items 162 and 163, with 160's Pioneers: the trebuchet carted in pieces and built on site, the Bombard set up on its block until Gun carriages let it roll; set-up hours on the clock, Pioneers beside an engine hasten it, and a set-up engine is taken apart before it moves; E3564, D718, N816, N817)
-63395da
+# Build (P31g part 2, item 160: Pioneers dig and fire mines: a Mine button, then a tap on a foe's building; at its foot they dig the clock's two weeks of one man's work between them, and the mine fired brings it down; E3565, D719, N818, N819; the tap on a siege tower boards it as a ferry's does)
+49a65ed
 books/citations.js
 books/measure.js
-books/tech.js
 books/words.js
 books/comments.js
+books/screen.js
+books/sprites.js
 combat.js
-index.html
+econ.js
 menu.js
 tools/check.py
 tools/build.txt
