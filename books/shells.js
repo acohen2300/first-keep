@@ -33,6 +33,7 @@ BOOK("shells", {
  "BP4": {"name": "Baths", "layer": 110, "size": "D9", "style": "Closed", "look": "baths", "material": "timber", "ticks": ["Care", "Health"], "cite": ["N144"]},
  "BP5": {"name": "Theatre", "layer": 110, "size": "D10", "style": "Closed", "look": "theatre", "material": "timber", "ticks": ["Care", "Health"], "cite": ["N144"]},
  "BP6": {"name": "Hospital", "layer": 110, "size": "D9", "style": "Closed", "look": "hospital", "material": "timber", "ticks": ["Spawn", "Heal", "Care", "Health", "Research"], "cite": ["N144", "N194"]},
+ "BP11": {"name": "Well", "layer": 110, "size": "D170", "style": "Closed", "look": "well", "material": "stone", "ticks": ["Health", "Well"], "cite": ["N802", "N822"]},
  "BP7": {"name": "Aqueduct", "layer": 110, "size": "D9", "style": "Closed", "look": "aqueduct", "material": "stone", "ticks": ["Health", "Research"], "cite": ["N144"]},
  "BP8": {"name": "Courthouse", "layer": 110, "size": "D9", "style": "Closed", "look": "courthouse", "shot": "arrow", "material": "timber", "ticks": ["Spawn", "Shoot", "Health", "Research"], "cite": ["N144", "N194"]},
  "BP9": {"name": "Hall", "layer": 110, "size": "D9", "style": "Closed", "look": "hall", "material": "timber", "ticks": ["Health", "Research"], "cite": ["N144"]},

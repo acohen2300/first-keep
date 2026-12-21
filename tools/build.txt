@@ -1,4 +1,17 @@
-# Build (the check: the controls test primes an enemy standing outside the citadel, since one by the Throne in it is behind the Throne's picture and the tap takes the Throne)
-cd279ac
+# Build (P33 part 1, item 181: the Well, the first building: each side starts with one by its Town Center; homes need water within reach and villagers without it go thirsty, work at half pace and die by three days on the clock; a computer whose Town Center is dry builds a Well; E3569 to E3572, D722, D723, N821, N822)
+bc75fc6
+books/citations.js
+books/measure.js
+books/shells.js
+books/screen.js
+books/words.js
+books/comments.js
+index.html
+econ.js
+combat.js
+ai.js
+menu.js
 tools/check.py
 tools/build.txt
+RULINGS.md
+LIST.md
