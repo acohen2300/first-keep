@@ -1,6 +1,6 @@
-# Build (the Dec 21 record: the order of work set hardest first by his rule; how bleeding is seen and picked, Claude's calls; N803)
-b84e214
+# Build (the Dec 21 record: wounds revised, no bleeding, pale, healing by a Medic in the field or garrisoned in a tent or hospital; N804)
+593bfbc
 books/citations.js
-LIST.md
+RULINGS.md
 docs/log/Talk-2026-12-21.md
 tools/build.txt
