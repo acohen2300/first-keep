@@ -1,4 +1,8 @@
-# Build (the handoff note: one long match's fingerprint differed between two checks of the same game code; to look at)
-d667097
+# Build (the record of the Dec 21 talk: his answers to the six questions and what grew from them; phases P31 to P36, items 152 to 192, N796 to N814; nothing in the game changes)
+349f1de
+books/citations.js
+RULINGS.md
+LIST.md
+docs/log/Talk-2026-12-21.md
 docs/log/Handoff-2026-12-20.md
 tools/build.txt
