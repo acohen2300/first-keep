@@ -1,11 +1,6 @@
-# Build (shots drawn big enough to read and no bigger: a share of a man's height, the heads a third of a long shot; fire's glow as before; his 19:38 'Yes let's try it')
-26d191a
-combat.js
-books/measure.js
-books/citations.js
-books/comments.js
-books/sprites.js
-tools/check.py
+# Build (the v200 record: published about 21:07 from its release line, 725 rules and none failing, the match it plays kept)
+58f0f75
+tools/kept.json
 RULINGS.md
 LIST.md
 tools/build.txt
