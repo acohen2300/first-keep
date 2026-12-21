@@ -1,4 +1,7 @@
-# Build (the Dec 21 record: what he needs to give for the build to start, and Claude's picks for how it runs)
-170bc32
+# Build (the Dec 21 record: his answers to the open calls, N808)
+4152069
+books/citations.js
+RULINGS.md
+LIST.md
 docs/log/Talk-2026-12-21.md
 tools/build.txt
