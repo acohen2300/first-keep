@@ -1,14 +1,8 @@
-# Build (P31g part 2, item 160: Pioneers dig and fire mines: a Mine button, then a tap on a foe's building; at its foot they dig the clock's two weeks of one man's work between them, and the mine fired brings it down; E3565, D719, N818, N819; the tap on a siege tower boards it as a ferry's does)
-49a65ed
-books/citations.js
+# Build (P31h part 1, P06's citadel: a ring of the Natives' stone wall round the Throne, a wall tower at each corner and a gateway three tiles wide in the middle of each side; E3566, D720)
+a28f303
 books/measure.js
-books/words.js
 books/comments.js
-books/screen.js
-books/sprites.js
-combat.js
-econ.js
-menu.js
+index.html
 tools/check.py
 tools/build.txt
 RULINGS.md
