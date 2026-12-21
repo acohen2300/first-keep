@@ -1,11 +1,5 @@
-# Build (his shots ruling, from v200's release line: shots a share of a man's height, heads a third of a long shot, fire's glow as before)
-0f3a59a
-combat.js
-books/measure.js
-books/citations.js
-books/comments.js
-books/sprites.js
-tools/check.py
+# Build (the v200 record on the main line: published about 21:07 from its release line, 725 rules and none failing)
+5d4ea90
 RULINGS.md
 LIST.md
 tools/build.txt
