@@ -1,10 +1,15 @@
-# Build (P31b, items 152 and 156: walls and gates 8 m in the math and drawn at a third, gates three tiles wide; E3552, E3553, D709, D710, N810)
-c1eaa3d
+# Build (P31c, items 153, 155, 157: men on the wall walk, posted by a tap, up and down at a gate or a wall tower; the wall tower; E3554, E3555, D711, D712, N811 to N813)
+f500722
 index.html
-econ.js
-ai.js
+combat.js
+menu.js
 books/measure.js
+books/shells.js
 books/art.js
+books/sprites.js
+books/screen.js
+books/words.js
+books/tech.js
 books/citations.js
 books/comments.js
 tools/check.py

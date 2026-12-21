@@ -1072,7 +1072,7 @@ function build(code, i, j, col = C.blue) {
   const [bx, by] = toBoard((i + n / 2) * D.tile, (j + n / 2) * D.tile), [vx, vy] = span ? toView(...toBoard(i * D.tile, j * D.tile), 0) : toView(bx, by, H[j * N + i]), t = { kind: 'bld', code, i, j, n, bx, by, vx, vy, col, side: SIDES.findIndex((q) => q.col === col), size: 1, done: 1 };
   if (has(t, 'Gate')) GATES.set(j * N + i, t.side); if (span) SPAN.set(j * N + i, t); /* E2846 */ { const at = things.findIndex((x) => x.vy > t.vy); things.splice(at < 0 ? things.length : at, 0, t); } TV++; BV++; return t; // E710
 }
-function unbuild(t) { WALKV++; GATES.delete(t.j * N + t.i); if (SPAN.get(t.j * N + t.i) === t) { SPAN.delete(t.j * N + t.i); for (const u of [...units]) if (u.k === t.j * N + t.i && !u.inside && !walkable(u.k, u)) { Object.assign(u, { under: true, sank: t.why === 'collapse' ? 'collapse' : 'span' }); fire('drown', u); } } /* E2846 E3400 */ for (let y = t.j; y < t.j + t.n; y++) for (let x = t.i; x < t.i + t.n; x++) OCC[y * N + x] = 0; unlist(things, t); TV++; BV++; fire('gone', t); }
+function unbuild(t) { for (const u of units) if (u.atop === t.j * N + t.i) { u.atop = null; u.path = null; const k = freeBy(t.j * N + t.i, u); if (k != null) [u.bx, u.by] = tileMid(k); place(u); harm(u, u.hpMax * D.atop.fall); } /* E3554 */ WALKV++; GATES.delete(t.j * N + t.i); if (SPAN.get(t.j * N + t.i) === t) { SPAN.delete(t.j * N + t.i); for (const u of [...units]) if (u.k === t.j * N + t.i && !u.inside && !walkable(u.k, u)) { Object.assign(u, { under: true, sank: t.why === 'collapse' ? 'collapse' : 'span' }); fire('drown', u); } } /* E2846 E3400 */ for (let y = t.j; y < t.j + t.n; y++) for (let x = t.i; x < t.i + t.n; x++) OCC[y * N + x] = 0; unlist(things, t); TV++; BV++; fire('gone', t); }
 function makeBuildings() { // E81
   for (let c = 0; c < 4; c++) { const seat = ticked('Seat')[0], [sx, sy] = fromBoard(...corner(c, ...D.tc)), n = B[seat][1]; build(seat, Math.round(sx / D.tile - n / 2), Math.round(sy / D.tile - n / 2), SIDES[c].col); }
 }
@@ -1195,7 +1195,8 @@ function spawn(code, side, k, roll) { // E92
   jobDoor(u); place(u); units.push(u); file(UG, D.grid.unit, u); fire('spawn', u); return u;
 }
 const harm = (t, n, by = null) => { t.hp -= n; t.hitBy = by; t.hitT = K.t; return t.hp; }; // E1042
-const place = (u) => { u.k = tileAt(u.bx, u.by); [u.vx, u.vy] = toView(u.bx, u.by, Math.max(0, H[u.k])); };
+const ATOP = { v: null, m: new Map() }, atopAt = (k) => { if (ATOP.v !== WALKV) { ATOP.v = WALKV; ATOP.m.clear(); for (const b of things) if (b.kind === 'bld' && (has(b, 'Line') || has(b, 'Gate'))) ATOP.m.set(b.j * N + b.i, b); } return ATOP.m.get(k); }, atopH = (k) => { const b = atopAt(k), o = b && lookOf(b); return o && o.row != null ? (o.at[1] - o.row) / PX.q : 0; }; // E3554
+const place = (u) => { u.k = tileAt(u.bx, u.by); if (u.atop != null && atopAt(u.k)) u.atop = u.k; [u.vx, u.vy] = toView(u.bx, u.by, Math.max(0, H[u.k])); const b = u.atop != null && atopAt(u.atop); u.gy = b ? b.vy : u.vy; if (b) u.vy -= atopH(u.atop); }; // E3554
 function freeBy(k0, who, dry, taken) { const i0 = k0 % N, j0 = (k0 - i0) / N, [x0, y0] = tileMid(k0); for (let r = 1; r <= RINGS; r++) { let best = null, bd = Infinity; for (let d = -r; d <= r; d++) for (const [i, j] of [[i0 + d, j0 - r], [i0 + d, j0 + r], [i0 - r, j0 + d], [i0 + r, j0 + d]]) { if (i < 0 || j < 0 || i >= N || j >= N) continue; const k = j * N + i; if (!walkable(k, who) || (dry && !(H[k] > 0)) || (taken && taken.has(k))) continue; /* E2917 E2954 */ const [x, y] = tileMid(k), q = Math.hypot(x - x0, y - y0); if (q < bd) { bd = q; best = k; } } if (best != null) return best; } return null; } // E2875
 function walkTo(u, goal, near, most) { const p = findPath(u.k, goal, near, most, u); if (!p) return false; u.path = p; u.at = p[0] === u.k ? Math.min(1, p.length - 1) : 0; return true; } // E93
 function go(u, k) { return walkTo(u, (q) => q === k, k); } // E94
@@ -1237,12 +1238,13 @@ function stride(u, [tx, ty], dt, near = 0) { // E100
   place(u); return d <= Math.max(v, near);
 }
 const SQZ = D.squeezePast, squeeze = (u, w) => { const [x, y] = w.length ? w : tileMid(w), d = Math.hypot(x - u.bx, y - u.by); if (u.pinAt !== u.at || !(d >= u.pinD - SQZ.gain * D.tile)) { u.pinAt = u.at; u.pinD = d; u.pinT = K.t; return; } if (K.t - u.pinT >= SQZ.stall && u.blk && K.t - u.blkT <= SQZ.stall && !(u.ghostT > K.t) && SQZ.jobs.includes(u.job) && u.side === ME) { u.ghost = u.blk; u.ghostT = K.t + SQZ.pass; u.pinT = K.t; } }; // E3541
+const stair = (u, w) => { if (!w.length) return; const [x, y, m] = w; if (!m) return; u.atop = m > 0 ? tileAt(x, y) : null; u.stuck = K.t + D.lookout.h.wall / D.upm / D.climb; place(u); }; // E3554
 function step(dt) { // E99
   for (const u of units) try { // E2757
     u.lvx = u.vx; u.lvy = u.vy; u.t += dt; u.mps = 0; const shoved = u.shoved; u.shoved = false;
     if (u.slide) slide(u, dt);
-    if (u.path) { const w = u.path[u.at], end = u.at + 1 === u.path.length; if (holdBack(u, w)) continue; squeeze(u, w); if (stride(u, w.length ? w : tileMid(w), dt, shoved ? SP : end && ARRIVE) && ++u.at >= u.path.length) { u.path = null; u.go = false; u.job = u.then || 'idle'; } continue; } // E303
-    if (OCC[u.k] === SOLID && !u.inside && !u.den && !walkable(u.k, u)) { const k = freeBy(u.k, u); if (k != null) { stride(u, tileMid(k), dt); continue; } } // E2875
+    if (u.path) { const w = u.path[u.at], end = u.at + 1 === u.path.length; if (holdBack(u, w)) continue; squeeze(u, w); if (stride(u, w.length ? w : tileMid(w), dt, shoved ? SP : end && ARRIVE) && (stair(u, w), ++u.at >= u.path.length)) { u.path = null; u.go = false; u.job = u.then || 'idle'; } continue; } // E303 E3554
+    if (OCC[u.k] === SOLID && !u.inside && !u.den && u.atop == null && !walkable(u.k, u)) { const k = freeBy(u.k, u); if (k != null) { stride(u, tileMid(k), dt); continue; } } // E2875
     if (u.spot && !shoved && (u.job === 'gather' || u.job === 'wait' || isIdle(u)) && Math.hypot(u.spot.x - u.bx, u.spot.y - u.by) > ARRIVE) { stride(u, [u.spot.x, u.spot.y], dt); continue; } // E312
     if (has(u, 'Wander') && isIdle(u)) { // E102
       if (u.wait <= 0) { u.wait = -D.wait * Math.log(1 - rng()); const k = tileAt(u.bx + rnd(-D.reach, D.reach), u.by + rnd(-D.reach, D.reach)); if (walkable(k, u)) walkTo(u, (q) => q === k, k, D.tries.stroll); /* E3546 */ } else u.wait -= dt; }
@@ -1251,7 +1253,7 @@ function step(dt) { // E99
 }
 function collide() { // E304
   units.forEach((u, n) => (u.ix = n));
-  for (const a of units) unitsNear(a, SP, (b) => { if (b.ix < a.ix || a.inside || b.inside || (a.ghost === b && a.ghostT > K.t) || (b.ghost === a && b.ghostT > K.t)) return; /* E3540 */ const dx = b.bx - a.bx, dy = b.by - a.by, d = Math.hypot(dx, dy), g = a.ix + b.ix; if (d >= SP) return;
+  for (const a of units) unitsNear(a, SP, (b) => { if (b.ix < a.ix || a.inside || b.inside || a.atop != null || b.atop != null || (a.ghost === b && a.ghostT > K.t) || (b.ghost === a && b.ghostT > K.t)) return; /* E3540 */ const dx = b.bx - a.bx, dy = b.by - a.by, d = Math.hypot(dx, dy), g = a.ix + b.ix; if (d >= SP) return;
     const [nx, ny] = d ? [dx / d, dy / d] : [Math.cos(g), Math.sin(g)], px = nx - PASS * ny, py = ny + PASS * nx, ma = massOf(a.code), mb = massOf(b.code), o = (SP - d) / (ma + mb);
     if (forming(a) && forming(b)) { const soft = (SP - d) * FORM.soft, [y, s] = FORM.yield.indexOf(SH[a.code].class) <= FORM.yield.indexOf(SH[b.code].class) ? [a, -1] : [b, 1]; shove(y, px * soft * s, py * soft * s); return; } // E807
     const ra = rank(a), rb = rank(b), all = o * (ma + mb); if (ra !== rb) { const s = ra > rb ? 1 : -1, [lo, hi] = ra > rb ? [b, a] : [a, b]; if (lo.path && lo.side === hi.side) { lo.blk = hi; lo.blkT = K.t; } /* E3540 */ if (!shove(lo, s * px * all, s * py * all)) { hi.press = (hi.press || 0) + rank(lo); hi.pvx = (hi.pvx || 0) - s * px * all; hi.pvy = (hi.pvy || 0) - s * py * all; } return; } // E1065
@@ -1919,7 +1921,7 @@ on('back', (g, t, x, y, s) => { if (!has(t, 'Span') || (t.done >= 1 && bldOf(t, 
 // E2922
 const LEAP = D.fish.leap, leap = (t, x, y, s) => { if (!(K.t - t.leapT < LEAP.every)) return; const T = LEAP.every / Math.max(t.rich || 1, LEAP.secs / LEAP.every), p = ((wallT() + (t.k % LEAP.every)) % T) / LEAP.secs; if (p >= 1) return; const a = Math.PI * p; ctx.save(); ctx.translate(x + (p - D.place.half) * LEAP.long * s, y - Math.sin(a) * LEAP.high * s); ctx.rotate(Math.atan2(-Math.cos(a) * Math.PI * LEAP.high, LEAP.long)); ctx.fillStyle = DOT.fish; ctx.beginPath(); ctx.ellipse(0, 0, LEAP.size * s, LEAP.size * LEAP.thin * s, 0, 0, Math.PI + Math.PI); ctx.fill(); ctx.beginPath(); ctx.moveTo(-LEAP.size * s * LEAP.tail, 0); ctx.lineTo(-LEAP.size * s * (1 + LEAP.tail), -LEAP.size * LEAP.thin * s); ctx.lineTo(-LEAP.size * s * (1 + LEAP.tail), LEAP.size * LEAP.thin * s); ctx.closePath(); ctx.fill(); ctx.restore(); };
 function drawThings() {
-  const s = cam.z, dots = s * D.tile < D.lod, m = D.past * s /* E3539 */, us = units.slice().sort((a, b) => a.vy - b.vy), PK = new Set(pick); let n = 0;
+  const s = cam.z, dots = s * D.tile < D.lod, m = D.past * s /* E3539 */, us = units.slice().sort((a, b) => (a.atop != null ? a.gy : a.vy) - (b.atop != null ? b.gy : b.vy)), PK = new Set(pick); let n = 0; /* E3554 */
   const unit = (u, low) => { if (!low && UNDER.has(u)) return; /* E2878 */ if (!show.U || u.inside || (u.side !== 0 && (!inSight(u) || u.veil))) return; const [x, y] = toScreen(...vAt(u)); if (x < -m || x > cw + m || y < -m || y > ch + m) return;
     if (!dots) { const R = C.foot, rx = footR(u), wild = !(u.side >= 0), run = !wild && WAR.broken(u), oval = (r) => { ctx.beginPath(); ctx.ellipse(x, y, r, r * DRW.half, 0, ...SPRITE.marks.arc); }; ctx.shadowBlur = 0; if (PK.has(u) && !LINED.has(u) /* E2965 */) pickRing(x, y, u); else { ctx.strokeStyle = wild ? R.wild : u.side !== ME ? SIDES[u.side].col : isIdle(u) && !moving(u) ? R.idle : R.work; ctx.lineWidth = DRS.foot; if (wild || run) ctx.setLineDash(DRS.wild.map((v) => v * rx)); oval(rx); ctx.stroke(); if (wild || run) ctx.setLineDash([]); } // E766
       if (u.side === ME && (u.stand || WAR.toDeath(u))) { const a = ctx.globalAlpha; ctx.strokeStyle = ctx.fillStyle = R.work; ctx.lineWidth = DRS.foot; if (WAR.toDeath(u)) { ctx.globalAlpha = a * DRS.state.fill; oval(rx); ctx.fill(); ctx.globalAlpha = a; } if (u.stand) { oval(rx * DRS.state.inner); ctx.stroke(); } } } // E2809
@@ -1927,7 +1929,7 @@ function drawThings() {
     if (dots) rect(x - 1, y - 1, 2, 2, u.side >= 0 ? SIDES[u.side].col : C.white); else { drawUnit(u, x, y, s * FIG()); if (u.side === ME && !inWoods(u.k)) MINE.push({ u, x, y, z: s * FIG() }); } }; // E160
   MINE.length = HID.length = 0; COVER.clear(); COVERED.clear(); UNDER.clear(); if (!dots) { covers(s, m); for (const u of us) if (UNDER.has(u)) unit(u, true); /* E2878 */ drawWoods(); drawShadows(s); }
   for (const t of things) {
-    while (n < us.length && us[n].vy <= t.vy) unit(us[n++]);
+    while (n < us.length && (us[n].atop != null ? us[n].gy < t.vy : us[n].vy <= t.vy)) unit(us[n++]); // E3554
     if (t.deep && !dots && !COVER.has(t) && !K.burn.has(t)) continue;
     const [x, y] = toScreen(t.vx, t.vy); if (x < -m || x > cw + m || y < -m || y > ch + m) continue;
     if (t.kind === 'bld') { if (!show.B || fire('hide', t)) continue; if (has(t, 'Trap')) { if (!dots) trapArt(x, y, s, t); continue; } fire('back', ctx, t, x, y, s); drawBld(t, x, y, s, dots); if (!dots && t.done >= 1) hides(bldOf(t, s), x, y, s); }
