@@ -1,14 +1,10 @@
-# Build (P31e, item 161: the siege tower carries men onto the wall: men on foot board it by weight, it docks at a foe's wall piece, its men cross onto the wall walk, and docked it is a stair for its side; E3560, D715, N814, N815)
-73caa7e
-books/citations.js
-books/measure.js
-books/shells.js
-books/words.js
-books/comments.js
+# Build (P31e part 3, item 161 for the computers: a wave at a walled target boards its siege towers and docks them at the piece; its men on a foe's wall are sent on to the target by the stair that gets them there soonest; only thrown stones and cannonballs break stone; E3561, D716)
+3fb9245
+ai.js
 combat.js
-econ.js
-menu.js
+books/comments.js
 tools/check.py
 tools/build.txt
 RULINGS.md
 LIST.md
+books/measure.js
