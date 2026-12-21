@@ -454,7 +454,7 @@ const ARR = () => ({ H, OCC, FOR, MARSH, RUTS }), refill = (a, b) => { if (a ins
 function pack() { const all = [...things, ...units], ids = new Map(all.map((t, n) => [t, n])), base = new Map(BASE0.things.map((t, n) => [t, n])), S = { seed, map: MAPK, stamp: [BASE0.things.length, D.version], dice: play.at(), things: [], units, K, SIDES, known, HZ, arr: {}, fog: { on: FOGON, exp: [...EXPL].map(([s, a]) => [s, a.reduce((o, v, c) => (v ? (o.push(c), o) : o), [])]), mem: MEM } }; // E657
   // E879
   S.things = things.map((t) => { const n = base.get(t); if (n == null) return t; const was = BASE0.shot[n], d = {}; for (const k in t) if (t[k] !== was[k] || (t[k] && typeof t[k] === 'object')) d[k] = t[k]; return Object.keys(d).length ? { [TG.base]: n, ...d } : n; });
-  for (const [name, a] of Object.entries(ARR())) { const d = []; a.forEach((v, k) => { if (v !== BASE0[name][k]) d.push([k, v]); }); S.arr[name] = d; }
+  for (const [name, a] of Object.entries(ARR())) { const d = [], b = BASE0[name]; for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) d.push([k, a[k]]); S.arr[name] = d; } // E3547
   if (fire('save', S)) return null; const seen = new Set(), twice = new Set(), own = new Map(), walk = (v) => { if (!v || typeof v !== 'object' || ids.has(v)) return; if (v.constructor === Object) { if (seen.has(v)) return void twice.add(v); seen.add(v); } else if (!(v instanceof Map || v instanceof Set || Array.isArray(v))) return; for (const x of v instanceof Map || v instanceof Set ? v.values() : Object.values(v)) walk(x); };
   for (const v of Object.values(S)) walk(v); for (const t of [...S.things, ...units]) if (ids.has(t)) for (const x of Object.values(t)) walk(x);
   return JSON.stringify(S, function (k, v) { if (typeof v === 'number' && !Number.isFinite(v)) return { [TG.num]: String(v) }; if (!v || typeof v !== 'object') return v; if (ids.has(v) && this !== S.things && this !== units) return { [TG.ref]: ids.get(v) };
@@ -1085,7 +1085,7 @@ const WORK = SPRITE.nodes.tool; // E85
 // E86
 const IL = D.iceLoad, soft = () => (K.warm >= IL.thaw.after * D.day ? IL.thaw.x : 1), bowlLen = (cm) => IL.len * Math.sqrt(cm) * Math.sqrt(Math.sqrt(cm)), bowl = (x) => { const B = IL.bowl, i = x / IL.step, n = Math.floor(i); return n + 1 < B.length ? B[n] + (B[n + 1] - B[n]) * (i - n) : 0; }; // E2841
 const bareIce = (k) => (K.snow > G.snow.covers ? ICE.alpha.snow : ICE.alpha.bare) * Math.sqrt(Math.max(0, fddDays() - Math.max(onsetOf(k), HOLES.get(k) ?? -Infinity))), thick = (k) => { const h = bareIce(k); return h > 0 ? h + (FLOODED.get(k) || 0) : h; }, holds = (k) => ICE.load.fail * soft() * thick(k) ** 2; // E784 E2841 E2929
-const iced = (k) => H[k] <= 0 && DEP[k] >= D.edge && holds(k) >= W.person.kg; // E87
+const iced = (k) => H[k] <= 0 && K.fds > 0 /* E3548 */ && DEP[k] >= D.edge && holds(k) >= W.person.kg; // E87
 const CROSS = D.crossing, onIce = (u) => !u.inside && !floats(u) && H[u.k] <= -D.wade / 2 && DEP[u.k] >= D.edge && !spanned(u.k), year = () => Math.floor(yt() / (D.season * SPRITE.trees.year)); // E786
 const iceOf = (u) => iceChoice(u) || CROSS.modes[0]; // E2735
 const holdBack = (u, w) => { if (w.length || !SIDES[u.side] || !crossAt(w) || inCross(u)) return false; const R = CROSS.rules[iceOf(u)]; if (R.ask) return u.side === ME; /* E2735 */ let n = 0, near = false; // E787
@@ -1242,7 +1242,7 @@ function step(dt) { // E99
     if (OCC[u.k] === SOLID && !u.inside && !u.den && !walkable(u.k, u)) { const k = freeBy(u.k, u); if (k != null) { stride(u, tileMid(k), dt); continue; } } // E2875
     if (u.spot && !shoved && (u.job === 'gather' || u.job === 'wait' || isIdle(u)) && Math.hypot(u.spot.x - u.bx, u.spot.y - u.by) > ARRIVE) { stride(u, [u.spot.x, u.spot.y], dt); continue; } // E312
     if (has(u, 'Wander') && isIdle(u)) { // E102
-      if (u.wait <= 0) { u.wait = -D.wait * Math.log(1 - rng()); const k = tileAt(u.bx + rnd(-D.reach, D.reach), u.by + rnd(-D.reach, D.reach)); if (walkable(k, u)) go(u, k); } else u.wait -= dt; }
+      if (u.wait <= 0) { u.wait = -D.wait * Math.log(1 - rng()); const k = tileAt(u.bx + rnd(-D.reach, D.reach), u.by + rnd(-D.reach, D.reach)); if (walkable(k, u)) walkTo(u, (q) => q === k, k, D.tries.stroll); /* E3546 */ } else u.wait -= dt; }
   } catch (e) { fault(e); }
   safe(regrid); safe(collide);
 }

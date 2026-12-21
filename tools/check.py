@@ -2798,6 +2798,33 @@ async def dec20_sites():
   const built = new Set(units.filter((v) => v.side === 0 && v.target && ECON.wallish(v.target) && ECON.jobOf(v) === 'build').map((v) => v.target)).size;
   return { laid, units: units.length, worst, ms, built, crew: D.builders.crew, busy: ECON.wallsBusy(0) }; })()"""), pg.errors[:2]
 
+async def dec20_stroll():
+    """P27, the stalls (Dec 20 night; E3546, D230 stroll): on his v199 map a wild animal strolled at a tile six tiles off that it could stand on and not walk to, and its search opened every tile it could reach, 98,642, in one step. On the kept seed: a ring of finished wall round a 3 by 3 of open ground by his Town Center, twelve deer put round it, his side's people and the other wild things left as they are; two minutes played; every search a thing of no side makes is watched: how many there were, how many found no way, and the most tiles one opened."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        await J("""(() => { const h = fk.seatOf(0), N = fk.N, T = D.tile, clear = (i, j) => { for (let y = j - 4; y <= j + 4; y++) for (let x = i - 4; x <= i + 4; x++) if (!fk.walkable(y * N + x) || fk.inWoods(y * N + x) || units.some((u) => u.k === y * N + x)) return false; return true; }; let i0 = -1, j0 = -1; for (let d = 9; i0 < 0 && d < 60; d++) for (const [x, y] of [[d, 0], [0, d], [-d, 0], [0, -d], [d, d], [-d, d], [d, -d], [-d, -d]]) if (i0 < 0 && clear(h.i + x, h.j + y)) { i0 = h.i + x; j0 = h.j + y; } let ring = 0; for (let j = j0 - 2; j <= j0 + 2; j++) for (let i = i0 - 2; i <= i0 + 2; i++) if (Math.max(Math.abs(i - i0), Math.abs(j - j0)) === 2) { const t = fk.walkable(j * N + i) && ECON.site(0, 'BW1', i, j); if (t) { t.done = 1; ring++; } }
+  const deer = Object.keys(fk.SH).find((c) => (fk.SH[c].ticks || []).includes('Wander') && fk.SH[c].name === 'Deer') || Object.keys(fk.SH).find((c) => (fk.SH[c].ticks || []).includes('Wander')); let n = 0; for (let a = 0; a < 12; a++) { const an = a / 12 * Math.PI * 2, k = fk.freeBy((j0 + Math.round(Math.sin(an) * 4)) * N + i0 + Math.round(Math.cos(an) * 4), null); if (k != null) { const u = fk.spawn(deer, -1, k, fk.rng); u.wait = 0; n++; } }
+  const S0 = searchPath; window.STR = { n: 0, none: 0, most: 0, ring, deer: n, code: deer, pocket: fk.walkable(j0 * N + i0) }; searchPath = function (from, goal, near, most, who) { const r = S0.apply(this, arguments); if (who && !(who.side >= 0)) { STR.n++; if (!r) STR.none++; STR.most = Math.max(STR.most, PF.tried); } return r; }; return 1; })()""")
+        await run.step(pg, 120)
+        return await J("({ ...STR, stroll: D.tries.stroll })"), pg.errors[:2]
+
+async def dec20_pick():
+    """P27, the stalls (Dec 20 night; E3545): a computer's turn took 113 ms on his v199 map picking which villager a new site takes from his work: each one's yield was reckoned again at every comparison of the sort. On the kept seed, four minutes played, the first computer's villagers all at work: a House site of its own is laid and a builder asked for (ECON.autoBuilder); counted: its villagers at work, how many times a villager's drop was looked up while it chose, and whether one of them went to build."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        J = pg.evaluate; await pg.evaluate("fk.pause(false); ECON.setBell(Infinity); 0"); await run.step(pg, 240)
+        return await J("""(() => { const side = 1, h = fk.seatOf(side), V = ECON.villagersOf(side); for (const v of V) if (!ECON.jobOf(v) || ECON.jobOf(v) === 'build') { const f = ECON.bestFind(v, 'wood') || ECON.bestFind(v, 'food'); if (f) ECON.gatherAt(v, f); }
+  const work = V.filter((v) => ECON.jobOf(v) && ECON.jobOf(v) !== 'build').length, idle = V.length - work; let t = null; for (let d = 5; !t && d < 30; d++) for (const [x, y] of [[d, 0], [-d, 0], [0, d], [0, -d], [d, d], [-d, -d]]) if (!t) t = ECON.site(side, 'BR1', h.i + x, h.j + y);
+  if (!t) return { none: true }; for (const v of V) if (v.target === t) ECON.gatherAt(v, ECON.bestFind(v, 'wood')); const D0 = FK.dropFor; let calls = 0; FK.dropFor = function (...a) { calls++; return D0.apply(this, a); }; try { ECON.autoBuilder(side, t); } finally { FK.dropFor = D0; }
+  return { work, idle, calls, went: V.filter((v) => v.target === t && ECON.jobOf(v) === 'build').length }; })()"""), pg.errors[:2]
+
+async def dec20_pack():
+    """P27, the stalls (Dec 20 night; E3547): the save's packing compared the map's five arrays with the fresh map's by a callback a tile, a million calls a save. On the kept seed, three seconds played, so ruts are worn and tiles taken and the arrays differ from the fresh map: the save packed, counting the callbacks on map arrays; then the packed text opened again and its arrays' changes counted against a count made here."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 3)
+        return await J("""(() => { const T = Object.getPrototypeOf(Uint8Array.prototype), f0 = T.forEach; let calls = 0; T.forEach = function (...a) { calls++; return f0.apply(this, a); }; let text; try { text = pack(); } finally { T.forEach = f0; }
+  const S = JSON.parse(text), A = ARR(), want = {}, got = {}; for (const [n, a] of Object.entries(A)) { let c = 0; for (let k = 0; k < a.length; k++) if (a[k] !== BASE0[n][k]) c++; want[n] = c; got[n] = S.arr[n].length; }
+  const same = Object.entries(A).every(([n, a]) => S.arr[n].every(([k, v]) => a[k] === v || (v && typeof v === 'object'))); return { calls, want, got, same, size: text.length, some: Object.values(want).some((c) => c > 0) }; })()"""), pg.errors[:2]
+
 async def v161_rivers():
     """v161 (Albert, Dec 8: "wider rivers"; "Rivers freeze sure by size bigger no smaller yes", from the banks inward; D479, D350 flow). On the kept seed's map: how wide the rivers are; the bed across them (deepest, and how many tiles can be waded at the edges); the current. Then frost: after two freezing degree-days, the mean depth of river tiles that hold ice against those that do not; after a frost without end, every river tile by its current (a fast tile may still be walked where it is a ford, shallow enough to wade), and each river's centre line by the river's width. A lake's tile, to show lakes are untouched."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -4493,6 +4520,15 @@ async def check_game():
     st, ste = await dec20_sites()
     rule('the builders\' sweep is quick with many wall sites (Dec 20, P27, the stalls; his v199 log of 45 minutes: from minute 19 the rules took 124 to 158 ms of his slowest frames while his villagers built a wall of 200 pieces; E3543): 120 wall sites, 16 idle villagers and 400 more men of his, the sweep\'s slowest of three runs under 10 ms (60 to 78 ms before, on this machine), and it puts builders on as many wall sites as the crew allows, as before', st['laid'] >= 100 and st['worst'] < 10 and st['built'] == st['crew'] and st['busy'], f'{st}')
     rule('the Dec 20 sites test met no error', not ste, '; '.join(ste))
+    sr, sre = await dec20_stroll()
+    rule('a wandering thing\'s stroll never searches the whole land (Dec 20 night, P27, the stalls; E3546, D230 stroll: on his v199 map a wild animal\'s stroll at a tile it could not reach opened 98,642 tiles in one step): twelve deer round a walled 3 by 3 they can stand in and not walk to, two minutes played, some of their searches find no way and none opens more than the stroll\'s budget', sr['ring'] == 16 and sr['pocket'] and sr['none'] > 0 and sr['most'] <= sr['stroll'], f'{sr}')
+    rule('the Dec 20 stroll test met no error', not sre, '; '.join(sre))
+    pk, pke = await dec20_pick()
+    rule('a new site picks its builder reckoning each villager\'s work once (Dec 20 night, P27, the stalls; E3545: a computer\'s turn took 113 ms on his v199 map, each yield reckoned again at every comparison): with none of its villagers idle, a computer\'s new House takes one of them, and a villager\'s drop is looked up no more than twice a villager at work', not pk.get('none') and pk['idle'] == 0 and pk['went'] == 1 and 0 < pk['calls'] <= 2 * pk['work'], f'{pk}')
+    rule('the Dec 20 pick test met no error', not pke, '; '.join(pke))
+    pc, pce = await dec20_pack()
+    rule('a save packs the map\'s arrays without a callback a tile (Dec 20 night, P27, the stalls; E3547: a million calls a save, about half of what a save cost its frame): no map array is walked by callback while the save is packed, and the packed text holds every tile that differs from the fresh map and its value', pc['calls'] == 0 and pc['want'] == pc['got'] and pc['same'] and pc['some'], f'{pc}')
+    rule('the Dec 20 pack test met no error', not pce, '; '.join(pce))
     rule('a fallen man keeps his picture (v189, E2988; v191, E2991): the picture a Villager falls as is his standing picture, and a Robber of no side falls as his own unpainted standing picture', u9['lying'] == [True, True], f"{u9['lying']}")
     rule('repainted pictures are kept within their room (v189, E2987; Albert, Dec 16: "Is 4mg too big for a game?"): every pose of every look asked for in all four sides\' colours at the largest size is more than the room holds, the pixels held never pass the room by more than the one picture being made, the count kept is the pixels really held, and the first one made, long dropped, is made again when asked for', u9['room'][4] > u9['room'][0] and u9['room'][1] <= u9['room'][0] + 700000 and u9['room'][2] == u9['room'][3] and u9['room'][5] and u9['room'][6], f"room, most held, held at the end, counted at the end, asked for, first made again, same size: {u9['room']}")
     rule('the v189 test met no error', not u9e, '; '.join(u9e))

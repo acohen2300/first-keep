@@ -1,4 +1,10 @@
-# Build (the handoff brought up to date at about 23:10)
-6253b2f
-docs/log/Handoff-2026-12-20.md
+# Build (P27, the stalls, the night: a stroll's search capped, the builder pick reckoned once, the save's arrays in a plain loop, no ice asked without frost)
+dedcbaa
+index.html
+econ.js
+books/measure.js
+books/comments.js
+tools/check.py
+RULINGS.md
+LIST.md
 tools/build.txt

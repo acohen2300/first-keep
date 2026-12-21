@@ -172,7 +172,8 @@ function autoBuilder(side, t, by) { if (by && jobOf(by) === 'build' && by.target
   const vs = villagersOf(side).filter((v) => !posted(v));
   if (wallish(t) && wallsBusy(side)) return;
   const free = vs.filter((v) => idleU(v)), loose = vs.filter((v) => jobOf(v) && jobOf(v) !== 'build' && !focused(v) && v.att !== 'focus'), mob = loose.filter((v) => v.att === 'mobile'), busy = loose.length ? loose : vs.filter((v) => jobOf(v) && jobOf(v) !== 'build'), hand = side === ME && !free.length; // E1027
-  const [v] = mob.length && !free.length ? mob.sort((a, b) => dist(a, t) - dist(b, t)) : free.length || hand ? (hand ? busy : free).sort((a, b) => dist(a, t) - dist(b, t)) : busy.sort((a, b) => forageNow(a) - forageNow(b)); if (v) buildAt(v, t, hand); }
+  const [v] = mob.length && !free.length ? mob.sort((a, b) => dist(a, t) - dist(b, t)) : free.length || hand ? (hand ? busy : free).sort((a, b) => dist(a, t) - dist(b, t)) : byNow(busy); if (v) buildAt(v, t, hand); }
+const byNow = (L) => { const F = new Map(L.map((v) => [v, forageNow(v)])); return L.sort((a, b) => F.get(a) - F.get(b)); }; // E3545
 const builder = (side) => villagersOf(side).find((v) => jobOf(v) === 'build' && v.target && !up(v.target) && !wallish(v.target)); // E1094
 const wallsBusy = (side) => { const S = new Set(); for (const v of units()) { const s = v.target; if (s && jobOf(v) === 'build' && s.side === side && !s.gone && !up(s) && wallish(s)) S.add(s); } return S.size >= D.builders.crew; }; /* E3543 */
 function back(u) { if (u.plan && u.plan.length) return idle(u); // E1056
