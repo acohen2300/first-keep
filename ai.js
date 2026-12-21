@@ -30,7 +30,7 @@ function raise(side, code, bx, by, rmin, rmax) { if (!ECON.canPay(side, D.cost[c
 function wallPlan(h) { const H = D.place.half, R = WP.ring + H, ci = h.i + h.n * H, cj = h.j + h.n * H, mid = FK.MID / D.tile, base = Math.atan2(mid - cj, mid - ci), off = new Map(); let pi = null, pj = null; // E331
   const add = (i, j) => { const a = Math.atan2(j + H - cj, i + H - ci) - base; if (!off.has(j * N + i)) off.set(j * N + i, Math.abs(Math.atan2(Math.sin(a), Math.cos(a)))); };
   for (let s = -WP.steps; s <= WP.steps; s++) { const a = base + s * WP.step, i = Math.floor(ci + Math.cos(a) * R), j = Math.floor(cj + Math.sin(a) * R); if (pi !== null && i !== pi && j !== pj) add(i, pj); add(i, j); [pi, pj] = [i, j]; }
-  const ks = [...off.keys()], gates = ks.slice().sort((a, b) => off.get(a) - off.get(b)).filter((k, n) => n < WP.gates); return [...gates.map((k) => [k, GATE]), ...ks.filter((k) => !gates.includes(k)).map((k) => [k, WALL])]; }
+  const ks = [...off.keys()], gates = ks.slice().sort((a, b) => off.get(a) - off.get(b)).filter((k, n) => n < WP.gates); return [...ks.filter((k) => !gates.includes(k)).map((k) => [k, WALL]), ...gates.map((k) => [k, GATE])]; } // E3553
 // E434
 const AB = D.choke.ai, CK = D.choke, claimT = new Map();
 function gapOnRoad(a, b) { const T = D.tile, L = dist(a, b), ux = (b.bx - a.bx) / L, uy = (b.by - a.by) / L, open = (x, y) => FK.walkable(FK.tileAt(x, y)); let best = null;

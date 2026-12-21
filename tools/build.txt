@@ -1,8 +1,13 @@
-# Build (P31a, P20 item 190: the clock for real spans, law QDC; E3551, D708)
-16d9a9a
+# Build (P31b, items 152 and 156: walls and gates 8 m in the math and drawn at a third, gates three tiles wide; E3552, E3553, D709, D710, N810)
+c1eaa3d
 index.html
+econ.js
+ai.js
 books/measure.js
-books/laws.js
+books/art.js
+books/citations.js
 books/comments.js
 tools/check.py
 tools/build.txt
+RULINGS.md
+LIST.md
