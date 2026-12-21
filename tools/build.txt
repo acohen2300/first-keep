@@ -1,6 +1,7 @@
-# Build (the Dec 21 record: healing at any health, 18 a building, engines mended at the Workshop or by Pioneers, how the three wounded states show; N805)
-dfbe272
+# Build (the Dec 21 record: his trail and card idea; the trail argued against once as open call 7; the card on the War card, items 193 and 194; N806)
+758cbd7
 books/citations.js
 RULINGS.md
+LIST.md
 docs/log/Talk-2026-12-21.md
 tools/build.txt
