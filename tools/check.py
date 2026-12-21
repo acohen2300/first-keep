@@ -2860,6 +2860,52 @@ async def dec20_breach():
         b = {'looks': looks, 'struck': any(o > 2 and t == 'BW1' for o, t in looks), 'off': min(o for o, _ in looks)}
         return {**a, **b}, pg.errors[:2]
 
+async def dec21_through(fault=None):
+    """Dec 21 (P30, the open list item 146: "A test that plays your side through every age, building, unit, card and button"). Two matches, his side, his people the Romans, full stores.
+    The cards: one of every building on the Build menus by his town and one of every unit they train; each picked alone, and every button its card shows clicked through the menu's own
+    handler (but the ones that leave the match or copy the log), the thing picked again before each click; the page's text read after each click for undefined, NaN, Infinity or [object.
+    The match: a fresh one; each round of ninety seconds the Age button is tapped when it can be, every research his cards would show that can be begun is begun, and one of each unit a
+    building trains is trained; until nothing is left or seventy rounds. What is left is told with why. `fault` puts a fault in first, to show the rules can fail: 'card' makes one
+    building's name undefined, 'tech' makes one research refuse every tap."""
+    SET = """(() => { const S = fromBook('screen'), n = fk.N, h = fk.seatOf(0), i0 = h.i, j0 = h.j; ECON.setCiv(0, 'roman'); window.PT = { bad: [], taps: 0, skip: ['newgame', 'bookreset', 'sharelog', 'copylog', 'speed', 'pause', 'resume', 'savenow', 'start', 'new', 'mdaily', 'mscen', 'mland', 'mrule', 'opt', 'scrap', 'scrapAll', 'close'] };
+      PT.rich = () => { for (const y in SIDES[0].store) SIDES[0].store[y] = 99999; }; PT.codes = [...new Set([...Object.values(S.tabs).flat(), ...Object.values(S.fromCard).flat()])];
+      PT.put = (code, d0, k) => { let m = 0; for (let d = d0; d < 60 && m < k; d++) for (let a = 0; a < 24 && m < k; a++) { const b = fk.build(code, Math.round(i0 + d * 2 * Math.cos(a * Math.PI / 12)), Math.round(j0 + d * 2 * Math.sin(a * Math.PI / 12)), fk.SIDES[0].col); if (b) { b.done = 1; b.hp = b.hpMax = fk.stat(code, 0, 'hp') || 1; m++; } } return m; };
+      PT.raise = () => PT.codes.filter((code) => !fk.blds().some((t) => t.side === 0 && t.code === code) && !PT.put(code, 3, 1));
+      PT.trains = () => { const all = new Set(); for (const t of fk.blds()) if (t.side === 0) for (const c of fk.trains(t.code, 0) || []) all.add(c); return [...all]; };
+      PT.men = () => { for (const c of PT.trains()) { if (units.some((u) => u.side === 0 && u.code === c)) continue; const q = fk.freeBy((j0 + 6) * n + i0 + 6, { code: c, side: 0 }, true); if (q != null && q >= 0 && fk.walkable(q, { code: c, side: 0 })) fk.spawn(c, 0, q, fk.rng); } };
+      PT.subjects = () => { const B = new Map(), U = new Map(); for (const t of fk.blds()) if (t.side === 0 && !B.has(t.code)) B.set(t.code, t); for (const u of units) if (u.side === 0 && !u.gone && u.hp > 0 && !U.has(u.code)) U.set(u.code, u); return [...B.values(), ...U.values()]; };
+      PT.home = () => { for (let k = 0; k < 8; k++) { const e = [...document.querySelectorAll('[data-v^="close|"], [data-v^="back|"], [data-v^="mback|"], [data-v^="mhome|"]')].find((x) => x.offsetWidth); if (!e) break; e.click(); } };
+      PT.pick = (t) => { PT.home(); fk.select(t ? [t] : []); MENU.S.tab = null; MENU.render(true); };
+      PT.vs = () => [...new Set([...document.querySelectorAll('[data-v]')].filter((e) => e.offsetWidth && !PT.skip.includes(e.dataset.v.split('|')[0])).map((e) => e.dataset.v))];
+      PT.read = (ctx, v) => { const m = (document.body.innerText || '').match(/.{0,40}(undefined|NaN|\\[object|Infinity).{0,40}/); if (m) PT.bad.push(ctx + ' / ' + v + ': ' + m[0].replace(/\\s+/g, ' ')); };
+      PT.card = (n) => { const t = PT.subjects()[n] || null, ctx = t ? t.code : 'nothing picked'; PT.rich(); PT.pick(t); PT.read(ctx, 'card'); let k = 0; for (const v of PT.vs()) { PT.pick(t); const e = [...document.querySelectorAll('[data-v]')].find((x) => x.dataset.v === v && x.offsetWidth); if (!e) continue; try { e.click(); k++; } catch (x) { PT.bad.push(ctx + ' / ' + v + ' threw ' + String(x).slice(0, 120)); } PT.read(ctx, v); } PT.taps += k; return k; };
+      return PT.codes.length; })()"""
+    ROUND = """(() => { PT.rich(); PT.pick(null); const T = BOOKS.tech, S = SIDES[0]; if (ECON.ageCost(0) && !S.aging) MENU.act('ageUp');
+      const todo = Object.keys(T).filter((c) => !T[c].value.given && !S.techs.has(c) && (!T[c].value.civ || T[c].value.civ === S.civ)), why = {}; for (const c of todo) { if (ECON.queuedAt(0, c)) continue; const at = fk.blds().find((t) => t.side === 0 && t.code === T[c].value.at); if (!at) { why[c] = 'no ' + T[c].value.at; continue; } fk.select([at]); const w = MENU.VERBS.research.whyNot(c); if (w) { why[c] = String(w).replace(/<[^>]+>/g, ''); continue; } MENU.act('research', c); }
+      const had = new Set(units.filter((u) => u.side === 0).map((u) => u.code)), noU = {}; for (const b of fk.blds()) if (b.side === 0 && b.done >= 1) for (const c of (fk.trains(b.code, 0) || []).filter((x) => fk.aged(x, 0))) { if (had.has(c) || (b.q || []).includes(c)) continue; fk.select([b]); const w = MENU.VERBS.train.whyNot(c, b); if (w) { noU[c] = String(w).replace(/<[^>]+>/g, ''); continue; } if (MENU.act('train', c, b) !== false) had.add(c); }
+      const far = (c, seen = new Set()) => !seen.has(c) && (seen.add(c), !PT.codes.includes(T[c].value.at) || T[c].value.age > S.age || (T[c].value.need || []).some((k) => { const d = Object.keys(T).find((x) => T[x].key === k); return !!d && far(d, seen); }));
+      return { left: todo.length, more: !!ECON.ageCost(0), age: S.age, odd: todo.filter((c) => !far(c)).map((c) => T[c].key + ': ' + (why[c] || 'begun')), far: todo.filter((c) => far(c)).length, noU, never: PT.trains().filter((c) => !had.has(c)), berth: MENU.WD.say.noBerth || fromBook('words').tell.noBerth }; })()"""
+    out = {}
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        pg.meant = True; J = pg.evaluate; await run.step(pg, 2); await J(SET)
+        if fault == 'card': await J("(() => { const c = PT.codes[2]; FK.SH[c].name = undefined; })()")
+        out['none'] = await J("PT.raise()"); await J("PT.put('BR1', 14, 20)"); await run.step(pg, 1); await J("PT.men()"); await run.step(pg, 1)
+        n = await J("PT.subjects().length"); out['cards'] = n
+        for k in range(n + 1):
+            try: await J(f"PT.card({k})"); await run.step(pg, 0.5)
+            except Exception as e: pg.errors.append(f'card {k}: ' + str(e)[:200])
+        out['taps'], out['bad'], out['faults'] = await J("PT.taps"), await J("PT.bad.slice(0, 6)"), await J("fk.faults().map((f) => f.line).slice(0, 4)"); e1 = pg.errors[:3]
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        pg.meant = True; J = pg.evaluate; await run.step(pg, 2); await J(SET); await J("PT.raise()"); await J("PT.put('BR1', 14, 40)")
+        if fault == 'tech': await J("(() => { const T = BOOKS.tech, c = Object.keys(T).find((x) => !T[x].value.given && !T[x].value.civ && !T[x].value.need && PT.codes.includes(T[x].value.at)), was = MENU.VERBS.research.whyNot; MENU.VERBS.research.whyNot = (a, b) => (a === c ? 'No' : was(a, b)); })()")
+        r = None
+        for rnd in range(70):
+            r = await J(ROUND)
+            if not r['more'] and r['left'] == r['far'] and not r['odd']: break
+            await run.step(pg, 90)
+        out.update(r, rounds=rnd, faults2=await J("fk.faults().map((f) => f.line).slice(0, 4)")); e2 = pg.errors[:3]
+    return out, e1 + e2
+
 async def v161_rivers():
     """v161 (Albert, Dec 8: "wider rivers"; "Rivers freeze sure by size bigger no smaller yes", from the banks inward; D479, D350 flow). On the kept seed's map: how wide the rivers are; the bed across them (deepest, and how many tiles can be waded at the edges); the current. Then frost: after two freezing degree-days, the mean depth of river tiles that hold ice against those that do not; after a frost without end, every river tile by its current (a fast tile may still be walked where it is a ford, shallow enough to wade), and each river's centre line by the river's width. A lake's tile, to show lakes are untouched."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -4573,6 +4619,10 @@ async def check_game():
     br, bre = await dec20_breach()
     rule('a wave breaks a wall where that opens a way, and men on their way somewhere pass a wall by (the night of Dec 20, P08 item 79; E3550; his v199 log: five waves at his walls ended stalled): with a red Spearman on the diagonal through a corner of a ring of wall, the piece to break is not the corner, whose gap no one may cross; and a red Archer sent along the outside of the wall, three tiles off, strikes no wall on his way and is at his spot within fourteen seconds', br['found'] and br['ring'] == 24 and br['pick'] and not br['corner'] and br['sent'] and not br['struck'] and br['off'] <= 2, f'{br}')
     rule('the Dec 20 breach test met no error', not bre, '; '.join(bre))
+    th, the = await dec21_through()
+    rule('every card of his side can be tapped through (Dec 21, P30; the open list item 146: "A test that plays your side through every age, building, unit, card and button"): one of every building on the Build menus and of every unit they train, each picked alone and every button on its card clicked: at least fifty cards and eight hundred taps, no card showing undefined, NaN, Infinity or [object, no fault logged, every building raised', th['cards'] >= 50 and th['taps'] >= 800 and not th['bad'] and not th['faults'] and not th['none'], f"cards {th['cards']}, taps {th['taps']}, bad {th['bad']}, faults {th['faults']}, not raised {th['none']}")
+    rule('his side can be played through by taps (Dec 21, P30; item 146): the Age button reaches the last age it offers; every research his cards show is learned but those of an age past it, those at a building no Build menu holds and those that need one of them; every unit a building trains is trained but boats at a Dock with no deep water; no fault logged', not th['more'] and not th['odd'] and th['left'] == th['far'] and all(th['noU'].get(c) == th['berth'] for c in th['never']) and not th['faults2'], f"age {th['age']} after {th['rounds']} rounds, researches left {th['left']} of which past his reach {th['far']}, odd {th['odd'][:6]}, units never trained {th['never']} {th['noU']}, faults {th['faults2']}")
+    rule('the Dec 21 play-through met no error', not the, '; '.join(the))
     rule('a fallen man keeps his picture (v189, E2988; v191, E2991): the picture a Villager falls as is his standing picture, and a Robber of no side falls as his own unpainted standing picture', u9['lying'] == [True, True], f"{u9['lying']}")
     rule('repainted pictures are kept within their room (v189, E2987; Albert, Dec 16: "Is 4mg too big for a game?"): every pose of every look asked for in all four sides\' colours at the largest size is more than the room holds, the pixels held never pass the room by more than the one picture being made, the count kept is the pixels really held, and the first one made, long dropped, is made again when asked for', u9['room'][4] > u9['room'][0] and u9['room'][1] <= u9['room'][0] + 700000 and u9['room'][2] == u9['room'][3] and u9['room'][5] and u9['room'][6], f"room, most held, held at the end, counted at the end, asked for, first made again, same size: {u9['room']}")
     rule('the v189 test met no error', not u9e, '; '.join(u9e))

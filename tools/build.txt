@@ -1,5 +1,7 @@
-# Build (the record: what v203 changes for a walled town, measured against v202)
-e5c3899
+# Build (P30 item 146: a test that plays his side through every card, age, research and unit by taps; check only)
+3074e80
+tools/check.py
 RULINGS.md
+LIST.md
 docs/log/Handoff-2026-12-20.md
 tools/build.txt
