@@ -1,9 +1,6 @@
-# Build (P08 item 79: a wave breaks a wall where that opens a way, and men on their way pass a plain wall by)
-dabbcc4
-combat.js
-books/comments.js
-tools/check.py
+# Build (the v203 record: published about 04:00 Dec 21, 742 rules and none failing, the match it plays kept)
+7b481c3
+tools/kept.json
 RULINGS.md
 LIST.md
-docs/log/Handoff-2026-12-20.md
 tools/build.txt
