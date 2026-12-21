@@ -1,11 +1,4 @@
-# Build (P31h part 3, item 166: wall upkeep, a yearly cost of 2% of each wall piece's price, the minimum of the 2 to 4% a year the National Research Council gives for maintenance; a piece left unpaid loses as much of its health; E3568, D721, N820)
-eedfa3e
-books/citations.js
-books/measure.js
-books/words.js
-books/comments.js
-combat.js
+# Build (the check: the controls test primes an enemy standing outside the citadel, since one by the Throne in it is behind the Throne's picture and the tap takes the Throne)
+cd279ac
 tools/check.py
 tools/build.txt
-RULINGS.md
-LIST.md
