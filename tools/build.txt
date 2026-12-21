@@ -1,12 +1,15 @@
-# Build (P31d, items 154 and 164: reach from height by real proportions, wind on arrows; shooting buildings shoot only with men inside; E3556, E3557, law QDD)
-9597bdc
+# Build (P31e part 1, items 158 and 160: ladders, made by Pioneers against any wall, climbed one man at a time, tipped by men on the wall; E3558, D713)
+3f446dc
 index.html
 combat.js
+econ.js
 menu.js
 books/measure.js
 books/shells.js
-books/laws.js
+books/screen.js
+books/words.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/build.txt
 RULINGS.md
