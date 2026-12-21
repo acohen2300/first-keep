@@ -1,9 +1,8 @@
-# Build (P27 item 119: the rim light at night asks for a building's picture only within the drawing's own margin, now a book entry; P19's plank mats dropped on his word)
-4750e9d
+# Build (a walker held up by his own side's people at work squeezes past them after two seconds without gain; found by the v200 release check, the ferry rule)
+4f7d8cb
 index.html
 books/measure.js
 books/comments.js
-tools/check.py
 RULINGS.md
 LIST.md
 tools/build.txt

@@ -323,7 +323,7 @@ The order (hardest and longest first; a later phase may be pulled forward only w
 - Not done: the computers board up and ring the alarm (the alarm and Prep are written for his side only: a rewrite); the wood at a wall's end; news when a rival falls was already told (seat fallen, then fallen), check it in his next log
 
 ## Open, older
-- "Tap to move and they don't move": no repro yet (copy the log right after it happens)
+- "Tap to move and they don't move": no repro yet (copy the log right after it happens). Dec 20: a repro of a man stopped for good on a free way, pressed back by his own men holding (the v200 release check); fixed after v199, he squeezes past (RULINGS, a walker held up); whether it was his case, to see in his next log
 - Tapping one of your own soldiers while giving an order changes the pick
 - A soldier whose chase finds no way drops his target and stands
 - The computers place fields against any building (his house rule is 1 tile, 2 from the rest)

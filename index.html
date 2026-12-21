@@ -1233,11 +1233,12 @@ function stride(u, [tx, ty], dt, near = 0) { // E100
   if (d <= v) { u.bx = tx; u.by = ty; } else { u.bx += (dx / d) * v; u.by += (dy / d) * v; u.face = dx < 0 ? -1 : 1; }
   place(u); return d <= Math.max(v, near);
 }
+const SQZ = D.squeeze, squeeze = (u, w) => { const [x, y] = w.length ? w : tileMid(w), d = Math.hypot(x - u.bx, y - u.by); if (u.pinAt !== u.at || !(d >= u.pinD - SQZ.gain * D.tile)) { u.pinAt = u.at; u.pinD = d; u.pinT = K.t; return; } if (K.t - u.pinT >= SQZ.stall && u.blk && K.t - u.blkT <= SQZ.stall && !(u.ghostT > K.t)) { u.ghost = u.blk; u.ghostT = K.t + SQZ.pass; u.pinT = K.t; } }; // E3541
 function step(dt) { // E99
   for (const u of units) try { // E2757
     u.lvx = u.vx; u.lvy = u.vy; u.t += dt; u.mps = 0; const shoved = u.shoved; u.shoved = false;
     if (u.slide) slide(u, dt);
-    if (u.path) { const w = u.path[u.at], end = u.at + 1 === u.path.length; if (holdBack(u, w)) continue; if (stride(u, w.length ? w : tileMid(w), dt, shoved ? SP : end && ARRIVE) && ++u.at >= u.path.length) { u.path = null; u.go = false; u.job = u.then || 'idle'; } continue; } // E303
+    if (u.path) { const w = u.path[u.at], end = u.at + 1 === u.path.length; if (holdBack(u, w)) continue; squeeze(u, w); if (stride(u, w.length ? w : tileMid(w), dt, shoved ? SP : end && ARRIVE) && ++u.at >= u.path.length) { u.path = null; u.go = false; u.job = u.then || 'idle'; } continue; } // E303
     if (OCC[u.k] === SOLID && !u.inside && !u.den && !walkable(u.k, u)) { const k = freeBy(u.k, u); if (k != null) { stride(u, tileMid(k), dt); continue; } } // E2875
     if (u.spot && !shoved && (u.job === 'gather' || u.job === 'wait' || isIdle(u)) && Math.hypot(u.spot.x - u.bx, u.spot.y - u.by) > ARRIVE) { stride(u, [u.spot.x, u.spot.y], dt); continue; } // E312
     if (has(u, 'Wander') && isIdle(u)) { // E102
@@ -1247,10 +1248,10 @@ function step(dt) { // E99
 }
 function collide() { // E304
   units.forEach((u, n) => (u.ix = n));
-  for (const a of units) unitsNear(a, SP, (b) => { if (b.ix < a.ix || a.inside || b.inside) return; const dx = b.bx - a.bx, dy = b.by - a.by, d = Math.hypot(dx, dy), g = a.ix + b.ix; if (d >= SP) return;
+  for (const a of units) unitsNear(a, SP, (b) => { if (b.ix < a.ix || a.inside || b.inside || (a.ghost === b && a.ghostT > K.t) || (b.ghost === a && b.ghostT > K.t)) return; /* E3540 */ const dx = b.bx - a.bx, dy = b.by - a.by, d = Math.hypot(dx, dy), g = a.ix + b.ix; if (d >= SP) return;
     const [nx, ny] = d ? [dx / d, dy / d] : [Math.cos(g), Math.sin(g)], px = nx - PASS * ny, py = ny + PASS * nx, ma = massOf(a.code), mb = massOf(b.code), o = (SP - d) / (ma + mb);
     if (forming(a) && forming(b)) { const soft = (SP - d) * FORM.soft, [y, s] = FORM.yield.indexOf(SH[a.code].class) <= FORM.yield.indexOf(SH[b.code].class) ? [a, -1] : [b, 1]; shove(y, px * soft * s, py * soft * s); return; } // E807
-    const ra = rank(a), rb = rank(b), all = o * (ma + mb); if (ra !== rb) { const s = ra > rb ? 1 : -1, [lo, hi] = ra > rb ? [b, a] : [a, b]; if (!shove(lo, s * px * all, s * py * all)) { hi.press = (hi.press || 0) + rank(lo); hi.pvx = (hi.pvx || 0) - s * px * all; hi.pvy = (hi.pvy || 0) - s * py * all; } return; } // E1065
+    const ra = rank(a), rb = rank(b), all = o * (ma + mb); if (ra !== rb) { const s = ra > rb ? 1 : -1, [lo, hi] = ra > rb ? [b, a] : [a, b]; if (lo.path && lo.side === hi.side) { lo.blk = hi; lo.blkT = K.t; } /* E3540 */ if (!shove(lo, s * px * all, s * py * all)) { hi.press = (hi.press || 0) + rank(lo); hi.pvx = (hi.pvx || 0) - s * px * all; hi.pvy = (hi.pvy || 0) - s * py * all; } return; } // E1065
     const fa = shove(a, -px * o * mb, -py * o * mb), fb = shove(b, px * o * ma, py * o * ma); if (!fa) shove(b, px * o * mb, py * o * mb); if (!fb) shove(a, -px * o * ma, -py * o * ma); });
   for (const u of units) if (u.press) { if (u.press > rank(u)) shove(u, u.pvx, u.pvy); u.press = u.pvx = u.pvy = 0; } // E1066
 }
