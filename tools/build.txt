@@ -1,8 +1,9 @@
-# Build (a walker held up by his own side's people at work squeezes past them after two seconds without gain; found by the v200 release check, the ferry rule)
-4f7d8cb
+# Build (v200's release line: P08's slope and the squeeze held back for v201, the ramp rule missed with them; everything else since v199 kept)
+0f3a59a
 index.html
 books/measure.js
 books/comments.js
+tools/check.py
 RULINGS.md
 LIST.md
 tools/build.txt
