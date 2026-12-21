@@ -1245,6 +1245,7 @@ function step(dt) { // E99
     u.lvx = u.vx; u.lvy = u.vy; u.t += dt; u.mps = 0; const shoved = u.shoved; u.shoved = false;
     if (u.climb) { if (K.t >= u.climb.t1) { if (!u.climb.up) u.atop = null; u.climb = null; } place(u); } // E3558
     if (u.slide) slide(u, dt);
+    if (u.path && u.setT > 0) continue; /* E3564 */
     if (u.path) { const w = u.path[u.at], end = u.at + 1 === u.path.length; if (holdBack(u, w)) continue; squeeze(u, w); if (stride(u, w.length ? w : tileMid(w), dt, shoved ? SP : end && ARRIVE) && (stair(u, w), ++u.at >= u.path.length)) { u.path = null; u.go = false; u.job = u.then || 'idle'; } continue; } // E303 E3554
     if (OCC[u.k] === SOLID && !u.inside && !u.den && u.atop == null && !walkable(u.k, u)) { const k = freeBy(u.k, u); if (k != null) { stride(u, tileMid(k), dt); continue; } } // E2875
     if (u.spot && !shoved && (u.job === 'gather' || u.job === 'wait' || isIdle(u)) && Math.hypot(u.spot.x - u.bx, u.spot.y - u.by) > ARRIVE) { stride(u, [u.spot.x, u.spot.y], dt); continue; } // E312

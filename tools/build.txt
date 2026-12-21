@@ -1,4 +1,14 @@
-# Build (the check: the six and ten foot at a tower now meet a tower manned by three archers, near its old strength, since towers shoot only with men inside (P31 item 164); the broken band's nearness measured by the tower's own reach, wind and height counted (item 154); the v194 tower's archers put properly inside)
-75c5f78
+# Build (P31g, items 162 and 163, with 160's Pioneers: the trebuchet carted in pieces and built on site, the Bombard set up on its block until Gun carriages let it roll; set-up hours on the clock, Pioneers beside an engine hasten it, and a set-up engine is taken apart before it moves; E3564, D718, N816, N817)
+63395da
+books/citations.js
+books/measure.js
+books/tech.js
+books/words.js
+books/comments.js
+combat.js
+index.html
+menu.js
 tools/check.py
 tools/build.txt
+RULINGS.md
+LIST.md
