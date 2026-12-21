@@ -1,5 +1,4 @@
-# Build (the Dec 21 record: Claude's proposed whole order of the pipeline, his to change; P18's order line no longer says bleeding)
-3cef3fa
-LIST.md
+# Build (the Dec 21 record: what he needs to give for the build to start, and Claude's picks for how it runs)
+170bc32
 docs/log/Talk-2026-12-21.md
 tools/build.txt
