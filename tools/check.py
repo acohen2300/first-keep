@@ -2798,6 +2798,15 @@ async def dec20_sites():
   const built = new Set(units.filter((v) => v.side === 0 && v.target && ECON.wallish(v.target) && ECON.jobOf(v) === 'build').map((v) => v.target)).size;
   return { laid, units: units.length, worst, ms, built, crew: D.builders.crew, busy: ECON.wallsBusy(0) }; })()"""), pg.errors[:2]
 
+async def dec20_fall():
+    """P13, item 85 (Albert, Dec 15, N677: "if something turns to ice and the units slip we should see them fall"; E3544, D707). On the kept seed, the game still: a Spearman and a Cataphract of his by his Town Center. The angle each is tipped by (fallOf) at the start of a slip, a tenth of the way in, half way, nine tenths, and after it; a Spearman held by a trap's clock alone (stuck, no slip); and one frame drawn with the Spearman half way through a slip, the camera on him: whether the drawing turned by his angle."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        return await J("""(() => { fk.pause(true); fk.fog(false); const h = fk.seatOf(0), T = D.tile, S = G.slip.secs, F = D.fall, put = (c, dx) => { const u = fk.spawn(c, 0, fk.freeBy(fk.tileAt(h.bx + dx * T, h.by + 8 * T), null), fk.rng); u.face = 1; return u; }, man = put('UM1', 0), rider = put('UM3', 4), held = put('UM1', 8);
+  const at = (u, p) => { u.slipT = K.t - p * S; return Math.round(fallOf(u) * 1000) / 1000; }, P = [0, 0.1, 0.5, 0.9, 1.01], a = P.map((p) => at(man, p)), b = P.map((p) => at(rider, p)); held.stuck = K.t + 5; const c = Math.round(fallOf(held) * 1000) / 1000; man.face = -1; const left = at(man, 0.5); man.face = 1;
+  at(man, 0.5); rider.slipT = null; cam.x = man.vx; cam.y = man.vy; const R = CanvasRenderingContext2D.prototype, r0 = R.rotate, seen = []; R.rotate = function (x) { seen.push(Math.round(x * 1000) / 1000); return r0.call(this, x); }; try { draw(); } finally { R.rotate = r0; }
+  return { lie: F.lie, big: F.big, man: a, rider: b, held: c, left, drawn: seen.includes(-F.lie) }; })()"""), pg.errors[:2]
+
 async def dec20_stroll():
     """P27, the stalls (Dec 20 night; E3546, D230 stroll): on his v199 map a wild animal strolled at a tile six tiles off that it could stand on and not walk to, and its search opened every tile it could reach, 98,642, in one step. On the kept seed: a ring of finished wall round a 3 by 3 of open ground by his Town Center, twelve deer put round it, his side's people and the other wild things left as they are; two minutes played; every search a thing of no side makes is watched: how many there were, how many found no way, and the most tiles one opened."""
     async with run.game(SEED, test=True) as pg:
@@ -4520,6 +4529,9 @@ async def check_game():
     st, ste = await dec20_sites()
     rule('the builders\' sweep is quick with many wall sites (Dec 20, P27, the stalls; his v199 log of 45 minutes: from minute 19 the rules took 124 to 158 ms of his slowest frames while his villagers built a wall of 200 pieces; E3543): 120 wall sites, 16 idle villagers and 400 more men of his, the sweep\'s slowest of three runs under 10 ms (60 to 78 ms before, on this machine), and it puts builders on as many wall sites as the crew allows, as before', st['laid'] >= 100 and st['worst'] < 10 and st['built'] == st['crew'] and st['busy'], f'{st}')
     rule('the Dec 20 sites test met no error', not ste, '; '.join(ste))
+    fa, fae = await dec20_fall()
+    rule('a walker who slips is seen to fall (Dec 20, P13, the open list item 85; Albert, Dec 15, N677: "if something turns to ice and the units slip we should see them fall"; E3544, D707): a man on foot facing right is upright as the slip starts, half down a tenth of the way in, flat on his back half way, half up at nine tenths and upright after; facing left he falls the other way; a rider staggers and does not lie down; a man held by a trap is not tipped; and the frame drawn half way through turns his picture by that angle', fa['man'] == [0, round(-fa['lie'] / 2, 3), -fa['lie'], round(-fa['lie'] * 0.4, 3), 0] and fa['left'] == fa['lie'] and fa['rider'][2] == -fa['big'] and fa['rider'][4] == 0 and fa['held'] == 0 and fa['drawn'], f'{fa}')
+    rule('the Dec 20 fall test met no error', not fae, '; '.join(fae))
     sr, sre = await dec20_stroll()
     rule('a wandering thing\'s stroll never searches the whole land (Dec 20 night, P27, the stalls; E3546, D230 stroll: on his v199 map a wild animal\'s stroll at a tile it could not reach opened 98,642 tiles in one step): twelve deer round a walled 3 by 3 they can stand in and not walk to, two minutes played, some of their searches find no way and none opens more than the stroll\'s budget', sr['ring'] == 16 and sr['pocket'] and sr['none'] > 0 and sr['most'] <= sr['stroll'], f'{sr}')
     rule('the Dec 20 stroll test met no error', not sre, '; '.join(sre))

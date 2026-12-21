@@ -1,7 +1,6 @@
-# Build (P27, the stalls, the night: a stroll's search capped, the builder pick reckoned once, the save's arrays in a plain loop, no ice asked without frost)
-dedcbaa
+# Build (P13, first build: a walker who slips is seen to fall)
+a6283d9
 index.html
-econ.js
 books/measure.js
 books/comments.js
 tools/check.py
