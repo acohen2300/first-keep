@@ -1,4 +1,7 @@
-# Build (the handoff brought up to date at about 21:30)
-9ceb04e
-docs/log/Handoff-2026-12-20.md
+# Build (the squeeze-past entry keyed apart from the food warning's cover, which it had taken the place of; a rule that no book gives one key to two entries)
+010eef5
+index.html
+books/measure.js
+tools/check.py
+RULINGS.md
 tools/build.txt

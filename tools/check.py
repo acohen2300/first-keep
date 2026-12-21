@@ -266,6 +266,10 @@ def check_books():
     for f in sorted((ROOT / 'books').glob('*.js')):
         cs = re.findall(r'^ ?"([A-Z]+[0-9]+[a-z]?)": ', f.read_text(encoding='utf-8'), re.M); twice += [f'{f.name} {c}' for c in sorted(set(cs)) if cs.count(c) > 1]
     rule('no book holds a code twice (v194: the pirates were given the Wayfarers\' code, and the later entry silently took the earlier one\'s place)', not twice, ', '.join(twice[:8]))
+    keyed = []
+    for f in sorted((ROOT / 'books').glob('*.js')):
+        ks = re.findall(r'^ ?"[A-Z]+[0-9]+[a-z]?": \{ ?"key": ?"([^"]+)"', f.read_text(encoding='utf-8'), re.M); keyed += [f'{f.name} {k}' for k in sorted(set(ks)) if ks.count(k) > 1]
+    rule('no book gives one key to two entries (Dec 20: the squeeze-past entry, D706, was given the key of the food warning\'s cover, D475, and took its place, so the ribbon never went red before the food ran out; the v201 release check found it)', not keyed, ', '.join(keyed[:8]))
     # one home: a code is in one book only
     seen = {}; twice = []
     for name, b in B.items():
