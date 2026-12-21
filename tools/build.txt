@@ -1,7 +1,4 @@
-# Build (P30 item 146: a test that plays his side through every card, age, research and unit by taps; check only)
-3074e80
-tools/check.py
-RULINGS.md
-LIST.md
+# Build (the handoff note: the main line's whole check with the play-through rule, 745 rules; the morning's summary sent)
+1ecb3cc
 docs/log/Handoff-2026-12-20.md
 tools/build.txt
