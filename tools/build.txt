@@ -1,5 +1,6 @@
-# Build (the v200 record on the main line: published about 21:07 from its release line, 725 rules and none failing)
-5d4ea90
+# Build (the squeeze limited to his own men walking or marching on his orders: with every side squeezing, a computer missed the ramp rule)
+a1aa3ac
+index.html
+books/measure.js
 RULINGS.md
-LIST.md
 tools/build.txt

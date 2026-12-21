@@ -1233,7 +1233,7 @@ function stride(u, [tx, ty], dt, near = 0) { // E100
   if (d <= v) { u.bx = tx; u.by = ty; } else { u.bx += (dx / d) * v; u.by += (dy / d) * v; u.face = dx < 0 ? -1 : 1; }
   place(u); return d <= Math.max(v, near);
 }
-const SQZ = D.squeeze, squeeze = (u, w) => { const [x, y] = w.length ? w : tileMid(w), d = Math.hypot(x - u.bx, y - u.by); if (u.pinAt !== u.at || !(d >= u.pinD - SQZ.gain * D.tile)) { u.pinAt = u.at; u.pinD = d; u.pinT = K.t; return; } if (K.t - u.pinT >= SQZ.stall && u.blk && K.t - u.blkT <= SQZ.stall && !(u.ghostT > K.t)) { u.ghost = u.blk; u.ghostT = K.t + SQZ.pass; u.pinT = K.t; } }; // E3541
+const SQZ = D.squeeze, squeeze = (u, w) => { const [x, y] = w.length ? w : tileMid(w), d = Math.hypot(x - u.bx, y - u.by); if (u.pinAt !== u.at || !(d >= u.pinD - SQZ.gain * D.tile)) { u.pinAt = u.at; u.pinD = d; u.pinT = K.t; return; } if (K.t - u.pinT >= SQZ.stall && u.blk && K.t - u.blkT <= SQZ.stall && !(u.ghostT > K.t) && SQZ.jobs.includes(u.job) && u.side === ME) { u.ghost = u.blk; u.ghostT = K.t + SQZ.pass; u.pinT = K.t; } }; // E3541
 function step(dt) { // E99
   for (const u of units) try { // E2757
     u.lvx = u.vx; u.lvy = u.vy; u.t += dt; u.mps = 0; const shoved = u.shoved; u.shoved = false;
