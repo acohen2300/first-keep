@@ -1,8 +1,11 @@
-# Build (a walker held up by his own side's people at work squeezes past them after two seconds without gain; found by the v200 release check, the ferry rule)
-4f7d8cb
-index.html
+# Build (his shots ruling, from v200's release line: shots a share of a man's height, heads a third of a long shot, fire's glow as before)
+0f3a59a
+combat.js
 books/measure.js
+books/citations.js
 books/comments.js
+books/sprites.js
+tools/check.py
 RULINGS.md
 LIST.md
 tools/build.txt
