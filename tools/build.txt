@@ -1,14 +1,4 @@
-# Build (P31e part 4, items 165 and 157: wall towers hold stocks of stone and firewood, carried in ahead from the store by a button, not with the enemy in sight; men on the wall drop stones on foes at its foot, and pour hot water once the stones are out; an empty stock means neither; E3562, E3563, D717)
-06dd68d
-books/measure.js
-books/shells.js
-books/words.js
-books/comments.js
-books/screen.js
-combat.js
-econ.js
-menu.js
+# Build (the check: the six and ten foot at a tower now meet a tower manned by three archers, near its old strength, since towers shoot only with men inside (P31 item 164); the broken band's nearness measured by the tower's own reach, wind and height counted (item 154); the v194 tower's archers put properly inside)
+75c5f78
 tools/check.py
 tools/build.txt
-RULINGS.md
-LIST.md
