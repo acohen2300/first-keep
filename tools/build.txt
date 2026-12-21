@@ -1,8 +1,4 @@
-# Build (P27, the stalls: the builders' sweep and the wall crew count in one pass over the units; his v199 log's wall-building stalls)
-76e7273
-econ.js
-books/comments.js
-tools/check.py
-RULINGS.md
-LIST.md
+# Build (the handoff brought up to date at about 21:30)
+9ceb04e
+docs/log/Handoff-2026-12-20.md
 tools/build.txt
