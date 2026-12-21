@@ -1,11 +1,14 @@
-# Build (P31f, items 159 and 167: foot soldiers cannot hurt stone walls; gates are set alight by hand; men with no way in hold at the wall; a wave picks only what it can break; his own order to strike stone refused with a note; E3559, D714)
-2fa8571
-combat.js
+# Build (P31e, item 161: the siege tower carries men onto the wall: men on foot board it by weight, it docks at a foe's wall piece, its men cross onto the wall walk, and docked it is a stair for its side; E3560, D715, N814, N815)
+73caa7e
+books/citations.js
 books/measure.js
+books/shells.js
+books/words.js
 books/comments.js
+combat.js
+econ.js
+menu.js
 tools/check.py
 tools/build.txt
 RULINGS.md
 LIST.md
-ai.js
-books/words.js
