@@ -1,8 +1,5 @@
-# Build (Dec 22, after v207's first whole check: 813 passed, 7 failed): health taken without a blow (E3594); no double count with thirst or hunger, rest only for fed people not under blows (E3595); the slower walk taken out; two rules' readings.
-3b61638
-combat.js
-index.html
-books/comments.js
+# Build (Dec 22, from v207's second whole check, cut short at rule 273): the courage rule counts only men still To the death (N676, E2962).
+c8d781d
 tools/check.py
 RULINGS.md
 tools/build.txt

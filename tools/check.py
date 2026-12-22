@@ -887,7 +887,7 @@ async def courage(heart):
     RAID = "(() => { const code = units.find((u) => u.side === 2 && fk.SH[u.code].class === 'Foot').code, N = fk.N, c = MEN.reduce((a, u) => [a[0] + u.bx / MEN.length, a[1] + u.by / MEN.length], [0, 0]), k0 = fk.tileAt(c[0] + 60, c[1]); window.RAID = []; for (let d = 0; d < 12 && RAID.length < 16; d++) for (let dx = -d; dx <= d && RAID.length < 16; dx++) for (const dy of [-d, d]) { const k = k0 + dx + dy * N; if (RAID.length < 16 && fk.walkable(k) && !units.some((u) => u.k === k)) RAID.push(fk.spawn(code, 2, k, fk.rng)); } WAR.treaty(0, 2, 'war'); RAID.forEach((e, i) => WAR.fight(e, MEN[i % MEN.length], true)); return RAID.length; })()"
     async with run.game(SEED, test=True) as pg:
         await pg.evaluate(CALM); await pg.evaluate(NOLORD); await run.step(pg, 40); await pg.evaluate(SET, heart); await run.step(pg, 40); await pg.evaluate(RAID); await run.step(pg, 60)
-        return await pg.evaluate("MEN.filter((u) => u.broke).length")
+        return await pg.evaluate("(h) => MEN.filter((u) => u.broke && !(h === 'death' && u.heart !== 'death')).length", heart)   # Dec 22: a man whose To the death has come off, his own foe dead (N676, E2962), is no longer To the death and may break; before P18 a badly wounded man forgot who struck him and never took a foe of his own
 
 async def hold_fast():
     """All foot moved out, then told Hold from the War card; twenty enemy foot are set beside them: a minute on, how far any held man moved and how many broke (N565: Hold is die in place)."""
@@ -4544,7 +4544,7 @@ async def check_game():
     sk, sl, se = await seeks()
     rule('soldiers sent at an enemy unit by a tap seek him while he walks away (Albert, Nov 26; since Dec 20 the nearest is read at its closest over the last three looks, 24 to 36 s, as riders strike and wheel off: the one look at 36 s found them 3.0 tiles off in the middle of a wheel; the register, Dec 20)', sk == [0, 4] and min(x[0] for x in sl[-3:]) < 3 and sl[-1][1] > 0 and sl[-1][2] > 0 and not se, f'picked after the tap and cavalry sent at him: {sk}; every 6 s, nearest in tiles, on him, his hurt: {sl}; errors {se}')
     cn, cf, cd = await courage('normal'), await courage('focused'), await courage('death')
-    rule('courage on the War card: eight foot set upon by sixteen; Normal ones break, Focused hold three times the losses, To death never run', cn > 0 and cf < cn and cd == 0, f'broke after a minute: Normal {cn}, Focused {cf}, To death {cd}')
+    rule('courage on the War card: eight foot set upon by sixteen; Normal ones break, Focused hold three times the losses, To death never run while it lasts (it comes off a man when the foe he took is dead, N676)', cn > 0 and cf < cn and cd == 0, f'broke after a minute: Normal {cn}, Focused {cf}, To death {cd}')
     hn, hl = await hold_fast()
     rule('Hold is die in place: the held foot neither move from their spot nor break with twenty foes on them', hn > 0 and hl[0] < 1.5 and hl[1] == 0, f'{hn} held; a minute on, the farthest moved {hl[0]} tiles, {hl[1]} broke, {hl[2]} alive')
     mt, ml = await modes()
