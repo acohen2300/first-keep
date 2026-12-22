@@ -1,7 +1,4 @@
-# Build (the outside audit of Dec 21, finding F1, before v205): the day's new harms kill what they bring to no health (stones and hot water from the wall, a tipped ladder, a broken siege tower's men, a fallen piece's men, unpaid upkeep); one rule, shown to fail on the code before
-c8cf6d0
-combat.js
-index.html
-books/comments.js
+# Build (Dec 21, the stones rule after the audit's F1, before v205): a man the stones bring to no health now dies, and those beside him break and run, so the rule that three stand and die is rewritten to what happens: every one killed and gone or broken and out of reach, one at least killed. On the code before the fix: at no health 3, gone 0.
+2a4b84e
 tools/check.py
 tools/build.txt
