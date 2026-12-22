@@ -16,3 +16,6 @@ index.html
 ai.js
 menu.js
 econ.js
+sw.js
+books/tech.js
+books/shells.js

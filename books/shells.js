@@ -31,7 +31,7 @@ BOOK("shells", {
  "BP2": {"name": "Library", "layer": 110, "size": "D10", "style": "Closed", "look": "library", "material": "timber", "ticks": ["Health", "Research"], "cite": ["N144"]},
  "BP3": {"name": "Temple", "layer": 110, "size": "D10", "style": "Closed", "look": "temple", "material": "stone", "ticks": ["Spawn", "Zeal", "Care", "Health", "Research"], "cite": ["N144", "N194"]},
  "BP4": {"name": "Baths", "layer": 110, "size": "D9", "style": "Closed", "look": "baths", "material": "timber", "ticks": ["Care", "Health"], "cite": ["N144"]},
- "BP5": {"name": "Theatre", "layer": 110, "size": "D10", "style": "Closed", "look": "theatre", "material": "timber", "ticks": ["Care", "Health"], "cite": ["N144"]},
+ "BP5": {"name": "Theater", "layer": 110, "size": "D10", "style": "Closed", "look": "theatre", "material": "timber", "ticks": ["Care", "Health"], "cite": ["N144"]},
  "BP6": {"name": "Hospital", "layer": 110, "size": "D9", "style": "Closed", "look": "hospital", "material": "timber", "ticks": ["Spawn", "Heal", "Care", "Health", "Research"], "cite": ["N144", "N194"]},
  "BP11": {"name": "Well", "layer": 110, "size": "D170", "style": "Closed", "look": "well", "material": "stone", "ticks": ["Health", "Well"], "cite": ["N802", "N822"]},
  "BP12": {"name": "Water house", "layer": 110, "size": "D8", "style": "Closed", "look": "waterhouse", "material": "stone", "ticks": ["Health", "Research", "Channel"], "cite": ["N802"]},
