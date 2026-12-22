@@ -1,4 +1,4 @@
-# Build (Dec 22, P18 second part, item 170: the rout that goes home, the chase that ends; his words of the morning recorded, N833 and N834, and three phases listed).
+# Build (Dec 22, P18 second part, item 170: the rout that goes home, the chase that ends; his words of the morning recorded, N833 and N834, and three phases listed); the check run test by test, remembered, in two halves, with a fast gate (N835).
 5f50a75
 combat.js
 books/measure.js
@@ -8,3 +8,6 @@ tools/check.py
 RULINGS.md
 LIST.md
 tools/build.txt
+tools/blocks.py
+tools/publish.py
+tools/gate.txt

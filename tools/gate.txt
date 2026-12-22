@@ -1,0 +1,10 @@
+play
+draw
+orders
+controls
+rules_bugs
+army_fixes
+computers_win
+dec21_through
+dec21_deaths
+dec21_audit
