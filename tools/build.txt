@@ -1,13 +1,8 @@
-# Build (Dec 22, P18 first part: healing inside, wounds, the pale look, the slower walk, the War card's health line; items 172, 173, 193 in part, 194).
-5b57b01
+# Build (Dec 22, after v207's first whole check: 813 passed, 7 failed): health taken without a blow (E3594); no double count with thirst or hunger, rest only for fed people not under blows (E3595); the slower walk taken out; two rules' readings.
+3b61638
 combat.js
-econ.js
 index.html
-menu.js
-books/measure.js
-books/words.js
 books/comments.js
-books/citations.js
 tools/check.py
 RULINGS.md
 tools/build.txt
