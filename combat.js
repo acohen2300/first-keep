@@ -233,7 +233,7 @@ function brain(u, dt, look) { // E396
   return false; }
 // E397
 const AN = (A.loose / A.round) * 2 * Math.PI, M = W.bow.blow, mpt = T / D.upm, reachs = new Map();
-function flyTo(v, H, w) { const k = M.drag / M.kg; let x = 0, y = 0, top = 0, vx = v * Math.cos(AN), vy = v * Math.sin(AN); for (;;) { const rx = vx - w, s = Math.hypot(rx, vy), px = x, py = y; vx -= k * s * rx * FLY.dt; vy -= (D.g + k * s * vy) * FLY.dt; x += vx * FLY.dt; y += vy * FLY.dt; top = Math.max(top, y); if (vy < 0 && y < H) return top < H ? 0 : px + ((x - px) * (py - H)) / (py - y); } } // E3556
+function flyTo(v, H, w) { if (!(v > 0) || !Number.isFinite(H) || !Number.isFinite(w)) return 0; /* E3583 */ const k = M.drag / M.kg; let x = 0, y = 0, top = 0, vx = v * Math.cos(AN), vy = v * Math.sin(AN); for (;;) { const rx = vx - w, s = Math.hypot(rx, vy), px = x, py = y; vx -= k * s * rx * FLY.dt; vy -= (D.g + k * s * vy) * FLY.dt; x += vx * FLY.dt; y += vy * FLY.dt; top = Math.max(top, y); if (vy < 0 && y < H) return top < H ? 0 : px + ((x - px) * (py - H)) / (py - y); } } // E3556
 function fly(v, h) { const k = M.drag / M.kg, P = []; let x = 0, y = h, vx = v * Math.cos(AN), vy = v * Math.sin(AN), px, py;
   for (P.push([x, y]); y >= 0; ) { const s = Math.hypot(vx, vy); vx -= k * s * vx * FLY.dt; vy -= (D.g + k * s * vy) * FLY.dt; [px, py] = [x, y]; x += vx * FLY.dt; y += vy * FLY.dt; P.push([x, y]); }
   P.land = px + ((x - px) * py) / (py - y); P.pop(); P.push([P.land, 0]); return P; }
@@ -378,7 +378,7 @@ function drawOrders(ctx, s, at, oval) { const O0 = ST.orders, [lw, rw, aw] = O0.
   const [sp, ph, dp] = L0.sway, [rx, ry] = L0.r, [t0, t1] = L0.turn; for (const u of units()) if (u.hid && u.side === ME) { const [x, y] = FK.toScreen(u.vx, u.vy); L0.at.forEach((m, i) => { const a = K.t * sp + i * ph + u.bx; ctx.fillStyle = L0.cols[i % L0.cols.length]; ctx.beginPath(); ctx.ellipse(x + m * L0.spread * s + Math.sin(a) * s, y - L0.up * s + L0.lift[i] * L0.rise * s + Math.cos(a) * dp * s, rx * s, ry * s, t0 + i * t1, ...ST.marks.arc); ctx.fill(); }); }
   ctx.restore(); }
 FK.on('spawn', (u) => { u.hp = u.hpMax = hpMax(u); u.cd = FK.rng(); u.mor = MO.full; if (u.side === ME && armed(u)) rebattalion(); });
-FK.on('start', () => { waves.fill(null); homeT = null; routSaid = -Infinity; ORD.clear(); for (const k in MS) delete MS[k]; ordT = HU.beat; rel.clear(); reachs.clear(); fresh(); sparks.length = tracers.length = 0; for (const u of units()) if (u.hp == null) Object.assign(u, { hp: hpMax(u), hpMax: hpMax(u), mor: MO.full }); for (const t of things()) if (t.kind === 'bld') fill(t); });
+FK.on('start', () => { waves.fill(null); homeT = null; routSaid = -Infinity; ORD.clear(); for (const k in MS) delete MS[k]; ordT = HU.beat; rel.clear(); reachs.clear(); fresh(); puffs.length = 0; /* E3581 */ sparks.length = tracers.length = 0; for (const u of units()) if (u.hp == null) Object.assign(u, { hp: hpMax(u), hpMax: hpMax(u), mor: MO.full }); for (const t of things()) if (t.kind === 'bld') fill(t); });
 const fill = (t) => { t.hpMax = hpMax(t); t.hp = t.done >= 1 ? t.hpMax : 1; };
 // E2834
 const MB = D.mob, civ = (u) => !!SIDES[u.side] && FK.has(u, 'Gather') && !u.inside && alive(u), ringFor = (a) => (isEl(a) ? MB.ring.elephant : rider(a) ? MB.ring.horse : MB.ring.man);

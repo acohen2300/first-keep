@@ -1,7 +1,16 @@
-# Build (the outside audit of Dec 21, finding F1, carried onto the Wells line; and the picture rules): every harm kills what it brings to no health (stones and hot water from the wall, a tipped ladder, a broken siege tower's men, a fallen piece's men, unpaid upkeep, and thirst); the picture rules count the Wall tower's picture and the two buildings the game draws, the Ladder and the Well; one rule, shown to fail on the code before
-80f4842
-combat.js
+# Build (the outside audit of Dec 21, reviewed in full; Albert, Dec 21 19:53: "Yes. Rereview it fully and fix."): F3 a new game forgets the last one's stamps (ladder turns, the snow-on-ice picture, the save warning, smoke, floating words, the raid alarm); F5 each build keeps its own offline copy from the first visit and clears First Keep's others; F7 a trade counts toward the trade tip; F8 the Relations card names the rivals as the match names them; F9 and F10 the Zeal and venture notes say what happened; F12 and F13 a flight with a broken number ends, a late voice is not counted off; F15 and F16 research names cleaned
+23701ab
 index.html
+menu.js
+econ.js
+combat.js
+sound.js
+sw.js
+books/tech.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/build.txt
+RULINGS.md
+LIST.md
+docs/log/Audit-2026-12-21.md

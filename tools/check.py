@@ -348,6 +348,7 @@ async def play(after_another=False):
         await run.step(pg, MINUTES * 60)
         return await run.fingerprint(pg), await pg.evaluate('SIDES[0].store.food + SIDES[0].store.wood') - food0, await pg.evaluate('units.length'), list(pg.errors)
 
+ZERO = "[units.filter((u) => !(u.hp > 0) && !u.gone).length, fk.blds().filter((b) => !(b.hp > 0) && !b.gone && b.done >= 1).length]"   # the outside audit of Dec 21, finding F1: nothing stands at no health
 async def deep():
     out = []
     for seed, setup, minutes, *land in DEEP:
@@ -356,10 +357,11 @@ async def deep():
             if land:
                 await pg.evaluate(f"fk.reset({seed}, '{land[0]}'); fk.pause(true); ECON.setBell(Infinity)")
                 for _ in range(minutes): await run.step(pg, 60); await pg.evaluate("(() => { const h = fk.seatOf(0); if (h) h.hp = h.hpMax; })()")
-                sea = await pg.evaluate("[1, 2, 3].map((s) => AI.mind[s].crossed || 0)"); out.append(await run.fingerprint(pg)); rule(f'deep match, seed {seed}, {minutes} minutes on {land[0]}: no errors, and a computer has crossed the sea with a wave (v167)', not pg.errors and sum(sea) >= 1, '; '.join(pg.errors[:2]) or f'waves landed by each computer {sea}'); continue   # v161: the plain match's bell rings at minute 15 and ends it, and an ended game packs to nothing, so this match's mark was the same four characters' hash on every build and every map (74234e98afe7498f) and proved only that no error was met. With the bell off it plays its twenty minutes
+                sea = await pg.evaluate("[1, 2, 3].map((s) => AI.mind[s].crossed || 0)"); zero = await pg.evaluate(ZERO); out.append(await run.fingerprint(pg)); rule(f'deep match, seed {seed}, {minutes} minutes on {land[0]}: no errors, a computer has crossed the sea with a wave (v167), and nothing is left standing at no health (the audit of Dec 21, F1)', not pg.errors and sum(sea) >= 1 and zero == [0, 0], '; '.join(pg.errors[:2]) or f'waves landed by each computer {sea}; units and buildings at no health {zero}'); continue   # v161: the plain match's bell rings at minute 15 and ends it, and an ended game packs to nothing, so this match's mark was the same four characters' hash on every build and every map (74234e98afe7498f) and proved only that no error was met. With the bell off it plays its twenty minutes
             await run.step(pg, minutes * 60); out.append(await run.fingerprint(pg)); sea = await pg.evaluate("(() => { const C = fk.blds().filter((b) => b.side > 0 && fk.has(b, 'Shore')); return [C.length, C.filter((b) => ECON.up(b) && ECON.launch(b, 'UB1')).length, units.filter((u) => u.side > 0 && u.code === 'UB1').length, Math.round(units.filter((u) => u.side > 0 && u.code === 'UB1').reduce((n, u) => n + (u.got || 0), 0))]; })()")
             used = await pg.evaluate("[1, 2, 3].map((s) => [AI.mind[s].nPost || 0, AI.mind[s].nMan || 0, SIDES[s].lord ?? '-'])")
-            rule(f'deep match, seed {seed}, {minutes} minutes, no errors', not pg.errors, '; '.join(pg.errors[:2]) or f"the computers at the end (v165, for the record, not a rule): Docks {sea[0]}, with a berth {sea[1]}, fishing boats {sea[2]}, food they landed {sea[3]}; (v175, for the record) each computer's [posts of guards made, archers sent into buildings, its lord]: {used}")
+            zero = await pg.evaluate(ZERO)
+            rule(f'deep match, seed {seed}, {minutes} minutes, no errors, and nothing is left standing at no health (the audit of Dec 21, F1)', not pg.errors and zero == [0, 0], '; '.join(pg.errors[:2]) or f"units and buildings at no health {zero}; the computers at the end (v165, for the record, not a rule): Docks {sea[0]}, with a berth {sea[1]}, fishing boats {sea[2]}, food they landed {sea[3]}; (v175, for the record) each computer's [posts of guards made, archers sent into buildings, its lord]: {used}")
     return out
 
 MINE = "things.filter((t) => t.side === 0).length"
@@ -2241,6 +2243,32 @@ async def v177_offline():
         finally:
             if up: srv.shutdown(); srv.server_close()
 
+async def dec21_offline():
+    """The outside audit of Dec 21, finding F5 (and the Nov 27 audit's E4): the offline copy. A small page is served with the game's own sw.js. First a page with no worker leaves three stores behind: First Keep's old shared one, another build's, and one that is not First Keep's. Then the game's page is opened once, with a signal, and the server is stopped: what the phone shows with no signal after that one visit, and which stores are left."""
+    import http.server, tempfile, threading, shutil
+    with tempfile.TemporaryDirectory() as tmp:
+        site = pathlib.Path(tmp); (site / 'v9').mkdir(); shutil.copy(ROOT / 'sw.js', site / 'v9' / 'sw.js')
+        (site / 'v9' / 'index.html').write_text("<!DOCTYPE html><meta charset=\"utf-8\"><title>t</title><body><p>GOOD COPY</p><script>navigator.serviceWorker.register('sw.js')</script>", encoding='utf-8')
+        (site / 'plain.html').write_text("<!DOCTYPE html><meta charset=\"utf-8\"><title>t</title><body><p>PLAIN</p>", encoding='utf-8')
+        class H(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **k): super().__init__(*a, directory=str(site), **k)
+            def log_message(self, *a): pass
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f'http://127.0.0.1:{srv.server_address[1]}'; up = True
+        try:
+            async with run.async_playwright() as p:
+                b = await p.chromium.launch(channel='chrome', args=['--no-sandbox']); pg = await (await b.new_context()).new_page()
+                await pg.goto(base + '/plain.html')
+                before = await pg.evaluate("Promise.all(['first-keep-v100', 'first-keep-/v8/', 'soren-keep'].map((n) => caches.open(n).then((c) => c.put('/old-' + n.length, new Response('old'))))).then(() => caches.keys())")
+                await pg.goto(base + '/v9/')
+                await pg.evaluate("navigator.serviceWorker.ready.then(() => new Promise((ok) => (navigator.serviceWorker.controller ? ok(1) : navigator.serviceWorker.addEventListener('controllerchange', () => ok(1)))))")
+                await pg.wait_for_timeout(600); after = await pg.evaluate("caches.keys()")
+                srv.shutdown(); srv.server_close(); up = False
+                try: await pg.goto(base + '/v9/'); await pg.wait_for_timeout(300); seen = await pg.evaluate("document.querySelector('p') ? document.querySelector('p').textContent : ''")
+                except Exception as e: seen = 'nothing: ' + str(e)[:60]
+                await b.close(); return {'before': sorted(before), 'after': sorted(after), 'seen': seen}
+        finally:
+            if up: srv.shutdown(); srv.server_close()
+
 async def v178_boat():
     """v178 (N671; the evening's measuring, item 3), the boat question in path finding. One villager's path to a tile thirty tiles off is searched while the traits book's entry for his kind counts how often it is asked for 'Float'; then the answer `floats` gives is compared with the book's for every kind of unit, asked in turn with nothing and a bare thing between, and for one thing whose kind is changed under it. In v177 the book was asked for every tile the search weighed, some thousands of times a path."""
     async with run.game(SEED) as pg:
@@ -3092,6 +3120,26 @@ async def dec21_deaths():
         await run.step(pg, 4)
         i = await J("""(() => ({ thirstGone: !!WDT.v.gone, z7: """ + Z + """ }))()""")
         return {**a, **b, **c, **d, **e, **f, 'z6': g, **i}, pg.errors[:2]
+
+async def dec21_audit():
+    """The outside audit of Dec 21, reviewed in full (Albert, 19:53: "Yes. Rereview it fully and fix."; E3581 to E3583). On the kept seed: the Relations card's names against the match's own names, one of them changed as a match's dealing changes them; three trades of his and the trade tip's count; the Zeal note with Rites researched; a venture's note when he is a vassal; then stamps of the kind a game leaves (a ladder's turn, the snow-on-ice picture's key, the save warning's time, a puff of smoke) and a new game on another seed; last, a flight asked for with a broken number, which before never ended."""
+    import asyncio
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        a = await J("""(() => { const W = fromBook('words'), tc = fk.seatOf(0); W.end.sides[1] = 'Northmen'; fk.pause(false); fk.cam.x = tc.vx; fk.cam.y = tc.vy; MENU.render(true); fk.tap(...fk.toScreen(tc.vx, tc.vy)); MENU.render(true); const vis = () => [...document.querySelectorAll('[data-v]')].filter((x) => x.offsetParent !== null), talk = vis().find((x) => x.dataset.v.startsWith('ctab|Talk')); if (talk) talk.click(); MENU.render(true);
+  const who = vis().filter((x) => x.dataset.v.startsWith('who|')).map((x) => [x.dataset.v.split('|')[1], x.textContent.trim()]).filter(([q]) => /^\\d+$/.test(q)), names = who.map(([q, t]) => [W.end.sides[+q], t.startsWith(W.end.sides[+q])]); fk.select(null); MENU.render(true); fk.pause(true);
+  for (let n = 0; n < D.milestones.learned; n++) fk.fire('traded', 0, 'wood', 'sell'); const tip = (MENU.learned.trade || []).length;
+  return { talk: !!talk, who: who.length, names, tip, need: D.milestones.learned }; })()""")
+        b = await J("""(() => { const N = fk.N, h = fk.seatOf(0), said = []; fk.on('say', (x) => said.push(x)); window.AUD = { said }; let T = null; for (let r = 5; r < 30 && !T; r++) for (let y = h.j - r; y <= h.j + h.n + r && !T; y++) for (let x = h.i - r; x <= h.i + h.n + r && !T; x++) if (!ECON.placeWhy(0, 'BP3', x, y)) T = ECON.site(0, 'BP3', x, y); if (!T) return { temple: false }; T.done = 1; T.hp = T.hpMax;
+  const k = (T.j + T.n + 1) * N + T.i, L = [0, 1, 2].map((n) => fk.spawn('UM1', 0, k + n, fk.rng)); fk.spawn('US1', 0, k + 3, fk.rng); SIDES[0].store.gold = 5000; fk.learn(0, fk.TK.rites); SIDES[0].techs.add(fk.TK.rites); const why = ECON.zealWhy ? ECON.zealWhy(0, T, L) : '', ok = ECON.zeal(0, T, L), note = said.find((w) => /Zeal on/.test(w)) || '';
+  return { temple: true, why, ok, note, secs: D.zeal.secs, more: fk.stat(T.code, 0, 'zealsecs') }; })()""")
+        await J("""(() => { const s = SIDES[0]; D.venture.lost = 0; AUD.said.length = 0; Object.assign(s, { lord: 1, loyal: 100, rebel: null }); s.gathered = 0; s.ventures = [{ amt: 100, due: -Infinity }]; return 1; })()""")
+        await run.step(pg, 4)
+        c = await J("""(() => { const s = SIDES[0], note = AUD.said.find((w) => /venture comes home/.test(w)) || ''; Object.assign(s, { lord: null }); return { vnote: note, kept: Math.round(Math.round(100 * D.venture.back) * (1 - D.vassal.share)), gross: Math.round(100 * D.venture.back), gathered: s.gathered >= 0, left: s.ventures.length }; })()""")
+        d = await J("""(() => { LADB.set(5, K.t + 500); SNOWICE.key = 'old'; failT = K.t + 500; WAR.puffs().push({ g: 'tower', x: 0, y: 0, z: 0, u: [1, 0], t0: K.t }); const before = [LADB.size, SNOWICE.key, failT > K.t, WAR.puffs().length]; fk.reset(SEED_ + 1); return { before, after: [LADB.size, SNOWICE.key, null, WAR.puffs().length], stamped: failT > K.t, t: K.t }; })()""".replace('SEED_', str(SEED)))
+        try: e = await asyncio.wait_for(J("(() => [WAR.flyTo(NaN, 0, 0), WAR.flyTo(40, NaN, 0), WAR.flyTo(0, 0, 0), WAR.flyTo(40, 0, 0) > 0])()"), 20)
+        except asyncio.TimeoutError: e = 'never ended'
+        return {**a, **b, **c, 'reset': d, 'fly': e}, pg.errors[:2]
 
 async def dec21_through(fault=None):
     """Dec 21 (P30, the open list item 146: "A test that plays your side through every age, building, unit, card and button"). Two matches, his side, his people the Romans, full stores.
@@ -4655,6 +4703,8 @@ async def check_game():
     rule('the v178 moon test met no error', not moe, '; '.join(moe))
     of = await v177_offline()
     rule('the offline copy keeps only good answers, and a server\'s error is answered with it (v177; Albert, Dec 12, N670; the outside audit\'s finding 9, one point of its four; v186, Dec 13, N676: "Do best practice"): a page served with the game\'s own sw.js is kept when it is opened with a signal; when the server answers with an error page the phone shows the kept copy (v177 to v185: the error page); with no signal after that it shows the kept copy (v176: the error page had been kept over the good copy, and that is what the phone showed)', of['seen'] == ['GOOD COPY', 'GOOD COPY', 'GOOD COPY'] and of['kept'] == 200, f"shown with a signal, at the server's error, with no signal: {of['seen']}; the kept copy's status {of['kept']}")
+    o2 = await dec21_offline()
+    rule('each build keeps its own offline copy, from the first visit, and clears First Keep\'s others (the outside audit of Dec 21, finding F5; the Nov 27 audit\'s E4; Albert, Dec 21: "Rereview it fully and fix"; N676: "Do best practice"): with First Keep\'s old shared store, another build\'s store and a store that is not First Keep\'s on the phone, the page of a build is opened once with a signal: First Keep\'s two old stores are gone, the other is untouched, and the build\'s own is there; with no signal after that one visit the phone shows the kept copy (before: every build ever opened stayed on the phone, about 9 MB each, and the game opened with no signal only after two visits)', o2['before'] == ['first-keep-/v8/', 'first-keep-v100', 'soren-keep'] and o2['after'] == ['first-keep-/v9/', 'soren-keep'] and o2['seen'] == 'GOOD COPY', f"stores before {o2['before']}, after {o2['after']}; shown with no signal after one visit: {o2['seen']!r}")
     w6, w6e = await v176_snow()
     rule('snow gathers on the trees by the source\'s rule (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; Hedstrom and Pomeroy 1998, N665): a wood can hold about 18 mm of water in hard frost, less in milder air; in light calm snow at 6 degrees of frost the load follows the rule\'s closed form to the last digit for five hundred seconds, each fall filling a share of the room left; and the trees pass through their three looks one at a time, none skipped', 17 <= w6['book'][0] <= 19 and w6['book'][2] < w6['book'][1] < w6['book'][0] and w6['fill'][0] is True and w6['fill'][1][0] < w6['fill'][1][1] < w6['fill'][1][2] < 1 and [x[1] for x in w6['fill'][2]] == [1, 2, 3] and w6['fill'][3] == 3, f"the most a wood holds in hard frost, at 6 of frost, at freezing (mm of water), the game's seconds an hour, the sky's heaviest snow (mm an hour): {w6['book']}; follows the closed form, the load's share after 20, 100 and 500 seconds, the looks' steps [second, look, share]: {w6['fill']}")
     rule('the trees shed it by wind and by warmth, by real seconds (Roesch 2001, N666): a hundred seconds of wind at 10 m/s leaves the share the rule gives, wind under 5 m/s takes nothing; a hundred seconds of air at 2 degrees leaves the share the rule gives, air at 3 degrees of frost takes nothing', w6['wind'][0] == w6['wind'][1] and 0.2 < w6['wind'][0] < 0.5 and w6['wind'][2] is True and w6['warm'][0] == w6['warm'][1] and 0.5 < w6['warm'][0] < 0.8 and w6['warm'][2] is True, f"wind [left, by the rule, 4 m/s takes nothing]: {w6['wind']}; warmth [left, by the rule, 3 of frost takes nothing]: {w6['warm']}")
@@ -4922,6 +4972,14 @@ async def check_game():
     dt, dte = await dec21_deaths()
     rule('whatever the day\'s new harms bring to no health dies (the outside audit, Dec 21, finding F1; E3580): men at a wall\'s foot struck by stones and by hot water from men on the wall, the men on a wall piece that falls, a broken siege tower\'s men, an unpaid wall piece and a villager dying of thirst, each with almost no health left, are dead and gone, and at every step none is left standing at no health', dt.get('found') and dt.get('up') == 2 and dt.get('stoneGone', 0) >= 1 and dt.get('hotGone', 0) >= 1 and dt.get('atop', 0) >= 1 and dt['fellGone'] == dt['atop'] and dt.get('aboard') and dt.get('spillGone') and dt.get('wallGone') and dt.get('thirstGone') and all(dt[z] == {'units': 0, 'blds': 0} for z in ('z1', 'z2', 'z3', 'z4', 'z5', 'z6', 'z7')), f"{dt}")
     rule('the deaths test met no error', not dte, '; '.join(dte))
+    au, aue = await dec21_audit()
+    rule('the Relations card names each rival as the match names it (the outside audit of Dec 21, finding F8; E3582): with the first rival renamed as a match\'s dealing renames them, every rival\'s tile on the Talk section of his Town Center\'s card begins with that match\'s name for it (before: Raiders, Rivals, Fortress in that order, whatever the match had dealt)', au.get('talk') and au.get('who', 0) >= 3 and all(ok for _, ok in au['names']) and 'Northmen' in [n for n, _ in au['names']], f"Talk opened {au.get('talk')}, {au.get('who')} rival tiles, [the match's name, the tile begins with it] {au.get('names')}")
+    rule('a trade of his counts toward the trade tip (the outside audit of Dec 21, finding F7; E3582): after as many trades as a tip takes to be learned, the trade tip is learned (before: never, so the tip came back whenever gold was short)', au.get('tip') == au.get('need'), f"trades counted {au.get('tip')} of {au.get('need')}")
+    rule('the Zeal note gives the seconds with research (the outside audit of Dec 21, finding F9; E3582): with Rites, Zeal lasts its 45 s and 15 more, and the note says 60 (before: 45)', au.get('temple') and au.get('ok') and f" {au['secs'] + au['more']} s" in au.get('note', '') and au['more'] > 0, f"Zeal {au.get('ok')} ({au.get('why')!r}), {au.get('secs')} s and {au.get('more')} more; the note: {au.get('note')!r}")
+    rule('a vassal\'s venture note gives what he kept (the outside audit of Dec 21, finding F10; E3582): a venture of 100 gold comes home with 140, a quarter of it goes to his lord, and the note says 105 (before: 140); the gathered tally is not below nothing', f": {au.get('kept')} gold for 100" in au.get('vnote', '') and au.get('kept') != au.get('gross') and au.get('gathered') and au.get('left') == 0, f"the note: {au.get('vnote')!r}; kept {au.get('kept')} of {au.get('gross')}")
+    rule('a new game forgets the last one\'s stamps (the outside audit of Dec 21, finding F3; E3581): a ladder\'s turn, the snow-on-ice picture\'s key, the save warning\'s time and a puff of smoke, each stamped as a game stamps them, are gone when a new game starts on another seed (before: all four stayed; a climber on a tile used before waited for the old game\'s clock)', au['reset']['before'] == [1, 'old', True, 1] and au['reset']['after'][:2] == [0, None] and au['reset']['after'][3] == 0 and not au['reset']['stamped'] and au['reset']['t'] == 0, f"before [ladder turns, picture key, warning stamped, puffs] {au['reset']['before']}, after {au['reset']['after']}, the clock {au['reset']['t']}")
+    rule('a flight asked for with a broken number is no flight (the outside audit of Dec 21, finding F12; E3583): with no speed, a height that is not a number or no speed at all, the reach is nothing, at once, and a real flight still has its reach (before: the first never ended, and the game with it)', au.get('fly') == [0, 0, 0, True], f"{au.get('fly')}")
+    rule('the audit test met no error', not aue, '; '.join(aue))
     rule('a fallen man keeps his picture (v189, E2988; v191, E2991): the picture a Villager falls as is his standing picture, and a Robber of no side falls as his own unpainted standing picture', u9['lying'] == [True, True], f"{u9['lying']}")
     rule('repainted pictures are kept within their room (v189, E2987; Albert, Dec 16: "Is 4mg too big for a game?"): every pose of every look asked for in all four sides\' colours at the largest size is more than the room holds, the pixels held never pass the room by more than the one picture being made, the count kept is the pixels really held, and the first one made, long dropped, is made again when asked for', u9['room'][4] > u9['room'][0] and u9['room'][1] <= u9['room'][0] + 700000 and u9['room'][2] == u9['room'][3] and u9['room'][5] and u9['room'][6], f"room, most held, held at the end, counted at the end, asked for, first made again, same size: {u9['room']}")
     rule('the v189 test met no error', not u9e, '; '.join(u9e))
