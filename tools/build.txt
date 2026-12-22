@@ -1,5 +1,5 @@
-# Build (Dec 22, from v207's third whole check: 814 passed, 2 failed, both tests leaning on the dice): the stroll rule watches only things after nobody; the play-through's rig stands lost buildings again each round.
-8809101
-tools/check.py
+# Build (the v207 record, Dec 22): v207 as published from 49be06a; the kept matches as its check accepted them.
+49be06a
+tools/kept.json
 RULINGS.md
 tools/build.txt
