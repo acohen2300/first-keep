@@ -1,13 +1,18 @@
-# Build (Dec 22, P18 second part, item 170: the rout that goes home, the chase that ends; his words of the morning recorded, N833 and N834, and three phases listed); the check run test by test, remembered, in two halves, with a fast gate (N835).
-5f50a75
-combat.js
-books/measure.js
-books/comments.js
-books/citations.js
+# Build (Dec 22 afternoon: v208's record; Prep's boards as real planks, his "Sure build", N837; the rest of P18, the lure first, item 171; the check's long tests first and the gate list from the measured timings).
+8612ce5
+tools/kept.json
+tools/build.txt
+tools/blocks.py
+tools/gate.txt
 tools/check.py
 RULINGS.md
 LIST.md
-tools/build.txt
-tools/blocks.py
-tools/publish.py
-tools/gate.txt
+books/citations.js
+books/measure.js
+books/comments.js
+books/words.js
+combat.js
+index.html
+ai.js
+menu.js
+econ.js

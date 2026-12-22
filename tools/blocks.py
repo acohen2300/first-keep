@@ -14,6 +14,7 @@ import ast, asyncio, hashlib, json, os, pathlib, subprocess, sys, time
 
 MEMORY = 1    # raise by one whenever this file changes what a block does or keeps: everything remembered is then forgotten
 WORKERS = 2
+LONG = 180    # seconds: a test that took this long last time is started first
 FLAGS = ('--deep', '--fast')
 OUTSIDE = {'.git', 'docs', 'node_modules', '__pycache__'}
 NOT_GAME = {'tools/check.py', 'tools/blocks.py', 'tools/build.txt', 'tools/kept.json', 'tools/gate.txt', 'tools/publish.py'}
@@ -269,7 +270,10 @@ def main(G, src, root, argv):
     miss = [b['i'] for b in tests if b['i'] in want and not _get(b['key'])]; procs = []
     if len(miss) > 1 and '--one' not in argv:
         claims = STORE / 'claims' / f'{int(time.time())}-{os.getpid()}'; claims.mkdir(parents=True, exist_ok=True); (STORE / 'logs').mkdir(parents=True, exist_ok=True)
-        (claims / 'spec.json').write_text(json.dumps({'blocks': miss, 'claims': str(claims)}))
+        try: took = json.loads((STORE / 'times.json').read_text())
+        except Exception: took = {}
+        first = sorted((i for i in miss if took.get(plan.blocks[i]['name'], 0) >= LONG), key=lambda i: -took[plan.blocks[i]['name']])   # the long ones first, so neither half ends alone on one
+        (claims / 'spec.json').write_text(json.dumps({'blocks': first + [i for i in miss if i not in first], 'claims': str(claims)}))
         for n in range(WORKERS):
             procs.append(subprocess.Popen([sys.executable, 'check.py', f"--worker={claims / 'spec.json'}"] + [a for a in argv if a in FLAGS], cwd=root / 'tools', stdout=open(STORE / 'logs' / f'half{n}.log', 'a'), stderr=subprocess.STDOUT))
         print(f"note  {len(miss)} of {len(tests)} tests to run, in two halves at once; {len(want) - len(miss)} remembered" + (f"; {len(tests) - len(want)} left to the nightly whole check" if fast else ''), flush=True)
@@ -305,6 +309,12 @@ def main(G, src, root, argv):
     for p in procs:
         if p.wait(): print(f'note  a half stopped early (code {p.returncode}); its tests were run here instead: see {STORE / "logs"}')
     STORE.mkdir(parents=True, exist_ok=True); (STORE / 'seen.json').write_text(json.dumps(sorted(passed)))
+    try: took = json.loads((STORE / 'times.json').read_text())
+    except Exception: took = {}
+    for b in tests:
+        e = _get(b['key'])
+        if e: took[b['name']] = max(e['secs'], took.get(b['name'], 0) if b['name'] == 'play' else 0)
+    (STORE / 'times.json').write_text(json.dumps(took))
     if alone: print('note  failed beside another test and passed alone: ' + ', '.join(alone))
     print(f"note  the game rules: {ran} tests run, {kept_n} remembered" + (f", {len(tests) - len(want)} not run (fast gate: the nightly whole check runs them)" if fast else '') + f"; {round(time.time() - t0)} s")
 
