@@ -1,5 +1,5 @@
-# Build (Dec 22, from v207's second whole check, cut short at rule 273): the courage rule counts only men still To the death (N676, E2962).
-c8d781d
+# Build (Dec 22, from v207's third whole check: 814 passed, 2 failed, both tests leaning on the dice): the stroll rule watches only things after nobody; the play-through's rig stands lost buildings again each round.
+8809101
 tools/check.py
 RULINGS.md
 tools/build.txt
