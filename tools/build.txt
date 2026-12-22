@@ -1,4 +1,7 @@
-# Build (the check, before v205): the two picture rules count the Wall tower's picture (P31c: 51 buildings, 202 pictures) and the Ladder, drawn by the game (P31e: one building without a picture); the v205 run stopped on them
-bc75fc6
+# Build (the outside audit of Dec 21, finding F1, before v205): the day's new harms kill what they bring to no health (stones and hot water from the wall, a tipped ladder, a broken siege tower's men, a fallen piece's men, unpaid upkeep); one rule, shown to fail on the code before
+c8cf6d0
+combat.js
+index.html
+books/comments.js
 tools/check.py
 tools/build.txt
