@@ -1,5 +1,4 @@
-# Build (Dec 21): the archers' knot rule's limits set from a measured spread (22 s, 12 men; the count moves with the dice alone).
-ba6fe6f
+# Build (Dec 21): the Pictures book rule counts the Wall tower's picture (133 entries, 51 buildings, 771 pictures), carried from the publishing line.
+d7492aa
 tools/check.py
 tools/build.txt
-RULINGS.md
