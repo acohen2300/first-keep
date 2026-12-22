@@ -1,10 +1,10 @@
-# Build (Dec 22 afternoon: v208's record; Prep's boards as real planks, his "Sure build", N837; the rest of P18, the lure first, item 171; the check's long tests first and the gate list from the measured timings).
-8612ce5
+# Build (Dec 22, from v209: its record; the rest of P18, the lure first, item 171).
+c372a7a
 tools/kept.json
 tools/build.txt
+tools/check.py
 tools/blocks.py
 tools/gate.txt
-tools/check.py
 RULINGS.md
 LIST.md
 books/citations.js
