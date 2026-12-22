@@ -1,9 +1,8 @@
-# Build (Dec 22, from v209: its record; the rest of P18, the lure first, item 171).
-c372a7a
+# Build (Dec 22 evening, from v211: its record; then P35, water defence and tides).
+9b13257
 tools/kept.json
 tools/build.txt
 tools/check.py
-tools/blocks.py
 tools/gate.txt
 RULINGS.md
 LIST.md
@@ -11,9 +10,9 @@ books/citations.js
 books/measure.js
 books/comments.js
 books/words.js
+books/colours.js
 combat.js
 index.html
 ai.js
 menu.js
 econ.js
-books/colours.js
