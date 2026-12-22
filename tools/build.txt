@@ -1,16 +1,18 @@
-# Build (the outside audit of Dec 21, reviewed in full; Albert, Dec 21 19:53: "Yes. Rereview it fully and fix."): F3 a new game forgets the last one's stamps (ladder turns, the snow-on-ice picture, the save warning, smoke, floating words, the raid alarm); F5 each build keeps its own offline copy from the first visit and clears First Keep's others; F7 a trade counts toward the trade tip; F8 the Relations card names the rivals as the match names them; F9 and F10 the Zeal and venture notes say what happened; F12 and F13 a flight with a broken number ends, a late voice is not counted off; F15 and F16 research names cleaned
-23701ab
+# Build (P33, second part; Albert, Dec 21 2026, N800 to N802 and 19:05 and 19:11, N824: "Yes. Make sure you source citation and index it accordingly"): the Water house (item 182) with Clean water moved to it; the channel and its router (183), its plan from the Water house's card with each choice priced red to green and the crew in its cost (184), and where it ends (185): a noria on a river lifts the water to the top of its bank, sourced (N825, N826), and the channel keeps that level to the Town Center or the Aqueduct on arches, in trenches or through tunnels (N827, N828; law QDE); ending at a Town Center it waters every home, at the Aqueduct it feeds the tank its research needs; a cut channel sends the town back to its wells (187)
+1d46da0
 index.html
 menu.js
 econ.js
-combat.js
-sound.js
-sw.js
+ai.js
+books/shells.js
+books/measure.js
+books/screen.js
 books/tech.js
+books/words.js
+books/laws.js
 books/comments.js
 books/citations.js
 tools/check.py
 tools/build.txt
 RULINGS.md
 LIST.md
-docs/log/Audit-2026-12-21.md
