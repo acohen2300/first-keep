@@ -1,4 +1,4 @@
-# Build (the check: the controls test primes an enemy standing outside the citadel, since one by the Throne in it is behind the Throne's picture and the tap takes the Throne)
-cd279ac
+# Build (the check, before v205): the two picture rules count the Wall tower's picture (P31c: 51 buildings, 202 pictures) and the Ladder, drawn by the game (P31e: one building without a picture); the v205 run stopped on them
+bc75fc6
 tools/check.py
 tools/build.txt
