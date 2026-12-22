@@ -1,4 +1,6 @@
-# Build (Dec 21): the Pictures book rule counts the Wall tower's picture (133 entries, 51 buildings, 771 pictures), carried from the publishing line.
-d7492aa
-tools/check.py
+# Build (Dec 21, late): a chaser takes a new road when his road no longer leads to his quarry (E3587), found by the Defend ring rule on the Wells line.
+866219d
+combat.js
+books/comments.js
+RULINGS.md
 tools/build.txt
