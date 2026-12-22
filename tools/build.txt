@@ -1,4 +1,5 @@
-# Build (Dec 21, before v205): the Pictures book rule counts the Wall tower's picture (133 entries, 51 buildings, 771 pictures); the third count rule the Wall tower's picture left stale, found by the v205 check at rule 525.
-c30d0d8
-tools/check.py
+# Build (the v205 record, Dec 22): v205 as published from 4b5acab; the kept matches as its check accepted them.
+4b5acab
+tools/kept.json
+RULINGS.md
 tools/build.txt
