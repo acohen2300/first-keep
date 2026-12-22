@@ -1,6 +1,5 @@
-# Build (Dec 21, late): a chaser takes a new road when his road no longer leads to his quarry (E3587), found by the Defend ring rule on the Wells line.
-866219d
-combat.js
-books/comments.js
+# Build (Dec 22, from the dry run on the Wells line): the computer's Well rule given its test step; the play-through rig stands its channels (the Water wheel's and the Aqueduct's researches need flowing water).
+d9a7514
+tools/check.py
 RULINGS.md
 tools/build.txt
