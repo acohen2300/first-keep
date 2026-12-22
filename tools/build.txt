@@ -1,5 +1,5 @@
-# Build (Dec 22, from the dry run on the Wells line): the computer's Well rule given its test step; the play-through rig stands its channels (the Water wheel's and the Aqueduct's researches need flowing water).
-d9a7514
-tools/check.py
+# Build (Dec 22): the two lines joined; the v205 record and its kept matches carried onto this line.
+628a1a2
 RULINGS.md
+tools/kept.json
 tools/build.txt
