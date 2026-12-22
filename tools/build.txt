@@ -1,4 +1,11 @@
-# Build (Dec 21, the stones rule after the audit's F1, carried to the Wells line): a man the stones bring to no health dies, and those beside him break and run; the rule says so (on the code before the fix: at no health 3, gone 0).
-4595939
+# Build (Dec 21, the audit's fix list, his N831; and what the dry run of the whole check found): Rival mode's safety net narrowed (E3586); the Oak's name; the thirst clock reset at a new game (E3581); the ghost test without the starting Well.
+83a74cc
+ai.js
+combat.js
+books/sprites.js
+books/comments.js
+books/citations.js
 tools/check.py
 tools/build.txt
+RULINGS.md
+docs/log/Audit-2026-12-21.md
