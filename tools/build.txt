@@ -1,5 +1,8 @@
-# Build (Dec 22): the two lines joined; the v205 record and its kept matches carried onto this line.
-628a1a2
+# Build (Dec 22, after v206's first whole check: 811 passed, 2 failed): the renamed researches' short names; a standing group keeps its middle at a new shape (E3592); the likeness rule's limit.
+c6cb830
+combat.js
+books/words.js
+books/comments.js
+tools/check.py
 RULINGS.md
-tools/kept.json
 tools/build.txt
