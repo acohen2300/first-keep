@@ -1,5 +1,12 @@
-# Build (P33, the noria's look, seen in the game): the wheel stands in a stone basin the size of its two tiles, which the channel leaves from, so the wheel and the channel read as one work
-81949c5
-index.html
+# Build (P33, third part; Albert, Dec 21 2026, N800 to N802; items 186 and 188): the Mill's Water wheel is researched only with a Mill by a river or a flowing channel (Barbegal, N829); with Waterworks, pumps lift a channel's water to 36.6 m where a wheel lifts 21 (Morice's pumps at London Bridge, N830); one rule, the test shown to fail on the code before
+3a5f5c4
+econ.js
 books/measure.js
+books/words.js
+books/laws.js
+books/comments.js
+books/citations.js
+tools/check.py
 tools/build.txt
+RULINGS.md
+LIST.md
