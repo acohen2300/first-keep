@@ -1,5 +1,10 @@
-# Build (the v207 record, Dec 22): v207 as published from 49be06a; the kept matches as its check accepted them.
-49be06a
-tools/kept.json
+# Build (Dec 22, P18 second part, item 170: the rout that goes home, the chase that ends; his words of the morning recorded, N833 and N834, and three phases listed).
+5f50a75
+combat.js
+books/measure.js
+books/comments.js
+books/citations.js
+tools/check.py
 RULINGS.md
+LIST.md
 tools/build.txt
