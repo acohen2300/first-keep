@@ -1147,7 +1147,7 @@ function pace(u, g = footing(u)) { // E361
   const eta = (1 + stat(c, s, 'mud') * g.mud + stat(c, s, 'snow') * g.snow) * (inWoods(u.k) ? D.woods.eta : 1); // E374
   const a = PAN.walk * eta * M, b = PAN.grade * PACE.pct * Math.max(0, eta * M * g.rise), q = PAN.stand * m + PAN.load * M * (L / m) ** 2 - (PAN.stand + PAN.walk * v0 * v0) * m;
   const v = (Math.sqrt(b * b - 4 * a * q) - b) / (2 * a); // E375
-  return Object.entries(PACE.state).reduce((v, [k, f]) => (u[k] ? v * f : v), (inWoods(u.k) && SH[c].mount ? Math.min(v, D.woods.walk) : v) * (u.pacex ?? D.bases.pace) * evKnob('spd') * (1 - FAM.pace * (1 - (u.fam ?? 1)))) * (1 - (!!u.wary && (g.ice * (g.need - Math.min(g.need, g.on))) / g.need)) * weatherShare(c, s, true); // E2852
+  return Object.entries(PACE.state).reduce((v, [k, f]) => (u[k] ? v * f : v), (inWoods(u.k) && SH[c].mount ? Math.min(v, D.woods.walk) : v) * (u.pacex ?? D.bases.pace) * hurtPace(u) /* E3589 */ * evKnob('spd') * (1 - FAM.pace * (1 - (u.fam ?? 1)))) * (1 - (!!u.wary && (g.ice * (g.need - Math.min(g.need, g.on))) / g.need)) * weatherShare(c, s, true); // E2852
 }
 // E89
 function around(k, f, who) { const i = k % N, j = (k - i) / N, h = hAt(k); for (const [dx, dy] of D.ways) { const x = i + dx, y = j + dy, q = y * N + x; if (x < 0 || y < 0 || x >= N || y >= N || !stepOk(h, q, who)) continue; if (dx && dy && !(walkable(j * N + x, who) && walkable(y * N + i, who))) continue; f(q, dx && dy); } } // E91
@@ -1322,6 +1322,8 @@ function slide(u, dt) { // E113
   if (!walkable(k, u)) { u.slide = null; return; }
   u.bx = nx; u.by = ny; u.slide.vx *= f; u.slide.vy *= f; place(u);
 }
+const paleOf = (u) => { const W = D.wounds; if (SH[u.code].body !== W.body || !u.hpMax || !(u.hp < u.hpMax)) return 0; const [c2, , c4] = D.shock, p = clamp((1 - u.hp / u.hpMax - c2) / (c4 - c2), 0, 1) * W.pale; return u.wst === 'worse' && !still() ? p * (1 + Math.sin((K.t * Math.PI) / W.pulse)) * HALF : p; }; // E3590
+const hurtPace = (u) => { const lost = u.hpMax ? 1 - u.hp / u.hpMax : 0, c3 = D.shock[1]; return SH[u.code].body === D.wounds.body && lost > c3 ? 1 - (lost - c3) : 1; }; // E3589
 function swayOf(u) { // E115
   const b = gait(u.code); if (u.hp == null || !u.hpMax || !b.com) return 0;
   const lost = 1 - u.hp / u.hpMax, [, c3, c4] = D.shock; if (lost <= c3) return 0;
@@ -1825,7 +1827,7 @@ function drawUnit(u, x, y, s) { const L = DRS.lean, Bd = DRS.body, M = DRS.mark,
   const lunge = still() || ha > ls || FX ? null : near ? Math.sin((ha / ls) * Math.PI) * lp * s : ha < ks ? -kp * s * (1 - ha / ks) : null, recoil = still() || !(hu <= rs) ? null : -rp * s * (1 - hu / rs), bx = x + lx + u.face * (lunge + recoil), by = y + ly - bob;
   const th = swayOf(u) + fallOf(u) /* E3544 */, sp = unitSprite(u, s), pop = popC((K.t - (BORN.get(u) ?? -Infinity)) / STG.born), ga = K.t - (GLOW.get(u) ?? -Infinity), [, gl, gal] = STG.wave.slice(1);
   ctx.save(); ctx.translate(bx, by); if (th) ctx.rotate(th); if (u.face < 0) ctx.scale(-1, 1); blit(sp, null, null, s * pop); if (sp.pic && PIC.pennant && (SPRITE[U[u.code][1]] || {}).elite && rankOf(u.code, u.side)) { const pn = picOf(PIC.pennant.poses.stand, s, PIC.pennant.q), [, px, py] = SPRITE.pennant.parts[0]; if (pn) blit(pn, px * s, py * s, s * pop); } /* E2999 */ if (u.load > 0 && u.carry && moving(u) && C.bundle[u.carry] && !(FX && FX.carry)) { /* E3052 */ const BD = D.bundle; ctx.fillStyle = C.bundle[u.carry]; ctx.strokeStyle = C.bundle.ink; ctx.lineWidth = DRS.foot; ctx.beginPath(); ctx.ellipse(-BD.dx * s, -BD.dy * s, BD.rx * s, BD.ry * s, 0, -Math.PI, Math.PI); ctx.fill(); ctx.stroke(); } if (ga >= 0 && ga < gl) { // E929
-  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = gal * Math.sin((ga / gl) * Math.PI); blit(sp, null, null, s); } ctx.restore();
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = gal * Math.sin((ga / gl) * Math.PI); blit(sp, null, null, s); } { const pl = paleOf(u); if (pl > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = pl; blit(sp, null, null, s * pop); } } /* E3590 */ ctx.restore();
   if (u.fire > 0) { const z = s / FIG(), F = HULL.fire; blaze(x, y - F.up * z, z * F.big, u.fire, F.wide); } /* E3025 */ if (u.side !== ME && !inSight(u)) return; const [small, big, wide] = M.lift, [bw, bl, bf] = M.bar, [boxW] = LOOKBOX[SH[u.code].look] || [], top = y - (boxW > wide ? big : small) * s, [bx0, by0, br, bp, m0, m1, m2] = M.badge, [lw0, lw1, lw2] = M.line.slice(1), [iz, iF] = M.idle;
   if (armed && u.job !== 'rout' && u.mor < bf * D.nerve.full) bar(x, top - bl, Math.max(bw, bw * s), u.mor / D.nerve.full, CDR.nerve);
   if (WAR.broken(u)) { const cx = x + bx0 * s, cy = top - by0, [fh, fw, ft] = M.white; ctx.strokeStyle = CDR.shade; ctx.lineWidth = lw2; ctx.beginPath(); ctx.moveTo(cx, cy + m0 * s); ctx.lineTo(cx, cy - fh * s); ctx.stroke(); ctx.fillStyle = CDR.white; ctx.beginPath(); ctx.moveTo(cx, cy - fh * s); ctx.lineTo(cx + fw * s, cy - (fh - ft * DRW.half) * s); ctx.lineTo(cx, cy - (fh - ft) * s); ctx.closePath(); ctx.fill(); ctx.stroke(); } /* E2809 */

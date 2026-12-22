@@ -539,7 +539,7 @@ function campRaise(dt) { const S = things().filter((b) => b.camp && alive(b) && 
   for (const u of at1) { const b = u.site, T1 = FK.stat(b.code, b.side, 'build'), c = ~~b.crew + hand.get(b), k = ((hands(u) * Math.pow(c, D.crew)) / c) * dt / T1;
     if (up(b)) b.hp = Math.min(b.hpMax, b.hp + ((b.hpMax * D.rising.rise * hands(u)) / T1) * dt); else { b.done = Math.min(CA.built, b.done + k); b.hp = up(b) ? b.hpMax : Math.min(b.hpMax, b.hp + b.hpMax * D.rising.rise * k); } } }
 function sendHome(u) { const H1 = (t) => t.kind === 'bld' && t.side === u.side && FK.has(t, 'Heal') && up(t) && alive(t), tent = things().find((t) => H1(t) && t.camp && dist(t, u) < D.heal[t.code].r * D.tile), hosp = tent && things().find((t) => H1(t) && !t.camp); // E501
-  if (!hosp) return; WAR.march(u, FK.tileAt(hosp.bx, hosp.by)); u.goingHome = true; if (u.side === ME) tell(CW.home, { name: FK.rankName(u.code, u.side) }); }
+  if (!hosp || u.den || u.inside) return; if (!(hold(hosp) > inN(hosp) && garrison([u], hosp) > 0)) WAR.march(u, FK.tileAt(hosp.bx, hosp.by)); /* E3588 */ u.goingHome = true; if (u.side === ME) tell(CW.home, { name: FK.rankName(u.code, u.side) }); }
 // E502
 const depots = (side) => bldsOf(side, 'Supply').filter(alive), depotFor = (u) => depots(u.side).find((d) => dist(d, u) < CA.reach * D.tile) || null; let hungryT = -Infinity;
 function camped(u, e) { const d = WAR.armed(u) && !u.inside && depotFor(u); if (!d) { u.unfed = false; return null; } if (d.supply >= e) { d.supply -= e; u.unfed = false; return e; }

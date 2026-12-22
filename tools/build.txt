@@ -1,5 +1,13 @@
-# Build (the v206 record, Dec 22): v206 as published from a962e4b; the kept matches as its check accepted them.
-a962e4b
-tools/kept.json
+# Build (Dec 22, P18 first part: healing inside, wounds, the pale look, the slower walk, the War card's health line; items 172, 173, 193 in part, 194).
+5b57b01
+combat.js
+econ.js
+index.html
+menu.js
+books/measure.js
+books/words.js
+books/comments.js
+books/citations.js
+tools/check.py
 RULINGS.md
 tools/build.txt
