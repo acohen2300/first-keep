@@ -1,11 +1,5 @@
-# Build (Dec 21, the audit's fix list, his N831; and what the dry run of the whole check found): Rival mode's safety net narrowed (E3586); the Oak's name; the thirst clock reset at a new game (E3581); the ghost test without the starting Well.
-83a74cc
-ai.js
-combat.js
-books/sprites.js
-books/comments.js
-books/citations.js
+# Build (Dec 21): the archers' knot rule's limits set from a measured spread (22 s, 12 men; the count moves with the dice alone).
+ba6fe6f
 tools/check.py
 tools/build.txt
 RULINGS.md
-docs/log/Audit-2026-12-21.md
