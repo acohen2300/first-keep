@@ -1,5 +1,5 @@
-# Build (Dec 22 evening, from v211: its record; then P35, water defence and tides).
-9b13257
+# Build (Dec 22 night, from v212: its record; P35, the tide that moves the shore first, then chains, stakes and fire ships; his N842).
+3e36058
 tools/kept.json
 tools/build.txt
 tools/check.py
@@ -16,6 +16,4 @@ index.html
 ai.js
 menu.js
 econ.js
-sw.js
-books/tech.js
-books/shells.js
+sound.js
