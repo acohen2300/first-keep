@@ -77,3 +77,4 @@ books/looks/wboat.js
 books/looks/wolf.js
 tools/art/cut.py
 tools/art/pack.py
+docs/log/Audit-2026-12-23.md
