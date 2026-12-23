@@ -39,5 +39,6 @@ BOOK("colours", {
  "C77": {"key": "gunsmoke", "value": "#e4e1d8", "name": "black powder's smoke (P23, D681): a dirty white, as the cloud over a firing line was, so it reads over grass, sand and water. Tuning, by eye on phone-size pictures.", "cite": ["N790"], "law": []},
  "C78": {"key": "fireGlow", "value": "#ff7a1a73", "name": "the glow round a burning shot in the air (P23, D680): a see-through orange, so a volley of fire arrows reads as fire from afar. Tuning, by eye on phone-size pictures.", "cite": ["N789"], "law": []},
  "C79": {"key": "sick", "value": "#a8743f", "name": "a sick man's health bar (Albert, Dec 23, N849: \"Turn the bar to brown. That\u2019s no one\u2019s color.\"; it was a yellow-green dot, P18): brown, the walking line's wet-earth brown, which no side wears", "cite": ["N806", "N849"], "law": []},
- "C80": {"key": "chain", "value": "#2e2f36", "name": "the links of a chain across the water (E3611): dark wrought iron, a blue-black that reads on the sea's blue and on the sand (art, by eye on phone-size pictures)", "cite": ["N845"], "law": []}
+ "C80": {"key": "chain", "value": "#2e2f36", "name": "the links of a chain across the water (E3611): dark wrought iron, a blue-black that reads on the sea's blue and on the sand (art, by eye on phone-size pictures)", "cite": ["N845"], "law": []},
+ "C81": {"key": "sickBad", "value": "#ffd21f", "name": "the bar of a sick man in danger (Albert, Dec 23, N854; E3627): yellow, the idle ring's (C24), which no side wears; it pulses", "cite": ["N854"], "law": []}
 });

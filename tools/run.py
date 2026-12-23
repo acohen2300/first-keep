@@ -35,9 +35,10 @@ def served(root=ROOT):
     finally: s.shutdown()
 
 @contextlib.asynccontextmanager
-async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True):
+async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True, looks=True):
     """A page with a match begun from `seed` and held still: nothing moves until step() is called.
-    setup: labels to tap on the new-game screen first. begin=False stops on that screen. test: the game's own test mode (full stores); a word instead of True opens the page with that word (?trial, the art trial). cover: record which functions run."""
+    setup: labels to tap on the new-game screen first. begin=False stops on that screen. test: the game's own test mode (full stores); a word instead of True opens the page with that word (?trial, the art trial). cover: record which functions run.
+    looks: every unit's look is read before the match begins (E3624: the page reads a look only when a unit wears it; the tests written before that expect every picture there); False leaves the page to ask for them itself."""
     with served(root) as url:
         async with async_playwright() as p:
             b = await p.chromium.launch(channel='chrome', args=['--no-sandbox', '--enable-unsafe-swiftshader'])
@@ -51,6 +52,7 @@ async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True)
                 await pg.cdp.send('Profiler.enable'); await pg.cdp.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False})
             await pg.goto(f'{url}/index.html' + (f'?{test}' if isinstance(test, str) else '?test' if test else ''))
             await pg.locator('button:has-text("Start")').first.wait_for(timeout=240000)
+            if looks: await pg.evaluate('FK.looksAll().then(() => true)')
             for label in setup:
                 try: await tap(pg, label)
                 except RuntimeError as e: pg.errors.append(str(e))
