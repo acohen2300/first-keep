@@ -92,6 +92,7 @@ The order (hardest and longest first; a later phase may be pulled forward only w
 - [x] The sick man's bar is brown, the dot gone (Dec 23, his N849: "Turn the bar to brown. That's no one's color."; RULINGS, "The sick man's bar, as built"). Left out, his to ask for: the white and red steps of his first thought.
 - [x] The art trial page, ?trial (Dec 23, his N849; RULINGS, "The art trial page, as built"): his Hoplites and Knights standing at the start; a film of them sent to him.
 - [x] The new art, all fifty units on eight sides (Dec 23, his N852, answers 11 and 12; the art chat's pack, N856; RULINGS, "The art chat's pack brought in"): in the game; workers turn to their work (E3634). Open, for a second pass of the art: the Scout walking right or away, the Siege tower's hides, the Man-at-arms's second blade, the Galleon from the front; the buildings' pack (the Well on five sides).
+- [~] The Heavy trebuchet (Dec 23, his N852, answer 8; RULINGS, "The Heavy trebuchet, as built"): built for him; open: the computers do not train it yet; a picture of a cart of timbers for its parts.
 - [~] The computers spend to win (Dec 23, his N852, answer 10): first cut written, set aside unmeasured (RULINGS); next after the art.
 - [!] P36 The peoples by history (191): parked by him, Dec 21 09:28 (N800): "For the peoples - park it. Leave the game as is for now".
 
