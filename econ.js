@@ -301,7 +301,7 @@ function seeds() { for (const u of units()) { const t = u.seed; if (!t) continue
 const ML = D.mill; function mills() { const M = FK.blds().filter((m) => m.code === ML.at && up(m) && !m.gone); for (const t of FK.blds()) if (FK.has(t, 'Soil')) t.mill = up(t) && M.some((m) => m.side === t.side && gap(t, m) <= ML.reach); } // E3285
 const cutOut = (side, at) => things().filter((q) => q.side === side && q.max && !q.amount && (FK.SH[at.code].drop || []).includes(yieldOf(q))), replantAll = (side, at) => cutOut(side, at).sort((a, b) => dist(a, at) - dist(b, at)).filter((q) => replant(side, q)).length;
 function hunt(side, a, v) { const free = (q) => idleU(q), u = v || villagersOf(side).filter((q) => !posted(q) && jobOf(q) !== 'build').sort((p, q) => free(q) - free(p) || dist(p, a) - dist(q, a)).shift(); if (u) { WAR.fight(u, a); u.then = 'fight'; } return u; } // E354
-const stroke = (u, t, ev) => { u.face = t.bx < u.bx ? -1 : 1; const beat = Math.floor(u.t / D.beat); if (beat !== u.beat && beat % 2 === 0) FK.fire('event', ev, t, u); u.beat = beat; }; // E224
+const stroke = (u, t, ev) => { u.face = t.bx < u.bx ? -1 : 1; FK.faceTo(u, t.bx - u.bx, t.by - u.by); /* E3634 */ const beat = Math.floor(u.t / D.beat); if (beat !== u.beat && beat % 2 === 0) FK.fire('event', ev, t, u); u.beat = beat; }; // E224
 const WK = []; FK.on('start', () => { WK.length = 0; for (const t of all()) { t.wk = t.crew = 0; t.wkd = false; } }); // E1008
 FK.on('tick', (dt) => {
   if (result) return; bell += dt;
