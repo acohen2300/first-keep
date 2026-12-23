@@ -1,4 +1,4 @@
-# Build (Dec 22 night, from v212: its record; P35, the tide that moves the shore first, then chains, stakes and fire ships; his N842).
+# Build (Dec 22 night, from v212: its record; P35, the tide that moves the shore first, then chains, stakes and fire ships; his N842); then his 8-sided art, a trial on the Hoplite and the Knight (N844), and the whole check's six failures mended.
 3e36058
 tools/kept.json
 tools/build.txt
@@ -17,3 +17,4 @@ ai.js
 menu.js
 econ.js
 sound.js
+books/art.js
