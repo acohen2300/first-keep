@@ -37,7 +37,7 @@ def served(root=ROOT):
 @contextlib.asynccontextmanager
 async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True):
     """A page with a match begun from `seed` and held still: nothing moves until step() is called.
-    setup: labels to tap on the new-game screen first. begin=False stops on that screen. test: the game's own test mode (full stores). cover: record which functions run."""
+    setup: labels to tap on the new-game screen first. begin=False stops on that screen. test: the game's own test mode (full stores); a word instead of True opens the page with that word (?trial, the art trial). cover: record which functions run."""
     with served(root) as url:
         async with async_playwright() as p:
             b = await p.chromium.launch(channel='chrome', args=['--no-sandbox', '--enable-unsafe-swiftshader'])
@@ -49,7 +49,7 @@ async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True)
             if cover:
                 pg.cdp = await pg.context.new_cdp_session(pg)
                 await pg.cdp.send('Profiler.enable'); await pg.cdp.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False})
-            await pg.goto(f'{url}/index.html' + ('?test' if test else ''))
+            await pg.goto(f'{url}/index.html' + (f'?{test}' if isinstance(test, str) else '?test' if test else ''))
             await pg.locator('button:has-text("Start")').first.wait_for(timeout=240000)
             for label in setup:
                 try: await tap(pg, label)

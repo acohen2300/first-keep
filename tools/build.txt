@@ -21,3 +21,4 @@ books/art.js
 books/shells.js
 books/screen.js
 books/sprites.js
+tools/run.py

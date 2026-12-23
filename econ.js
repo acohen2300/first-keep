@@ -726,11 +726,11 @@ function applyScenario(key) { const sc = SCN[key], h = FK.seatOf(ME); if (!sc ||
   for (const q of D.players) if (q !== ME) { WAR.treaty(ME, q, sc.rel); for (const r of D.players) if (sc.among && r !== ME && r !== q) WAR.treaty(q, r, sc.among); }
   for (const [code, dx] of sc.blds || []) raise(ME, code, h.bx + dx, h.by, sc.within); const [vil] = D.trains[h.code]; if (sc.vils) people(ME, vil, sc.vils, h.bx, h.by, sc.within);
   limit = sc.len || Infinity; const [name, line] = WT.scen[key]; tell(`${name}: ${line}`, { n: D.villagers }, { grp: 'realm', cls: 'soft' }); }
-function testField() { const F = D.testField, [, foe] = D.players, h = FK.seatOf(ME), s = SIDES[ME], [rx, ry] = [FK.MID - h.bx, FK.MID - h.by], len = Math.hypot(rx, ry), [ux, uy] = [rx / len, ry / len]; // E665
+function testField() { const F = FK.TRIAL ? D.trialField /* E3615 */ : D.testField, [, foe] = D.players, h = FK.seatOf(ME), s = SIDES[ME], [rx, ry] = [FK.MID - h.bx, FK.MID - h.by], len = Math.hypot(rx, ry), [ux, uy] = [rx / len, ry / len]; // E665
   for (const side of D.players) if (side !== ME && side !== foe) { fell.add(side); for (const t of things().filter((b) => b.side === side)) FK.unbuild(t); for (const u of FK.units().filter((v) => v.side === side)) FK.vanish(u); }
   WAR.treaty(ME, foe, WARS); for (const y in s.store) s.store[y] = F.store; s.age = Math.max(s.age, F.age); F.techs.forEach((k) => { if (T[TK[k]]) learn(ME, TK[k]); });
   F.army.forEach(([r, list], n) => list.forEach(([code, m], j) => { const d = r + j * F.row; people(n ? foe : ME, code, m, h.bx + ux * d, h.by + uy * d, m * F.file); }));
-  tell(WT.test, {}, { grp: 'realm', cls: 'soft' }); }
+  tell(FK.TRIAL ? WT.trial : WT.test, {}, { grp: 'realm', cls: 'soft' }); }
 FK.on('begin', () => { tell(WT.land, { land: WT.lands[FK.land()] }, { grp: 'realm' }); if (!MENU.S.opt.hz.size && FK.level()) tell(WT.lot, { n: FK.level() }, { grp: 'realm' }); if (FK.TEST) testField(); else if (!MENU.daily()) applyScenario(MENU.scen()); });
 FK.on('save', (X) => { if (result) return true; X.econ = { bell, limit, turned, harvest, emg, warnT, prisoners, stock, plague, hungryT, truceT, opened, stood, deal, fell, rang, lit, notice, gangs, scares, chron, hits: HITS, ring: RING }; }); // E666
 FK.on('load', ({ econ: E }) => { ({ bell, limit, turned, harvest, emg, warnT, prisoners, stock, plague, hungryT, truceT, opened, stood, deal } = E); emg = emg instanceof Map ? { [ME]: emg } : emg || {}; /* E3164 */ const keep = { fell, rang, lit, notice, gangs, scares, chron, hits: HITS, ring: RING }; for (const k in keep) FK.refill(keep[k], E[k]); });
