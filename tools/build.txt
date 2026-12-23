@@ -76,3 +76,4 @@ books/looks/wayfarer.js
 books/looks/wboat.js
 books/looks/wolf.js
 tools/art/cut.py
+tools/art/pack.py
