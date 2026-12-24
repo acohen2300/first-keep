@@ -92,8 +92,8 @@ const costBy = (t, f) => Object.fromEntries(Object.entries(t.paid || D.cost[t.co
 function cancel(t) { while (t.q && t.q.length) unqueue(t); payBack(t.side, refund(t), 'buildings'); FK.unbuild(t); }
 const repairCost = (t) => costBy(t, (n) => Math.ceil((n * D.repair.cost * (t.hpMax - t.hp)) / t.hpMax));
 // E318
-const wallLine = (a, b) => { const [ai, aj] = at(a), [bi, bj] = at(b), n = Math.max(Math.abs(bi - ai), Math.abs(bj - aj)), out = [a]; let [pi, pj] = [ai, aj];
-  for (let s = 0; s++ < n; ) { const i = ai + Math.round(((bi - ai) * s) / n), j = aj + Math.round(((bj - aj) * s) / n); if (i !== pi && j !== pj) out.push(pj * N + i); out.push(j * N + i); [pi, pj] = [i, j]; } return out; };
+const wallLine = (a, b) => { const [ai, aj] = at(a), [bi, bj] = at(b), si = Math.sign(bi - ai), sj = Math.sign(bj - aj), wi = Math.abs(bi - ai), wj = Math.abs(bj - aj), out = [a]; let i = ai, j = aj; // E3669
+  for (let n = Math.abs(wi - wj); n-- > 0; ) { if (wi > wj) i += si; else j += sj; out.push(j * N + i); } for (let n = Math.min(wi, wj); n-- > 0; ) { i += si; out.push(j * N + i); j += sj; out.push(j * N + i); } return out; };
 function lay(side, c, cells) { const built = [], blocked = []; let broke = false; for (const k of cells) { if (!canPay(side, D.cost[c] || {})) { broke = true; break; } const t = plan(side, c, ...at(k)); if (t) { built.push(t); autoBuilder(side, t); } else blocked.push(k); } return { built: built.length, blocked: blocked.length, broke }; }
 function sealPath(side, extra) { const h = FK.seatOf(side); if (!h) return null; const ks = [], ci = h.i + h.n * P.half, cj = h.j + h.n * P.half, from = Math.floor(cj) * N + Math.floor(ci), shut = OCC[from]; // E319
   for (let y = h.j; y < h.j + h.n; y++) for (let x = h.i; x < h.i + h.n; x++) ks.push(y * N + x); const add = extra.filter((k) => !OCC[k]), was = [...ks, ...add].map((k) => OCC[k]);

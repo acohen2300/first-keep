@@ -805,3 +805,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → X98
 - **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → named by no entry
 - **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → named by no entry
+- **N891** [art] Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2)  → X97, X99
+- **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → named by no entry

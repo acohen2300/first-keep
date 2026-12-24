@@ -1,17 +1,20 @@
-# Build (v233 (Dec 24, from v232: its record 9a9137e). His pictures of Dec 24 for two units, brought in by a helper on its own branch and reviewed by Claude from its photographs: the Siege tower shows its side's colour from the front and from behind, the Scout rides on every side (N896). The Heavy trebuchet's cart and the ox are held.)
-9a9137e
+# Build (v234 (Dec 24, from v233: its record ce27d92). His wall kit and palisade kit of Dec 24 (N891), put together by tools/art/kit.py: the Wall's and the Palisade's thirty-two pictures, no tower at a turn, the side's band along the foot; the line tool lays a dragged wall as one straight leg and one stepped leg, one bend (E3669). The gatehouse is a later build; his ruling on its height entered (N892).)
+ce27d92
+books/art.js
 books/citations.js
-books/looks/scout.js
-books/looks/stower.js
+books/comments.js
+econ.js
+docs/art/kit/wall-kit.jpg
+docs/art/kit/wall-kit-extra-pieces.jpg
+docs/art/kit/palisade-kit.jpg
+docs/art/kit/palisade-kit-extra-pieces.jpg
+docs/art/kit/gatehouse-3-tile.jpg
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
 docs/index/INDEX.md
 docs/index/MASTER.md
-tools/art/cut.py
-tools/art/hides.py
-tools/art/pack.py
-tools/art/strips.json
-tools/art/strips.py
+tools/art/kit.py
+tools/art/kitphotos.py
 tools/check.py
 RULINGS.md
 LIST.md

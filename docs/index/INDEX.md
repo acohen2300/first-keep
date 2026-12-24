@@ -78,9 +78,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | X94 | the net trap's picture (Albert's new look, drawn by his image model Dec 18 to 19, N684, with his side's blue on flags and cloth; cut, cleaned, sized against wha | {src: data:image/webp;base64,U…, at: [27.0, 23.2]} | N683; N684 |
 | X95 | the stakes trap's picture (Albert's new look, drawn by his image model Dec 18 to 19, N684, with his side's blue on flags and cloth; cut, cleaned, sized against  | {src: data:image/webp;base64,U…, at: [23.0, 34.0]} | N683; N684 |
 | X96 | the caltrops trap's picture (Albert's new look, drawn by his image model Dec 18 to 19, N684, with his side's blue on flags and cloth; cut, cleaned, sized agains | {src: data:image/webp;base64,U…, at: [25.0, 17.1]} | N683; N684 |
-| X97 | the Wall's thirty-two pictures (v197, his new kit of Dec 19, N699, put together by tools: his wall section cut to whole merlons of one tile's run and mirrored f | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [34.0, 105.0], rise: [76, 96], row: 45}, {src: data:image/webp;base64,U…, at: [34.0,  | N699; N683 |
+| X97 | the Wall's thirty-two pictures (v234, his wall kit of Dec 24, N891, put together by tools/art/kit.py: his one wall section cut to whole battlements of one tile' | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [20.5, 97.4], band: [[0.0, 109.5], [41.0, 109.5]], rise: [87, 102], row: 13}, {src: d | N891; N699; N683 |
 | X98 | the Gate's thirty-two pictures (v197, his new kit of Dec 19, N699: his gatehouse cut to one tile's run about its door, mirrored for the second direction; his ga | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [17.0, 102.0], band: [[4.4, 101.9], [29.6, 114.5]], rise: [56, 60], row: 28}, {src: d | N699; N683; N881 |
-| X99 | the Palisade's thirty-two pictures (v197, his new kit of Dec 19, N699: his row of stakes cut to whole stakes of one tile's run and mirrored for the second direc | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [17.0, 88.0]}, {src: data:image/webp;base64,U…, at: [4.0, 88.0]}, {src: data:image/we | N699; N683 |
+| X99 | the Palisade's thirty-two pictures (v234, his palisade kit of Dec 24, N891, put together by tools/art/kit.py as the Wall's are: his row of stakes cut to whole s | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [13.0, 54.6]}, {src: data:image/webp;base64,U…, at: [35.0, 63.0], band: [[5.0, 78.4], | N891; N699; N683 |
 | X115 | the Oak's pictures through the year (Albert's season sheets, Dec 17, N683), at q pixels to a tree's own unit, as tall in summer as the game drew the kind: in bu | {q: 12, tree: 1, poses: {bud: {src: data:image/webp;base64,U…, at: [141.2, 256.2]}, spring: {src: data:image/webp;base64,U…, at: [150.4, 266 | N683 |
 | X116 | the Maple's pictures through the year (Albert's season sheets, Dec 17, N683), at q pixels to a tree's own unit, as tall in summer as the game drew the kind: in  | {q: 12, tree: 1, poses: {bud: {src: data:image/webp;base64,U…, at: [106.8, 254.2]}, spring: {src: data:image/webp;base64,U…, at: [108.3, 263 | N683 |
 | X117 | the Birch's pictures through the year (Albert's season sheets, Dec 17, N683), at q pixels to a tree's own unit, as tall in summer as the game drew the kind: in  | {q: 12, tree: 1, poses: {bud: {src: data:image/webp;base64,U…, at: [61.2, 227.2]}, spring: {src: data:image/webp;base64,U…, at: [64.4, 233.2 | N683 |
@@ -811,6 +811,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N881 |  | The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two of N880: index.html, the world | opened |
 | N882 |  | Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five or six characters (N879): \Vil | opened |
 | N896 |  | Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: \Check drive\; at 16:13, N882: \Gemini is already working | opened |
+| N891 |  | Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2) into his Drive folder \First K | opened |
+| N892 |  | Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at one size (it stands 1.95 time | opened |
 
 ## colours
 
@@ -2760,6 +2762,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3670 |  | An order that found no way says so (Albert, Dec 24 14:30, N876; found testing his clear-all tile). Twelve Spearmen of his told to attack a T |  |
 | E3671 |  | The clear-all he asked for (Albert, Dec 24 14:30, N876: \The game should have a clear all button somewhere in the help area that can clear a |  |
 | E3672 |  | The Clear tile (N876, E3671): the third tile of the pause screen's Log row, after Share and the Copy tiles, since that row is where a match  |  |
+| E3669 |  | A dragged line is laid in the shapes the pictures can draw (review P9, N881; his words of Dec 24, N878: \The walls are still not smooth.\; E |  |
 
 ## ground
 

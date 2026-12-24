@@ -1276,6 +1276,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2793** A quarry holds no stock and never runs out (Albert, Dec 2 05:42, N599; its own note D336 and Mid's q · N599 · D336 (N235) · N235 · D222 (N170, N235, N599)
 - **E317** taking a building down pays back half its price, all of it early in the build; its line is paid back
 - **E318** a wall dragged from corner to corner: a straight run of tiles, four-connected so nothing slips throu
+- **E3669** A dragged line is laid in the shapes the pictures can draw (review P9, N881; his words of Dec 24, N8 · P9 (N150) · N881 · N878 · N699 · N891
 - **E319** the walk starts on the Town Center's own floor; walls being laid count as built; everything is put b
 - **E218** training, research and the age: one queue at the building, as long as the mold's six and what resear · QCA (N154, N155, N156, N176, N185) · D124 (N169, N176, N194, N195, N198, N225, N385) · D129 (N160)
 - **E3605** The water gates on research as he ruled them on Dec 22 (N842: "I don't love that idea. Especially if · N842
