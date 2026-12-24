@@ -21,7 +21,7 @@ NAMES = {'Villager': 'vil', 'Villager man': 'vil', 'Villager woman': 'vilw', 'Sp
          'Man-at-arms': 'manatarms', 'Archer': 'archer', 'Longbowman': 'longbow', 'Javelineer': 'jav', 'Crossbowman': 'crossbow', 'Arquebusier': 'arquebus', 'Musketeer': 'musketeer',
          'Chariot': 'chariot', 'Horseman': 'horseman', 'Cataphract': 'cata', 'Knight': 'knight', 'Horse archer': 'harcher', 'War elephant': 'elephant', 'Pioneer': 'pioneer',
          'Siege tower': 'stower', 'Catapult': 'catapult', 'Bombard': 'bombard', 'Ballista': 'ballista', 'Trebuchet': 'treb', 'Priest': 'priest', 'Medic': 'medic', 'Spy': 'spy',
-         'Scout': 'scout', 'Envoy': 'envoy', 'Caravan': 'caravan', 'Camp wagon': 'wagon', 'Bandit': 'bandit', 'Robber': 'robber', 'Vagabond': 'vagabond', 'Wayfarer': 'wayfarer',
+         'Scout': 'scout', 'Envoy': 'envoy', 'Caravan': 'caravan', 'Camp wagon': 'wagon', 'Trebuchet cart': 'cart', 'Bandit': 'bandit', 'Robber': 'robber', 'Vagabond': 'vagabond', 'Wayfarer': 'wayfarer',
          'Legionary': 'legion', 'Immortal': 'immortal', 'Mali horseman': 'malihorse', 'Deer': 'deer', 'Wolf': 'wolf', 'Bear': 'bear', 'Boar': 'boar', 'Bison': 'bison',
          'Fishing boat': 'fboat', 'War boat': 'wboat', 'Carrack': 'carrack', 'Galleon': 'galleon', 'Ferry': 'ferry'}
 BODY = (0.2, 0.55)                   # the band of a figure's height its body line is read from

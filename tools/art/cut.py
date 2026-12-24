@@ -3,15 +3,15 @@ import sys, json, base64, io
 import numpy as np, cv2
 from PIL import Image
 K, REF = 1.25, 150   # the game's test of what is cloth (D490 tint)
-def matte(path):
-    """RGBA with the white ground clear: white that touches the border, and any closed patch of white of some size, is ground; the edge is unmixed from white."""
+def matte(path, closed=0.00025):
+    """RGBA with the white ground clear: white that touches the border, and any closed patch of white of some size (over the share closed of the sheet), is ground; the edge is unmixed from white."""
     rgb = cv2.cvtColor(cv2.imread(path, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB); h, w = rgb.shape[:2]
     white = (rgb.min(2) > 238).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(white, connectivity=4)
     ground = np.zeros((h, w), bool)
     for i in range(1, n):
         x, y, ww, hh, area = st[i]
-        if x == 0 or y == 0 or x + ww == w or y + hh == h or area > 0.00025 * h * w: ground |= lab == i
+        if x == 0 or y == 0 or x + ww == w or y + hh == h or area > closed * h * w: ground |= lab == i
     # alpha: clear on the ground; beside it, from how far the pixel is from white
     near = cv2.dilate(ground.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & ~ground
     f = rgb.astype(np.float32); dark = 255 - f.min(2)             # 0 on white

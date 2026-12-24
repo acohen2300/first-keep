@@ -810,6 +810,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N880 |  | The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: \Logic check. Code Grammar. Cohesion.\) by two readers of the code | opened |
 | N881 |  | The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two of N880: index.html, the world | opened |
 | N882 |  | Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five or six characters (N879): \Vil | opened |
+| N896 |  | Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: \Check drive\; at 16:13, N882: \Gemini is already working | opened |
 
 ## colours
 

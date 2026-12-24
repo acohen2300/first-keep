@@ -1,0 +1,259 @@
+{
+ "sheets": {
+  "Siege tower - front move.jpg": "1kl1S-8ODzl76ry-FnvTdZ32_8vbm82Z0",
+  "Siege tower - back move.jpg": "1hN1qEoIjWVv3qrSdgqHrRnD9Coj9f8x-",
+  "Siege tower - front action.jpg": "1Inm75J63uYeB7EIRKv-Al4KOn8ldCGvH",
+  "Siege tower - back action.jpg": "1wXQpEzEhZiDMJK92Zt92QQqgHoCoXGmH",
+  "Scout - side walk.jpg": "1XSJvATIbPfJNiZmpsgsNfMxA7RpOfYvG",
+  "Scout - back walk.jpg": "1c00dNel8-Sq_tJIKHEcXj7kuzMzNXrYm",
+  "Trebuchet cart - 5-angle turnaround.jpg": "1TJ5E4pJsMGNGW0j0rl1elpkynHAi_XtR",
+  "Trebuchet cart - front move.jpg": "1wyGOvtdOUvik_HtWVyOO3RKxIKOxoh3q",
+  "Trebuchet cart - front-right move.jpg": "1Ghu9DXgcTyZD-puME75vS42eIuLezrll",
+  "Trebuchet cart - side move.jpg": "14QFWxt6uEkHqSziR_uYsHmj_oGAP2fqq",
+  "Trebuchet cart - back-right move.jpg": "1nlcmRPkSeQhYo3-y6TuYPswJfoK6RDzA",
+  "Trebuchet cart - back move.jpg": "1qc4IqsTwSssgJkyzdAS44iSnXuX5BLVN",
+  "Ox - 5-angle turnaround.jpg": "1AxP-ZXARQdK0egmq2DyBqYLLfw2Gr7gI",
+  "Ox - pasture.jpg": "1W3DomqNRUVtwVNjzwVB2yZOWSHhgMSew",
+  "Ox - front walk.jpg": "1nYbfSJPRDn4ejJ1aACzwACT5g5r8x0Nb",
+  "Ox - front-right walk.jpg": "18yf9MZOyOXC0JuQ0pHwgOelTvwvPXbGu",
+  "Ox - side walk.jpg": "1lmsJAzo22AWWT2h3-YDCEMFJgYv-017P",
+  "Ox - back-right walk.jpg": "1995vsRjwy1rUf1jr--tHINKQtlk7cRk5",
+  "Ox - back walk.jpg": "1z--GQIFO4CLPg2qFyv4ukt46ZopOk_n9"
+ },
+ "looks": {
+  "stower": {
+   "size": "today",
+   "rows": {
+    "front": {
+     "stand": [
+      "Siege tower - front move.jpg",
+      1
+     ],
+     "walk": [
+      "Siege tower - front move.jpg"
+     ],
+     "action": [
+      "Siege tower - front action.jpg"
+     ]
+    },
+    "back": {
+     "stand": [
+      "Siege tower - back move.jpg",
+      1
+     ],
+     "walk": [
+      "Siege tower - back move.jpg"
+     ],
+     "action": [
+      "Siege tower - back action.jpg"
+     ]
+    }
+   },
+   "cite": [
+    "N896"
+   ],
+   "note": "The front and the back rows are his tower redrawn on Dec 24 with its hides blue on every wall (Albert's pictures of Dec 24 2026, N896; tools/art/strips.py): each row's standing frame is its move strip's first figure, at the height the row stood before, its paints and its cloth brought to the front-right row's; the right and the back-right rows are as they were.",
+   "rigid": true
+  },
+  "scout": {
+   "rows": {
+    "right": {
+     "walk": [
+      "Scout - side walk.jpg"
+     ]
+    },
+    "back": {
+     "walk": [
+      "Scout - back walk.jpg"
+     ]
+    }
+   },
+   "cite": [
+    "N896"
+   ],
+   "note": "The riding frames of the right and the back rows are his strips of Dec 24 (N896; tools/art/strips.py): four moments of a trot, sized to cover what the row's standing frame covers, their paints and cloth brought to that frame's; until then those eight were the standing frame again, so he slid."
+  },
+  "cart": {
+   "new": {
+    "code": "X113",
+    "name": "The Heavy trebuchet's cart of timbers, the look it wears while it travels in parts (D718 heavy parts; E3635): its frames (Albert's pictures, made by him with an image model on Dec 24 2026, N896; cut, sized and levelled by tools/art/strips.py): standing, then rolling in four, at q pixels to a world unit (35.0 world units high standing), each with where its feet's middle is (at): under the middle of its four wheels, on the line of the nearest wheel's foot, so the drawbar reaches below it; strips: the frames of each kind of motion in their order (E3050); of: the look of the unit that wears it; faces: the same frames for the front, the right, the back-right and the back, the three left sides being the right ones mirrored (E3608, D735). Sized so that its wheels are as large as the Camp wagon's, whose picture it wore until now (41 px across, the mean of that wagon's two; Claude's call). Of Gemini's front-right strip the second figure, another drawing, is left out (the frames are its figures 1, 3, 4, 3); from the front and from behind the frames run straight, lean, straight, lean (figures 1, 2, 4, 3). It has no draught animal.",
+    "cite": [
+     "N896"
+    ],
+    "law": [],
+    "value": {
+     "q": 4,
+     "of": "treb"
+    }
+   },
+   "size": 0.5,
+   "blue": "treb",
+   "feet": {
+    "front": [
+     131,
+     450
+    ],
+    "frontRight": [
+     418,
+     478
+    ],
+    "right": [
+     714,
+     453
+    ],
+    "backRight": [
+     1095,
+     468
+    ],
+    "back": [
+     1366,
+     453
+    ]
+   },
+   "rows": {
+    "frontRight": {
+     "stand": [
+      "Trebuchet cart - 5-angle turnaround.jpg",
+      2
+     ],
+     "walk": [
+      "Trebuchet cart - front-right move.jpg",
+      [
+       1,
+       3,
+       4,
+       3
+      ]
+     ]
+    },
+    "front": {
+     "stand": [
+      "Trebuchet cart - 5-angle turnaround.jpg",
+      1
+     ],
+     "walk": [
+      "Trebuchet cart - front move.jpg",
+      [
+       1,
+       2,
+       4,
+       3
+      ]
+     ]
+    },
+    "right": {
+     "stand": [
+      "Trebuchet cart - 5-angle turnaround.jpg",
+      3
+     ],
+     "walk": [
+      "Trebuchet cart - side move.jpg"
+     ]
+    },
+    "backRight": {
+     "stand": [
+      "Trebuchet cart - 5-angle turnaround.jpg",
+      4
+     ],
+     "walk": [
+      "Trebuchet cart - back-right move.jpg"
+     ]
+    },
+    "back": {
+     "stand": [
+      "Trebuchet cart - 5-angle turnaround.jpg",
+      5
+     ],
+     "walk": [
+      "Trebuchet cart - back move.jpg",
+      [
+       1,
+       2,
+       4,
+       3
+      ]
+     ]
+    }
+   },
+   "cite": [
+    "N896"
+   ],
+   "rigid": true
+  },
+  "ox": {
+   "into": "docs/art/ox/ox.js",
+   "new": {
+    "code": "X114",
+    "name": "The Ox's frames, kept ready outside the game: no unit wears it and the page does not name it (cattle, P32, wait on his word; tools/check.py holds that every look in books/looks is worn by a unit) (Albert's pictures, made by him with an image model on Dec 24 2026, N896; cut, sized and levelled by tools/art/strips.py): standing, then walking in four, at q pixels to a world unit (24.3 world units high standing), each with where its feet's middle is (at); strips: the frames of each kind of motion in their order (E3050); plain: it takes no side, so its colours are never repainted; faces: the same frames for the front, the right, the back-right and the back, the three left sides being the right ones mirrored (E3608, D735); pasture: two more pictures of it, standing and grazing, seen from the front-right, for the Pasture's pen, no frames of the look. Sized by a real measure: an ox stands about 1.4 m at the shoulder (Hariana work oxen 1.42 to 1.45 m at the withers: scienceinsights.org, How big is an ox, opened Dec 24 2026) and the Scout's horse stands about 85 px at the withers in the game for a riding horse of about 1.45 m (horses of medieval England often stood under 14.2 hands, 1.47 m: Ameen and others 2021, International Journal of Osteoarchaeology 31(6), as reported by ScienceDaily, Jan 10 2022, opened Dec 24 2026), which is about 59 px a metre, so the ox stands 82 px at the shoulder (the Bison's hump stands 112 px for a bull of 1.7 to 1.8 m, about 64 px a metre: National Park Service, Bison facts, a male 5.5 to 6 ft).",
+    "cite": [
+     "N896"
+    ],
+    "law": [],
+    "value": {
+     "q": 4,
+     "plain": 1
+    }
+   },
+   "size": 0.4,
+   "rows": {
+    "frontRight": {
+     "stand": [
+      "Ox - 5-angle turnaround.jpg",
+      2
+     ],
+     "walk": [
+      "Ox - front-right walk.jpg"
+     ]
+    },
+    "front": {
+     "stand": [
+      "Ox - 5-angle turnaround.jpg",
+      1
+     ],
+     "walk": [
+      "Ox - front walk.jpg"
+     ]
+    },
+    "right": {
+     "stand": [
+      "Ox - 5-angle turnaround.jpg",
+      3
+     ],
+     "walk": [
+      "Ox - side walk.jpg"
+     ]
+    },
+    "backRight": {
+     "stand": [
+      "Ox - 5-angle turnaround.jpg",
+      4
+     ],
+     "walk": [
+      "Ox - back-right walk.jpg"
+     ]
+    },
+    "back": {
+     "stand": [
+      "Ox - 5-angle turnaround.jpg",
+      5
+     ],
+     "walk": [
+      "Ox - back walk.jpg"
+     ]
+    }
+   },
+   "also": {
+    "pasture": {
+     "sheet": "Ox - pasture.jpg",
+     "frames": {
+      "stand": 1,
+      "graze": 2
+     }
+    }
+   },
+   "cite": [
+    "N896"
+   ]
+  }
+ }
+}

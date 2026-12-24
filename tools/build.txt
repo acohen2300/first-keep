@@ -1,18 +1,19 @@
-# Build (v232 (Dec 24, from v231: its record 3160845). The clear-all tile he asked for (N876, P45): on the pause screen's Log row a tile that stands down every man of his at rest under an order that found no way; such an order says so in place of 'arrived' (E3670 to E3672).)
-3160845
-combat.js
-menu.js
-books/words.js
-books/screen.js
-books/measure.js
-books/comments.js
+# Build (v233 (Dec 24, from v232: its record 9a9137e). His pictures of Dec 24 for two units, brought in by a helper on its own branch and reviewed by Claude from its photographs: the Siege tower shows its side's colour from the front and from behind, the Scout rides on every side (N896). The Heavy trebuchet's cart and the ox are held.)
+9a9137e
 books/citations.js
-tools/check.py
-RULINGS.md
-LIST.md
+books/looks/scout.js
+books/looks/stower.js
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
 docs/index/INDEX.md
 docs/index/MASTER.md
+tools/art/cut.py
+tools/art/hides.py
+tools/art/pack.py
+tools/art/strips.json
+tools/art/strips.py
+tools/check.py
+RULINGS.md
+LIST.md
 tools/kept.json
 tools/build.txt

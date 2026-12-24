@@ -804,3 +804,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N880** [note] The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: "Logic check. Code Grammar. Cohesion → named by no entry
 - **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → X98
 - **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → named by no entry
+- **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → named by no entry
