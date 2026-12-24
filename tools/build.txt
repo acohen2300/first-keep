@@ -80,3 +80,5 @@ tools/art/pack.py
 docs/log/Audit-2026-12-23.md
 books/units.js
 docs/log/Glows-2026-12-24.md
+books/laws.js
+docs/log/Cattle-2026-12-24.md

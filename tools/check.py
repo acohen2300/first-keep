@@ -2188,16 +2188,34 @@ async def dec23_holdthere():
 
 CLEAR_SCENE = "for (const u of fk.units().slice()) if (WAR.armed(u) || (u.side < 0 && fk.stat(u.code, u.side, 'atk') > 0)) WAR.die(u, null, 'test');"  # a test's ground cleared of every armed man and every wild thing that strikes
 
-async def dec24_pioneers():
-    """Dec 24 (the audit of fairness, A1 and A2; Albert, Dec 21, N796: "whatever one can do all can do"; his 123-minute match, N861: thirteen waves at his walls and none through; E3648; D291 pioneer). In the test world, every armed man and every wild thing that strikes removed. A House of his inside a closed ring of stone, 34 tiles and more from his town. A rival's eight Spearmen and four Pioneers stand nine tiles off, the rival with wood in store. The piece a wave of the eight would go for, without the Pioneers and with them. Then the wave is made as the brain makes one (sent at that piece, its men, target and piece set) and its Pioneers sent by the brain's own step; the rival's brain runs it from there. Every five seconds until the piece is down, 300 s at most: whether the wave still stands, the Ladder (laid, how far built), how many Pioneers build it and how many dig, how many of the wave's men are on their way up and how many stand on the wall, and whether the piece stands. Five seconds later, what each Pioneer is doing. A second match: a rival with full stores for 120 s, then told it has met a wall: each 30 s for twelve minutes at most, its age, whether it has the Pioneers' research, and how many Pioneers it has."""
-    async with run.game(SEED, test=True) as pg:
-        J = pg.evaluate; await run.step(pg, 2)
-        a = await J("""(() => { CLEAR const h = fk.seatOf(0), N = fk.N, q = D.players.find((p) => p !== 0 && fk.seatOf(p)), clear = (i, j) => { for (let y = j - 11; y <= j + 11; y++) for (let x = i - 11; x <= i + 11; x++) if (!fk.walkable(y * N + x) || fk.inWoods(y * N + x) || fk.units().some((u) => u.k === y * N + x)) return false; return true; }; let i0 = -1, j0 = -1; for (let d = 34; i0 < 0 && d < 120; d++) for (const [x, y] of [[d, 0], [0, d], [-d, 0], [0, -d], [d, d], [-d, d], [d, -d], [-d, -d]]) if (i0 < 0 && clear(h.i + x, h.j + y)) { i0 = h.i + x; j0 = h.j + y; } if (i0 < 0) return { found: false, why: 'no clear ground' };
+PIO_SCENE = """(() => { CLEAR const h = fk.seatOf(0), N = fk.N, q = D.players.find((p) => p !== 0 && fk.seatOf(p)), clear = (i, j) => { for (let y = j - 11; y <= j + 11; y++) for (let x = i - 11; x <= i + 11; x++) if (!fk.walkable(y * N + x) || fk.inWoods(y * N + x) || fk.units().some((u) => u.k === y * N + x)) return false; return true; }; let i0 = -1, j0 = -1; for (let d = 34; i0 < 0 && d < 120; d++) for (const [x, y] of [[d, 0], [0, d], [-d, 0], [0, -d], [d, d], [-d, d], [d, -d], [-d, -d]]) if (i0 < 0 && clear(h.i + x, h.j + y)) { i0 = h.i + x; j0 = h.j + y; } if (i0 < 0) return { found: false, why: 'no clear ground' };
   if (!WAR.atWar(q, 0)) WAR.treaty(q, 0, 'war'); const done = (t) => { if (t) { t.done = 1; t.hp = t.hpMax; } return t; }, H = done(ECON.site(0, 'BI2', i0 - 1, j0 - 1)), R = []; for (let j = j0 - 4; j <= j0 + 4; j++) for (let i = i0 - 4; i <= i0 + 4; i++) if (Math.max(Math.abs(i - i0), Math.abs(j - j0)) === 4) { const t = done(ECON.site(0, 'BW1', i, j)); if (t) R.push(t); }
   const W = [], P = [], pc = Object.keys(fk.SH).find((c) => fk.SH[c].name === 'Pioneer'); for (let n = 0; n < 8; n++) W.push(fk.spawn('UM1', q, (j0 - 9) * N + i0 - 4 + n, fk.rng)); for (let n = 0; n < 4; n++) P.push(fk.spawn(pc, q, (j0 - 10) * N + i0 - 2 + n, fk.rng)); for (const y of ['food', 'wood', 'stone', 'gold']) fk.SIDES[q].store[y] = 2000; AI.per(q).waveMin = Infinity; /* no new wave; its brain still runs the one made here */
   const nm = (x) => (x ? fk.SH[x.code].name : null), at = WAR.wallTo(W[0], H, 3, [...W, ...P]), pick = [nm(WAR.wallTo(W[0], H, 3, W)), nm(at)]; if (!at) return { found: true, pick, ring: R.length };
   const went = WAR.attack(q, at.j * N + at.i, W); Object.assign(WAR.waves[q], { S: W, to: 0, bid: false, d: Infinity, pt: fk.K.t, at, aim: H }); AI.pioneerGo(q, at); const X = WAR.waves[q].pio; window.PT = { q, W, P, H, R, at };
-  return { found: true, pick, ring: R.length, went: !!went, pio: X ? [X.P.length, X.L.length, !!X.lad] : null }; })()""".replace('CLEAR', CLEAR_SCENE))
+  return { found: true, pick, ring: R.length, went: !!went, pio: X ? [X.P.length, X.L.length, !!X.lad] : null }; })()""".replace('CLEAR', CLEAR_SCENE)  # the Pioneers' scene, used by two tests: a House of his in a closed ring of stone, a rival's eight Spearmen and four Pioneers nine tiles off, the wave made and its Pioneers sent as the brain does
+
+async def dec24_stalewait():
+    """Dec 24 (E3654; found rereading E3648). The Pioneers' scene: a rival's wave at a ring of stone, its Pioneers sent by the brain. After 20 s every Pioneer is stopped where he stands, his marks (the piece as his mine, the Ladder as his target) left on him, as a man driven off keeps them. Every five seconds for 120 s: whether the wave still stands, how many Pioneers are at work, and whether the piece stands."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        a = await J(PIO_SCENE)
+        if not a.get('found') or not a.get('pio'): return a, pg.errors[:2]
+        await run.step(pg, 20)
+        a['stop'] = await J("(() => { const { q, P, at } = PT, w = WAR.waves[q], was = P.map((u) => u.job + (u.then ? '>' + u.then : '')); for (const u of P) Object.assign(u, { job: 'idle', path: null }); return { was, marks: P.filter((u) => u.mine === at || (u.target && fk.has(u.target, 'Ladder'))).length, wave: !!(w && w.S && w.S.length), stall: D.ai.wave.stall, t: Math.round(fk.K.t) }; })()")
+        rows = []
+        for n in range(24):
+            await run.step(pg, 5)
+            rows.append(await J("(() => { const { q, P, at } = PT, w = WAR.waves[q]; return [Math.round(fk.K.t), !!(w && w.S && w.S.length), P.filter((u) => u.hp > 0 && !u.gone && (u.job === 'mine' || u.job === 'build' || (u.job === 'walk' && (u.then === 'mine' || u.then === 'build')))).length, !at.gone && at.hp > 0]; })()"))
+            if not rows[-1][1]: break
+        a['rows'] = rows
+        return a, pg.errors[:2]
+
+async def dec24_pioneers():
+    """Dec 24 (the audit of fairness, A1 and A2; Albert, Dec 21, N796: "whatever one can do all can do"; his 123-minute match, N861: thirteen waves at his walls and none through; E3648; D291 pioneer). In the test world, every armed man and every wild thing that strikes removed. A House of his inside a closed ring of stone, 34 tiles and more from his town. A rival's eight Spearmen and four Pioneers stand nine tiles off, the rival with wood in store. The piece a wave of the eight would go for, without the Pioneers and with them. Then the wave is made as the brain makes one (sent at that piece, its men, target and piece set) and its Pioneers sent by the brain's own step; the rival's brain runs it from there. Every five seconds until the piece is down, 300 s at most: whether the wave still stands, the Ladder (laid, how far built), how many Pioneers build it and how many dig, how many of the wave's men are on their way up and how many stand on the wall, and whether the piece stands. Five seconds later, what each Pioneer is doing. A second match: a rival with full stores for 120 s, then told it has met a wall: each 30 s for twelve minutes at most, its age, whether it has the Pioneers' research, and how many Pioneers it has."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        a = await J(PIO_SCENE)
         if not a.get('found') or not a.get('pio'): return a, pg.errors[:2]
         rows = []
         for n in range(60):
@@ -2248,6 +2266,41 @@ async def dec24_pirates():
   const r = mk(q1, k); WAR.pirateDue(0); const p = WAR.pirates(); o.a = [!!p, !!p && p.target === r, !!p && p.side, ZSAID.filter((t) => /irate/.test(t)).length, Math.round(wait())]; for (const u of galleys()) gone(u);
   const m = mk(0, off(k, 12 * D.tile, 0)); WAR.pirateDue(0); const p2 = WAR.pirates(); o.b = [!!p2, !!p2 && (p2.target === r || p2.target === m), Math.round(wait())]; for (const u of galleys()) gone(u);
   gone(r); WAR.pirateDue(0); ZSAID.length = 0; const p3 = WAR.pirates(); o.c = [!!p3, !!p3 && p3.target === m, ZSAID.filter((t) => /irate/.test(t)).length, Math.round(wait())]; return o; })()""")
+        return out, pg.errors[:2]
+
+async def dec24_firewind():
+    """Dec 24 (P34, cause B10; his rule of cause, N798; QDF, N865; E3652). The wind blows along the screen from side to side, which on the tilted board is a diagonal of the grid. (a) The rule's own numbers: for a neighbour straight downwind, straight upwind and straight across the wind from a fire, what the gap is divided by in a calm, in a 15 m/s wind and in the same wind turned round. (b) In the test world, on open ground with no building and nobody within reach, four Houses of his: one set alight, one about 8 tiles of open ground downwind of it, one as far upwind, one as far across the wind. A storm's wind is held (rain at six tenths of its most, 12 m/s with gusts), the book's rate of catching is made certain so that only the reach decides, and the fire is left to burn out: which of the three caught."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        out = await J("""(() => { fk.fog(false); const N = fk.N, T = D.tile, H = 'BR1', step = 7, o = { found: false }, done = (t) => { if (t) { t.done = 1; t.hp = t.hpMax; } return t; };
+  const far = (i, j, r) => { const [x, y] = fk.tileMid(j * N + i); return !fk.blds().some((b) => Math.hypot(b.bx - x, b.by - y) < r * T) && !fk.units().some((u) => Math.hypot(u.bx - x, u.by - y) < r * T); };
+  for (let j = step + 6; j < N - step - 6 && !o.found; j += 6) for (let i = step + 6; i < N - step - 6 && !o.found; i += 6) { if (!far(i, j, step + 19)) continue; const S = [[0, 0], [step, -step], [-step, step], [step, step]].map(([a, b]) => done(ECON.site(0, H, i + a, j + b))); if (S.every(Boolean)) { o.found = true; window.ZF = S; } else for (const b of S) if (b) fk.unbuild(b); }
+  if (!o.found) return o; const [c, e, w, so] = ZF, K = fk.K, w0 = K.wind, at = (v) => { K.wind = v; return ECON.fanned ? [e, w, so].map((b) => +ECON.fanned(c, b).toFixed(3)) : null; };
+  o.mul = { calm: at(0), east: at(15), west: at(-15) }; K.wind = w0; o.gaps = [e, w, so].map((b) => +(Math.hypot(b.bx - c.bx, b.by - c.by) / T - (b.n + c.n) / 2).toFixed(2));
+  D.fire.rate = 1e9; window.ZW = []; FK.on('tick', () => { K.wetHour = true; K.I = 0.6; K.dir = 1; K.rain = 0.6; K.snowing = 0; ZW.push(K.wind); }); o.lit = ECON.ignite(c, 'shot'); return o; })()""")
+        if isinstance(out, dict) and out.get('found'):
+            await run.step(pg, 70)
+            out['end'] = await J("(() => { const [c, e, w, so] = ZF, f = (b) => !!(b.fire > 0 || b.gone || b.hp < b.hpMax), ws = ZW.filter((v) => v !== 0); return { caught: [f(e), f(w), f(so)], first: !!c.gone, wind: [Math.round(Math.min(...ws)), Math.round(Math.max(...ws)), ws.length, ZW.length], wet: +fk.K.wet.toFixed(2) }; })()")
+        return out, pg.errors[:2]
+
+async def dec24_linewhy():
+    """Dec 24 (E3653; his log of v221, 26:26 to 26:37: Sea stakes picked on Plains, two corners tapped, Build refused with "Something is in the way"). In the test world Sea stakes are picked as his card picks them and two corners are tapped on free dry ground east of his Town Center, four tiles apart: the pieces of the line, how many the placing rule refuses, and what the Build button says."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        out = await J("""(() => { fk.fog(false); const h = fk.seatOf(0), N = fk.N, T = D.tile, dry = (k) => k >= 0 && !OCC[k] && !fk.FOR[k] && fk.H[k] >= 0 && !fk.sand(k), tap = (k) => { const [bx, by] = fk.tileMid(k), [vx, vy] = fk.toView(bx, by, fk.H[k]); fk.cam.x = vx; fk.cam.y = vy; MENU.render(true); fk.tap(...fk.toScreen(vx, vy)); MENU.render(true); };
+  let a = -1, b = -1; for (let d = 6; d < 40 && a < 0; d++) { const p = fk.tileAt(h.bx + d * T, h.by), q = fk.tileAt(h.bx + (d + 4) * T, h.by); if (dry(p) && dry(q)) { a = p; b = q; } } if (a < 0) return { found: false };
+  MENU.S.tab = 'Build'; MENU.VERBS.pick.run('BW9'); MENU.render(true); tap(a); tap(b); const g = MENU.S.ghost, o = { found: true, picked: !!g && g.code, cells: g ? g.cells.length : null, bad: g ? g.bad : null, why: MENU.VERBS.build.whyNot(), stake: MENU.WD.say.stake, blocked: MENU.WD.say.blocked }; MENU.S.ghost = null; MENU.render(true); return o; })()""")
+        return out, pg.errors[:2]
+
+async def dec24_aground():
+    """Dec 24 (E3655; his question of Dec 23, N864: "do boats run ashore?"). In the test world, every armed man removed, on the sands the tide test uses: at high water a fishing boat of his is put on a sand tile that floats her and told to wait. The ebb is waited for: whether she still floats, whether she is harmed, what he is told, and whether she takes an order to open water. The flood is waited for: whether she floats, takes the same order, and is at work or under way six seconds on (sent to water beside a shoal she casts where she lies, so she need not have moved)."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2)
+        out = await pg.evaluate(r"""(() => { const DT = 1 / D.step.hz, run = (s) => { for (let n = Math.round(s / DT); n > 0; n--) sim(DT); }, o = { found: false }, N = fk.N, b = { code: 'UB1', side: 0 }; for (const u of fk.units().slice()) if (WAR.armed(u)) WAR.die(u, null, 'test'); run(1); if (typeof SANDS === 'undefined') return o;
+  let t = 0; while (EBB && t < 400) { run(1); t++; } let s = -1, sea = -1; for (let k = 0; k < N * N && s < 0; k++) if (SANDS[k] && afloat(k, b) && !fk.units().some((u) => u.k === k)) for (let r = 2; r < 9 && sea < 0; r++) for (const d of [r, -r, r * N, -r * N]) { const q = k + d; if (sea < 0 && q >= 0 && q < N * N && !SANDS[q] && afloat(q, b) && ECON.isSea(q) === ECON.isSea(k)) { s = k; sea = q; } } if (s < 0) return o;
+  window.ZSAID = []; FK.on('say', (m) => ZSAID.push(String(m))); const f = fk.spawn('UB1', 0, s, fk.rng); f.job = 'wait'; f.wait = 99999; const hp = f.hp; o.high = [EBB, afloat(f.k, f)];
+  t = 0; while (!EBB && t < 400) { run(1); t++; } run(2); const went = !!ECON.boatTo(f, null, sea); o.low = [EBB, afloat(f.k, f), f.hp === hp, f.k === s, went]; o.said = ZSAID.filter((x) => /lies on the sand|frozen/i.test(x)).slice(0, 4); o.words = [(MENU.WD.seas.aground || '').split('{')[0], MENU.WD.say.boatIced];
+  t = 0; while (EBB && t < 400) { run(1); t++; } run(1); const goes = !!ECON.boatTo(f, null, sea); run(6); o.flood = [EBB, goes, afloat(f.k, f), f.job !== 'wait' && f.job !== 'idle', f.hp === hp, !f.gone]; o.job = f.job; return Object.assign(o, { found: true }); })()""")
         return out, pg.errors[:2]
 
 async def dec23_snow():
@@ -5865,6 +5918,25 @@ async def check_game():
     rule('pirates come for any side\'s boats (the audit of fairness, C1; Albert, Dec 21, N796: "whatever one can do all can do. It\'s not fair otherwise."; E3650; on v225 only his boats were ever robbed and no galley came): with a rival\'s fishing boat alone out on the sea and the pirates due, a galley comes for it and he is told nothing; with his boat alone, a galley comes for his and he is told once', pi.get('war') == [True, True] and (pi.get('a') or [0])[:4] == [True, True, -1, 0] and (pi.get('c') or [0])[:3] == [True, True, 1], f"at war with the pirates [he, the rival] {pi.get('war')}; the rival's boat alone [a galley, for it, her side, lines told to him, the wait to the next] {pi.get('a')}; his alone [a galley, for his, lines told, the wait] {pi.get('c')} {pi.get('err') or ''}")
     rule('each side with boats at sea meets the pirates as often as he did (E3650; D-pirates gap): with one side\'s boat out the wait to the next galley is the book\'s, 240 to 600 s; with his and a rival\'s out it is half that', bool(pi.get('a')) and g0 <= pi['a'][4] <= g1 and g0 <= pi['c'][3] <= g1 and (pi.get('b') or [0, 0, 0])[:2] == [True, True] and g0 / 2 - 1 <= pi['b'][2] <= g1 / 2 + 1, f"the book's gap {pi.get('gap')}; the wait with the rival's alone {(pi.get('a') or [None] * 5)[4]}, with both out {pi.get('b')}, with his alone {(pi.get('c') or [None] * 4)[3]}")
     rule('the pirates-for-all test met no error', not pie, '; '.join(pie))
+    fw, fwe = await dec24_firewind()
+    fw = fw if isinstance(fw, dict) and fw.get('found') else {'err': fw}
+    fm, fe = fw.get('mul') or {}, fw.get('end') or {}
+    rule('a fire reaches farther with the wind behind it, by Hamada\'s limit distances (P34, cause B10: "fire spreads by how wet the day is, not by the wind"; his rule of cause, N798; QDF, N865; E3652; D310 wind): in a calm the gap to a neighbour is divided by 1 whichever way it lies; in a 15 m/s wind it is divided by 2.5 downwind, 1.75 across and 1.6 upwind, and the wind turned round turns them round', fm.get('calm') == [1, 1, 1] and fm.get('east') == [2.5, 1.6, 1.75] and fm.get('west') == [1.6, 2.5, 1.75], f"what the gap is divided by for a neighbour [downwind, upwind, across] of the fire: calm {fm.get('calm')}, a 15 m/s wind {fm.get('east')}, the same wind turned round {fm.get('west')} {fw.get('err') or ''}")
+    rule('in a storm a fire leaps downwind and not upwind (E3652): of three Houses about 8 tiles of open ground from a burning one, with the wind of a storm held and catching made certain within reach, the one downwind catches and the ones upwind and across the wind do not (on v226 none of them could: the reach was 4 tiles whatever the wind)', fw.get('lit') is True and fe.get('caught') == [True, False, False], f"the gaps in tiles [downwind, upwind, across] {fw.get('gaps')}; the first House lit {fw.get('lit')} and burnt out {fe.get('first')}; caught [downwind, upwind, across] {fe.get('caught')}; the wind over the burn [least, most m/s, ticks blowing, ticks] {fe.get('wind')}; the ground's wetness at the end {fe.get('wet')} {fw.get('err') or ''}")
+    rule('the fire-and-wind test met no error', not fwe, '; '.join(fwe))
+    lw, lwe = await dec24_linewhy()
+    lw = lw if isinstance(lw, dict) and lw.get('found') else {'err': lw}
+    rule('a line that cannot be built says why (E3653; his log of v221, 26:26: Sea stakes on dry ground were refused with "Something is in the way", and nothing was): Sea stakes laid across dry ground are refused piece by piece, and Build says where Sea stakes stand', lw.get('picked') == 'BW9' and (lw.get('cells') or 0) >= 2 and lw.get('bad') == lw.get('cells') and bool(lw.get('stake')) and lw.get('why') == lw.get('stake') != lw.get('blocked'), f"picked {lw.get('picked')}; pieces {lw.get('cells')}, refused {lw.get('bad')}; Build says: {lw.get('why')!r} {lw.get('err') or ''}")
+    rule('the line-says-why test met no error', not lwe, '; '.join(lwe))
+    ag, age = await dec24_aground()
+    ag = ag if isinstance(ag, dict) and ag.get('found') else {'err': ag}
+    rule('a boat the tide leaves on the sand lies there unharmed, is told so in her own words, and sails on the flood (E3655; his question, Dec 23, N864: "do boats run ashore?"; on v226 he was told "The fishing boat is frozen in until the thaw"): at the ebb she no longer floats, is not harmed, has not moved and takes no order; he is told she lies on the sand and nothing about ice; at the flood she floats again, takes the order and is at work or under way', ag.get('high') == [False, True] and ag.get('low') == [True, False, True, True, False] and bool(ag.get('said')) and all('lies on the sand' in x and 'frozen' not in x for x in ag.get('said') or ['']) and ag.get('flood') == [False, True, True, True, True, True], f"at high water [the sands bare, she floats] {ag.get('high')}; at the ebb [bare, floats, unharmed, where she was, took the order] {ag.get('low')}; he is told {ag.get('said')}; at the flood [bare, took the order, floats, at work or under way, unharmed, there] {ag.get('flood')}, her job {ag.get('job')} {ag.get('err') or ''}")
+    rule('the boat-on-the-sand test met no error', not age, '; '.join(age))
+    sw, swe = await dec24_stalewait()
+    sw = sw if isinstance(sw, dict) and sw.get('found') and sw.get('stop') else {'err': sw}
+    swr, sws = sw.get('rows') or [], sw.get('stop') or {}
+    rule('a wave waits at a wall only for Pioneers who are at work (E3654; on v226 a Pioneer stopped on his way kept his marks, and the marks alone held the wave at the wall): with every Pioneer stopped and his marks left on him, nobody works, the piece stands, and the wave is called home as a stalled wave is, within the book\'s stall time and half as much again', sws.get('wave') is True and (sws.get('marks') or 0) >= 1 and bool(swr) and all(r[2] == 0 and r[3] for r in swr) and swr[-1][1] is False and swr[-1][0] - sws.get('t', 0) <= 1.5 * sws.get('stall', 0) + 5, f"when stopped at {sws.get('t')} s: the wave stood {sws.get('wave')}, Pioneers still carrying a mark {sws.get('marks')}, what they were doing {sws.get('was')}; the book's stall time {sws.get('stall')} s; then [second, the wave stands, Pioneers at work, the piece stands] first {swr[:1]} last {swr[-1:]} over {len(swr)} looks {sw.get('err') or ''}")
+    rule('the wave-waits-for-work test met no error', not swe, '; '.join(swe))
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)
