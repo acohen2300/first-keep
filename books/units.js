@@ -27,7 +27,7 @@ BOOK("units", {
  "UN25": {"word": "half turns", "name": "a rotation: 1 is half way round"},
  "UN26": {"word": "direction", "name": "one part of a facing, across or down"},
  "UN27": {"word": "corner", "name": "which corner of the board"},
- "UN28": {"word": "°C", "name": "air temperature"},
+ "UN28": {"word": "°C", "one": "°C", "name": "air temperature"},
  "UN29": {"word": "kelvin", "name": "a colour's temperature"},
  "UN30": {"word": "hundred kelvin", "name": "a colour's temperature ÷ 100, as the fit takes it"},
  "UN31": {"word": "°C·s", "one": "°C·s", "name": "warmth over time"},

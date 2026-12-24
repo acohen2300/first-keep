@@ -239,7 +239,7 @@ function makeThings(roll) {
   TR.routes.forEach(([ax, ay], r) => TR.stops.forEach((d, i) => { const k = seat(MID + ax * d * D.tile, MID + ay * d * D.tile); if (~k) { put('stop', k, roll); const t = things.at(-1); Object.assign(t, { route: r, want: TR.wares[(r + i) % TR.wares.length], owner: null }); clearing('stop', [t.bx, t.by]); } })); // E492
   openWays(fixed);
   makeTrees(roll);
-  for (const t of things) if (t.kind in D.Z3.finds && !fixed.has(t.k)) t.amount = Math.round(t.amount * (LD.amt[KIND[t.kind].yield] ?? 1)); // E654
+  for (const t of things) if (t.kind in D.Z3.finds && !fixed.has(t.k)) { t.amount = Math.round(t.amount * (LD.amt[KIND[t.kind].yield] ?? 1)); if (t.full != null) t.full = t.amount; /* E3640 */ } // E654
   things.sort((a, b) => a.vy - b.vy); // E50
 }
 function makeRoads(roll, at) {
@@ -1458,6 +1458,7 @@ const camHigh = () => (cw / cam.z / D.upm) * DRW.half / Math.tan(D.fogLayer.fov 
 const sky = (rain, snow, C = null) => { const R = rain * WX.rain.most, S = snow * WX.snow.most, flake = (WX.snow.slow + WX.snow.fast) * D.place.half, wind = Math.max(rain, snow) * WX.wind.most, fog = FW.beta * C ** FW.pow; return { R, S, wind, fog, gust: wind * (1 + WX.wind.gust), vis: (WX.km * WX.k) / (WX.rain.beta * (WX.rain.mp.a * R ** WX.rain.mp.b) ** WX.rain.pow + WX.snow.beta * (S / (WX.perHour * flake)) ** WX.snow.pow + fog) }; }; // E713
 // E2934
 const CAN = D.canopy, [RHO, RHOW, RHOT] = CAN.rho, canMost = (T) => CAN.load * (CAN.a + CAN.b / (RHO + RHOW * Math.exp(T / RHOT))) * CAN.lai, canCold = CAN.load * (CAN.a + CAN.b / RHO) * CAN.lai, canShare = () => (K.canopy || 0) / canCold;
+const snowLies = (S, snowing, rain, temp, dt) => { const s = snowing > D.air.wet ? S + (WX.snow.most * snowing * dt) / HOUR : S; return temp > 0 ? Math.max(0, s - ((D.melt.day + (rain > D.air.wet ? D.melt.rain * WX.rain.most * rain * D.clock[0] : 0)) * temp * dt) / D.day) : s; }; // E3636
 function canopy(dt) { const most = canMost(K.temp), real = (WX.perHour * WX.km) / HOUR, v = Math.abs(K.wind), L = CAN.looks, was = K.look || 0; let I = K.canopy || 0, n = 0; if (K.snowing > D.air.wet && I < most) I += (most - I) * (1 - Math.exp((-CAN.contact * WX.snow.most * K.snowing * dt) / (HOUR * most)));
   I *= Math.exp(-(Math.max(0, K.temp - CAN.tm) / CAN.ct + (v >= CAN.vm ? v / CAN.cv : 0)) * real * dt); K.canopy = Math.min(I, most); const s = canShare(); while (n < L.length && s >= L[n] - (n < was ? CAN.hold : 0)) n++; K.look = n; }
 const blizzard = (s) => s.S > 0 && s.gust >= WX.blizzard.wind && s.vis < WX.blizzard.vis; // E378
@@ -1506,7 +1507,7 @@ function climate(dt) {
   K.dew ??= K.temp - D.swing; if (falling) K.dew = K.temp; const es = (T) => FW.e * Math.exp((FW.a * T) / (FW.b + T)), air = (FW.Rv * (K.temp + FW.K0)) / FW.per, top = es(K.temp) + FW.lwc * air, lt = Math.log(top / FW.e); if (es(K.dew) > top) K.dew = (FW.b * lt) / (FW.a - lt); // E133
   const s = sky(K.rain, K.snowing, Math.abs(K.wind) > FW.calm ? null : Math.max(0, (es(K.dew) - es(K.temp)) / air)); K.vis = s.vis; K.fog = 1 - Math.exp(-s.fog); K.beta = s.fog; K.wind = K.dir * s.wind * (1 + WX.wind.gust * GUST(K.t / WX.wind.period)); K.seaw = K.wind + BRZ.most * BREEZE(K.t / BRZ.period); K.ua = SWL.a * Math.abs(K.seaw) ** SWL.b; K.fe = Math.sign(K.seaw) !== K.blew || !(K.ua > 0) ? 0 : Math.min(SWL.open, (Math.cbrt(((K.fe || 0) * (K.fe || 0)) / K.ua) + (dt * SWL.real) / (HOUR * SWL.dur)) ** SWL.pow * Math.sqrt(K.ua)); K.blew = Math.sign(K.seaw); K.tide = SWY.tide.most * Math.sin(((Math.PI + Math.PI) * K.t) / (SWY.tide.hours * HOUR)); tideStep(dt); /* E3606 */ /* E3005 E3018 E3019 */ K.blizT = blizzard(s) ? K.blizT + dt : 0; K.bliz = K.blizT >= WX.blizzard.hours * HOUR; // E376
   const raining = K.rain > D.air.wet, soak = raining || (K.snow > 0 && K.temp > 0); K.wet = relax(K.wet, +soak, soak ? D.wetUp : D.dryOut, dt); // E130
-  if (K.snowing > D.air.wet) K.snow += D.snowfall * K.snowing * dt; if (K.temp > 0) K.snow = Math.max(0, K.snow - D.melt * K.temp * (raining ? D.air.melt : 1) * dt); canopy(dt); // E131 E2934
+  K.snow = snowLies(K.snow, K.snowing, K.rain, K.temp, dt); canopy(dt); // E131 E2934
   K.warm = K.temp > 0 ? (K.warm || 0) + dt : 0; /* E2841 */ if (K.temp < 0) { K.fds += -K.temp * dt; if (K.wet > D.groundIce.wet) K.gfd = Math.min(D.groundIce.fdd, K.gfd - K.temp * dt); } // E132
   else { K.fds = Math.max(0, K.fds - K.temp * dt * 4); const i = sheet(), m = i - Math.min(i, D.groundIce.melt * K.temp * dt); K.gfd = m * m * D.groundIce.fdd; } K.ice = clamp(Math.floor((ICE.steps * fddDays()) / ICE.span), 0, ICE.steps); K.iceOn = Math.floor(fddDays() / ICE.key) + HOLES.size; if (!K.fds) HOLES.clear(); // E364
   if (K.storm) { K.strikeT -= dt; if (K.strikeT <= 0) { const sh = D.strike.share; K.strikeT = -((D.strike.summer * Math.max(...sh)) / sh[season()]) * Math.log(1 - rng()); strike(); } } // E135
@@ -1945,7 +1946,7 @@ const chunkOf = (k) => Math.floor((k % N) / CS) + Math.floor(k / N / CS) * NC;
 const treeAt = (k) => OCC[k] === 1 && FOR[k];
 const DS = Math.ceil(D.forest.step / D.tile), treeBy = (i, j) => { for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const x = i + a, y = j + b; if (x >= 0 && y >= 0 && x < N && y < N && treeAt(y * N + x)) return true; } return false; }; // E972
 function deepen(t) { const i = t.k % N, j = (t.k - i) / N; t.inner = i > DS && j > DS && i < N - DS - 1 && j < N - DS - 1 && D.ways.every(([dx, dy]) => treeBy(i + dx * DS, j + dy * DS)); // E987
-  t.full = t.full ?? t.amount; if (t.amount >= t.full) { t.deep = true; DEEP[chunkOf(t.k)].push(t); DEEPV++; } }
+  t.full = t.full ?? t.amount; if (t.amount >= t.full) { t.deep = true; DEEP[chunkOf(t.k)].push(t); DEEPV++; } else t.deep = false; /* E3640 */ }
 function wake(t) { // E156
   const c = chunkOf(t.k); DEEPV++;
   if (t.deep) { t.deep = false; DEEP[c].splice(DEEP[c].indexOf(t), 1); }
