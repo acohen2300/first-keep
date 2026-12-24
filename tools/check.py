@@ -2414,6 +2414,8 @@ async def dec24_page():
   // (f) the eye's reach by day
   fk.fog(true); look(1); look(1); const C = CAST.get(0), c = C && C.get(me), cells = Math.round(sightOf(me) / D.tile / SCELL), cap = Math.ceil(NC_ * Math.SQRT2); o.f = [cells, cap, c ? +c.key.split('|')[1] : null]; fk.fog(false);
   return Object.assign(o, { found: true }); })()""")
+        return out, pg.errors[:2]
+
 async def dec24e_agefull():
     """Dec 24 (E3700, E3701; the review of Dec 24, findings M10 and M11, N890). In the test world, his soldiers taken off the board and Houses added until there is room for a full line: a research of the Town Center that can start is noted, then the Town Center's line is filled with villagers by the Train rule. With the line full: what Age up's tile says, whether the tap is taken, whether an age is rising, and the line's length; what the noted research is refused for, whether it is ordered, the line's length, and what its tile and its refusal say. One villager is then taken out of the line and Age up is tapped again."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
