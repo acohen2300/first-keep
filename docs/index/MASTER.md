@@ -625,7 +625,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E598** the view's eyes, lights and stage: the light and each eye's range (real math, Albert Nov 6), the cam
 - **E599** the light on the ground (D117): the sun's by its height, the moon's by its phase and height, the sta · D117 (N41, N215, N216, N217, N218, N220, N247, N248)
 - **E717** the eye sees the ground's light, not the sky's: the lux × the albedo of what covers the ground, snow · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · N248
-- **E808** a side's exposure to cold and wet (D354): the air's cold and the ground's wetness, each cut by its r · D354 (N275, N276, N277)
+- **E808** a side's exposure to cold and wet (D354): the air's cold and the ground's wetness, each cut by its r · D354 (N275, N345, N276, N277)
 - **E2851** The felt air (v143, D473, N618): the wind chill temperature of the US and Canadian weather services, · D473 (N618, N619) · N618
 - **E2853** The thickest ice there can be on a lake now, for the Weather sheet: the growth law's thickness with 
 - **E3390** the eye's share of its day range in this light: the log of the light from the eye's floor to the day · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · D650 (N773, N774, N218, N215)
@@ -1667,7 +1667,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2708** isEl: a soldier of the elephant kind (its stat tags)
 - **E2704** trample (Albert, Nov 23, N570): an elephant's blow also lands on every foe within its reach in front · N570 · D463 (N570, N571, N573)
 - **E2707** an elephant gone amok (routing) tramples whoever is within its reach, friend or foe, each at most on · D463 (N570, N571, N573) · N573
-- **E809** a soldier's nerve settles no higher than its full × (1 − D354 nerve × its side's exposure): cold and · D354 (N275, N276, N277)
+- **E809** a soldier's nerve settles no higher than its full × (1 − D354 nerve × its side's exposure): cold and · D354 (N275, N345, N276, N277)
 - **E2705** a foot or horse soldier fighting within the crowd of an enemy elephant loses D463 fear of nerve a se · D463 (N570, N571, N573) · N571
 - **E2741** A soldier running in under arrows does not break while the run lasts (the charge's seconds): to turn · N572
 - **E3470** P23: a gun's puffs of flash and smoke (D681), one for each shot a gun looses; kept apart from the tr · P23 (N150, N176) · D681 (N790)
@@ -1712,7 +1712,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1020** my soldier left idle far from his post (past the yard, D-yard) holds where he stands and does not wa
 - **E1036** an idle soldier walks home once: if his home spot cannot be stood on (built over, a tree, water) he 
 - **E1566** while the group closes, the band holds its ground and lets it come: a soldier whose man is out of re
-- **E397** QAJ the missile: projectile motion with quadratic drag (the arrow's, W10), loosed at A5's rise, step · QAJ (N39, N40) · W10 (N524, N189) · A5 (N39, N188) · N388
+- **E397** QAJ the missile: projectile motion with quadratic drag (the arrow's, W10), loosed at A5's rise, step · QAJ (N39, N40) · W10 (N524, N189, N873) · A5 (N39, N188) · N388
 - **E3583** the outside audit, Dec 21, findings F12 and F13: a flight asked for with no speed or a broken number
 - **E3556** Reach by real proportions, with the wind (P31 item 154, law QDD): a bow's reach is its flat reach sc · P31 (N150, N176) · QDD (N524, N189, N797, N808)
 - **E983** a bow's reach from a height: the arrow's flight (its drag and gravity, QAJ) at the speed that carrie · QAJ (N39, N40)

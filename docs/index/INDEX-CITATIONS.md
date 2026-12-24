@@ -109,7 +109,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N3** [science] JPL, Approximate Positions of the Planets (1800–2050) → QB
 - **N4** [science] Mallama & Hilton (2018), colour indices → QF
 - **N5** [science] Ballesteros (2012), colour index to temperature → QF
-- **N7** [science] Gabriel & Neumann (1962), QJRMS 88 → QH, D102, D293
+- **N7** [science] Gabriel & Neumann (1962), QJRMS 88 Checked Dec 24 2026 (the audit, N868): the paper's chain is by the day (its → QH, D102, D293
 - **N8** [science] Jennings, Winchell, Livneh & Molotch (2018), Nature Communications 9:1148 → QI
 - **N9** [science] Atlas, Srivastava & Sekhon (1973); Gunn & Kinzer (1949) → QJ, QCL, D229
 - **N10** [science] Koschmieder (1924) → QK, QCL, D229
@@ -281,7 +281,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N178** [science] Gao, Abeysekera, Hirvonen & Aschan (2003), The effect of footwear sole abrasion on the coefficient of friction → QR, G8
 - **N179** [science] Burnfield & Powers (2004), Prediction of slip events during walking: an analysis of utilized coefficient of fr → QR, QCB, G9, G10
 - **N180** [science] US National Weather Service glossary, blizzard (forecast.weather.gov/glossary.php?word=bliz; weather.gov/dtx/w → QCL, D229
-- **N181** [science, to open] Pugh, L. G. C. E. (1971) The influence of wind resistance in running and walking and the mechanical efficiency → QCB, W1, D224
+- **N181** [science] Pugh, L. G. C. E. (1971) The influence of wind resistance in running and walking and the mechanical efficiency → QCB, W1, D224
 - **N182** [science] Seliga, Hazen & Burnley, nowcasting snowfall rate from visibility (AMS paper 104640): S = c σ, c from about 0. → QCL, D229
 - **N183** [science] Atlas, D. (1953) Optical extinction by rainfall, J. Meteorology 10:486-488, as given in Mulvey, G. J. (1973) T → QCL, D229
 - **N184** [science] Harper, B. A., Kepert, J. D. & Ginger, J. D. (2010) Guidelines for converting between various wind averaging p → QCL, D229
@@ -350,7 +350,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N259** [science, to open] Heights in nature: European high forest stands about 20–25 m, woodland edge and coppice 10–15 m; bramble, hawt → W25, W26, W27
 - **N258** [design] Design: Albert, Nov 8 08:57 and 10:04 (B13): the real scale, set by the buildings (a house 6 m), people, bushe → W25, D70, D85, D348
 - **N256** [design] Design: Albert, Nov 8 08:52-08:57 (B12): the tap ring slow; axes swung while walking; more trees, closer to th → D62, D319, D345
-- **N257** [science, to open] Response times: 0.1 s is about the limit for a response to feel instant, 1 s for the flow of thought, 10 s for → D319
+- **N257** [science] Response times: 0.1 s is about the limit for a response to feel instant, 1 s for the flow of thought, 10 s for → D319
 - **N254** [design] Design: Albert, Nov 8 08:02-08:04 (B10): the map fuzzy on the phone; draw it at the phone's own pixels, the gr → D164
 - **N255** [science] WebKit (iOS Safari), per pqina.nl, Total canvas memory use exceeds the maximum limit (Jan 2022) and Canvas are → D164
 - **N252** [design] Design: Albert, Nov 8 07:26 (bring all of Base's events back): Base's EVENTS, EV and EV_TEXT (base/index.html  → D308, MH8
@@ -438,7 +438,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N342** [design] Albert, Nov 13, 2026, 09:39: "the mint produces without anybody walking back and forth. The quarry should prod → BCL4
 - **N343** [note] Measured Nov 13, 2026, on the sealed S4 code: a villager posted to a Quarry kept the standing spot of her last → named by no entry
 - **N344** [source] International Regulations for Preventing Collisions at Sea (COLREGs, IMO 1972), Rule 18, Responsibilities betw → D377
-- **N345** [design] Albert, Nov 13, 2026, 10:48-10:55: "Can we find a cheaper source?"; "1.23 is okay". US Army (USARIEM, Natick,  → D224
+- **N345** [design] Albert, Nov 13, 2026, 10:48-10:55: "Can we find a cheaper source?"; "1.23 is okay". US Army (USARIEM, Natick,  → D211, D224, D354
 - **N346** [design] Albert, Nov 13, 2026, 11:24-11:59: "everything in the game ... would be considered a shell so like an empty ve → named by no entry
 - **N347** [note] Albert's match log and screenshot, Nov 13, 2026 (185 minutes): the toast "Fallen star: 300 iron, 100 gold. ×20 → named by no entry
 - **N348** [note] Albert, Nov 13, 2026, 20:59, after playing preview n38: "There is a bug with the docks. I can't fish at all."  → named by no entry
@@ -666,7 +666,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N682** [chosen] Albert, Dec 16 2026 (22:20 to 23:48, the same chat; his words). With v191 out and his image model back: of two → X77, X78, X79, X80, X81, X82, X83, X84, X85, X86, X87, D490
 - **N683** [chosen] Albert, Dec 16 night to Dec 17 2026 (the same chat; his words). With v192 out he asked for the tree prompt, se → X1, X2, X3, X4, X5, X6, X7, X8, X9, X10, X11, X12, X13, X14, X15, X16, X17, X18, X19, X20, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X33, X34, X35, X36, X37, X88, X89, X90, X91, X92, X93, X94, X95, X96, X97, X98, X99, X115, X116, X117, X118, X119, X120, X121, X122, X123, X124, X125, X126, X127, X128, X129, X130, X131, X132, X133, X134, X135, X139, D490, D494, SN44, SN48, PT1, PN1, J58
 - **N684** [chosen] Albert, Dec 19 2026 (the same chat; his words). Of the two gunships Gemini drew: "Maybe use both cannon ships. → X1, X2, X3, X4, X5, X6, X7, X8, X9, X10, X11, X12, X13, X14, X15, X16, X17, X18, X19, X20, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X33, X34, X35, X36, X37, X88, X89, X90, X91, X92, X93, X94, X95, X96, X140, D478, D491, D492, D493, D494, D495, D496, D497, D498, D499, MH9, P65, O73, O77, O78, O79, O264, O265, J63, J66, J67, J69
-- **N685** [history, to open] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves no → QCW, D491
+- **N685** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves no → QCW, D491
 - **N686** [history, to open] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves no → QCW, QCX, D491
 - **N687** [science, to open] U.S. Army Corps of Engineers, Coastal Engineering Research Center, Shore Protection Manual, 4th edition, 1984, → QCY, QCZ, D491, D492
 - **N688** [science, to open] The Beaufort wind scale (World Meteorological Organization): force 1, light air, 0.3 to 1.5 m/s; force 4, mode → QCW, D491
@@ -793,3 +793,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N870** [design] Albert, Dec 24 2026, 08:33 (his words; talk, no build said), a fourth mode after N869's three: "Empire mode -  → named by no entry
 - **N871** [design] Albert, Dec 24 2026, 08:36 (his ruling), shown Claude's picture of the wound sign as the game draws it (a hurt → D728
 - **N872** [design] Albert, Dec 17 2026, of v193 (the open list of Dec 19, item 20; his words as that list kept them): "Trees flic → D690
+- **N873** [paper] An arrow's drag, measured. Okawa, K., Komori, Y., Miyazaki, T. and Sugiura, H. (2012), Aerodynamic Properties  → W10

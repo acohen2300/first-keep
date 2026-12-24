@@ -115,7 +115,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N3 |  | JPL, Approximate Positions of the Planets (1800–2050) | opened |
 | N4 |  | Mallama & Hilton (2018), colour indices | opened |
 | N5 |  | Ballesteros (2012), colour index to temperature | opened |
-| N7 |  | Gabriel & Neumann (1962), QJRMS 88 | opened |
+| N7 |  | Gabriel & Neumann (1962), QJRMS 88 Checked Dec 24 2026 (the audit, N868): the paper's chain is by the day (its abstract read, doi:10.1002/qj | opened |
 | N8 |  | Jennings, Winchell, Livneh & Molotch (2018), Nature Communications 9:1148 | opened |
 | N9 |  | Atlas, Srivastava & Sekhon (1973); Gunn & Kinzer (1949) | opened |
 | N10 |  | Koschmieder (1924) | opened |
@@ -287,7 +287,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N178 |  | Gao, Abeysekera, Hirvonen & Aschan (2003), The effect of footwear sole abrasion on the coefficient of friction on melting and hard ice, Int. | opened |
 | N179 |  | Burnfield & Powers (2004), Prediction of slip events during walking: an analysis of utilized coefficient of friction and available slip resi | opened |
 | N180 |  | US National Weather Service glossary, blizzard (forecast.weather.gov/glossary.php?word=bliz; weather.gov/dtx/winter_defs): sustained wind or | opened |
-| N181 |  | Pugh, L. G. C. E. (1971) The influence of wind resistance in running and walking and the mechanical efficiency of work against horizontal or | to open |
+| N181 |  | Pugh, L. G. C. E. (1971) The influence of wind resistance in running and walking and the mechanical efficiency of work against horizontal or | opened |
 | N182 |  | Seliga, Hazen & Burnley, nowcasting snowfall rate from visibility (AMS paper 104640): S = c σ, c from about 0.6 early in an event to 0.2 lat | opened |
 | N183 |  | Atlas, D. (1953) Optical extinction by rainfall, J. Meteorology 10:486-488, as given in Mulvey, G. J. (1973) The investigation of snowfall r | opened |
 | N184 |  | Harper, B. A., Kepert, J. D. & Ginger, J. D. (2010) Guidelines for converting between various wind averaging periods in tropical cyclone con | opened |
@@ -356,7 +356,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N259 |  | Heights in nature: European high forest stands about 20–25 m, woodland edge and coppice 10–15 m; bramble, hawthorn and elder 1–3 m; from mem | to open |
 | N258 |  | Design: Albert, Nov 8 08:57 and 10:04 (B13): the real scale, set by the buildings (a house 6 m), people, bushes and rocks drawn at their rea | opened |
 | N256 |  | Design: Albert, Nov 8 08:52-08:57 (B12): the tap ring slow; axes swung while walking; more trees, closer to the Town Center, 10-15% more eve | opened |
-| N257 |  | Response times: 0.1 s is about the limit for a response to feel instant, 1 s for the flow of thought, 10 s for attention (Nielsen, Usability | to open |
+| N257 |  | Response times: 0.1 s is about the limit for a response to feel instant, 1 s for the flow of thought, 10 s for attention (Nielsen, Usability | opened |
 | N254 |  | Design: Albert, Nov 8 08:02-08:04 (B10): the map fuzzy on the phone; draw it at the phone's own pixels, the ground in chunks as the woods ar | opened |
 | N255 |  | WebKit (iOS Safari), per pqina.nl, Total canvas memory use exceeds the maximum limit (Jan 2022) and Canvas area exceeds the maximum limit (o | opened |
 | N252 |  | Design: Albert, Nov 8 07:26 (bring all of Base's events back): Base's EVENTS, EV and EV_TEXT (base/index.html 5947-5975, 30202-30520, 6909-6 | opened |
@@ -672,7 +672,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N682 |  | Albert, Dec 16 2026 (22:20 to 23:48, the same chat; his words). With v191 out and his image model back: of two chats' redrawings of the last | opened |
 | N683 |  | Albert, Dec 16 night to Dec 17 2026 (the same chat; his words). With v192 out he asked for the tree prompt, sent trees and season sheets, as | opened |
 | N684 |  | Albert, Dec 19 2026 (the same chat; his words). Of the two gunships Gemini drew: \Maybe use both cannon ships. A first and an upgrade.\ Of a | opened |
-| N685 |  | Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves not opened). 'Trial voyages and  | to open |
+| N685 |  | Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves not opened). 'Trial voyages and  | opened |
 | N686 |  | Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves not opened). 'Standardised saili | to open |
 | N687 |  | U.S. Army Corps of Engineers, Coastal Engineering Research Center, Shore Protection Manual, 4th edition, 1984, volume I, chapter 3 (deep-wat | to open |
 | N688 |  | The Beaufort wind scale (World Meteorological Organization): force 1, light air, 0.3 to 1.5 m/s; force 4, moderate breeze, 5.5 to 7.9 m/s; f | to open |
@@ -799,6 +799,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N870 |  | Albert, Dec 24 2026, 08:33 (his words; talk, no build said), a fourth mode after N869's three: \Empire mode - the war is economics - fightin | opened |
 | N871 |  | Albert, Dec 24 2026, 08:36 (his ruling), shown Claude's picture of the wound sign as the game draws it (a hurt man's picture laid over itsel | opened |
 | N872 |  | Albert, Dec 17 2026, of v193 (the open list of Dec 19, item 20; his words as that list kept them): \Trees flicker when you zoom\. Built Dec  | opened |
+| N873 |  | An arrow's drag, measured. Okawa, K., Komori, Y., Miyazaki, T. and Sugiura, H. (2012), Aerodynamic Properties of an Archery Arrow: Free Flig | opened |
 
 ## colours
 
@@ -2851,7 +2852,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | W7 | a tool (axe, pick, hammer) | {kg: 2, blow: {kg: 2, mps: 8}} | QBT; N524 |
 | W8 | a spear | {kg: 2.5, blow: {kg: 2.5, mps: 6}} | QBT; N524 |
 | W9 | a shield | {kg: 5} | QBT; N524 |
-| W10 | a bow, its blow an arrow; the arrow's drag ½ρCdA in N·s²/m² (ρ 1.2, Cd about 2 on an 8 mm shaft) | {kg: 2, blow: {kg: 0.03, mps: 50, drag: 6e-05}} | QBT; QAJ; N524; N189 |
+| W10 | a bow, its blow an arrow; the arrow's drag ½ρCdA in N·s²/m² (ρ 1.2, Cd about 2 on an 8 mm shaft) | {kg: 2, blow: {kg: 0.03, mps: 50, drag: 6e-05}} | QBT; QAJ; N524; N189; N873 |
 | W11 | scale armour | {kg: 12} | QBT; N524 |
 | W13 | a lance: a thrust when standing; moving, the whole rider and horse strike (QBT) | {kg: 4, blow: {kg: 4, mps: 6}} | QBT; N524 |
 | W14 | a wagon's or caravan's load | {kg: 100} | QBT; N97 |
@@ -2950,7 +2951,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D99 | the latitude | 45 | QA; N112 |
 | D100 | the seasons' mean air, spring to winter, each at its season's middle (v147; Albert, Dec 8 2026 07:36: "Move to mid winter"; until then each was read as its seas | [10, 22, 12, -6] | N112; N624 |
 | D101 | the day's swing | 6 | N112 |
-| D102 | P(wet / dry), P(wet / wet) an hour | [0.12, 0.65] | QH; N7 |
+| D102 | P(wet / dry), P(wet / wet) an hour: the two-state chain is Gabriel and Neumann's, which they fitted by the day at Tel Aviv (wet after a dry day 0.25, after a we | [0.12, 0.65] | QH; N7 |
 | D103 | (Albert, Nov 10 18:55: more storms, so lightning is seen: from the top 40% of wet spells, not the top quarter; three 15-minute games had 0 to 90 s of storm) a w | 0.6 | QCL; N112; N185 |
 | D104 | wet settles in | 20 | QP; N112 |
 | D105 | dries out in | 50 | N112 |
@@ -3034,7 +3035,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D208 | the computer's wall ring: ring tiles out from its Town Center, an arc of ± steps of step rad facing the middle, its gates the two squares nearest the middle and | {ring: 26, steps: 66, step: 0.019, gates: 2, age: 1, stone: 60, keep: 40, pieces: 3} | N168 |
 | D209 | what fits a tapped spot, in tiles and scores: a drop-off for finds within near × r with none within dropR; more of what stands within r (a home: a home; a field | {r: 14, near: 0.85, dropR: 11, drop: 3, kin: 3.5, keep: 1, area: 4, choke: {lo: 0.35, hi: 0.75}, chokeW: 4, room: 2, short: 1.5} | N168 |
 | D210 | a building that needs another of its side standing first (Mid's: the Apartment an Aqueduct; none since the Apartment was cut, Nov 28) | {} | N168 |
-| D211 | (v167: a ferry five, its crew of five as a cargo boat, N644) (v166: a war boat ten, its ten men; tuning) (v165: a fishing boat two, its crew of two, D481) the s | {person: 1, boat: 2, warboat: 10, ferry: 5, foot: 1.5, mounted: 4.3, cart: 2, elephant: 40} | QBP; N170; N574; N575; N275; N590 |
+| D211 | (v167: a ferry five, its crew of five as a cargo boat, N644) (v166: a war boat ten, its ten men; tuning) (v165: a fishing boat two, its crew of two, D481) the s | {person: 1, boat: 2, warboat: 10, ferry: 5, foot: 1.5, mounted: 4.3, cart: 2, elephant: 40} | QBP; N170; N574; N575; N275; N590; N345 |
 | D212 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {days: 0.5, work: 0.72, fed: 20, reach: 75} | QBP; N170; N171 |
 | D214 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {loss: 0.8, rest: 3.2, floor: 0.6, worked: 2, full: 1} | QAA; N29; N170 |
 | D215 | the year's harvest, rolled each spring: the first row whose upTo passes the roll gives the fields' m; one year in 20 fails (half), one in 6 is poor (30% less),  | [{upTo: 0.05, m: 0.5}, {upTo: 0.21666666666666667, m: 0.7}, {upTo: 1, m: 1}] | QAA; N170 |
@@ -3166,7 +3167,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D344 | the match speeds, under the pause (Base's ×1 ×2 ×3, SoRen's spdPop) | [1, 2, 3] | N241 |
 | D342 | each computer begins with these standing beside its Town Center, free and finished: Mid's HANDICAP (a mill and a farm), placed by the AI's own site rules within | [BI1, BCL1] | N244 |
 | D353 | (v147: lift, snow lies deeper the higher the ground: a tile's drift is multiplied by e^(lift × its relief, counted in standard deviations from the land's mean), | {lit: 0.03, seed: 37, opaque: 255, octaves: [[0.03, 1], [0.07, 0.5], [0.15, 0.25], [0.33, 0.125], [0.7, 0.0625]], jitter: [0.6, 0.8], twi: 0 | N299; N264; N265; N266; N267; N268; N269; N270; N287 |
-| D354 | exposure to the weather (Albert, Nov 8 18:39-18:41): a side's share, 0 to 1, is its cold (the air under cold °C, full span °C lower) × its cold cut (Wool cloaks | {cold: 10, span: 20, ration: 0.385, sick: 1, nerve: 0.3} | QCA; N275; N276; N277 |
+| D354 | exposure to the weather (Albert, Nov 8 18:39-18:41): a side's share, 0 to 1, is its cold (the air under cold °C, full span °C lower) × its cold cut (Wool cloaks | {cold: 10, span: 20, ration: 0.385, sick: 1, nerve: 0.3} | QCA; N275; N345; N276; N277 |
 | D355 | familiarity with the ground (Albert, Nov 8 18:20: the outsider pays, the defender does not; it replaces D-085's road rule): a side knows a cell of cell tiles wh | {cell: 8, tau: 600, home: 10, pace: 0.4, fight: 0.3} | QCB; N278; N279; N280 |
 | D359 | a game starts this share of a season into spring, when the grass has greened (the meadow's green rises from 0.45 of a season: D353 green up): late spring, about | 0.75 | N287 |
 | D360 | (fell: a Pioneer fells every tree within lane of itself as it goes, a lane an engine can follow; a felled tree is drawn low times its size, lying where it stood | {foot: {r: 7, a: 0.5, core: 0.45}, enter: {person: 1, horse: 1}, fell: {lane: 30, low: 0.5}, eta: 1.5, walk: 1.7, stems: 0.05, trunk: 0.3, e | N367; N292; N294; N287 |
