@@ -1,14 +1,17 @@
-# Build v230 (Dec 24, from v229: its record 2b03349). The review of the page file (N881): a scar under the ice waits for the land's next repaint (P1), a worked-out find gives back its room (P5), the ground's labels and the buildings' grid kept (P3, P15), a tree cut no longer voids remembered ways (P4), the fog sheet painted when the fog changed and the eye's reach capped (P8, P2): E3664 to E3668.
-2b03349
-LIST.md
-RULINGS.md
+# Build (v231 (Dec 24, from v230: its record 9a71db6). The easy fixes of the two code reviews (N880), made on their own branch: Age up and research at a full line, Train's refusals, the log's packing and tap times, news and mail folded, the log's tap names, Rival filing once, the wall vote by minutes, a computer at its people ceiling, the tap counts stored on leaving, a computer's ferries in hand (E3700 to E3711; N890); the gate keeps its run's picture (review P10, N881); his rulings of 16:17 (N882).)
+9a71db6
+ai.js
 books/citations.js
 books/comments.js
+books/words.js
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
 docs/index/INDEX.md
 docs/index/MASTER.md
-docs/log/Review-page-2026-12-24.md
-index.html
+econ.js
+menu.js
 tools/check.py
+RULINGS.md
+books/art.js
 tools/kept.json
+tools/build.txt

@@ -843,6 +843,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3644** The log's army section (Albert, Dec 23 21:29, N864: "In the next build make a way to track how I con · N864
 - **E2951** (N674) Release, the one thing that takes hold off: it stands where Stop does in the War card's pad w · N674
 - **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
+- **E3702** Train's refusals, each with a remedy that works (the review of Dec 24, finding M13; N890; the world' · N890 · D128 (N176)
 - **E2848** Where a bridge may be laid, and laying a whole one (v142). A piece must be free, on water too deep t
 - **E332** who trains a kind: the building with the shortest line; walls are laid as lines; walls and gates sho
 - **E2902** The Map pad on the Start sheet (v163; N637; v164, Albert, Dec 10 15:29: "I'd put them top right wher · N637
@@ -876,6 +877,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E191** tap a yield: new villagers go there (the ring)
 - **E3083** One colour for every line (P29, the open list item 2; Albert, Dec 17 of v193: queue and research col · P29 (N150, N176)
 - **E739** research, as Base's techBtn: its name and cost; a step that cannot start says why on the button in p · N17 · N369
+- **E3700** Age up asks the questions the economy asks (the review of Dec 24, finding M10; N890). ECON.ageUp ref · N890
 - **E192** tap picks, slide places the ghost, tap again builds. N61 (N384): a place holds the name, the count,  · N384 · N560
 - **E3653** A line that cannot be built says why (found Dec 24 in his log of v221, 26:26 to 26:37: he picked Sea
 - **E1248** Build placed: the crumb reads Building, then the Build page stays open for the next building (N418); · N418 · N409
@@ -958,6 +960,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2688** A mission tapped with no troops picked does nothing and says Pick troops first (Albert, Nov 22 18:55 · N585
 - **E1444** Attack and Move arm (Albert, Nov 27, N585; the Nov 26 'never arm' is withdrawn: 15 of his 16 taps on · N585
 - **E3373** the group's Demolish keeps its arm between taps as the single Demolish does.
+- **E3706** A button's row in the log's taps names the thing it was tapped for (found in his v228 log; N890). A  · N890 · BR1 (N144, N206)
 - **E193** the cells: one mold; a verb's cell is dim when its whyNot says so, and a dim cell only says why
 - **E1129** a cell made while the card's model is being built (K): its verb is noted, the chosen one (S.cs is it · N397
 - **E3522** A tile whose own ring tells of its work (train, research, the next age) wears no picked edge (Albert
@@ -1079,6 +1082,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E843** after a card is drawn: the mold's line and base put in and fitted, the dark patches laid (E1306), th
 - **E941** the pop-up over the map holds one thing, the ice's Clear button. The quick action (a tap on open gro · N369
 - **E1136** the first tap on a cell of the box selects it (the bar reads it); the same cell tapped again goes on · SN47 (N390)
+- **E3704** The slowest tap of each minute, for the copied log (the review of Dec 24, finding M4, first step onl · N890
 - **E730** the Build card as Base's: opening it reads the middle of the view and opens the tab of what fits the
 - **E3222** A new match forgets the last match's answer about ice and its own choice to keep it, and Rival mode 
 - **E872** the Start page's Fog of war: off, every side sees all (one rule for all)
@@ -1158,6 +1162,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E359** the town is told what food, the seasons and the flock do, in the Words book's news
 - **E342** dragging the ghost near the screen's edge scrolls the map (Mid's edgeScroll)
 - **E635** the mail (Mid's say and tell, D323): a line shows a while unless it is quiet, the same line within m · D323 (N223) · QCH (N223)
+- **E3705** One fold for the mail and the news, and a letter that only counts (the review of Dec 24, findings M2 · N890 · D335 (N230, N431, N440, N584, N587, N592, N864) · D323 (N223)
 - **E636** which way a place lies from your Town Center, of eight
 - **E637** how a line reaches you (QCH): in sight now; a fight in earshot by its way only; else by a messenger  · QCH (N223)
 - **E707** while a tall sheet (the Start page) is open, messages wait in the post and come out when it closes, 
@@ -1181,6 +1186,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E211** the game opens on the player's hall
 - **E212** the version, said once (D171) · D171 (N118)
 - **E670** The test tools (Mid's matchLog, copyLog, tapCount): the match log for Claude to read, tap counts kep
+- **E3710** The tap counts are stored when the page is left, not at every tap (the review of Dec 24, finding M29 · N890
 - **E671** a row a minute (D335): each side's age, villagers, soldiers and stores, or none once it fell; and yo · D335 (N230, N431, N440, N584, N587, N592, N864)
 - **E1277** the log's extra rows, for Claude to read a match Albert played: each side's soldiers by kind, its pe
 - **E2979** (v187; Albert, Dec 15, N677: "I wonder if the woodcutters left bc of an enemy or if they left becaus · N677 · D253 (N192) · D137 (N114)
@@ -1192,6 +1198,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2859** The log's news folds wider (v145, D335). A line folded only into the line just before it, so two thi · D335 (N230, N431, N440, N584, N587, N592, N864)
 - **E1297** the copy log counts each side's losses, villagers and soldiers: by the killer's side, or with no kil · N440
 - **E1298** the copy log writes what befalls a band the moment it matters (D335 say), and each band order's end: · D335 (N230, N431, N440, N584, N587, N592, N864) · N440
+- **E3703** The slow frame's packing time is its own (the review of Dec 24, finding M3; N890). The save's packin · N890
 - **E2894** The log's frame numbers, put right and added to (v158). A slow frame's parts (rules, drawing, save) 
 - **E2883** The log carries the frame averages (v154). The test machine draws in software and has no phone's gra
 - **E2977** (v187; Albert, Dec 15, N677: the pictures made climbing each minute, "this one is in your court") th · N677 · D164 (N114, N254, N255)
@@ -1288,6 +1295,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1520** the line a train order goes to (N480): the tapped building's own while it has room, else the least b · N480
 - **E1030** one schedule for everything that waits its turn in a building (Decisions Nov 11, #19): for each item
 - **E3585** P33 items 186 and 188: the Mill's Water wheel is researched only with a Mill by flowing water, a riv · P33 (N150, N176)
+- **E3701** A research is refused when the line it would join is full (the review of Dec 24, finding M11; N890). · N890
 - **E220** the jobs (SM Gather): a villager's job is the yield it works; counts are read, not kept
 - **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
 - **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
@@ -1966,12 +1974,14 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
 - **E3662** A bridge given up stays given up for a while, and is across only when it is (review W3, N880; N874). · W3 (N85, N524) · N880 · N874 · D289 (N202, N600, N676)
 - **E3046** the bridge is laid and built (v195, P07; D499): every piece paid for at once and laid from its own s · D499 (N698, N684)
+- **E3711** Ferries are in hand only when they are there or one could be ordered (the review of Dec 24, finding  · W7 (N524) · N890
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600
 - **E2772** The whole army goes (Albert, Nov 28: "All four", rule 1): a wave takes every free soldier, keeping i
 - **E1406** the side it bears a grudge against this match (D390): its odds on that side read grudge times higher · D390 (N460, N202)
+- **E3709** A computer whose people are at their ceiling is as full as one whose army is at its ceiling (the rev · W4 (N85, N524) · N890 · D289 (N202, N600, N676) · D226 (N176) · D128 (N176)
 - **E3233** A computer with no free men for a wave does not send one: the wall step asked for the first of none 
 - **E545** the wave sets out, its guard kept home; a few riders go for the foe's nearest drop-off to draw the d
 - **E2711** A rival no route reaches now is left alone cool s, so the next turn weighs another (Nov 24: red sent
@@ -1987,7 +1997,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3044** Rival mode's safety net (v195; Albert, Dec 19: "implement built in safety nets"): the game calls its
 - **E3586** Rival mode's safety net, narrowed (Dec 21; the outside audit's fix list, item 3; Albert, N831: "Buil · N831
 - **E3038** a match is filed (v195, P07): at its end, or at the next match's start if it was left. Shorter than  · D498 (N697, N684)
+- **E3707** A match is filed once (the review of Dec 24, finding W10; N890). E3038: a match is filed at its end, · W10 (N524, N189, N873) · N890
 - **E3039** his habits (v195, P07): from his side's entries in the play log, the newest weighing most: his villa
+- **E3708** Whether he walls is read by the minutes each match lasted (the review of Dec 24, finding W11; N890). · W11 (N524) · N890
 - **E3041** the briefing (v195, P07): what the rivals have read about him, in the mail when a Rival match begins
 - **E3234** Rival mode's recovery runs when its start fails: the guard answered success on a failure, so a broke
 - **E3042** the Playbook sheet and the Rival rule (v195, P07): the Score sheet's tile opens the Playbook: what t

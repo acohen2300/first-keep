@@ -794,6 +794,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N871** [design] Albert, Dec 24 2026, 08:36 (his ruling), shown Claude's picture of the wound sign as the game draws it (a hurt → D728
 - **N872** [design] Albert, Dec 17 2026, of v193 (the open list of Dec 19, item 20; his words as that list kept them): "Trees flic → D690
 - **N873** [paper] An arrow's drag, measured. Okawa, K., Komori, Y., Miyazaki, T. and Sugiura, H. (2012), Aerodynamic Properties  → W10
+- **N890** [design] Albert, Dec 24 2026, 14:23: "Logic check. Code Grammar. Cohesion. Things that the game should have but doesn't → J9, J36
 - **N874** [design] Albert, Dec 24 2026, 14:21 (his words), with his v228 log (74 minutes, seed 2600608065, the Islands land drawn → named by no entry
 - **N875** [design] Albert, Dec 24 2026 (his words), the day he let the work run. 14:22: "You can burn it today. If you want to do → named by no entry
 - **N876** [design] Albert, Dec 24 2026, 14:30 (his words; asked for, not yet built): "The game should have a clear all button som → named by no entry
@@ -801,4 +802,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N878** [design] Albert, Dec 24 2026 (his words), on one system for things that are the same. 14:59: "Also there are systems th → named by no entry
 - **N879** [design] Albert, Dec 24 2026 (his words; asked for, on paper first). 15:01: "This is also a good time to make a feature → named by no entry
 - **N880** [note] The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: "Logic check. Code Grammar. Cohesion → named by no entry
-- **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → named by no entry
+- **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → X98
+- **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → named by no entry
