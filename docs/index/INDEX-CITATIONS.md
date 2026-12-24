@@ -797,7 +797,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N890** [design] Albert, Dec 24 2026, 14:23: "Logic check. Code Grammar. Cohesion. Things that the game should have but doesn't → J9, J36
 - **N874** [design] Albert, Dec 24 2026, 14:21 (his words), with his v228 log (74 minutes, seed 2600608065, the Islands land drawn → named by no entry
 - **N875** [design] Albert, Dec 24 2026 (his words), the day he let the work run. 14:22: "You can burn it today. If you want to do → named by no entry
-- **N876** [design] Albert, Dec 24 2026, 14:30 (his words; asked for, not yet built): "The game should have a clear all button som → named by no entry
+- **N876** [design] Albert, Dec 24 2026, 14:30 (his words; built in v232 as the Clear tile of the pause screen, E3670 to E3672): " → D335, SN53, J11, J28
 - **N877** [design] Albert, Dec 24 2026 (his words), on technology. 14:54: "I'd like it if you can search the internet and coding  → named by no entry
 - **N878** [design] Albert, Dec 24 2026 (his words), on one system for things that are the same. 14:59: "Also there are systems th → named by no entry
 - **N879** [design] Albert, Dec 24 2026 (his words; asked for, on paper first). 15:01: "This is also a good time to make a feature → named by no entry

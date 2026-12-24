@@ -851,6 +851,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E373** why a kind waits: the age it opens in (Mid's trainWhy)
 - **E184** read: the one window onto the world the glass draws from
 - **E2780** Share the log (N592): the phone's share sheet, with the log as one text file; where the browser cann · N592
+- **E3672** The Clear tile (N876, E3671): the third tile of the pause screen's Log row, after Share and the Copy · N876
 - **E1112** Back, the circle beside Close: on a card with a people chosen it steps back to the peoples; with uni · N385
 - **E1445** the War tab: opening the War card keeps the soldiers already picked and drops any primed target; clo
 - **E1436** the War card's orders that act at once on the picked group: Defend (says how many defend and where, 
@@ -1162,7 +1163,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E359** the town is told what food, the seasons and the flock do, in the Words book's news
 - **E342** dragging the ghost near the screen's edge scrolls the map (Mid's edgeScroll)
 - **E635** the mail (Mid's say and tell, D323): a line shows a while unless it is quiet, the same line within m · D323 (N223) · QCH (N223)
-- **E3705** One fold for the mail and the news, and a letter that only counts (the review of Dec 24, findings M2 · N890 · D335 (N230, N431, N440, N584, N587, N592, N864) · D323 (N223)
+- **E3705** One fold for the mail and the news, and a letter that only counts (the review of Dec 24, findings M2 · N890 · D335 (N230, N431, N440, N584, N587, N592, N864, N876) · D323 (N223)
 - **E636** which way a place lies from your Town Center, of eight
 - **E637** how a line reaches you (QCH): in sight now; a fight in earshot by its way only; else by a messenger  · QCH (N223)
 - **E707** while a tall sheet (the Start page) is open, messages wait in the post and come out when it closes, 
@@ -1187,7 +1188,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E212** the version, said once (D171) · D171 (N118)
 - **E670** The test tools (Mid's matchLog, copyLog, tapCount): the match log for Claude to read, tap counts kep
 - **E3710** The tap counts are stored when the page is left, not at every tap (the review of Dec 24, finding M29 · N890
-- **E671** a row a minute (D335): each side's age, villagers, soldiers and stores, or none once it fell; and yo · D335 (N230, N431, N440, N584, N587, N592, N864)
+- **E671** a row a minute (D335): each side's age, villagers, soldiers and stores, or none once it fell; and yo · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E1277** the log's extra rows, for Claude to read a match Albert played: each side's soldiers by kind, its pe
 - **E2979** (v187; Albert, Dec 15, N677: "I wonder if the woodcutters left bc of an enemy or if they left becaus · N677 · D253 (N192) · D137 (N114)
 - **E3102** How a unit was hidden from him, for the log's line of a side's last units: in a building or aboard, 
@@ -1195,9 +1196,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2480** the order log: every order the player gives, Fall back aside, ends a Fall back under way, so the sol
 - **E2720** The log names the sides by colour: a sides line gives each row's colour in the order the rows use (D
 - **E2714** The log's news folds a warning into the one before only when it says the same thing (its words with 
-- **E2859** The log's news folds wider (v145, D335). A line folded only into the line just before it, so two thi · D335 (N230, N431, N440, N584, N587, N592, N864)
+- **E2859** The log's news folds wider (v145, D335). A line folded only into the line just before it, so two thi · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E1297** the copy log counts each side's losses, villagers and soldiers: by the killer's side, or with no kil · N440
-- **E1298** the copy log writes what befalls a band the moment it matters (D335 say), and each band order's end: · D335 (N230, N431, N440, N584, N587, N592, N864) · N440
+- **E1298** the copy log writes what befalls a band the moment it matters (D335 say), and each band order's end: · D335 (N230, N431, N440, N584, N587, N592, N864, N876) · N440
 - **E3703** The slow frame's packing time is its own (the review of Dec 24, finding M3; N890). The save's packin · N890
 - **E2894** The log's frame numbers, put right and added to (v158). A slow frame's parts (rules, drawing, save) 
 - **E2883** The log carries the frame averages (v154). The test machine draws in software and has no phone's gra
@@ -1631,6 +1632,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2928** v171, the Defend ring (Albert, N656: Nov 21 "tap Defend, then the unit or building; the defended one · N656 · N325
 - **E2819** One reset for every order (Dec 7 audit of v135; Albert: 'Can you fix it all'): what an older order l
 - **E3641** Hold on men who are moving means hold when you get there (Albert, Dec 23 21:29, N864: "The weird thi · N864 · N672
+- **E3671** The clear-all he asked for (Albert, Dec 24 14:30, N876: "The game should have a clear all button som · N876 · D335 (N230, N431, N440, N584, N587, N592, N864, N876) · N796
 - **E2795** Hold when the order ends (Albert, Dec 2, N600): Hold with nobody picked acts on the soldiers last or · N600
 - **E237** to a tile, or near one that cannot be stood on (a building's); no way there, it strikes a foe buildi
 - **E999** one route for a whole order (Albert Nov 11, N325: 'clean up how army is controlled wholly'): a soldi · N325 · D372 (N325) · N25
@@ -1747,7 +1749,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3616** The engines' set-up is parked (Albert, Dec 23 07:26, N850: "Park the treb set up for now.. we have t · N850 · D718 (N799, N808, N816, N817, N850, N852)
 - **E3564** Engines set up on site (P31 items 160, 162, 163; D718): an engine whose stats give set-up hours (the · P31 (N150, N176) · D718 (N799, N808, N816, N817, N850, N852)
 - **E410** the walk over the straight line (Mid's routeK): the way by A* (QBL), its steps summed, held within D · QBL (N74) · D247 (N190)
-- **E1296** what befalls a band under an order is counted on the order (foe dead, lost sight, no way, broke, new · D335 (N230, N431, N440, N584, N587, N592, N864) · N440
+- **E1296** what befalls a band under an order is counted on the order (foe dead, lost sight, no way, broke, new · D335 (N230, N431, N440, N584, N587, N592, N864, N876) · N440
 - **E411** a group's order you can follow (Mid's march): its tile, label, start and walk ratio; each soldier ca
 - **E2760** A new order wipes the jam memory (N589): a group told again while it walked kept the last road's cou · N589
 - **E412** each soldier's one word (Mid's armyStatus): rout, fight, rally (sent home, walking to the flag, or a · D247 (N190)
@@ -1788,6 +1790,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1102** the army's fronts: my soldiers and support grouped by their order, with those outside the home zone  · N378
 - **E414** missions: a mission's soldiers, the hostile soldiers a group sees near it, and the chance (QAF) of t · QAF (N35, N293)
 - **E415** each beat: every order's centre, count, fight and time left, arrived once all have stopped (Mid's or
+- **E3670** An order that found no way says so (Albert, Dec 24 14:30, N876; found testing his clear-all tile). T · N876
 - **E416** Go (Mid's hudFire, hudGo): a squad's idle soldiers, else the army's, march on the crosshair as one o
 - **E417** who can still reach a fight in time, fastest first, until the fight is even (Mid's reinforcePlan); g
 - **E418** the War Director: the soldiers of a kind that can go, the crosshair's tile, a move's wait in seconds

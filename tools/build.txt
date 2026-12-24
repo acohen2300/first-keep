@@ -1,17 +1,18 @@
-# Build (v231 (Dec 24, from v230: its record 9a71db6). The easy fixes of the two code reviews (N880), made on their own branch: Age up and research at a full line, Train's refusals, the log's packing and tap times, news and mail folded, the log's tap names, Rival filing once, the wall vote by minutes, a computer at its people ceiling, the tap counts stored on leaving, a computer's ferries in hand (E3700 to E3711; N890); the gate keeps its run's picture (review P10, N881); his rulings of 16:17 (N882).)
-9a71db6
-ai.js
-books/citations.js
-books/comments.js
+# Build (v232 (Dec 24, from v231: its record 3160845). The clear-all tile he asked for (N876, P45): on the pause screen's Log row a tile that stands down every man of his at rest under an order that found no way; such an order says so in place of 'arrived' (E3670 to E3672).)
+3160845
+combat.js
+menu.js
 books/words.js
+books/screen.js
+books/measure.js
+books/comments.js
+books/citations.js
+tools/check.py
+RULINGS.md
+LIST.md
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
 docs/index/INDEX.md
 docs/index/MASTER.md
-econ.js
-menu.js
-tools/check.py
-RULINGS.md
-books/art.js
 tools/kept.json
 tools/build.txt
