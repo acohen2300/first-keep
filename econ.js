@@ -139,7 +139,7 @@ const HANDS = { t: -Infinity, at: new Map() }, holdOf = (t) => FO.hold[t.kind] ?
 const findsOf = (y) => (y === KIND.tree.yield ? all() : things()).filter((t) => yieldOf(t) === y && alive(t) && (t.kind !== 'bld' || (SIDES[t.side] && !(t.amount <= 0))));
 // E306
 const WAY = new WeakMap(), FO = D.forage, SR = D.search, capOf = (t) => (t.kind === 'bld' && FK.has(t, 'Well') ? D.water.tender /* E3604 */ : FO.cap[t.kind] ?? FK.ring(t).m);
-const others = (u, t) => Math.max(0, ~~t.wk - (u.target === t)), full = (u, t) => others(u, t) >= capOf(t);
+const others = (u, t) => Math.max(0, ~~t.wk - (u.target === t)) + +(WAITS.has(t) && WAITS.get(t) !== u) /* E3647 */, full = (u, t) => others(u, t) >= capOf(t);
 const span = (t) => (t.kind === 'bld' ? (t.n + 2) * D.tile * Math.SQRT1_2 : FK.ring(t).r + D.tile);
 function forage(u, t, b, low) { // E307
   const s = !low && t.kind !== 'bld' && FK.spotFor(u, t); if (s === null) return 0;
@@ -296,8 +296,8 @@ function seasonTurn() { const spring = !FK.season(), F = D.flock; // E352
 const replantCost = (t) => costBy(t, (n) => Math.round(n * D.plot.replant));
 const replantWhy = (side, t) => (!t.max ? SAY.none : t.amount ? SAY.growing : canPay(side, replantCost(t)) ? '' : 'cost');
 function replant(side, t) { if (replantWhy(side, t)) return false; pay(side, replantCost(t), 'buildings'); t.amount = t.max; return true; }
-function reseed(u, t) { if (u.load) return carry(u); if (replant(u.side, t)) return; idle(u); u.seed = t; u.park = u.k; } // E3283
-function seeds() { for (const u of units()) { const t = u.seed; if (!t) continue; if (!isIdle(u) || u.inside || u.path || t.gone || !up(t) || !beside(u, t)) { u.seed = null; continue; } if (!spent(t) || replant(u.side, t)) { u.seed = null; gatherAt(u, t); } } } // E3284
+const WAITS = new Map(); FK.on('start', () => WAITS.clear()); /* E3647 */ function reseed(u, t) { if (u.load) return carry(u); if (replant(u.side, t)) return; idle(u); u.seed = t; u.park = u.k; WAITS.set(t, u); } // E3283
+function seeds() { WAITS.clear(); for (const u of units()) { const t = u.seed; if (!t) continue; if (!isIdle(u) || u.inside || u.path || t.gone || !up(t) || !beside(u, t)) { u.seed = null; continue; } if (!spent(t) || replant(u.side, t)) { u.seed = null; gatherAt(u, t); } else WAITS.set(t, u); /* E3647 */ } } // E3284
 const ML = D.mill; function mills() { const M = FK.blds().filter((m) => m.code === ML.at && up(m) && !m.gone); for (const t of FK.blds()) if (FK.has(t, 'Soil')) t.mill = up(t) && M.some((m) => m.side === t.side && gap(t, m) <= ML.reach); } // E3285
 const cutOut = (side, at) => things().filter((q) => q.side === side && q.max && !q.amount && (FK.SH[at.code].drop || []).includes(yieldOf(q))), replantAll = (side, at) => cutOut(side, at).sort((a, b) => dist(a, at) - dist(b, at)).filter((q) => replant(side, q)).length;
 function hunt(side, a, v) { const free = (q) => idleU(q), u = v || villagersOf(side).filter((q) => !posted(q) && jobOf(q) !== 'build').sort((p, q) => free(q) - free(p) || dist(p, a) - dist(q, a)).shift(); if (u) { WAR.fight(u, a); u.then = 'fight'; } return u; } // E354
