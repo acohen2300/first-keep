@@ -331,6 +331,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3529** A search or a reach's flood looks at each tile's footing once (MEMO, a new count each time): it aske · N792
 - **E721** the path search keeps its working memory between searches (typed arrays stamped by a search number, 
 - **E2506** the no-way memory (E1309) also keeps apart where the walker stands: on land, on ice that bears him, 
+- **E3661** The chase asks the land first (review W1, N880; N874). A soldier's chase names a budget (D147), and  · W1 (N84, N108, N109, N110, N181, N524) · N880 · N874 · D147 (N114) · N470
 - **E2686** A remembered no-way is forgotten as soon as the land changes (a wall or building taken down or raise
 - **E1309** findPath, the way for everyone (Albert, Nov 21, N447): a caller that names a budget gets exactly tha · N447
 - **E90** most: the tiles it may open before giving up The search is weighted (f = g + D.tries.weight × h, N44 · N446
@@ -363,6 +364,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E96** the one distance and the one nearest search; the drop-off for a yield is the side's nearest building
 - **E3239** Which buildings take a load (finished, and the load in their list) is asked in one place: the neares
 - **E2762** a villager delivers only to a finished drop site of his side that takes what he carries: an unfinish · N7
+- **E3658** Who is near is asked of the grid (the freezes of his v228 match, N874; review M5, N880). Three quest · N874 · N880
 - **E97** to a tile along a building's edge (the ring of tiles round it, byB)
 - **E296** the walked length (QBL) from a tile to beside a building: a straight step one tile, a diagonal √2; n · QBL (N74)
 - **E297** QCI standing spots: everyone stands on a spot of its own a pace (D196) apart. A point's spots lie on · QCI (N165) · D196 (N164, N165, N166, N167, N338, N608) · D128 (N176)
@@ -1453,6 +1455,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E484** a shop (Make): what it makes now and from what; the choice changes its worker's work; Learning by do · QAB (N30)
 - **E3629** A shop stopped at its reserve glows soft red (Albert, Dec 23 09:19, N854: "Stop the mint and turn it · N854
 - **E485** trade: the stops on the two routes, held by the post standing on them; a good's price at a place is  · QCE (N195, N197)
+- **E3658** Who is near is asked of the grid (the freezes of his v228 match, N874; review M5, N880). Three quest · N874 · N880
 - **E486** a caravan walks to a building's side or onto a stop; a way it cannot walk ends its run, and it waits
 - **E487** a caravan on a route: load at its Market, sell at the far end (a keeper's cut), buy spice at a stop 
 - **E2677** Spice a caravan buys is priced for its own side, so the side's trade-price research (band) counts he
@@ -1482,6 +1485,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E508** The answer (Mid's judgeEnvoy): at war and not asked for peace, the envoy is killed; the player answe
 - **E2776** A computer will not make peace with a side it is finishing (rule 4): one with no Town Center, or who
+- **E3663** A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for ord · N874 · D372 (N325)
 - **E590** the finds: the first side to touch one whose guards have fallen takes what it holds, once; the ruins · N347
 - **E2678** A ruins scroll teaches only research the finder's own civilization may learn, as researchWhy asks (r
 - **E591** drifters fight for whoever pays, with a unit of the payer beside them and room in the army
@@ -1585,6 +1589,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E231** a blow lands (QBO); it shakes the struck one's nerve by where it comes from (QAI), sends it off by t · QBO (N69, N188) · QAI (N76, N188) · QBT (N81, N82, N83, N18)
 - **E518** A blow on a shooter's stake, or on one of a wild group (its regard falls).
 - **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
+- **E3660** One alarm for a drowning, and only when the ice did it (review W2, N880; N874). E1017 is his words a · W2 (N85, N524) · N880 · N874 · D372 (N325)
 - **E1017** ice-shy (Albert, Nov 11: "They see their comrades fall through the ice and they just continue"): whe
 - **E796** one who falls through the ice is lost, as any death, and leaves no body on the ice (under); a crack,
 - **E1280** a band told to bring a building down keeps its nerve while it is winning: a loss beside him shakes a · N432
@@ -1605,6 +1610,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E233** the best foe in reach (Mid's bestFoe), the nearest one (nearestFoe, round any point), the nearest fo · D11 (N112)
 - **E3550** A wave breaks the wall where breaking it opens a way: a piece with open ground on two opposite sides
 - **E2675** The goal ring round a target is round, measured as the reach is (edgeDist from the tile's middle), a
+- **E3661** The chase asks the land first (review W1, N880; N874). A soldier's chase names a budget (D147), and  · W1 (N84, N108, N109, N110, N181, N524) · N880 · N874 · D147 (N114) · N470
 - **E234** to within reach of a thing, with a short search (D147); a soldier on the target he was ordered at se · D147 (N114) · N447
 - **E235** a wave falls back to its seat, else to any building of its side
 - **E390** a soldier at home keeps to its yard: within D235 of its post or of its Town Center (Mid's nearHome) · D235 (N188)
@@ -1615,6 +1621,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2795** Hold when the order ends (Albert, Dec 2, N600): Hold with nobody picked acts on the soldiers last or · N600
 - **E237** to a tile, or near one that cannot be stood on (a building's); no way there, it strikes a foe buildi
 - **E999** one route for a whole order (Albert Nov 11, N325: 'clean up how army is controlled wholly'): a soldi · N325 · D372 (N325) · N25
+- **E3663** A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for ord · N874 · D372 (N325)
 - **E1000** the route of an order: the soldier nearest the middle of the group finds the way once; each other so · D372 (N325) · N447
 - **E3187** v198, P25, the open list's item 139 ("Tap to move and they don't move", never reproduced; found by a · P25 (N150, N176)
 - **E1001** a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it ca · D372 (N325) · J50 (N325, N465, N656)
@@ -1686,6 +1693,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3028** taking a boat (v194, P05; D494 board; his Dec 10 "pirates and commandeering"; N694). An unarmed boat · D494 (N683, N684) · N694
 - **E3029** pirates (v194, P05; D495; N694): a wild galley, the fifth of the wild's groups, with its own stance  · D495 (N684, N694) · N694
 - **E3026** war boats on their own (v194, P05; D494; his Dec 17 word of v193: "war boats don't attack war boats  · D494 (N683, N684)
+- **E3659** A war boat hunts by the search every walker uses (N874; N878: "the boat path finding should be the s · N874 · N878 · D400 (N470)
 - **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
 - **E2961** (N676: "Held men on a move can fire or kill enemies on their way to the hold point"; "A man who fire · N676
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
@@ -1951,6 +1959,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3251** A computer does not ring its alarm against a raid its villagers there would clearly win by ganging u · P14 (N150)
 - **E2918** A computer's wave by sea (v167; D291 econ.ferries, boardWait, ferryMax, landR). When a wave has a ma · D291 (N202, N370, N385, N796, N852)
 - **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
+- **E3662** A bridge given up stays given up for a while, and is across only when it is (review W3, N880; N874). · W3 (N85, N524) · N880 · N874 · D289 (N202, N600, N676)
 - **E3046** the bridge is laid and built (v195, P07; D499): every piece paid for at once and laid from its own s · D499 (N698, N684)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til

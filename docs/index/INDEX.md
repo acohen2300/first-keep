@@ -800,6 +800,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N871 |  | Albert, Dec 24 2026, 08:36 (his ruling), shown Claude's picture of the wound sign as the game draws it (a hurt man's picture laid over itsel | opened |
 | N872 |  | Albert, Dec 17 2026, of v193 (the open list of Dec 19, item 20; his words as that list kept them): \Trees flicker when you zoom\. Built Dec  | opened |
 | N873 |  | An arrow's drag, measured. Okawa, K., Komori, Y., Miyazaki, T. and Sugiura, H. (2012), Aerodynamic Properties of an Archery Arrow: Free Flig | opened |
+| N874 |  | Albert, Dec 24 2026, 14:21 (his words), with his v228 log (74 minutes, seed 2600608065, the Islands land drawn by Random, golden, fog on, Ro | opened |
+| N875 |  | Albert, Dec 24 2026 (his words), the day he let the work run. 14:22: \You can burn it today. If you want to do audits or building or checkin | opened |
+| N876 |  | Albert, Dec 24 2026, 14:30 (his words; asked for, not yet built): \The game should have a clear all button somewhere in the help area that c | opened |
+| N877 |  | Albert, Dec 24 2026 (his words), on technology. 14:54: \I'd like it if you can search the internet and coding places and game building place | opened |
+| N878 |  | Albert, Dec 24 2026 (his words), on one system for things that are the same. 14:59: \Also there are systems that should be reused.. like the | opened |
+| N879 |  | Albert, Dec 24 2026 (his words; asked for, on paper first). 15:01: \This is also a good time to make a feature guide and user manual for the | opened |
+| N880 |  | The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: \Logic check. Code Grammar. Cohesion.\) by two readers of the code | opened |
 
 ## colours
 
@@ -2723,6 +2730,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3655 |  | A boat the tide leaves on the sand is told so (his question, Dec 23, N864: \do boats run ashore?\; found Dec 24 reading for the answer). A b |  |
 | E3656 |  | A computer shut out by a wall gets its means at once (found Dec 24 by the siege soak: his side idle behind a closed ring of stone on Hard, 2 |  |
 | E3657 |  | A hurt man keeps his colours (Albert, Dec 24, N871: \I want the colors to stay the same. It's visual noise for no reason. The health bar is  |  |
+| E3658 |  | Who is near is asked of the grid (the freezes of his v228 match, N874; review M5, N880). Three questions were answered by walking a whole li |  |
+| E3659 |  | A war boat hunts by the search every walker uses (N874; N878: \the boat path finding should be the same as units\). Her brain named the far  |  |
+| E3660 |  | One alarm for a drowning, and only when the ice did it (review W2, N880; N874). E1017 is his words about ice (\They see their comrades fall  |  |
+| E3661 |  | The chase asks the land first (review W1, N880; N874). A soldier's chase names a budget (D147), and a search that names a budget is run as a |  |
+| E3662 |  | A bridge given up stays given up for a while, and is across only when it is (review W3, N880; N874). E3046 has a computer that loses a piece |  |
+| E3663 |  | A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for orders on Nov 11, found again by timing the |  |
 
 ## ground
 

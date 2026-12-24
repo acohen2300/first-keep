@@ -1,8 +1,19 @@
-# Build (Dec 24, from v228: its record 95affa6). After the audit: the Foot Marches manual's own pace written into N71; the build-list rule lets a record stand with nothing changed since; the whole check on v228 run to accept.
+# Build v229 (Dec 24, from v228: its record 95affa6). The freezes of his v228 match (N874): E3658 to E3663, their test and rules; his words of the afternoon (N874 to N880); the two code reviews kept as papers; the dead closest helper gone.
 95affa6
+LIST.md
 RULINGS.md
+ai.js
 books/citations.js
+books/comments.js
+combat.js
 docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/log/Review-econ-menu-2026-12-24.md
+docs/log/Review-war-2026-12-24.md
 docs/log/Rules-audit-2026-12-24.md
+econ.js
+index.html
 tools/check.py
 tools/kept.json
