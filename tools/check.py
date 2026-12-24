@@ -2303,6 +2303,22 @@ async def dec24_aground():
   t = 0; while (EBB && t < 400) { run(1); t++; } run(1); const goes = !!ECON.boatTo(f, null, sea); run(6); o.flood = [EBB, goes, afloat(f.k, f), f.job !== 'wait' && f.job !== 'idle', f.hp === hp, !f.gone]; o.job = f.job; return Object.assign(o, { found: true }); })()""")
         return out, pg.errors[:2]
 
+async def dec24_walledout():
+    """Dec 24 (E3656; found by the siege soak). In the test world, a rival at the third age with no Siege workshop, ten Spearmen, four more Houses for room, wood, stone and gold in store and its food held under 60, so that it cannot pay for its next age; it is set saving for that age as the brain sets itself. It is told it has met a wall. Every 15 s for five minutes, or until its first Pioneer: whether it is saving, its Siege workshops (laid, up), whether it has the Pioneers' research, and its Pioneers."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        a = await J("""(() => { const q = D.players.find((p) => p !== 0 && fk.seatOf(p)), s = fk.SIDES[q], h = fk.seatOf(q), N = fk.N, pc = Object.keys(fk.SH).find((c) => fk.SH[c].name === 'Pioneer'), tech = fk.TK[D.bldTech[pc]], shop = BOOKS.tech[tech].value.at; for (const b of fk.blds().slice()) if (b.side === q && b.code === shop) fk.unbuild(b);
+  s.age = Math.max(s.age, 2); Object.assign(s.store, { food: 0, wood: 3000, stone: 3000, gold: 3000, iron: 3000 }); let room = 0; for (let n = 0; n < 4; n++) { const b = AI.raise(q, 'BR1', h.bx, h.by, ...D.ai.ring.build); if (b) { b.done = 1; b.hp = b.hpMax; room++; } } for (let n = 0; n < 10; n++) fk.spawn('UM1', q, (h.j + h.n + 2) * N + h.i + n, fk.rng); AI.per(q).waveMin = Infinity; window.PW = { q, pc, tech, shop }; FK.on('tick', () => { s.store.food = Math.min(s.store.food, 60); }); AI.mind[q].save = { age: ECON.nextAge(q), best: 0, at: fk.K.t, until: -Infinity }; AI.mind[q].walled = fk.K.t;
+  return { found: !!(pc && tech && shop), shop: fk.SH[shop].name, age: s.age, had: s.techs.has(tech), plan: D.ai.pers.of[q], room, next: ECON.nextAge(q) }; })()""")
+        if not a.get('found'): return a, pg.errors[:2]
+        rows = []
+        for n in range(20):
+            await run.step(pg, 15)
+            rows.append(await J("(() => { const { q, pc, tech, shop } = PW, B = fk.blds().filter((b) => b.side === q && b.code === shop && !b.gone); return [Math.round(fk.K.t), !!AI.mind[q].saving, B.length, B.filter((b) => b.done >= 1).length, fk.SIDES[q].techs.has(tech), fk.units().filter((u) => u.side === q && u.code === pc && !u.gone && u.hp > 0).length, fk.SIDES[q].age]; })()"))
+            if rows[-1][5] >= 1: break
+        a['rows'] = rows
+        return a, pg.errors[:2]
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -5937,6 +5953,11 @@ async def check_game():
     swr, sws = sw.get('rows') or [], sw.get('stop') or {}
     rule('a wave waits at a wall only for Pioneers who are at work (E3654; on v226 a Pioneer stopped on his way kept his marks, and the marks alone held the wave at the wall): with every Pioneer stopped and his marks left on him, nobody works, the piece stands, and the wave is called home as a stalled wave is, within the book\'s stall time and half as much again', sws.get('wave') is True and (sws.get('marks') or 0) >= 1 and bool(swr) and all(r[2] == 0 and r[3] for r in swr) and swr[-1][1] is False and swr[-1][0] - sws.get('t', 0) <= 1.5 * sws.get('stall', 0) + 5, f"when stopped at {sws.get('t')} s: the wave stood {sws.get('wave')}, Pioneers still carrying a mark {sws.get('marks')}, what they were doing {sws.get('was')}; the book's stall time {sws.get('stall')} s; then [second, the wave stands, Pioneers at work, the piece stands] first {swr[:1]} last {swr[-1:]} over {len(swr)} looks {sw.get('err') or ''}")
     rule('the wave-waits-for-work test met no error', not swe, '; '.join(swe))
+    wo, woe = await dec24_walledout()
+    wo = wo if isinstance(wo, dict) and wo.get('found') else {'err': wo}
+    wor = wo.get('rows') or [[0, False, 0, 0, False, 0, 0]]
+    rule('a computer shut out by a wall gets its means while it saves (E3656; Albert, Dec 23: "They should spend to win."; on v226 a saving computer raised nothing but its Barracks and asked for no Pioneers, and the soak\'s three computers stood 25 minutes at a closed ring with none): told it has met a wall, a rival that is saving for its next age, with no Siege workshop, raises one while it saves, learns the Pioneer corps and has a Pioneer within five minutes', wo.get('had') is False and any(r[1] and r[2] >= 1 for r in wor) and wor[-1][3] >= 1 and wor[-1][4] is True and wor[-1][5] >= 1, f"the rival's plan {wo.get('plan')}, its age {wo.get('age')}, Houses added {wo.get('room')}, the research before {wo.get('had')}; each 15 s [second, saving, {wo.get('shop')}s laid, up, the research, Pioneers, age]: first {wor[:1]}, the workshop first up at {next((r[0] for r in wor if r[3]), None)} s, the research at {next((r[0] for r in wor if r[4]), None)} s, last {wor[-1:]}; saving in {sum(1 for r in wor if r[1])} of {len(wor)} looks {wo.get('err') or ''}")
+    rule('the walled-out test met no error', not woe, '; '.join(woe))
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)
