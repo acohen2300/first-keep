@@ -272,7 +272,7 @@ def walk_lines(B):
     return out, floats
 
 def sides_measure(LKF):
-    """The looks' sides read from their pictures (Dec 23, the art chat's pack, N856). For each look: cloth, per row (frontRight is its own frames), the blue of its lit cloth (the 75th percentile of blue over the pixels the game would colour, D490 tint, pooled over the row's frames) and the share of the row's solid pixels that are cloth; tall, per action strip (not walking or carrying) and row, how tall the strip's first frame stands over that row's standing frame."""
+    """The looks' sides read from their pictures (Dec 23, the art chat's pack, N856). For each look: cloth, per row (frontRight is its own frames), the blue of its lit cloth (the 75th percentile of blue over the pixels the game would colour, D490 tint, pooled over the row's frames) and the share of the row's solid pixels that are cloth; tall, per action strip (not walking or carrying) and row, how tall the strip's first frame stands over that row's standing frame; paint (Dec 24, N868), per row, over its standing and moving frames, the mean hue in degrees, saturation and lightness of the coloured pixels that are not cloth (saturation and lightness over a quarter), or None where there are too few."""
     import base64, io
     import numpy as np
     from PIL import Image
@@ -289,10 +289,20 @@ def sides_measure(LKF):
                 if not isinstance(q, dict): continue
                 a = pic(q).astype(np.float32); m = a[..., 3] > 200; t = m & (a[..., 2] > a[..., 0] * K) & (a[..., 2] > a[..., 1] * K); solid += int(m.sum()); blue.append(a[..., 2][t])
             blue = np.concatenate(blue) if blue else np.zeros(0); cloth[rn] = (float(np.percentile(blue, 75)) if len(blue) else 0.0, len(blue) / max(1, solid))
+        paint = {}
+        for rn, R in rows.items():
+            hs, ss, vs = [], [], []
+            for x, q in R.items():
+                if not isinstance(q, dict) or not (x == 'stand' or x.startswith('walk')): continue
+                a = pic(q).astype(np.float32); m = (a[..., 3] > 200) & ~((a[..., 2] > a[..., 0] * K) & (a[..., 2] > a[..., 1] * K)); c = a[..., :3][m] / 255.0; mx, mn = c.max(-1), c.min(-1); d = np.maximum(mx - mn, 1e-6)
+                h = np.where(mx == c[:, 0], ((c[:, 1] - c[:, 2]) / d) % 6, np.where(mx == c[:, 1], (c[:, 2] - c[:, 0]) / d + 2, (c[:, 0] - c[:, 1]) / d + 4)) / 6.0; sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0); k = (sat > 0.25) & (mx > 0.25)
+                hs.append(h[k]); ss.append(sat[k]); vs.append(mx[k])
+            h = np.concatenate(hs) if hs else np.zeros(0)
+            paint[rn] = (float(np.angle(np.mean(np.exp(2j * np.pi * h))) / (2 * np.pi) % 1 * 360), float(np.concatenate(ss).mean()), float(np.concatenate(vs).mean())) if len(h) > 200 else None
         for g, L in (v.get('strips') or {}).items():
             if g in ('walk', 'carry'): continue
             tall[g] = {rn: high(pic(R[L[0]])) / high(pic(R['stand'])) for rn, R in rows.items() if isinstance(R.get(L[0]), dict) and isinstance(R.get('stand'), dict)}
-        out[name] = {'cloth': cloth, 'tall': tall}
+        out[name] = {'cloth': cloth, 'tall': tall, 'paint': paint}
     return out
 
 def check_books():
@@ -323,6 +333,9 @@ def check_books():
         PALE = {('caravan', ''), ('elephant', 'front')}   # as Gemini drew them, looked at Dec 23: the Caravan's man wears a paler robe on the four other sides than on the front-right; the War elephant from the front shows a gold headpiece and little cloth
         SM = sides_measure(LKF); pale = sorted(((c[r][0] / c['frontRight'][0], n, r) for n, m in SM.items() for c in [m['cloth']] for r in FOUR if r in c and c['frontRight'][1] >= 0.05 and c[r][1] >= 0.05 and c['frontRight'][0] > 0 and (n, r) not in PALE and (n, '') not in PALE), reverse=True)
         rule('a unit keeps one blue as it turns (Dec 23, found bringing the pack in, N856: the game colours cloth by its blue, D490 tint, and the pack\'s other four sides came with cloth a tenth to a fifth lighter than the game\'s own front-right row; tools/art/pack.py brings each side to the front-right\'s): wherever a twentieth of a side is cloth, its lit cloth is no more than 6% bluer than the front-right row\'s; left as Gemini drew them, the Caravan, whose man wears a paler robe on the other sides, and the War elephant from the front, which shows little cloth', len(pale) >= 120 and pale[0][0] <= 1.06, f"{len(pale)} sides measured; the lightest against its front-right: {', '.join(f'{n} {r} {x:.2f}' for x, n, r in pale[:4])}")
+        boats = {e.get('look') for e in B['shells'].values() if 'Float' in (e.get('ticks') or []) and e.get('look')}; boats |= {r for k in list(boats) for r in ((allp.get(k) or {}).get('ranks') or [])}
+        turn = sorted(((max(abs(p[r][1] / p['frontRight'][1] - 1), abs(p[r][2] / p['frontRight'][2] - 1)), abs((p[r][0] - p['frontRight'][0] + 180) % 360 - 180), n, r) for n in sorted(boats) if n in SM for p in [SM[n]['paint']] for r in FOUR if p.get(r) and p.get('frontRight')), reverse=True); sat_all = sorted(((p[r][1] / p['frontRight'][1], n, r) for n, m in SM.items() for p in [m['paint']] for r in FOUR if p.get(r) and p.get('frontRight')), reverse=True)
+        rule('a boat keeps its timber as it turns, and no unit\'s paints grow stronger on another side (Albert, Dec 24, N868, with a picture: "Some units change colors"; found measuring every look: the five boats\' timber came a quarter more saturated, four to seven degrees redder and a little darker on the four other sides than on the game\'s own front-right row, so a boat went from tan to orange as it turned; tools/art/level.py brings each side to the front-right\'s): on every side of every boat the paint that is not cloth is within 6% of the front-right row\'s saturation and lightness and within two degrees of its hue; and no look of any unit is more than a fifth more saturated on another side (the most today is the Vagabond\'s front at 1.18, looked at Dec 24: the same robe, more of it in shade)', len(boats) >= 5 and len(turn) >= 20 and turn[0][0] <= 0.06 and max(t[1] for t in turn) <= 2 and len(sat_all) >= 150 and sat_all[0][0] <= 1.2, f"boats {sorted(boats)}, {len(turn)} sides; the furthest in saturation or lightness: {', '.join(f'{n} {r} {x:.2f}' for x, _, n, r in turn[:3])}; the furthest in hue: {', '.join(f'{n} {r} {d:.1f} degrees' for _, d, n, r in sorted(turn, key=lambda t: -t[1])[:3])}; of all {len(sat_all)} sides the most saturated against its front-right: {', '.join(f'{n} {r} {x:.2f}' for x, n, r in sat_all[:3])}")
         mid = lambda L: sorted(L)[len(L) // 2]; odd = sorted(((x / mid(list(t.values())) - 1, n, g, r) for n, m in SM.items() for g, t in m['tall'].items() if len(t) >= 3 for r, x in t.items() if r != 'frontRight'), key=lambda z: -abs(z[0]))
         rule('an action is drawn one size on every side (Dec 23, found looking at the pack, N856: the Horse archer\'s strike from the right came 1.6 times too large and the Robber\'s from behind 1.25; tools/art/pack.py resizes such a strip): on no side does a strip\'s first frame stand more than a quarter taller or shorter against that side\'s standing frame than on the middle of the unit\'s sides', len(odd) >= 150 and abs(odd[0][0]) <= 0.25, f"{len(odd)} strips measured; the furthest off: {', '.join(f'{n} {g} {r} {x:+.0%}' for x, n, g, r in odd[:4])}")
     except ImportError as e: rule('a unit keeps one blue and one size as it turns (needs PIL and numpy to read the pictures)', False, str(e))
