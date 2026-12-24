@@ -361,6 +361,19 @@ def check_books():
     # index → law: every law an entry names is in the Laws book
     lost = sorted({f'{c}→{q}' for b in B.values() for c, e in b.items() for q in e.get('law', []) if q not in Q})
     rule('every law named is in the Laws book', not lost, f'{len(lost)} missing, e.g. ' + ', '.join(lost[:6]) if lost else '')
+    # the Dec 24 audit's rules of the books (Albert, Dec 24, N868: "make sure our 'building rules' core values etc are followed and all citation, index and sources are correct and up to date")
+    named = {q for b in B.values() for e in b.values() for q in e.get('law', [])} | {q for e in E.values() for q in re.findall(r'\bQ[A-Z]{1,3}\b', e['text'])} | {q for e in Q.values() for q in re.findall(r'\bQ[A-Z]{1,3}\b', e['text'])}
+    idle = sorted(set(Q) - named)
+    rule('every law is named by an entry, a comment or another law (the audit found nine that nothing named: six from maps and rules the game no longer has, lake sizes by a power law, the shoreline index, the woods\' ranked edge, heat loss, breaking glass, and three the code applies whose entries did not say so): a law the game does not apply is not in the Laws book', not idle, ', '.join(idle))
+    blank = sorted((c for c, e in N.items() if not isinstance(e.get('opened'), bool)), key=lambda c: int(c[1:]))
+    rule('every source says whether it was opened (the audit found 76 that did not, so the Citations page showed sources read in full as still to open)', not blank, f'{len(blank)} without, e.g. ' + ', '.join(blank[:8]) if blank else f'{sum(1 for e in N.values() if e["opened"])} opened, {sum(1 for e in N.values() if not e["opened"])} to open')
+    short = sorted(c for c, e in B['measure'].items() if any(k not in e for k in ('key', 'value', 'name', 'cite', 'law', 'unit', 'subject')))
+    rule('every measure has its seven fields: key, value, name, cite, law, unit, subject (the audit found D467 without a unit)', not short, ', '.join(short[:8]))
+    bare = sorted(c for c, e in B['measure'].items() if not e.get('cite') and not e.get('law'))
+    rule('no measure stands with neither a source nor a law (the audit found seven: six moved out of the code under rule 1 that did not name the rule, and the tree\'s held picture that quoted his words with no source beside them)', not bare, ', '.join(bare[:8]))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('fk_index', ROOT / 'tools' / 'index.py'); ix = importlib.util.module_from_spec(spec); spec.loader.exec_module(ix); old = ix.stale(ROOT)
+    rule('the index is what the books say (the books\' own first lines have promised an Index written from them since v100, and the fresh start of Nov 20 left the pages behind; tools/index.py writes them again): docs/index holds the Index, the Citations, the cross-check and the Master, each exactly as tools/index.py writes it from today\'s books and code', not old, 'not rebuilt: ' + ', '.join(old) + ' (python3 tools/index.py)' if old else '4 pages')
     # code ↔ comments, both ways
     used = {c for n in re.findall(r'//[^\n]*|/\*.*?\*/', code, re.S) for c in re.findall(r'\b(E\d+)\b', n)} | set(re.findall(r'\((E\d+)\)', code))  # every code in a // or /* */ comment, a second code on a line included
     lost = sorted(used - set(E), key=lambda c: int(c[1:]))

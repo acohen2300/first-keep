@@ -83,3 +83,11 @@ docs/log/Glows-2026-12-24.md
 books/laws.js
 docs/log/Cattle-2026-12-24.md
 tools/art/level.py
+tools/index.py
+docs/index/INDEX.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/MASTER.md
+README.md
+books/angles.js
+books/sides.js

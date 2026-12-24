@@ -1,0 +1,2018 @@
+# First Keep · 5. the Master (index, citations and comments)
+
+Written by `tools/index.py`, never by hand: each file of the code, the whys it carries (E) in the order they first stand, and the laws (Q) and book entries each why names, with their sources (N). From any line: why, by what math, from what source. A why here is cut at 100 letters; the Comments book holds the whole.
+
+
+## index.html
+
+- **E1** First Keep v100 · the world reads its numbers from the Books (books/*.js), never from here: one home
+- **E2** A Book entry is { key, value, name, cite, law } under its code; the game sees each book as one objec · D53 (N112, N398, N400) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225)
+- **E3626** A book that never came is an empty book (E3624): in the page a phone gets the Pictures book is a fil
+- **E3** every code in every book
+- **E4** a slot's pointer, read
+- **E5** S the shells (books/shells.js): a row names its layer, ticks its capabilities (SC) and points each s
+- **E2180** ticked(cap) lists the shells that tick a capability, in book order; the shells never change in a mat
+- **E708** a shell's ticks as a Set, built once from the Shells book: has() is asked hundreds of thousands of t
+- **E6** The frames (QBD). The grid is square in its own frame; the board frame is the grid turned A1 about t · QBD (N66) · A1 (N90, N625, N626) · A2 (N91, N625, N626)
+- **E2884** The ground is drawn flat (v155, the water map, piece one; Albert, Dec 8 20:19 and 21:07, N629). toVi · N629 · A10 (N629)
+- **E7** QBE: the most a tile may step up or down over its own width and still be a slope · QBE (N64)
+- **E8** QBK the art frame: a building is painted with its front along x and sheared by SKEW so that edge fol · QBK (N66)
+- **E2868** The art frame made true (v150). A building is painted with its front along x; the picture is then sq
+- **E9** QBF the dice (N65): one seed, Mulberry32. Every roll names Who, What, Where, When, Why and How besid · QBF (N65) · N65
+- **E690** the dice can tell and set where they are, so a save opened rolls on as it would have
+- **E10** two streams from the map's seed, dealt fresh at makeUnits: the rules' (M1), so the same seed plays t · D187 (N125)
+- **E11** QAZ a fractal line (N60): K waves, the k-th of amplitude k^(−H), H = 2 − Dim; a coast's Dim is about · QAZ (N60) · N60
+- **E12** QAZ as a surface: K plane waves in rolled directions, the same amplitudes; scale is the longest wave · QAZ (N60)
+- **E13** The coast (L2 Cut at the board's edge; L4 Edge). Where it stands out it is a headland and a cliff, w · QBG (N67)
+- **E14** The roll: Who the map · What how far the coast wanders in and out · Where the coast only; within D3' · D3 (N112) · D7 (N112) · QAZ (N60)
+- **E15** pos: the way along the side from its start; returns [wander, cliffness]
+- **E16** −1 bay to 1 headland
+- **E2892** The coast rounded (v160; Albert, Dec 8 19:55, N632). The land was a square whose edge wandered 24 pi · N632
+- **E2919** The Islands land (v167; D483). On an Islands map the depth of a place from the coast is also its dep · D483 (N637)
+- **E17** The ground: one height a tile. Depth is the way in from the coast (negative at sea). Land stands at  · D13 (N112) · D16 (N112) · D17 (N112)
+- **E18** height, depth from the coast, the four drawn corner heights, the forest floor
+- **E19** marsh (TW1): always wet (KI1)
+- **E20** the way in from the coast at a board point, and the coast's cliffness there
+- **E3036** a Desert (v195, P06; D497; N637, his "no water desert"): on a dry kind of land the ground that would · D497 (N637, N684, N696) · N637 · D480 (N637)
+- **E21** the drawn corners (QBE): at every grid corner the tiles round it are sorted by height and split wher · QBE (N64)
+- **E2661** the drawn corners (E21): each corner's up to 4 tile heights are sorted by a small insertion sort int
+- **E3570** Fresh water within reach (P33 item 181; D722): once the land is made, every tile's distance to the n · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E976** loading a save makes the ground's shape from its seed but does not draw it: load draws it once, with
+- **E22** Floor 2, terrain (layer 90): every piece is a Cut or a Raise on the one height field (L2, L3); the l · QBE (N64)
+- **E3030** the homes moved in (v195, P06; D478 inset; N677: "Do you have a better way."): each corner's frame s · D478 (N632, N677, N684) · N677
+- **E650** The corners: the board's four, clockwise a quarter turn apart from the screen's top left; yours, the · A6 (N228)
+- **E23** a spot in a corner's own frame (u along one edge, v along the other), the frame turned with its corn
+- **E24** the four roads: corner to middle
+- **E25** every tile whose middle lies within r of a board point: fn(k, d, dx, dy)
+- **E768** the board point of each tile's middle stepped across the square, not turned afresh for every tile (a
+- **E27** a wandering line (QAZ) from a to b, pinned at both ends; null when any point fails ok · QAZ (N60)
+- **E28** a channel: discs along a line; w the half-width, deep the bed; the bank falls over D32 · D32 (N112, N303, N304)
+- **E1259** the smallest-first queue, one home: the roads' search and the water's flood
+- **E1260** distance over the tiles from where src holds, out to lim
+- **E30** The home cove: every corner · the pond, a channel to the sea, a ford midway (his 'bridges', N407) · N407
+- **E2901** The kind of land (v163; D480, N637). MAPK names the kind a match is laid on; makeTerrain reads the n · D480 (N637) · N637 · D380 (N407, N402, N403, N404, N405, N62, N268)
+- **E2906** A ford's depth (v165, N639; D456 ford.deep). A ford is a shallow cut across a river or a home's cree · N639 · D456 (N639)
+- **E2738** The home water differs each game (Albert, Nov 24: the straight cut with a pond at its end was the sa
+- **E31** The land's shape: the seed's relief; the same plain at every home (Z3); the pocket and the middle gr · D380 (N407, N402, N403, N404, N405, N62, N268)
+- **E32** Water from the shape, once: Priority-Flood from the sea (N402), flow to the lowest neighbour, rivers · N402 · N403 · N404 · D32 (N112, N303, N304)
+- **E2897** A river's bed and current (v161; Albert, Dec 8, N633; D479). Each channel tile stamps its disc of ha · N633 · D479 (N633, N62, N635) · D29 (N112)
+- **E33** Fords (TC4): where a river crosses a lane from a home to the middle, and once along each river
+- **E1018** every lake has a ford (D374): a shallow bed through its middle, toward the middle of the map, laid w · D374 (N326)
+- **E38** Forest (TF1): Who the map · What where the trees grow (the trees themselves come on floor 3) · Where · D345 (N256, N249, N362, N363, N398, N399)
+- **E720** the forest is Mid's (D345, N249): a jittered lattice scored by an organic field, thicker away from h · D345 (N256, N249, N362, N363, N398, N399) · N249
+- **E1084** the woods' field reads the board's own coordinates (N362): one field over the whole land, so no two  · N362
+- **E1085** a clearing, one randomized element of Z4 (N362, N363): a disc of flat land kept free of trees, laid  · N362 · N363
+- **E1086** a path, the other randomized element (N362, N363): a winding line kept free of trees, from clearing  · N362 · N363
+- **E39** the wood's edge keeps one tile from any slope or water
+- **E40** Floor 3, non-movables (layer 100): shells with no Walk, an Amount and a Yield (S). Each stands on on
+- **E41** the finds (layer 100), from their shells: kind → code, yield, amount, the ground kept clear
+- **E42** QCS the pocket's store, Mid's (D62): zone 1's need from the next age's price and the first villagers · QCS (N242) · D62 (N322, N256, N242, N304, N340, N369) · D65 (N228, N231, N242, N304)
+- **E711** the pocket as Mid's (QCS): zone 1's need from the age's price and the first villagers and houses, th · QCS (N242)
+- **E43** what stands on each tile, and the shells themselves
+- **E709** the buildings as their own list, a derived index of things rebuilt only when things change (TV, the 
+- **E3528** The list of buildings is made again only when a building is placed or taken away, or the things are  · N792
+- **E3527** A side's seat is looked up once each time the buildings change (BV, as blds) and kept: it was found  · N792
+- **E1007** the map's things that are not trees, kept as one list and remade only when a thing comes or goes (as
+- **E2875** Off a building's ground (v152; Albert, Dec 8 20:52: "any unit that is in the middle of construction 
+- **E44** the free tile nearest a spot
+- **E45** a shell on a tile; its stand wanders within the tile by D82 on the dice, so no wood is a grid · D82 (N112)
+- **E2905** Ice over a shoal is walked (v164; Albert, Dec 10 2026 15:29: "Walkable like a farm"). A find that is
+- **E46** the n free tiles nearest a spot: a grove (marked as woods, the trees follow) or a berry patch
+- **E2739** The home finds keep their kinds, amounts and distances from the Town Center (Albert's Nov 10 #6, so 
+- **E47** The home finds: Who every corner · What the pocket's berries, grove, gold and stone at D70's spots,  · D70 (N112, N258, N304) · QCS (N242) · D62 (N322, N256, N242, N304, N340, N369) · N369 · D65 (N228, N231, N242, N304) · QBF (N65)
+- **E653** Z3, laid by the Randomizer: each find of D65 at three pockets' worth, and the land's specialty once  · D65 (N228, N231, N242, N304)
+- **E1087** a rich clearing's deposits (N362): what the home pocket holds, without the trees (berries, gold, sto · N362 · D62 (N322, N256, N242, N304, N340, N369)
+- **E48** Z4's finds: Who the map · What piles of gold, stone and iron, berry patches, and the gifts: ruins, c · D73 (N112, N568, N776) · D81 (N112)
+- **E674** a guarded find stands in its own clearing, as Mid lays its guards on the ring round it (26 from home
+- **E1107** a trade stop's seat: the nearest free road tile to its fixed place with no find within room tiles an · N382
+- **E564** the dens and drifters' camps laid in Z4 on their own dice, so the map's other rolls stay as they wer
+- **E492** the trade stops (Mid's ROUTES, PLACES.stop): four on each of the board's two middle lines, each seat
+- **E3640** Woods that vanished when the page was opened again (Albert's 123-minute match on v221, Dec 23, N861, · N861 · N863
+- **E654** The land's character (D329, Mid's LAND): past the pocket every find is worth its store's share · D329 (N229)
+- **E50** drawn back to front
+- **E1108** where a road may not go: water and the shallows (under the sand's top) and, by the road's width and  · N383
+- **E1109** a road's leg: the cheapest way from tile to tile over open land (A*, eight ways, octile distance to  · N383
+- **E1110** a road rounded by Chaikin's corner cutting, soft passes, kept only if every rounded point is still o · N383
+- **E1111** the main land: the open land (clear of water and finds by the road's width and verge) split into pie
+- **E1095** the trade roads: each route one road from the last open land of the main land (E1111) on its coast,  · N383
+- **E1258** the road's strip: every tile within the road book's clear of a road tile, by one two-way distance sw · N374 · N398
+- **E49** The trees: Who every tile of woods (TF1, and the groves) · What one tree, its stand, size and shade  · R1 (N144)
+- **E1097** the trees are set, every tile of woods one tree: wood by size, and a tree laid by amount (a cluster' · D345 (N256, N249, N362, N363, N398, N399) · N398 · N374
+- **E51** a tree with trees on all eight sides is deep: nothing can stand between it and its neighbours, so th
+- **E652** The way home (QCQ, Mid's openWays and wayHome): nothing is walled in; a find cut off by woods gets t · QCQ (N229, N233)
+- **E345** a find laid where something falls (game becomes a carcass where it stood); a lake near enough to sta
+- **E3246** A thing placed during a match (a meteor, the mercenaries' camp, a shoal) takes its place in the dept
+- **E54** the forest floor: the grass, shaded; the marsh: the grass, toward the water (N11: the paper sheets f · N11
+- **E52** 0 water, 1 sand, 2 dirt, 3 grass; bare dirt again high over the land (D23) · D23 (N112)
+- **E1096** one ground law: a tile's top layer is its stratum, except that worn road shows dirt where grass woul
+- **E53** the first band is what can be waded (D24) (N11: three sheets of water, shallow to deep) · D24 (N112) · N11
+- **E909** how far each water tile lies from its shore, in tiles (a chamfer distance in two passes); the water'
+- **E923** the water's distance from shore starts at the waterline itself: a water tile beside land takes the f
+- **E55** what a face shows between two heights (L1): the grass is the land's top skin; anything raised above 
+- **E56** Drawn once in the view frame: every tile a lifted quad, a face where it steps down toward the camera
+- **E780** the ice masks, one a step of depth: a lake's water of depth d belongs to step d ÷ the lake's depth ( · D27 (N112) · D350 (N17, N173, N262, N263, N633, N634)
+- **E2898** Moving water holds no ice (v161; D350 flow, N634): a tile's onset is its still-water onset ÷ (1 − it · D350 (N17, N173, N262, N263, N633, N634) · N634
+- **E911** a path kept as lists of points, so a run of one colour can be joined into one shape
+- **E912** the ground is recorded once per map as shapes, not painted into a picture: each run of one colour or
+- **E920** the shapes are kept by layer (tiles, faces, reeds, then each band's contours) and by colour within a
+- **E2890** The ground in square pieces (v157). The ground's shapes were kept as one path for each colour over t
+- **E977** a filled shape needs no closing stroke, a fill closes itself; only a stroked shape that was closed i
+- **E913** the ground's shapes, the grass's one shape (the season's colour and the blades' bed), the water's fi
+- **E2891** Grass with no lines of repeats (v157; Albert, Dec 9 18:49: "ever so slight vertical lines I assume p
+- **E914** a blade tile drawn at the screen's own pixels for the zoom in hand, thin triangles in the two blade 
+- **E967** the grass blades' tiles are made at the next step up the √2 ladder of the zoom and stretched to it,  · N17
+- **E915** the blades' marks, made once per map from the seed: where in the tile, how long, how much lean, dark
+- **E916** the cloud tile: soft noise that wraps, made once per map
+- **E917** cloud shadows drift over the land each frame, the camera and the drift on the canvas (Safari); still
+- **E57** the masks at a quarter scale: the land in white and in shadow, the inland water
+- **E546** the ground's memory (D299): a layer as big as the ground's picture, cleared with each map; the worn  · D299 (N203)
+- **E58** a quad a, b, c, d (top-left round to bottom-left on the screen) grown half a pixel right and down, s
+- **E902** grass is painted a light neutral and also on its own sheet; that sheet takes the season's one colour
+- **E60** the ground is painted flat; the light stands high to the left and in front and the meadow layer ligh · D353 (N299, N264, N265, N266, N267, N268, N269, N270, N287)
+- **E758** a tile's flat colour by what lies there; its light is the meadow layer's (D353), smooth across the t · D353 (N299, N264, N265, N266, N267, N268, N269, N270, N287) · N11
+- **E748** the ground painted once into the whole picture: tiles, faces, contours, reeds; its grass also onto t
+- **E61** runs: flat tiles of one colour in a row drawn as one quad (no seams, few fills)
+- **E904** a marsh is shallow water; reeds stand in it
+- **E62** faces: the +y edge and the +x edge face the camera (the turn is under 45°)
+- **E921** each water band gets its own layer, laid in order before the first contour: the shapes are kept by c
+- **E922** the grass mask (where the season's colour and the blades go) is cut from the contour cells, not the 
+- **E779** the contours painted band by band over the whole piece of land, lowest first, so a band laid in one 
+- **E2887** Hillshade (v156; the elevation maps Albert sent, Dec 9 18:49; N630). With the ground flat, which way · N630
+- **E2885** Edge lines (v155; Albert, Dec 8 21:14: "I like the edge lines. It's a good idea"). With the ground f
+- **E1105** the trade roads drawn into the ground once: one smooth round stroke per road, a sand verge under a d · N379 · N383
+- **E919** the minimap's picture: the shapes replayed once, small
+- **E918** the water fills every cut up to one level just under the grass (the mock's 'high'): the banks below 
+- **E924** the marsh: each marsh tile draws a number from the seed; where it is over D366's tussock the tile is · D366 (N301, N305, N304)
+- **E759** the shore and the strata as contours: between four tiles' middles the lowest band is laid, then each
+- **E782** each water cell adds its shallow part to every step's ice path and its land part to the land path; o
+- **E776** water cells traced like the land: each depth band of the water drawn along its contour, so the shall
+- **E905** each paper sheet casts a thin shadow on the sheet below, along its edge
+- **E749** the cache budgets for what is drawn once and kept
+- **E751** the ground: nothing before the land is made, then its shapes replayed under the camera at every zoom
+- **E910** the blades fade in with the zoom, as v80's did: none from far away, full close up
+- **E547** the ground remembers (Mid's scarCv): marks painted once into a layer under everything, so they cost 
+- **E2540** a new scar (a fall, a blade's cut, worn earth, a burn and its stones, a strike) is drawn onto the li
+- **E548** bare earth worn by feet round a finished building (not a field, a wall or a trap)
+- **E549** the dark where someone fell, wider for a big body, a blade's cut for a soldier
+- **E550** burnt ground and rubble where a building fell (not a wall)
+- **E63** The view (layer 140): one camera, drag to pan, pinch or wheel to zoom; the overlays are drawn each f
+- **E64** (the Pace meter starts on when the page is opened with ?fps, so a phone can show it: Albert, Nov 10 
+- **E698** a draw-level change redraws the canvas at its new sharpness; only a real change of the window's size
+- **E973** asking for a fresh picture marks the frame wanted; the loop draws every frame while the game runs, a
+- **E65** The door (floor 8): the modules (menu, econ, combat, ai) hang on these hooks and read the world thro
+- **E3606** P35 item 180, the tide that moves the shore (Albert, Dec 21, N797, N799: at low tide the blue draws  · P35 (N188) · N797 · N799 · N842 · D493 (N684, N692, N776, N778) · D734 (N797, N799, N842, N692)
+- **E66** the hooks: every named moment one part fires (FK.fire) and others answer (FK.on), from tick and draw · HE1 (N97, N662)
+- **E2757** the safety net (Albert, Nov 28, N587): a part that fails is told to fault() (E656) and skipped, and  · N587
+- **E277** QCA, the effects: what each side has learned, and each side's numbers worked out once until its lear · QCA (N154, N155, N156, N176, N185)
+- **E278** a thing's keys, the names an effect may reach it by: every head of its code's letters (B, BR for BR1 · BR1 (N144, N206)
+- **E3022** the numbers the sea's researches move (v194, P03): nav, 1 when the side has the Compass; beam, the t · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · D123 (N168, N176, N194, N195, N198, N225, N857) · D124 (N169, N176, N194, N195, N198, N225, N385) · D125 (N169, N168, N195, N198, N370) · SN1 (N133, N283) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
+- **E280** the one window for a kind's number after research (QCA): flat adds first, then the boosts summed and · QCA (N154, N155, N156, N176, N185)
+- **E1590** a stat is looked up by its unit and then its name, two steps, not by a name strung together each tim
+- **E1591** one side's remembered stats, one row a unit: stat keeps each number under its name, statRow keeps th
+- **E2400** fromKnown(make, code, side) remembers anything worked out from what a side has learned, in that side
+- **E2403** the shells never change in a match, so a class's kinds (KINDS, in book order) and the kind each civi
+- **E369** the Unit shell's classes: a class's kinds in book order; what a building trains (D133: a shell, or a · D133 (N114, N176, N194, N195, N198, N385) · D130 (N160)
+- **E370** a kind's ranks (Mid's tiers): the steps whose rank names it, learned, in book order, give its level 
+- **E3441** The ranks of a line come in the order history gives (P16; N770: "let history decide"). The Spearman' · P16 (N150) · N770 · J7 (N160, N161, N170, N176, N195, N198, N222, N223, N225, N234, N760, N761, N576, N577, N693, N762, N763, N771, N772)
+- **E2402** every unit's picture asks its rank and kit every frame: both counts are kept per side and kind (E240
+- **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
+- **E2994** a unit's look from his pictures (v193; N683). lookPic: the look of the unit's kind, then the woman's · N683
+- **E3235** A research keeps a boarded building's added health: every research reset health to the plain value, 
+- **E281** learning a step puts its effects in force for that side; every unit and building of the side keeps i
+- **E684** the work queue: slow jobs, each a generator that yields where it may stop; one job of a key at a tim
+- **E685** a frame runs the queue's jobs in turn, a slice each, up to D339's slices (QCR: counted, not timed, s · D339 (N236, N237) · QCR (N237)
+- **E67** a slow beat's turn (D182–D184): the step whose seconds played cross it, its phase in Mid's frames (D · D182 (N122) · D184 (N122) · D98 (N112)
+- **E695** at rest (paused, a full-screen page, the end) the world draws D340's idle frames a second, as SoRen  · D340 (N238, N369, N776, N779)
+- **E715** the loop as Mid's (41-boot frame): the world steps at a fixed rate (D343) however the frames come, c · D343 (N112)
+- **E2858** What ate a frame (v145). His 64-minute log of Dec 8 showed frames of 0.6 and 1.4 seconds and nothing
+- **E2814** Paused, the screen is let go to sleep (E696 promised it; Google's read of v135, Dec 7): the lock was
+- **E2815** The camera glides by the clock on the wall when the game is paused (Google's read of v135, Dec 7): g
+- **E2816** The quality step-down is fed only by frames that were drawn (Google's read of v135, Dec 7): a paused
+- **E998** shedding (fewer drops, then 30 fps, then a lower resolution) is timed on the drawing alone: logic ti
+- **E655** The save and the safety net (Mid's 34-save and 41-boot): the game saves itself on the save beat and 
+- **E3615** The art trial (his N849: "Knights take forever. Can you make a small simulation to get to see the ne · N849 · D737 (N849, N844, N229)
+- **E894** with ?test the frame meter shows from the start (its only door, the Yard, left the Paused card in N6
+- **E656** the one door for every error (Albert, Nov 28, N587: his four-hour match froze and its log listed non · N587 · N585
+- **E3236** The second kind of fault is always told, paused or not, and saving is held from then: before, a seco
+- **E657** the save: the seed (the map is laid again from it), the lists, the climate, the sides, what they kno · D171 (N118)
+- **E879** the fog of war is saved with the game: the ground each side has seen and the buildings it remembers,
+- **E3547** The save compares the map's arrays with the fresh map's in a plain loop; a callback a tile, a millio
+- **E681** a plain record held in two places (a war order, a camp, an ambush) is saved once, tagged own, and it
+- **E658** a save opened: the places turned back into the things and units, the Maps, Sets and Infinity by thei · D331 (N230, N302)
+- **E660** saves roll through D331's slots, one set per build folder, so live and a preview never share one; wh · D331 (N230, N302)
+- **E993** the save lives in the phone's IndexedDB (hundreds of MB, the browser's own big store), mirrored in S
+- **E3103** A failed write keeps the browser's own reason (his v193 log, N710: two saves failed at 228:51 and 26 · N710
+- **E3241** A save whose write fails on an open connection closes it, opens the store again (without rereading i
+- **E994** an old save left in localStorage moves to IndexedDB once, and every First Keep key there is cleared 
+- **E995** the newest tab owns the save: a tab told another has opened pauses and stops saving, so two tabs nev
+- **E659** the save waits while you fight, at most D331's fight; a failed save says so once in D331's fail, wit · D331 (N230, N302) · N587
+- **E2783** Every save tells its size, and a failed one its reason, for the log (his v120 log: two failed saves,
+- **E661** the game opened from a save: the fresh map from its seed, then the lists, the clock (before the job 
+- **E2846** Bridge pieces on the map (v142; Albert, Dec 7 23:33: 'Build bridge'; 23:27: 'a way to build a bride 
+- **E3237** A match opened from a save paints its fog at once; until the first tick the whole map showed (the co
+- **E696** the screen stays awake while a match runs; let go when paused, at rest or hidden; a browser without 
+- **E2882** The timed save waits for the finger to lift (v154; Albert, Dec 8 20:19: "Not sure how to fix saves. 
+- **E2881** A kept picture slides (v154; Albert, Dec 8 20:19: "Finding what's the biggest offender and figure ou · D363 (N287, N334)
+- **E2900** A kept picture drawn again in strips (v162; D363 bands; Albert, Dec 8 2026 19:55: frame rate is crit · D363 (N287, N334)
+- **E893** a sheet (a cel of the old cartoon): a picture a margin larger than the screen, slid pixel for pixel 
+- **E889** the land sheet slid by the camera's move since it was drawn: a pan costs one copy, not a new land; d
+- **E968** while a pinch moves, the land sheet is stretched to the new zoom instead of drawn again; once the zo · N17
+- **E3536** A kept picture is stretched, and then painted again in bands, while the zoom is within twice or half
+- **E3535** A kept layer whose look has changed (its key: the snow's step, the season, the fog's reach, the fell · D363 (N287, N334) · P27 (N150, N176) · N793
+- **E2886** A strip is painted from the kept picture's own camera (v156). When a picture slides (E2881) its old 
+- **E3051** A frame makes at most D490 strips.make new pictures for the frames of strips (the open list, items 6 · D490 (N678, N679, N680, N682, N683)
+- **E3242** The screen shakes only while time runs: paused, every redraw (a pan, a zoom) shifted the picture and
+- **E68** the screen jolts with a heavy impact (QBT) · QBT (N81, N82, N83, N18)
+- **E1061** the ground picture repaints when what is on it changes (Albert's freeze fix, Nov 13, N334): the seas · N334
+- **E880** the land kept while the camera holds still: one copy drawn back instead of the ground, the meadow, t
+- **E3238** The frame's draw and over events and the match's start event are each run guarded (each), so one han
+- **E975** the mist and the fog of war share one sheet, the mist painted under the fog, so the screen takes one
+- **E71** The brushes (preview 49, 18-figures.js): a polygon, an ellipse, a line, two gradients; g is the canv
+- **E763** a figure's lines in its own darker shade, never black: while a figure is painted (RIM), a stroke ask · PF2 (N261)
+- **E72** The building art (preview 49, 19-building-art.js; Nov 3, the last build before the camera turn): eve · PB3 (N151, N160) · PB4 (N151, N160) · PB6 (N151, N160) · PB12 (N151, N160)
+- **E2880** A building's weight (v153; Albert, Dec 8 20:19: "All buildings look like paper folded cut outs"; 20:
+- **E2870** Buildings seated (v150; Albert, Dec 8 08:11: buildings seem thin). Every building drawn by block has
+- **E294** research shows on its building (Mid's UP, PB12): the steps learned of those its row names, none, som · PB12 (N151, N160) · PB3 (N151, N160) · PB4 (N151, N160) · PB6 (N151, N160)
+- **E2401** a building's level is drawn every frame: the two counts that read the side's learned steps (how many
+- **E2869** Ramparts (v150; Albert, Dec 8 08:11: walls and towers flat and not substantial). A wall piece, a gat
+- **E3060** A stepped run's look (v197; his open list, item 77, Dec 19, N699: "diagonal walls.. not diagonal to  · N699
+- **E3061** A run across the screen: an upper (or lower) tile each of whose pieces is a step of the other kind (
+- **E3062** The look's number: 16, 8 more for a run up the screen, 4 more for a lower (or right-hand) tile, 2 if
+- **E295** the keep at its level: the bastion from its points in the Sprites book (PB13) · PB13 (N151, N160)
+- **E760** a stone wall laid course by course, each stone with its own faint tint
+- **E761** damp moss rising from a wall's foot, fading upward
+- **E622** a banner on a building that flies live leaves its place to the view (Mid's FLAGS)
+- **E73** a building picture's height, from its look
+- **E3569** The Well drawn (P33 item 181; D723): a stone ring, its side darker, the water in it, two posts under · P33 (N150, N176) · D723 (N802)
+- **E3578** drawings: a channel piece is a strip of water between stone lips that reaches toward the pieces it j
+- **E2660** the Bar (tavern) picture is drawn 26 wide and scaled to its 20-wide footprint (D8, 2 tiles of D.tile · D8 (N112)
+- **E1098** the trade booth, one frame in two states: the stop's empty booth (plain canvas, its wanted ware on t · N375
+- **E2847** The bridge as drawn (P58, C39): the sprite itself draws nothing; on the pass before each building th · P58 (N615) · C39 (N188)
+- **E3611** The chain across the water (P35 item 179; Albert, Dec 21, N797, and Dec 22, N842; the Golden Horn's  · P35 (N188) · N797 · N842 · N845
+- **E3613** Stakes in the shallows (P35 item 179; Albert, Dec 21, N797: 'stakes are a palisade in the shallows', · P35 (N188) · N797 · N842 · N847
+- **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
+- **E74** The node art (the same file): six trees, three bushes, stone, gold and iron; r is a dice for the lea
+- **E773** the trees as a cast: twelve kinds from the Sprites book (PT1), each a few variants by its own seed;  · PT1 (N261, N683)
+- **E777** a tree's leaf stage: the year's place in seasons, each tree a little later or earlier by its own see
+- **E2934** v176, snow on the trees by a formula (N668; the numbers D488). The weather keeps one load for every  · N668 · D488 (N665, N666, N667, N668, N669) · N665 · N666
+- **E2693** A tree's kind is weighed by the drawn land it stands on (RELIEF: the hills and hollows), not the fla
+- **E774** which kind a tree is: weighed by where it stands (wet low ground, the plain, the hills), one roll pi
+- **E778** every leaf a tree could hold is placed first, each with its own draw; the ones under the share kept 
+- **E940** a leafy crown takes a warm gloss on its sun side, painted only over its own leaves, baked once with 
+- **E75** The figures (preview 49, 18-figures.js): people and beasts drawn from data, feet at (0, 0), facing r
+- **E366** the armour kit a side has learned (Mid's KIT): 0 to 3 steps of the Sprites book's kit, each turning 
+- **E762** a person in true proportion: long legs, a torso, a small head, a slim build, from the Sprites book; 
+- **E764** the person's cut: anchors at the shoulder, hip, hem, ground and face; the tunic, robe, armour, apron
+- **E76** the brushes: one drawing routine a shape; a look in books/sprites.js names its brush and the brush's
+- **E367** one drawing list for every figure that is not a person or a beast (the engines, the chariot, the ele
+- **E368** a look by its rank: level 0 the look itself, level n the nth of its rank list, past the list its las
+- **E77** a figure's frame, from its look
+- **E78** B the buildings (layer 110; shells without Walk): the size in tiles (D8–D11; a wall piece is one til · D8 (N112) · D11 (N112) · D12 (N112)
+- **E79** the buildings (layer 110), from their shells: name, size in tiles, Open, the picture, what it takes 
+- **E80** a building stands on n × n flat free tiles from (i, j); Closed takes them (OCC 2), Open leaves them 
+- **E3574** what the router may cross: the player's own walls are passed under; his other buildings only on the 
+- **E2736** A wall or gate piece may stand on a bank or in water shallow enough to wade, and beside the trees, s
+- **E1069** a Shore building (the dock) is laid on the beach or in the shallows: the board spares it the flat-gr · N348
+- **E3549** The land's regions learn that a wall has closed: a building placed marks them stale and they are mad
+- **E710** a new building slides into the things list at its depth instead of re-sorting ten thousand things, w
+- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
+- **E3576** the water a channel brings: it flows while the noria and every piece stand finished and its end stan
+- **E3632** The first Well stands where it is seen (Dec 23, looked at with his new picture of the Well, N854: th · N854
+- **E3580** the outside audit, Dec 21, finding F1: the day's new harms (stones and hot water from the wall, a ti
+- **E3554** Men on the wall walk (P31 items 153 and 157). A man stands on a wall piece's walk: atop holds its ti · P31 (N150, N176)
+- **E3400** P25 (the open list item 25: his men drown and he does not see why): each place a man of any side goe · P25 (N150, N176)
+- **E81** The Town Center: Who every corner · What one · Where Z2 on the road at D84, the same in all four (L1 · D84 (N112)
+- **E82** Floor 5, movables (layer 120): U units and M moveables are shells that walk. Each stands at a board  · QBL (N74)
+- **E83** one a corner (C5–C8); the player is 0 · C5 (N103) · C8 (N103, N308)
+- **E84** the units and moveables (layer 120), from their shells: name, look, pace (a D86 key) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225)
+- **E85** the tool a villager works a find with (WORKTOOL): axe, hands, pick, from the Sprites book (PN1 tool) · PN1 (N152, N164, N170, N195, N205, N683)
+- **E86** walking (L5, top rules): land or a ford is walked; a thing, a closed building or a step past the ang
+- **E2841** The ice in a thaw, and the bowl (v140, D470, N612, N614). soft: once the air has been above freezing · D470 (N612, N613, N614) · N612 · N614
+- **E784** the ice's thickness on a tile by Stefan's law from the degree-days past that tile's onset (or past t
+- **E2929** v172, the ice worked: sounding and flooding (N661; N657 to N660; D486). Villagers picked and frozen  · N661 · N657 · N660 · D486 (N657, N658, N659, N660, N661)
+- **E3548** With no frost banked (no freezing degree-days) no water is iced, so the question is answered before 
+- **E87** inland water bearing ice (QQ): walked as if flat; ice bears where its depth step is behind the walki · QQ (N17)
+- **E786** your crossing for a unit: its own, else the one you chose to remember for this winter or this game, 
+- **E2735** One set of ice rules for every side (Albert, Nov 24: 'Ice should be the rules for everyone'): a riva
+- **E787** stepping from land onto the ice keeps the crossing: wait for an answer; one at a time waits while ot
+- **E2505** a crossing's wait (E787) counts only those of yours in the same kind of crossing as the next step: b
+- **E2843** Room at the shore (v140, D470). fits: a unit about to step from land onto ice counts what it would a · D470 (N612, N613, N614)
+- **E788** the thinnest ice on the way of the units asked about, what it holds safely, and what the units weigh
+- **E2842** The weighing since v140 (Albert, Dec 7 23:27: the ice by movement and the mass of the army and what  · D470 (N612, N613, N614)
+- **E2844** The card's verdict a mode (v140; Albert, Dec 7: 'every thing we have that impacts play should be abl
+- **E789** clear off: everyone of yours on the ice goes to the nearest land
+- **E790** each beat the ice under every loaded tile of deep water is weighed (a thaw leaves them on ice too th
+- **E2849** What a bay bears (v142, D471, N616). Every beat, for each finished piece with somebody on it, the ma · D471 (N615, N616, N617) · N616
+- **E3227** A new match clears the reach of the last one and his remembered ice answer (a load after the start b
+- **E2621** the ice's holes and cracks: none at a new game; they go in the save and come back on load, so broken
+- **E328** a gate is walkable only to those its owner does not count a foe: asked of combat.js by the shut hook
+- **E2501** the failing load (E1540) is for the way off only: one standing on the ice may step where it holds hi
+- **E2502** ice-shy (E1017) and go around keep a walker off the ice, but never shut the way off for one already 
+- **E2845** The gamble (Albert, Dec 7 23:24: yes, an army may gamble on thin ice, 'the ice based off personality · D470 (N612, N613, N614)
+- **E1540** who may step on ice (Albert's log, Nov 21: soldiers drowned marching on seed 3382234986, as a crossi · D350 (N17, N173, N262, N263, N633, N634) · D351 (N263)
+- **E863** the woods: walkable for a person or a rider at the woods' pace (D360), never for engines or wagons;  · D360 (N367, N292, N294, N287)
+- **E874** a crossing is ice or woods: the same modes for both (single file, thin out, one at a time, stick to 
+- **E2940** (Albert, Dec 12, N671: the evening's measuring, item 3) whether a unit is a boat is asked of the tra · N671
+- **E2914** Each boat its own draft (v166). A boat floats where the water is as deep as that boat draws: the fis · D481 (N640, N642, N643, N644)
+- **E2907** A boat goes on water as a walker goes on land (v165; Albert, Dec 8, N642: "an archer shaped like a b · N642 · D481 (N640, N642, N643, N644)
+- **E3607** Every side weighs the sands against the flood (Albert, Dec 22, N842: "Computers same as people for a · N842 · D734 (N797, N799, N842, N692)
+- **E2080** stepOk: may a walker step from a tile of height h (its hAt, which around reads once for all eight wa
+- **E2908** A berth (v165; D481 jetty, room). A boat is launched from a Dock and lands its catch there. The bert · D481 (N640, N642, N643, N644)
+- **E88** the pace's books (QCB): its states and Pandolf's coefficients (D224), the friction a step needs (G9) · QCB (N13, N181, N19, N179, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · G9 (N179, N19, N173) · G10 (N174, N179, N173)
+- **E360** the ground under a walker as it steps toward the tile to (QN, QR): its mud (the marsh always), its s · QN (N13) · QR (N179, N178, N174, N18) · D225 (N17, N173) · G9 (N179, N19, N173) · G8 (N107, N18, N178) · G10 (N174, N179, N173)
+- **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · QR (N179, N178, N174, N18)
+- **E3008** what the wind and the waves leave of a boat's pace (v194; QCW, QCX, QCY): the first number is the wi · QCW (N644, N685, N686, N688) · QCX (N686, N689) · QCY (N687)
+- **E374** the load, the ground's η (QN, research cuts); wind does not slow a walker (Albert, Nov 25; audit F2) · QN (N13)
+- **E375** aV² + bV + c = 0: a the walking term, b the grade and the wind as a grade (100F ÷ g), c the standing
+- **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
+- **E89** QBL A* over the tiles, the eight ways of D198, straight 1 and diagonal √2, the heuristic the octile  · QBL (N74) · D198 (N74) · N74
+- **E91** the tiles one step from a tile, by the eight ways of D198, that a walker may step to (walkable, with · D198 (N74)
+- **E3529** A search or a reach's flood looks at each tile's footing once (MEMO, a new count each time): it aske · N792
+- **E721** the path search keeps its working memory between searches (typed arrays stamped by a search number, 
+- **E2506** the no-way memory (E1309) also keeps apart where the walker stands: on land, on ice that bears him, 
+- **E2686** A remembered no-way is forgotten as soon as the land changes (a wall or building taken down or raise
+- **E1309** findPath, the way for everyone (Albert, Nov 21, N447): a caller that names a budget gets exactly tha · N447
+- **E90** most: the tiles it may open before giving up The search is weighted (f = g + D.tries.weight × h, N44 · N446
+- **E2716** A way through: the same search, but the tiles of the buildings in thru (a foe's walls, gates, houses
+- **E3526** A long search (it starts long tiles or more from where it aims, D230) weighs the distance still to g · D230 (N112, N446, N447, N792, N721) · N446 · N447 · N792
+- **E3537** A search counts an uphill step at its walker's own time for it, by the game's pace (Pandolf's grade  · D230 (N112, N446, N447, N792, N721) · N721
+- **E452** the danger map's home on the walking grid (econ draws it) and each side's reach, cached by what chan
+- **E453** the tiles a side's people can walk to: one flood fill over the walking grid (a queue, a typed array)
+- **E3226** A side's reach is walked by one of its villagers on land (or any unit on land): the side's oldest un
+- **E2944** (Albert, Dec 12 21:23, N673: "why can't my villagers build on an enemy island?") the ground a side c · N673
+- **E1014** what a side can walk to is kept through building changes for one slow beat (D-beats.slow): before, e
+- **E2734** A side with no Town Center left may raise one again whatever its age or the limit, and its reach sta
+- **E3530** The reach's flood walks the eight ways itself and passes over a tile already reached before asking a · N792
+- **E978** a tile that opens (a tree felled, a rock mined out) joins each side's reach where it touches it, flo
+- **E2580** the land's regions (routes2, Nov 21): every tile one walker or another might stand on, labelled by t
+- **E2581** regions() labels them for the most able walker, so a goal it calls out of reach is out of reach for  · D350 (N17, N173, N262, N263, N633, N634)
+- **E2913** Waters (v165): the map's water a boat can use, labelled by which tiles join which, as the land is fo
+- **E2583** what keeps the labels true between makings: a building raised only shuts tiles (its ground could alr
+- **E2582** apart(): true only when no tile that meets the goal shares a region with the start or a tile next to · D238 (N188, N36, N37)
+- **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
+- **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
+- **E1041** the job door: every unit's job is one property with one setter, so all of the code's writes (75 in N · N29 · P2 (N150, N176)
+- **E92** a unit on a tile; its stand wanders in the tile (D82) · D82 (N112)
+- **E1042** the health door: every loss of health (a blow, fire, sabotage, a charge's trample, a flood, a sinkho · P3 (N150, N176)
+- **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
+- **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
+- **E93** a path of one tile (already there) walks to its middle: no step past the end
+- **E94** to a tile
+- **E95** to a tile beside one
+- **E96** the one distance and the one nearest search; the drop-off for a yield is the side's nearest building
+- **E3239** Which buildings take a load (finished, and the load in their list) is asked in one place: the neares
+- **E2762** a villager delivers only to a finished drop site of his side that takes what he carries: an unfinish · N7
+- **E97** to a tile along a building's edge (the ring of tiles round it, byB)
+- **E296** the walked length (QBL) from a tile to beside a building: a straight step one tile, a diagonal √2; n · QBL (N74)
+- **E297** QCI standing spots: everyone stands on a spot of its own a pace (D196) apart. A point's spots lie on · QCI (N165) · D196 (N164, N165, N166, N167, N338, N608) · D128 (N176)
+- **E298** a find's working ring (Mid's WORK_R, D196): as many spots as fit a pace apart round it, ⌊2π·r ÷ pace · D196 (N164, N165, N166, N167, N338, N608) · D169 (N112)
+- **E299** spot i of c: round a find on its ring; round a building on its outline, the lane of tiles beside it,
+- **E687** past the lane beside a building, the next ring a pace further out, as many rings as the most people 
+- **E300** a spot is free when its tile is walked and nobody stands on it or has claimed one within a full pace · D196 (N164, N165, N166, N167, N338, N608) · N166 · N17
+- **E301** the spot u keeps at c, else the free one nearest u (round a point, the nearest the point)
+- **E302** walk to a spot of its own at c: the path's last tile becomes the spot itself; false when none is fre
+- **E1091** the Pioneer (N367): a unit that carries the Fell tick walks into the woods though its body is an eng · N367
+- **E3053** The Pioneer swings his axe for a moment each time he fells a tree in his lane (v196, P09; his Dec 19
+- **E1072** what grows back (the Regrow tick, D378, N353): the law is written once for the tick, not for fish by · D378 (N365, N353, N776, N780) · N353
+- **E2829** A tree gathered to nothing leaves open ground: its tile stops being forest, as a felled tree's does 
+- **E3228** A find used up opens its tile for walking at once, as felling does: the ways remembered as blocked a
+- **E98** a find used up is gone; its tile is free again
+- **E100** walking: toward the next point at the walker's pace (QCB) over the ground it steps onto; true when i · QCB (N13, N181, N19, N179, N185)
+- **E363** a slipped walker stands G10's seconds; which way it walks, for the wind · G10 (N174, N179, N173)
+- **E3544** A walker who slips is drawn falling: his picture tips about his feet over the slip's seconds, a pers · D707 (N677, N174)
+- **E362** QR each second on ice: the step lands on the ice with the chance of its cover, else on the ground; i · QR (N179, N178, N174, N18)
+- **E3020** what a boat makes good (QDB): the distance she rows this step, less what holding her course across t · QDB (N692)
+- **E101** metres walked, which turn the stride (QBU); its speed now, which a blow carries (QBT) · QBU (N79) · QBT (N81, N82, N83, N18)
+- **E3608** Two units face eight ways (Albert, Dec 22, N844; a trial on the Hoplite and the Knight before all 51 · N844 · D735 (N844)
+- **E3541** A walker that has come no nearer his next step for a while, while one of his own side at work presse · D706 (N339, N447)
+- **E99** one tick for every unit
+- **E3564** Engines set up on site (P31 items 160, 162, 163; D718): an engine whose stats give set-up hours (the · P31 (N150, N176) · D718 (N799, N808, N816, N817, N850, N852)
+- **E303** a path's last point is reached within near-enough (D196), any point within a pace when the crowd has · D196 (N164, N165, N166, N167, N338, N608)
+- **E312** nudged off its spot, it gives way while pushed and steps back once the crowd lets go: no tug of war 
+- **E102** wildlife wanders: after a Poisson wait (QM, mean D94) it walks to a free tile within D95 · QM (N12) · D94 (N112) · D95 (N112)
+- **E3546** A wandering thing's stroll searches a small budget of tiles (D230 stroll), not the whole land: a str · D230 (N112, N446, N447, N792, N721)
+- **E304** QCJ separation, neighbours only (the M3 grid): two closer than a pace part to a pace, each moved by  · QCJ (N163, N167) · QBT (N81, N82, N83, N18)
+- **E3540** Two who meet do not push while one squeezes past the other (D706); a walker pressed back by one of h · D706 (N339, N447)
+- **E807** QCJ while two soldiers form up (D242): the one of lower precedence gives the whole way, softly (foot · QCJ (N163, N167) · D242 (N188, N273)
+- **E1065** who gives way (D377 priority, Albert Nov 13 09:39, N339): each of two who meet has a level by what i · D377 (N339, N344) · N339
+- **E1066** the exception to the levels (N339): after every pair is settled, anyone whose press (the summed leve · N339
+- **E103** M3 the grids (a spatial hash): units by squares of D185, refiled after each step's walking, building · D185 (N123) · D186 (N124)
+- **E767** a grid cell's key is a number, row times the land's width plus column, not a string: no text built o
+- **E104** every unit within r of from (a square), never itself
+- **E105** the buildings within r of (x, y) by their squares, a little beyond on the edges; refiled when one co
+- **E1012** the trees near a spot, by the buildings' grid (D186), remade at most once a second: a felled tree is · D186 (N124)
+- **E106** the rules' dice and the looks', from the map's seed but not its stream
+- **E107** The villagers: Who every side · What D67 villagers · Where round its Town Center · When the game sta · D67 (N112, N852)
+- **E346** a boar near every Town Center, at the book's spot in each corner (Mid's boar)
+- **E108** The wildlife: Who the map · What herds of deer and packs of wolves · Where Z4, on walkable ground ·  · D90 (N112) · D93 (N112)
+- **E109** which walkers, how many groups and how big: the book's (D181) · D181 (N121)
+- **E3031** the Throne is laid (v195, P06; D496; N695): after the wild's guards, at the middle of the board, if  · D496 (N677, N684, N695) · N695
+- **E3566** The citadel (P06 item 78; D720): once the Throne and its garrison are laid, a square ring of the Nat · D720 (N677, N809)
+- **E565** a find's guards on a ring round it, each bound to it as its home; drifters in a row beside their fir
+- **E2680** Taking something out of the lists twice takes out nothing more (review idx4.md 9): splice at indexOf
+- **E566** a walker that leaves the land (no fall, no carcass), and a find taken away
+- **E110** what carries a walker: its mount, else its own body (W)
+- **E111** The body's laws (Book 1): mass from what a shell is made of (W), the blow that sends a body off (QBT · QBT (N81, N82, N83, N18) · QBS (N77, N78, N80)
+- **E112** QBT: the whole striker when it moves, else its weapon; the struck one is sent off at v = m·v ÷ (m +  · QBT (N81, N82, N83, N18)
+- **E727** a blow from beyond melee reach (D.flanking.melee, the combat book's own line) is a missile: its hit 
+- **E2930** v173, the eight sounds written and never played (N662; the sound book's event table and its missile  · N662
+- **E113** QBT: friction slows it by μ g a second until it rests; anything it cannot stand on stops it · QBT (N81, N82, N83, N18)
+- **E114** the mean speed over the step, so the slide ends where v² ÷ 2μg says
+- **E115** QBS: none while the body holds (classes I, II); grows over class III to the tipping angle; there in  · QBS (N77, N78, N80)
+- **E116** a unit's picture: its look at its frame, its rank and its side's armour kit, facing right, painted o
+- **E2879** Depth (v153; Albert, Dec 8 19:55: "substantial maybe. Deep. Weighted"; 20:52, of the three mock-ups: · P59 (N628)
+- **E2893** The keyline without reading back (v158; Albert, Dec 9 21:55: "When I tapped a book to tech it froze 
+- **E753** a figure that moved this step walks; it swings its tool only standing at its work
+- **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
+- **E3624** A unit's pictures are a file of their own (Albert, Dec 23 08:58, N852: "Bring them all in. Do all th · N852 · D740 (N852, N853, N844) · N853
+- **E3050** His units in frames (v196, P09; the open list, items 19 and 62; his v193 read, Dec 17: "I don't like
+- **E3057** A ramp is let down and taken up by degrees (v196, the independent review of P09): each look with a r
+- **E2876** The strike shown (v152; Albert, Dec 8 19:55: "more theatrical and dynamic. More aggressive"). Every 
+- **E2991** plain: a look that takes no side keeps its own colours (v191; Albert, Dec 16, N681). A figure's pict · N681
+- **E2985** The knight (v188; Albert, Dec 16, N678: "Can you figure out a novel way to get the knight in there?" · N678 · D490 (N678, N679, N680, N682, N683)
+- **E117** The things, drawn each frame back to front, only those on the screen. A picture is painted once per  · D83 (N112)
+- **E754** a drawing's size in the world comes from its body's real height in the Mass book: the art is measure
+- **E755** how tall a drawing is: from its first to its last painted row
+- **E756** the figures' scale: a villager's body height over its drawing's, one for every figure (riders, anima
+- **E757** a find's scale: its body's height (tree, bush, outcrop) over its own drawing's; a find with no body 
+- **E2894** The log's frame numbers, put right and added to (v158). A slow frame's parts (rules, drawing, save) 
+- **E2977** (v187; Albert, Dec 15, N677: the pictures made climbing each minute, "this one is in your court") th · N677 · D164 (N114, N254, N255)
+- **E118** W × H units, the art's origin at (tx, ty), its anchor (the point stamped at the thing's stand) at (a
+- **E957** a sprite is cached at the next size up the √2 ladder, never the one below: drawn smaller it stays sh · N17
+- **E2981** His pictures (v188; Albert, Dec 16, N678: "Let's get all these photos in the game. So do what you ne · N678
+- **E2993** a building's look from his pictures (v193; Albert, Dec 17, N683: "The ages should advance the buildi · N683 · D490 (N678, N679, N680, N682, N683)
+- **E3552** A wall and a gate stand 8 m in the math and are drawn at about a third of it, as every building is ( · P31 (N150, N176) · N808 · N810
+- **E3064** A Bridge piece, like a joined one, meets its neighbours edge to edge, so it gets no outline of the g
+- **E3004** a tree's picture stands on the patch of forest floor (v193; his word of Dec 9 that E2888 answers: "i
+- **E3625** Every look is kept for a day with no signal (Albert, Nov 7: it works offline; E3624; D740 wait and g · D740 (N852, N853, N844)
+- **E3492** The held sizes, one for each tree, kept beside the trees and not on them, so a save never carries a  · P27 (N150, N176)
+- **E3056** A picture asked for that is not in the book, or not yet read, is no picture (v196, the independent r
+- **E2982** picOf: the picture to draw at this zoom. Each is kept at full size and at smaller sizes made by halv · D490 (N678, N679, N680, N682, N683)
+- **E3490** A picture's size (its mip) is chosen from the zoom, the smallest still sharp; given a thing to keep  · D690 (N872) · P27 (N150, N176)
+- **E2989** A picture at one size, made when first wanted (v190). The picture is laid out whole and, for a figur
+- **E2996** a joined piece (a Wall, Gate or Palisade picture) gets no outline of the game's: the pieces meet edg
+- **E2987** The room for repainted figure pictures (v189; Albert, Dec 16, N679: "Is 4mg too big for a game?"). A · N679 · D490 (N678, N679, N680, N682, N683)
+- **E2888** A tree's foot (v156; Albert, Dec 9 18:51: "it looks like some trunks start on canopy's"; 18:54, agai
+- **E2990** keyline: the bold clean line round a picture (v190; Albert, Dec 16, N680: "It's missing the black ou · N680 · P59 (N628) · D490 (N678, N679, N680, N682, N683)
+- **E2988** lying: the picture of a unit as it falls (E455 turns and fades it). v188 drew a fallen knight from t
+- **E2984** The side's colour on a picture: a band along the left edge of its base, as the drawn buildings have, · D490 (N678, N679, N680, N682, N683)
+- **E119** the node art's own small dice, seeded by the variant, so a tree's leaves fall the same each paint
+- **E2992** the finds from his pictures (v192; Albert, Dec 16, N682). A find whose look has a picture in the Pic · N682 · D490 (N678, N679, N680, N682, N683)
+- **E2995** trees from his pictures (v193; N683). A tree's kind is its place in the tree book's list, its pictur · N683
+- **E3491** A tree's picture is asked for with the tree itself, so every place that draws or measures it (the wo · P27 (N150, N176)
+- **E2935** v177 (N670, the outside audit's finding 13, measured Dec 12): a tap that is not on a unit asked for  · N670 · D164 (N114, N254, N255)
+- **E3063** lookRun: a joined picture (the Wall, Gate, Palisade) or a span's (the Bridge) is chosen by its run: 
+- **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
+- **E3066** A Bridge piece still being built is drawn as before, without his picture: its frame and the deck at 
+- **E2983** A building with a picture is drawn from it (v188, N678), whatever its level, upgrade or people: the  · N678
+- **E3055** A building's picture takes its side's colour (v197, P10; the open list, items 21 and 44: his new-loo · P10 (N150, N176) · D490 (N678, N679, N680, N682, N683)
+- **E120** each drawn at its stand (x, y on the screen), s pixels a unit
+- **E1099** a stop draws its empty booth from the Trade post's own art, with its wanted ware; once a post stands
+- **E580** a find drawn as blobs from the Sprites book
+- **E2998** a find sized as a building (the trade stop: lot in the Pictures book) is drawn at the map's scale, n
+- **E581** flames on what burns, with its smoke, as strong as the fire
+- **E524** A hidden trap is drawn flat on the ground from the Sprites book, in its side's shade or the foe's re
+- **E2997** a built trap is drawn from his picture; a foe's trap that is seen still gets the game's mark over it
+- **E121** a find far out, from its look
+- **E122** Floor 6, climate (layer 130): one sky over the whole board (185 m across: one weather), acting on ev · D20 (N112) · D21 (N112) · D22 (N112)
+- **E2280** the season names the ribbon shows, read once from the words book (J62) instead of typed here · J62 (N557)
+- **E862** the year's clock: the game's time from a start late in spring (D359), for seasons, leaves, the meado · D359 (N287)
+- **E2850** The day's phase since v141 (Albert, Dec 8 00:27: too much night, too often; D472): the seconds of a  · D472 (N311) · D341 (N240, N250)
+- **E990** the clock reads the sun: the day's noon (D341) shows 12:00 (Albert, Nov 11) · D341 (N240, N250)
+- **E928** the time of day as hours and minutes, one home for the ribbon's clock
+- **E123** QA the sun: sin a = sin φ sin δ + cos φ cos δ cos H; φ D99, δ swings ±A7 over the year from the spri · QA (N1, N2) · D99 (N112) · A7 (N2)
+- **E2941** (Albert, Dec 12, N671: the evening's measuring, item 1) the moon stands east of the sun by its phase · N671
+- **E551** the moon (QB to first order, QC): it runs ahead of the sun by its phase on a declination that swings · QB (N2, N3) · QC (N2)
+- **E2889** Golden light (v156; Albert, Dec 9 18:52, N631). The shadows follow the sun, so at half past eight th · N631
+- **E124** light by the sun's height, the twilights at −6, −12, −18 (SoRen's ramp, QD) · QD (N2)
+- **E991** the light between the ramp's points: a cubic Hermite with Fritsch-Carlson slopes, flat at both ends, · D369 (N322, N323)
+- **E125** QP the one first-order lag, x to its level L over τ: x(t) = L + (x0 − L) e^(−t/τ) (N16; Mid's relax: · QP (N16) · N16
+- **E3551** The clock for real spans (P20, item 190; law QDC): a real span of h hours takes an hour's share of t · P20 (N150, N170) · QDC (N797, N2)
+- **E365** the share of the ground under ice: √ of its freezing degree-seconds over D225's full (QQ, Stefan) · D225 (N17, N173) · QQ (N17)
+- **E377** the weather's book (D229), a game hour, the gusts (a fractal of the day's dice, set at the start) an · D229 (N9, N10, N180, N182, N183, N184, N186, N187, N185, N210, N211, N212, N213, N214, N282)
+- **E873** the fog drawn by Beer-Lambert: its veil 1 - e^(-beta x path), the path the fog layer or the camera's
+- **E713** visibility by CALVIS alone (QK): rain and snow enter as water content, rain by Marshall–Palmer, snow · QK (N10, N210, N245)
+- **E3636** Snow on the ground by real rates (Albert, Dec 15, N677: "It should be lifelike. Same rates. Same acc · N677 · N852 · D108 (N677, N852, N859, N860) · D229 (N9, N10, N180, N182, N183, N184, N186, N187, N185, N210, N211, N212, N213, N214, N282) · N859 · N860
+- **E378** QCL rain and snow rates, the wind, its gusts and the visibility (QK: Koschmieder over rain's and sno · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · QK (N10, N210, N245)
+- **E2856** The Market's mood (v144, D474, N621). A Market price is the going price of what is in stock, as befo · D474 (N621, N622) · N621
+- **E3005** the sea's own wind (v194; D491 breeze; N684). The weather's wind blows only in a wet hour; at sea th · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689) · N684 · QCY (N687)
+- **E3006** how much open water the wind has crossed to reach a tile (v194; QCY; D491 waves). One table for each · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689)
+- **E3007** the waves' height at a tile, in metres, by the wind at sea and the tile's fetch, and no higher than  · QCY (N687)
+- **E3018** a sea takes time to rise (v194, P02; QCY; D491 dur, pow, real): K.fe is the fetch the wind has had t · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689)
+- **E3009** under sail (QCW): a boat with a rig sails when the wind is over light air, by the wind's strength up · QCW (N644, N685, N686, N688)
+- **E3013** a boat's sides (v194; D492; QDA): what a metre of sinking weighs for her kind; her freeboard now, by · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · QDA (N690, N691)
+- **E3014** water over her side at a tile, in kg a second (QCZ), and through a holed hull (QDA). Both are nothin · QCZ (N687, N690) · QDA (N690, N691) · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3016** a boat with water aboard is slower, by up to D492's slow when full: the second part of E3008's waves · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3021** feeling her way (v194, P03; QDB): how much of her pace a boat keeps by what she can see, worked once · QDB (N692)
+- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
+- **E3010** a boat's own course and place, for E3008: her course is the way she last stepped along the screen's 
+- **E3019** the stream at a tile, in metres a second across and down the screen (v194, P03; QDB; D493): the tide · QDB (N692) · D493 (N684, N692, N776, N778)
+- **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3243** A boat lying in the lee that starts taking water there (the wind turned) leaves the lee and looks fo
+- **E126** QH the rain: a two-state chain, drawn once a game hour (a day's 24th): P(wet / dry) and P(wet / wet) · QH (N7) · D102 (N7) · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · D103 (N112, N185) · QI (N8)
+- **E127** the season's mean, eased into the next
+- **E2863** A season's temperature is its middle's (v147, D100; Albert, Dec 8 2026: move the cold to mid-winter) · D100 (N112, N624)
+- **E128** what falls in a wet hour: snow at or under 1 °C, else rain; nothing in a dry hour; on each new hour 
+- **E129** rain and snow come and go over tens of seconds (SoRen), toward the spell's intensity
+- **E133** fog by the atmosphere (QK, QCL): the air keeps its dew point (D229 fog); falling rain or snow satura · QK (N10, N210, N245) · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · D229 (N9, N10, N180, N182, N183, N184, N186, N187, N185, N210, N211, N212, N213, N214, N282)
+- **E376** QCL the weather of the moment: rates, wind and visibility from the strengths, fog's water in calm ai · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214)
+- **E130** QP settle: wet in D104, dry in D105; melting snow soaks the ground as rain does (Mid: what melts goe · QP (N16) · D104 (N112) · D105 (N112)
+- **E131** QO degree-day melt; the rates are E3636's · QO (N14, N15)
+- **E132** QQ: lake ice grows with the freezing degree-seconds (D350, by Stefan's law); ice on the ground grows · QQ (N17) · D350 (N17, N173, N262, N263, N633, N634) · D225 (N17, N173)
+- **E364** above freezing lake ice's degree-seconds fall four times as fast; ground ice thaws by the degree (D2 · D225 (N17, N173) · D350 (N17, N173, N262, N263, N633, N634)
+- **E135** (Albert, Nov 10 16:58: never saw a bolt; a storm strikes all through, not only in its heaviest rain, · QL (N11) · QM (N12)
+- **E136** a strike: on the ground in view when close, a sheet flash when far; the flash never comes within D11 · D112 (N112) · QL (N11)
+- **E951** a lightning flash is three to five return strokes about 60 ms apart (CIGRÉ TB 549), each re-lighting · N17
+- **E576** a bolt where it falls: drawn, the ground scorched, the thunder told
+- **E2623** a bolt is timed by the page's own wall clock, which a reload starts again, so bolts in a save are dr
+- **E728** a close bolt startles as Mid's did: the picture whites to its flash (D113 flash), the ground shakes  · D113 (N112, N243, N310, N307)
+- **E137** a far flash: its thunder from beyond the screen
+- **E138** the rain's fall speed (QJ, Atlas's fit to Gunn & Kinzer); how many of the pool are falling: the stre · QJ (N9)
+- **E797** a frozen lake under snow: white as the land, with wind-scoured streaks of ice and a rim line at the 
+- **E139** on the ground, under everything: snow whitens the land (screen), wet darkens it (multiply), ice whit
+- **E781** the ice drawn: the mask of the deepest step frozen so far, over the water
+- **E791** the holes and the cracks drawn over the ice: a hole open water ringed with broken edge, a crack's ra
+- **E578** quicksand on the ground while it lasts
+- **E140** over everything: what falls, the strikes, the flash, the night, the white of low visibility and the 
+- **E719** rain and snow are drawn on the glass, as Mid's: the biggest drop crosses the screen at glass px/s wh
+- **E379** rain: Marshall–Palmer sizes at the rate (λ = N0 R^exp), each drop falling at its size's speed in met
+- **E380** snow: flakes falling slow to fast by size, carried by the wind and swaying
+- **E141** SoRen's bolt: a channel from the top of the sky to the ground with a fork or two, three strokes from
+- **E142** the channel wanders but leans home to its foot
+- **E579** a falling star streaks down onto its spot
+- **E143** the light: the sun's by the ramp, the horizon's warmth within 8° of it; rain no longer washes the wh · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · QAL (N41, N215, N216, N217, N218, N220, N247, N248)
+- **E381** the white of low visibility: the contrast lost over the screen's width, 1 − e^(−3.912 d ÷ V) (QK) · QK (N10, N210, N245)
+- **E144** KW7: Koschmieder's reach (QK) limits sight on the Display floor; here the haze · QK (N10, N210, N245)
+- **E552** the sky told ahead, the sky's news, the flood and the ruts (D293–D295); the ground's marks laid when · D293 (N7, N203) · D295 (N203)
+- **E2622** a new game starts with no flood, clear sky, no events, no mirage and the last flash long past, whate
+- **E2679** A soldier stood down at peace leaves without a death: no fall, no blood scar, not counted among the 
+- **E553** the chain (QH) rolled ahead a forecast step for each step of Weather signs, never less than an hour; · QH (N7)
+- **E554** when the sky turns its news is told, with why in the chain's own odds (Mid's skyTurn and wxWhy)
+- **E555** water over the shore while the flood stands (KI4); the mud a step meets: the wetness, deeper by wate · QS (N20) · D294 (N20, N203)
+- **E556** each land tile's distance to the inland water, once a map: the shore that pools and the land a flood
+- **E557** the flood harms a finished building whose middle stands within its rise, unless its side has Levees;
+- **E567** the Challenge's hazards and the events: a hazard counts only off Easy; the level played multiplies t
+- **E568** where an event comes in: a spot on one of the land's edges, its far side through the middle, or a fr
+- **E569** an event comes only in its season, or in the rain; never the same twice running
+- **E741** an event's knobs (damage, speed) while it runs, and how far through it is
+- **E570** a Poisson wait with a floor: least plus −(mean − least) ln U (QM) · QM (N12)
+- **E1044** a world event's walker goes in legs (D events leg): each leg is a short search toward the far side, 
+- **E571** what each event does when it starts, each second it runs and when it ends (Mid's EV)
+- **E2971** (v186; Albert, Dec 13, N676: "Remove the hazard") the sinkhole is parked: its row in the events need · N676 · D308 (N205, N252, N676)
+- **E743** the mirage: an army seen on the small map ahead of your Town Center toward the middle, told with its
+- **E744** the circus crosses the land like the wagon; a villager near a performer is cheered and gathers more 
+- **E745** the aurora: curtains of green and violet over the top of the glass, swaying unless motion is stilled
+- **E746** an event with its own picture draws it over the map
+- **E572** a sinkhole's star of cracks, each arm bending as it goes, laid on the ground's memory from its place
+- **E2939** v177 (N670, the outside audit's finding 2): the crack takes ten numbers from the book's list and the · N670 · D308 (N205, N252, N676)
+- **E573** once a second: the event running, else the warning ahead of the next, else its start; the horde and 
+- **E574** the horde under the Outlaws hazard: told two seasons and one ahead, then it comes for the weakest si
+- **E2520** the horde's mark, by the same logic for every side (Albert): of the sides still standing, with a Tow · D122 (N114, N202, N203)
+- **E575** a wayfarer from the middle of each edge in turn, to the far one (Mid's wayfarers)
+- **E577** a running herd tramples who stands in its way and the soil of the fields it crosses (Mid's herdTick)
+- **E3245** A stampede tramples every field it crosses (E577): the field test answered yes, which stopped the se
+- **E558** marks on the water and the ground, and the sky band (D296–D298, Mid's drawLakeRipples, drawRainRings · D296 (N203) · D298 (N203)
+- **E559** ripples drift on the lakes, inside the shore; none on ice
+- **E560** rain rings sit on the ground, fixed to the world, fewer as the rain eases; only close up
+- **E3247** The top bar's height is kept only once the bar has one: read before the bar had content, a height of
+- **E729** the sky's washes (the dusk glow, the night blue, fog, rime, the flash, the visibility veil) are comp
+- **E561** the horizon: a band of sky along the top of the glass, coloured by the hour and the weather
+- **E562** clouds cross the band with the wind
+- **E145** Marsh (TW1): the wet ground E32 found, less what the fords and roads made water
+- **E146** Floor 7, display (layer 140): what each side sees, now and nothing else (Albert, Nov 6: no fog of wa · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · QAL (N41, N215, N216, N217, N218, N220, N247, N248) · QAM (N42, N219) · QAN (N43, N44, N220)
+- **E3244** A building gone is forgotten by every side's memory of buildings seen: it is not drawn any more, and
+- **E980** the map's tops are worked out again in full only when a building or a find goes, not a tree (cut one
+- **E147** a thing's height: a building's from its look (D312), a person's from D117 · D312 (N208, N41, N808, N810, N813) · D117 (N41, N215, N216, N217, N218, N220, N247, N248)
+- **E689** the tops are made again when a building is finished or lost: a building blocks sight only once it st · N23
+- **E148** each tile's top: the ground, a standing tree's height, a finished building's; worked out again when 
+- **E149** the line of sight (QAM): from the eye's height to the target's top, tile by tile along the grid line · QAM (N42, N219)
+- **E868** the sight map, per side: each tile counts the eyes on it (VIS), remembers being seen (EXPL); the bui
+- **E979** a felled tree lowers the top of its own tile and its sight cell only, and the sight caches are told 
+- **E3240** A felled tree lowers its tile's top but stays in the world as a log, so the count of standing things
+- **E878** a sight cell's woods: how much of it is wood and its ground under the trees, so a ray through the tr
+- **E869** an eye's tiles: every tile in its reach whose ground, a body high, its line clears over the tops bet
+- **E992** a computer's side sees in a plain circle of its sight: it knows what is there, no rays through woods
+- **E870** seen now: a unit whose tile is in sight; a building any of whose corners is
+- **E877** an eye facing no fog: every point round its rim already seen by others, so it casts nothing; eyes in
+- **E2641** a computer's circle (E992) does not care what stands on the land, so a felled tree or a new building
+- **E2640** an eye that leans on another's sight (a twin in its cell, or its rim already seen) is looked at agai
+- **E871** the fog of war's veil: one pixel a tile, dark where never seen, dim where seen before, clear in sigh
+- **E896** the weather's fog as a sheet: each 5 m cell veiled by Beer-Lambert through the fog above it, the lay
+- **E947** your people under the canopy drawn as a flat ghost in your side's colour, the figure's outline only, · N17
+- **E958** your people behind a tree or a building show through it as a silhouette, as Age of Empires II draws  · N17
+- **E985** a person counts as hidden by what is drawn in front of him only if that thing has ink at the middle 
+- **E984** your hidden people, under the canopy or behind a tree or building drawn after them, show as their ri
+- **E897** your own people under the canopy drawn as a ring over the trees, so you see who is inside
+- **E1029** a find you can gather that stands behind trees shows its ring through them, dashed like your hidden 
+- **E2871** The sea beyond the tiles is unexplored (v150). The veil over unseen ground is a picture the size of 
+- **E810** familiarity (D355): a cell is known to a side from the last time one of its eyes stood in it; nothin · D355 (N278, N279, N280)
+- **E811** a side's familiarity with a tile: one on its own ground (a finished building of its own within D355  · D355 (N278, N279, N280)
+- **E2743** The four research that were paid for and did nothing do what they did in the source they came from (
+- **E624** is a thing in a side's sight: its own, the land's and the wild's always; another side's only when th · QAL (N41, N215, N216, N217, N218, N220, N247, N248) · QAM (N42, N219)
+- **E150** QAT the shadow: length = height × cot(the sun's height), capped at D120 heights, thrown away from th · QAT (N53) · D120 (N112)
+- **E2942** (N671) the moon's shadow falls from where the moon stands: the day's turn less the phase, as its hei · N671
+- **E151** left at sunrise, up at noon, right at sunset
+- **E152** under the buildings and units: a building's footprint thrown by its height, a unit's foot by its own
+- **E2642** a shadow only for what is drawn: a building the hide rule keeps off the map (unseen and not remember
+- **E153** the box's shadow: its top thrown, joined to its foot along every edge, one fill so the overlaps stay
+- **E623** the shadows of the trees, bushes and rocks in sight, not the deep woods, cast like everything else ( · QAT (N53)
+- **E2896** A cast shadow as wide as its thing (v159; Albert, Dec 9 21:58: "Note the thin shadows.. I don't thin
+- **E454** the fallen, the hit glow and the marker (Mid's fallen, drawHitGlow, drawRadar; D258, D262, D261) · D258 (N192) · D262 (N192) · D261 (N192)
+- **E455** a figure that dies in sight topples back, away from the way it faced, and fades
+- **E456** something of yours hit: the screen's edge glows, red for a rival, the flame's for the wild, fading
+- **E457** foes near your Town Center out of view: a marker on the screen's edge points at them, their count in
+- **E598** the view's eyes, lights and stage: the light and each eye's range (real math, Albert Nov 6), the cam
+- **E599** the light on the ground (D117): the sun's by its height, the moon's by its phase and height, the sta · D117 (N41, N215, N216, N217, N218, N220, N247, N248)
+- **E717** the eye sees the ground's light, not the sky's: the lux × the albedo of what covers the ground, snow · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · N248
+- **E808** a side's exposure to cold and wet (D354): the air's cold and the ground's wetness, each cut by its r · D354 (N275, N276, N277)
+- **E2851** The felt air (v143, D473, N618): the wind chill temperature of the US and Canadian weather services, · D473 (N618, N619) · N618
+- **E2853** The thickest ice there can be on a lake now, for the Weather sheet: the growth law's thickness with 
+- **E3390** the eye's share of its day range in this light: the log of the light from the eye's floor to the day · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · D650 (N773, N774, N218, N215)
+- **E600** a thing's range (QAL): the least of the horizon from its eye, the eye's range in this light (a lante · QAL (N41, N215, N216, N217, N218, N220, N247, N248) · QK (N10, N210, N245)
+- **E603** another side's building shows only while your people see it
+- **E2745** The people of a side whose last Town Center has fallen are shown on the map through the fog (Albert,
+- **E604** the player's Reduce motion, read from the phone; the draw budget's level; still: is motion off, by t
+- **E822** the rate the frames run at, one home: at rest the idle rate, shedding frames the lower rate, otherwi
+- **E770** the pace meter: frames a second and the ms a frame spends on logic and on drawing, averaged over tau
+- **E1035** the pace meter's laps: with ?fps on, the time between one drawing layer's end and the next is averag
+- **E605** a phone that falls behind sheds a level of drawing (tree shadows, then the moving extras, then half  · N23
+- **E986** the picture's resolution steps down with the draw level, three quarters then half, and back up as fr
+- **E606** a cache held to a budget of pixels, its size kept as a running total: the least lately used go first · N23
+- **E607** the camera glides on a critically damped spring (QAW): to a point, Home or the small map's tap; a fi · QAW (N57)
+- **E608** Follow keeps the picked units in the middle until they are gone or a finger moves the map (Mid's fol
+- **E609** fire's colour from its temperature (QF, a black body), its life in the rain (an open flame dims, a c · QF (N4, N5, N54) · QAU (N54)
+- **E2830** Rain or falling snow counts once past D459's wet, here as everywhere else (Dec 7 audit). The strengt · D459 (N557) · D234 (N188)
+- **E949** a flame's flicker by the real puffing rate (QCV, about 5 Hz for a torch), on the wall clock so game  · QCV (N309, N307) · N17
+- **E1016** a light's glow painted once a kind and stamped at its size and the night's strength; before, a fresh
+- **E610** a flame's light on the ground: a disc fading to a quarter at half its reach, added to the dark, only
+- **E714** the glow's gradient is the inverse-square law itself (QCU), sampled at falloff stops, instead of two · QCU (N246)
+- **E964** an open flame's white-hot core: a bloom at its heart the flame's own height across, laid on with lig
+- **E950** campfires after dark (Albert, Nov 10, N17 #12): where two or more people stand or work together at n · N17
+- **E611** what burns after dark: a blazing or badly hurt building, a hearth in a home, a lantern at a lit door
+- **E930** every finished building has a torch by its door from the start, houses their hearth as well; a build
+- **E962** a campfire after dark by a drop-off where two or more of a side gather and bring their loads there,  · N17
+- **E963** the lights add a torch on each army's standard, its glow at the standard's foot and its flame at the
+- **E965** one scratch canvas for the fire's highlights
+- **E1015** the fire-light rim of a figure or building, made once for its picture, the light's kind and one of d
+- **E3539** The drawing's margin past the screen's edge is the book's (D705), and the rim light at night asks fo · D705 (N334, N792) · P27 (N150, N176)
+- **E966** firelight on the side that faces it (Albert, Nov 10, N17 #8, the mock): each person and finished bui · N17
+- **E938** Lanterns (research) make the door torches brighter: light falls off as the square of distance (E = I
+- **E612** theatrics: one pop curve (a finished building and a newborn swell and settle), ripples where you tap
+- **E934** an order's target answers: a unit glows, a thing ripples in the done colour (Albert, Nov 10, #31)
+- **E613** words on the map keep one size whatever the zoom, as the screen's own words; a label is a pill (Mid'
+- **E614** the dressing: a site staked out and rising with the work, a finished building's pop and fresh glow, 
+- **E2404** a bar (health, morale, work) dims its back by setting the see-through and putting it back by hand, n
+- **E1074** a building going up, as in real life (Albert, Nov 13 22:51, N355: "Foundation, frame, finishing"): f · N355
+- **E615** a building site: the stakes round its footprint, the walls rising with the work between two posts, t
+- **E1076** the finished part of a rising building is cut along the plot's two near edges lifted to the height b
+- **E3596** Prep's boards as real planks (Albert, Dec 22: "the animation for prep the shelters - are terrible lo · N833 · N836 · N837 · D730 (N833, N836, N837) · D375 (N326)
+- **E3287** P12, item 5 (N745: "with a glow so you can see it"; D601, C63): a farm of his with the Mill's bonus  · P12 (N150) · N745 · D601 (N745) · C63 (N745)
+- **E3629** A shop stopped at its reserve glows soft red (Albert, Dec 23 09:19, N854: "Stop the mint and turn it · N854
+- **E1295** your own workplaces show whether anyone works them (N439): a worked farm, pasture, tree farm, quarry · N439
+- **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
+- **E616** a building's flags, drawn live over its picture where its art put them, waving more in a strong wind
+- **E617** a side's stores as piles by the camp that takes them in: a pyramid by log₁₀ of the store, drawn once
+- **E3000** a building's piles from his pictures: where every pile of the building has a picture (D490 pile and  · D490 (N678, N679, N680, N682, N683)
+- **E618** a chimney's plume: rising ∝ x^(2/3) (QAV, Briggs) and widening ∝ x^0.9, leaning downwind (Mid's smok · QAV (N55, N56)
+- **E619** a figure in motion: the woodcutter's lean into its tree (the view's own memory), the step's rise and
+- **E3052** A look drawn in frames carries its own motion (v196, P09): its frames bob, lunge and carry, so the d
+- **E2999** the elite pennant from his picture: beside a unit drawn from a picture, of a look the Sprites book m · P34 (N150, N176)
+- **E929** a villager walking home with a load carries it on the back, a bundle in its store's colour (Albert, 
+- **E3657** A hurt man keeps his colours (Albert, Dec 24, N871: "I want the colors to stay the same. It's visual · N871 · P18 (N150) · N804 · N868
+- **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
+- **E2809** What a soldier is doing, shown at his feet (Albert, Dec 2, N600: 'all these things need to be explai · N600 · N588
+- **E620** the small map: the ground, the fog, buildings you know (a seat is a star), units you see, an army co
+- **E2060** the mini map: drawn into the box a card sets (FK.miniBox), a square of the box's shorter side centre
+- **E747** the mirage's dots on the small map, in the colour of what is coming
+- **E900** the ground's soil and paper (N11): wet and snow on the ground for play, and the light, season, snow, · N11
+- **E804** a tile's wetness by its wetness index and its snow by its drift: one home each for the step, the foo
+- **E805** a step's wear on the grass: the pressure of everything that walks there (body, mount, kit and the lo
+- **E800** made once a map: which tiles are grass, bare or other land; a micro-relief, and on it each tile's fl
+- **E2864** Snow lies deeper the higher the ground (v147, D353 lift): the drift a tile holds is multiplied by e^ · D353 (N299, N264, N265, N266, N267, N268, N269, N270, N287)
+- **E901** over the baked ground: the hills' sun and shade and the meadow's soft patches as one small soft pict
+- **E906** the flowers come up in new places each year; the pebbles stay where they lie
+- **E907** snow is one more paper sheet, in six steps: it lies where play's drift would cover the ground, hollo
+- **E2865** No seams in the snow (v147). The sheet of snow is one path filled twice, once dark and shifted as it
+- **E908** glints on the water: a few short strokes that come and go
+- **E803** the flowers and pebbles close up: each cluster's offspring from its own seed, as many open as its se
+- **E154** The woods cache: the deep trees (eight tree neighbours) are painted once per chunk of the board and 
+- **E155** chunks of CS × CS tiles
+- **E972** a tree deep in a forest is one with a tree in each of the eight directions a forest step away (the f
+- **E987** every untouched tree is baked into the woods' cached picture (Albert, Nov 10 21:08-21:10, option B);
+- **E156** a tree cut: its chunk is stale, and its neighbours stand at an edge now
+- **E157** each chunk's box in the view frame, with room above for the trees' height
+- **E158** the woods' picture: every untouched tree in a chunk on or near the screen, back to front, drawn once
+- **E159** the woods' sheet slides with the camera and is painted again only past its margin, on a zoom, when a
+- **E988** the trees standing in front of a person, a thing or a building this frame (lower on the screen, thei · N23
+- **E2965** (v183; Albert, Dec 13, N676: "The enemy fronts get that cool red boarder but I'm not sure my people  · N676 · P38 (N190, N392, N588, N600, N676)
+- **E2541** a picked unit's ring and the white band outside it: blurred once into a small picture for each ring 
+- **E2542** who can hide a tree: only what stands near the screen (the same margin drawThings keeps) is looked a
+- **E2878** Trees stand still (v153; Albert, Dec 8 20:52: "they flicker in place, disappear sometimes and come b
+- **E3065** A built Bridge piece is his picture (drawn by drawBld, from lookOf), so the deck drawn here is left 
+- **E2922** v169 (Albert, Dec 10 2026, N651: fish in all water, no spots, never running out; "Fish can be drawn  · N651
+- **E766** the ring at a unit's feet, full and bright: blue working, yellow idle (yours; picked, E855); a foe's · C24 (N145, N588) · D320 (N208, N287, N588, N600) · N588
+- **E855** a picked unit: its own blue ring, thicker, with a white band outside it (Albert, Nov 28, N588; the g · N588
+- **E160** a wounded one sways about its feet (QBS) · QBS (N77, N78, N80)
+- **E305** a find drawn smaller as it is used: PN1's left share and the rest by what is left (Mid's nodeScale) · PN1 (N152, N164, N170, N195, N205, N683)
+- **E162** Touch: one finger pans, two pinch; a wheel zooms about the pointer; a held finger picks more, drags 
+- **E818** the bottom bars' height, told by the menu when it changes (the top bar's is read as topOf)
+- **E163** the camera rule: the board never leaves the screen's middle; past its edge the camera may show what  · D315 (N208, N57)
+- **E2974** (v187; Albert, Dec 15, N677: "make it scrollable") the camera may be brought show past the board's e · N677 · D489 (N677) · D315 (N208, N57)
+- **E425** the finger's gesture: where it went down and is, when, and what a module made of it (a line, the cro · D246 (N190, N582, N600)
+- **E865** a hold is only the box drag to pick many (Albert, Nov 9 item 8.5): nothing else listens for it
+- **E2873** A finger the screen still counts after it has lifted (v152; Albert, Dec 8 20:52: "the screen registe
+- **E2986** hitBox: the box a tap is tried against. A tap finds a building by reading the pixel under the finger
+- **E164** what is under the finger: the tile at the land's height and the nearest unit it may see (yours, or o · D246 (N190, N582, N600)
+- **E725** the finger's target is lift px a zoom ABOVE the figure's foot, its body; the sign was turned, so the
+- **E1040** what is under the finger while something is picked (E1038): another of your own units counts only if · D246 (N190, N582, N600)
+- **E864** a tap anywhere on a building's drawn shape is the building: the front-most whose picture is solid un
+- **E935** with someone picked, a tap near a resource takes it, so the target is bigger than its tile (Albert, 
+- **E426** the hold's ring once the finger plainly holds, and the box being drawn (Mid's drawTouch)
+- **E165** The seed of the day (QBF): the date as YYYYMMDD, the same map for everyone that day; a seed in the a · QBF (N65)
+- **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
+- **E2620** a new game: the clock, the flood and the weather are reset before the map and units are made, so the
+- **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
+- **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
+- **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
+- **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
+- **E2874** Save, on the Pause sheet (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a sa
+- **E3601** P18, sickness shown on the man (his N806: wounded or sick people shown so you can tell; Dec 23, his  · P18 (N150) · N806 · N849 · C79 (N806, N849)
+- **E166** the door: what the modules may touch
+- **E167** the test hook
+
+## menu.js
+
+- **E168** First Keep v100 · menu.js (floor 8): everything on the glass. Lives alone; it reads the world throug
+- **E169** Its shape lives in the Screen book (books/screen.js): the mold, the Build tabs, the card's rows and 
+- **E170** its numbers live in books/measure.js (D); nothing is typed here
+- **E172** the Screen book: the Build tabs are its; a building shows priced once econ prices it, else Later
+- **E173** the seat, and who it trains first: asked of the books, never named
+- **E174** the classes War's Train box offers (D133), each as the first kind of it open at this age (Mid's kind · D133 (N114, N176, N194, N195, N198, N385)
+- **E175** a page that keeps its own height (SC20)
+- **E176** the new game's choices: the first is the label's row in Albert's template; built ones set the game, 
+- **E177** which choices are floors yet
+- **E178** the base's columns, Albert's template: the five stores in the top bar's order, read from SN5's top ( · SN5 (N137, N241, N426, N427) · N560
+- **E179** the base's icons: one 24-unit box each, line icons in the cell's colour, finds in their own
+- **E2062** the icons, each made once at load from the Screen book's icons (SN19) · SN19 (N133, N386, N465)
+- **E181** the colours: the menus read every colour from the Colours book (C38 the menus' own, the rings, Gold  · C38 (N336)
+- **E839** a font from the type rule: its weight and size, in the face named
+- **E2726** The caps show: the people cell always reads people over room (it showed villagers and soldiers until
+- **E2723** The pause card: Speed and Sounds stand side by side, halving its height (it took about 30% of the sc
+- **E866** the menus' sizes, once: every px in the style read from the Screen book's css entry (SN35); a row wo · SN35 (N283, N287, N386) · N423
+- **E1271** a cell of the single strip is thinner than a finger, so each cell that can be tapped takes taps a fu
+- **E1303** the dark patch's look (SN57): the red ring's box, filled with the cards' dark (b1) at SCR.patch.most · SN57 (N443)
+- **E2794** The research tile's third line (Albert, Dec 1: 'For the tech I'd change it to a shortened effect. +1 · N599 · SN63 (N599) · J40 (N160, N385)
+- **E1310** the small card (Mail; SN33) keeps Albert's width, and its rows wrap their words onto more lines inst · SN33 (N286, N564)
+- **E1307** the press's look (SN58): every button grows and brightens while pressed and springs back when let go · SN58 (N445)
+- **E1443** the War card's look (N465): the mission row six tiles and a half-wide bell; the eye a clear round ic · N465
+- **E2746** The tab row (Albert, Nov 25 evening: 'Home Jobs Build War. No pipes. Each with its own shaded button
+- **E2857** The exchange sheet (v144, J64; Albert, Dec 7 2026: stock market like, rowdy, dynamic, playful). Open · J64 (N622)
+- **E2854** The Weather sheet (v143, J63; Albert, Dec 8 2026 00:27 to 00:36). The ribbon's season and clock cell · J63 (N620, N684, N771)
+- **E2749** The bar's frame (Albert, Nov 26, 08:00 to 12:20: drawn on his screenshots, built on 'Ok build'; N581 · N581 · SN62 (N581)
+- **E2833** A tile picked on a card is edged green, not red (Albert, Dec 7: 'I don't like the red rings when res
+- **E2750** Jobs and Build in the frame (N581). Jobs: the thin row is Idle, then a minus and plus pair sharing o · N581
+- **E2751** The War card in the frame (N581). Thin row: New, Foot, Archers, Cavalry, Siege, each with its count, · N581
+- **E718** the Start sheet as Base's: the Start button one slot tall, the people's blurb two lines (the unit an
+- **E1442** what floats over the map gets a dark patch: the rank and the card's words, the War hint; the clear i
+- **E1305** floaters: every floating word and clear icon now on screen, keyed by its button's code and its text 
+- **E2721** Dark patches that touch or overlap on one line are drawn as one: each word had its own see-through p
+- **E1306** patches: lays a patch under each floater and drops the patches of words that went; run after every c
+- **E1308** the press (N445): lift lets the pressed button go, but only the press it was set for, so a newer tap · N445
+- **E2927** v170, pick by kind inside a type (Albert, Dec 8, N656: "leave the trebs but move the seige towers"). · N656
+- **E1275** the screen is updated in place: put() compares the new markup with what each part was last built fro
+- **E3639** The Start sheet opens with the Rival rule on (Albert, Dec 23 21:03, N862: "Since we are testing can  · N862
+- **E182** the glass's own state, nothing of the world's
+- **E954** note: a tap or an order's answer, filed in Mail as a letter, with its place if it has one (N377); Wa · N377 · N417
+- **E837** a help line wider than its bar shows the chevron; the chevron opens it to two lines and closes it ag
+- **E3301** P19: the soldiers zeal may bless are the army without its priests, medics and spies; the cut battali · P19 (N150)
+- **E272** the words helpers: numbers shortened (1.2k, 12k), plurals, 'a, b or c', a percent slower, a place as · D191 (N132)
+- **E273** the first ending in the Words book (J5) that fits the name · J5 (N132)
+- **E274** how much slower a full cover of mud or snow makes a march, in percent, from its terrain factor f: 1  · QN (N13)
+- **E275** a place as the map's lettered squares, measured from the board's corner: D190 units a square, letter · D190 (N132) · A1 (N90, N625, N626)
+- **E276** a ledger line: its reasons largest first, each in its word and shortened, apart by a dot; under half
+- **E815** what a research does, in words from its effects; with no effects, why it is there. N62 (N385): each  · N62 · N385 · J58 (N385, N683)
+- **E2920** v168 (Albert, Dec 8 2026, N645: a sentence for each research). What a research does, in one sentence · N645
+- **E3002** one name for a thing wherever it is shown (v193; Albert, Dec 17, N683: "I want to make sure the name · N683
+- **E828** the ring's marker inside a box: its colour and its state (dim not chosen, lit chosen, run at work).  · N62 · N385
+- **E829** one colour a kind of work (Albert, Nov 9 12:03-12:19): the age-up white; soldiers red; scouts, envoy · N369
+- **E830** dim is the colour mixed into the tray brown by one share, never picked by hand
+- **E831** the box's outline as one path from 12 o'clock, clockwise, round its corners
+- **E832** each ring drawn once its box has a size, and again only when its size, colour or state changes; meas · N369
+- **E850** a ring is the box's outline: the box drops its own border so the ring sits on the edge, one line, ne
+- **E3080** The running ring is the bright line alone, with no dim track under it, so it starts full and empties · P29 (N150, N176)
+- **E833** how far the work is: a queue's first item by the time left on it; the help line by its time to read
+- **E1120** the fit law: a line of a dock cell, a tab or the name pill that is wider than its box is drawn narro · N385
+- **E3003** a name on two lines fits its cell (v193; N683). A cell is as tall as one tap (SN1 slot) and holds a  · N683 · SN1 (N133, N283)
+- **E3523** The fit law reaches the control row (Albert, Dec 20, 13:10, his screenshots of v197: 'Add to list th · SN44 (N385, N683) · N385
+- **E3081** One ring's dash by its share done: lit from the share done round to the start, so the empty part gro
+- **E834** every frame the running rings recede, pinned at 12, clockwise, gone when the work is done
+- **E2832** The cost on a tile fades with how much of it the store holds (Build 80's costCol, put back; Albert,  · SN64 (N606)
+- **E3082** The cost's colour in ticks (P29, the open list item 3; SN64): short of the price, red mixed with whi · P29 (N150, N176) · SN64 (N606)
+- **E926** a price is one line in one colour, by the store you are shortest of: red when short, white at exactl
+- **E2866** A price, resource by resource (v148; Albert, Dec 8 2026 07:54: each cost dynamic in its own right, a
+- **E183** 60f 60w, as Albert's Build menu: each part's amount (through fmt: 1k at a thousand, 1.5k) and its st · N560
+- **E404** the squads' words and the step each dial waits for (Engagement, Formations, Battalions)
+- **E819** the villager's square (Albert, Nov 8 21:35-21:46): a tap on your villager opens four boxes above its
+- **E2956** (N675: "Boats need the same control as units"; "Box around boats grab the boats. Same as units."; "i · N675
+- **E2915** The war boat (v166; Albert, Dec 8, N642: a 10 m oared war boat with archers, "like an archer shaped  · N642
+- **E2925** v169 (N651). A tap on open water with villagers picked sends them to fish from the nearest shore to  · N651
+- **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
+- **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
+- **E1038** the tap table (SN43, Albert Nov 12 08:12-08:15): with something picked, the next tap is its order. W · SN43 (N326)
+- **E1060** Jobs fine-tunes the next tap (Albert: "the village control is meant to fine tune"): with Hunt picked
+- **E1052** the call's refusals (Design 08): a soldier sent to a site or a find gets a toast and stays where he  · N435
+- **E2945** (N673, his ruling 3: "If you tap units and tap a boat it goes to the boat and the boat helps a bit w · N673
+- **E2753** New (Albert, Nov 26: 'a simple selector that picks only newly made army people from the town'): a so
+- **E1050** one place lets the pick go (letGo), and endPick uses it after every order: soldiers and villagers al · N435 · N369
+- **E3370** his ruling, Dec 19 20:55 ("If I box a group and tap dismiss it gets them all. Same with buildings. I
+- **E3371** the buildings of his picked together by a box (S.bg: the first of them, the lead, is the card's subj
+- **E1290** one place ends the pick after an order (endPick): whatever was picked is let go and the primed targe · N435
+- **E2752** Retreat is a switch (Albert, Nov 26: 'retreat is an action that's selected and they walk home.. it's
+- **E989** the picked bar acts on the picked soldiers only and says what it did (Mid's phold, precall; Albert, 
+- **E2943** (Albert, Dec 12 20:13 and 20:16, N672) Hold is one button, the same on the bar and on the War card:  · N672
+- **E2950** (Albert, Dec 13 00:03, N674: "The hold has to be sticky") Hold only sets: a tap puts the soldiers it · N674
+- **E3641** Hold on men who are moving means hold when you get there (Albert, Dec 23 21:29, N864: "The weird thi · N864 · N672
+- **E3644** The log's army section (Albert, Dec 23 21:29, N864: "In the next build make a way to track how I con · N864
+- **E2951** (N674) Release, the one thing that takes hold off: it stands where Stop does in the War card's pad w · N674
+- **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
+- **E2848** Where a bridge may be laid, and laying a whole one (v142). A piece must be free, on water too deep t
+- **E332** who trains a kind: the building with the shortest line; walls are laid as lines; walls and gates sho
+- **E2902** The Map pad on the Start sheet (v163; N637; v164, Albert, Dec 10 15:29: "I'd put them top right wher · N637
+- **E925** the Daily challenge: when it is on, the civ, difficulty, length (Albert, Nov 10 11:51) and the dange
+- **E373** why a kind waits: the age it opens in (Mid's trainWhy)
+- **E184** read: the one window onto the world the glass draws from
+- **E2780** Share the log (N592): the phone's share sheet, with the log as one text file; where the browser cann · N592
+- **E1112** Back, the circle beside Close: on a card with a people chosen it steps back to the peoples; with uni · N385
+- **E1445** the War tab: opening the War card keeps the soldiers already picked and drops any primed target; clo
+- **E1436** the War card's orders that act at once on the picked group: Defend (says how many defend and where, 
+- **E2928** v171, the Defend ring (Albert, N656: Nov 21 "tap Defend, then the unit or building; the defended one · N656 · N325
+- **E1022** the Market sells and buys by the lot at the going price (D270, D271), the Workshop is set to cloth o · D270 (N195, N350, N385) · D271 (N34, N195)
+- **E3629** A shop stopped at its reserve glows soft red (Albert, Dec 23 09:19, N854: "Stop the mint and turn it · N854
+- **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
+- **E1045** a caravan's escort (Albert, Oct 27): its card has Escort +4 (the nearest idle soldiers of yours, up 
+- **E1023** a caravan takes a trade route two ways: Trade route on its card sends it to the nearest trade stop n
+- **E1024** the Relations and Misfits rows work: each shows your stance (Foe red, Neutral white, Friend green);  · N24
+- **E2931** v174, vassals and tribute return (N663). The first game's vassal code was whole in the economy and n · N663
+- **E3518** P17: a tile of his lord's card is run by its own entry. · P17 (N150)
+- **E845** the book: Welcome back mid-match (Resume, New game), paused
+- **E187** a channel's volume, a step a tap (HX10) · HX10 (N149)
+- **E3170** During his alarm the Jobs card's first box is All clear in place of Idle (Albert, Nov 28: Work durin
+- **E1256** War: Shelter, Work and Out (Design 17, 5, 6)
+- **E3169** Shelter and All clear are one switch on the Town Center card, lit while his alarm or Prep is on, wit · N725
+- **E2730** Board up (Albert's Prep, Nov 11; kept Nov 20 with shelter and garrison as one villager-defence featu
+- **E189** a cell for what is drawn but not yet built: Albert's reminder
+- **E705** a hazard switched on adds its points to the level (the measure book's hazards.pts); the Start sheet'
+- **E190** the new game: the bell (D134), fog, the day's map or a fresh one · D134 (N114)
+- **E1025** no food for a villager: the People icon wears the cannot-afford fade, red at nothing to white as the
+- **E1524** the people button trains through the Train verb, so it gets the same lines and the same note
+- **E191** tap a yield: new villagers go there (the ring)
+- **E3083** One colour for every line (P29, the open list item 2; Albert, Dec 17 of v193: queue and research col · P29 (N150, N176)
+- **E739** research, as Base's techBtn: its name and cost; a step that cannot start says why on the button in p · N17 · N369
+- **E192** tap picks, slide places the ghost, tap again builds. N61 (N384): a place holds the name, the count,  · N384 · N560
+- **E3653** A line that cannot be built says why (found Dec 24 in his log of v221, 26:26 to 26:37: he picked Sea
+- **E1248** Build placed: the crumb reads Building, then the Build page stays open for the next building (N418); · N418 · N409
+- **E2666** Hold is die in place (N565, Albert 09:35): a held soldier is never pulled off his spot by a nearby f · N565 · A6 (N228)
+- **E702** pause stops the clock and opens the Pause menu right under the top bar, by the pause button (N419);  · N419
+- **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
+- **E2839** Priests convert by themselves (v139; Albert, Dec 7, asked for priests to be worked out from the olde · N611 · D265 (N194, N611)
+- **E2837** Rally points (Albert, Dec 7: 'We def need rally points'; as in Age of Empires II, StarCraft, Warcraf
+- **E2845** The gamble (Albert, Dec 7 23:24: yes, an army may gamble on thin ice, 'the ice based off personality · D470 (N612, N613, N614)
+- **E2843** Room at the shore (v140, D470). fits: a unit about to step from land onto ice counts what it would a · D470 (N612, N613, N614)
+- **E792** the ice card's answers: a way to cross for the units asked about, remembered for this winter or this
+- **E838** the chevron's tap: open or close the help lines
+- **E1103** look: the camera jumps to the next spot of its kind, alert or army; the same button again goes to th · N378
+- **E2874** Save, on the Pause sheet (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a sa
+- **E3220** The Save button reads its words from the pause card's words (MW.pause); it named a word list that ex
+- **E2681** New game and Delete confirm only on a second tap that is not a double tap, as Demolish does; Delete 
+- **E703** New game asks twice, so a stray tap cannot end a match; then the Start sheet
+- **E3221** Garrison asks for a picked villager: with a Pioneer, wagon or Envoy picked it threw on the distance 
+- **E1058** the villager Controller (Design 08 section 8, N333): a called villager (or a group of them) takes th · N333 · N371 · N62 · N385
+- **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842)
+- **E3027** ship controls on the screen (v194, P05; his Dec 17 words: no trail lines for ships, no hold, "are th · P56 (N600, N604, N781, N782)
+- **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
+- **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
+- **E3579** the channel's plan, from the Water house's card: tap a riverbank for the noria, tap the Town Center 
+- **E1055** the unit card of the call (Design 08, P2b): a called unit's card opens with its status and how many  · N371 · N62 · N385
+- **E3180** Dismiss lets go everyone it is for at once (v198, P25; Albert, Dec 17, N730: "I can't mass dismiss", · P25 (N150, N176) · N730
+- **E2742** What beats what is back on the Train tile (RULINGS, Nov 23: lost Nov 21 when the name, a red > and t
+- **E2903** A unit's numbers on its train tile (v164; Albert, Dec 10 2026 15:29: "remove the pics move all up an · SN45 (N386, N627, N638) · N386
+- **E3261** The train tile says a unit is held for its research before anything else that can change, as the bui
+- **E2911** The boat on the screens (v165). A Train tile at a Dock with no berth says so. A tile's row of number
+- **E1523** Train (N480): refused as That line is full only when every line of that building's kind is full, the · N480
+- **E1113** a card's tab: choosing one shows its cells from the first page and lets go of a chosen people (N385) · N385
+- **E1125** the button on a unit at work: it takes the last one of that kind out of the line and says so (E1112'
+- **E3617** The trade routes' board (P11, item 80; his N677: "I'm still not using the trade routes because I don · P11 (N150) · N677
+- **E2877** Debase asks twice (v152; Albert, Dec 8 20:19: "Add the are you sure to debase"). Debasing the coin i
+- **E1123** Help's verb (N387): with no word it opens Help on its first tab, from the pause drop, the game left  · N387
+- **E1114** the More cell, in the sixth place only when a tab holds more than six: it says how many more than si · N385
+- **E1115** a people's cell on Relations or Misfits: a tap chooses it, and the row then shows that people and it · N385
+- **E3562** A wall tower's stocks (P31 item 165; D717): stone and firewood carried in from the store one for one · P31 (N150, N176) · D717 (N799, N815, N812)
+- **E1127** Repair (N390): no villager need be picked: the picked one if there is one, else autoBuilder's own ch · N390 · SN47 (N390)
+- **E3084** A Town Center may be taken down while the side has another finished one (P29, the open list item 9;  · P29 (N150, N176)
+- **E1128** Demolish (N390: "tap the icon once, red fill, tap again"): the first tap arms it (S.dm), the second  · N390 · SN47 (N390)
+- **E3372** Demolish for a box-picked group of his buildings, behind the guard Demolish and Dismiss use: the fir
+- **E357** hunt a beast from its card; replant a cut-out plot, or every one a drop-off takes, from theirs
+- **E3312** P19, item 84: a tap on Sound or Flood sets the work and tells him what they will do; a work that has · P19 (N150)
+- **E3309** P19: the skill tile: its name, its numbers and what it is doing now, three lines as a Train tile has · P19 (N150)
+- **E1227** the Normal / Daily toggle on the new-game sheet
+- **E1228** a scenario is optional: a tap lights one, a second tap clears it (a normal game)
+- **E3042** the Playbook sheet and the Rival rule (v195, P07): the Score sheet's tile opens the Playbook: what t
+- **E1229** the Rules pads: War Fog, Allies (today's Diplomacy) and Random (hazards rolled at random) each tap o
+- **E1214** a Jobs tile: People or a resource. People trains a villager at the hall (its tile shows the head cou · N12
+- **E1216** the Jobs / Build toggle; with a card open it closes the card and opens the page; Jobs lets the picke · N396 · N414
+- **E1244** one job's − or + from the floating row (People: + trains a villager)
+- **E1245** a picked villager's job tile: tap to pick, tap again to drop
+- **E2725** A job tile on the villager card reads its name with how many of the town work it beneath (5 working)
+- **E1246** Go: the picked villagers go to the picked job, then the menu closes
+- **E1247** Exit, the one way back (Design 16, in the tab row's last column since Nov 26, E2749): a crumb tapped
+- **E1218** Home: closes whatever is open; with nothing open it takes the camera home
+- **E1262** the item card's −: the last villager working this find goes idle (N410) · N410
+- **E1220** Gather on a find: the nearest idle villager goes
+- **E1221** remember the ice answer this winter or this game
+- **E3600** P18, the standing order to send the wounded back (Claude's call in the record of Dec 21, his to over · P18 (N150)
+- **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
+- **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
+- **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
+- **E3249** The host is gathered once per question: asked again for every soldier, it cost about 3.5 ms a render
+- **E1284** the minus and plus at the end of the troop row: they act on the type last tapped while any of it is  · N433
+- **E2668** The War card's Mode controller (N565): three formations (Line, Specialty, Wide; all but Line need Fo · N565
+- **E2748** What Nov 25's War card left in the code after Nov 26 redrew the card (E2751): the formation and To D
+- **E2790** To the death (Albert, Dec 2 05:42, N599): the switch sets courage and nothing else, so it no longer  · N599
+- **E2768** Form on the War card (Albert, Nov 28): one full tile in the gap beside Hold; each tap steps the pick
+- **E2770** Advance and Fall back on the pad: a step of the holding group along its last Move's forward, or back · N591
+- **E2964** (N676: "There is no hold function in the game except the drag box. Why add one?") Hold is for the so · N676
+- **E2671** The War card's switches (Albert, Nov 22 15:07-17:04, redrawn Nov 25 and Nov 26): Hold on or off for 
+- **E2791** Hold ends the pick like every other order (Albert, Dec 2 05:42, N599; before, by E2671, it kept it): · N599
+- **E2797** The War switches with nobody picked (Albert, Dec 2, N600): Hold and Form, like To the death since v1 · N600 · D246 (N190, N582, N600)
+- **E2804** The Them card (Albert, Dec 2, N600: 'your card can be replaced by an enemy card ... a toggle one sid · N600
+- **E3602** The War card's Lure / Ambush tile and its row (Albert, Dec 22, N840: "You should make a button like  · N840
+- **E2700** The Steward tab (N569): the first tile turns it Off, to Idle & new, to All workers, and counts the v · N569
+- **E2688** A mission tapped with no troops picked does nothing and says Pick troops first (Albert, Nov 22 18:55 · N585
+- **E1444** Attack and Move arm (Albert, Nov 27, N585; the Nov 26 'never arm' is withdrawn: 15 of his 16 taps on · N585
+- **E3373** the group's Demolish keeps its arm between taps as the single Demolish does.
+- **E193** the cells: one mold; a verb's cell is dim when its whyNot says so, and a dim cell only says why
+- **E1129** a cell made while the card's model is being built (K): its verb is noted, the chosen one (S.cs is it · N397
+- **E3522** A tile whose own ring tells of its work (train, research, the next age) wears no picked edge (Albert
+- **E194** a cell's object arguments live here by key, since the DOM holds strings (the hold verbs are gone: on
+- **E195** the mold: a ribbon is an optional label and a strip of n equal cells; seg puts them in one frame wit
+- **E196** the mold: every screen is rows on one six-column grid (the Formation). A row holds cells and parts; 
+- **E836** MR title: every menu's title row ends in back, book and close, always in the same place (Albert, Nov
+- **E848** a small card's title: the title on its own row, back, book and close beneath it
+- **E996** the Stores card (Have, In, Out, On it over the last minute) and the Score card (each side's parts), 
+- **E3524** The Stores sheet's Net column (Albert, Dec 20, 13:19, his screenshot of the Stores sheet on v197: 'A
+- **E1274** the two tables a sheet can hold, Stores and Score: the columns are worked out here, the words come f
+- **E3017** the Weather sheet's eighth cost, Heavy seas (v194): which of his kinds of boat would fill on open wa
+- **E3012** the Weather sheet's row for the sea and its seventh cost (v194): the wind at sea with its arrow and 
+- **E3023** the Weather sheet's sea row names the stream when there is one, with an arrow up or down the screen;
+- **E3582** the outside audit, Dec 21, findings F7 to F10: a trade of the player's counts toward the trade tip b
+- **E2862** Who last dealt (v146): each trade told to the screen is kept by ware with its side and the time. Whi
+- **E1273** the sheets as shells: each sheet is a list of parts in the Screen book (SN56), and SHEET holds one m · SN56 (N428)
+- **E1121** what to build, told on the cell (N386): top, the trained kind of your side that scores highest over  · N386 · SN45 (N386, N627, N638)
+- **E1116** the card's helpers: up, your building and finished; info, a cell that only tells; docked, the thing  · N385
+- **E3517** P17: his lord tapped on the Relations tab shows the lord's card: the name tile reads that it is his  · P17 (N150)
+- **E840** Relations and Misfits in the dock (N385: tap, then choices): the peoples as cells, each with its sta · N385
+- **E3519** P17: the lord's card's tiles: Dues (the share of what he gathers, and of his gold above the loyalty  · P17 (N150)
+- **E3520** P17: Rise asks twice, as Cut ties does, and is the rising; its small line is what it takes: hold out · P17 (N150)
+- **E3623** A find's card gives its patch (his N850: "How is it possible that the berries at the top have less f · N850 · D739 (N849, N852)
+- **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
+- **E1130** the building card's parts (Design 13, N390): KB its numbers and lists (SN47), KW its words (J60), KP · N390 · SN47 (N390) · J60 (N390)
+- **E201** war mode: Albert's War rows. Left the people's orders, the middle box (map, squads and their dials, 
+- **E731** the Controller's parts (Albert Nov 11, N325): its words J50, its sizes SN41, its thin icons SN42, it · N325 · J50 (N325, N465, N656) · SN41 (N325) · SN42 (N325) · C37 (N325) · N25
+- **E3525** His men running are marked as his men struck are (Dec 20, P24's open part: a rout was told by its ho · P24 (N150, N176) · N662
+- **E3534** A rival's standing Wonder is one of the alert places: the map's edge points to it while it is off th · N662 · N793
+- **E1104** the two look buttons beside Home on the top row: the alert red while something is under attack, the  · N378 · N397
+- **E1003** soldiers picked on the map (a tap, a box) open the War card, which shows them (E1288)
+- **E1200** the mold (Design 14): every screen in play is one fixed line (Home, the path and name, a card's butt
+- **E2696** The Pioneer (it fells the woods it walks through) is no fighter: like healers, priests and spies it 
+- **E1201** who the mold is for: the army is the picked soldiers less support (priest, medic, spy); the crew is 
+- **E3183** who a Dismiss is for (E3180): with no unit given, the War card's, the soldiers picked; given one of 
+- **E1285** the troop boxes all put out; where a soldier stands on the glass; the middle of the map in view, bet · N433
+- **E1286** the soldiers the troop boxes draw on (the army less healers, priests and spies), and whether one is 
+- **E1202** a building's Build group is where it sits in the tabs; a tile may wear a short name from the screen 
+- **E1203** a pill is a word button drawn small with a 44 tap area; a toggle is the pill track whose lit thumb i
+- **E2682** The more tile counts what this page does not show (review menu1.md 11): it showed the same count on 
+- **E1438** a row of tiles, paged when it has more than six; a narrow tail tile (the War card's bell) comes afte
+- **E2895** The stats strip is out (v158; Albert, Dec 9 21:57: "I don't like how the row shifts up for the attac
+- **E2764** Train and Learn at once on a building card (Albert, Nov 28: "Both at once"): its units, a hairline, 
+- **E1206** a card's sides are its ticks' rows in the screen book's order; a side that plants or builds from the
+- **E2929** v172, the ice worked: sounding and flooding (N661; N657 to N660; D486). Villagers picked and frozen  · N661 · N657 · N660 · D486 (N657, N658, N659, N660, N661)
+- **E2924** v169 (N651, N649). The more that fish one water, the less each lands: Schaefer's surplus-production  · N651 · N649
+- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
+- **E1207** the reading on the line: health when hurt, a site's percent, what is left of a find, sheep, and for 
+- **E1208** ice by Gold's formula: a load of P kg on h cm of ice is safe under A_safe·h², maybe under A_fail·h², · D350 (N17, N173, N262, N263, N633, N634)
+- **E2844** The card's verdict a mode (v140; Albert, Dec 7: 'every thing we have that impacts play should be abl
+- **E1238** a floating action word (Design 16): dim when it cannot run
+- **E2689** Red box = set (Albert, Nov 22 18:55): a mission armed or just sent wears the red box, as the Mode ti
+- **E1239** the line's parts: a tab box (tab), a row of six boxes in the frame's columns (six), two buttons shar
+- **E1240** the crumb row (Design 16): crumbs, the first large, each tappable back to it; a quiet note in the mi
+- **E3302** P19, item 86: the card of a Priest, Medic or Spy, its helpers: the Words book's skills (J115), a wor · P19 (N150) · J115 (N675) · D267 (N194, N606, N610)
+- **E3303** P19: the nearest finished Temple of his, the soldiers within zeal's distance of this priest, and the · P19 (N150) · D490 (N678, N679, N680, N682, N683)
+- **E3304** P19: each skill on the card: its numbers (V), what it is doing now (now), whether he is at it now (o · P19 (N150)
+- **E3305** P19, zeal on the Priest's card: the same zeal as the Temple's tile, at his nearest finished Temple,  · P19 (N150)
+- **E3306** P19: Heal, the medic's rate and reach and how many of his hurt are in it; Hidden, the distances a fo · P19 (N150)
+- **E3307** P19: one tile for each way a spy may damage a building, from the sabotage book (burn, steal, stall): · P19 (N150)
+- **E3171** A villager's Garrison is lit green while a foe stands within her running reach (D254 flee times wide · D254 (N192)
+- **E3308** P19: the tile row's facts and lists for the card: whether a skill is at work, and the skills of the  · P19 (N150) · SN110 (N675)
+- **E3311** P19, item 84: the ice work's card: picked, it is named Ice work, its control row reads what has been · P19 (N150) · SN111 (N677)
+- **E1264** the facts a row of the book may ask for, each about the mold's subject (the thing or the unit the mo
+- **E1265** where a row's arg comes from: the thing's key, the unit's key, whichever of the two the subject is, 
+- **E1266** the control row's actions for a state of the mold, read from the Screen book's acts list: the rows w
+- **E2976** (v187; Albert, Dec 15, N677: "21. Yes" to Random as its own tile on the Map pad; his Dec 8 "a Random · N677
+- **E1267** the lists the game gives a row of tiles: the six jobs, the jobs a villager can be sent to, the build
+- **E1270** the one part of a card kept as code: the people a seat can talk to (the three rivals and the four gr
+- **E1268** a state's tile row, read from the Screen book's tiles list: a row shows when its facts hold, makes o
+- **E2947** (N673, his ruling 2: "Do it by weight"; "a color or flag for full and a color or flag for now full b · N673
+- **E3620** A picked caravan says what it is doing (P11, item 80, the trace of Dec 23: its three lines stood in  · P11 (N150)
+- **E3564** Engines set up on site (P31 items 160, 162, 163; D718): an engine whose stats give set-up hours (the · P31 (N150, N176) · D718 (N799, N808, N816, N817, N850, N852)
+- **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
+- **E3085** A building picked during the settle after a placement keeps its ghost (P29, the open list item 7; Al · P29 (N150, N176)
+- **E3248** The settle after a placement or a Go drops the pick and sets the card only if the pick, the card and
+- **E1241** a unit's state word for the crumb; finish: the crumb reads Going or Building, then after settle the  · N418
+- **E1209** the six cards the mold draws: Jobs, Build, a building, a crew, a find, ice and the Controller
+- **E1242** Jobs (Design 16, in the frame since Nov 26, E2750): Idle with its count, then a minus and plus over 
+- **E1243** Build (Design 16, in the frame since Nov 26, E2750): the five groups as boxes on the thin row, the o
+- **E1253** a site of one's own: a tap only picks it and opens its card; a second tap does nothing more; Delete  · N434
+- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E1254** the building card under the law: Train / Learn / Talk on the line; the crumb row with the queue, Sto
+- **E3375** the group's card: its name (the kind's when all are one kind, else Buildings) with how many, a hint,
+- **E1236** a picked villager: his name, state and actions in row 2; his job tiles at once, Build's tiles on Bui · N410 · N414
+- **E2724** The villager card: its title names it (Villager Control, as Albert asked, so it is not a second plai
+- **E1288** the War card's thin row reads the pick, however it was made (N582: 'if you select soldiers the card  · N582
+- **E1439** the War card: the thin row is New, the four types, then minus and plus; the tall row is drawn by war
+- **E3567** The campaign (P31 item 192; his Dec 21 words, N799: a siege's bodies and costs shown against its ris · P31 (N150, N176) · N799
+- **E1230** whether a Rules pad is lit
+- **E2769** The War card's pad follows Hold (Albert, Nov 28: "I like your fix"): To Death, Defend, Stop, Retreat
+- **E3643** To Death stands under Attack (Albert, Dec 23 21:07, N863: "why can't I go from hold to “to death” I  · N863 · N864 · N676 · N591
+- **E3185** v198, P25, item 90 (Albert, Dec 8, N730: "We need to dismiss a soliders"; Claude's call, his to over · P25 (N150, N176) · N730
+- **E2840** Priests and medics picked together with soldiers go with those soldiers (v139; N611: in Warcraft III · N611
+- **E2792** Broken soldiers and orders (Albert, Dec 2 05:42, N599): an attack order leaves a soldier who has bro · N599
+- **E2754** One way to command soldiers (Albert, Nov 26, the rule sheet, N582). With soldiers picked a tap on th · N582
+- **E3374** with two or more of his buildings picked by a box, the card is the group's, not the lead's.
+- **E1211** which card shows: ice, war, a crew, my building, any other subject, then Build or Jobs
+- **E1441** the mold's top line: the hint over it (not in War), the ice reading on the ice card, the tab row Hom
+- **E1213** under the line the control row and the tile row; empty rows keep their height so Home and War never 
+- **E735** the hammer carries the receding brown ring for every site going up (the mean of their progress; Albe · D309 (N205)
+- **E202** the top bar: Albert's two ribbons. The stores, sound, play, mail; the age, the clock, people, idle, 
+- **E203** Relations and Misfits: one row a people: who and where they stand, (a bribe for misfits), the three 
+- **E2201** the Relations card's wild rows are the Sides book's group names (I5), in its order; whoOf reads each · I5 (N198)
+- **E971** the top row holds what two rows held (Albert, Nov 10 18:27): a cell named two keys joined by / shows
+- **E2860** The ribbon's food warning (v145, D475; Albert, Dec 8 2026: no starvation, and every penalty seen com · D475 (N623)
+- **E2904** The sun mark by the clock (v164; SN65): drawn each time the top bar is, from the sun's height (K.alt · SN65 (N638)
+- **E701** the top bar's cells by the Screen book: pause and the small map are live controls; a cell that does 
+- **E1272** the top corners carry two round controls under the bar at the right, pause then Mail, clear with onl
+- **E204** the five stores, sound, play, mail (SN5) · SN5 (N137, N241, N426, N427)
+- **E927** the Top Info Ribbon's worked readings (SN5): the hour, the bell (a wonder's count, green if mine, re · SN5 (N137, N241, N426, N427)
+- **E841** the small cards are two columns of the mold wide: the width read from the bar's own width, set once 
+- **E693** the arguments the cells point at are made again with each render, so the table holds only what is on
+- **E3378** when the lead of a box-picked group is destroyed, the next still standing becomes the lead, so the g
+- **E825** every menu ends in the help line, always there (Info Help Ribbon 1): the latest message, and a tap o
+- **E955** the base and the rank row are drawn once a render and that one drawing is both compared and shown (A · N17
+- **E205** a page or a card is a bottom sheet: it opens from the bottom edge over the base's rows and hides the
+- **E843** after a card is drawn: the mold's line and base put in and fitted, the dark patches laid (E1306), th
+- **E941** the pop-up over the map holds one thing, the ice's Clear button. The quick action (a tap on open gro · N369
+- **E1136** the first tap on a cell of the box selects it (the bar reads it); the same cell tapped again goes on · SN47 (N390)
+- **E730** the Build card as Base's: opening it reads the middle of the view and opens the tab of what fits the
+- **E3222** A new match forgets the last match's answer about ice and its own choice to keep it, and Rival mode 
+- **E872** the Start page's Fog of war: off, every side sees all (one rule for all)
+- **E817** the small pop-ups on the map (a quick attack on bare ground, the ice's clear, the villager's square)
+- **E821** one tap listener for the whole screen (Albert, Nov 9): every button with a verb answers wherever it 
+- **E2683** A finger on a button is kept by its pointer: a second finger touching the map or lifting no longer c
+- **E943** menus are not redrawn while a finger is down on a button (Albert, Nov 10, N17 #7: taps pressed but d · N17 · N445
+- **E206** the ghost: press and slide on the map moves it; the tile under the finger is its middle. Build confi
+- **E333** the ghost to the finger, lifted above it on a phone, snapped beside yours; the reason it may not sta
+- **E334** a wall's next corner snaps flat or upright when nearly so; its tiles from its corners (Mid's wallSna
+- **E335** a finger on a wall's corner moves it, on its line slides the whole wall; elsewhere it looks around a
+- **E726** the place bar says what Base's said (J34): where to press, then the name with 'tap Build, or drag it · J34 (N241)
+- **E336** Build: a wall line laid while the stores last, said in one toast; a building sent its nearest free v · N17
+- **E2756** The next spot after a building (Albert, Nov 27, N586: 'it should continue the pattern'; it stepped 2 · N586 · D310 (N206, N21, N22, N865)
+- **E337** while placing, the finger moves the ghost (a wall's corner or line), not the map; the drag holds onl
+- **E700** only a touch on or near the ghost moves it; a touch away from it falls through to the camera, so the · N409
+- **E338** the ghost's own art tinted green where it fits and red where not, one tinted copy a sprite and colou
+- **E339** while a wall or gate is placed: a red line where a foe could walk in, or Sealed over the Town Center
+- **E340** the ghost: a wall's tiles green or red with its corners, the first ringed green; a building's guides
+- **E716** the guide lines, Base's PDF guides (Build 63; Albert, Nov 8: locked): a dashed line along the board' · D206 (N168, N369, N421, N438, N583, N586)
+- **E699** the ghost carries its own label on the map, as Base and Mid: its name and price where it fits, else 
+- **E207** the tap: the glass answers first. A ghost takes it; aiming takes it; a unit or a thing under it beco
+- **E343** what fits a spot: a drop-off for finds far from theirs, more of what stands round you, a wall in a n
+- **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
+- **E2755** what the thumbs did, for the copied log (Albert, Nov 26, N584): one short row for every tap on the m · N584
+- **E772** every tap on the map sounds once, by what it did: a pick the unit's voice, an order the go, a double
+- **E1252** placing: a still tap on the green ghost builds it; a tap elsewhere moves it (Design 17, 4, 16)
+- **E1234** a tap on a ready book opens that building's card on Learn (Design 15 E): the book wins over what is  · N420
+- **E706** as Base (Albert, Nov 7 20:48: all Base): a pause has no page, it drops the speeds, New game and the 
+- **E2817** A tap on the map that resumes play takes the Paused panel down with it (Dec 7 audit, v136): the tap 
+- **E341** a tap on open ground while the Build page is open marks what fits there (Base: the suggestion is sho
+- **E429** what a tap on the map is under (a unit, else the thing on the tile if in sight), who of yours is pic · N582
+- **E3184** v198, P25, item 140 (N731: tapping one of your own soldiers while giving an order changed the pick i · P25 (N150, N176) · N731 · N582
+- **E1051** a tap on one of yours (N582: 'If you tap one and tap another one of YOUR units you grab them. Tap on · N582
+- **E3554** Men on the wall walk (P31 items 153 and 157). A man stands on a wall piece's walk: atop holds its ti · P31 (N150, N176)
+- **E2926** v170, mass garrison (Albert, Dec 8, N656: pick many, tap an own building, "all go in up to its room, · N656
+- **E856** a picked unit takes the next tap as its order, by the tap table (E1038, SN43). While the ice questio · SN43 (N326)
+- **E2831** A tap inside the outline of a group that is waiting (boxed with nobody picked, drawn in gold) lets t
+- **E430** with nobody picked, a tap primes a target (N582): a unit or building that is not yours, War closed o · N582
+- **E794** an order whose way crosses ice asks how to cross, unless a remembered answer stands; they wait at th · N359
+- **E2849** What a bay bears (v142, D471, N616). Every beat, for each finished piece with somebody on it, the ma · D471 (N615, N616, N617) · N616
+- **E795** ice cracking under yours: the warning said and a clear-off button beside it until all of yours are o
+- **E3403** P25: the ice cracking under his men puts the red word Ice cracking with its remedy (Clear off the ic · P25 (N150, N176)
+- **E433** a tile on the board (the floor gives -1 off it)
+- **E2802** A group's outline (Albert, Dec 2, N600: the ring should 'fit a walking battlefront ... moves and mor · N600 · N604
+- **E2958** (Albert, Dec 12, N672: boats need "the walking lines, circle and target rules that archers and army  · N672
+- **E3556** Reach by real proportions, with the wind (P31 item 154, law QDD): a bow's reach is its flat reach sc · P31 (N150, N176) · QDD (N524, N189, N797, N808)
+- **E2805** The reach of picked archers (Albert, Dec 2, N600: 'Perhaps the archer marks go by group. Doest apply · N600 · N781 · N604
+- **E3420** The reach drawn as a range, not as a pick (Albert, Dec 19 20:55, N781: 'It's the reach. I like it. B · N781 · N588
+- **E3421** The edge of the reach marked as archers' marks were (N782: men shot at marks set at known distances, · N782
+- **E2810** The attack mark (Albert, Dec 2, N600: 'The messeges do not work', and of four readings the fourth, t · N600
+- **E2836** The outline round a group hugs it (Albert, Dec 7; P38 hug): a bubble is laid round every member on a · P38 (N190, N392, N588, N600, N676)
+- **E2965** (v183; Albert, Dec 13, N676: "The enemy fronts get that cool red boarder but I'm not sure my people  · N676 · P38 (N190, N392, N588, N600, N676)
+- **E2803** The box (Albert, Dec 2, N600): a drag is a tap on many. It takes his soldiers in it (his villagers i · N600
+- **E2957** (N675) a box round an enemy group with war boats picked sends them at it, as it does soldiers; with  · N675
+- **E3376** a box holding no units of his and no foe picks his buildings inside it: one opens its own card as a 
+- **E431** the finger's holds and drags on the map: the crosshair dragged, yours picked to keep picking, a box 
+- **E997** a book over each of your finished, idle buildings with research you can start now, looked for once a
+- **E1106** the research tab: a parchment pill in red ink with a red open book, and the count of what can be sta · N380
+- **E3377** every building of a box-picked group wears the picked glow, red while the group's Demolish is armed.
+- **E1235** a picked building glows faintly gold from behind (Design 15 F): drawn on the back hook, before the b
+- **E2953** (N674) a held soldier of his wears a gold bar under his feet, picked or not, so hold can be seen on  · N674
+- **E2969** (v186; Albert, Dec 13, N676: "I asked for 3 markers - empty - some - full and a weight marker that s · N676 · N673
+- **E2970** (v186; Albert, Dec 12, N673: the boat should "cast a light or beam onto the ground" showing where un · N673
+- **E2948** (N673, his rulings 2 and 3) on the map: a ring on a ferry with people aboard, his or an enemy's in s · N673
+- **E2968** (v185; Albert, Dec 13, N676: "visible lines or markers for ambush - and high ground and low ground - · N676
+- **E3145** One rule for saying a floating word (v185's, unchanged): over the group, once, and not again until i · P63 (N676, N852, N844) · J90 (N722)
+- **E3011** the floating words over his boats (v194; E2968): boats under way on one order are one group, as sold · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689)
+- **E3146** Event words (P22): a trap or pirates over the one they befell; a villager of his struck by a foe say · P22 (N150, N176)
+- **E3402** P25 (Albert, Dec 19 20:55: "Needs a visual warning"): a man of his drowned puts the red floating wor · P25 (N150, N176) · J66 (N676, N684) · J90 (N722) · P22 (N150, N176) · J145 (N661, N676)
+- **E3630** Floating words are one line under the men (Albert, Dec 22, N844: "It reads like spam when we have a  · N844 · N852 · P63 (N676, N852, N844)
+- **E3147** The remedy is drawn after the word in white, the two centred together; a word without one is drawn a
+- **E432** the rings on the map (Albert, Nov 26, N582; Nov 28, N588): no second ring round his picked soldiers  · N582 · N588
+- **E3148** P22 (the open list item 111): a line round each group of his under an order whose men are not picked · P22 (N150, N176) · D541 (N676)
+- **E3516** P17, item 122 (v175 left: "He is not shown a ring or a count on a rival's guarded building"): a buil · P17 (N150)
+- **E2771** The forward arrow (Albert, Nov 28, N591): while the War card shows Hold lit for men who have a forwa · N591
+- **E359** the town is told what food, the seasons and the flock do, in the Words book's news
+- **E342** dragging the ghost near the screen's edge scrolls the map (Mid's edgeScroll)
+- **E635** the mail (Mid's say and tell, D323): a line shows a while unless it is quiet, the same line within m · D323 (N223) · QCH (N223)
+- **E636** which way a place lies from your Town Center, of eight
+- **E637** how a line reaches you (QCH): in sight now; a fight in earshot by its way only; else by a messenger  · QCH (N223)
+- **E707** while a tall sheet (the Start page) is open, messages wait in the post and come out when it closes, 
+- **E638** a line said: by messenger later, heard as a fight, or now; merged with its repeat, kept, shown
+- **E1100** one home for messages: a letter is filed in Mail (merged with the same letter of the last moments, t · N377
+- **E639** the messengers arrive
+- **E640** the world's news: a line of your age every while, none at first
+- **E641** the peoples on the Start card: the one you pick and its line (its own soldier, the one it replaces, 
+- **E642** the milestones and tips (Mid's MS_TEST, advise): each milestone said once a match the first time it 
+- **E643** a hint retires once learned: what you did, counted on this phone, to D325's learned · D325 (N224)
+- **E2818** The Jobs bar teaches what the old buttons taught (Google's read of v135, Dec 7): its plus, its Peopl
+- **E644** what each tap teaches: training a kind, a job, a building, the next age
+- **E645** the fourteen milestones' tests, and their numbers filled from the books
+- **E3223** The winter lesson is read by the last farming season (D.seasons.farm), as the economy reads winter; 
+- **E646** gold short while another store is full
+- **E647** what the town needs next, first that holds: room, villagers, wood, idle hands, a barracks, spearmen,
+- **E648** every lesson beat: a new tip is said, then the first milestone newly true, one a beat
+- **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
+- **E208** one height for every page but the Tall ones: each is laid out once, the tallest sets the panel, the 
+- **E3225** A new match opens with the mail unread from its own start, the War card shut and no pending command 
+- **E211** the game opens on the player's hall
+- **E212** the version, said once (D171) · D171 (N118)
+- **E670** The test tools (Mid's matchLog, copyLog, tapCount): the match log for Claude to read, tap counts kep
+- **E671** a row a minute (D335): each side's age, villagers, soldiers and stores, or none once it fell; and yo · D335 (N230, N431, N440, N584, N587, N592, N864)
+- **E1277** the log's extra rows, for Claude to read a match Albert played: each side's soldiers by kind, its pe
+- **E2979** (v187; Albert, Dec 15, N677: "I wonder if the woodcutters left bc of an enemy or if they left becaus · N677 · D253 (N192) · D137 (N114)
+- **E3102** How a unit was hidden from him, for the log's line of a side's last units: in a building or aboard, 
+- **E3101** When a side is down to D520 units or fewer, the match log gets a line of them: each one's kind, its  · D520 (N710) · N710
+- **E2480** the order log: every order the player gives, Fall back aside, ends a Fall back under way, so the sol
+- **E2720** The log names the sides by colour: a sides line gives each row's colour in the order the rows use (D
+- **E2714** The log's news folds a warning into the one before only when it says the same thing (its words with 
+- **E2859** The log's news folds wider (v145, D335). A line folded only into the line just before it, so two thi · D335 (N230, N431, N440, N584, N587, N592, N864)
+- **E1297** the copy log counts each side's losses, villagers and soldiers: by the killer's side, or with no kil · N440
+- **E1298** the copy log writes what befalls a band the moment it matters (D335 say), and each band order's end: · D335 (N230, N431, N440, N584, N587, N592, N864) · N440
+- **E2894** The log's frame numbers, put right and added to (v158). A slow frame's parts (rules, drawing, save) 
+- **E2883** The log carries the frame averages (v154). The test machine draws in software and has no phone's gra
+- **E2977** (v187; Albert, Dec 15, N677: the pictures made climbing each minute, "this one is in your court") th · N677 · D164 (N114, N254, N255)
+- **E2758** the slowest frame of each minute, for the copied log: the longest gap between two drawings while the · N587
+- **E2858** What ate a frame (v145). His 64-minute log of Dec 8 showed frames of 0.6 and 1.4 seconds and nothing
+- **E2784** Tips (Albert, Nov 29, N592; cut-offs D466, N593): the game reads its own log for what his logs have  · N592 · D466 (N592, N593, N594, N600) · N593 · D216 (N170)
+- **E2786** The three wrong tips put right from his 117 and 267-minute v129 logs (Albert, Nov 30 19:09; N595): t · N595
+- **E2785** The tips retuned from his first v129 log (Albert, Nov 29 21:52: "Ok tune it"; N594): the food tip bl · N594
+- **E2799** The food tip counts the farms he is allowed with his research (Albert's v134 log, N600: it said 20 w · N600
+- **E2798** The age tip is gone (Albert, Dec 2, N600): he reaches each age late on purpose, his ruling, and the  · N600
+- **E3224** The shared log writes the hazards drawn as a list; as a set they were written as nothing.
+- **E2978** (v187; Albert, Dec 15, N677: his 47-minute log of v186 held one minute of frame numbers) the log's f · N677 · N584
+- **E2779** The log's block, one for the pause card and the end card (Albert, Nov 29, N592): its label says the  · N592
+- **E672** copied to the clipboard, or through a hidden box where the clipboard is refused
+- **E2781** The log's wider record (Albert, Nov 29, N592: "more broad in the scope that it records"), each a gap · N592
+- **E673** the menu's part of the save: the mail, the news, the options, the match log (with the research and s
+- **E675** The Guide, written from the books (Mid's guideModel): every building, unit, research step, age, peop
+- **E740** a building's lines, each as its next step to learn (none when the line is done); another people's li
+- **E676** a unit is trained at the first building that trains it (or the kind it replaces), as Mid gives each 
+- **E677** a rule's numbers and names are filled from the books: {D:path} a measurement, {S:code} a shell's nam
+- **E678** Mid's guideModel, field for field, on v100's tables (a building's menu is its Build tab, else why it
+- **E679** History (Mid's yearOf, histRows, histText): a step's date as a year (BC below none; an era by name; 
+- **E680** the Guide as Markdown (Mid's guideMd): one table a part, its headings from the words, a bar in a cel
+- **E1122** Help, a card in the dock (N387, mock 7): one function a tab, each giving its body and what the readi · N387
+
+## econ.js
+
+- **E213** First Keep v100 · econ.js (floor 9): the economy. Lives alone; touches the world only through FK. Co
+- **E170** its numbers live in books/measure.js (D); nothing is typed here
+- **E290** the Research book (O) by code and by key
+- **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
+- **E267** a side's economy, fresh: its age, the steps it knows, its gathered total, the rally, and the stores'
+- **E3231** A side's hunger, famine and stew start fresh with a new match.
+- **E214** seconds played, and when the bell rings
+- **E2743** The four research that were paid for and did nothing do what they did in the source they came from (
+- **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
+- **E3285** P12, item 5 (N745; D600): a farm yields the Mill's share more while a finished Mill of its side stan · P12 (N150) · N745 · D600 (N745)
+- **E2924** v169 (N651, N649). The more that fish one water, the less each lands: Schaefer's surplus-production  · N651 · N649
+- **E291** a find's or a field's rate after the side's research (QCA): the one window, D88 or the row's own rat · QCA (N154, N155, N156, N176, N185) · D88 (N70, N164, N651, N654, N655)
+- **E215** gone: marked when it leaves the map (below)
+- **E216** paying: a side pays all of a cost or none of it (SB Cost)
+- **E268** earn and spend: every store in or out goes through these two, the one home for the stores, the minut · J1 (N132)
+- **E3034** the Throne's tithe (v195, P06; D496 tithe; N695): of everything a side gathers, a tenth goes to the  · D496 (N677, N684, N695) · N695
+- **E269** what was paid comes back the way it went out: the store, the minute's spending and the ledger step b
+- **E270** the stores' flow a minute: the last full minute, or before there is one the minute so far scaled up  · D189 (N132)
+- **E2699** The Steward (Albert, Nov 23, N569, D455): a side's Store keeps a mix; every few seconds idle and new · N569 · D455 (N569)
+- **E271** each minute (D188) the minute's in and out become the last minute's · D188 (N132)
+- **E2064** a side's head count of the kinds asked (all by default): its units plus everyone waiting in its buil
+- **E371** the army's ceiling: soldiers (a kind with a class), queued ones counted, against D226 (Mid's ARMYMAX · D226 (N176)
+- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E217** a site: a building paid for and placed at done 0; villagers raise it. canPlace mirrors build's rule 
+- **E734** a yield's first age is the earliest age of anything that costs it (units, buildings, research, the a
+- **E2061** a kind's limit for a side: its limit stat, one number an age, read at the side's age (the last when 
+- **E2799** The food tip counts the farms he is allowed with his research (Albert's v134 log, N600: it said 20 w · N600
+- **E3260** A unit or building a research names (D286 bldTech) waits for it: the reason it is locked, said the s · D286 (N198, N199, N367, N857) · N367
+- **E851** what a side cannot build yet (age, research, a building it needs, a later age): the locks before the
+- **E2734** A side with no Town Center left may raise one again whatever its age or the limit, and its reach sta
+- **E313** how many of a building a side may have now: its age's limit with research added (D199), none before  · D199 (N168, N198, N596) · D200 (N168, N198, N370)
+- **E3611** The chain across the water (P35 item 179; Albert, Dec 21, N797, and Dec 22, N842; the Golden Horn's  · P35 (N188) · N797 · N842 · N845
+- **E2848** Where a bridge may be laid, and laying a whole one (v142). A piece must be free, on water too deep t
+- **E1068** by water (N341): any water or marsh tile within r tiles of a footprint; a Shore building needs it, s · N341
+- **E1294** how far apart two buildings stand: the wider of their two lanes (D206 lanes, else lane), or none bet · D206 (N168, N369, N421, N438, N583, N586) · N438
+- **E3553** A gate is three tiles wide (P31 item 156; ruled triple, N808). It lies along the wall: the axis is t · P31 (N150, N176) · N808
+- **E314** why a building may not stand here, Mid's rules in order: the edge, the limit, the ground under it (a · N421 · N438
+- **E3613** Stakes in the shallows (P35 item 179; Albert, Dec 21, N797: 'stakes are a palisade in the shallows', · P35 (N188) · N797 · N842 · N847
+- **E2736** A wall or gate piece may stand on a bank or in water shallow enough to wade, and beside the trees, s
+- **E315** two squares from every find too, measured from the footprint's edge to the find's middle (Mid's node
+- **E316** the ghost snaps to the nearest spot that fits beside one of yours at the smallest gap that pair may  · N438 · N583 · N421
+- **E716** the guide lines, Base's PDF guides (Build 63; Albert, Nov 8: locked): a dashed line along the board' · D206 (N168, N369, N421, N438, N583, N586)
+- **E816** where the finger leaves the ghost: Mid's snap first; if nothing caught it and it stands on no guide,
+- **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
+- **E852** a building raised into another where it stands (the Gate's way over a wall): taken down, the new one
+- **E1090** the mine shaft (N366): once a side has Blasting, its Mining camps are worked in place for gold, one  · N366
+- **E2793** A quarry holds no stock and never runs out (Albert, Dec 2 05:42, N599; its own note D336 and Mid's q · N599 · D336 (N235) · N235 · D222 (N170, N235, N599)
+- **E317** taking a building down pays back half its price, all of it early in the build; its line is paid back
+- **E318** a wall dragged from corner to corner: a straight run of tiles, four-connected so nothing slips throu
+- **E319** the walk starts on the Town Center's own floor; walls being laid count as built; everything is put b
+- **E218** training, research and the age: one queue at the building, as long as the mold's six and what resear · QCA (N154, N155, N156, N176, N185) · D124 (N169, N176, N194, N195, N198, N225, N385) · D129 (N160)
+- **E3605** The water gates on research as he ruled them on Dec 22 (N842: "I don't love that idea. Especially if · N842
+- **E2908** A berth (v165; D481 jetty, room). A boat is launched from a Dock and lands its catch there. The bert · D481 (N640, N642, N643, N644)
+- **E1521** a train order queues at the line with room (E1520) and pays that line's price; it gives back the bui
+- **E931** any queued item can be taken out, not only the last, and is paid back in full; taking out the first 
+- **E2938** v177 (N670, the outside audit's finding 6): a spy's stall takes the first out of a line. It did so w · N670
+- **E956** a soldier trained while a rally flag stands joins the ones already marching to it or holding it, and · N17 · N13
+- **E311** a trained unit steps out onto the free spot of its building's outline nearest the middle of its sout · N369
+- **E402** Muster (Mid's musterN, musterCost, musterWhy, muster): a squad's lack in one order at the War Counci · D244 (N188)
+- **E219** the age (Mid's ageUp): the next age, never the hidden sixth until the peace opens it; paid at its pr · D129 (N160) · D130 (N160)
+- **E1231** Albert, Nov 17 15:36 (The List 26 item 7): when a side reaches an age, every unit of its line upgrad · P16 (N150) · N770
+- **E3440** Every unit on its own line (P16; Albert, Dec 19 20:47, N770: "I think everyone should be on their ow · P16 (N150) · N770
+- **E292** Mid's research lines: a line is the steps of one line at one building, in the book's order; a step w
+- **E769** a research's needs worked out once and kept: the Tech book does not change in play
+- **E293** research (Mid's researchWhy and research): a step is refused when known, before its age, before its 
+- **E327** of the buildings that can take an order, the one with the shortest line (Mid's shortest)
+- **E1520** the line a train order goes to (N480): the tapped building's own while it has room, else the least b · N480
+- **E1030** one schedule for everything that waits its turn in a building (Decisions Nov 11, #19): for each item
+- **E3585** P33 items 186 and 188: the Mill's Water wheel is researched only with a Mill by flowing water, a riv · P33 (N150, N176)
+- **E220** the jobs (SM Gather): a villager's job is the yield it works; counts are read, not kept
+- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
+- **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
+- **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
+- **E306** the forager (QV, QX): a find takes D195's cap (a tree one feller, a field one worker) or as many as  · QV (N23, N24) · QX (N25, N26) · D195 (N364, N322, N164, N166)
+- **E3647** A farmer waiting to sow keeps his field (found Dec 23 by the whole check on v224; P12 item 4, N745:  · P12 (N150) · N745
+- **E307** QV R = c / (c/g + 2d/v + w·c/(A·v)): c the load, g the rate crowded (QX), v the walk, d the walked l · QV (N23, N24) · QX (N25, N26)
+- **E3286** P12, item 5: the gap between two buildings in whole tiles, wall to wall (0 when they touch). · P12 (N150)
+- **E3280** P12 (the open list, item 4; Albert, Dec 17 of v193, N745: "Workers stay on the farms you build and d · P12 (N150) · N745
+- **E221** QV: the find of a yield whose rate of return R is best (the walk out, the walk home and the crowd co · QV (N23, N24) · D195 (N364, N322, N164, N166) · D137 (N114) · D197 (N164)
+- **E1013** wood is searched for near the worker, not across the map: within his search circle, doubled until a 
+- **E2979** (v187; Albert, Dec 15, N677: "I wonder if the woodcutters left bc of an enemy or if they left becaus · N677 · D253 (N192) · D137 (N114)
+- **E2923** v169 (N651: real world math for fishing against farming, D484). A villager fishes at a cast like at  · N651 · D484 (N651, N646, N647, N648, N649, N650, N652, N653, N324) · D88 (N70, N164, N651, N654, N655) · D481 (N640, N642, N643, N644)
+- **E3621** Hands spread over a patch (his N849; D739; the crowding law QX): a villager given a find that alread · N849 · D739 (N849, N852) · QX (N25, N26)
+- **E1054** the load rule (Albert, Nov 13, N335): a villager sent to another kind of work while carrying takes t · N335
+- **E2737** A villager sent to fish where no Dock of hers reaches the fish lays one at the nearest spot on the w
+- **E2740** Sent to a find that is full, she takes the nearest find of the same kind with room, within her searc
+- **E3047** (v195, a fault found by the bridge test, Dec 19) a villager set to gather beside his find stops walk
+- **E222** a find no path reaches, or with no spot free on its ring, is left alone a while (D137), and the next · D137 (N114) · N343 · N437
+- **E3229** A load is carried to the next drop when the nearest cannot be reached (the open list, item 24: villa
+- **E1057** a unit's record for its card (Design 08): spans of what it gathered (merged while the kind stays the
+- **E320** a builder remembers the work it left (its find and yield, and whether it was pulled off it) so it ca
+- **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
+- **E321** a new site gets the nearest free villager; with none free, your nearest worker is pulled off and goe
+- **E945** first placed, first built (Albert, Nov 10, N17 #4; AoE2's build queue): a site placed with a builder · N17
+- **E1027** Focus (Decisions Nov 11, #17; Design 08, Nov 12): a villager is focused only when her Attention is F · N437
+- **E3545** The villager a new site takes from his work is the one whose work yields least, each villager's yiel
+- **E1094** the side's builder: a villager raising (or walking to raise) a building that is not a wall. The menu
+- **E3543** The builders' sweep looks once at who is building what, and once a side at its idle villagers, where · P27 (N150, N176)
+- **E322** back to the very find it left if it still stands, else the best of its yield, else idle (Mid's backT
+- **E323** the next site for a builder done: a wall piece close by, else a site nobody raises (Mid's repairTick
+- **E861** a builder's next site: the first one laid, then the nearest (a wall line keeps to the nearest piece)
+- **E3282** P12, item 4: a builder pulled off his work to raise a field takes it up when it stands, as one sent  · P12 (N150)
+- **E324** a builder done (Decisions Nov 11, #16): his queued sites first; then, if he raised this building, it
+- **E325** mending, Mid's: three times the build time for a whole building, a quarter of its price paid as it g · QCK (N168)
+- **E308** a lost find (Mid's decision 1): it delivers what it carries, then looks from where the find ran out  · D197 (N164)
+- **E2690** A villager on a spent farm, mine or shaft (a worked building with nothing left that does not regrow)
+- **E1089** the focus rule in one home (Albert, Nov 11: a focused unit stays on its job; its find gone, it walks · N364
+- **E1299** a find nobody can have (all run out, full or out of reach) leaves the villager idle, where you can s · N441
+- **E309** builders who finish a place of work take it up (Mid's startWork): a field if nobody works it; a camp
+- **E310** a box over finds (Mid's boxCut): n villagers, idle first then the nearest, cut the finds in it, from
+- **E223** assign: + sends an idle or waiting villager (else the one earning least, QV, on another job, never o · QV (N23, N24)
+- **E1053** Attention (Design 08): Normal is the default and no tap focuses; Focus pins a villager to the find o · N437
+- **E944** minus on a job acts at once: the villager drops what it carries and stands idle, so the count falls  · N17
+- **E1237** one home for sending a villager to a job: the best find of that kind (Jobs' +, and a Jobs tile with  · N437
+- **E348** what a unit eats a second: its kind's shares (its Upkeep, with research) of a person's day; a famine
+- **E1032** an order's food is charged by the ground marched, not by the tap (Decisions Nov 11, #4; Albert: "mov · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · N29
+- **E2787** Grazing (Albert, Nov 30, N597; D467): a unit whose Upkeep is a rider's or an elephant's, with no pat · N597 · D467 (N597)
+- **E2909** The fishing boat's round (v165; Albert, Dec 8, N642: fish as "flat berries"; D481). The boat is not  · N642 · D481 (N640, N642, N643, N644) · N365
+- **E2922** v169 (Albert, Dec 10 2026, N651: fish in all water, no spots, never running out; "Fish can be drawn  · N651
+- **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
+- **E3246** A thing placed during a match (a meteor, the mercenaries' camp, a shoal) takes its place in the dept
+- **E2929** v172, the ice worked: sounding and flooding (N661; N657 to N660; D486). Villagers picked and frozen  · N661 · N657 · N660 · D486 (N657, N658, N659, N660, N661)
+- **E2912** The computers and boats (v165; Albert, Dec 8: the computers use what there is). A computer that is n · D291 (N202, N370, N385, N796, N852)
+- **E3310** P19, item 84, the ice card: a work set to Sound ends once its holes are bored as far as the ice bear · P19 (N150)
+- **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
+- **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
+- **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
+- **E3562** A wall tower's stocks (P31 item 165; D717): stone and firewood carried in from the store one for one · P31 (N150, N176) · D717 (N799, N815, N812)
+- **E2945** (N673, his ruling 3: "If you tap units and tap a boat it goes to the boat and the boat helps a bit w · N673
+- **E2946** (N673: "it's difficult to get off") where the land the ferry was sent at is farther than people can  · N673
+- **E3655** A boat the tide leaves on the sand is told so (his question, Dec 23, N864: "do boats run ashore?"; f · N864
+- **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
+- **E2949** (N673: "It's difficult to load") when a ferry comes to rest, everyone sent to board it is looked at  · N673
+- **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842)
+- **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E981** food in reach is food a side can carry home: a find or prey within the hunger book's reach of one of
+- **E349** everyone eats, every moment: a villager working food eats from its find, not the store (a field and 
+- **E1011** whether food is within reach of a hungry side, asked once a second, and everyone fed in one pass onc
+- **E1263** a new game owes no upkeep and remembers no reach: the last game's unpaid seconds and its reach are d
+- **E3200** A side starves (Albert, Dec 19 2026 18:14, N735: "nothing to eat, no where to sleep") when, at the b · N735
+- **E3201** Starving (D570): each beat, everyone of a starving side who eats from its store (not one fed at his  · D570 (N735)
+- **E3325** his side starting to starve is a warning with a sound (P24; the open list item 105: hunger, famine,  · P24 (N150, N176)
+- **E3205** When a side starts starving: if it is his, he is told once, the loss and its remedy in one line (foo · N735
+- **E351** the year's work: everyone eats; a field's soil wears while worked and rests back, never under its fl · QAA (N29)
+- **E352** each season's turn: food in store spoils (QAD); in spring fish regrow (QY), lambs come (QY) and a te · QAD (N32, N33) · QY (N27) · QZ (N28)
+- **E1072** what grows back (the Regrow tick, D378, N353): the law is written once for the tick, not for fish by · D378 (N365, N353, N776, N780) · N353
+- **E353** a cut-out plot is replanted at D222's share of its price and is full again; from a drop-off, every c · D222 (N170, N235, N599)
+- **E3283** P12, item 4 (N745, N746): a field worked until it is worn out is sown again by its worker at once wh · P12 (N150) · N745 · N746 · D222 (N170, N235, N599)
+- **E3284** P12, item 4: each beat a villager idle beside the worn-out field he worked (it is still his told pos · P12 (N150)
+- **E354** send a hunter: the given villager, or the nearest idle one, else the nearest from other work (not a 
+- **E3634** Every unit is drawn from eight sides, and turns to its work (Albert, Dec 23, N852, answer 11: "Bring · N852 · N856
+- **E224** a stroke of work (gathering or raising) faces its work and sounds on every other beat; the tick: tra
+- **E1008** who works what, counted without walking the whole map: only the things worked last step are cleared,
+- **E2837** Rally points (Albert, Dec 7: 'We def need rally points'; as in Age of Empires II, StarCraft, Warcraf
+- **E2757** the safety net (Albert, Nov 28, N587): a part that fails is told to fault() (E656) and skipped, and  · N587
+- **E2936** v177 (N670, the outside audit's finding 5): Midwives asked for room for one more beside the two vill · N670
+- **E3521** The tool in hand is this tick's work alone (Albert, Dec 20, from his screen recording of v197: a wom
+- **E2504** coming out: one whose building fell while the Alarm holds her (her alarm mark) stays marked and scar
+- **E3628** The Well's tender is seen hauling water (Albert, Dec 23, N854: "I had Gemini make a well and someone · N854 · X140 (N852, N854, N684)
+- **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E347** the gather beat: the field is worked now (its soil wears); a flock's food goes straight to the store
+- **E2828** A worker at a quarry or any plot that pays straight into the store earns whatever his hands carry, a
+- **E1251** at the drop a villager sent to a find of another kind takes that kind (Design 17, 3: sent to wood fr
+- **E3610** A villager sent to the Well with a load in his hands tends it after he has dropped the load (Dec 22 
+- **E3281** P12, item 4: at a drop-off a villager on a wild find who was not sent to it by a tap goes to a field · P12 (N150) · N437
+- **E326** a crew of n raises a site at n^0.7 (QAC), counted once a tick; frost slows stone work; the site's he · QAC (N31)
+- **E2846** Bridge pieces on the map (v142; Albert, Dec 7 23:33: 'Build bridge'; 23:27: 'a way to build a bride 
+- **E2834** Villagers fight (Albert, Dec 7; D469): each beat the soldiers striking a villager hand to hand are f · D469 (N606, N602, N607, N608, N609)
+- **E1311** a villager with a load does not carry it to a drop-off while the alarm holds her (u.emg): the drop-o
+- **E3531** Each side's danger map is drawn on its own step of the beat, one step of the game after the side bef · D98 (N112) · N792
+- **E3400** P25 (the open list item 25: his men drown and he does not see why): each place a man of any side goe · P25 (N150, N176)
+- **E2561** a building that falls with an age-up in its queue takes it along, and the side may start it again at
+- **E3533** A Wonder raised or lost is told among the war's news (a rival's) or the realm's (his own), so it sta · N662 · N793
+- **E2709** The side that felled the last seat is the building's killer (Nov 23: the line still read its by, sin
+- **E2732** A side's last Town Center falls: the side that felled it takes the whole store at once (Albert, Nov 
+- **E2733** A side is beaten when it has no Town Center, no villager, no soldier and no finished building that c · N710
+- **E3160** The alarm's state, for every side (P14): HITS, where a foe last struck one of the side's villagers o · P14 (N150)
+- **E225** a new game: the book's stores (D172); the bell stays as Start set it · D172 (N119, N195)
+- **E436** the Alarm and the end (F23, Mid's 09-nav, 12-sim-core, 13-sim-civil, 16-sim-fight, 40-emergency): th · D253 (N192) · D255 (N192) · J12 (N192, N656) · J13 (N192, N370)
+- **E437** a threat (Mid's isThreat): alive, not inside, one that fights and is neither a villager, game hunted
+- **E438** the danger map (Mid's dangerMap, stampDanger): each side's, drawn afresh each beat on the walking gr · D253 (N192)
+- **E439** why a spot is dangerous, nearest cause first (Mid's dangerWhy): a threat near (its side named), an e
+- **E1300** idle villagers go home: idle a minute (D382 home), a villager walks to the nearest town center of he · D382 (N441) · N441
+- **E440** a worker leaves a find that turns unsafe (Mid's vilTick): it drops the find and looks again, off the · N437
+- **E441** going inside (Mid's vilTick, stepOut): a unit sent to a building with room walks to it and goes in,  · N437
+- **E3174** A villager inside a building comes out when no foe is near it, whether or not her side still has a T
+- **E442** a villager's fright (Mid's vilTick, D254): soldiers near scare it, beasts or robbers when a pack com · D254 (N192) · N437
+- **E2500** a villager the Alarm or Prep sends her own way (Split's spot, Lure's or Seek's building, Prep's wait
+- **E1503** during the Alarm, a villager left idle outside (her walk failed, her building fell, she reached the 
+- **E820** a villager told to take cover goes into the nearest building of yours with room, as fright sends it;
+- **E3599** P18, engines mended (Albert, Dec 21, N805: siege units cannot go into the medical building; they sho · P18 (N150) · N805 · D732 (N805)
+- **E1039** garrison (the tap table's soldier + own building): each soldier goes inside up to the building's hol
+- **E2926** v170, mass garrison (Albert, Dec 8, N656: pick many, tap an own building, "all go in up to its room, · N656
+- **E1500** a trip runs toward the danger (Albert's alarm fix, Nov 21): the straight way from a villager to a bu · D253 (N192)
+- **E2503** shelter (E1501) counts who is in or bound for each building in one pass over the units, and looks fo · D254 (N192)
+- **E1501** shelter: a villager goes into the nearest building of her side that still has room and whose trip do
+- **E1502** the town centre gathering: a villager with no shelter walks to her side's Town Center and stands bes
+- **E443** the Alarm's ranking (Mid's shelterRank, roomIn, fillRank, threatDir): buildings with room, sturdiest · D255 (N192)
+- **E3161** Where the raid is (D550): the last blow a foe struck on one of the side's villagers or buildings wit · D550 (N725) · D253 (N192)
+- **E444** the Alarm (Mid's emgStart, townSquare, soldiersIn, villagersIn): its first order notes each villager
+- **E3162** The alarm and All clear for any side, by one rule (his and the computers'): only the villagers withi
+- **E1504** the Alarm's villagers each take the nearest building with room whose trip is clear (E1501), not the 
+- **E1031** Protect's three (Decisions Nov 11; Albert: Protect is really a lure): each garrisons your villagers 
+- **E1505** the Alarm's villagers with no room anywhere (Garrison, Shelter) gather beside the Town Center (E1502
+- **E3323** The bell (P24; the P14 helper's open points: no sound for the bell; the computers do not tell him wh · P24 (N150, N176) · P14 (N150)
+- **E1033** Prep (D375): one tap and every villager, working, idle or sheltered, stops and walks to the nearest  · D375 (N326)
+- **E3163** Prep for any side: a side's villagers board up its own buildings, paid from its own store and made c · D375 (N326)
+- **E3324** what he is told of a computer's alarm or board-up: its colour's name, with its Town Center as the pl
+- **E3173** Whatever leaves the board leaves the alarm's lists too: a villager who dies is no longer waited for,
+- **E3172** Every side's blows are watched: one landing on a building near its Town Center (D255 home) marks its · D255 (N192)
+- **E1255** every villager inside or sheltering comes out to its work
+- **E445** the warnings (Mid's incomingTick, watchHome, drawRadar): the nearest foe's soldier you see near your · D255 (N192)
+- **E446** a site nobody builds (F23, Albert's play test): one no villager of its side can reach says why once; · D203 (N168)
+- **E447** a side falls (Mid's fall): its killer takes its stores and D233 of what its buildings cost; its peop · D233 (N188) · D258 (N192)
+- **E1071** the standing wonder nearest its win (N351): one home for the judge and for the countdown under the c · N351
+- **E448** who wins (Mid's judge): your fall loses; every rival fallen wins; a Wonder standing D257 s wins for  · D257 (N192, N370) · D259 (N192)
+- **E449** the end (Mid's finish): won or lost, the text and the score (Mid's level played comes with the hazar
+- **E226** the score (QBR): what a side holds, cost ÷ D135, everything it gathered ÷ D135, and what it paid for · QBR (N75) · D135 (N75)
+- **E458** Teach (Mid's teachTo, teachWhy, teach): an older soldier learns the newer kind its shell's teach slo · D263 (N194)
+- **E459** the lesson's price: what the newer kind costs more than the old, in each yield, plus tuition gold fo
+- **E460** the lesson done: the soldier is the newer kind, its health the same share of its new most (Mid's gra
+- **E461** prisoners (Mid's takePrisoner, payRansom, prisonersTick): a runner caught is held for a ransom of it · D264 (N194)
+- **E3002** one name for a thing wherever it is shown (v193; Albert, Dec 17, N683: "I want to make sure the name · N683
+- **E462** Zeal (Mid's zealCost, zealWhy, zeal): the Temple blesses the squad for gold if a priest stands with 
+- **E3300** P19, item 148, zeal (Albert, Nov 23: "Zeal and priests: to be fixed"): zeal blesses only the soldier · P19 (N150) · D266 (N194)
+- **E2930** v173, the eight sounds written and never played (N662; the sound book's event table and its missile  · N662
+- **E3582** the outside audit, Dec 21, findings F7 to F10: a trade of the player's counts toward the trade tip b
+- **E463** each tick: a lesson that is over graduates; a prisoner unransomed in time goes over to its captor
+- **E464** a spy by a foe's building reads that side: its stores, age, research and army, kept with the time (M
+- **E478** the Market (Mid's marketTrade and its prices): a yield by the raw lot, a good by the good lot, sold  · QAE (N34)
+- **E2856** The Market's mood (v144, D474, N621). A Market price is the going price of what is in stock, as befo · D474 (N621, N622) · N621
+- **E1070** a bulk sale at the Market (N350): bulk lots sold one after another in one tap, each at the price the · N350 · QAE (N34)
+- **E479** sell or buy one lot at a finished Market: raw sold for gold is a swap, not gathered; a good sold cou
+- **E480** the Mint debases the coin once: its gold now, every Market price dearer for good (Rome's denarius)
+- **E2855** A venture's term (v141, D274): it is out for term of a year. Until v141 it was out a whole year; the · D274 (N195)
+- **E481** a venture from the Market (the commenda): back in a year with the return or lost; only the profit co · QCF (N195)
+- **E482** a venture lost to robbers on the way
+- **E483** the stock settles back toward normal each slow beat (QP), spice toward dearer while one side holds a · QP (N16)
+- **E484** a shop (Make): what it makes now and from what; the choice changes its worker's work; Learning by do · QAB (N30)
+- **E3629** A shop stopped at its reserve glows soft red (Albert, Dec 23 09:19, N854: "Stop the mint and turn it · N854
+- **E485** trade: the stops on the two routes, held by the post standing on them; a good's price at a place is  · QCE (N195, N197)
+- **E486** a caravan walks to a building's side or onto a stop; a way it cannot walk ends its run, and it waits
+- **E487** a caravan on a route: load at its Market, sell at the far end (a keeper's cut), buy spice at a stop 
+- **E2677** Spice a caravan buys is priced for its own side, so the side's trade-price research (band) counts he
+- **E488** a caravan with no route runs to the farthest ally's Market or Town Center for distance² pay (QCE), t · QCE (N195, N197) · N422
+- **E489** robbers leave a caravan alone near its side's trade post or tower, or with a soldier of its side bes
+- **E490** each frame the caravans; each beat a stop's holder, an armed caravan's blow and a whole route's pay;
+- **E491** a caravan taken by a side pays its cargo and goods to the taker; one killed by the wild is robbed (t
+- **E494** The war camp (F25, Mid's 38-camps; Albert, Nov 5 11:16 (7)): a wagon of two sizes (D287) unpacks whe · D287 (N198, N199, N200) · D279 (N198, N199)
+- **E495** A camp's pieces: each spot [code, across, along toward home] turned by the facing and snapped to a t
+- **E496** Why a camp cannot stand here (Mid's campWhy): off the map's edge, on water, on a building, on a reso
+- **E497** The wagon unpacks (Mid's campUnpack): the trees within D279's burn of the camp burn and their forest · D279 (N198, N199)
+- **E498** How many camps of a size a side may have out (Mid's campCap, campsOut): none before its age, one in 
+- **E499** Why a camp wagon cannot be trained (Mid's campWhyTrain): the queue and the Train cell ask it.
+- **E500** Soldiers raise their camp (Mid's canRaise, campRaise): a soldier on foot, idle or holding, looks eac · D279 (N198, N199) · D204 (N168)
+- **E2560** soldiers' hands on a camp piece are counted afresh each step and added to the villagers raising it, 
+- **E501** A soldier by a medical tent that is badly hurt or sick walks home to the Hospital (Mid's campSendHom
+- **E3588** P18 items 172 and 173, healing and wounds (Dec 22; his rulings of Dec 21, N804 and N805). A healing  · P18 (N150) · N804 · N805 · D728 (N804, N805, N832, N842, N871)
+- **E502** The depot feeds the camp (Mid's campEat, every second; here as the people eat): a soldier within D27 · D279 (N198, N199)
+- **E503** A Market caravan with nothing to carry runs food to a depot under half (Mid's supplyRun): from the s · D279 (N198, N199)
+- **E504** The camp's tick: soldiers raise and mend, wagons that arrived unpack, the hurt are sent home each se
+- **E505** Relations (F28, Mid's 11-orders diplomacy): one stance a pair of sides (combat.js treaty, the Sides  · D281 (N198, N199) · QAF (N35, N293)
+- **E2465** peace or a new lord calls back a wave marching on that side: a computer's wave by the side it set ou · D390 (N460, N202)
+- **E2691** The Start page's Allies switch (Albert, Nov 22: it lets the computers or me join together): on, any 
+- **E506** Why a side cannot take a stance toward another, or a group, now (Mid's relWhy, envoyWhy): a group by · D282 (N198, N199, N201)
+- **E2763** an emissary's reason not to go: with Alliances off no alliance can be asked for, before anything is  · N8
+- **E507** An envoy rides from the Town Center to the court (its Town Center) or the group (its nearest band), 
+- **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
+- **E508** The answer (Mid's judgeEnvoy): at war and not asked for peace, the envoy is killed; the player answe
+- **E2776** A computer will not make peace with a side it is finishing (rule 4): one with no Town Center, or who
+- **E590** the finds: the first side to touch one whose guards have fallen takes what it holds, once; the ruins · N347
+- **E2678** A ruins scroll teaches only research the finder's own civilization may learn, as researchWhy asks (r
+- **E591** drifters fight for whoever pays, with a unit of the payer beside them and room in the army
+- **E592** fire: the ground's dryness by Rothermel (QT), the t² fire's heat across a gap (QU), and a chance in  · QT (N21) · QU (N22) · QM (N12)
+- **E3652** Fire and the wind (P34, cause B10: 'fire spreads by how wet the day is, not by the wind'; his rule o · P34 (N150, N176) · N798 · QDF (N865) · N865 · D310 (N206, N21, N22, N865)
+- **E593** a wooden building catches fire, and the nearest villagers of its side run with buckets (Mid's ignite
+- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
+- **E594** a fire burns its building and, every few seconds, may light a wooden neighbour; a building that burn
+- **E595** in a summer storm lightning strikes a wooden building now and then, and a forge throws sparks (Mid's
+- **E596** sickness: a town's people near its seat or a depot; more cases from outside in summer and winter, fe
+- **E597** each health beat: cases from outside, the spread β S I / N (QAQ), and each sick one cured by a heale · QAQ (N47, N48) · N47 · N397
+- **E509** A wild group's regard for each side (Mid's gangState, regardOf, addRegard, gangSync): peace and war  · D282 (N198, N199, N201)
+- **E510** Gifts (Mid's giftGain, QCD): each gift in the window buys less regard than the last, as the Danegeld · QCD (N201, N198)
+- **E511** Vassals and tribute (F28, Mid's 36-economy; Albert, Nov 5 11:16 (2): tribute, the tax rate parked; Q · QCG (N198)
+- **E512** A side becomes a vassal (Mid's makeVassal): by surrender, its army beaten and the lord's soldiers at
+- **E3511** P17: when he is the one made a vassal he is told the terms in one mail, the sheet in words: who his  · P17 (N150)
+- **E513** A lord's hand on a vassal (Mid's breakTies, demand, forceTribute, levy, releaseLevy): cut it loose (
+- **E2937** v177 (N670, the outside audit's finding 14): a demand takes whole units of a ware, so a vassal holdi · N670
+- **E3512** P17: a demand is remembered on the vassal (what, how much, when) for his lord's card, and he is told · P17 (N150)
+- **E514** A rebellion (Mid's rebel): a share of its villagers take up arms as rebels and its army turns on its
+- **E3515** P17: when he is the one who rises, his own army is not ordered to march on his lord's town: it stays · P17 (N150)
+- **E3513** P17: he is told when he rises against his lord, when his rising is crushed and when he is free, as a · P17 (N150)
+- **E3514** P17: his own rising (the Rise tile): refused when he has no lord, has risen already or his lord has  · P17 (N150)
+- **E3230** When a vassal's lord falls during its rebellion, the rebellion ends and its wave is called home; the
+- **E515** Each slow beat (Mid's vassalTick): a rebellion is crushed or wins its freedom; otherwise the vassal  · QP (N16)
+- **E2672** A rebel side that wins its freedom calls back the rising's wave, as a crushed one does; the wave had
+- **E516** A new map: no notice running, every group's regard at its start.
+- **E517** A vassal's soldier lost under its lord's colours costs loyalty; a foe its lord kills near its town e
+- **E625** a board at peace (Mid's 39-games, D322): the truce clock, the hidden age it opens, standing down, th · D322 (N222, N201)
+- **E626** a board truce: no two living sides at war and no notice running; how long it has held
+- **E627** the chronicle: the match's lines, kept to D322's chron, newest last · D322 (N222, N201)
+- **E628** standing down (demobilisation, as every peace since Rome): the soldiers at home above the keep go ho
+- **E629** once a second: the truce clock starts or stops; a year of it opens the hidden age for every side; af · D322 (N222, N201)
+- **E630** the three crowns and the overall (Mid's crownsOf): Wealth all a side gathered, War the cost of the e
+- **E631** the last step of the hidden age ends the match for everyone: everyone wins, the crowns say who won w
+- **E632** a side's people: its civilisation, and the bonus row it holds from the start (Mid's CIVS fx, applied · QCA (N154, N155, N156, N176, N185)
+- **E633** the War crown's count (Mid's warCredit): a side destroying another side's unit or building is credit
+- **E2695** An attack alert names the unit as the game shows it (its rank and civ name), not the shell's base na
+- **E634** a raid on yours: an enemy strikes or fells one of your things; told by the mail, by sight, by ear or · QCH (N223)
+- **E2744** An attack on yours is heard and felt as well as written (Albert: 'I haven't looked at the news feed 
+- **E663** New game (Mid's applyScenario and testField): the scenario's buildings and people placed by the plac
+- **E664** A scenario (D330): the age, the store and the research for you (or every court), the relations, the  · D330 (N229)
+- **E3615** The art trial (his N849: "Knights take forever. Can you make a small simulation to get to see the ne · N849 · D737 (N849, N844, N229)
+- **E665** The test field (D333): you and one rival at war, the other two gone, every store full, both armies d · D333 (N229)
+- **E666** the economy's part of the save: a finished game clears the save instead
+- **E3164** A save made before P14 kept his alarm as one list of his villagers: it becomes his side's. · P14 (N150)
+- **E3573** the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dr · P33 (N150, N176) · N800 · N802 · N824 · QDE (N824, N825, N826, N827, N828, N830)
+- **E3574** what the router may cross: the player's own walls are passed under; his other buildings only on the 
+- **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
+- **E3576** the water a channel brings: it flows while the noria and every piece stand finished and its end stan
+- **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
+- **E3014** water over her side at a tile, in kg a second (QCZ), and through a holed hull (QDA). Both are nothin · QCZ (N687, N690) · QDA (N690, N691) · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3165** What the menu and the computers read of the alarm: whether a side's alarm or Prep is on, where its r
+- **E1522** lineAt shared with the menu, so a Train tap is refused only when the order itself would be
+
+## combat.js
+
+- **E227** First Keep v100 · combat.js (floor 10): health, the blow (QBO, QBT), the foe (QAG, QAF), nerve and t · QBO (N69, N188) · QBT (N81, N82, N83, N18) · QAG (N36, N37, N188) · QAF (N35, N293) · QAI (N76, N188) · QAO (N45) · QBQ (N76) · QAJ (N39, N40)
+- **E961** the standards drawn this frame, kept so the lights put a torch on each after dark (v80's fire staff 
+- **E170** its numbers live in books/measure.js (D); nothing is typed here
+- **E406** the orders, missions and the War Director's measures and words; the groups on the march (ORD), the m
+- **E285** the Sides book (I) and the stances made in play, each pair's own; a new game forgets them
+- **E2202** each kind's wild group, read from the Sides book (I3) once at load instead of searched at every look · I3 (N158)
+- **E286** who belongs (the kind decides): a side's own are no group; an animal (I4) is a beast; a kind of the  · I4 (N158, N170) · I3 (N158)
+- **E287** a stance is the pair's own, or the book's start (I2); a treaty sets it both ways between its signers · I2 (N158) · N159
+- **E2200** war and friendship are the Sides book's own words (I1), read once, never written in the code · I1 (N158, N159, N198)
+- **E2521** a side's ally slot (its one ally, E505, the one it sends help to, E522) is kept by the treaty itself
+- **E288** the one hostility test (Mid's isFoe): never one's own; an animal is everyone's foe; one of a wild gr
+- **E3035** the Throne's garrison and the computers (v195, P06; N695, his locked decision D-004 in the first gam · N695
+- **E289** the wild looking at a side: an animal fights everyone; a group fights a side at war with it, but sta
+- **E937** tame: a unit of the wild (of no side, an animal or not) that is not attacking your side is not a tar
+- **E228** tiles from a unit to a thing: to a building's footprint, in the grid's frame
+- **E229** gone: pulled down (econ marks it) or dead (die marks it)
+- **E3559** Stone walls against foot soldiers (P31 items 159 and 167). Only a shot that breaks stone (D716: the  · P31 (N150, N176) · D716 (N797, N798, N814) · D714 (N797, N798)
+- **E382** a side knows a step of research by its key
+- **E383** the player's three squads (Mid's battalions): each one's plan by class, its shape, temper and intent
+- **E3600** P18, the standing order to send the wounded back (Claude's call in the record of Dec 21, his to over · P18 (N150)
+- **E2662** Courage on the War card's Mode (N565, D452): a soldier's share of a loss or of being outnumbered; Fo · N565 · D452 (N565)
+- **E2663** Formation from the War card's Mode (N565): Specialty gives each class its own shape (D453), Wide its · N565 · D453 (N565, N591)
+- **E2792** Broken soldiers and orders (Albert, Dec 2 05:42, N599): an attack order leaves a soldier who has bro · N599
+- **E3120** A shape's trade by its name (P15): the shield wall is laid as the wall's lay (D248, 'wall') and wear · P15 (N150) · D248 (N190, N430)
+- **E2921** v168 (N645: the researches that did nothing are given a use). Battalions did nothing a player could  · N645
+- **E3642** A shooter under an order stands and shoots (Albert, Dec 23 20:45, N863: "some horse archers ignored  · N863 · N864 · N796
+- **E3250** Whether a crowd of villagers would clearly win against their attackers (the square law with the odds · D469 (N606, N602, N607, N608, N609)
+- **E384** who is in which squad (Mid's rebattalion): each keeps its squad while its class has room in the plan
+- **E385** a squad's plan by class (Mid's sqPlan): a step of one under ten, five above, the whole squad at most · D227 (N176)
+- **E386** what a squad lacks, by kind to train (Mid's musterGap): its plan less its soldiers and those musteri
+- **E230** the blow's strength (Mid's dmgOf): its blow after research, blades worn by frost, rain or snow (D234 · D234 (N188)
+- **E2830** Rain or falling snow counts once past D459's wet, here as everywhere else (Dec 7 audit). The strengt · D459 (N557) · D234 (N188)
+- **E282** who counters whom (Mid's vsMul): the most of the striker's counters (D138 vs, its ranks' added) over · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · QBO (N69, N188) · QAG (N36, N37, N188) · QAF (N35, N293)
+- **E387** where a blow comes from (Mid's fromWhere): the cosine between the line's facing (its own and its com · D232 (N188)
+- **E355** QBO the blow on a unit: × the counter; a villager's javelin on game × D221; on a soldier, an animal' · QBO (N69, N188) · D221 (N170) · D231 (N188, N76, N16) · D228 (N176) · D141 (N188) · D355 (N278, N279, N280)
+- **E875** in the woods a missile is stopped by the trunks with chance 1 - e^(-stems x trunk x L), L the metres
+- **E876** in the woods the line breaks into one-on-one duels (Lanchester's ancient model, the Linear Law): a b
+- **E2728** A missile or a siege shot on a soldier is cut by his shape's vsShot: spread out, fewer stand in the 
+- **E2747** Hold survives a Move, and Pause (Albert, Nov 25 evening: 'Hold stops them in their tracks where they
+- **E2959** (v182; Albert, Dec 13, N676: "Only a few should separate not them all") on the move a detachment ans · N676 · D420 (N490, N600, N601, N602, N603, N676) · N600
+- **E1019** a struck soldier is heard: his own within crowd tiles (D-nerve) who stand idle, hold, or march sent, · N423
+- **E2706** an elephant struck by a shot or a thrown blow loses D463 panic × the share of its health the blow to · D463 (N570, N571, N573) · N573
+- **E2821** A Move during a fight means leave (Albert, Dec 7). An order to ground given while its men are being  · D420 (N490, N600, N601, N602, N603, N676)
+- **E231** a blow lands (QBO); it shakes the struck one's nerve by where it comes from (QAI), sends it off by t · QBO (N69, N188) · QAI (N76, N188) · QBT (N81, N82, N83, N18)
+- **E518** A blow on a shooter's stake, or on one of a wild group (its regard falls).
+- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
+- **E1017** ice-shy (Albert, Nov 11: "They see their comrades fall through the ice and they just continue"): whe
+- **E796** one who falls through the ice is lost, as any death, and leaves no body on the ice (under); a crack,
+- **E1280** a band told to bring a building down keeps its nerve while it is winning: a loss beside him shakes a · N432
+- **E3033** the Throne changes hands (v195, P06; N695): broken down by a side it does not fall; it is that side' · N695 · D496 (N677, N684, N695)
+- **E2694** Who felled a building is kept as killer, as for a unit (Albert, Nov 22: the fallen alert named the w · I1 (N158, N159, N198)
+- **E3401** P25: a man of his drowned is told the moment he dies (MENU.drowned): his cause and the spot, before  · P25 (N150, N176)
+- **E356** a building that falls pays its destroyer D233 of its price (Mid's plunderBld); game falls as a carca · D233 (N188) · N440
+- **E388** QAI a loss drains each armed soldier of its side within D231's crowd by 1 ÷ (D142 × n), n those near · QAI (N76, N188) · D231 (N188, N76, N16) · D142 (N76)
+- **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
+- **E3580** the outside audit, Dec 21, finding F1: the day's new harms (stones and hot water from the wall, a ti
+- **E3567** The campaign (P31 item 192; his Dec 21 words, N799: a siege's bodies and costs shown against its ris · P31 (N150, N176) · N799
+- **E232** QAF and QAG the foe (Mid's unitPower, groupPower, canBeat, foeValue): one its group can beat first ( · QAF (N35, N293) · QAG (N36, N37, N188)
+- **E389** Lanchester's odds above a half is exactly the ratio above one
+- **E2812** A soldier's group strength is worked out once a look, not once for every enemy he weighs (Dec 7 audi
+- **E2915** The war boat (v166; Albert, Dec 8, N642: a 10 m oared war boat with archers, "like an archer shaped  · N642
+- **E3554** Men on the wall walk (P31 items 153 and 157). A man stands on a wall piece's walk: atop holds its ti · P31 (N150, N176)
+- **E3593** P18 item 170, the chase that ends and the rout that goes home (his rule of Dec 21: a group breaks to · P18 (N150) · D729 (N796, N797, N798)
+- **E233** the best foe in reach (Mid's bestFoe), the nearest one (nearestFoe, round any point), the nearest fo · D11 (N112)
+- **E3550** A wave breaks the wall where breaking it opens a way: a piece with open ground on two opposite sides
+- **E2675** The goal ring round a target is round, measured as the reach is (edgeDist from the tile's middle), a
+- **E234** to within reach of a thing, with a short search (D147); a soldier on the target he was ordered at se · D147 (N114) · N447
+- **E235** a wave falls back to its seat, else to any building of its side
+- **E390** a soldier at home keeps to its yard: within D235 of its post or of its Town Center (Mid's nearHome) · D235 (N188)
+- **E236** a side's wave in the field: its soldiers at the start, so nerve can be read (QBQ) · QBQ (N76)
+- **E2928** v171, the Defend ring (Albert, N656: Nov 21 "tap Defend, then the unit or building; the defended one · N656 · N325
+- **E2819** One reset for every order (Dec 7 audit of v135; Albert: 'Can you fix it all'): what an older order l
+- **E3641** Hold on men who are moving means hold when you get there (Albert, Dec 23 21:29, N864: "The weird thi · N864 · N672
+- **E2795** Hold when the order ends (Albert, Dec 2, N600): Hold with nobody picked acts on the soldiers last or · N600
+- **E237** to a tile, or near one that cannot be stood on (a building's); no way there, it strikes a foe buildi
+- **E999** one route for a whole order (Albert Nov 11, N325: 'clean up how army is controlled wholly'): a soldi · N325 · D372 (N325) · N25
+- **E1000** the route of an order: the soldier nearest the middle of the group finds the way once; each other so · D372 (N325) · N447
+- **E3187** v198, P25, the open list's item 139 ("Tap to move and they don't move", never reproduced; found by a · P25 (N150, N176)
+- **E1001** a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it ca · D372 (N325) · J50 (N325, N465, N656)
+- **E391** a foe building in the way is struck (Mid's findBlocker)
+- **E1480** a soldier with no way to its foe (N470), its numbers (D400) · N470 · D400 (N470)
+- **E1481** what is in a soldier's way to its foe: the tiles on the straight line from it to the foe, one by one
+- **E1482** on each tile, the enemy building standing there (not the foe itself); the first wall or gate wins, e
+- **E1488** the wall or gate first; no wall or gate on the line, the first other enemy building; nothing, none
+- **E3648** A computer's Pioneers (the audit of fairness, A1 and A2, Dec 23; Albert, Dec 21, N796: "whatever one · A1 (N90, N625, N626) · A2 (N91, N625, N626) · N796 · N861 · D291 (N202, N370, N385, N796, N852)
+- **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600
+- **E1483** the enemy shooters (Shoot, built) within look tiles whose reach covers the soldier where it stands
+- **E1484** backing off: away from the middle of the shooters that reach it, spare tiles past the deepest of the
+- **E2717** No wall on the straight line to the foe: search a way that may pass through the foe's buildings (eac
+- **E3587** a chaser takes a new road when his road no longer leads to his quarry (Dec 21; found by the whole ch
+- **E1485** no way to the foe (N470): strike what is in the way (E1481), keeping the first foe and whether it wa · N470
+- **E3186** v198, P25, item 141 (an audit, Dec 19: a chase searches only D.chase tiles, so a man who picked his  · P25 (N150, N176)
+- **E1489** nothing to break: the old no way (logged, foe dropped, the told foe kept so it does not pick it agai
+- **E3181** v198, P25, item 141 (N731): a soldier whose chase finds no way no longer stands. Out of shooters' re · P25 (N150, N176) · N731
+- **E1486** a building falls: everyone breaking a building of that side goes back to the foe it was cut off from
+- **E2782** A wave's end is told with its reason (broke, stalled, lost, done, peace, or recalled), for the log
+- **E2466** a wave called back: a computer's wave sends home only the soldiers it set out with (its guard, choke
+- **E493** guards (Mid's escortPick, guardsOf): soldiers told to escort a caravan or garrison a stop keep to it
+- **E2963** (N676: "Fall back - keeps hold. It's the opposite of advance. Defend can have hold or not.. retreat  · N676
+- **E1046** the convoy: an escort that falls behind walks back to its caravan, and the caravan waits while any o · N30
+- **E2710** A wave sets out only on a whole route to its mark: with none it is no wave, and the attack says so (
+- **E372** the army: a side's soldiers, the kinds with a class (Mid's armyOf); BUSY names who keeps to its own 
+- **E392** a group dressed into its shape at a tile (Mid's formUp): facing from home to there, the squads in or
+- **E3121** The five shapes' numbers (D530) and a full turn, for the Crescent's arc and Loose's spiral. · D530 (N715, N716)
+- **E3122** figure(n, shape): the places of the five shapes on the Form tile (P15; his Dec 17 five: diamond, wed · P15 (N150)
+- **E3123** The Wedge: one man at the point and a man more in each rank behind. The Diamond: a block of men a by
+- **E3124** The Square, hollow: places round the edge of a square ranks deep (D530), the smallest that holds the · D530 (N715, N716)
+- **E3125** The Shield wall and the Crescent: ranks deep and at most most files wide, deeper when wider (D530).  · D530 (N715, N716) · D453 (N565, N591)
+- **E3126** slots lays the five shapes by figure, and the rest (Line, column, Wide, battery, choke, Loose, suppo
+- **E2727** Siege's Specialty shape is Battery, its own name (Albert, Nov 22), laid out as Wide is: staggered, a
+- **E2664** One shape's slots, [across, forward] in tiles from the group's centre front: Wide doubles the spacin · N565 · D453 (N565, N591)
+- **E2765** Loose, the first of the War card's Form (Albert, Nov 28): no formation, as an Attack is (Nov 25); th
+- **E407** the archers' arc (Mid's dress 'arc'): each on a circle of the arc's radius round the foe, a rank's g
+- **E2665** Specialty (N565): each class forms its own block in its own shape; centre blocks stack backward from · N565
+- **E2808** Forming up (Albert, Dec 2, N600; his four pictures: 65 archers took 2 min 46 s of game clock, some t · N600 · N605
+- **E2822** A soldier who broke picks no building until his next order (E1279); the next order is any forming-up
+- **E2826** One standard an order, carried in the middle of the men it formed up (Albert, Dec 7: 'the flags are 
+- **E3592** a standing group told a new shape keeps its middle where it was (Dec 22; found by v206's whole check
+- **E2667** Re-forms a group where it stands, facing the way it faces, after its Mode changes on the War card (N · N565
+- **E2796** Re-forming a group on the march forms it at the place it was sent to, not where it stands, and it ma
+- **E806** an order leaves its soldiers tired as a charge does (D247 slow, settling back with tired): give many · D247 (N190)
+- **E393** time to contact: a soldier in a drill fights where it stands when the nearest foe would reach it bef · D242 (N188, N273)
+- **E2824** A party sent to hold a narrow place stops short when a foe would reach it first; each side weighs it
+- **E394** idle soldiers form up at the building that trained them, one block per squad, else one block per kin · D241 (N188, N369, N600) · N369
+- **E239** a soldier's nerve (QAI): at rest it settles back (QP), faster by its own wall or tower; outnumbered  · QAI (N76, N188) · QP (N16) · QAO (N45)
+- **E2708** isEl: a soldier of the elephant kind (its stat tags)
+- **E2704** trample (Albert, Nov 23, N570): an elephant's blow also lands on every foe within its reach in front · N570 · D463 (N570, N571, N573)
+- **E2707** an elephant gone amok (routing) tramples whoever is within its reach, friend or foe, each at most on · D463 (N570, N571, N573) · N573
+- **E809** a soldier's nerve settles no higher than its full × (1 − D354 nerve × its side's exposure): cold and · D354 (N275, N276, N277)
+- **E2705** a foot or horse soldier fighting within the crowd of an enemy elephant loses D463 fear of nerve a se · D463 (N570, N571, N573) · N571
+- **E2741** A soldier running in under arrows does not break while the run lasts (the charge's seconds): to turn · N572
+- **E3470** P23: a gun's puffs of flash and smoke (D681), one for each shot a gun looses; kept apart from the tr · P23 (N150, N176) · D681 (N790)
+- **E3542** A shot in the air is drawn at its true size or at least a share of a man's height (a long shot along · D680 (N388, N789, N794, N795)
+- **E970** a soldier whose rout has run its time comes back to the fight: he turns on the nearest foe he can se
+- **E2823** A rival's soldier who rallies with no foe in sight is idle again, with no place of his own to hold, 
+- **E395** a broken soldier runs D231's run a step from the nearest foe (or toward home) at its own pace, for t · D231 (N188, N76, N16)
+- **E2837** Rally points (Albert, Dec 7: 'We def need rally points'; as in Age of Empires II, StarCraft, Warcraf
+- **E3597** P18 item 171, the lure: a feigned flight into an ambush, for every side (Albert, Dec 21, N796: a gro · P18 (N150) · N796
+- **E2670** A soldier walking but jammed in a crowd, no further along his road (D454, N566): first he finds his  · D454 (N566, N589, N636) · N566
+- **E2713** Progress is counted in tiles of road left, not the straight line to his place: a road that bends rou
+- **E3058** Only a man who has truly come further along his road marks his order as gaining (P25; found Dec 19 b · P25 (N150, N176) · N566
+- **E2759** A slow walker is not a jammed one (Albert, Nov 28, N589: his engines stood down on a bank): the jam  · N589 · D454 (N566, N589, N636)
+- **E2899** A queue is not a jam (v161, N636; D454). Each time a marcher comes further along his road he stamps  · N636 · D454 (N566, N589, N636) · N566
+- **E2703** struck: a foe's blow landed on him within the last scan (D.scan) and that foe still stands
+- **E3028** taking a boat (v194, P05; D494 board; his Dec 10 "pirates and commandeering"; N694). An unarmed boat · D494 (N683, N684) · N694
+- **E3029** pirates (v194, P05; D495; N694): a wild galley, the fifth of the wild's groups, with its own stance  · D495 (N684, N694) · N694
+- **E3026** war boats on their own (v194, P05; D494; his Dec 17 word of v193: "war boats don't attack war boats  · D494 (N683, N684)
+- **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
+- **E2961** (N676: "Held men on a move can fire or kill enemies on their way to the hold point"; "A man who fire · N676
+- **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
+- **E396** a soldier's day (Mid's solTick): nerve, healing by a shelter (QP), its drill; it keeps its foe while · QP (N16) · D238 (N188, N36, N37) · D132 (N114, N164)
+- **E408** a charge spent: the pace drops to D249 slow and settles back to the walker's own (QP, N16); while it · D249 (N190, N191, N16, N82, N572) · QP (N16) · N16
+- **E2807** Struck on a march (Albert, Dec 2, N600; his N423: if they are attacked they should kill the thing an · N600 · N423
+- **E2820** Struck while on an attack order at one man or one building, the party that struck becomes the order'
+- **E1565** a soldier on an order at a group fights his man on its front (E1564) in place of the one tapped; wit
+- **E2962** (N676: "to the death is only an attack command ... The concept of to the death is to stop them from  · N676
+- **E1278** a soldier told to attack a foe that walks out of sight goes on to where it was last seen, and does n
+- **E936** your soldiers leave anyone of the wild alone (any unit of no side: an animal, or one of the Natives, · N306
+- **E3182** the foe a chase found no way to is passed over until the breach's wait is out (E3181), so a soldier 
+- **E1279** a soldier who broke and ran does not walk back into a building on his own: until his next order he p · N432
+- **E2729** Archers in Crescent all loose at one foe: an archer of a group in that shape takes the foe a groupma
+- **E2669** A held soldier strikes the nearest foe within his reach, since the best foe the scan picks may stand · N565
+- **E2789** A soldier can strike a foe within his reach plus the slack (D461), an archer's reach by the ground b · D461 (N557) · N599
+- **E2800** A front (Albert, Dec 2, N600; it replaces the group a tap made, N490): a box over foes makes a group · N600 · N490
+- **E1092** an order to ground is obeyed (N368): a soldier sent to a spot looks for no foe while he marches ther · N368 · N423
+- **E2701** a soldier on the march (sent) does not stop for foes on the way, unless one strikes him: then he fig · N423
+- **E2702** a foot or horse soldier whose foe shoots, once inside that foe's reach and short of his own, breaks  · D249 (N190, N191, N16, N82, N572) · N572
+- **E3128** A man with a place in a formation (E2808) walks onto it from the tile beside it too (P15; his Dec 17 · P15 (N150)
+- **E2684** A march picked up again walks to its goal as march() does, near it when the goal tile cannot be stoo
+- **E3127** Hold is sticky (P15; his item 11, Dec 18: Hold as sticky as it used to be): a held man standing off  · P15 (N150)
+- **E1020** my soldier left idle far from his post (past the yard, D-yard) holds where he stands and does not wa
+- **E1036** an idle soldier walks home once: if his home spot cannot be stood on (built over, a tree, water) he 
+- **E1566** while the group closes, the band holds its ground and lets it come: a soldier whose man is out of re
+- **E397** QAJ the missile: projectile motion with quadratic drag (the arrow's, W10), loosed at A5's rise, step · QAJ (N39, N40) · W10 (N524, N189) · A5 (N39, N188) · N388
+- **E3583** the outside audit, Dec 21, findings F12 and F13: a flight asked for with no speed or a broken number
+- **E3556** Reach by real proportions, with the wind (P31 item 154, law QDD): a bow's reach is its flat reach sc · P31 (N150, N176) · QDD (N524, N189, N797, N808)
+- **E983** a bow's reach from a height: the arrow's flight (its drag and gravity, QAJ) at the speed that carrie · QAJ (N39, N40)
+- **E3471** P23: a Tower whose look has reached its Gun tower step (D680 towerGun) looses a gun's ball, drawn so · P23 (N150, N176) · D680 (N388, N789, N794, N795)
+- **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
+- **E3563** Stones and hot water from the wall (P31 items 157 and 165; D717). A man on the wall with nothing he  · P31 (N150, N176) · D717 (N799, N815, N812)
+- **E2930** v173, the eight sounds written and never played (N662; the sound book's event table and its missile  · N662
+- **E3474** P23 (item 13, "fire from ... gun towers and ship cannon"; P04's left muzzle flash): at a gun's muzzl · P23 (N150, N176) · D681 (N790) · D245 (N188, N39, N40, N388)
+- **E409** the orders' shared measures: a point of a tile, the tile of a point, the length between, a group's c
+- **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
+- **E3616** The engines' set-up is parked (Albert, Dec 23 07:26, N850: "Park the treb set up for now.. we have t · N850 · D718 (N799, N808, N816, N817, N850, N852)
+- **E3564** Engines set up on site (P31 items 160, 162, 163; D718): an engine whose stats give set-up hours (the · P31 (N150, N176) · D718 (N799, N808, N816, N817, N850, N852)
+- **E410** the walk over the straight line (Mid's routeK): the way by A* (QBL), its steps summed, held within D · QBL (N74) · D247 (N190)
+- **E1296** what befalls a band under an order is counted on the order (foe dead, lost sight, no way, broke, new · D335 (N230, N431, N440, N584, N587, N592, N864) · N440
+- **E411** a group's order you can follow (Mid's march): its tile, label, start and walk ratio; each soldier ca
+- **E2760** A new order wipes the jam memory (N589): a group told again while it walked kept the last road's cou · N589
+- **E412** each soldier's one word (Mid's armyStatus): rout, fight, rally (sent home, walking to the flag, or a · D247 (N190)
+- **E1560** attacking a group by its front line (N490, D420): a tap on one foe who stands in a group makes the g · N490 · D420 (N490, N600, N601, N602, N603, N676)
+- **E1568** a town's reach is the yard (D.yard) round its seat, where its own soldiers come out to fight, and th
+- **E1561** the group of a tapped foe: every live foe of his side within front.group tiles of him that the band 
+- **E2801** The tie of a set of men, in tiles: the longest link of the shortest tree that joins them (Prim's way · N601
+- **E2960** (N676: "Only chase till it's not a threat"; "The only way to neutralize an archer is to get to it an · N676
+- **E3645** A detachment lets go when its group is gone, however it went (found Dec 23 by the whole check on v22 · N676
+- **E1562** the band and its group, once a tick: the band is everyone still alive on the order, the group whoeve
+- **E1563** the group is closing when its middle moved toward the band's middle faster than front.come tiles a s
+- **E1564** a soldier's man: whoever struck him in the last look (D.scan) if that foe is a unit within his reach
+- **E2972** (v187; Albert, Dec 15, N677: "Held men should kill everything in reach ... held men just getting kil · N677 · N676
+- **E3555** The wall tower (P31 item 155): made from a Wall's card the way a gate is, it takes that piece's plac · P31 (N150, N176)
+- **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
+- **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
+- **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
+- **E3568** Wall upkeep (P31 item 166; D721): at each turn of the year every side pays its rate of each finished · P31 (N150, N176) · D721 (N808, N820)
+- **E3594** thirst and wounds take health without a blow (Dec 22; found by v207's whole check, the held detachme
+- **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E3634** Every unit is drawn from eight sides, and turns to its work (Albert, Dec 23, N852, answer 11: "Bring · N852 · N856
+- **E2955** (N675) war boats can be sent at a boxed group: each takes the one of the group nearest to itself as  · N675
+- **E413** the obvious order for what is picked (Mid's order, Albert Nov 2): a foe is fought, a beast hunted, a
+- **E946** an order you give marks each unit sent: its foot ring stays green from the order until its walk ends · N17 · N423 · N429
+- **E2952** (N674) hold stays through an attack: soldiers on hold sent at something out of reach go to it, strik · N674
+- **E1027** Focus (Decisions Nov 11, #17; Design 08, Nov 12): a villager is focused only when her Attention is F · N437
+- **E1053** Attention (Design 08): Normal is the default and no tap focuses; Focus pins a villager to the find o · N437
+- **E1301** a villager you walk to a spot yourself remembers it (park), so she is not sent home from it when idl · N441
+- **E1293** villagers sent to a find no path reaches within the search (D230) are told so at once, rather than g · D230 (N112, N446, N447, N792, N721) · N437
+- **E475** a support troop told: a priest at a foe converts, a spy at a foe building sabotages, else it walks t
+- **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
+- **E2909** The fishing boat's round (v165; Albert, Dec 8, N642: fish as "flat berries"; D481). The boat is not  · N642 · D481 (N640, N642, N643, N644) · N365
+- **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
+- **E2766** A Move notes its forward, the way from the group's middle to the place (Albert, Nov 28: "toward the 
+- **E1567** the order is marked; an order at a foe is marked foe (E1291) and, when the foe is a unit in a group,
+- **E1002** Defend (Albert Nov 11, N325: 'Defend goes right to the attack', no spot to pick): of the foes now st · N325 · D373 (N325)
+- **E1101** what of mine is under attack: every hostile whose target is mine and alive (one finder for Defend an · N378
+- **E1102** the army's fronts: my soldiers and support grouped by their order, with those outside the home zone  · N378
+- **E414** missions: a mission's soldiers, the hostile soldiers a group sees near it, and the chance (QAF) of t · QAF (N35, N293)
+- **E415** each beat: every order's centre, count, fight and time left, arrived once all have stopped (Mid's or
+- **E416** Go (Mid's hudFire, hudGo): a squad's idle soldiers, else the army's, march on the crosshair as one o
+- **E417** who can still reach a fight in time, fastest first, until the fight is even (Mid's reinforcePlan); g
+- **E418** the War Director: the soldiers of a kind that can go, the crosshair's tile, a move's wait in seconds
+- **E2767** Advance and Fall back (Albert, Nov 25 and 28): a holding group steps D.advance tiles along its forwa
+- **E1430** Fall back (N465): the picked soldiers that fight find the nearest enemy within look tiles of their m · N465
+- **E1431** Fall back: the spot is straight away from that enemy, past the farthest reach among them plus ranks 
+- **E1432** Fall back: each soldier remembers the enemies it left (one shared record holding them, so the group 
+- **E1433** Fall back's beat: the soldiers falling back, grouped by the enemies they left
+- **E1434** Fall back's beat: once none of a group is still marching they have re-formed, so each goes back in a
+- **E419** the Director's three moves (Mid's DIRECTS): each returns what it says, a reason without its bang whe
+- **E1276** Stand: the picked foot and archers lock into a line where they are, foot in front and archers behind
+- **E421** the narrow at a tile: the open ground across the facing, a tile at a time each way until a wall, a t
+- **E422** the nearest cover (Mid's coverNear): an open tile with forest within D252 cover, within D252 find of · D252 (N190)
+- **E423** an ambush in place (Mid's ambushTick): once there it goes to ground (no foe sees it); a foe within r
+- **E3140** P22, the walking line behind (the open list item 15; N720, D540): stretches where each of his groups · P22 (N150, N176) · N720 · D540 (N720, N721)
+- **E3141** What a stretch cost: for the walking men, the share of pace lost to the mud on their tiles, and the 
+- **E3142** Every D540 every seconds: the walking men of each of his orders (afloat left out: no ground to show) · D540 (N720, N721)
+- **E3538** A stretch of the walking line is laid only when the same men of the order are walking as at its last
+- **E3143** The stretches drawn under the orders' lines: a dark edge, then the colour (C62; plain in his side's  · C62 (N720)
+- **E424** your groups on the march (Mid's drawOrders): a dashed line to where they go, a ring there, the time 
+- **E1291** an order at a foe (a unit, building or wild thing not one's own) is marked foe: its band draws no da · N436
+- **E2697** Route tracker (Albert, Nov 22: route trackers for armies to mark the path): a group on the march, at · P39 (N190)
+- **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
+- **E2834** Villagers fight (Albert, Dec 7; D469): each beat the soldiers striking a villager hand to hand are f · D469 (N606, N602, N607, N608, N609)
+- **E2757** the safety net (Albert, Nov 28, N587): a part that fails is told to fault() (E656) and skipped, and  · N587
+- **E3557** A building shoots empty (Albert, Dec 22, 20:08, N843, of his own Dec 21 ruling N798 after a match on · N843 · N798
+- **E1026** a tower, Town Center or castle shoots: its reach is measured from the tile it stands on. A building 
+- **E1010** which villager a wild animal is fighting, gathered once a step; before, every villager searched ever
+- **E398** in reach: it faces its foe; a shooter reloading with a blade near steps back (Mid's KITE), then stri
+- **E3608** Two units face eight ways (Albert, Dec 22, N844; a trial on the Hoplite and the Knight before all 51 · N844 · D735 (N844)
+- **E1541** a bowman stepping back from a foe (D-kite) walks there in a straight line, not by a found way, so ev
+- **E1487** out of reach and no path: look for one; none, the soldier breaches (E1485)
+- **E3032** the Natives' beat (v195, P06; D496): while the Natives hold the Throne one man of the garrison grows · D496 (N677, N684, N695) · D280 (N198, N199)
+- **E1435** the war beat: squad orders, then those falling back
+- **E240** the bars: a unit's or building's health, when it is hurt and in sight; the crosshair of the player's
+- **E1043** one health bar: the war module draws its bars with the world's own (index.html bar), not a line-for-
+- **E3627** A sick man in danger has a yellow bar that pulses (Albert, Dec 23, N854: "Go with your suggestions f · N854 · D311 (N206, N47, N48, N397, N854) · C81 (N854)
+- **E3601** P18, sickness shown on the man (his N806: wounded or sick people shown so you can tell; Dec 23, his  · P18 (N150) · N806 · N849 · C79 (N806, N849)
+- **E2839** Priests convert by themselves (v139; Albert, Dec 7, asked for priests to be worked out from the olde · N611 · D265 (N194, N611)
+- **E2838** A spy lives through what he does (Albert, Dec 7: 'My spy gets killed. What's the point of a spy then · D267 (N194, N606, N610)
+- **E3532** A damaged building of no side drawn among the players (a native's, a rebel's) has its health bar in  · N793
+- **E399** the missiles in flight (N388): each is its look's picture from the Sprites book, drawn once a size a · N388 · D12 (N112) · D245 (N188, N39, N40, N388)
+- **E3472** P23 (the open list, items 13 and 36): a shot's picture is drawn at its true size or at least D680's  · P23 (N150, N176) · D680 (N388, N789, N794, N795)
+- **E3473** P23 (item 13, "Bigger fire on arrow volleys, and fire from trebuchets"): a burning shot trails a str · P23 (N150, N176)
+- **E400** a blow's sparks (Mid's sparkDraw)
+- **E960** an army's standard groups the soldiers of one order, one rally or one march (Albert, Nov 10, N17 #8: · N17
+- **E401** the standards (Mid's drawStandards): a group of D sprites' least on the move carries its side's flag
+- **E3001** an army's standard from his picture, in the army's side colour, in place of the drawn pole and flag;
+- **E329** a gate is shut to a foe of its owner, and to an unknown walker (the seal's foe)
+- **E238** QAF a group's power: each one's health × its blow (Mid's dmgOf), the blow at least D194, over D193 p · QAF (N35, N293) · D194 (N157) · D193 (N157, N188)
+- **E283** QAF the odds an army gives itself against a side, the one home the computers read, counting only the · QAF (N35, N293) · D193 (N157, N188)
+- **E284** against theirs: its soldiers, its towers (not its seat) at D177 each, its people at D192 (Mid's powe · D177 (N157) · D192 (N157)
+- **E465** priests, medics and spies (Mid's 14-sim-troops, spyTick): the support troops' own work, the heal of 
+- **E466** a hand on a runner that did not get away: a prisoner, not a blow (Mid's soldier tick; riders catch t
+- **E467** a student stands still; a spy keeps to its own work; a priest converts when sent, else priests and m
+- **E2840** Priests and medics picked together with soldiers go with those soldiers (v139; N611: in Warcraft III · N611
+- **E468** walk with the army: to the nearest soldier of the side out, a few paces behind it (Mid's followArmy)
+- **E469** a priest beside a foe for D265's time turns it; walking off lets the spell fade; with no room the sp · D265 (N194, N611)
+- **E2825** A soldier turned by a priest brings none of his old orders with him (Google's read of v135, Dec 7): 
+- **E3002** one name for a thing wherever it is shown (v193; Albert, Dec 17, N683: "I want to make sure the name · N683
+- **E982** a healer heals everyone of its side within its reach, villagers too, as Age of Empires II's monks do
+- **E3599** P18, engines mended (Albert, Dec 21, N805: siege units cannot go into the medical building; they sho · P18 (N150) · N805 · D732 (N805)
+- **E3588** P18 items 172 and 173, healing and wounds (Dec 22; his rulings of Dec 21, N804 and N805). A healing  · P18 (N150) · N804 · N805 · D728 (N804, N805, N832, N842, N871)
+- **E470** the wounded heal by the best healer of their side in reach, a hospital or a medic, not the sum: the  · QP (N16)
+- **E3204** no one heals a starving man (a Medic cannot mend hunger), so a Medic beside him does not hold off D5 · D570 (N735)
+- **E3595** wounds are not counted twice (Dec 22; found by v207's whole check, the thirst rule: dead 90 s on whe
+- **E3054** A Medic who heals a man is marked with the time (tendT), so she is drawn tending (v196, P09; her Ten
+- **E3603** The wounds line as he ruled it on Dec 22 (N842: "30%", "I meant 30% under", "Drop the dying"): a per · N842
+- **E3391** a spy by night (Albert, Dec 19 20:55, N773: "Harder."; D650): the distance at which a foe sees throu · N773 · D650 (N773, N774, N218, N215)
+- **E471** a shooting building watches for spies within its sight of one, more with research (Mid's watchtower,
+- **E3392** a foe's shooting building watches a spy within its distance by this light (E3391)
+- **E3393** a computer's spy counts a building guarded by a tower of its side within that tower's distance by th
+- **E3203** a starving man keeps no veil: a Spy, or a Scout sneaking, is seen, tapped, boxed and aimed at while  · N735
+- **E472** a spy is unseen unless a foe's soldier or watching building is near; by a foe's building it reads th
+- **E3394** a foe's soldier sees through the veil within the soldier's distance by this light (E3391)
+- **E3202** A starving Spy is found out and goes looking for food (Albert, N735: "Eventually a spy has to die or · N735 · N736
+- **E473** the computers' spy: it takes the first unguarded building it sees that can be sabotaged
+- **E474** sabotage (Mid's sabotage): a building burns a share of its health or stalls and loses the head of it
+- **E2938** v177 (N670, the outside audit's finding 6): a spy's stall takes the first out of a line. It did so w · N670
+- **E582** the wild's guards and travellers, the robbers' raids, the computers' detachments and the scout (Mid'
+- **E583** a guard keeps to its home: it looks for a stranger near home (a raider, near its reach), lets go pas
+- **E584** a defender weighs a stranger now and then: it fights with probability V / C, C the stranger's streng · QAH (N38)
+- **E585** a traveller joins the first side to meet him, as villagers (on its rally job), or as food when the t
+- **E586** one weighted draw: p = w_i / Σw (QAR) · QAR (N49)
+- **E587** now and then the robbers send a band from the camp nearest a side at a villager or caravan of any si · D307 (N205, N274)
+- **E2761** a raid's go-home time has its own name (backT): it shared back with the fall-back tile, which the ma
+- **E3650** Pirates come for any side's boats (the audit of fairness, C1, Dec 23; Albert, Dec 21, N796: "whateve · C1 (N102) · N796
+- **E3144** P22 (the open list item 109): a floating word on an event the game already tells him of, a man of hi · P22 (N150, N176)
+- **E588** a computer hires drifters it can pay for, and sends half its idle army at the nearest find while not
+- **E813** a scout set to Stealth (its card) goes on foot at D224's sneak and takes the spy's veil (E472): unse · D224 (N13, N173, N181, N185, N198, N281, N328, N345)
+- **E589** a scout left to itself goes for a find whose guards have fallen, else loops the land
+- **E519** Field traps (F25, Mid's trapsTick, trapShown): hidden from all but their side, its allies and a side · D280 (N198, N199)
+- **E520** A trap sprung: caltrops spike each walker once a while and wear flat; the others go off once; a net 
+- **E667** the war's part of the save: the waves, the orders, the relations, the squads
+- **E3232** The pirates' clock is saved and loaded with the war: after a reopen a galley came within seconds eve
+- **E691** a captive is taken alive: gone from the field with no corpse, no killer and no blow to anyone's nerv
+- **E3475** P23: the shots in the air and the guns' puffs, for the tests. · P23 (N150, N176)
+
+## ai.js
+
+- **E241** First Keep v100 · ai.js (floor 11): one brain for every computer's side, three personalities (D303:  · D303 (N202, N203, N222)
+- **E170** its numbers live in books/measure.js (D); nothing is typed here
+- **E1401** a computer's personality is the one dealt for this match's seed, dealt once a seed and kept, so a sa
+- **E242** the seat, and the hands it trains
+- **E243** the shells a side can pay for that tick a capability
+- **E3649** A computer mans and stocks its own wall (the audit of fairness, A4 and A5, Dec 23; Albert, Dec 21, N · A4 (N170) · A5 (N39, N188) · N796 · N799
+- **E244** each yield's camp: the drop-off that takes it in
+- **E1400** each match deals every computer its plan from the match seed (D390, N460): a number stream of its ow · D390 (N460, N202) · N460
+- **E2460** after every side's plan is dealt, each draws two more from the same stream (D390), so the plans deal · D390 (N460, N202)
+- **E3040** a Rival match is dealt (v195, P07; D498): every computer is dealt as ever from the seed, then given  · D498 (N697, N684)
+- **E2692** Each computer is named after the personality it was dealt this match (Albert, Nov 22 18:55, option a
+- **E245** a spot: the nearest free footprint to a point, searched in rings, kept off the home's own ring so th
+- **E2461** a spot (D390, Albert Nov 21: the enemies do the same thing every game): each ring round the point is · D390 (N460, N202)
+- **E2687** Variety (Albert, Nov 22: every game played the same, towers in the same spots): a computer's site is
+- **E686** a site the computer cannot pay for, or may not build, is not searched for; the search asks each tile · N422 · N84
+- **E3631** A computer takes a posted villager to build last (found Dec 23 when every side was given a seventh v · N852
+- **E331** an arc of wall round the Town Center facing the middle, four-connected; its two squares nearest the 
+- **E3553** A gate is three tiles wide (P31 item 156; ruled triple, N808). It lies along the wall: the axis is t · P31 (N150, N176) · N808
+- **E434** the narrowest gap on the road to a foe (Mid's gapOnRoad): from D251 ai.from tiles out to half way, e · D251 (N190)
+- **E435** the computer holds a gap (Mid's chokeClaim): once each D251 ai.every, with enough idle foot, files d · D251 (N190)
+- **E525** what a side stands, raises, trains and has queued, asked of the things themselves
+- **E526** the by-need plan's eyes (QCM, QV): the seconds to the bell, what one more hand earns at the best fin · QCM (N24, N202) · QV (N23, N24)
+- **E682** a computer's estimate of what one more worker earns on a yield is kept for the slow beat (D182: the  · D182 (N122)
+- **E527** the army a side keeps: its personality's ceiling plus D291's armyAge an age, at most D226; at peace  · D291 (N202, N370, N385, N796, N852) · D226 (N176) · D285 (N198, N199, N202)
+- **E3633** The computers spend to win (Albert, Dec 23, N852, answer 10: "They should spend to win."; D291 chest · N852 · D291 (N202, N370, N385, N796, N852)
+- **E2775** Every character fills its army by the middle of a match (rule 3): from fill s of match time the army
+- **E2788** The computers' ramp (Albert, Dec 1 2026, N598; D468): while a computer has fewer than the ramp's vil · N598 · D468 (N598)
+- **E1402** an aim put aside (D391) is passed over for its time: the age, the army, the place that trains the ar · D391 (N460, N202)
+- **E2673** A computer's build goal asks its gatherers for what the build loop waits for: the larger of the pric
+- **E528** the counter (QCN, Mid's bestCounter): among the soldiers it can train now, the best answer to what i · QCN (N202)
+- **E1405** the class it likes this match (D390): with no foe in sight every other soldier is of it, the turns b · D390 (N460, N202)
+- **E529** a computer's turn, every D304 react s (Mid's think), in Mid's order: a site nobody raises, homes, dr · D304 (N202)
+- **E649** a computer chases its crown (Mid's chaseCrown): the wellbeing chaser builds each place of care it la
+- **E1021** a computer thinks in slices across steps (E684): its hall can fall between two slices, and the next 
+- **E2731** A computer whose last Town Center has fallen but whose villagers live on tries to rebuild (Albert, N
+- **E3638** A computer with no Town Center lets its men out (Dec 23, his 123-minute match on v221, N861: White's · N861
+- **E3175** A computer with no Town Center still sounds its All clear (E3166), so the villagers its alarm or Pre
+- **E3584** the computers' water (P33; his talk record: the computers doing all of it): in the Water wheel's age · P33 (N150, N176)
+- **E530** shelter before it is needed: a Home (the Apartment is cut, Nov 28) when the people come within D152  · D152 (N202)
+- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E531** a drop-off where D291's crew work a yield whose nearest find stands far from one · D291 (N202, N370, N385, N796, N852)
+- **E532** the shift to plots: one at a time, never more than the hands on its yield, when it beats the wild fi
+- **E533** the age: once the town is big enough (D176) it saves for the next; a save once begun holds until the · D176 (N202) · D290 (N202)
+- **E2966** (v184; Albert, Dec 13, N676: "13. Agree. Fix it."; his 171-minute match: White sat on two or three v · N676
+- **E534** the town grows while one more villager pays its price in the time left (QCM), and not while it saves · QCM (N24, N202)
+- **E2778** The army comes first from fill s (rule 3) for villagers too: past then, while its army is under its 
+- **E1404** villagers stop at the personality's cap times its match share, and never past the room the army aim  · D391 (N460, N202) · N460
+- **E535** its personality's buildings in order (D303 build); while saving, only the first; a second barracks o · D303 (N202, N203, N222)
+- **E3646** A computer's first Barracks is not passed over for something cheaper (found Dec 23 by the whole chec · N598
+- **E2777** No walls or towers while a computer saves for its next age (v128, on his "Build" to fix the slow sta
+- **E330** the computer's wall ring: from its age, with stone, a few pieces a round, gates first, while it keep
+- **E536** faith and care: priests with an army, Zeal on the soldiers fighting, medics (Mid's think)
+- **E3656** A computer shut out by a wall gets its means at once (found Dec 24 by the siege soak: his side idle  · D289 (N202, N600, N676)
+- **E3648** A computer's Pioneers (the audit of fairness, A1 and A2, Dec 23; Albert, Dec 21, N796: "whatever one · A1 (N90, N625, N626) · A2 (N91, N625, N626) · N796 · N861 · D291 (N202, N370, N385, N796, N852)
+- **E537** engines to break what soldiers cannot, by D291's cycle and the age's late engine · D291 (N202, N370, N385, N796, N852)
+- **E3637** The computers and the Heavy trebuchet (Dec 23; his rule of Dec 21, N796: "whatever one can do all ca · N796 · A3 (N64) · D291 (N202, N370, N385, N796, N852) · D286 (N198, N199, N367, N857)
+- **E2861** A computer deals at the Market (v146, D476; Albert, Dec 8 2026: fair is for everyone). On its turn,  · D476 (N623)
+- **E3619** A computer deals for what it is saving for (P11, item 130: "The computers don't sell surplus or try  · P11 (N150) · N851
+- **E538** research while not saving: its personality's list in order, each through the first step it waits on; · D291 (N202, N370, N385, N796, N852)
+- **E539** the hands by need (QCM): the goal and what is due are the cost; the bottleneck is the yield with the · QCM (N24, N202)
+- **E1403** an aim that has not moved for stall s (the same aim with the same age, the same soldiers or the same · D391 (N460, N202) · N460
+- **E2719** A villager working a post (a quarry, mint or other workplace) may be given too when no loose one of 
+- **E540** a hand moves to the bottleneck from a yield the goal does not need whose store does not then run out
+- **E2718** Among yields none of which is short, the giver is the one with the most in store (then the most hand
+- **E541** with nothing short, the personality's mix: no stone and less gold in the Stone age, no iron before t
+- **E3167** Villagers the alarm or Prep sent in are not put back to work by the computer's economy until All cle
+- **E542** every waiting or idle villager goes to the first yield in need it can find work for, else the one pa · N337
+- **E688** a computer's soldier holding a choke whose time is up, or sent to help an ally and still there D285' · D285 (N198, N199, N202)
+- **E2932** v175, the computers use the Defend ring and the mass garrison (N664; the numbers D487). posts: a blo · N664 · D487 (N664)
+- **E3166** A computer rings its alarm by his rule (E3162): when a foe has struck one of its villagers or buildi · D550 (N725) · D291 (N202, N370, N385, N796, N852) · D487 (N664)
+- **E3598** A computer's lure (P18 item 171, E3597; D731): once in each turn of its thinking, a computer with en · P18 (N150) · D731 (N796)
+- **E2463** with no wave out it holds a choke on the road to the side it bears the grudge against (D390), while  · D390 (N460, N202)
+- **E2933** v175, the computers take and use vassals (N664; the numbers are the vassal book's own, D283 and D281 · N664 · D283 (N198, N199) · D281 (N198, N199)
+- **E543** the computers' economy (Mid's aiEconomy, without surplus selling, Albert 11:16 (5)): staff an idle s
+- **E2827** A rival's caravan with no route is given one at the head of its side's economy turn, at most once ev · D291 (N202, N370, N385, N796, N852)
+- **E2912** The computers and boats (v165; Albert, Dec 8: the computers use what there is). A computer that is n · D291 (N202, N370, N385, N796, N852)
+- **E3651** A computer's war boats sail while it saves (found Dec 24 by the whole check on v225's line, the rule
+- **E2916** The computers' war boats (v166; D291 econ.warBoats). While a side it is at war with has a boat or a  · D291 (N202, N370, N385, N796, N852)
+- **E1407** the brewer is the personality dealt for this match (D390), not a fixed side · D390 (N460, N202)
+- **E544** the war (Mid's decideWar, QAF): a wave out is judged by its progress (D289): a blow or a step nearer · QAF (N35, N293) · D289 (N202, N600, N676)
+- **E3168** A computer boards up sparingly (his item 136), after its archers are sent into its towers (so its vi · D283 (N198, N199) · D550 (N725)
+- **E3251** A computer does not ring its alarm against a raid its villagers there would clearly win by ganging u · P14 (N150)
+- **E2918** A computer's wave by sea (v167; D291 econ.ferries, boardWait, ferryMax, landR). When a wave has a ma · D291 (N202, N370, N385, N796, N852)
+- **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
+- **E3046** the bridge is laid and built (v195, P07; D499): every piece paid for at once and laid from its own s · D499 (N698, N684)
+- **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
+- **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
+- **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
+- **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600
+- **E2772** The whole army goes (Albert, Nov 28: "All four", rule 1): a wave takes every free soldier, keeping i
+- **E1406** the side it bears a grudge against this match (D390): its odds on that side read grudge times higher · D390 (N460, N202)
+- **E3233** A computer with no free men for a wave does not send one: the wall step asked for the first of none 
+- **E545** the wave sets out, its guard kept home; a few riders go for the foe's nearest drop-off to draw the d
+- **E2711** A rival no route reaches now is left alone cool s, so the next turn weighs another (Nov 24: red sent
+- **E3049** a crossing counted (v195, P07): a computer has crossed the water to a foe when a ferry wave of its l
+- **E2773** Allies go together (rule 2): a computer weighs a rival on its own free soldiers and its computer all
+- **E3654** A wave waits at a wall only for Pioneers who are at work (found Dec 24 rereading E3648 before his ev
+- **E2967** (v184; N676: "they try different routes ... like a smart real player. If they are getting crushed go · N676 · D289 (N202, N600, N676)
+- **E2462** what a wave marches at, as dealt (D390): seat, the foe's Town Center; near, the foe's standing build · D390 (N460, N202)
+- **E522** The computer's relations (Mid's aiDiplomacy, allyDuty, peaceAll): its personality's bold and the dif · D304 (N202) · D285 (N198, N199, N202)
+- **E3510** P17, item 83 (Albert, Dec 15, N677: a computer may make him its vassal, "Sure why not."): a computer · P17 (N150) · N677
+- **E523** Dynamic Diplomacy (Mid's LEAGUE, leagueTick): when one side runs far ahead, the others (not the play
+- **E3037** Rival mode's play log (v195, P07; D498; N697): a record of the match in hand, one entry a side: its  · D498 (N697, N684) · N697
+- **E3044** Rival mode's safety net (v195; Albert, Dec 19: "implement built in safety nets"): the game calls its
+- **E3586** Rival mode's safety net, narrowed (Dec 21; the outside audit's fix list, item 3; Albert, N831: "Buil · N831
+- **E3038** a match is filed (v195, P07): at its end, or at the next match's start if it was left. Shorter than  · D498 (N697, N684)
+- **E3039** his habits (v195, P07): from his side's entries in the play log, the newest weighing most: his villa
+- **E3041** the briefing (v195, P07): what the rivals have read about him, in the mail when a Rival match begins
+- **E3234** Rival mode's recovery runs when its start fails: the guard answered success on a failure, so a broke
+- **E3042** the Playbook sheet and the Rival rule (v195, P07): the Score sheet's tile opens the Playbook: what t
+- **E712** the computers' first buildings (D342), standing and free when the match begins: Mid's handicap for a · D342 (N244)
+- **E683** the computers' clocks start spread over one turn (react ÷ how many), so no two think on the same fra
+- **E668** the computers' part of the save: their clocks, plans and minds
+- **E2674** The computers' dealt plans are saved with the game and taken back on load, so an old save keeps each
+
+## sound.js
+
+- **E250** First Keep v100 · sound.js (beside the stack): one player for every recipe in books/sound.js (H). Li
+- **E251** The ear is the camera, at a height (QAX); a struck thing rings by its material (QAY); snow lowers th · QAX (N58) · QAY (N59) · QBX (N88)
+- **E252** each channel's volume steps, the one in use first (HX10) · HX10 (N149)
+- **E3320** A resume that never answers counts as failed (P24; Albert, Nov 13, N349, and Dec 15, N677: after a c · P24 (N150, N176) · N349 · N677 · HX12 (N349, N677)
+- **E253** a phone opens its audio only on a touch
+- **E953** a sound that will not come back (Albert, Nov 10, N17 #10 and #19): a phone call leaves iOS's audio i · N17 · N349
+- **E2813** A rebuilt sound starts its clock again at nothing, so the times each sound last played are thrown aw
+- **E2975** (v187; Albert, Dec 15, N677: "If slid up and closed the browser for a call. It didn't come back. It  · N677
+- **E3321** the old player is closed and a new one made: after a call or a return (E953, E2975), when its resume
+- **E254** the Ring/Silent switch silences the game; the player's music plays on (HX8) · HX8 (N148)
+- **E723** the sound engine is woken the moment it is made: a phone makes it asleep until a gesture resumes it,
+- **E255** a battle's many blows never clip a phone speaker
+- **E697** the page hidden, the sound engine is suspended and resumed on return (was closed, as SoRen's sound.o
+- **E2220** one panner for a whole sound, not one for each of its parts (a knock is up to four): fewer nodes mad
+- **E256** QAY: each mode dies with time constant tau ÷ Hz, to 80 dB down · QAY (N59)
+- **E257** QAX: the ear sits over the screen's middle at the height a lens of HX1's field of view needs to see  · QAX (N58) · HX1 (N58)
+- **E258** full within the closest zoom's height, then falling as 1 ÷ distance (the inverse-square law in ampli
+- **E259** the camera's height in metres: half the view's width (the screen's width over the zoom, halved) over · D85 (N112, N258)
+- **E260** QBY: a sound with a reach is full within floor × reach · QBY (N89)
+- **E261** the air is full: an alert never waits
+- **E262** thunder comes after its flash by the distance ÷ the speed of sound
+- **E263** QBX: rain drowns the far and quiet first · QBX (N88)
+- **E264** the player's volume for this channel
+- **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
+- **E2930** v173, the eight sounds written and never played (N662; the sound book's event table and its missile  · N662
+- **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
+- **E2744** An attack on yours is heard and felt as well as written (Albert: 'I haven't looked at the news feed 
+- **E3322** A warning of his is heard wherever he looks (P24; N662, Nov 25: warnings belong in sound and on the  · P24 (N150, N176) · N662 · HE3 (N662)
+- **E265** ambience as events: a bird from a tree in view by day, a cricket in the dark, never in winter; when  · HX4 (N12, N145, N203)
+- **E266** QBX: the air's top falls with snow cover, on a log scale · QBX (N88)
+- **E563** the wind is heard as hard as it blows (HA4, HX4) · HA4 (N146, N203) · HX4 (N12, N145, N203)
+- **E3583** the outside audit, Dec 21, findings F12 and F13: a flight asked for with no speed or a broken number

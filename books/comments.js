@@ -1,4 +1,4 @@
-// Book · E Comments: every comment of the code, one entry a code, written once. The code carries only the code (// E12); 4. COMMENTS shows them, 5. MASTER ties each to its code, laws and citations. Edit here only.
+// Book · E Comments: every comment of the code, one entry a code, written once. The code carries only the code (// E12); docs/index/MASTER.md ties each to its code, laws and citations (tools/index.py). Edit here only.
 BOOK("comments", {
  "E687": {"text": "past the lane beside a building, the next ring a pace further out, as many rings as the most people need (Mid's spot further out): every paid unit stands somewhere"},
  "E688": {"text": "a computer's soldier holding a choke whose time is up, or sent to help an ally and still there D285's stay s, goes back to the pool for the next wave (Mid's state 'home', 17-ai and assist)"},

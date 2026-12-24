@@ -1,0 +1,795 @@
+# First Keep · 3. Index and Citations (the cross-check)
+
+Written by `tools/index.py`, never by hand. Every law matched to its sources and to what uses it, and every source to what uses it.
+
+## By law
+
+- **QA** (Sky and time) Sun height: sin a = sin φ sin δ + cos φ cos δ cos H → N1, N2 · used by A7, D99, D341
+- **QB** (Sky and time) True sun, moon and planets: Meeus and JPL elements → N2, N3 · used by D292
+- **QC** (Sky and time) Moon lit fraction: (1 − cos ψ) / 2, ψ the Moon's elongation from the Sun (0 at new moon, 180° at full; the gam → N2 · used by D292
+- **QD** (Sky and time) Day's edges: the day's light by the sun's height, through the twilights at civil −6°, nautical −12° and astron → N2 · used by D369
+- **QF** (Sky and time) Colour from temperature: black body (stars via colour index, flames by kelvin) → N4, N5, N54 · used by D316, D318
+- **QH** (Climate) Rain or dry: two-state chain, P(wet/dry), P(wet/wet) → N7 · used by D102, D293, O205
+- **QI** (Climate) Snow line: snow at or below 1 °C → N8 · used by no entry
+- **QJ** (Climate) Raindrop speed: v = 9.65 − 10.3 e^(−0.6 D) → N9 · used by D229
+- **QK** (Climate) Visibility: V = −ln(0.02) ÷ β = 3.912 ÷ β, β (km⁻¹) the sum over what is in the air, each as NOAA's CALVIS giv → N10, N210, N245 · used by D229
+- **QL** (Climate) Lightning: flashes ≥ 0.34 s apart; thunder delay = distance / 340 m/s → N11 · used by D112
+- **QM** (Climate) Random events: wait = −mean · ln U; chance a step = 1 − e^(−rate · dt) → N12 · used by D181, D308, D309, D310, D311, HX4
+- **QN** (Ground and impacts) Walking cost: the terrain factor η = (1 + a·mud + b·snow) × the woods' η where trees stand (D360) (Pandolf's η → N13 · used by D106, D224
+- **QO** (Ground and impacts) Melt: degree-day, melt = k (T − 0); rain on snow faster → N14, N15 · used by D108
+- **QP** (Ground and impacts) Settle: x(t) = L + (x0 − L) e^(−t/τ) (wetness, healing, decay, nerve, loyalty) → N16 · used by D104, D231, D237, D249, D268, D271, D279, D283, D294
+- **QQ** (Ground and impacts) Ice growth: thickness ∝ √(freezing degree-seconds) → N17 · used by D350, D225
+- **QR** (Ground and impacts) Slip: each second a walker's step lands on ice with the chance of the ground's ice cover (QQ), else on its cov → N179, N178, N174, N18 · used by G5, G6, G7, G8, G9, G10
+- **QS** (Ground and impacts) Ruts: depth ∝ passes^0.5 (Wronski & Humphreys: z/D = 4.61 n^0.5 (CI/NGP)^−2.6) → N20 · used by D294
+- **QT** (Ground and impacts) Fire vs wetness: η = 1 − 2.59r + 5.11r² − 3.52r³ → N21 · used by D308, D310
+- **QU** (Ground and impacts) Fire growth ∝ t²; heat to a neighbour ∝ (near / (gap + near))² → N22 · used by D310
+- **QV** (Work and economy) Forager's rate: R = c(1 − δ) / (c/g + 2d/v + w·c/(A·v)), d the walked length from the find to its drop-off (A* → N23, N24 · used by D88, D195, D300
+- **QW** (Work and economy) Move on: only when the new find pays enough more (D132) → N24 · used by D132
+- **QX** (Work and economy) Crowding: g ÷ (1 + others / room), room D195's hold; a find takes as many as its ring has spots a pace apart,  → N25, N26 · used by D195, D739
+- **QY** (Work and economy) Growth: ΔN = r N (K − N) ÷ K, once a spring: fish toward their spot's own stock (D218), lambs toward the pastu → N27 · used by D219, D378, D484
+- **QZ** (Work and economy) Sustainable take: hold the stock at K/2, yield r K / 4; a tended flock is culled to K/2 each spring, mutton a  → N28 · used by D219
+- **QAA** (Work and economy) Soil: a field's fertility f falls loss ÷ a year each second it is worked and rises rest ÷ a season each second → N29 · used by D214, D215, D216
+- **QAB** (Work and economy) Learning curve: labour falls a set share per doubling → N30 · used by D277
+- **QAC** (Work and economy) Crew: n builders work n^p times as fast → N31 · used by D126
+- **QAD** (Work and economy) Spoilage: Q = Q0 e^(−k t); at each season's turn the store loses ⌊Q (1 − e^(−k))⌋, k = −ln(1 − D217's year) ×  → N32, N33 · used by D217
+- **QAE** (Work and economy) Price: P = P0 (Q / Q0)^(−1/ε); the price a side meets is that to the power of its band (D239, the Han granary  → N34 · used by D270, D271
+- **QCA** (Work and economy) Effects: a kind's number = (base + Σ flat adds) × (1 + Σ boosts) × (1 − c1) × (1 − c2) …: boosts added, never  → N154, N155, N156, N176, N185 · used by D199, D228, D234, D239, D354, O1, O2, O3, O4, O5, O6, O7, O8, O9, O10, O11, O12, O13, O14, O15, O16, O17, O18, O19, O20, O21, O22, O23, O24, O25, O26, O27, O28, O29, O30, O31, O32, O33, O34, O35, O36, O37, O38, O39, O40, O41, O42, O43, O44, O45, O46, O47, O48, O49, O50, O51, O52, O53, O54, O55, O56, O57, O58, O59, O208, O60, O209, O61, O62, O63, O64, O65, O66, O67, O68, O69, O70, O71, O72, O73, O74, O75, O76, O77, O78, O79, O80, O200, O81, O82, O83, O84, O85, O86, O87, O88, O89, O90, O91, O92, O93, O94, O95, O96, O97, O98, O99, O100, O101, O102, O103, O104, O105, O106, O107, O108, O109, O110, O111, O112, O113, O114, O115, O116, O117, O118, O119, O120, O121, O122, O123, O124, O125, O126, O127, O128, O129, O130, O131, O132, O133, O134, O135, O136, O137, O138, O139, O140, O141, O142, O143, O144, O145, O146, O148, O149, O151, O260, O261, O152, O153, O154, O155, O156, O157, O158, O159, O160, O161, O162, O163, O164, O165, O166, O167, O168, O169, O170, O171, O172, O173, O174, O175, O176, O177, O178, O179, O180, O181, O182, O183, O184, O185, O186, O187, O188, O189, O190, O191, O192, O193, O194, O195, O196, O197, O198, O223, O224, O225, O226, O199, O201, O202, O205, O206, O207, O210, O211, O212, O213, O214, O215, O216, O217, O218, O219, O220, O221, O222, O227, O228, O229, O230, O231, O232, O233, O234, O235, O236, O237, O238, O239, O240, O241, O242, O243, O244, O245, O246, O247, O248, O249, O250, O251, O252, O253, O254, O255, O256, O257, O258, O259, O262, O263, O264, O265
+- **QCB** (Work and economy) Pace: Pandolf, Givoni & Goldman's walking cost M = 1.5W + 2(W + L)(L/W)² + η(W + L)(1.5V² + 0.35VG), W the bod → N13, N181, N19, N179, N185 · used by G9, G10, W1, W2, W3, W4, W5, W6, W17, W18, W23, W24, D224, D247, D355, O81, O84, O85, O86, O87, O106, O107, O110, O112, O113, O114, O131
+- **QCI** (Work and economy) Standing spots: each stands on a spot of its own a pace d apart: n of them on the hex lattice round a point fi → N165 · used by D196
+- **QCJ** (Work and economy) Separation: two closer than d part along the line between them to d, each moved by the other's share of their  → N163, N167 · used by D196, D377
+- **QCK** (Work and economy) Mending: each villager mends M ÷ (k × T) health a second, M the building's health, T its build time (D125), k  → N168 · used by D201
+- **QCL** (Work and economy) Weather: one intensity I, uniform 0 to 1 from the rules' dice, drawn when a wet spell begins and held through  → N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214 · used by D103, D229
+- **QCE** (Work and economy) Trade pay: a caravan's run to an ally's Market pays min(cap, d² ÷ div × the trade share), d the run's length i → N195, N197 · used by D278
+- **QCF** (Work and economy) Returns: the Bank pays min(cap, ⌊gold × i⌋) a minute, i the interest research gives; a venture of g gold comes → N195 · used by D274, D275
+- **QCD** (Work and economy) Danegeld: a gift of g gold buys max(floor, round(g ÷ (per × (1 + d × n)))) regard, n the gifts already given i → N201, N198 · used by D282
+- **QCG** (Work and economy) Tribute and unrest: each slow beat a vassal pays take × (G − G₀) × f, G − G₀ what it gathered since the last b → N198 · used by D283, D288
+- **QCH** (Work and economy) Messenger: a line from a place out of your sight is told now if your people see it, heard at once if a fight i → N223 · used by D324
+- **QCM** (Work and economy) By need: for each yield, the shortfall s against the goal (the next age, a building or a wave, and what is due → N24, N202 · used by D291, D300
+- **QCN** (Work and economy) Counter: a kind's score = the mean over the foe's soldiers of (its blow's multiplier on the foe ÷ max(f, the f → N202 · used by D291
+- **QCO** (Work and economy) Night: n = clamp(−sun's altitude ÷ D292's twilight (12°), 0, 1), full at nautical twilight; n darkens the sky, → N2, N203 · used by D292
+- **QAF** (Combat and behaviour) Battle odds: r² / (1 + r²) → N35, N293 · used by D177, D192, D193, D194, D238, D247, D281, D285, D289, D307
+- **QAG** (Combat and behaviour) Who to fight: first one its group can beat (QAF, its side within reach summed against the foe alone), then the → N36, N37, N188 · used by D238
+- **QAH** (Combat and behaviour) Fight or not: probability V / C → N38 · used by D305
+- **QAI** (Combat and behaviour) Nerve: steady at 1; each loss nearby drains 1 / (break × n); a blow that lands drains hit × harm ÷ most health → N76, N188 · used by D142, D231
+- **QAJ** (Combat and behaviour) Arrow flight: projectile motion under gravity with quadratic drag, F = ½ ρ Cd A v²; the range is where it land → N39, N40 · used by A5, W10, D143, D245
+- **QAL** (Combat and behaviour) Sight: range = min(√(D⊕ h), R_day × (1 − (1 − a)(1 − lamp)), V) with a = clamp(ln(E ÷ E_floor) ÷ ln(E_ref ÷ E_ → N41, N215, N216, N217, N218, N220, N247, N248 · used by D117, D312
+- **QAM** (Combat and behaviour) Line of sight: seen when, along the grid line from the eye (ground + eye height) to the target's top (ground + → N42, N219 · used by D117, D312
+- **QAN** (Combat and behaviour) Many eyes: with fog of war on (a Start-page option; Albert, Nov 23), a side sees now only what any of its unit → N43, N44, N220 · used by D117
+- **QAO** (Combat and behaviour) Flee: run when staying costs more than running → N45 · used by D231, D254
+- **QAQ** (Combat and behaviour) Sickness: new = β S I / N, recovery γ, R0 = β/γ; quarantine cuts β → N47, N48 · used by D311, O209, O210, O212, O213, O214, O215, O216, O219, O220, O222
+- **QAR** (Combat and behaviour) Weighted pick: p = w_i / Σ w → N49 · used by D307
+- **QAT** (Look and sound (Book 2)) Shadow: length = h · cot(altitude) → N53 · used by A8, A9, D120, D317, D320
+- **QAU** (Look and sound (Book 2)) Light reach ∝ √power (flame colour uses QF, colour from temperature) → N54 · used by D316, D317
+- **QAV** (Look and sound (Book 2)) Smoke: rise ∝ x^(2/3), spread ∝ x^0.9 → N55, N56 · used by D320
+- **QAW** (Look and sound (Book 2)) Camera: critically damped spring → N57 · used by D315
+- **QAX** (Look and sound (Book 2)) Sound: inverse square less air absorption → N58 · used by HA3, HX1
+- **QAY** (Look and sound (Book 2)) Material sound by decay rate → N59 · used by HM1, HM2, HM3, HU4, HU11, HU12, HU14, HU23, HU25, HW2, HW3, HW4
+- **QAZ** (Look and sound (Book 2)) Coastline: fractal, a_k = amp · k^(−H), H = 2 − D → N60 · used by no entry
+- **QBB** (Look and sound (Book 2)) River width grows with its flow as a power (downstream hydraulic geometry, w ∝ Q^0.5): a channel's half-width  → N62 · used by D380, D479
+- **QBD** (The board (floor 1)) The view: the grid turned by A1 about the site's middle; a point's depth on the screen is y · sin(A2), its hei → N66 · used by A1, A2
+- **QBE** (The board (floor 1)) Slope or face: a step between two tiles steeper than the angle of repose (A3) is a face; gentler, the tiles me → N64 · used by A3
+- **QBF** (The board (floor 1)) The dice: one seed; Mulberry32; the seed of the day is the date YYYYMMDD → N65 · used by D187
+- **QBG** (The board (floor 1)) Headlands and bays: where the coast stands out the waves gather and cut a cliff; where it bends in they spread → N67 · used by no entry
+- **QBI** (The board (floor 1)) Roads cross rivers at fords: where a river runs within a road's clear half-width (D46) of one of the four road → N68 · used by D374, D33, D456
+- **QBK** (The board (floor 1)) The art frame: a building's picture is painted with its front edge along x and sheared by sin A2 · sin A1 so t → N66 · used by no entry
+- **QBL** (The board (floor 1)) The way: A* over the tiles, eight neighbours, a straight step 1 and a diagonal √2, the octile distance as the  → N74 · used by D198, D207, D230, D247
+- **QBM** (The board (floor 1)) Walking: a shell moves its pace in metres a second (QCB, its D86 speed on flat firm ground) times the units a  → N71, N72, N73, N79 · used by D85, D86
+- **QBN** (The board (floor 1)) Gathering: a load fills at the find's rate a second (D88) until it holds D87 or the find is gone; then the wal → N70 · used by D88, D197
+- **QCQ** (The board (floor 1)) The way home: from each Town Center's spot a 0-1 search over the land (a wooded tile costs one, open ground no → N229, N233 · used by no entry
+- **QCR** (The board (floor 1)) Frame budget: a frame runs at most k slices of the slow work, round-robin over the jobs; a turn of n slices ta → N237 · used by D339
+- **QCS** (The board (floor 1)) The pocket's store, Mid's (Z1): zone 1 need(food) = the next age's price(food) + vils × a villager's food, nee → N242 · used by D62, D65, D129
+- **QCT** (The board (floor 1)) Lightning through the year: in a storm, the mean seconds between strikes = the summer interval × share(summer) → N243 · used by D113
+- **QCU** (The board (floor 1)) A flame's glow on the ground: brightness E(d) = p ÷ (d² + s²), the inverse-square law with the source's size s → N246 · used by D317
+- **QCV** (The board (floor 1)) A flame's flicker: a buoyant flame puffs at f = 1.5 ÷ √D (D its base across in metres, f in Hz; a torch's 8 cm → N309, N307 · used by D317
+- **QBO** (The board (floor 1)) The blow: damage = blow × wear × shape × temper × hunger × counter, and on a soldier × the armour share (D228) → N69, N188 · used by D138, D141, D143, D221, D232
+- **QBP** (The board (floor 1)) Upkeep: every unit of a side eats D131 × its share (its Upkeep, D211, × (1 + Σ research shares), QCA) a day fr → N170, N171 · used by D131, D211, D212, D467
+- **QBQ** (The board (floor 1)) The break: a wave goes home when fewer than D142 of the soldiers it set out with still stand → N76 · used by D142
+- **QBR** (The board (floor 1)) The score: people and army held at their cost, finished buildings standing at theirs, research paid (the ages  → N75 · used by D135
+- **QBS** (The board (floor 1)) Wounded balance: lost = 1 − health ÷ most health, read as blood lost. Under D167's class III edge (0.30) the b → N77, N78, N80 · used by W1, W2, W3, W4, W5, W17, W18, W23, D167, D168, D728
+- **QBT** (The board (floor 1)) Impact: a blow sends the struck one off at v = m_s · v_s ÷ (m_s + m_t), the perfectly inelastic collision, whe → N81, N82, N83, N18 · used by G5, G6, G7, G8, W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W13, W14, W17, W18, W19, W20, W21, W22, W23, D166, D168, D249, D458, HC3
+- **QBU** (The board (floor 1)) The stride: a walker's frame = ⌊frames a stride (D96) × metres walked ÷ its stride (W)⌋ mod D96, the stride it → N79 · used by W1, W2, W3, W4, W5, W6, W17, W18, W23, D96
+- **QBW** (The board (floor 1)) The opening view: the game opens on the player's Town Center, the camera's zoom set so a person stands D165's  → N115, N287 · used by D165
+- **QBX** (The board (floor 1)) The air's top: snow cover lowers the highest pitch that carries, from HX5's open to its snow value (fresh snow → N88 · used by HX5
+- **QBY** (The board (floor 1)) How far a sound carries: a sound with a reach R (HX7) is heard at full within floor × R and falls as 1 ÷ dista → N89 · used by HX7
+- **QCW** (The board (floor 1)) A boat under sail: with the wind U m/s and the course θ off the wind's eye, her pace is her average × min(top, → N644, N685, N686, N688 · used by D491
+- **QCX** (The board (floor 1)) A rowed boat in a wind: the crew gives the same power as in still air (water's drag k v²). With the wind's par → N686, N689 · used by D491
+- **QCY** (Climate) Waves at sea (Shore Protection Manual, 1984, deep water): the adjusted wind U_A = 0.71 U^1.23 (U in m/s); over → N687 · used by D491
+- **QCZ** (Climate) Water over a boat's side: in waves of significant height H the sea rises against her side with a significant a → N687, N690 · used by D492
+- **QDA** (The board (floor 1)) A boat's freeboard: her laden freeboard, plus what she rides higher for the load she has not got, less what th → N690, N691 · used by D492
+- **QDB** (The board (floor 1)) A boat in a stream: the stream is the tide at sea, most × sin(2π t ÷ 12.42 h) along the screen's up and down,  → N692 · used by D493
+- **QDC** (Sky and time) The clock for real spans (P20, item 190; Albert, Dec 21: "Clock - in relying on Claude to solve that"): motion → N797, N2 · used by D708, D718, D719, D722, D728
+- **QDD** (The board (floor 1)) Reach by real proportions, with the wind (P31 item 154; Albert, Dec 21: "Gravity and wind would play a role? . → N524, N189, N797, N808 · used by no entry
+- **QDE** (Work and economy) The channel (P33; Albert, Dec 21, N800 to N802 and N824): a noria by a river lifts the water to L, the level o → N824, N825, N826, N827, N828, N830 · used by D724
+- **QDF** (Ground and impacts) Fire and the wind (P34, cause B10; Hamada's spreading limit distance): the farthest a fire leaps from one wood → N865 · used by D310
+
+## By citation
+
+- **N1** [science] Spherical astronomy, the altitude formula (standard) → QA
+- **N2** [science] Meeus, Astronomical Algorithms, 2nd ed. (1998) → QA, QB, QC, QD, QCO, QDC, A7, D292, D708
+- **N3** [science] JPL, Approximate Positions of the Planets (1800–2050) → QB
+- **N4** [science] Mallama & Hilton (2018), colour indices → QF
+- **N5** [science] Ballesteros (2012), colour index to temperature → QF
+- **N7** [science] Gabriel & Neumann (1962), QJRMS 88 → QH, D102, D293
+- **N8** [science] Jennings, Winchell, Livneh & Molotch (2018), Nature Communications 9:1148 → QI
+- **N9** [science] Atlas, Srivastava & Sekhon (1973); Gunn & Kinzer (1949) → QJ, QCL, D229
+- **N10** [science] Koschmieder (1924) → QK, QCL, D229
+- **N11** [science] WCAG 2.3.1, three flashes → QL
+- **N12** [science] Poisson (1837); Feller, An Introduction to Probability Theory, vol. 1 → QM, HX4
+- **N13** [science] Pandolf, Givoni & Goldman (1977) → QN, QCB, D224
+- **N14** [science] Hock (2003), degree-day melt → QO
+- **N15** [science] US Army Corps of Engineers (1956), Snow Hydrology → QO
+- **N16** [science] First-order lag (standard); Cukjati, Reberšek & Miklavčič (2001) → QP, D231, D237, D249
+- **N17** [science] Stefan (1891) → QQ, D350, D225
+- **N18** [science] Bowden & Hughes (1939), friction on ice and snow → QR, QBT, G5, G6, G7, G8
+- **N19** [science] Hanson et al. (1999), slip and the grip a step needs → QCB, G9
+- **N20** [science] Wronski, E. B. & Humphreys, N. (1994) A method for evaluating the cumulative impact of ground-based logging sy → QS, D294
+- **N21** [science] Rothermel (1972); USDA RMRS-GTR-371 → QT, D310
+- **N22** [science] Heskestad (1984); NFPA 72, the t² fire → QU, D310
+- **N23** [science] Holling (1959), Can. Entomol. 91 → QV
+- **N24** [science] Charnov (1976), Theor. Pop. Biol. 9 → QV, QW, QCM
+- **N25** [science] Fretwell & Lucas (1970) → QX
+- **N26** [science] Sutherland (1983) → QX
+- **N27** [science] Verhulst (1838) → QY, D219
+- **N28** [science] Schaefer (1954) → QZ, D219
+- **N29** [history, to open] White, L. (1962) Medieval Technology and Social Change, Oxford UP; Rothamsted Research (2017) Broadbalk mean l → QAA, D214
+- **N30** [science] Wright (1936), learning curve → QAB, D277
+- **N31** [science] Thomas & Smith (1990), overmanning → QAC
+- **N32** [science] Labuza, first-order food loss → QAD, D217
+- **N33** [science] FAO, Grain storage techniques, ch. 6 → QAD, D217
+- **N34** [science] Andreyeva, Long & Brownell (2010), food price elasticities → QAE, D271
+- **N35** [science] Lanchester (1916), Aircraft in Warfare → QAF
+- **N36** [science] Churchill, Saffidine & Buro (2012), AIIDE → QAG, D238
+- **N37** [science] Cox & Smith (1961), Queues → QAG, D238
+- **N38** [science] Maynard Smith & Price (1973), hawk–dove → QAH
+- **N39** [science] Projectile motion from a height (standard) → QAJ, A5, D143, D245
+- **N40** [science] Drag on a sphere (standard fluid dynamics) → QAJ, D143, D245
+- **N41** [science] Horizon from a height, √(2Rh) (standard) → QAL, D117, D312
+- **N42** [science] Bresenham (1965), grid line → QAM
+- **N43** [science] Pulliam (1973) → QAN
+- **N44** [science] Lima (1995) → QAN
+- **N45** [science] Ydenberg & Dill (1986) → QAO
+- **N47** [science] Kermack & McKendrick (1927), Proc. R. Soc. A 115 → QAQ, D311
+- **N48** [science] Bootsma & Ferguson (2007), PNAS 104(18) → QAQ, D311, O215
+- **N49** [science] Goldberg (1989), roulette-wheel selection → QAR
+- **N53** [science] Plane geometry, shadow length → QAT
+- **N54** [science] Black-body colour; inverse-square light → QF, QAU, D316, D317, D318
+- **N55** [science] Briggs (1969), plume rise → QAV
+- **N56** [science] Pasquill–Gifford dispersion → QAV
+- **N57** [science] Damped harmonic oscillator (standard) → QAW, D315
+- **N58** [science] ISO 9613-2, sound outdoors → QAX, HX1
+- **N59** [science] Klatzky, Pai & Krotkov (2000), Presence 9 → QAY, HM1, HM2, HM3
+- **N60** [science] Mandelbrot (1967), Science 156 → QAZ
+- **N62** [science] Leopold & Maddock (1953), USGS Paper 252 → QBB, D380, D479
+- **N64** [science] Beakawi Al-Hashemi, H. M. & Baghabra Al-Amoudi, O. S. (2018) A review on the angle of repose of granular mater → QBE, A3
+- **N65** [science] Ettinger (2017), Mulberry32, a 32-bit generator; the seed of the day is the game's own rule → QBF
+- **N66** [game] openage reverse-engineering docs, terrain media (AoE2 terrain tile 97x49 px): AoE2 tile 97x49 px, ~2:1. A 2:1  → QBD, QBK
+- **N67** [science, to open] Webb, P. Introduction to Oceanography, 13.3 Landforms of Coastal Erosion, LibreTexts (CC BY); Bird (2008) Coas → QBG
+- **N68** [science] Wikipedia 'River ford' (Oxford, Frankfurt); Wiktionary 'Bedford' (OE Bedanford, Bede's/Bieda's ford): Oxford:  → QBI
+- **N69** [game] Age of Empires II: Definitive Edition data, SiegeEngineers aoe2techtree data/data.json (Oct 2026); AoE2 fandom → QBO, D127, D136, D138, D139
+- **N70** [game] First Keep Build 42 (Oct 28), the old game's own gathering rates a second: berries 0.9, trees 0.75, gold 0.6,  → QBN, D88
+- **N71** [science] US Army FM 21-18 Foot Marches: quick time 120 steps a minute at a 30-inch step, 3.4 mph = 1.52 m/s (the game's → QBM, D86
+- **N72** [science] Wikipedia 'Horse gait' (walk ~7 km/h, trot ~13 km/h): Walk ~7 km/h = 1.94 m/s; trot ~13 km/h = 3.6 m/s → QBM, D86
+- **N73** [science] Mech, L. D. (1994) Regular and homeward travel speeds of arctic wolves, Journal of Mammalogy, doi:10.2307/1382 → QBM, D86
+- **N74** [science] Hart, Nilsson & Raphael (1968), IEEE Trans. SSC 4: A* → QBL, D198
+- **N75** [game] First Keep Build 42 (Oct 28), the old game's SCORE: unit 5, bld 5, tech 5, wealth 10 (its weights, kept) → QBR, D135
+- **N76** [science] US Army ADRP 1-02 (via Dupuy Institute, 'Breakpoints in U.S. Army Doctrine', 2018): destroyed at 30% losses; D → QAI, QBQ, D142, D231
+- **N77** [science] Ranger Medic Handbook (2025), p. 45, the classes of haemorrhagic shock: I up to 15% blood lost, slightly anxio → QBS, D167
+- **N78** [science] FBI Academy, Handgun Wounding Factors and Effectiveness (Patrick, 1989): short of a hit to the brain or upper  → QBS, D167
+- **N79** [science, to open] NAVMC 2691, Marine Corps Drill and Ceremonies Manual: quick time is 120 steps a minute at 30 inches a step (3. → QBM, QBU, D86
+- **N80** [science, to open] Winter, Patla, Prince, Ishac & Gielo-Perczak (1998) Stiffness control of balance in quiet standing, J. Neuroph → QBS
+- **N81** [science] Engineering ToolBox, Friction coefficients for common materials: rubber on dry concrete 0.6–0.85, on wet 0.45– → QBT
+- **N82** [science] Conservation of momentum; the perfectly inelastic collision v = m₁v₁ / (m₁ + m₂) (standard mechanics) → QBT, D249
+- **N83** [science] Sliding to rest under Coulomb friction: d = v² / (2 μ g) (standard mechanics) → QBT
+- **N84** [science] ICRP Publication 23 (1975) Report of the Task Group on Reference Man, Pergamon: Reference Man 70 kg, 170 cm, a → W1
+- **N85** [science] Wolf Haven gray wolf facts; USGS NPWRC Estimating Big Game Weights (ND white-tailed deer): Wolf 36-50 kg (male → W2, W3, W4, W5
+- **N86** [science] Hopkin, Musical Instrument Design, as given in Univ. Rochester PHY103 'Bars and bells' notes (opened Nov 21):  → HM1, HM2, HM3
+- **N87** [science] AmesWeb material density tables: Pure iron 7874; granite 2750, sandstone 2300, marble 2770; red oak 660, white → W12, W15, W16
+- **N88** [science] Albert, D. G. (c.1990) Preliminary analysis of measured sound propagation over various seasonal snow covers, U → QBX, HX5
+- **N89** [science] National Weather Service, Understanding Lightning: Thunder (weather.gov/safety/lightning-science-thunder): thu → QBY, HX7
+- **N90** [design] Design: Albert, Nov 4 (the turned grid, "B") → A1
+- **N91** [design] Design: Albert, Nov 5: matched to Base's squash of 0.66 (sin 41.3°), the look he played and liked → A2
+- **N92** [design] Design: Albert, Nov 5 (the mold) → named by no entry
+- **N93** [design] Design: Albert, Nov 5 (menus are shells) → named by no entry
+- **N94** [design] Design: v100 floor 5, Nov 4 → named by no entry
+- **N95** [design] Design: v100 floor 9, Nov 5 → named by no entry
+- **N96** [design] Design: v100 floor 10, Nov 5 → named by no entry
+- **N97** [design] Design, Nov 5 → W14, HE1, HX5
+- **N98** [design] Design: v100 floor 4, Nov 4 → named by no entry
+- **N99** [design] Design: v100 floor 3, Nov 4 → named by no entry
+- **N100** [design] Design: dictionary SC → named by no entry
+- **N101** [design] Design: Albert, Nov 5 07:35 → named by no entry
+- **N102** [design] Design: v100 floor 1, Nov 4 → C1, C2, C3
+- **N103** [design] Design: v100, Nov 4 → C5, C6, C7, C8, C10
+- **N104** [design] N81 (car tyre on dry grass, 0.35: the nearest measured pair) → G5
+- **N105** [design] Design, Nov 5: no measured value found; set between grass and snow → G6
+- **N106** [design] N81 (waxed wood on wet snow, 0.14 static) → G7
+- **N107** [design] N81 (ice on ice, 0.1 static) → G8
+- **N108** [design] N84 (70 kg) → W1
+- **N109** [design] N79 (stride: two steps of 30 in) → W1
+- **N110** [design] N80 (centre of mass 0.55 of height; foot) → W1
+- **N111** [design] Design, Nov 5: a timber engine about 1.7 m³ (W12 × volume); stride a wheel's turn → W6
+- **N112** [design] Design: v100 floors, Nov 4 (Albert to confirm) → D1, D2, D3, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, D18, D20, D21, D22, D23, D24, D27, D29, D32, D33, D46, D47, D51, D52, D53, D54, D55, D56, D57, D58, D59, D60, D67, D70, D73, D74, D75, D76, D77, D78, D79, D80, D81, D82, D83, D84, D85, D87, D90, D91, D92, D93, D94, D95, D97, D98, D99, D100, D101, D103, D104, D105, D106, D112, D113, D116, D120, D169, D170, D230, D343, D365, D464
+- **N528** [chosen] The code's own number, moved to the Measure book unchanged (measure book hunt, Nov 21): world-making's tries f → D451
+- **N113** [design] Design: the figures' four-frame walk (preview 49) → D96
+- **N114** [design] Design: v100 floors, Nov 5 (Albert to confirm) → D122, D126, D132, D133, D134, D137, D144, D145, D146, D147, D148, D157, D162, D164, P37
+- **N115** [design] Design: Albert, Nov 5 (his screenshot of Base) → QBW, D165
+- **N116** [design] Design: the juice pass of Nov 3 (Base: 2 px, 0.08 s) → D166
+- **N117** [design] Standard gravity (standard) → D168
+- **N118** [design] Design: the build log (README) → D171
+- **N119** [design] Design: Albert, Nov 1 14:18 (the old game's START_RES: 200 of food, wood, stone and gold, no iron) → D172
+- **N120** [design] Design: the computer of floor 11, Nov 5 (were typed in ai.js; moved to the book, Build A) → D173
+- **N121** [design] Design: v100 floor 5, Nov 4 (deer herds D90–D91, wolf packs D92–D93) → D181
+- **N122** [design] Design: Mid's BEAT (numbers.js), brought by Albert's yes, Nov 5 11:40 (Frankenstein F10) → D182, D183, D184
+- **N123** [design] Design: Mid's UG (15-sim-spatial.js), brought by Albert's yes, Nov 5 11:40 (Frankenstein F10) → D185
+- **N124** [design] Design: Mid's SGC (15-sim-spatial.js), brought by Albert's yes, Nov 5 11:40 (Frankenstein F10) → D186
+- **N125** [design] Design: Albert's randomizer rule, Nov 5 (Frankenstein F10): no Math.random in the world, looks included → D187
+- **N126** [design] Design: Albert, Nov 5 (the gate) → named by no entry
+- **N127** [design] Design: the audit of Nov 5, Build A: a test for each fix → named by no entry
+- **N128** [design] Design: Albert, Nov 5 (Frankenstein Refresh: map Mid with our tests) → named by no entry
+- **N129** [design] Design: Albert, Nov 5 (Frankenstein Refresh: delete nothing; prove it) → named by no entry
+- **N130** [design] Design: Albert, Nov 5 09:49 (Frankenstein 4: the match test) → named by no entry
+- **N131** [design] Design: Albert, Nov 5 09:47 (sort every piece) → named by no entry
+- **N132** [design] Design: Albert, Nov 5 11:40 (Frankenstein F10) → D188, D189, D190, D191, J1, J2, J3, J4, J5, J6, J31
+- **N133** [design] Design: Albert, the Rank Ribbon (Oct 30) and the Formation → SN1, SN19
+- **N134** [design] Design: Albert, Nov 5 07:13–07:15 (his Land list; six tabs of up to nine) → SN2
+- **N135** [design] Design: Albert, Nov 5 07:30 → named by no entry
+- **N136** [design] Design: Albert, Nov 5 07:30 (the Inspector precedent) → SN4
+- **N137** [design] Design: Albert's Build 30 top bar → SN5
+- **N138** [design] Design: Albert, Nov 5 07:36 → named by no entry
+- **N139** [design] Design: Albert, Nov 4 (the setup screen its own height) → SN10
+- **N140** [design] Design: Albert, Nov 5 → SN11
+- **N141** [design] Design: Albert, Nov 5 07:34 → named by no entry
+- **N142** [design] Design: v100 floor 8, Nov 5 → named by no entry
+- **N143** [design] Design: Albert, Nov 5 10:28 (Tall for the volume row: keep for now) → named by no entry
+- **N144** [design] Design: the v100 dictionary, Nov 4–5 (S, U, M, R, B) → R1, R5, R2, R3, R4, MG1, MG2, MG3, MG4, BTC1, BTC2, BTC5, BTC6, BTC7, BTC8, BR1, BCR1, BCR2, BCL1, BCL2, BCL3, BCL4, BCT1, BCT2, BP1, BP2, BP3, BP4, BP5, BP6, BP7, BP8, BP9, BP10, BI1, BI2, BI3, BI4, BI5, BI6, BI7, BI8, BI9, BM1, BM2, BM3, BM4, BW1, BW2, BW3, BW5, BW6, BW7, BW4, BF5, BF1, BF2, BF3, BF4, BS1, BS2, UV, UM1, UM6, UM2, UM7, UM8, UM9, UM10, UM3, UM11, UM12, UM23, UM13, UM5, UM14, UM15, UM16, US1, US2, US3, US4, US5, UT1, UT2, UT4, MH1, MH3, MH4, MH5, MH6, MW3, MW4, MW6, UM17, UM18, UM19, UM20, UM21, UM22
+- **N145** [art] Art: Base → C24, C35, HU1, HU19, HU20, HU21, HU22, HU2, HU3, HU4, HU5, HU6, HU7, HU8, HU9, HU10, HU11, HU12, HU13, HU14, HW1, HW2, HW3, HW4, HC1, HC2, HC4, HC5, HC6, HC9, HA1, HA2, HA3, HX2, HX3, HX4, HX6
+- **N146** [art] Art: Mid (35-sound.js), Nov 5 → HU15, HU16, HU17, HU18, HW5, HC7, HC8, HA4, HA6, HA7, HE2, HX2, HX9
+- **N147** [art] Art: Base (the juice pass, Nov 3) → HC3
+- **N148** [design] Design: Apple's ambient audio session for games, carried from Mid (35-sound.js) → HX8
+- **N149** [design] Design: Albert, Nov 5 09:47 (three volumes) → HX10
+- **N150** [art] Art: preview 49 (18-figures.js), the last build before the camera turn → P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, P26, P27, P28, P29, P30, P31, P32, P33, P34, P43, P46, P47, P48
+- **N151** [art] Art: preview 49 (19-building-art.js) → PB1, PB3, PB4, PB18, PB19, PB20, PB5, PB6, PB7, PB8, PB10, PB11, PB12, PB13, PB14, PB15, PB16, PB17, PB21
+- **N152** [art] Art: preview 49 → PN1
+- **N153** [design] Design: Albert, Nov 5 12:21: comments in their own book, by letter code; five pages: 1 Index, 2 Citations, 3 I → named by no entry
+- **N154** [design] Design: Albert, Nov 5 11:40: research stacks and its percents add, applied once to the base (3.0 with +10% and → QCA
+- **N155** [design] Design: Albert, Nov 5 11:16 (3) and (4): walking's base is 3.4 mph and research improves it; building-health r → QCA
+- **N156** [design] Design: Mid's effects (08-core.js fxList, fxFits, fxv, keepHealth, rehealth, stats, maxHpB; 11-orders.js scale → QCA
+- **N157** [design] Design: Mid's battle odds (08-core.js unitPower, powerOf, lanchester; 17-ai.js powerFrom, estPower, matchup; 3 → D177, D192, D193, D194
+- **N158** [design] Design: Mid's one hostility test (08-core.js atWar, gangOf, gangRel, isFoe, friendly; decision 8, C1, answer 1 → I1, I2, I3, I4
+- **N159** [science] Vienna Convention on the Law of Treaties (1969), art. 34: 'A treaty does not create either obligations or righ → I1
+- **N160** [design] Design: Mid's ages and research (01-rules-basics.js AGES; 04-rules-tech.js TECH, the economy and learning line → D129, D130, PB3, PB4, PB6, PB12, PB13, O1, O2, O3, O4, O5, O6, O7, O8, O9, O10, O11, O12, O13, O14, O15, O16, O17, O18, O19, O20, O21, O22, O23, O24, O25, O26, O27, O28, O29, O30, O31, O32, O33, O34, O35, O36, O37, O38, O39, O40, O41, O42, O43, O44, O45, O46, O47, O48, O49, O50, O51, O52, O53, O54, O55, O56, O57, O58, O59, O208, O60, O209, O61, O62, O63, O64, O65, O66, O67, O68, O69, O70, O71, O72, O73, O74, O75, O76, O77, O78, O79, O80, O200, O81, O82, O83, O84, O85, O86, O87, O88, O89, O90, O91, O92, O93, O94, O95, O96, O97, O98, O99, O100, O101, O102, O103, O104, O105, O106, O107, O108, O109, O110, O111, O112, O113, O114, O115, O116, O117, O118, O119, O120, O121, O122, O123, O124, O125, O126, O127, O128, O129, O130, O131, O132, O133, O134, O135, O136, O137, O138, O139, O140, O141, O142, O143, O144, O145, O146, O147, O148, O149, O150, O151, O260, O261, O152, O153, O154, O155, O156, O157, O158, O159, O160, O161, O162, O163, O164, O165, O166, O167, O168, O169, O170, O171, O172, O173, O174, O175, O176, O177, O178, O179, O180, O181, O182, O183, O184, O185, O186, O187, O188, O189, O190, O191, O192, O193, O194, O195, O196, O197, O198, O223, O224, O225, O226, O199, O201, O202, O205, O206, O207, O210, O211, O212, O213, O214, O215, O216, O217, O218, O219, O220, O221, O222, O227, O228, O229, O230, O231, J7, J40, J65
+- **N161** [history] Spot-check only. Blasting: Slovak Spectator (2017), citing the Slovak Mining Museum and a mining office record → O1, O2, O3, O4, O5, O6, O7, O8, O9, O10, O11, O12, O13, O14, O15, O16, O17, O18, O19, O20, O21, O22, O23, O24, O25, O26, O27, O28, O29, O30, O31, O32, O33, O34, O35, O36, O37, O38, O39, O40, O41, O42, O43, O44, O45, O46, O47, O48, O49, O50, O51, O52, O53, O54, O55, O56, O57, O58, O59, O208, O60, O209, O61, O62, O63, O64, O65, O66, O67, O68, O69, O70, O71, O72, O73, O74, O75, O76, O77, O78, O79, O80, O200, O81, O82, O83, O84, O85, O86, O87, O88, O89, O90, O91, O92, O93, O94, O95, O96, O97, O98, O99, O100, O101, O102, O103, O104, O105, O106, O107, O108, O109, O110, O111, O112, O113, O114, O115, O116, O117, O118, O119, O120, O121, O122, O123, O124, O125, O126, O127, O128, O129, O130, O131, O132, O133, O134, O135, O136, O137, O138, O139, O140, O141, O142, O143, O144, O145, O146, O147, O148, O149, O150, O151, O260, O261, O152, O153, O154, O155, O156, O157, O158, O159, O160, O161, O162, O163, O164, O165, O166, O167, O168, O169, O170, O171, O172, O173, O174, O175, O176, O177, O178, O179, O180, O181, O182, O183, O184, O185, O186, O187, O188, O189, O190, O191, O192, O193, O194, O195, O196, O197, O198, O223, O224, O225, O226, O199, O201, O202, O205, O206, O207, O210, O211, O212, O213, O214, O215, O216, O217, O218, O219, O220, O221, O222, O227, O228, O229, O230, O231, O232, O233, O234, O235, O236, O237, O238, O239, O240, O241, O242, O243, O244, O245, O246, O247, O248, O249, O250, O251, O252, O253, J7, J23, J29
+- **N760** [history] Weiyang Palace, Wikipedia (en.wikipedia.org/wiki/Weiyang_Palace; opened Dec 19 2026 by a helper): the palace c → J7
+- **N761** [history] Bret Devereaux, A Collection of Unmitigated Pedantry, "Iron, How Did They Make It? Part II, Trees for Blooms"  → J7
+- **N762** [history] Galileo's letter to the Doge of Venice, August 1609, offering his telescope: at sea an enemy's hulls and sails → J7
+- **N763** [history, to open] Chariots after the first cavalry: Darius III fielded scythed chariots against Alexander at Gaugamela, 331 BC ( → J7
+- **N162** [design] Design: Albert, Nov 5 13:30: one build carries a whole module (or a few small ones), never split; the cap of t → named by no entry
+- **N163** [science] Reynolds, C. W. (1987) Flocks, herds, and schools: a distributed behavioral model, Computer Graphics 21(4):25- → QCJ
+- **N164** [design] Design: Mid's gathering and standing spots (12-sim-core.js recount, FORAGE, forage, forageNow; 13-sim-civil.js → D88, D132, D195, D196, D197, PN1
+- **N165** [science] Hall, E. T. (1966) The Hidden Dimension, Doubleday/Anchor; hex packing density pi/(2 sqrt 3) (Lagrange 1773, l → QCI, D196
+- **N166** [science] 29 CFR 1910.266(d)(6)(ii); 29 CFR 1910.142(b)(3): Adjacent occupied work areas at least two tree lengths apart → D195, D196
+- **N167** [science] Moussaid, Helbing, Garnier, Johansson, Combe & Theraulaz (2009) Proc. R. Soc. B 276:2755-2762 (arXiv:0908.3131 → QCJ, D196
+- **N168** [design] Design: Mid's builders, repair, limits, taking down, placing and walls (11-orders.js autoBuilder, sendBuilder, → QCK, D123, D125, D199, D200, D201, D202, D203, D204, D205, D206, D207, D208, D209, D210
+- **N169** [design] Design: Albert, Nov 5 10:06–10:28: build and train times Mid's; every building's health v100's → D124, D125, D139
+- **N170** [design] Design: Mid's food, farms, seasons, hunting and fishing (36-economy.js shareOf, orderCost, hungerOf, upkeepTic → QBP, A4, W17, W18, D86, D131, D138, D139, D211, D212, D214, D215, D216, D217, D219, D220, D221, D222, D223, SN4, R6, MW1, BCL1, BCL2, BCL3, BCT2, UV, UM1, UM6, UM2, UM7, UM8, UM9, UM10, UM3, UM11, UM12, UM13, UM5, UM14, UM15, UM16, US1, US2, US3, US4, UT1, MW3, MW7, MW8, UM17, UM18, UM19, UM20, UM21, UM22, I4, PN1, P20, P21, PB14, PB15, PB16, O46, O64, O65, O66, O67, O68, O69, O70, O71, O72, O73, O74, O75, O76, O77, O78, O79, J7, J8, J9
+- **N171** [science] Keys et al. (1950) The Biology of Human Starvation, Univ. of Minnesota Press; via Hargrove, Heinz & Heinz (200 → QBP, D212
+- **N172** [design] Design: Albert, Nov 5 16:07: the Palisade comes only with the war camp, as in Mid (free there); it leaves the  → named by no entry
+- **N173** [design] Design: Mid's pace (09-nav.js paceOf; 12-sim-core.js sideSpd, insulate; 37-events.js groundNeed, studded, iceM → G5, G6, G7, G9, G10, W24, D350, D224, D225, O80, O81, O82, O83, O84, O85, O86, O87, J8
+- **N174** [science] Scheibe, R. R. (2002) An Overview of Studded and Studless Tire Traction and Safety, WA-RD 551.1, Washington St → QR, G10, D707
+- **N176** [design] Design: Mid's soldiers (02-rules-units.js UNIT, spear to treb; 04-rules-tech.js the barracks, range, stable, s → QCA, D86, D123, D124, D128, D133, D138, D226, D227, D228, UM1, UM6, UM2, UM7, UM8, UM9, UM10, UM3, UM11, UM12, UM13, UM5, UM14, UM15, UM16, UM17, UM18, UM19, UM20, UM21, UM22, P2, P3, P4, P5, P6, P10, P22, P23, P24, P25, P26, P27, P28, P29, P30, P31, P32, P33, P34, O88, O89, O90, O91, O92, O93, O94, O95, O96, O97, O98, O99, O100, O101, O102, O103, O104, O105, O106, O107, O108, O109, O110, O111, O112, O113, O114, O115, O116, O117, O118, O119, O120, O121, O122, O123, O124, O125, O126, O127, O128, O129, O130, O131, O132, J7
+- **N177** [science] Asian elephant: San Diego Zoo Wildlife Alliance factsheet; arrows/bolts/guns: Williams, 'What can scientific a → W19, W21, W22, W23
+- **N178** [science] Gao, Abeysekera, Hirvonen & Aschan (2003), The effect of footwear sole abrasion on the coefficient of friction → QR, G8
+- **N179** [science] Burnfield & Powers (2004), Prediction of slip events during walking: an analysis of utilized coefficient of fr → QR, QCB, G9, G10
+- **N180** [science] US National Weather Service glossary, blizzard (forecast.weather.gov/glossary.php?word=bliz; weather.gov/dtx/w → QCL, D229
+- **N181** [science, to open] Pugh, L. G. C. E. (1971) The influence of wind resistance in running and walking and the mechanical efficiency → QCB, W1, D224
+- **N182** [science] Seliga, Hazen & Burnley, nowcasting snowfall rate from visibility (AMS paper 104640): S = c σ, c from about 0. → QCL, D229
+- **N183** [science] Atlas, D. (1953) Optical extinction by rainfall, J. Meteorology 10:486-488, as given in Mulvey, G. J. (1973) T → QCL, D229
+- **N184** [science] Harper, B. A., Kepert, J. D. & Ginger, J. D. (2010) Guidelines for converting between various wind averaging p → QCL, D229
+- **N185** [design] Design: Albert, Nov 5 18:07–18:08: pace by the floor, the weather, mass and gravity, never by the calendar (Pa → QCA, QCB, W24, D103, D224, D229
+- **N186** [science] Rain classes per MANOBS via Barani Design; Beaufort scale (Wikipedia): Violent rain >50 mm/h (MANOBS, not show → QCL, D229
+- **N187** [science] Locatelli, J. D. & Hobbs, P. V. (1974) Fall speeds and masses of solid precipitation particles, J. Geophys. Re → QCL, D229
+- **N188** [design] Design: Mid's blow, nerve, a soldier's day, squads, formations and muster (16-sim-fight.js fromWhere, hurt, pl → QAG, QAI, QBO, A5, C11, C12, C13, C14, C39, D138, D141, D143, D193, D231, D232, D233, D234, D235, D236, D237, D238, D239, D240, D241, D242, D243, D244, D245, P35, P36, O133, O134, O135, O136, O137, O138, O139, O140, O141, O142, O143, O144, O145, O146, O147, O148, O149, O150, O151, J10
+- **N189** [science, to open] Park, J. L. (2011) Arrow behaviour in free flight, Proc. IMechE Part P: J. Sports Eng. Tech. 225(4):241-252, d → QDD, W10
+- **N190** [design] Design: Mid's finger, orders, missions and the War Director (26-input.js hitAt, tapAt, picked, setPick, pickTo → D246, D247, D248, D249, D250, D251, D252, P38, P39, P41, P42, J11
+- **N191** [design] Design: Albert, Nov 5 (Frankenstein F21+F22, decisions.json): Mid's gameplay and controls come over (one tap p → D249
+- **N192** [design] Design: Mid's alarm, danger map and the end (09-nav.js DANGER, discRows, stampDanger, dangerMap, dangerWhy; 12 → D253, D254, D255, D256, D257, D258, D259, D260, D261, D262, J12, J13
+- **N193** [design] Design: Albert, Nov 5 20:16 (Frankenstein F23): keep going; three playability fixes from his phone (everyone i → named by no entry
+- **N194** [design] Design: Mid's lessons, prisoners, priests, medics, Zeal and spies (11-orders.js teachTo, teachGap, teachCost,  → D123, D124, D133, D138, D143, D239, D263, D264, D265, D266, D267, D268, D269, SN4, BP1, BP3, BP6, BP8, US1, US2, US3, J14
+- **N195** [design] Design: Mid's Market, coin, bank and ventures; goods and workshops; trade and caravans (11-orders.js LOT, wort → QCE, QCF, D123, D124, D125, D133, D138, D143, D172, D219, D239, D270, D271, D272, D273, D274, D275, D276, D277, D278, MT1, BCR1, BCT1, BI6, BI7, BI8, UT1, PN1, O170, O171, O172, O173, O174, O175, O176, O177, O178, O179, O180, O181, O182, O183, O184, O185, O186, O187, O188, O189, O190, O191, O192, O193, O194, O195, O196, O197, O198, O199, J7, J15, J161
+- **N196** [game] Age of Empires II: DE data (SiegeEngineers aoe2techtree data.json): Castle and Wonder 4800, Monastery and Univ → D139
+- **N197** [game] openage reverse-engineering, market.md (AoK: gold = (d/size + 0.3) x d x 0.46 + 0.5); AoE2 fandom Trade Cart:  → QCE, D278
+- **N198** [design] Design: Mid's war camps, field traps, relations and diplomacy, vassals and tribute (38-camps.js CAMP_TENTS, ca → QCD, QCG, D86, D123, D124, D125, D133, D138, D139, D199, D200, D224, D239, D268, D279, D287, D280, D281, D282, D283, D288, D284, D285, D286, BTC5, BTC6, BTC7, BTC8, BI5, BF5, BF1, BF2, BF3, BF4, US5, UT2, UT4, MH6, I1, I5, I6, I7, P43, P44, O200, O201, O202, J7, J16, J17
+- **N199** [design] Design: Albert, Nov 5 11:16 (2): vassals pay tribute, the tax rate parked; 11:16 (7): the war camp's wagon in  → D279, D287, D280, D281, D282, D283, D288, D284, D285, D286, UT2, UT4
+- **N200** [history] Pseudo-Hyginus, De munitionibus castrorum (trans. at roman-britain.co.uk): Sec. 1: tent holds eight men; centu → D287
+- **N201** [history] Anglo-Saxon Chronicle (MSS C, D, E), 991-1012, via Wikipedia 'Danegeld': 991: 10,000 pounds; 994: 16,000; 1007 → QCD, D282, D322
+- **N202** [design] Design: Mid's computers (17-ai.js bestCounter, timeLeft, rateFrom, goalOf, needOf, runsOut, famineNear, PLOTS, → QCM, QCN, D122, D152, D176, D178, D180, D285, D289, D290, D291, D300, D337, D302, D303, D304, D390, D391, J17, J18
+- **N203** [design] Design: Mid's sky, moon and ground (08-core.js moonVec, moonPhase, moonLight, NIGHT_SIGHT, SYNODIC; 37-events. → QCO, C15, C16, C17, D122, D292, D293, D294, D295, D296, D297, D298, D299, D303, HA4, HX4, O205, O206, J18
+- **N204** [science] Rosenzweig, M. & Udry, C. (2013) Forecasting Profitability, NBER Working Paper 19334, p. 21: p. 21: forecast-r → O207
+- **N205** [design] Design: Mid's finds, wild guards, drifters, events and hazards (05-rules-wild.js FINDS, WAYFARER_EVERY, WILD_L → C18, D305, D306, D307, D308, D309, MG1, MG2, MG4, MH1, MH3, MH4, MH5, MG7, MG8, MG9, MG10, MG11, MH7, PN1, J19
+- **N206** [design] Design: Mid's fire and sickness (36-economy.js fireHeat, FIRE_SMOKE, ignite, strike, lightning, fireTick, sick → C18, D310, D311, BTC5, BTC6, BTC7, BTC8, BR1, BCR1, BCR2, BCT2, BI1, BI2, BI5, BI8, BM1, BM2, BM3, BW2, BW4, BF5, O208, O209, O210, O211, O212, O213, O214, O215, O216, O217, O218, O219, O220, O221, O222, J20
+- **N207** [science] Alsan, M. & Goldin, C. (2019) Watersheds in Child Mortality, J. Political Economy 127(2):586-638, doi:10.1086/ → O219, O220
+- **N208** [design] Design: Mid's view (08-core.js lookout, sightFx, sightClear, visCap, sightOf; 22-view-fog.js knownB, WOODS, wo → C19, C20, C21, D349, D312, D314, D315, D316, D317, D318, D319, D320, D321, SN14, P45, J37, J39, J53
+- **N209** [science] Helland, T. (2012) How to Convert Temperature (K) to RGB: Algorithm and Sample Code, tannerhelland.com: All co → D318
+- **N210** [science] NOAA/NCEP operational code CALVIS (rap.v5.1.20, rap_wrfpost.fd/CALVIS.f, nco.ncep.noaa.gov): vis = −ln(0.02)/β → QK, QCL, D229
+- **N211** [science] ITU-R P.840 liquid water content of fog, 0.05 g/m³ (AGI STK help, Rain Models / cloud and fog table, help.agi. → QCL, D229
+- **N212** [science] US National Weather Service, Houston/Galveston fog guide (weather.gov/media/zhu/ZHU_Training_Page/fog_stuff/fo → QCL, D229
+- **N213** [science] Wærsted, Haeffelin, Dupont, Delanoë & Dubuisson (2017), Radiation in fog, Atmos. Chem. Phys. 17, 10811–10835:  → QCL, D229
+- **N214** [science] WMO-No. 8, Guide to Instruments and Methods of Observation (2018 ed.), Annex 4.B, eq. 4.B.1 (as implemented in → QCL, D229
+- **N215** [science] USMC MCWP 3-16.6, Supporting Arms Observer, Spotter and Controller (1998), table 2-4 (via generalstaff.org/BBO → QAL, D117, D650
+- **N216** [science] Wikipedia, Daylight, illuminance table: brightest sunlight 120,000 lux, sunrise or sunset on a clear day 400,  → QAL, D117
+- **N217** [science] AMS Glossary of Meteorology, 'civil twilight' and 'nautical twilight': End of civil ~3.5-2 lux; end of nautica → QAL, D117
+- **N218** [science] Shlaer (1937) J. Gen. Physiol. 21(2):165-188; Sloan, L. L. (1968) Photopic acuity-luminance function with spec → QAL, D117, D650
+- **N219** [science] Tirmenstein, D. A. (1991), Quercus alba, in the Fire Effects Information System, USDA Forest Service, Rocky Mo → QAM
+- **N220** [design] Design: Albert, Nov 6 14:44–15:06: fog grounded in atmospheric science (CALVIS, the dew point); no fog of war  → QAL, QAN, D117
+- **N222** [design] Design: Mid's peace and the crowns (39-games.js PEACE, CARE, bestOf, truceAll, truceFor, ageOpen, nextAge, chr → D303, D322, D327, O223, O224, O225, O226, J7, J21, J27
+- **N223** [design] Design: Mid's mail, news and messengers (32-frame.js MSG, GROUPS, QUIET, urgentCls, ccOf, hiddenG, news, DIR8, → QCH, D86, D239, D323, D324, D327, O227, O228, O229, O230, O231, J7, J22, J23, J27
+- **N224** [design] Design: Mid's milestones and tips (32-frame.js MS_TEST, msFill, milestoneTick, goldTight, NEEDS, advise; 26-in → D325, D328, J24, J25
+- **N225** [design] Design: Mid's civilisations (04-rules-tech.js CIVS, CIVK, the six unique units, the Hall rows and the six elit → D86, D123, D124, D138, D239, UM17, UM18, UM19, UM20, UM21, UM22, P46, P47, P48, O232, O233, O234, O235, O236, O237, O238, O239, O240, O241, O242, O243, O244, O245, O246, O247, O248, O249, O250, O251, O252, O253, O254, O255, O256, O257, O258, O259, J7, J26
+- **N226** [design] Design: Albert, Nov 6 17:23: the civilisations as Mid had them, if they come clean and within our rules; the G → O254, O255, O256, O257, O258, O259
+- **N227** [game] Age of Empires forums, 'Creating custom OP civs with Advanced Genie Editor' (guide to the game's .dat file): M → O254, O255, O256, O257, O258, O259
+- **N228** [design] Design: Albert, Nov 6 16:01–16:07: you start in the corner drawn at the bottom left of the screen, whatever th → A6, D65
+- **N229** [design] Design: Mid's map character, new game and scenarios (06-rules-tuning.js LAND, SCENARIOS, UI_BUDGET; 07-text.js → QCQ, D329, D330, D333, D737, J28
+- **N230** [design] Design: Mid's save and safety net (34-save.js saveGame, readSave, keepAside, clearSave, loadGame; 01-rules-bas → D331, D332, D335, J28
+- **N231** [science] Odum, E. P. (1959) Fundamentals of Ecology, 2nd ed., Saunders (per MLSU e-content notes): Ecotone = transition → D65
+- **N232** [design] Design: Albert's play test, Nov 6 19:08–19:11: tapping Build gives the ghost and its guide lines and a tap pla → named by no entry
+- **N233** [science] Dijkstra, E. W. (1959) A note on two problems in connexion with graphs, Numerische Mathematik 1:269-271; 0-1 B → QCQ
+- **N235** [design] Design: Mid's apartment (room 20), quarry (stone 0.45 a second, never runs out, one worker) and castle (dmg 12 → D127, D222, D336, BTC2, BCL4
+- **N236** [design] Design: the A1 speed fix (Albert, Nov 7 06:22): the new-game screen at Mid's speed, no frame over the eye's st → D339
+- **N237** [science] Arithmetic: 1/60 s = 16.67 ms: 1000/60 = 16.67 ms → QCR, D339
+- **N239** [design] Design: the A2 gate rules (lead, Nov 7, from the F39 audit): code reads the stats through FK.stat; a shell a t → named by no entry
+- **N240** [design] Design: Mid's CLIMATE.noon 0.28 (06-rules-tuning.js), morning light at the start, brought by Albert's flow cal → D341
+- **N241** [design] Design: Albert, Nov 7 2026 14:47-15:46: no status strip, iron stays in the top bar, Map beside mute and pause, → D344, SN5, SN16, SN15, J35, J34, J33, J32
+- **N242** [design] Design: Mid's pocket, 06-rules-tuning.js BACK and HOME (zone 1: AGES[1].cost + 6 villagers' food and 5 houses' → QCS, D62, D65
+- **N243** [science] Holle, R. L. and K. L. Cummins, Seasonal Lightning Distributions over North America (Vaisala; NLDN 2005–2014): → QCT, D113
+- **N244** [design] Design: Mid's HANDICAP (06-rules-tuning.js: blds mill and farm, r 60–170; laid in 10-world.js by findSpot, fin → D342
+- **N245** [science] Marshall, J. S. and W. McK. Palmer (1948), The distribution of raindrops with size, J. Meteor. 5 (opened Nov 2 → QK
+- **N246** [science] The inverse-square law of illuminance, E = I ÷ d² (Lambert, Photometria, 1760; any optics text), with the fini → QCU
+- **N238** [design] Design: SoRen's phone care (soren-archive/index.html: tick() idle and dark frame rates, sound.off() closing th → D321, D340
+- **N261** [science, to open] Human proportion: an adult stands about 7.5 to 8 heads tall, the legs (floor to hip) about half the height (Vi → PF2, P1b, PT1, PF1
+- **N260** [design] Design: Albert, Nov 8 11:30-11:41 (B16): the land not blocky (coast, beach, cliff); from Gemini's art patch, s → C23, D348
+- **N259** [science, to open] Heights in nature: European high forest stands about 20–25 m, woodland edge and coppice 10–15 m; bramble, hawt → W25, W26, W27
+- **N258** [design] Design: Albert, Nov 8 08:57 and 10:04 (B13): the real scale, set by the buildings (a house 6 m), people, bushe → W25, D70, D85, D348
+- **N256** [design] Design: Albert, Nov 8 08:52-08:57 (B12): the tap ring slow; axes swung while walking; more trees, closer to th → D62, D319, D345
+- **N257** [science, to open] Response times: 0.1 s is about the limit for a response to feel instant, 1 s for the flow of thought, 10 s for → D319
+- **N254** [design] Design: Albert, Nov 8 08:02-08:04 (B10): the map fuzzy on the phone; draw it at the phone's own pixels, the gr → D164
+- **N255** [science] WebKit (iOS Safari), per pqina.nl, Total canvas memory use exceeds the maximum limit (Jan 2022) and Canvas are → D164
+- **N252** [design] Design: Albert, Nov 8 07:26 (bring all of Base's events back): Base's EVENTS, EV and EV_TEXT (base/index.html  → D308, MH8
+- **N251** [design] Design: Albert, Nov 8 07:51 (B8): research on every building card and the Hall's three tech slots, as Base's t → J36
+- **N250** [design] Design: Albert's calls, Nov 8 07:26 (B7): Dwelling for the house; Difficulty on the Start card, read at the ma → D341, D347
+- **N249** [design] Design: Mid's forest (mid/src/10-world-forest.js, FOREST, TREE, makeForest: lattice 26, ± 6, 375 trees a corne → D345
+- **N248** [science] Albedo of natural surfaces: fresh snow 0.80–0.90, grass 0.25, bare soil 0.17 (NSIDC, Thermodynamics: Albedo; W → QAL, D117
+- **N247** [science] Hecht, Shlaer & Pirenne (1942), Energy, quanta and vision, J. Gen. Physiol. 25: the eye's absolute threshold,  → QAL, D117
+- **N234** [design] Design: Mid's Guide and History (31-guide.js guideModel, HIST_NOTE, HIST_ASK, yearOf, histRows, histText, guid → J7, J27, J29, J30
+- **N262** [science] Stefan's law of ice growth, h = α√(freezing degree-days), α about 2.7 cm/(°C·day)^½ for snow-free lake ice and → D350
+- **N263** [science] Gold, L. W. (1971), Use of ice covers for transportation, Canadian Geotechnical Journal 8: the bearing capacit → D350, D351, J38
+- **N264** [science] Zhang, X., Friedl, M. A., Schaaf, C. B. et al. (2003), Monitoring vegetation phenology using MODIS, Remote Sen → C25, D353
+- **N265** [science] Beven, K. J. and Kirkby, M. J. (1979), A physically based, variable contributing area model of basin hydrology → D353
+- **N266** [science] Liston, G. E. (2004), Representing subgrid snow cover heterogeneities in regional and global models, Journal o → D353
+- **N267** [science] Cole, D. N. (1987), Research on soil and vegetation in wilderness: a state-of-knowledge review, USDA Forest Se → D353
+- **N268** [science] Matérn, B. (1960), Spatial variation, Meddelanden från Statens Skogsforskningsinstitut 49: the cluster process → C25, D353, D380
+- **N269** [science] Lobell, D. B. and Asner, G. P. (2002), Moisture effects on soil reflectance, Soil Science Society of America J → D353
+- **N270** [science] Mandelbrot, B. B. (1982), The Fractal Geometry of Nature (Freeman): natural surfaces as sums of octaves whose  → D353
+- **N271** [science] Weaver, T. and Dale, D. (1978), Trampling effects of hikers, motorcycles and horses in meadows and forests, Jo → G11, G12
+- **N272** [science] Horn, R. and Fleige, H. (2003), A method for assessing the impact of load on mechanical stability and on physi → G12
+- **N273** [history, to open] Muir, R. (1998), Tactics and the Experience of Battle in the Age of Napoleon (Yale): infantry caught by cavalr → D242
+- **N274** [science, to open] Farrell, G. and Pease, K. (1993), Once Bitten, Twice Bitten: repeat victimisation and its implications for cri → D307
+- **N275** [science] US Army Regulation 40-25 (Military Recommended Dietary Allowances, 1985; revised 2017 as Nutrition and Menu St → D211, D354
+- **N276** [science, to open] Mourtzoukou, E. G. and Falagas, M. E. (2007), Exposure to cold and respiratory tract infections, International → D354
+- **N277** [science, to open] US Army FM 31-70, Basic Cold Weather Manual (1968): cold weather degrades morale and the will to fight, and le → D354
+- **N278** [science] Ebbinghaus, H. (1885), Über das Gedächtnis (Memory: a contribution to experimental psychology, tr. Ruger & Bus → D355
+- **N279** [science, to open] US Army FM 21-18, Foot Marches (1990): 4 km/h on roads against about 2.4 km/h cross-country, 60%; The Dupuy In → D355
+- **N280** [history, to open] Xenophon, Anabasis (c. 370 BC): the Ten Thousand took guides to cross Kurdistan and Armenia (Books III-IV); th → D355, O260, O261
+- **N281** [science, to open] US Army FM 21-75, Combat Skills of the Soldier (1984), chapter 3, individual movement: the low crawl and the h → D224
+- **N282** [design] Design: Albert, Nov 9 2026 08:28-09:08 (talk mode; docs/4 Now/Next build list.md items 4, 5 and 8): rain and s → C17, D229, D321
+- **N283** [design] Design: Albert, Nov 9 2026 07:20-12:23 (docs/4 Now/Next build list.md items 1, 2, 3, 9, 11): the type rule, me → C28, C29, D321, SN1, SN20, SN21, SN31, SN27, SN35
+- **N284** [design, to open] Design: Albert, Nov 9 2026 12:03-12:19 (Next build list item 12): the progress ring and the colour map; Brysba → C27, SN32
+- **N285** [design] Design: Albert, Nov 9 2026 12:57-13:27 (Next build list item 13): menus all solid, no glass; one card, the sea → SN20, SN32, SN27
+- **N286** [design] Design: Albert, Nov 9 2026 12:57-13:27 (Next build list item 13, N5): New game one line each, the World row go → SN33, J42
+- **N287** [design] Design: Albert, Nov 9 2026 18:09-19:37 (Next build list item 14 and the OPEN list, N6): his play notes; the v8 → QBW, W27, D165, D320, D353, D359, D360, D361, D362, D363, SN2, SN20, SN34, SN35, J43, J44, J46, J47
+- **N288** [design] Design: First Keep v80, Build 40 and 44 (the root index.html, showStrip and sendPick): a tap on open ground op → named by no entry
+- **N290** [design, to open] Bergström, B., FOV using recursive shadowcasting (RogueBasin, 2001) and StarCraft II's fog of war (Blizzard, 2 → C31, D361
+- **N291** [paper, to open] Roach, W. T., Back to basics: Fog (Weather, 1994-95): radiation fog is a shallow layer over the ground, common → D362
+- **N292** [paper] Soule, R. G. and Goldman, R. F., Terrain coefficients for energy cost prediction (J. Appl. Physiol. 32, 1972): → D360
+- **N293** [paper] Atkinson, M. P. (Naval Postgraduate School), on Lanchester's laws (opened Nov 9 2026): Lanchester's ancient mo → QAF
+- **N294** [paper] A line through a random stand of trunks is blocked with chance 1 - e^(-n d L) (the mean free path; Beer-Lamber → D360
+- **N299** [note] Google, web.dev, Measure performance with the RAIL model (opened Nov 21): a frame at 60 fps has 16 ms, of whic → D353
+- **N300** [note] Alex Walker, The Cicada Principle and Why It Matters to Web Designers (SitePoint, 2011; opened Nov 21): tiles  → D348
+- **N301** [note] Albert, Nov 10, 2026, on the ground: four sheets (water, sand, dirt, grass), lakes rivers streams and marshes  → C33, D366
+- **N302** [design] Albert, Nov 10, 2026, 09:45 and 10:16 (#38, a match lost when Safari's back swipe loaded the previous seed): s → D331
+- **N303** [science] USDA NRCS Conservation Practice Standard, Pond (Code 378), 2022: embankment side slopes two horizontal to one  → D32
+- **N304** [design] Albert, Nov 10, 2026, 10:00 (N13 notebook answers, yes yes 10:16): #1 the grass pattern, #2 and #3 lakes' slop → D32, D62, D65, D70, D366
+- **N305** [science, to open] A. Hurwitz (1891), Ueber die angenäherte Darstellung der Irrationalzahlen durch rationale Brüche, Mathematisch → D366
+- **N306** [design] Albert, Nov 10, 2026, 10:00 and 10:12 (N13 notebook answers) and 11:32 ('Just do it all'): builds 2 to 4. Menu → C22, C36, D367, J48
+- **N307** [design] Albert, Nov 10, 2026, 12:26 (N17: his N15 notes answered on the N15 Answer Sheet) and 12:38 ("Build N17 yes ye → QCV, C35, D113, D317, SN40, HA3, HX6, J36
+- **N308** [art] Base (preview 49) and Mid, the cost line: costCol(fr) = grad(fr >= 1 ? 0.55 : fr - 1), red at nothing, white n → C6, C7, C8
+- **N309** [science] Xia, X. and Zhang, P., Flickering of buoyant diffusion flames: a vortex dynamics revisit, arXiv:1803.10400 (20 → QCV, D317
+- **N310** [science] CIGRÉ Technical Bulletin 549, Lightning Parameters for Engineering Applications (2013, project team headed by  → D113
+- **N311** [science] The 24-hour clock: the day runs midnight to midnight in 24 hours, the minutes 00 to 59 past each hour, as ISO  → D368, D472
+- **N312** [science] Proxemics (Psychology Wiki, Fandom), after Edward T. Hall (1963; The Hidden Dimension, 1966): intimate 15-45 c → D317
+- **N313** [design] Albert, Nov 10, 2026, 14:47-15:07 (notebook page N17, his N18 list) and 15:32 "Go": build 1 of N18, the menus: → named by no entry
+- **N314** [design] Albert, Nov 10, 2026, 14:47-15:30 (his N17 notebook page and the fire talk: a big bright campfire by a drop-of → named by no entry
+- **N315** [design] Albert, Nov 10, 2026, 16:54 "Sure" on build 3 of N18 and 16:55 "A is fine for now" (the aimer mock): #15 a pla → named by no entry
+- **N316** [design] Albert, Nov 10, 2026, 18:16-18:22: days move too fast, the map too small (a: enemies too close), the day doubl → named by no entry
+- **N317** [design] Albert, Nov 10, 2026, 18:23 (a lot more trees), 18:27 (the two top rows in the footprint of one), 18:55 ("Go f → named by no entry
+- **N318** [design] Albert, Nov 10, 2026, 18:56-18:59 (the game too slow on his phone; the most expensive things on a frame) and 1 → named by no entry
+- **N322** [design] Albert, Nov 11, 2026, 09:28-09:52 (N24): "The fix is go to where I tap. Period."; selection kept; the clock to → D62, D136, D195, D369, D370, D371, J49, J51
+- **N323** [science, to open] Fritsch, F. N. and Carlson, R. E. (1980), Monotone piecewise cubic interpolation, SIAM Journal on Numerical An → D369
+- **N324** [history] British Agricultural Revolution, Wikipedia, table: crop yield net of seed, bushels/acre: wheat 8.71 (1250-1299 → D136, D484
+- **N321** [design] Albert, Nov 11, 2026, 05:50: the pace meter showed off screen on his phone: "Center it" → D349
+- **N320** [design] Albert, Nov 11, 2026, 05:05 "Build n23 as we are planned": Gemini audit 2's fixes (the sprite cache kept by la → D332
+- **N319** [design] Albert, Nov 10, 2026, 20:03-21:10 (the dashed ring; still things not redrawn, option B) and 22:47 "Go for them → named by no entry
+- **N325** [design] Albert, Nov 11, 2026, 16:15-20:02, in chat: the Controller (three pads of four, one box each with inset divide → C37, D372, D373, SN41, SN42, J50
+- **N326** [design] Albert, Nov 11, 2026, 22:14-23:56, in chat, after his first win by conquest on N25 (184:53): the phone ran hot → D374, D375, D376, SN43, J51, J52
+- **N327** [source] Day for night, Wikipedia (opened Nov 12, 2026): a night scene shot by day is typically underexposed by about t → D292
+- **N328** [source] Tharion, Lieberman, Montain, Young, Baker-Fulco, Delany, Hoyt, Energy requirements of military personnel, Appe → D224
+- **N329** [design] Albert, Nov 12, 2026, 08:12-11:33, in chat: "Tap item 1: item 1 is now selected. Tap item 2: item 1 actions, a → named by no entry
+- **N330** [design] Albert, Nov 12, 2026, 14:59-15:08, in chat: rules for the next chat, so it is competent and does not "tell me  → named by no entry
+- **N331** [design] Albert, Nov 12, 2026, 15:53-16:46, in chat and his notebook: the call. Tap a unit: it is ready to do what you  → J54
+- **N332** [design] Albert, Nov 12, 2026, 17:48-17:52, on the card mock: "Make them folded collapsible menus. Chevron opens minus  → J55
+- **N333** [design] Albert, Nov 12, 2026, 19:31-22:00, napkins and chat: the villager card becomes the Controller. Top: Home, Exit → J56
+- **N334** [design] Albert, Nov 12-13, 2026: his phone in snow at night, 15-22 fps with the land layer at 9-19 ms, clear late game → D363, D705
+- **N336** [design] Albert, Nov 13, 2026, 06:49-06:53: "Agreed on colors" (the menus' loose colours into the Colours book, the nea → C38
+- **N337** [design] Albert, Nov 13, 2026, 08:26-08:34: H10 waits until play is right for him, but the computers' idle villagers ar → named by no entry
+- **N335** [design] Albert, Nov 13, 2026, 01:00-01:06: "Deposit / drop is stupid. We should just have logic. Focus is also stupid. → named by no entry
+- **N338** [design] Albert, Nov 13, 2026, 08:26-08:34: "Villagers should have a buffer of a few pixels. And villager on a task, in → D196
+- **N339** [design] Albert, Nov 13, 2026, 09:39: "somewhere in our system of modules, a priority list and a worker villager should → D377, D706
+- **N340** [design] Albert, Nov 13, 2026, 09:41: "the Home pocket needs more resources ... more berries two or three times as much → D62
+- **N341** [design] Albert, Nov 13, 2026, 09:39: "you have to put the dock very far away from the water, which is stupid. It shoul → named by no entry
+- **N342** [design] Albert, Nov 13, 2026, 09:39: "the mint produces without anybody walking back and forth. The quarry should prod → BCL4
+- **N343** [note] Measured Nov 13, 2026, on the sealed S4 code: a villager posted to a Quarry kept the standing spot of her last → named by no entry
+- **N344** [source] International Regulations for Preventing Collisions at Sea (COLREGs, IMO 1972), Rule 18, Responsibilities betw → D377
+- **N345** [design] Albert, Nov 13, 2026, 10:48-10:55: "Can we find a cheaper source?"; "1.23 is okay". US Army (USARIEM, Natick,  → D224
+- **N346** [design] Albert, Nov 13, 2026, 11:24-11:59: "everything in the game ... would be considered a shell so like an empty ve → named by no entry
+- **N347** [note] Albert's match log and screenshot, Nov 13, 2026 (185 minutes): the toast "Fallen star: 300 iron, 100 gold. ×20 → named by no entry
+- **N348** [note] Albert, Nov 13, 2026, 20:59, after playing preview n38: "There is a bug with the docks. I can't fish at all."  → named by no entry
+- **N349** [note] Albert, Nov 13, 2026, 22:21, after 149 minutes on preview n40: "When you get a call or leave and come back the → HX12
+- **N350** [note] Albert, Nov 13, 2026, 22:21: "Offer a 1k at a time sale." From his 149-minute match log: food under 60 for 27  → D270
+- **N351** [note] Albert, Nov 13, 2026, 22:01-22:21: "I think someone built a wonder"; he lost without seeing a warning; wonder  → named by no entry
+- **N353** [note] Albert, Nov 13, 2026, 22:21: "Need more berries and late game food. Can berries spawn on their own late game?  → D378, J57
+- **N355** [note] Albert, Nov 13, 2026: his play list "Build yellow lines", "Build in general"; 22:21 "I don't like the building → named by no entry
+- **N357** [note] Albert, Nov 13, 2026, 09:39: fish in all water; 22:21, after playing: "If we can't fish in the ocean, might as → D218
+- **N359** [note] Traced Nov 13, 2026, from a test that failed one run in five (t-dock) and from Albert's logs of villagers stan → named by no entry
+- **N361** [note] Traced Nov 14, 2026, from t-dock failing three runs in five on N43's own code and four in five on N46: of abou → D218
+- **N362** [note] Albert, Nov 14, 2026, 09:59 to 10:16: "are the trees still being built by the randomizer? Because I find the t → D345
+- **N363** [note] Six rich clearings among four players is the number of pairs of four, C(4,2) = 6: one for each pair is the onl → D345
+- **N364** [note] Albert, Nov 14, 2026, 10:16: "a tree needs to hold more than 1 villager. Each tree should be 4 villagers." Fel → D195
+- **N365** [note] Albert, Nov 14, 2026, 10:06: "make it so the dock is longer, starts on the banks and good further into the sea → D218, D378
+- **N366** [note] Albert, Nov 14, 2026, 09:52: "to solve late game gold… when we hit gun powder age how about gold mining? ... y → O31
+- **N367** [note] Albert, Nov 14, 2026, 10:16: "figure out a way to build a unit, maybe in the siege workshop that cuts down tre → D286, D360, UM23, P65, O262
+- **N368** [note] Albert, Nov 11, 2026 (N24): an order means go where he taps, period. Nov 14, 2026, 16:09, after a 121-minute g → named by no entry
+- **N369** [note, to open] Albert, Nov 14, 2026, 16:45 to 17:56 (talk mode, his fix list, then "Go build"): the new game's option rings a → C27, D62, D206, D241, D340, SN32
+- **N370** [design] Albert, Nov 14, 2026, 21:49 to 21:52, after a 144-minute game: "They always win with the wonder." Claude put f → D125, D200, D257, D291, J13
+- **N371** [design] Albert, Nov 14, 2026, 22:05: "I meant my villagers wouldn't die. I needed them gone. But killing them with the → named by no entry
+- **N372** [design] Albert, Nov 15, 2026, 05:46: "Can you do 9?" (his list of Nov 14 22:05, item 9: "The trade routes need to come → D379
+- **N373** [history] The Law of the Twelve Tables (about 450 BC), Table VII.6: "The width of a road ... shall be eight feet on a st → D379
+- **N374** [history] Statute of Winchester, 1285 (13 Edw. 1 St. 2), chapter 5, Breadth of Highways leading from one Market-Town to  → D379
+- **N375** [design] Albert, Nov 15, 2026, 07:05 to 07:18 (mocks, then "Go"): the trade stop is a trade booth: "Why not a trade boo → named by no entry
+- **N376** [design] Albert, Nov 15, 2026, 05:51 and 07:54: items 6 to 8 of his Nov 14 list ("We have to work on war control"; "tra → US1, US2, US3
+- **N377** [design] Albert, Nov 14, 2026, 22:05 (item 12): "The blue strip on top is crazy annoying and I want it gone." (item 13) → named by no entry
+- **N378** [design] Albert, Nov 15, 2026, 08:39: "a quick camera pan option if someone is being attacked. Like 'go' and an option  → named by no entry
+- **N379** [design] Albert, Nov 15, 2026, 09:57, after n56 with ?fps (two screenshots: the roads straight and stepped at the tile  → D379
+- **N380** [design] Albert, Nov 15, 2026, 10:03, with two screenshots (v100's red disc with a white bow, and an older build's parc → D371
+- **N381** [design] Albert, Nov 15, 2026, 10:45: "It should reach the edges of the map I think. And it doesn't have to cross at an → D379
+- **N382** [design] Albert, Nov 15, 2026, 11:24, after n58 with three screenshots: "I love it. Three bugs 1. They dip into water 2 → D278
+- **N383** [design] Albert, Nov 15, 2026, 12:24, with a screenshot of preview n59 zoomed out: "N59 isn’t fixed roads. It’s even wo → D379
+- **N384** [design] Albert, Nov 15, 2026, 14:38 to 19:15, talk mode (Design 12, The List 22): "Why does the build menu need to be  → SN11
+- **N385** [design] Albert, Nov 15, 2026, 15:53 to 19:15, talk mode and his answers on paper (Design 12 B and E, The List 22), the → D124, D133, D270, D291, SN4, SN32, SN44, J36, J40, J43, J58
+- **N386** [design] Albert, Nov 15, 2026, 18:29 to 19:15, talk mode and his answers on paper (Design 12 C8 and E; The List 22), bu → SN19, SN35, SN45, J43
+- **N387** [design] Albert, Nov 16, 2026, 05:20 to 06:50 (Design 12 section J; The List 22), built on his word of Nov 16 06:55, "b → SN46, J59
+- **N388** [design] Albert, Nov 15, 2026, 18:29 and 18:38 (Design 12 C9, F5 and section L; The List 22), built on his word of Nov  → D245, D680, P49, P50, P51, P52, P53, P54
+- **N389** [history, to open] For N65 (N388), from memory, to open: a javelin 1.15 m (Polybius 6.22, the velites' javelin: a shaft of two cu → P51, P52
+- **N390** [design] Albert, Nov 16 22:45 to Nov 17 07:46 (Design 13: the building card as a bar and a box; his words in order are  → SN47, J60
+- **N394** [design] Albert, Nov 18 12:36 to 14:51 (Design 17; The List 32; mocks 200 to 221). 12:36 his n69 notes, two pages. 13:2 → D202
+- **N393** [design] Albert, Nov 18 08:12 to 10:31 (Design 16; The List 30; mocks 175 to 197). 08:40 "Top row is Home / Jobs/Build  → SN50
+- **N392** [design] Albert, Nov 17 17:38 to 19:00, his play of n67 (Design 15; The List 28 holds every word; mocks mockups/dock/15 → SN49, SN48, P38
+- **N391** [design] Albert, Nov 17 08:24 to 15:40 (Design 14, the mold: new game, Jobs, Build, the building card, the villager car → SN48, J61
+- **N395** [design] Albert, Nov 18 17:17 and 17:25 (Design 18, the Nov 18 audit fixes; docs/4 Now/Audit - Nov 18.md). 17:17: "can  → SN51, J9
+- **N396** [design] Albert, Nov 18 19:38 to 21:29 (Design 19, the n71 play fixes; The List 35; docs/4 Now/Route map - Nov 18.md).  → named by no entry
+- **N397** [design] Albert, Nov 18 20:46 to 22:02 (Design 20; The List 35 and 37). 20:55: "The villagers die on their own. I saw i → D311
+- **N398** [design] Albert, Nov 19, 2026 (Drafts 2 and 6; the land audit). 11:15 and 11:51: the road strip by the Statute of Winch → W24, D53, D87, D345, D379
+- **N399** [science] Australian National University, Fenner School, Forest Mensuration (fennerschool-associated.anu.edu.au/mensurat → D345
+- **N400** [science] Knapik, J. et al., Soldier Load Carriage: Historical, Physiological, Biomechanical and Medical Aspects (US Arm → W24, D53, D87
+- **N401** [science] Soule, R. G. and Goldman, R. F. (1972), Terrain coefficients for energy cost prediction, Journal of Applied Ph → D106
+- **N402** [science] Barnes, Lehman & Mulla (2014), Priority-Flood: an optimal depression-filling and watershed-labeling algorithm, → D380
+- **N403** [science] Jefferson & McGee (2013), channel heads in the forested North Carolina Piedmont: A·S^1.27 >= 380 m² (100 heads → D380
+- **N404** [science] Qiu, Lyon & Creveling (2020): the wetness index ln(a / tan b) > 10.5 matched the FEMA floodplain, New Jersey → D380
+- **N405** [science, to open] Huang & Turcotte (1989), fractal mapping of digitized images: topography's surface fractal dimension about 2.1 → D380
+- **N407** [design] Albert, Nov 19 14:59: the nature-made land, go ("I like it. I would continue to proceed"); bridges at the cove → D379, D380
+- **N408** [design] Albert, Nov 19 16:20 and 16:32: a touch on the empty space between the menu's words cannot scroll the map; "Le → named by no entry
+- **N409** [design] Albert, Nov 19 16:34 and 16:45: the ghost steps to the next spot, then vanishes; repeatable builds are House,  → named by no entry
+- **N410** [design] Albert, Nov 19 13:39 to 17:03 (Drafts 7 and 8): the new HUD, one mold: Home / Jobs / Build, a gold title, W; r → SN20, SN48, J61
+- **N556** [design] Design audit of Nov 21 (peek/design/REPORT.md), items 8 and 13: one word for one action (a building and a site → J61
+- **N557** [design] RULES.md rule 1 (one home for everything) and the book hunt brief of Nov 21 (s3/BOOK_BRIEF.md): words the scre → D457, D458, D459, D460, D461, D462, J62
+- **N411** [design] Albert, Nov 19 17:36: "The fill in all the buttons and outlines are to be clear. Except for the tiles for tech → named by no entry
+- **N412** [design] Albert, Nov 19 17:41: "jobs too needs to be filled"; "please don't build patches. I assume you are fixing code → named by no entry
+- **N413** [design] Albert, Nov 19 18:51, with a screen of Build's clear tiles over the grass: "Can you fix the build tiles too?" → named by no entry
+- **N414** [design] Albert, Nov 19 18:53 and 18:54: "jobs lost people icon and also the plus and minuses"; "Jobs doesn't need a br → J61
+- **N415** [design] Albert, Nov 19 18:51 to 18:59: Build's clear tiles unreadable over the grass, "Or do we just do a shadow? Help → SN48
+- **N416** [design] Albert, Nov 19 21:29, on his note 1 ("The white line near the controller I don't like"): "Remove it as well as → named by no entry
+- **N417** [design] Albert, Nov 19 20:37, note 6: "The changing words in war controller are distractions. Words should never chang → named by no entry
+- **N418** [design] Albert, Nov 19 20:37, note 8: "say I want to build a castle then a tower. The menu doesn't stay open."; 21:29: → named by no entry
+- **N419** [design] Albert, Nov 19 20:37, note 11: "The pause menu needs to be near the pause button."; 21:29: "Easy fix" → named by no entry
+- **N420** [design] Albert, Nov 19 20:37, note 13: "When you tap the book for research it needs a better indicator that you taped  → named by no entry
+- **N421** [design] Albert, Nov 19 20:37, note 46: "I want a space back between buildings and houses - it's too weird putting them → D206
+- **N422** [design] Albert, Nov 20 03:16: "Want to run some audits on first keep code while I sleep?"; the audit (docs/4 Now/Audit → named by no entry
+- **N423** [design] Albert, Nov 20 05:01, on the audit's items: "4. If they are attacked they should kill the thing and keep going → named by no entry
+- **N424** [design] Chosen (Nov 20, Build 2): a guard against rounding in sums of fractions, a millionth of a unit, far under any  → D381
+- **N425** [design] Design: Albert, Nov 20 (the menus as shells, Build 3): what a menu holds is a list in the book, each row a ver → SN52, SN53, SN54
+- **N426** [design] Design: Albert, Nov 20 15:59 and 17:04: the top bar back to a single strip, not two lines a cell; the clock, t → SN5
+- **N427** [design] Design: Albert, Nov 20 17:13 to 17:17: pause floats as a plain circle and the readings sit in the bar; Mail fl → SN5, SN55
+- **N428** [design] Design: Albert, Nov 20 18:55: go for part 3, the sheets as shells, their contents as lists in the Screen book, → SN56
+- **N429** [design] Albert, Nov 20 21:35 and 21:40: "I can't even give different groups orders"; build. Measured: the foot sent to → named by no entry
+- **N430** [design] Albert, Nov 20 22:08 to 22:16: "Can we at least build in shield wall and archer formations? It's in the code a → D248, SN52
+- **N431** [chosen] Albert, Nov 20 22:33 to 22:36: update what the copy log tracks before he plays, and harvest a little from the  → D335
+- **N432** [design] Albert, Nov 21 09:46 and 10:28: soldiers sent at a tower each leave when hit, the tower hits the next, all run → named by no entry
+- **N433** [design] Albert, Nov 21, the War card, built in steps. Its plan, his words: 'Chose people. Modify people. Chose behavio → SN48, J61
+- **N434** [design] Albert, Nov 21 12:07 and 14:25: 'When something is under construction and you tap it, a circle that says undef → named by no entry
+- **N435** [design] Albert, Nov 21 12:07: 'When I send anyone to do anything the selection of it should end. So that a second tap  → J54
+- **N436** [design] Albert, Nov 21 12:07: 'If I direct the army I don't expect a ring around whatever I told them to attack. For s → named by no entry
+- **N437** [design] Albert, Nov 21. Shown (14:05 trace) that villagers sent to a far berry bush dropped what they carried at home  → named by no entry
+- **N438** [design] Albert, Nov 21 12:07: 'Houses can't be placed closer. Need them a bit closer than the distance now. I don't wa → D206
+- **N439** [design] Albert, Nov 21: 'For those buildings, I've been saying for a while now that there needs to be a way to show if → C20, D383
+- **N440** [design] Albert, Nov 21: asked whether the copy log should also record why every order ended and what killed anyone who → D335
+- **N441** [design] Albert, Nov 21. Shown that villagers whose mine ran out stood waiting at the drop-off for 20 minutes, not coun → D382
+- **N442** [design] Albert, Nov 21 16:43: 'I'm missing the class count when you open the war card.' (the Troops build of step 3 ha → named by no entry
+- **N443** [design] Albert, Nov 21: 'We also need a darkish tint when the screen behind is white and the words are white' (17:16); → SN57
+- **N445** [design] Albert, Nov 21 17:19: 'You know when I tap buttons on my iPhone they make a cool animation.. should we do that → SN58
+- **N446** [science] Pohl, I. (1970), Heuristic search viewed as path finding in a graph, Artificial Intelligence 1 (3–4): 193–204  → D230
+- **N447** [design] Albert, Nov 21 20:29: 'My biggest problem is that they should find the route no matter what. If not, give me o → D230, D706
+- **N490** [design] Albert, Nov 21: 'we need a smart way to say attack these people but focus on their front line so move with the → D420
+- **N500** [chosen] Chosen in code before the books (shadowVec, E151), not from a source: the sun's shadows darken to full over it → A8, A9
+- **N480** [design] Albert's last match log (Nov 21): his Train taps were refused 186 times with 'train: That line is full' and 29 → J9
+- **N465** [design] Albert, Nov 21, War card calls: six missions Attack, Move, Hold, Defend, Fall back, Retreat; Fall back = out o → D250, SN19, SN48, J50, J61
+- **N460** [design] Albert, Nov 21 20:29: 'Biggest issue is the enemies do the same thing every game.' His log of the seed-3382234 → D390, D391
+- **N470** [design] Albert, Nov 21, through the lead: in his last match his army at a walled rival town got 'no way' seven orders  → D400
+- **N524** [note, to open] The Mass book's figures no opened source gives (book hunt, Nov 21): the arms and armour, W7 tool 2 kg at 8 m/s → QDD, W1, W2, W3, W4, W5, W7, W8, W9, W10, W11, W13, W19, W20, W21, W22, W23
+- **N532** [design] The design audit of Nov 21 20:48 (item 4, 33 screenshots at 390x844): rows and buttons drawn 40 px (Home / Job → SN48
+- **N564** [design] Design pass (helper I), Nov 21 (peek/design/REPORT.md item 2, 20-help.png at 390x844): Welcome back sat in the → SN31, SN33
+- **N560** [design] Design: Albert, Nov 21 21:00, design pass (the design audit peek/design/REPORT.md items 6, 7 and 10, relayed t → SN48
+- **N565** [design] Albert, Nov 21 (War card design, LIST.md 'War card'), built Nov 22 after the 277-minute match where every army → D240, D452, D453, J61
+- **N566** [design] Albert's 277-minute match, Nov 22 (log 5310ec6d, seed 1812573329): band orders that never arrived, T27 ended a → D454
+- **N567** [design] Albert, Nov 22 18:51-18:55 (Build B, while driving: 'Can you do A B and C?'): route trackers for armies to mar → named by no entry
+- **N568** [design] Albert, Nov 22 19:58, on Build C: 'For C it's the fact that aside from the home pocket there's not many resour → D73, D74, D75
+- **N569** [design] Albert, Nov 23 04:35-04:38: the Steward is a tab, on a building that only has research and no spawning (Claude → D455, BI4
+- **N570** [history] Moore, Maj.-Gen. Sir John, 'Elephants in War', historical column, Canadian Veterinary Journal (PMC1680291): fr → D138, D463
+- **N571** [history] Cartwright, M., Elephants in Greek & Roman Warfare, World History Encyclopedia (article 876): the beasts terri → D138, D463
+- **N572** [history] Herodotus, Histories 6.112 (tr. A. D. Godley, 1920, Perseus): at Marathon the Athenians, once let go, charged  → D249
+- **N573** [history] Missile fire and elephants: concentrated missile fire could confuse and enrage an elephant and make it turn an → D463
+- **N574** [science] Horse energy: maintenance digestible energy DE (Mcal/day) = 1.4 + 0.03 × body weight (kg) (NRC 1989, as given  → D211
+- **N575** [science] Elephant energy: African elephants on timothy hay took in about 144 kcal of digestible energy per kg BW^0.75 a → D211
+- **N576** [history] Kautilya, Arthashastra 2.32 (tr. R. Shamasastry): mail armour (varma), clubs, arrow bags and machines are the  → O263, J7
+- **N577** [history] Royal Armouries, Leeds: Mughal elephant armour (bargustavan-i-pil), late 16th to early 17th century, northern  → O263, J7
+- **N578** [history] Laslett, P. (1969), Size and structure of the household in England over three centuries, Population Studies 23 → D127
+- **N579** [science] USDA Economic Research Service, Industrial Uses of Agricultural Materials (1996), wool (read Nov 23): grease a → D276
+- **N580** [web] Baldwin, M., Wildlife Online, Deer: behaviour and sociality (read Nov 23): fallow does keep fairly stable grou → D91
+- **N581** [design] Albert, Nov 26, the bar's frame, talked through on mock-ups drawn over his own screenshots (08:00 to 12:08) an → SN32, SN62
+- **N582** [design] Albert, Nov 26, the control rule sheet, talked through 14:41 to 16:42 and built on 'Build' (16:44). His words: → D246
+- **N583** [design] Albert, Nov 26 22:15: 'The ghost auto snap to a spot for houses and farms and stuff it auto snaps to a bit fur → D206
+- **N584** [design] Albert, Nov 26 22:33 to 22:37: 'Can you enhance the log that gets copied to cover more things or longer so we  → D335
+- **N585** [design] Albert, Nov 27, the audit of v118 and build v119 ('Ok build.' at 15:37). On arming, 14:00 to 14:20: 'Tap move  → SN46
+- **N586** [design] Albert, Nov 27 15:30 to 15:36, six screenshots of a block of houses: 'The ghost doesn't align. Then you manual → D206
+- **N587** [design] Albert, Nov 27 and 28, on his 254-minute v118 match: 'The game is fully frozen right now'; 'They move but only → D335
+- **N588** [design] Albert, Nov 28, the Rings section of the work sheet (https://claude.ai/artifact/GywjwNrJKD9VrZys4wzwDw; two pi → C24, D320, P38
+- **N589** [design] Albert, Nov 28 15:52 to 16:11, with the copied log of his 97-minute v120 match (seed 1792591865, fertile): 'My → D454
+- **N590** [design] Albert, Nov 28 18:39 to 18:46, after his v120 match, where 16 knights at 11 shares ate 590 food a minute of th → D211
+- **N591** [design] Albert, Nov 28 and Nov 29, the two cards. Building card: Train and Learn 'Both at once' (units, a hairline, th → D240, D453, D465, P55
+- **N592** [design] Albert, Nov 29 18:32 to 18:41, the log. The copy as it was: 'I have to go to pause, tap the log, and then past → D335, D466
+- **N593** [chosen] The matches the tips' cut-offs (D466) were set from, all Albert's own logs as read by Claude with him. Nov 24, → D466
+- **N594** [chosen] Albert's first v129 log, Nov 29, 44 minutes, seed 658705003, Normal, shared as one file; Claude wrote its own  → D466
+- **N595** [chosen] Albert's 117 and 267-minute v129 logs (Nov 29 and 30, the same match as N594, seed 658705003, Normal; he ended → named by no entry
+- **N596** [chosen] Albert, Nov 30 2026 20:21, on the food sheet Claude sent him at 19:20 (a farm measured at 30 food a minute bef → D199
+- **N597** [design] Grazing. Albert, Nov 30 2026 20:21: 'Did we code that troops graze at home? And when they are standing still o → D467
+- **N598** [chosen] The computers' ramp, Albert and Claude, Dec 1 2026 07:45 to 09:36, after Claude found the computers hardly far → D468
+- **N599** [chosen] The army fixes of v134. Albert, Dec 1 2026, on his 306-minute v133 match: 'Are we just going to ignore the fac → D222, SN63
+- **N600** [chosen] The one large build of the evening of Dec 2 2026 (v135), after his 247-minute v134 match (seed 882522004, fert → D241, D246, D289, D320, D420, D466, P38, P56, P57, J11, J61
+- **N601** [paper] Prim, R. C. (1957), Shortest connection networks and some generalizations, Bell System Technical Journal 36(6) → D420
+- **N602** [history] Polybius, Histories 18.29-30, tr. E. S. Shuckburgh (Fordham Ancient History Sourcebook, The Roman Maniple vs.  → D420, D469
+- **N603** [history] Hastings, 14 October 1066: English Heritage, What happened at the Battle of Hastings (read Dec 2 2026): at lea → D420
+- **N604** [paper] Andrew, A. M. (1979), Another efficient algorithm for convex hulls in two dimensions, Information Processing L → P56
+- **N605** [paper, to open] Kuhn, H. W. (1955), The Hungarian method for the assignment problem, Naval Research Logistics Quarterly 2(1-2) → named by no entry
+- **N606** [chosen] The three builds of the night of Dec 7 2026 (v136 to v138), after Claude's audit of v135 (twelve faults proven → D267, D469, SN64
+- **N607** [paper] Lanchester, F. W. (1916), Aircraft in Warfare: The Dawn of the Fourth Arm, London: Constable; read through Wik → D469
+- **N608** [source] Federal Highway Administration (1998), Capacity Analysis of Pedestrian and Bicycle Facilities, FHWA-RD-98-107, → D196, D469
+- **N609** [history] Villagers against soldiers, what the record gives (pages opened Dec 7 2026 by a helper, read through summaries → D469
+- **N610** [game] Spies in older games, what a spy is for and whether he lives (pages opened Dec 7 2026 by a helper, read throug → D267
+- **N611** [game] Priests and healers in older games, who acts unordered and how it is shown (pages opened Dec 7 2026 by a helpe → D265
+- **N612** [source] Loads near each other on ice, and the table the bowl was checked against (pages opened Dec 7 2026, read throug → D470
+- **N613** [paper] A moving load on ice (opened Dec 7 2026, read through summaries). Takizawa, T. (1988), Field studies on respon → D470
+- **N614** [source] Standing loads and thaw (opened Dec 7 2026, read through summaries). CRREL, Safety on Floating Ice Sheets: a l → D470
+- **N615** [history] Timber bridges of armies (opened Dec 8 2026, read through summaries). Caesar, Gallic War 4.17-18 (livius.org): → X138, D471, BW5, P58
+- **N616** [science] The strength of a timber beam. USDA Forest Products Laboratory, Wood Handbook (General Technical Report FPL-GT → D471
+- **N617** [history] Soldiers in step on a bridge. Wikipedia, Broughton Suspension Bridge (opened Dec 8 2026): 12 April 1831, 74 me → D471
+- **N618** [science] Wind chill. US National Weather Service, Wind Chill Chart (weather.gov/safety/cold-wind-chill-chart, found in  → D473
+- **N619** [paper, to open] Cold and outdoor labour. Koehn, E. and Brown, G. (1985), Climatic effects on construction, Journal of Construc → D473
+- **N620** [chosen] Albert, Dec 8 2026. 00:27: "the diminished output and other logisitcs - war and economic function should scale → J63
+- **N621** [history] Grain prices follow the harvest. Wikipedia, Great Famine of 1315-1317 (found in search Dec 8 2026): after the  → D474
+- **N622** [chosen] Albert, Dec 7 2026. 21:01: "the market used to be exciting. Now it's not. I don't know why." 21:11: the market → D474, J64
+- **N623** [chosen] Albert, Dec 8 2026 07:07, after Claude's read of his 64-minute log on v141: "1. We don't want starvation." Mea → D475, D476
+- **N624** [chosen] Albert, Dec 8 2026 07:36: "2.a. Keep it sliding with the weather. B. Move to mid winter" (the fields' winter y → D100
+- **N625** [history] The 2:1 view of Age of Empires. The openage project's documentation of Age of Empires II's terrain files (simo → A1, A2
+- **N626** [chosen] Albert, Dec 8 2026 07:54: "something is bugging me about the map angle.. how does age of empires solve this? T → A1, A2, D1, PB18, PB19, PB20, PB21
+- **N627** [chosen] Albert, Dec 8 2026 07:54: "How come range - hit points - etc isn't listed on unit spawn cards?" → SN45
+- **N628** [chosen] Albert, Dec 8 2026 19:55: "For the units I just want them to be a little more theatrical and dynamic. More agg → D477, P59
+- **N629** [chosen] Albert, Dec 8 2026 20:19: "Can we redo all water this way and depth can just manifest as darker blue and not a → A10
+- **N630** [paper, to open] The cartographer's hillshade (Burrough and McDonnell, Principles of Geographical Information Systems, 1998; th → named by no entry
+- **N631** [science, to open] Low sun is warm light: sunlight crossing more air near the horizon loses its blue (Rayleigh scattering), so it → named by no entry
+- **N632** [chosen] Albert, Dec 8 2026 19:55: "Yes water map and water round the edges and not such squared off edges." Dec 9 20:2 → D478
+- **N633** [chosen] Albert, Dec 8 2026 08:16, for boats: the coastline must change, with wider rivers cutting through the land, ke → D350, D479
+- **N634** [science] Ice in rivers. Encyclopaedia Britannica, "Ice in rivers" (britannica.com/science/lake-ice/Ice-in-rivers, opene → D350
+- **N635** [science, to open] Hydraulic geometry and the current across a channel. Leopold and Maddock (1953, N62; the USGS abstract opened  → D479
+- **N636** [design] Found Dec 10 2026 while examining a test that failed on the river map (seed 412062127, the map of Albert's 306 → D454
+- **N637** [chosen] Albert, Dec 8 2026, evening, on the water map: maps to choose, Coast, Rivers, Plains, Random, and Islands once → D480, D483, D497
+- **N638** [chosen] Albert, Dec 10 2026 15:29, his calls on five things put to him, then "Go and build." The Map tiles on the Star → SN45, SN65
+- **N639** [design] Found Dec 10 2026 while measuring the water for boats (seed 7, Coast). The fords laid across rivers (E33) and  → D456
+- **N640** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, boats built at the museum): the Gokstad færing, a reconst → W28, D481, D491, D492, UB1, P60
+- **N641** [history] Wikipedia 'Faering': an open boat with two pairs of oars, clinker-built, of western and northern Scandinavia;  → UB1, P60
+- **N642** [chosen] Albert on boats. Dec 8 2026, 00:49: a navy; fishing ships, villagers fishing off the coast, "fish everywhere", → D481, UB1, UB2, UB3
+- **N643** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, boatyard, building projects, 'The Gokstad Boat'): the lar → W29, D481, D491, D492, UB2, P61
+- **N644** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, the boat collection, 'Kraka Fyr'): a reconstruction of Sk → QCW, W29, W30, D481, D491, D492, UB2, UB3, P62
+- **N645** [chosen] Albert, Dec 8, 2026, on research. 20:19: "Mock the research solution you have"; on the researches that do noth → O76, O146, O221, O241, O262, J65
+- **N646** [source] Statistics Norway (Statistisk sentralbyrå), Historisk statistikk, 'Lofotfiske. Fiskere, oppfisket kvantum og f → D484
+- **N647** [history] Norway: official publication for the Paris exhibition 1900 (Kristiania, 1900), p. 373, on the Lofoten cod fish → D484
+- **N648** [paper] Coşgel, M. M., 'Agricultural Productivity in Eastern Europe and Western Asia in the Fifteenth and Sixteenth Ce → D484
+- **N649** [paper] Katnik, S. E. (1982), Effects of Fishing Pressure on the Reef Flat Fisheries of Guam, M.S. thesis in Biology,  → D484
+- **N650** [source] FAO, Food composition tables for international use (Chatfield; 1st edition 1949, 2nd 1953), Table 1, food as p → D484
+- **N651** [chosen] Albert, Dec 10, 2026, on fishing. 19:39: "I always been thinking maybe fishing shouldn't run out." 20:13: "I'v → D88, D218, D484
+- **N652** [paper] Delaney, D. G. et al. (2017), 'Patterns in artisanal coral reef fisheries revealed through local monitoring ef → D484
+- **N653** [web] Wikipedia, 'Lofoten Fishery' (en.wikipedia.org/wiki/Lofoten_Fishery), read Dec 10 2026: the fishery 'takes pla → D484
+- **N654** [paper] Hill, K., Kaplan, H., Hawkes, K. and Hurtado, A. M. (1987), 'Foraging decisions among Aché hunter-gatherers: n → D88
+- **N655** [paper] Simms, S. R. (1985), 'Acquisition Cost and Nutritional Data on Great Basin Resources', Journal of California a → D88
+- **N656** [chosen] Albert, Dec 8, 2026, evening, on control, as recorded in RULINGS that night: dismiss a soldier ("We need to di → D485, J12, J50
+- **N657** [web] Wikipedia, 'March Across the Belts' (en.wikipedia.org/wiki/March_Across_the_Belts). Opened Dec 11 2026, a stor → D486
+- **N658** [source] Staton, Capt. J. E. and Brown, SSgt. C. K., 'Ice Bridges', Engineer (US Army Engineer School), December 1996,  → D486
+- **N659** [source] Prahl, 1LT M. L. (23d Engineer Company, Fort Richardson, Alaska), an article on ice bridges in Engineer, date  → D486
+- **N660** [source] Government of Alberta (Work Safe Alberta), Best Practice for Building and Working Safely on Ice Covers in Albe → D486
+- **N661** [chosen] Albert, Dec 8, 2026, on remedies, as recorded in RULINGS that night. 00:31: "All negatives have a positive sol → D486, J145
+- **N662** [chosen] Albert on sound, as recorded in RULINGS: Nov 23, 2026, everything has a sound, and each must make sense, the u → HU15, HU16, HU17, HU18, HU23, HU24, HU25, HU26, HU27, HU28, HU29, HU30, HU31, HU32, HC7, HC8, HA6, HA7, HE1, HE2, HE3, J120
+- **N663** [chosen] Albert, Dec 8, 2026, evening, as recorded in RULINGS that night: "Vassals and tributes must return.. along wit → SN32, J42
+- **N664** [chosen] Albert, Dec 8, 2026, evening, as recorded in RULINGS that night: "the computers use everything, each ability i → D487
+- **N665** [paper] Lundquist, J. D., and others, 2021, Snow interception modelling: isolated observations have led to land surfac → D488
+- **N666** [paper] Lumbrazo, C., and others, 2022, Evaluating multiple canopy-snow unloading parameterizations in SUMMA with time → D488
+- **N667** [paper, to open] Chen, J. M., and others, 1997, Leaf area index of boreal forests: theory, techniques, and measurements, Journa → D488
+- **N668** [chosen] Albert, Dec 8, 2026, evening, as written into RULINGS that night in Claude's words, not his own: trees whiten  → D488
+- **N669** [paper] Pomeroy, J., Hedstrom, N., and Parviainen, J., 1999, The snow mass balance of Wolf Creek, Yukon: effects of sn → D488
+- **N670** [chosen] Albert, Dec 12, 2026: he had an outside auditor read v176's code with nothing beside it (his conditions that m → named by no entry
+- **N671** [chosen] Albert, Dec 12, 2026, evening: with v177 out he had Claude measure four things on it, read-only, in his order  → named by no entry
+- **N672** [chosen] Albert, Dec 12, 2026, 20:04 to 20:18, on Hold. 20:04: "Hold function isn't working right. If I tap archers and → named by no entry
+- **N673** [chosen] Albert, Dec 12, 2026, 21:18 to 21:35, on the ferry and the island. 21:18: "The ferry loading system needs work → P64
+- **N674** [chosen] Albert, Dec 12 to 13, 2026, on Hold after v178. 22:24: "Also hold is fully broken. It doesn't work at all now. → named by no entry
+- **N675** [chosen] Albert, Dec 13, 2026, after a 171-minute match on v180 that he won (log sent 20:10; every war boat order in it → SN110, J115
+- **N676** [chosen] Albert, Dec 13, 2026, 20:16 to 22:00, on Hold, To the death and soldiers on the move, after his 171-minute mat → D289, D308, D420, D541, P38, P63, P64, J66, J145
+- **N677** [chosen] Albert, Dec 14 to 15, 2026, after a match on v186 on the Rivers land that he left unfinished at 99 minutes (it → D108, D478, D489, D496, D707, D720, SN111, HX12, J28, J116, J160, J161
+- **N678** [chosen] Albert, Dec 16 2026 (06:42 to 08:02, the chat of that morning; his words). He asked whether pictures made with → D490
+- **N679** [chosen] Albert, Dec 16 2026 (11:37 to 12:44, the same chat; his words). After v188: "They look great I opened it. What → D490
+- **N680** [chosen] Albert, Dec 16 2026 (14:10 to 14:48, the same chat; his words). Of v189 on his phone: "It's missing the black  → D490
+- **N681** [chosen] Albert, Dec 16 2026 (the afternoon to 19:48, the same chat; his words). After v190 on his phone he asked how t → named by no entry
+- **N682** [chosen] Albert, Dec 16 2026 (22:20 to 23:48, the same chat; his words). With v191 out and his image model back: of two → X77, X78, X79, X80, X81, X82, X83, X84, X85, X86, X87, D490
+- **N683** [chosen] Albert, Dec 16 night to Dec 17 2026 (the same chat; his words). With v192 out he asked for the tree prompt, se → X1, X2, X3, X4, X5, X6, X7, X8, X9, X10, X11, X12, X13, X14, X15, X16, X17, X18, X19, X20, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X33, X34, X35, X36, X37, X88, X89, X90, X91, X92, X93, X94, X95, X96, X97, X98, X99, X115, X116, X117, X118, X119, X120, X121, X122, X123, X124, X125, X126, X127, X128, X129, X130, X131, X132, X133, X134, X135, X139, D490, D494, SN44, SN48, PT1, PN1, J58
+- **N684** [chosen] Albert, Dec 19 2026 (the same chat; his words). Of the two gunships Gemini drew: "Maybe use both cannon ships. → X1, X2, X3, X4, X5, X6, X7, X8, X9, X10, X11, X12, X13, X14, X15, X16, X17, X18, X19, X20, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X33, X34, X35, X36, X37, X88, X89, X90, X91, X92, X93, X94, X95, X96, X140, D478, D491, D492, D493, D494, D495, D496, D497, D498, D499, MH9, P65, O73, O77, O78, O79, O264, O265, J63, J66, J67, J69
+- **N685** [history, to open] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves no → QCW, D491
+- **N686** [history, to open] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves no → QCW, QCX, D491
+- **N687** [science, to open] U.S. Army Corps of Engineers, Coastal Engineering Research Center, Shore Protection Manual, 4th edition, 1984, → QCY, QCZ, D491, D492
+- **N688** [science, to open] The Beaufort wind scale (World Meteorological Organization): force 1, light air, 0.3 to 1.5 m/s; force 4, mode → QCW, D491
+- **N689** [science, to open] Drag, F = ½ ρ C A v²: air at sea level 1.225 kg/m³ (the standard atmosphere), sea water about 1025 kg/m³; a bl → QCX, D491
+- **N690** [science, to open] Seakeeping and hydraulics, textbook results. The probability that a wave's rise against a ship's side exceeds  → QCZ, QDA, D492
+- **N691** [history, to open] Open Norse boats, sizes of their sides and waterplanes: a double-ended clinker boat's waterplane is about 0.65 → QDA, D492
+- **N692** [science, to open] Tides and tidal streams: the principal lunar semidiurnal tide, M2, has a period of 12 hours 25.2 minutes (12.4 → QDB, D493, D734
+- **N693** [history, to open] Guns at sea: ships carried guns from the 14th century and the carrack, the large ship of the 15th, mounted the → D492, O100, O264, O265, J7
+- **N694** [history, to open] Seamen's journals, as he asked for (Dec 10: journals of seamen "famous and infamous"): A. O. Exquemelin, De Am → D138, D495, MH9
+- **N695** [game] The first game (the main branch of this repository, src/10-world-citadel.js, src/38-natives.js, src/05-rules-w → D496
+- **N696** [history] Oasis towns (search results read Dec 19 2026: Wikipedia, Oasis and Siwa Oasis; NASA Earth Observatory on Siwa; → D497
+- **N697** [chosen] Albert, Dec 17 and 18 2026 (the same chat; his words). On the computers, after his 250-minute match: "I actual → D498, SN66, J68
+- **N698** [history, to open] Armies bridged water to reach a foe, in days: Caesar's army built a timber bridge across the Rhine, some 140 t → D499
+- **N699** [chosen] Albert, Dec 19 2026: his new kit for walls and bridges (the wall section, the corner tower, the gate, the pali → X97, X98, X99, X138, X139
+- **N725** [chosen] Albert, Dec 17 2026, after a 95-minute match (the open list of Dec 19, item 10): "I still can't find a proper  → D550, SN2, SN34, SN52, J95, J120
+- **N730** [chosen] Albert, of dismissing (his words, as kept in the notes and the open list of Dec 19 2026, items 8 and 90). Dec  → J100, J135
+- **N731** [chosen] The army control list kept from Albert's Nov 20 21:25 ("Most important. Army control. Terrible"), open since N → named by no entry
+- **N715** [chosen] Albert, Dec 17 and 18 2026, from playing v193 (his open list of Dec 19, items 11, 12, 93 to 95; his words as t → D530
+- **N716** [history, to open] Close-order shapes in the ancient and medieval sources: Asclepiodotus, Tactics 7 (1st century BC), on cavalry  → D530
+- **N710** [chosen] Albert, Dec 19 2026 17:39 (his report with his v193 log of 270 minutes; his words): "From the v193 Rivers matc → D520, J80
+- **N740** [history] Tacitus, Annals 1.61 (AD 15): before Germanicus led the army to the field of Varus's defeat, Caecina was sent  → O262
+- **N735** [chosen] Albert, Dec 19 2026 18:14 to 18:15 (his words, after his v193 Rivers match, N710): "We should have a rule like → D570, J105
+- **N736** [history] Operation Lena, German agents landed in Kent in September 1940 (two pages read Dec 19 2026; neither names the  → named by no entry
+- **N720** [chosen] Albert, Dec 17 2026, about 21:58, his list from playing v193 (dictated in the order of play): he wants the wal → C62, D540
+- **N721** [chosen, to open] Walking pace and slope, from memory, not opened this session: Pandolf, Givoni and Goldman (1977), the metaboli → D230, D540
+- **N722** [chosen, to open] Remedies of the period, from memory, not opened this session: Vegetius (Epitoma rei militaris, book 3) on send → J90
+- **N745** [chosen] Albert, Dec 17 2026, about 21:58, his list from playing v193 (the open list of Dec 19, items 4 and 5): "Worker → C63, D600, D601
+- **N746** [history, to open] Sowing again from seed kept back, from memory, not opened this session: a medieval field was sown each year fr → named by no entry
+- **N755** [chosen, to open] Bells and horns as warnings, from memory, not opened this session (to open): the tocsin, an alarm rung on a ch → HU23, HU24
+- **N769** [chosen] Albert, Dec 19 2026 19:30 (his answers to three questions from the code audit; his words): "1. So long as new  → D139
+- **N770** [design] Albert, Dec 19 2026 20:47 (his answer on the age-up that turns one unit into another; his words): "I think eve → named by no entry
+- **N789** [design] Albert, Dec 17 2026, his list from playing v193 (the open list of Dec 19): item 13, "Bigger fire on arrow voll → C78, D680
+- **N790** [web, to open] Black powder burns to roughly 55% solid products (potassium carbonate, sulphate and sulphide), thrown out as a → C76, C77, D681
+- **N773** [chosen] Albert, Dec 19 2026 20:55 (his answer to Claude's question 8, "a spy harder to see at night?"; his words): "Ha → D650
+- **N774** [science] ARMOR Magazine, March-April 1983, p. 14, as tabled by generalstaff.org (BBOW, Plans, Visual_Aural_Distances.ht → D650
+- **N781** [design] Albert, Dec 19 2026 20:55 (his answer 2 of the twelve decisions, on the big dashed white ring round what two o → P56
+- **N782** [history] Will McLean, 'Archery for Pleasure or Practice in 14th-16th Century England', A Commonplace Book, Dec 31 2013  → P56
+- **N771** [design] Albert, Dec 19 2026 20:55 (his answer on the class names shown as Riders and Engines; his words): "Cav and sei → O112, O113, O114, O126, O127, O128, O129, O130, O131, O132, J7, J24, J25, J63, J65, J68
+- **N772** [design] Albert, Dec 19 2026 20:55 (his answer on MH1 named Outlaws in the Bandits group, and Bush against Berries; his → MH1, J7, J24
+- **N776** [design] Albert, Dec 19 2026 20:55 (his answers 4 and 5 to the twelve open questions; his words). 4, on the helpers' nu → D73, D340, D378, D493, O21
+- **N777** [history] Windmill (Wikipedia, read Dec 19 2026): "The earliest certain reference to a windmill in Northern Europe (assu → O21
+- **N778** [science] WMO International Cloud Atlas, Fog compared with mist (cloudatlas.wmo.int, read Dec 19 2026): it is fog when t → D493
+- **N779** [game] Unity Scripting Reference, Rendering.OnDemandRendering.renderFrameInterval (docs.unity.com, Unity 6000.7, read → D340
+- **N780** [science] Illinois Extension, Training and pruning blackberries (read Dec 19 2026): the first-year shoots are primocanes → D378
+- **N791** [design] Albert, Dec 19 2026 20:55 (his answers to the twelve open calls; his words): "2. It's the reach. I like it. Bu → named by no entry
+- **N792** [design] Albert, Dec 20 2026 13:40: "Bad freezing this game", with his v197 log (32 minutes, seed 3365566468, plains):  → D230, D705
+- **N793** [design] Albert, Dec 20 2026 14:31: "Not a great game", with his v197 log of 37 minutes (the same match as N792 carried → HU32
+- **N794** [science] Legibility on a phone (opened Dec 20 2026, read through search summaries). Character size on screens: a charac → D680
+- **N795** [science] Exaggeration in map-making (opened Dec 20 2026, read through search summaries). Roth R. E., Brewer C. A., Stry → D680
+- **N796** [design] Albert, Dec 21 2026 07:47 and 08:04 (his answers to Claude's six questions: walls, breaking, the training line → D291, D729, D731
+- **N797** [design] Albert, Dec 21 2026 08:17 (his answers on walls, sieges, towers, hauling, the clock, healing, obstacles and wa → QDC, QDD, D713, D714, D716, D729, D734, BW6, BW7, BW8, BW9
+- **N798** [design] Albert, Dec 21 2026 08:56 (walls walked on, Pioneers, ladders and wall units, the campaign, cattle, healing, t → D256, D712, D713, D714, D715, D716, D729, BW7
+- **N799** [design] Albert, Dec 21 2026 09:14 (wall height, reach from height, wall towers and gates, men on the wall, upkeep, att → D710, D712, D715, D717, D718, D719, D734
+- **N800** [design] Albert, Dec 21 2026 09:21 and 09:28 (the peoples, parked; water; his words). 09:21: "By the way.. regarding ch → D722, D724
+- **N801** [design] Albert, Dec 21 2026 09:34, 09:40 and 09:43 (wells, the Water house, the aqueduct and its channel; his words).  → D722, D724
+- **N802** [design] Albert, Dec 21 2026 09:46 to 09:52 (the channel's taps, its card and crew; recording it; his words). 09:46: "T → D722, D723, D724, D725, D727, BP11, BP12, BP14
+- **N803** [design] Albert, Dec 21 2026 10:15 (his question on seeing and picking bleeding men, and his rule on the order of work; → named by no entry
+- **N804** [design] Albert, Dec 21 2026 11:01 to 11:18 (wounds, how they show, and healing; his words). 11:01: "I don’t know bleed → D728
+- **N805** [design] Albert, Dec 21 2026 11:21 (healing buildings, engines, and how wounded men show; his words): "I think they sho → D728, D732
+- **N806** [design] Albert, Dec 21 2026 11:27 (a trail for wounded and sick men, and a soldier's card; his words): "I have a diffe → C79
+- **N807** [design] Albert, Dec 21 2026 11:35 (the red trail for wounded men; his words): "The red trail? Drop it." → named by no entry
+- **N808** [design] Albert, Dec 21 2026 11:59 (his answers to Claude's 11:55 list: 1 wall height about 8 m, 2 gates triple, 3 upke → QDD, D312, D709, D710, D718, D721
+- **N809** [design] Albert, Dec 21 2026 12:05 (his answers to P26's three asks: 1 the seven looked-up values, 2 how long an undefe → D720
+- **N810** [design] Albert, Dec 21 2026 13:08 (shown walls drawn at today's 2.25 m beside walls drawn at a true 8 m, asked how wal → D312, D709
+- **N811** [web] Applied Sciences 12(19), 10038 (2022), ascending speeds on a medium-long stairway: when climbing over 8 floors → D711
+- **N812** [web] Gatehouse Gazetteer, Conwy town walls: the wall is generally 1.8 m thick and rises 7.8 m to the corbelled out  → D712, D717
+- **N813** [web] Platner, A Topographical Dictionary of Ancient Rome (1929), the Aurelian walls: towers every 100 feet, quadran → X139, D312, BW6, PB21
+- **N814** [web] PBS NOVA, Secrets of Lost Empires, Medieval Siege: Siege Tower. Soldiers lay in wait inside the tower as other → D138, D715, D716
+- **N815** [web] English Heritage, Siege warfare: huge siege towers on wheels were sometimes used by the attacking force, fille → D138, D715, D717
+- **N816** [web] Medievalists.net, Siege engines during the Crusades (on Michael Fulton's work): at his siege of Jaffa, Saladin → D138, D718
+- **N817** [web] Weapons and Warfare, on Charles VIII's siege guns of 1494 (after Christopher Duffy, Siege Warfare): the bombar → D138, D718, O131
+- **N818** [web] The Magna Carta Project (Nicholas Vincent), John and the siege of Rochester, week seven, 22 to 28 November 121 → D719
+- **N819** [web] English Heritage, Rochester Castle: in 1215, having first undermined the outer wall, King John used the fat of → D719
+- **N820** [web] National Research Council (1990), Committing to the Cost of Ownership: Maintenance and Repair of Public Buildi → D721
+- **N821** [web] Medical News Today, How long can you live without water?: a person may only survive a few days without water;  → D722
+- **N822** [web] UNHCR WASH Standards and Indicators, June 2016: the maximum distance from a household to a potable water colle → D722, BP11
+- **N823** [design] Albert, Dec 21 2026 19:45 and 19:53 (he had the game's code, put in his Drive for audit, read cold by another  → named by no entry
+- **N824** [design] Albert, Dec 21 2026 19:05 and 19:11 (asked how a channel can reach a town when every river and lake lies below → QDE, D724, D725, BP13
+- **N825** [web] ASME, Historic Mechanical Engineering Landmark #241, Noria al-Muhammadiyya (Hama, Syria): built in 763 AH, 136 → QDE, D724, D726, BP13
+- **N826** [web] Wikipedia, Norias of Hama: the Orontes' lack of gradient combined with the height of its banks made norias the → QDE, D724, D726, BP13
+- **N827** [web] Wikipedia, Aqua Marcia: a Roman aqueduct 91 km long, built 144 to 140 BC; the route ran mainly underground for → QDE, D724, BP14
+- **N828** [web] Wikipedia, Tunnel of Eupalinos (Samos, 6th century BC): an aqueduct tunnel 1,036 m long dug from both ends by  → QDE, D724
+- **N829** [web] Wikipedia, Barbegal aqueduct and mills (12 km east-north-east of Arles): 16 water wheels in two parallel sets  → D724
+- **N830** [web] Wikipedia, Peter Morice (d. 1588): one of the first pumped water supplies for the City of London; his first pu → QDE, D724
+- **N831** [design] Albert, Dec 21 2026 20:45 and 20:48 (he pasted the outside audit's list of fixes, written as an order for a co → named by no entry
+- **N832** [web] The PROPPR trial's paper (JAMA 2015, as held at pmc.ncbi.nlm.nih.gov, PMC6771437), read through search summari → D728
+- **N833** [design] Albert, Dec 22 2026 07:53 (Prep; his words): "By the way - the animation for prep the shelters - are terrible  → D730
+- **N834** [design] Albert, Dec 22 2026 08:02 to 08:31 (a dashboard, a place to counter the enemy, a teaching system; talk, nothin → named by no entry
+- **N835** [design] Albert, Dec 22 2026, on how slow the check had become (his words). 10:47: "How do we fix this slowness issue"  → named by no entry
+- **N836** [design] Albert, Dec 22 2026 12:58, on Prep’s animation (his words; asked which part of it is bad, after N833): "It’s j → D730
+- **N837** [design] Albert, Dec 22 2026 14:37, to Claude’s proposal for Prep (real planks nailed across the door and windows, size → D730
+- **N838** [design] Albert, Dec 22 2026 14:54 (his words): "Park those gem photos and we can do them later. You focus on pipeline  → named by no entry
+- **N839** [design] Albert, Dec 22 2026 15:52, as the lure was being built (his words): "You’ll also have to explain lure to me an → named by no entry
+- **N840** [design] Albert, Dec 22 2026 16:40 and 16:41, on where the lure and the ambush go on the War card (his words). 16:40: " → named by no entry
+- **N841** [design] Albert, Dec 22 2026 17:11, to Claude’s caution that combining Move with Hold halves Move’s tap target (his wor → named by no entry
+- **N842** [design] Albert, Dec 22 2026 17:59 to 18:31, the open items gone over in talk and the night's build ordered (his words) → D722, D724, D728, D734, D736, BW8, BW9
+- **N843** [design] Albert, Dec 22 2026, during and after his match on v211 (his log, 37 minutes). 19:47: "How come the soldiers h → named by no entry
+- **N844** [design] Albert, Dec 22 2026. 20:18, his brief for the 8-sided art (written in another chat, "meant to be its instructi → D735, D737, D740, P63
+- **N845** [web] Harbour chains (read Dec 23 2026 through search excerpts, not the whole pages). Wikipedia, Boom (navigational  → C80, BW8, P66
+- **N846** [web] Fire ships (read Dec 23 2026 through search excerpts, not the whole pages). Royal Museums Greenwich, The Spani → D736
+- **N847** [web] Stakes in the water (read Dec 23 2026 through search excerpts, not the whole pages). Wikipedia, Battle of Bach → BW9, P67
+- **N848** [design] Albert, Dec 23 2026, 06:16, with the log of his 184-minute match on v211 (Desert, won, 92,709): "Here is the f → named by no entry
+- **N849** [design] Albert, Dec 23 2026, while playing The Siege on v218 (his 12-minute log). 06:29, with two pictures: "What are  → C79, D737, D739
+- **N850** [design] Albert, Dec 23 2026. 07:21, of the Trebuchets of his 184-minute match (N848): "What was wrong with the treb?"  → D718
+- **N851** [design] The Mint and the stone, and the rivals' idle stores (the open list of Dec 19, docs/log/Open-2026-12-19.md, sec → D738
+- **N852** [design] Albert, Dec 23 2026, 08:58, his answers to Claude's twenty-nine open calls of 08:14 (the numbers are that list → X140, C82, D67, D108, D138, D291, D718, D740, D739, SN2, SN34, UM24, P63
+- **N853** [web] GitHub Docs, GitHub Pages limits (read Dec 23 2026 through a search excerpt of the page): published GitHub Pag → D740
+- **N854** [design] Albert, Dec 23 2026, 09:19, to Claude's answers on the open calls: "7. Brown and yellow make sense. Can we fad → X140, C81, C83, D311
+- **N855** [design] Albert, Dec 23 2026, on who makes the units' game pack. 11:52, asked which chat the 09:09 brief was for: "Art  → named by no entry
+- **N856** [design] Albert, Dec 23 2026, 12:43, relaying the art chat's hand-over of the units' pack: "This is what it said to sen → named by no entry
+- **N857** [web] Historic Environment Scotland, The War Wolf at Stirling Castle (James Macivor, 22 April 2024): at the siege of → D123, D138, D286, UM24
+- **N858** [web] Wikipedia, Warwolf (read Dec 23 2026 from a copy stored Nov 2 2026): a trebuchet made by order of Edward I for → UM24
+- **N859** [web] Fontrodona-Bach, Schaefli, Woods and Larsen (2026), Estimating robust melt factors and temperature thresholds  → D108
+- **N860** [web] US Army Corps of Engineers, Runoff from Snowmelt, EM 1110-2-1406 (5 Jan 1960), paragraphs 3-06 and 3-08 (read  → D108
+- **N861** [design] Albert, Dec 23 2026, 20:19: his log of a 123-minute match on v221 (Hard, Plains, seed 2565187078; won at 123:1 → named by no entry
+- **N862** [design] Albert, Dec 23 2026, 20:47 and 21:03 (Rival mode; his words). 20:47, of his 123-minute match on v221: "Also di → named by no entry
+- **N863** [design] Albert, Dec 23 2026, 20:45 to 21:07, after his 123-minute match on v221 (his words). 20:45: "There's a bug… tw → SN54
+- **N864** [design] Albert, Dec 23 2026, 21:29 (his answers to Claude's six points after his v221 match; his words). "1. Why does  → D335
+- **N865** [paper] Hamada, M., 1969, Fire (Kyouritsu Publishing), as written out by Takatani, T., 2016, Fire spreading analysis o → QDF, D310
+- **N866** [design] Albert, Dec 24 2026, 07:30: his log of a 217-minute match on v224 (Normal, Rivers, stony land, seed 1569177586 → named by no entry
+- **N867** [design] Albert, Dec 24 2026 (his words, after his 217-minute match on v224, N866). 07:40: "Did the rival mode help the → named by no entry
+- **N868** [design] Albert, Dec 24 2026 (his words). 07:58: "Can you give me a list of what you owe me, what I owe you, the pipeli → named by no entry
+- **N869** [design] Albert, Dec 24 2026, 08:32 (his words; talk, no build said). Asked whether by anchors he meant a boat left alo → named by no entry
+- **N870** [design] Albert, Dec 24 2026, 08:33 (his words; talk, no build said), a fourth mode after N869's three: "Empire mode -  → named by no entry
+- **N871** [design] Albert, Dec 24 2026, 08:36 (his ruling), shown Claude's picture of the wound sign as the game draws it (a hurt → D728
+- **N872** [design] Albert, Dec 17 2026, of v193 (the open list of Dec 19, item 20; his words as that list kept them): "Trees flic → D690

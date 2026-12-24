@@ -1,4 +1,4 @@
-// Book · A Angles, in degrees. The game reads it; INDEX.md is written from it. Edit here only.
+// Book · A Angles, in degrees. The game reads it; docs/index/INDEX.md is written from it (tools/index.py). Edit here only.
 BOOK("angles", {
  "A1": {"key":"turn","value":45,"name":"the grid's turn on the screen (v149, Albert, Dec 8 08:11 \"Switch angle\": half a quarter turn, so a wall along either run of the tiles lies at the same slant, one leaning left and one right; 15 before, his turned grid of Nov 4, where one run lay near level and the other stood steep)","cite":["N90","N625","N626"],"law":["QBD"]},
  "A2": {"key":"rise","value":30,"name":"the camera's rise over the ground (v149: its sine is one half, so with the grid turned 45 a tile is drawn a diamond twice as wide as it is high and its edges rise one in two; 41 before, matched to Base's squash of 0.66)","cite":["N91","N625","N626"],"law":["QBD"]},

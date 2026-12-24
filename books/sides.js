@@ -1,4 +1,4 @@
-// Book · I Sides: the stance between any two sides, and between a side and each of the wild's groups; who belongs to which group, by kind. The game reads it (combat.js, the one hostility test); INDEX.md is written from it. Edit here only.
+// Book · I Sides: the stance between any two sides, and between a side and each of the wild's groups; who belongs to which group, by kind. The game reads it (combat.js, the one hostility test); docs/index/INDEX.md is written from it (tools/index.py). Edit here only.
 BOOK("sides", {
  "I1": {"key": "stances", "value": ["war", "peace", "ally"], "name": "the stances two sides, or a side and a group, may hold; a treaty binds only its signers (a vassal, when it kneels, is made an ally of its lord, at war with the lord's foes and at peace with the rest: D283)", "cite": ["N158", "N159", "N198"], "law": []},
  "I2": {"key": "start", "value": "war", "name": "every side starts at this stance with every other side and with each of the wild's groups (Mid's start), unless a scenario sets yours and theirs (D330)", "cite": ["N158"], "law": []},
