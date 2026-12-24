@@ -447,6 +447,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E118** W × H units, the art's origin at (tx, ty), its anchor (the point stamped at the thing's stand) at (a
 - **E957** a sprite is cached at the next size up the √2 ladder, never the one below: drawn smaller it stays sh · N17
 - **E2981** His pictures (v188; Albert, Dec 16, N678: "Let's get all these photos in the game. So do what you ne · N678
+- **E3760** A look by people (Dec 24 2026; Albert's pictures of that day, N900: a Wonder and a Hall for each of  · N900
 - **E2993** a building's look from his pictures (v193; Albert, Dec 17, N683: "The ages should advance the buildi · N683 · D490 (N678, N679, N680, N682, N683)
 - **E3552** A wall and a gate stand 8 m in the math and are drawn at about a third of it, as every building is ( · P31 (N150, N176) · N808 · N810
 - **E3064** A Bridge piece, like a joined one, meets its neighbours edge to edge, so it gets no outline of the g
@@ -471,6 +472,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3063** lookRun: a joined picture (the Wall, Gate, Palisade) or a span's (the Bridge) is chosen by its run: 
 - **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
 - **E3066** A Bridge piece still being built is drawn as before, without his picture: its frame and the deck at 
+- **E3761** The Sea stakes from his picture (Dec 24 2026, N900). A boom piece (a Chain, the Sea stakes) was give · N900
 - **E2983** A building with a picture is drawn from it (v188, N678), whatever its level, upgrade or people: the  · N678
 - **E3055** A building's picture takes its side's colour (v197, P10; the open list, items 21 and 44: his new-loo · P10 (N150, N176) · D490 (N678, N679, N680, N682, N683)
 - **E120** each drawn at its stand (x, y on the screen), s pixels a unit

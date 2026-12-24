@@ -322,8 +322,8 @@ def finished(o, d, p, keep, band=True):
     if o.get('row') is not None: out['row'] = int(round(o['row']))
     return out
 
-TOPS = {24, 25, 27, 28, 29, 31}   # the looks of a run laid straight up the screen that are seen from above alone: 26 and 30 show the near end's face
-STRAIGHT, MOST = 1.5, 0.7   # chosen: a foot is one straight line where, a pixel and a half aside, seven tenths of its columns lie on it
+TOPS = set(range(24, 32))   # the looks of a run laid straight up the screen: seen from above, and at its near end an end's face wider than a tile's run: none carries the band
+STRAIGHT, MOST, SHORT = 1.5, 0.7, 0.4   # chosen: a foot is one straight line where, a pixel and a half aside, seven tenths of its columns lie on it; a band shorter than two fifths of the tile's run is not drawn (the checker's own least for a building's band)
 def footband(L):
     """The band a look carries along its foot (D490 pics band: the side's colour along a picture's base, as the Gate and every building has it), for a look whose foot is
     one straight line: a run, an end, a run across the screen. A turn, a T and a crossing have a foot of two lines and carry none: the runs beside them do."""
@@ -334,7 +334,8 @@ def footband(L):
         if keep.sum() < 2: return None
         a, b = np.polyfit(cols[keep], low[keep], 1); keep = np.abs(a * cols + b - low) <= STRAIGHT
     if keep.sum() < MOST * len(cols): return None
-    x0, x1 = float(cols[keep].min()), float(cols[keep].max() + 1)
+    x0, x1 = max(float(cols[keep].min()), L['at'][0] - RUN / 2), min(float(cols[keep].max() + 1), L['at'][0] + RUN / 2)   # its own tile's run, not the lap: neighbours' bands meet and none is longer than its lot's edge
+    if x1 - x0 < SHORT * RUN: return None
     return [[round(x0, 1), round(float(a * x0 + b), 1)], [round(x1, 1), round(float(a * x1 + b), 1)]]
 def banded(looks, top):
     """The looks with their bands: every look but a top view of a run laid straight up the screen, which shows no foot (top: the looks that are such a view)."""
@@ -496,7 +497,7 @@ def gate(sheets, W):
     return out, dict(size=G.size, stone=G.stone, shown=G.shown, raised=G.raised, slant=G.slant, deep=G.deep / (math.cos(TURN) * Q))
 
 LEVELS = "one for each way its four neighbours can be wall, gate or palisade (its level, PB18: the game's 0 or 1 for the tile down right, down left, up left, up right, read as a number from 0 to 15), then sixteen for a stepped run laid straight across or up the screen (16 and on: 16, 8 for up, 4 for the lower or right-hand steps, 2 if a piece lies before it, 1 if one lies after)"
-NAME = {'wall': "the Wall's thirty-two pictures (v234, his wall kit of Dec 24, N891, put together by tools/art/kit.py: his one wall section cut to whole battlements of one tile's run, sheared to the game's slant, its far edge faded into the art a tile before so neighbours meet without a seam, raised to the book's height by repeating its own courses, and mirrored for the second direction; a wall's end is his end piece; where a wall turns or meets another the two sections are joined, the battlements running round the turn, with no tower, since his own corner, T and crossing drawings are each at their own size and would not meet the section at the tile's edge; where it stands alone, his lone post; his wall drawn straight across and straight up the screen for a stepped run), " + LEVELS + "; at, row and rise as before; from: the height the wall is drawn at, so the game's own raising adds nothing; band: the side's colour along the foot of a look whose foot is one straight line (D490 pics band, as the Gate and every building carries it), since this kit has no tower to fly a flag from: a run, a run's meeting with another on its far side, a run across the screen, the near end of one laid up the screen and the lone post carry it; an end, a turn toward or away from the eye and a crossing do not, the runs beside them do",
+NAME = {'wall': "the Wall's thirty-two pictures (v234, his wall kit of Dec 24, N891, put together by tools/art/kit.py: his one wall section cut to whole battlements of one tile's run, sheared to the game's slant, its far edge faded into the art a tile before so neighbours meet without a seam, raised to the book's height by repeating its own courses, and mirrored for the second direction; a wall's end is his end piece; where a wall turns or meets another the two sections are joined, the battlements running round the turn, with no tower, since his own corner, T and crossing drawings are each at their own size and would not meet the section at the tile's edge; where it stands alone, his lone post; his wall drawn straight across and straight up the screen for a stepped run), " + LEVELS + "; at, row and rise as before; from: the height the wall is drawn at, so the game's own raising adds nothing; band: the side's colour along the foot of a look whose foot is one straight line (D490 pics band, as the Gate and every building carries it), since this kit has no tower to fly a flag from: a run, a run's meeting with another on its far side and a run across the screen carry it, cut to their own tile's run; an end, a turn toward or away from the eye, a crossing and a run laid up the screen do not, the runs beside them do",
         'palisade': "the Palisade's thirty-two pictures (v234, his palisade kit of Dec 24, N891, put together by tools/art/kit.py as the Wall's are: his row of stakes cut to whole stakes of one tile's run, sheared to the game's slant and mirrored for the second direction, his end piece, his lone post, his stakes drawn straight across and straight up the screen for a stepped run; drawn as tall as the sheet has them at that size; band as the Wall's), " + LEVELS}
 
 def entry_line(code, e): return f' "{code}": ' + json.dumps(e, ensure_ascii=False, separators=(',', ':'))

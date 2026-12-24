@@ -767,7 +767,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N844** [design] Albert, Dec 22 2026. 20:18, his brief for the 8-sided art (written in another chat, "meant to be its instructi → D735, D737, D740, P63
 - **N845** [web] Harbour chains (read Dec 23 2026 through search excerpts, not the whole pages). Wikipedia, Boom (navigational  → C80, BW8, P66
 - **N846** [web] Fire ships (read Dec 23 2026 through search excerpts, not the whole pages). Royal Museums Greenwich, The Spani → D736
-- **N847** [web] Stakes in the water (read Dec 23 2026 through search excerpts, not the whole pages). Wikipedia, Battle of Bach → BW9, P67
+- **N847** [web] Stakes in the water (read Dec 23 2026 through search excerpts, not the whole pages). Wikipedia, Battle of Bach → X152, BW9, P67
 - **N848** [design] Albert, Dec 23 2026, 06:16, with the log of his 184-minute match on v211 (Desert, won, 92,709): "Here is the f → named by no entry
 - **N849** [design] Albert, Dec 23 2026, while playing The Siege on v218 (his 12-minute log). 06:29, with two pictures: "What are  → C79, D737, D739
 - **N850** [design] Albert, Dec 23 2026. 07:21, of the Trebuchets of his 184-minute match (N848): "What was wrong with the treb?"  → D718
@@ -789,7 +789,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N866** [design] Albert, Dec 24 2026, 07:30: his log of a 217-minute match on v224 (Normal, Rivers, stony land, seed 1569177586 → named by no entry
 - **N867** [design] Albert, Dec 24 2026 (his words, after his 217-minute match on v224, N866). 07:40: "Did the rival mode help the → named by no entry
 - **N868** [design] Albert, Dec 24 2026 (his words). 07:58: "Can you give me a list of what you owe me, what I owe you, the pipeli → named by no entry
-- **N869** [design] Albert, Dec 24 2026, 08:32 (his words; talk, no build said). Asked whether by anchors he meant a boat left alo → named by no entry
+- **N869** [design] Albert, Dec 24 2026, 08:32 (his words; talk, no build said). Asked whether by anchors he meant a boat left alo → X153
 - **N870** [design] Albert, Dec 24 2026, 08:33 (his words; talk, no build said), a fourth mode after N869's three: "Empire mode -  → named by no entry
 - **N871** [design] Albert, Dec 24 2026, 08:36 (his ruling), shown Claude's picture of the wound sign as the game draws it (a hurt → D728
 - **N872** [design] Albert, Dec 17 2026, of v193 (the open list of Dec 19, item 20; his words as that list kept them): "Trees flic → D690
@@ -807,3 +807,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → named by no entry
 - **N891** [art] Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2)  → X97, X99
 - **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → named by no entry
+- **N900** [chosen] Albert, Dec 24 2026: his building pictures of that day, drawn by his image model (Gemini) from the work list C → X20, X37, X150, X151, X152, X153
+- **N901** [note] Measured Dec 24 2026 on the Pictures book of v231 (its 52 buildings), for the rule tools/art/blds.py sizes and → X20, X37, X150, X151

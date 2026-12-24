@@ -31,13 +31,14 @@ def figures(im, gap=12):
         if x1 - x0 < 20: continue
         rows = np.where((im[:, x0:x1, 3] > 40).any(1))[0]; out.append(im[rows[0]:rows[-1] + 1, x0:x1])
     return out
-def small(cell, f, blue):
+def small(cell, f, blue, wet=0.6):
+    """The picture at f of its size, its cloth's blue times blue; wet: a pale blue (green over this share of its blue) is water and is kept out of the cloth test; None where a sheet has no water (a building's pale cloth is cloth)."""
     a = cell.copy() / 255; a[..., :3] *= a[..., 3:4]
     w, h = max(1, round(cell.shape[1] * f)), max(1, round(cell.shape[0] * f))
     r = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA); al = np.clip(r[..., 3:4], 1e-6, 1); r[..., :3] /= al; r = np.clip(r, 0, 1)
     rgb = r[..., :3] * 255; R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     cloth = (B > R * K) & (B > G * K)
-    water = cloth & (G > B * 0.6)                                   # pale blue: water, not cloth
+    water = cloth & (G > B * wet) if wet else np.zeros_like(cloth)   # pale blue: water, not cloth
     G[water] = np.maximum(G[water], B[water] / (K - 0.06)); R[water] = np.maximum(R[water], 0)   # out of the cloth test, so no side's tint reaches it
     if blue: rgb[cloth & ~water] *= blue
     out = np.dstack([rgb, r[..., 3] * 255]).round().astype(np.uint8); out[out[..., 3] <= 8] = 0
