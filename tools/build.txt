@@ -79,3 +79,4 @@ tools/art/cut.py
 tools/art/pack.py
 docs/log/Audit-2026-12-23.md
 books/units.js
+docs/log/Glows-2026-12-24.md
