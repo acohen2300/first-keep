@@ -1,27 +1,8 @@
-# Build (Dec 24, from v227: its record c2b1570). The audit he ordered (N868): the index written again, the books mended against themselves and their sources, the rules of the build list; with it the boats levelled on their sides (N868 to N870) and the hurt man who keeps his colours (N871).
-c2b1570
-LIST.md
-README.md
+# Build (Dec 24, from v228: its record 95affa6). After the audit: the Foot Marches manual's own pace written into N71; the build-list rule lets a record stand with nothing changed since; the whole check on v228 run to accept.
+95affa6
 RULINGS.md
-books/angles.js
 books/citations.js
-books/comments.js
-books/laws.js
-books/looks/carrack.js
-books/looks/fboat.js
-books/looks/ferry.js
-books/looks/galleon.js
-books/looks/wboat.js
-books/mass.js
-books/measure.js
-books/sides.js
-books/words.js
 docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-index.html
-tools/art/level.py
-tools/check.py
-tools/index.py
 docs/log/Rules-audit-2026-12-24.md
+tools/check.py
+tools/kept.json

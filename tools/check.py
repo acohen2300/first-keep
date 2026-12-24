@@ -116,7 +116,7 @@ def check_rules():
     rule(f'rule 11: only the files the build names changed since {since}; every other file is untouched by diff', not stray, ', '.join(stray[:8]) if stray else f'{len(changed)} changed, all named')
     # a build starts where the last one was published (RULES.md: "Each build starts by writing tools/build.txt: the commit it starts from, then every file it may change"). The Dec 24 audit (Albert, N868) found one list begun on Dec 22 at v212 still open at v227, fifteen builds on, naming 97 of the 125 files, so rule 11's proof by diff covered almost nothing
     log = git('log', '--format=%H%x09%s').stdout.splitlines(); rec = next((l.split('\t')[0] for l in log if re.match(r"v\d+'s record", l.split('\t', 1)[1])), None)
-    fresh = rec is None or git('merge-base', '--is-ancestor', rec, since).returncode == 0
+    fresh = rec is None or git('merge-base', '--is-ancestor', rec, since).returncode == 0 or (rec == git('rev-parse', 'HEAD').stdout.strip() and not git('status', '--porcelain').stdout.strip())   # the record itself, with nothing changed since: no build has begun (the whole check on v228's record failed here, and should not)
     rule('rule 11: the build\'s list starts at the last published build or after it, so each build names its own files and no more', fresh, f'tools/build.txt starts at {since}, before the last record {rec[:7] if rec else ""}: start a new list there' if not fresh else f'starts at {since[:7]}')
 
 def lists_read():

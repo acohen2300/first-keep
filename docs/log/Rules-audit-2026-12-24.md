@@ -70,15 +70,16 @@ Thirteen sources taken to the web today.
 | N400 British Army 1920 | a load of 18 to 20 kg | As the book says. |
 | N275 AR 40-25 | cold ration 0.385 | **Wrong source named.** The regulation's cold figure, 4,500 kcal, is right. Its ordinary figure is 3,200, not the 3,250 the entry gave it. The 3,250 is real but is the Army's 2013 garrison figure (N345). FIXED in words: D354 and D211 now name N345. No number moved. YOURS: the regulation's own pair makes it 0.406; the game keeps 0.385. |
 | N7 Gabriel and Neumann | rain's odds 0.12, 0.65 an hour | **Not the paper's numbers.** The paper's chain is by the day at Tel Aviv, 0.25 and about 0.66. FIXED: D102 says the odds are the game's own, tuning. |
+| N71 FM 21-18 | walk 1.52 m/s | **Wrong source named.** The manual, opened, gives the march as 106 steps of 30 in a minute, 4 km/h (1.11 m/s). The 120 steps of quick time is the drill manuals' (N79). FIXED in N71's words. The game's walk is drill's quick time, a third faster than the manual's march; the number is sourced (N79) and stands. |
 | N189 Park 2011 | arrow drag 6e-5 | The paper's numbers could not be read (the book said so). FIXED: measured values found, drag coefficient 1.5 to 2.6, cited as N873; the game's "about 2" stands. |
 
-Ten of thirteen as written; two entries named the wrong source for a number; one gap closed. No game number was wrong.
+Ten of thirteen as written; three entries named the wrong source for a number (N71 was found afterwards, reading the whole list); one gap closed. No game number was wrong.
 
 Not opened and still not opened: 46 outside sources. 38 were read against what Claude knows and nothing wrong was found: N67, N80, N259, N261, N273, N274, N276, N277, N280, N281, N291, N305, N323, N389, N405, N605, N619, N630, N631, N635, N667, N687 to N694, N698, N716, N746, N763, N790, N721, N722, N755. N405's "2.1 to 2.3" was not confirmed. That is a check from memory, not an opening, and the Citations page still shows each as to open.
 
 Standing gaps the books already admit (N524): the Mass book's weapon weights and blow speeds (W7 to W13, W19 to W22) and the animals' heights, centres of mass and strides (W2 to W5, W23) have no opened source. OPEN.
 
-Not done: the other 220 or so outside sources marked opened were not reopened. The laws built on them pass the math, and the sample above found none misquoted, but that is a sample.
+The rest: all 281 outside sources were then read, one by one, against what Claude knows of each (the Danegeld's sums, Hyginus's tents, the gust factors, the bar's modes, Ebbinghaus, the Twelve Tables and the Statute of Winchester, Polybius, the Armouries' elephant armour, the aqueducts, Rochester). One more fault came out of it, N71 in the table. The 257 research dates were read the same way: none wrong. That is a reading from memory, not a reopening: about 220 sources marked opened were not opened again today.
 
 ## 5. The code rules, 1 to 12
 
