@@ -807,6 +807,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N878 |  | Albert, Dec 24 2026 (his words), on one system for things that are the same. 14:59: \Also there are systems that should be reused.. like the | opened |
 | N879 |  | Albert, Dec 24 2026 (his words; asked for, on paper first). 15:01: \This is also a good time to make a feature guide and user manual for the | opened |
 | N880 |  | The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: \Logic check. Code Grammar. Cohesion.\) by two readers of the code | opened |
+| N881 |  | The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two of N880: index.html, the world | opened |
 
 ## colours
 
@@ -2736,6 +2737,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3661 |  | The chase asks the land first (review W1, N880; N874). A soldier's chase names a budget (D147), and a search that names a budget is run as a |  |
 | E3662 |  | A bridge given up stays given up for a while, and is across only when it is (review W3, N880; N874). E3046 has a computer that loses a piece |  |
 | E3663 |  | A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for orders on Nov 11, found again by timing the |  |
+| E3664 |  | A scar under the ice waits for the land's next painting (review P1, N881; N874). E2540 lays a new scar on the kept land picture by itself, s |  |
+| E3665 |  | A find used up gives back the room it took (review P5, N881; his report of Dec 23, N864: \BECAUSE THERE WAS NO TREE. it looked like they hit |  |
+| E3666 |  | Kept while what they are made of stands (review P3 and P15, N881). The ground's labels (E3661), made for the way through buildings, were kep |  |
+| E3667 |  | A tree cut does not void what is remembered (review P4, N881). The remembered no-way (E1309, E2686) answers only while the land stands as it |  |
+| E3668 |  | The fog and the eyes painted when they change (review P8 and P2, N881). The fog's picture was marked new at every look, twice a second, so t |  |
 
 ## ground
 

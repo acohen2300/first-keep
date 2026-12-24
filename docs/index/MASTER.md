@@ -151,6 +151,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E751** the ground: nothing before the land is made, then its shapes replayed under the camera at every zoom
 - **E910** the blades fade in with the zoom, as v80's did: none from far away, full close up
 - **E547** the ground remembers (Mid's scarCv): marks painted once into a layer under everything, so they cost 
+- **E3664** A scar under the ice waits for the land's next painting (review P1, N881; N874). E2540 lays a new sc · P1 (N150) · N881 · N874 · D363 (N287, N334)
 - **E2540** a new scar (a fall, a blade's cut, worn earth, a burn and its stones, a strike) is drawn onto the li
 - **E548** bare earth worn by feet round a finished building (not a field, a wall or a trap)
 - **E549** the dark where someone fell, wider for a big body, a blade's cut for a soldier
@@ -235,6 +236,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2870** Buildings seated (v150; Albert, Dec 8 08:11: buildings seem thin). Every building drawn by block has
 - **E294** research shows on its building (Mid's UP, PB12): the steps learned of those its row names, none, som · PB12 (N151, N160) · PB3 (N151, N160) · PB4 (N151, N160) · PB6 (N151, N160)
 - **E2401** a building's level is drawn every frame: the two counts that read the side's learned steps (how many
+- **E3667** A tree cut does not void what is remembered (review P4, N881). The remembered no-way (E1309, E2686)  · P4 (N150, N176) · N881
 - **E2869** Ramparts (v150; Albert, Dec 8 08:11: walls and towers flat and not substantial). A wall piece, a gat
 - **E3060** A stepped run's look (v197; his open list, item 77, Dec 19, N699: "diagonal walls.. not diagonal to  · N699
 - **E3061** A run across the screen: an upper (or lower) tile each of whose pieces is a step of the other kind (
@@ -348,6 +350,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E978** a tile that opens (a tree felled, a rock mined out) joins each side's reach where it touches it, flo
 - **E2580** the land's regions (routes2, Nov 21): every tile one walker or another might stand on, labelled by t
 - **E2581** regions() labels them for the most able walker, so a goal it calls out of reach is out of reach for  · D350 (N17, N173, N262, N263, N633, N634)
+- **E3666** Kept while what they are made of stands (review P3 and P15, N881). The ground's labels (E3661), made · P3 (N150, N176) · P15 (N150) · N881
 - **E2913** Waters (v165): the map's water a boat can use, labelled by which tiles join which, as the land is fo
 - **E2583** what keeps the labels true between makings: a building raised only shuts tiles (its ground could alr
 - **E2582** apart(): true only when no tile that meets the goal shares a region with the start or a tile next to · D238 (N188, N36, N37)
@@ -376,6 +379,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E302** walk to a spot of its own at c: the path's last tile becomes the spot itself; false when none is fre
 - **E1091** the Pioneer (N367): a unit that carries the Fell tick walks into the woods though its body is an eng · N367
 - **E3053** The Pioneer swings his axe for a moment each time he fells a tree in his lane (v196, P09; his Dec 19
+- **E3665** A find used up gives back the room it took (review P5, N881; his report of Dec 23, N864: "BECAUSE TH · P5 (N150, N176) · N881 · N864 · D169 (N112)
 - **E1072** what grows back (the Regrow tick, D378, N353): the law is written once for the tick, not for fish by · D378 (N365, N353, N776, N780) · N353
 - **E2829** A tree gathered to nothing leaves open ground: its tile stops being forest, as a felled tree's does 
 - **E3228** A find used up opens its tile for walking at once, as felling does: the ways remembered as blocked a
@@ -597,6 +601,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E992** a computer's side sees in a plain circle of its sight: it knows what is there, no rays through woods
 - **E870** seen now: a unit whose tile is in sight; a building any of whose corners is
 - **E877** an eye facing no fog: every point round its rim already seen by others, so it casts nothing; eyes in
+- **E3668** The fog and the eyes painted when they change (review P8 and P2, N881). The fog's picture was marked · P8 (N150) · P2 (N150, N176) · N881
 - **E2641** a computer's circle (E992) does not care what stands on the land, so a felled tree or a new building
 - **E2640** an eye that leans on another's sight (a twin in its cell, or its rim already seen) is looked at agai
 - **E871** the fog of war's veil: one pixel a tile, dark where never seen, dim where seen before, clear in sigh

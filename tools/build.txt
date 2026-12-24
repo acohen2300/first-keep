@@ -1,19 +1,14 @@
-# Build v229 (Dec 24, from v228: its record 95affa6). The freezes of his v228 match (N874): E3658 to E3663, their test and rules; his words of the afternoon (N874 to N880); the two code reviews kept as papers; the dead closest helper gone.
-95affa6
+# Build v230 (Dec 24, from v229: its record 2b03349). The review of the page file (N881): a scar under the ice waits for the land's next repaint (P1), a worked-out find gives back its room (P5), the ground's labels and the buildings' grid kept (P3, P15), a tree cut no longer voids remembered ways (P4), the fog sheet painted when the fog changed and the eye's reach capped (P8, P2): E3664 to E3668.
+2b03349
 LIST.md
 RULINGS.md
-ai.js
 books/citations.js
 books/comments.js
-combat.js
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
 docs/index/INDEX.md
 docs/index/MASTER.md
-docs/log/Review-econ-menu-2026-12-24.md
-docs/log/Review-war-2026-12-24.md
-docs/log/Rules-audit-2026-12-24.md
-econ.js
+docs/log/Review-page-2026-12-24.md
 index.html
 tools/check.py
 tools/kept.json
