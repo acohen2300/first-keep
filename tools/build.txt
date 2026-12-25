@@ -1,15 +1,9 @@
-# Build (v252: replays, the review side: a journal of every input with its step, kept in the log, and a player in tools that plays a match again from it)
-17b875a
-index.html
-menu.js
-combat.js
+# Build (v253: on Hard the computers read a strength map and strike where the least strength stands, as far as they can see)
+a716d8d
 ai.js
 books/measure.js
-books/words.js
 books/comments.js
-books/citations.js
 tools/check.py
-tools/replay.py
 tools/kept.json
 RULINGS.md
 docs/index/INDEX.md

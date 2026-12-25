@@ -2818,6 +2818,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3752 |  | A tap on open ground with any of his own picked is their order under the Build page as under every other (Albert, Dec 24 22:28, N904: \I can |  |
 | E3753 |  | Replays, the review side (Albert, Dec 25 by voice, N905: \Okay, so you build that.\; N902). The match is played again from its inputs, on th |  |
 | E3754 |  | An order's place along its drawn route is the picture's, not the rules': the draw keeps it beside itself (ORDAT, by the order) and it is no  |  |
+| E3755 |  | The strength map, read on Hard alone (Albert, Dec 25, N902: \a hard only\; \Yes build.\; his Dec 24 words on his v224 match, N867: \Had it f |  |
 
 ## ground
 
@@ -3223,7 +3224,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D337 | the tower a computer raises toward the middle (Mid's tower, not the castle) | BW3 | N202 |
 | D302 | the places to train a computer adds a second of when every one's line is full (Mid's barracks, range, stable) | [BM1, BM2, BM3] | N202 |
 | D303 | the computers' three personalities, one brain (Mid's PERS): of, the personality of each side; goals, what its hands work toward first; mix, its share of village | {of: [null, aggr, bal, fort], aggr: {goals: [army, age, build], extraBarracks: 1, armyCap: 34, waveMin: 5, bold: 0.5, guard: 0.15, raid: 3,  | N202; N203; N222 |
-| D304 | Easy, Normal, Hard (the Start card's Difficulty) are thinking speed only (Albert, Nov 28: "Sure. Yes to both"): react, seconds between a computer's turns, slow, | [{react: 2, safe: 360}, {react: 1, safe: 0}, {react: 0.5, safe: 0}] | N202 |
+| D304 | (v253: reads, whether the computers read the strength map, ai.reads; on Hard alone, by his ruling of Dec 25, N902: "a hard only", a knowing exception to the lin | [{react: 2, safe: 360, reads: false}, {react: 1, safe: 0, reads: false}, {react: 0.5, safe: 0, reads: true}] | N202 |
 | D305 | the finds of the wild (Mid's FINDS): each find's guards (kind, how many, laid on a ring ring tiles round it), what the first side to touch it within take tiles  | {rows: {MG4: {guard: [MW4, 2], got: {food: 100, gold: 150}}, MG1: {guard: [MH1, 3], got: {gold: 50}, tech: true}, MG2: {guard: [MH3, 2], got | QAH; N205 |
 | D306 | a wayfarer every every seconds from the middle of one of the land's edges (edge tiles in, the next edge each time) to the far one; the first unit of a side with | {every: 240, edge: 6, meet: 2.2, food: 50, code: MH5, joins: {MH5: 1, MH7: 3}, gap: 0.6} | N205 |
 | D307 | the robbers' raids (Mid's NATIVE raids, natRaid): none before from s (Easy adds its safe time), then a wait drawn between gap (halved by horde under the Outlaws | {from: 600, gap: [180, 480], horde: 2, n: 2, secs: 45, load: 2, guard: 1, group: 6, beat: 0.5, again: [1, 600], camp: MG7, first: 0.5} | QAR; QAF; N205; N274 |
@@ -3388,6 +3389,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D738 | what a shop leaves in the store (P11, the open list item 131: "Your Mints may turn stone into gold you don't need"; his match of Nov 23, the list's note: his tw | {of: [stone, wood, food], steps: [0, 500, 1000, 2500, 5000], start: 500} | N851 |
 | D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough} | N797; N808; N883; N884 |
 | D742 | the villagers' six characters (Albert, Dec 24 2026, N882: "Villagers - that's fine for now. Per the Ecs system it wouldn't be a word, it would be adjusting the  | {rows: [{load: 1, pace: 1, flee: 0, clear: 0, blow: 1, work: 1, eats: 1}, {load: 1.125, pace: 0.92, flee: 0, clear: 0, blow: 1, work: 1, eat | N879; N882; N887; N893; N894; N895; N897; N400 |
+| D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only"): | {cell: 6, reach: 12, marks: 6} | N902 |
 
 ## screen
 

@@ -3038,6 +3038,25 @@ async def dec25_replay():
     return o, errs
 
 
+async def dec25_reads():
+    """Dec 25 (Albert, N902: the strength map, "a hard only"; E3755). The same test world is opened on Normal and on Hard, with War Fog on as it opens and the player's own soldiers taken away. In each the player is given two Lumber camps toward the home of the first computer at war with him, the first some eight tiles nearer it than the second and the two some twenty tiles apart, and twelve Spearmen standing by the nearer camp. The computer is asked which of his buildings it would strike, with the Spearmen there and with them gone. By day a computer's eyes reach the whole map (E992), so it sees them. Returned for each level: whether the level reads the map, how many of the Spearmen it sees, and for each asking which camp is picked and the strength the map shows at each camp."""
+    out = {}
+    for level in ('Normal', 'Hard'):
+        async with run.game(SEED, setup=(level,), test=True) as pg:
+            await run.step(pg, 2); J = pg.evaluate
+            out[level] = await J(r"""(() => { const N = fk.N, T = FK.D.tile, p = FK.D.players.find((q) => q !== 0 && FK.SIDES[0].ally !== q && WAR.atWar(q, 0)), h = fk.seatOf(0), g = fk.seatOf(p), d = Math.hypot(g.bx - h.bx, g.by - h.by), ux = (g.bx - h.bx) / d, uy = (g.by - h.by) / d, at = (a, b) => fk.tileAt(h.bx + (ux * a - uy * b) * T, h.by + (uy * a + ux * b) * T); for (const u of fk.units().slice()) if (u.side === 0 && ECON.soldier(u.code)) WAR.die(u, null, 'test');
+              const put = (k0) => { const i0 = k0 % N, j0 = Math.floor(k0 / N); for (let r = 0; r < 12; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) if (Math.max(Math.abs(di), Math.abs(dj)) === r && ECON.canPlace('BI1', i0 + di, j0 + dj)) { const t = ECON.site(0, 'BI1', i0 + di, j0 + dj); t.done = 1; return t; } return null; };
+              const A = put(at(24, -10)), B = put(at(16, 10)), name = (b) => (b === A ? 'near' : b === B ? 'far' : b ? b.code : null), S = () => { const s = AI.strength(p, 0); return [Math.round(s(A)), Math.round(s(B))]; }, ask = () => [name(AI.struck(p, 0, 'near')), ...S()];
+              const M = Array.from({ length: 12 }, (_, i) => FK.spawn('UM1', 0, fk.tileAt(A.bx + ((i % 4) - 1.5) * T, A.by + (2 + Math.floor(i / 4)) * T), FK.rng)); fk.pause(false);
+              const reads = !!FK.D.ai.diff[MENU.S.game.diff].reads, gap = Math.round((Math.hypot(B.bx - g.bx, B.by - g.by) - Math.hypot(A.bx - g.bx, A.by - g.by)) / T), apart = Math.round(Math.hypot(A.bx - B.bx, A.by - B.by) / T);
+              window.RD9 = { A, B, M, ask, p }; return { reads, gap, apart }; })()""")
+            await run.step(pg, 1)
+            out[level]['seen'] = await J("[RD9.M.filter((u) => FK.inSight(u, RD9.p)).length, ...RD9.ask()]")
+            out[level]['gone'] = await J("(() => { for (const u of RD9.M) WAR.die(u, null, 'test'); return RD9.ask(); })()")
+            out[level]['errs'] = pg.errors[:2]
+    return out
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -6901,6 +6920,11 @@ async def check_game():
     rule('the mark answers to the inputs (E3753): a replay that leaves out the one tap that sent the villagers ends at another mark', rp.get('mark3') is not None and rp.get('mark3') != rp.get('mark'), f'{rp.get("mark")} {rp.get("mark3")}')
     rule('the journal is kept with the saved match (E3753): after the save is loaded the rows stand as they were, a row marks the load, and the head is there', rp.get('load') == [True, 'L', True], f'{rp.get("load")}')
     rule('the Dec 25 replay test met no error', not rpe, f'{rpe}')
+    rd = await dec25_reads()
+    rdn, rdh = rd.get('Normal') or {}, rd.get('Hard') or {}; rdl = [bool(l.get('reads')) for l in next(e['value'] for e in books()['measure'].values() if e.get('key') == 'ai.diff')]
+    rule('on Hard a computer strikes where the least strength stands, as far as it can see (E3755; Albert, Dec 25, N902: "a hard only"): with twelve Spearmen it can see by the nearer camp, its map shows strength there and none at the farther camp, and it picks the farther; with the Spearmen gone the map is bare at both and it picks the nearer', rdh.get('reads') is True and (rdh.get('seen') or [0])[0] == 12 and (rdh.get('seen') or [0, 0])[1] == 'far' and (rdh.get('seen') or [0, 0, 0])[2] > 0 and (rdh.get('seen') or [0, 0, 0, 1])[3] == 0 and rdh.get('gone') == ['near', 0, 0], f'{rdh}')
+    rule('Easy and Normal do not read the map (E3755; D304: the levels differ in thinking speed and in this alone): on Normal the same computer in the same place picks the nearer camp both times, though it sees the twelve Spearmen standing there', rdn.get('reads') is False and (rdn.get('seen') or [0])[0] == 12 and [(rdn.get(k) or [0, 0])[-3] for k in ('seen', 'gone')] == ['near', 'near'] and rdl == [False, False, True], f'{rdn} {rdl}')
+    rule('the Dec 25 strength map test met no error', not rdn.get('errs') and not rdh.get('errs'), f'{rdn.get("errs")} {rdh.get("errs")}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

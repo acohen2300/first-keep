@@ -818,7 +818,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N894** [science] Ydenberg, R. C. and Dill, L. M., The economics of fleeing from predators, Advances in the Study of Behavior 16 → D742
 - **N895** [science] Hunter, J. E., Schmidt, F. L. and Judiesch, M. K., Individual differences in output variability as a function  → D742
 - **N897** [history] Diocletian's Edict on Maximum Prices, AD 301, the chapter on wages: a farm labourer 25 denarii a day with food → D742
-- **N902** [design] Albert, Dec 25 2026, by voice from the car and typed after it, his build words of that day. 10:40: "So here's  → J164
+- **N902** [design] Albert, Dec 25 2026, by voice from the car and typed after it, his build words of that day. 10:40: "So here's  → D743, J164
 - **N903** [design] Albert, Dec 25 2026, by voice from the car, 10:40 to 10:58, and typed at 12:39: his design rulings of the driv → BCR2
 - **N904** [design] Albert, Dec 24 2026, 22:28, with the log of a four-minute match on v238: "I can't control villagers more." Rea → named by no entry
 - **N905** [design] Albert, Dec 25 2026, by voice from the car, 10:41 to 10:46, on replays (his words as the call's record gives t → named by no entry
