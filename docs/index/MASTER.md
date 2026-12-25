@@ -72,6 +72,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E43** what stands on each tile, and the shells themselves
 - **E709** the buildings as their own list, a derived index of things rebuilt only when things change (TV, the 
 - **E3528** The list of buildings is made again only when a building is placed or taken away, or the things are  · N792
+- **E3750** A kept list of the buildings that share a fact of their shell (Albert, Dec 25: "build" for unit stor
 - **E3527** A side's seat is looked up once each time the buildings change (BV, as blds) and kept: it was found  · N792
 - **E1007** the map's things that are not trees, kept as one list and remade only when a thing comes or goes (as
 - **E2875** Off a building's ground (v152; Albert, Dec 8 20:52: "any unit that is in the middle of construction 
@@ -415,6 +416,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1066** the exception to the levels (N339): after every pair is settled, anyone whose press (the summed leve · N339
 - **E103** M3 the grids (a spatial hash): units by squares of D185, refiled after each step's walking, building · D185 (N123) · D186 (N124)
 - **E767** a grid cell's key is a number, row times the land's width plus column, not a string: no text built o
+- **E3749** The grids that file units, buildings and claimed spots by place are plain tables indexed by cell, no
 - **E104** every unit within r of from (a square), never itself
 - **E105** the buildings within r of (x, y) by their squares, a little beyond on the edges; refiled when one co
 - **E1012** the trees near a spot, by the buildings' grid (D186), remade at most once a second: a felled tree is · D186 (N124)
@@ -1475,6 +1477,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E449** the end (Mid's finish): won or lost, the text and the score (Mid's level played comes with the hazar
 - **E226** the score (QBR): what a side holds, cost ÷ D135, everything it gathered ÷ D135, and what it paid for · QBR (N75) · D135 (N75)
 - **E458** Teach (Mid's teachTo, teachWhy, teach): an older soldier learns the newer kind its shell's teach slo · D263 (N194)
+- **E3750** A kept list of the buildings that share a fact of their shell (Albert, Dec 25: "build" for unit stor
 - **E459** the lesson's price: what the newer kind costs more than the old, in each yield, plus tuition gold fo
 - **E460** the lesson done: the soldier is the newer kind, its health the same share of its new most (Mid's gra
 - **E461** prisoners (Mid's takePrisoner, payRansom, prisonersTick): a runner caught is held for a ransom of it · D264 (N194)

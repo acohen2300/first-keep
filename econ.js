@@ -449,7 +449,7 @@ function score(side) { const s = { people: 0, army: 0, tech: (SIDES[side].ledger
   for (const t of things()) if (t.kind === 'bld' && t.side === side && up(t)) s.bld += sumCost(D.cost[t.code]) / D.score.bld;
   for (const k in s) s[k] = Math.round(s[k]); s.total = s.people + s.army + s.tech + s.bld + s.wealth; return s; }
 // E458
-const TE = D.teach, PR = D.prison, ZE = D.zeal, TW = fromBook('words').troops, ageOf = (c) => D.ages.indexOf(FK.SH[c].age), bldsOf = (side, tick) => FK.blds().filter((t) => t.side === side && FK.has(t, tick) && up(t));
+const TE = D.teach, PR = D.prison, ZE = D.zeal, TW = fromBook('words').troops, ageOf = (c) => D.ages.indexOf(FK.SH[c].age), bldsOf = (side, tick) => FK.bldsWhere(tick, (t) => FK.has(t, tick)).filter((t) => t.side === side && up(t)); // E3750
 const teachTo = (u) => { const k = FK.SH[u.code].teach; return k && FK.SH[k] && ageOf(k) > ageOf(u.code) ? k : null; }, teachGap = (u) => ageOf(teachTo(u)) - ageOf(u.code);
 function teachCost(side, u) { const A = priceOf(side, u.code), B = priceOf(side, teachTo(u)), c = {}; for (const y in B) if (B[y] > ~~A[y]) c[y] = B[y] - ~~A[y]; add(c, 'gold', TE.tuition * teachGap(u)); return c; } // E459
 const teachSecs = (side, u) => D.train[teachTo(u)] * TE.mul * teachGap(u) * FK.stat(u.code, side, 'lesson'), schooling = (side) => units().filter((v) => v.side === side && v.job === 'school').length;
@@ -505,7 +505,7 @@ const payOf = (side, goods, p, from) => sumCost(Object.fromEntries(Object.entrie
 const near1 = (u, ok) => FK.blds().filter((t) => up(t) && ok(t)).reduce((a, b) => (!a || dist(b, u) < dist(a, u) ? b : a), null), homeOf = (u) => near1(u, (t) => t.side === u.side && FK.tix(t).Trade);
 const targets = (side) => stops().filter((f) => !(f.owner != null && f.owner !== side && WAR.atWar(side, f.owner) && postOn(f))), setRoute = (c, p, rep, spice) => Object.assign(c, { route: { to: p, rep: !!rep, spice: !!spice }, leg: 'load', dest: null, cargo: null });
 function bestTarget(side, c) { const h = homeOf(c); if (!h) return null; const [best = null] = targets(side).sort((a, b) => estPay(side, b, h) - estPay(side, a, h)); return best; }
-const allyMarket = (side, from) => FK.blds().filter((b) => up(b) && /* E3658 */ (FK.tix(b).Trade || FK.tix(b).Seat) && SIDES[b.side] && b.side !== side && !fell.has(b.side) && WAR.stance(side, b.side) === ALLY).reduce((a, b) => (!a || dist(b, from) > dist(a, from) ? b : a), null);
+const allyMarket = (side, from) => FK.bldsWhere('Trade or Seat', (b) => FK.tix(b).Trade || FK.tix(b).Seat).filter((b) => up(b) && /* E3658 E3750 */ SIDES[b.side] && b.side !== side && !fell.has(b.side) && WAR.stance(side, b.side) === ALLY).reduce((a, b) => (!a || dist(b, from) > dist(a, from) ? b : a), null);
 const there = (u, t) => (isStop(t) ? dist(u, t) <= TR.reach * D.tile : FK.atB(u, t));
 function toward(u, t) { if (u.path) return false; if (there(u, t)) return true; Object.assign(u, { job: 'walk', then: 'idle' }); if (!(isStop(t) ? FK.go(u, t.k) : FK.goBy(u, t))) Object.assign(u, { job: 'idle', route: null, dest: null, rest: bell + D.repath }); return false; } // E486
 function route(u) { const side = u.side, r = u.route, t = r.to, h = homeOf(u); if (t.gone || !h || (!isStop(t) && WAR.atWar(side, t.side))) return void (u.route = null); // E487
