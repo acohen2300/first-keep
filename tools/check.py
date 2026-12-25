@@ -6000,7 +6000,7 @@ async def check_game():
     rule('two Advances take a held group about 10 tiles along its last Move and a Fall back about 5 back, still facing forward and holding (N591: a step is 5 tiles)', 9 <= tc['steps'][0] <= 11 and -6 <= tc['steps'][1] <= -4 and tc['steps'][2] and tc['steps'][3], f"forward {tc['steps'][0]}, back {tc['steps'][1]}, holding {tc['steps'][2]}, facing forward {tc['steps'][3]}")
     rule('the two-cards tests met no error', not tce, '; '.join(tce))
     cw, cwe = await computers_win()
-    rule('difficulty is thinking speed only: Easy, Normal and Hard keep only the seconds between turns (2, 1, 0.5) and the safe start, 6 minutes on Easy alone (Albert, Nov 28)', cw['df'] == ['react,safe:2:360', 'react,safe:1:0', 'react,safe:0.5:0'], f"{cw['df']}")
+    rule('difficulty is thinking speed, and since Dec 25 one thing more on Hard alone: Easy, Normal and Hard keep only the seconds between turns (2, 1, 0.5), the safe start, 6 minutes on Easy alone (Albert, Nov 28), and whether the strength map is read (Albert, Dec 25, N902: "a hard only", his knowing exception: "this is a new thing and it requires a new decision"; which level reads it is the strength map\'s own rule, E3755)', cw['df'] == ['react,reads,safe:2:360', 'react,reads,safe:1:0', 'react,reads,safe:0.5:0'], f"{cw['df']}")
     rule('a side whose army is gone counts as losing to a computer with soldiers, and not the other way round (rule 4: attacked until it falls, refused peace)', cw['lose'] and not cw['back'], f"losing {cw['lose']}, reverse {cw['back']}; armies before {cw['a']}, {cw['b']}")
     rule('the computers-try-to-win test met no error', not cwe, '; '.join(cwe))
     ss, sse = await slow_start()
