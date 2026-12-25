@@ -820,6 +820,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N900 |  | Albert, Dec 24 2026: his building pictures of that day, drawn by his image model (Gemini) from the work list Claude wrote that morning (its  | opened |
 | N901 |  | Measured Dec 24 2026 on the Pictures book of v231 (its 52 buildings), for the rule tools/art/blds.py sizes and anchors a building's picture  | opened |
 | N883 |  | Albert, Dec 24 2026, 19:38, playing v234 (his words): \When I build a house and the person is constructing it, if I set a new house they sto | opened |
+| N884 |  | Draught animals, the Dec 21 2026 talk's source 9 (docs/log/Talk-2026-12-21.md; opened Dec 21 2026, read through search summaries): cattle an | opened |
 
 ## colours
 
@@ -2775,6 +2776,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3721 |  | A gate piece reads its fellow pieces (Dec 24 2026; his gatehouse of that day, N891; his ruling N892; N878: \And the gates are still crooked. |  |
 | E3722 |  | A gate follows a stepped wall (Dec 24 2026; found in the photographs of the gatehouse, E3721). gateRow took the gate's three tiles along one |  |
 | E3723 |  | A picked builder finishes the house in hand (Albert, Dec 24 19:38, N883: \When I build a house and the person is constructing it, if I set a |  |
+| E3724 |  | A yoked engine moves at the oxen's pace (Albert, Dec 21, N808: engines move as they do now by default, oxen haul on top of that; Dec 24, N88 |  |
+| E3725 |  | Raising cattle (Albert, N797 to N799, N808: raised at the Pasture, big, costly, a luxury, two oxen to a Pasture; N883, pick 3). A Pasture ke |  |
+| E3726 |  | Yoking (N883, pick 1: a pair is yoked to one engine from the engine's own row; the oxen walk with it, can be killed, and go back to their Pa |  |
+| E3727 |  | The team stands in front of its engine. While the yoke is on the two oxen are set D741.ahead tiles ahead of the engine along the way it is g |  |
+| E3728 |  | The Pasture's card (N883, pick 3: chosen on its card). Its row carries Oxen, or Sheep once it keeps oxen (the screen book's row, shown on th |  |
+| E3729 |  | The engines' yoke line on the War card (N883, pick 1: \Yoke oxen\, greyed with the reason when no pair is free). With engines that can be ha |  |
 
 ## ground
 
@@ -2786,7 +2793,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | G8 | ice that bears a walker; a boot's grip on it: melting ice grip at and above freezing, rising to hard ice's cold at at °C under | {mu: 0.1, grip: 0.055, cold: 0.18, at: 20} | QBT; QR; N107; N18; N178 |
 | G9 | the friction a step needs, by what steps: a person's utilized friction (Burnfield & Powers), a horse and an engine's haulers (Mid's design, to open) | {person: 0.21, horse: 0.25, engine: 0.3} | QR; QCB; N179; N19; N173 |
 | G10 | slipping: iron studs give at least studs on ice; a slip holds a walker secs; each walker is checked every second; the town is told at most every tell seconds | {studs: 0.2, secs: 1.5, every: 1, tell: 20} | QR; QCB; N174; N179; N173 |
-| G11 | what a step presses on the ground (Albert, Nov 8 16:31: a foot with a shoe, a wagon, a knight, and what they carry): the area of one print in m² (a shoe's sole, | {person: {area: 0.026, feet: 1}, horse: {area: 0.0125, feet: 2}, engine: {area: 0.008, feet: 4}, elephant: {area: 0.12, feet: 2}, deer: {are | N271 |
+| G11 | (v237: the ox as the bison, chosen) what a step presses on the ground (Albert, Nov 8 16:31: a foot with a shoe, a wagon, a knight, and what they carry): the are | {person: {area: 0.026, feet: 1}, horse: {area: 0.0125, feet: 2}, engine: {area: 0.008, feet: 4}, elephant: {area: 0.12, feet: 2}, deer: {are | N271 |
 | G12 | a meadow's topsoil: it gives way past its precompression stress, pa pascals dry, less by soft at full wetness; past it a step wears the grass by the log of the  | {pa: 10000, soft: 0.5} | N271; N272 |
 
 ## laws
@@ -2925,6 +2932,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | W28 | a small open fishing boat with its two crew and gear (v165): the Gokstad færing is 6.5 m by 1.38 m (N640); its weight is not given there, so 450 kg is tuning (t | {kg: 450, height: 1.2, stride: 3} | N640 |
 | W29 | the war boat with its ten men (v166): the large Gokstad boat, 9.77 m by 1.86 m (N643), whose weight is not given; Skuldelev 6, 11.2 m, weighs a ton (N644), so a | {kg: 1250, height: 1.4, stride: 4} | N643; N644 |
 | W30 | the ferry with its crew of five (v167): Skuldelev 6 as the museum rebuilt it weighs a ton (N644), and five men 375 kg | {kg: 1375, height: 1.8, stride: 4} | N644 |
+| W31 | a draught ox (1.4 m at the withers, the size its pictures are drawn to, N896; 600 kg, between the horse's 500, W2, and the bison's 700, W18: chosen, to be tuned | {kg: 600, height: 1.4, com: 0.9, foot: 0.5, stride: 1.8} | QBS; QBT; QBU; QCB; N896 |
 
 ## measure
 
@@ -2985,7 +2993,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D83 | under this many pixels a tile things are dots and the grid is off | 5 | N112 |
 | D84 | the Town Center's spot in the corner's frame, Z2 on the road: Base's 325 from the land's edge (MID − CORNER, decision 5a; Albert, Nov 7 19:35: a bit closer to t | [325, 325] | N112 |
 | D85 | units a metre, read off the Town Center as drawn: its door's point (12 drawing units) is a person's height, 1.8 m, so its wall is 3.3 m, one storey, a hall (Alb | 8 | QBM; N112; N258 |
-| D86 | (v167: sail, the ferry, 2.2: Skuldelev 6 rebuilt averages about 5 knots under sail, 2.6 m/s, and as a cargo boat under its four oars 2.5 knots at best, 1.3 m/s, | {walk: 1.52, row: 1.5, oars: 2, sail: 2.2, ride: 2.28, horse: 1.9, push: 0.76, drag: 0.6333, deer: 1.5, wolf: 2.5, bear: 1.5, boar: 1.9, bis | QBM; N71; N72; N73; N79; N170; N176; N198; N223; N225 |
+| D86 | (v237: ox, 1.0: a trained pair ploughs at 1.02 m/s, N884; a yoked engine moves at it, D741) (v167: sail, the ferry, 2.2: Skuldelev 6 rebuilt averages about 5 kn | {walk: 1.52, row: 1.5, oars: 2, sail: 2.2, ride: 2.28, horse: 1.9, push: 0.76, drag: 0.6333, deer: 1.5, wolf: 2.5, bear: 1.5, boar: 1.9, bis | QBM; N71; N72; N73; N79; N170; N176; N198; N223; N225; N884 |
 | D87 | a full load: 8, at 2.5 kg a unit (W24) the 20 kg of the British Army's 1920 limit for the march, 18 to 20 kg or a third of the body's weight (N400; Albert, Nov  | 8 | N112; N400; N398 |
 | D88 | gathering a second, the old game's own (meat Mid's, for when it comes); fish, v169 (Albert, Dec 10 2026, N651: real world math for fishing against farming): wha | {bush: 0.9, tree: 0.75, gold: 0.6, stone: 0.55, iron: 0.5, fish: 0.066, meat: 1.2} | QBN; QV; N70; N164; N651; N654; N655 |
 | D90 | (Albert, Nov 10 18:20-18:22, the map twice the area: doubled with the area, the same density) deer herds | [6, 10] | N112 |
@@ -3030,7 +3038,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D135 | the score's divisors | {unit: 5, bld: 5, tech: 5, wealth: 10} | QBR; N75 |
 | D136 | a farm's food a second (Albert, Nov 11, N24 #16: the old game's 0.4 × 1.25, so 15 farms feed 60 villagers and 120 soldiers at the Medieval age; the climb by res | 0.5 | N69; N322; N324 |
 | D137 | a find no path reached is left alone for | 60 | N114 |
-| D138 | (Dec 23: UM24, the Heavy trebuchet, his N852 answer 8: the Trebuchet's reach and sight, twice its blow for a missile of 140 kg as the War Wolf threw at Stirling | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857 |
+| D138 | (v237: UT6, the Ox: the bison's health, no blow, a short sight; chosen, to be tuned; N883) (Dec 23: UM24, the Heavy trebuchet, his N852 answer 8: the Trebuchet' | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857 |
 | D139 | (v195, P06: BS1, the Throne, 3,600, three quarters of a Castle; tuning, mine, his to move) a building's health, Age of Empires II's by Albert's call (Nov 5 10:0 | {BP11: 400, BP12: 900, BP13: 500, BP14: 300, BTC1: 2400, BR1: 550, BI1: 600, BI2: 600, BI3: 600, BCL1: 480, BM1: 1200, BM2: 1200, BM3: 1200, | N69; N169; N170; N196; N198; N769 |
 | D141 | a blow from behind the line lands this much harder (Mid's FLANK) | 1.3 | QBO; N188 |
 | D142 | a wave breaks under this share of its start (QBQ); a soldier's loss drains each one near 1 ÷ (this × n) (QAI) | 0.3 | QBQ; QAI; N76 |
@@ -3087,7 +3095,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D208 | the computer's wall ring: ring tiles out from its Town Center, an arc of ± steps of step rad facing the middle, its gates the two squares nearest the middle and | {ring: 26, steps: 66, step: 0.019, gates: 2, age: 1, stone: 60, keep: 40, pieces: 3} | N168 |
 | D209 | what fits a tapped spot, in tiles and scores: a drop-off for finds within near × r with none within dropR; more of what stands within r (a home: a home; a field | {r: 14, near: 0.85, dropR: 11, drop: 3, kin: 3.5, keep: 1, area: 4, choke: {lo: 0.35, hi: 0.75}, chokeW: 4, room: 2, short: 1.5} | N168 |
 | D210 | a building that needs another of its side standing first (Mid's: the Apartment an Aqueduct; none since the Apartment was cut, Nov 28) | {} | N168 |
-| D211 | (v167: a ferry five, its crew of five as a cargo boat, N644) (v166: a war boat ten, its ten men; tuning) (v165: a fishing boat two, its crew of two, D481) the s | {person: 1, boat: 2, warboat: 10, ferry: 5, foot: 1.5, mounted: 4.3, cart: 2, elephant: 40} | QBP; N170; N574; N575; N275; N590; N345 |
+| D211 | (v237: an ox two, his pick of Dec 24: oxen eat as two mouths each, N883) (v167: a ferry five, its crew of five as a cargo boat, N644) (v166: a war boat ten, its | {person: 1, boat: 2, warboat: 10, ferry: 5, foot: 1.5, mounted: 4.3, cart: 2, elephant: 40, ox: 2} | QBP; N170; N574; N575; N275; N590; N345; N883 |
 | D212 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {days: 0.5, work: 0.72, fed: 20, reach: 75} | QBP; N170; N171 |
 | D214 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {loss: 0.8, rest: 3.2, floor: 0.6, worked: 2, full: 1} | QAA; N29; N170 |
 | D215 | the year's harvest, rolled each spring: the first row whose upTo passes the roll gives the fields' m; one year in 20 fails (half), one in 6 is poor (30% less),  | [{upTo: 0.05, m: 0.5}, {upTo: 0.21666666666666667, m: 0.7}, {upTo: 1, m: 1}] | QAA; N170 |
@@ -3236,7 +3244,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D372 | a group marches on one route (measured Nov 11: twenty picked soldiers each searched the whole way at every tap, a step stalled up to 104 ms, a tap on water 215  | {near: 12, tries: 600, stagger: 0.05, most: 2, snap: 8} | N325 |
 | D373 | Defend answers the foe striking what is worth most: your hall, then your people, a building, a soldier (the order Claude proposed Nov 11 15:39; the numbers only | {seat: 4, folk: 3, bld: 2, soldier: 1} | N325 |
 | D375 | Prep (Albert, Nov 11, talk; yes Nov 12 05:27): every villager boards up the nearest building. add: the health boarding adds, as a share of the building's own, + | {add: {wood: 0.5, stone: 1}, back: 0.5, time: {wood: 0.25, stone: 0.5}, cost: {wood: 0.2, stone: 0.3}, least: 30, planks: 4, techs: [fortpos | N326 |
-| D376 | every job a unit may hold (N30, the job door E1041): a job not in this list is recorded as odd the moment it is set, and the test fails on it | [idle, walk, gather, carry, back, wait, build, repair, raise, board, school, inside, shelter, march, hold, fight, rout, follow, scout, sab,  | N326 |
+| D376 | (v237: graze, an ox at its Pasture, and haul, an ox yoked to an engine or walking to it; E3726) every job a unit may hold (N30, the job door E1041): a job not i | [idle, walk, gather, carry, back, wait, build, repair, raise, board, school, inside, shelter, march, hold, fight, rout, follow, scout, sab,  | N326 |
 | D377 | who gives way when two people meet (Albert, Nov 13 09:39, N339): each has a level by what it is doing: at work (standing at a task: gathering, building, holding | {work: 3, move: 2, rest: 1, working: [gather, build, hold], resting: [idle, wait]} | QCJ; N339; N344 |
 | D378 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {fish: {r: 2}, bush: {r: 8, root: 0.25}, bld: {r: 2, root: 0.25}} | QY; N365; N353; N776; N780 |
 | D379 | a trade road, tiles: w its worn width, the Twelve Tables' 8 feet for a straight road, 2.45 m; clear the strip each side kept clear underneath, the Statute of Wi | {w: 1.96, clear: 48.77, rim: 0.96, waves: 6, dim: 1.3, wave: 40, cost: 3, soft: 2, cut: 0.25, ford: 8} | N372; N373; N374; N379; N381; N383; N398; N407 |
@@ -3342,6 +3350,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D740 | a unit's pictures in a file of their own (Albert, Dec 23, N852: "Bring them all in. Do all the new art. All the photos. Everything."; "You'll have to raise it m | {of: [archer, arquebus, ballista, bandit, bear, bison, boar, bombard, caravan, carrack, cata, catapult, chariot, crossbow, deer, elephant, e | N852; N853; N844 |
 | D739 | a crowded find (Albert, Dec 23 2026, his Siege match on v218, N849: "Why next to bush but not working"; twenty villagers sent at one bush of a patch of fifteen  | {spread: 4, reach: 3, check: 1, glow: 2.2} | QX; N849; N852 |
 | D738 | what a shop leaves in the store (P11, the open list item 131: "Your Mints may turn stone into gold you don't need"; his match of Nov 23, the list's note: his tw | {of: [stone, wood, food], steps: [0, 500, 1000, 2500, 5000], start: 500} | N851 |
+| D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4} | N797; N808; N883; N884 |
 
 ## screen
 
@@ -3479,12 +3488,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UM11 | Horse archer | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
 | UM12 | War elephant | [Walk, Fight, Health] | N144; N170; N176 |
 | UM23 | Pioneer | [Walk, Health, Fell] | N144; N367 |
-| UM13 | Siege tower | [Walk, Fight, Shoot, Health, Carry] | N144; N170; N176 |
-| UM5 | Catapult | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM14 | Bombard | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM15 | Ballista | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM16 | Trebuchet | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM24 | Heavy trebuchet | [Walk, Fight, Shoot, Health] | N852; N857; N858 |
+| UM13 | Siege tower | [Walk, Fight, Shoot, Health, Carry, Yoke] | N144; N170; N176 |
+| UM5 | Catapult | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176 |
+| UM14 | Bombard | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176 |
+| UM15 | Ballista | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176 |
+| UM16 | Trebuchet | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176 |
+| UM24 | Heavy trebuchet | [Walk, Fight, Shoot, Health, Yoke] | N852; N857; N858 |
 | US1 | Priest | [Walk, Health, Convert] | N144; N170; N194; N376 |
 | US2 | Medic | [Walk, Health, Heal] | N144; N170; N194; N376 |
 | US3 | Spy | [Walk, Health, Spy] | N144; N170; N194; N376 |
@@ -3520,6 +3529,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UB2 | War boat | [Walk, Float, Volley, Health] | N643; N644; N642 |
 | UB3 | Ferry | [Walk, Float, Ferry, Health] | N644; N642 |
 | MH9 | Pirates | [Walk, Float, Volley, Health] | N684; N694 |
+| UT6 | Ox | [Walk, Draught, Health] | N797; N883; N884; N896 |
 
 ## sides
 
@@ -3702,6 +3712,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | PB21 | the wall tower's picture (P31 item 155): one look, set into the run, so the pieces beside it meet it edge to edge | {top: 60, level: {join: true}} | N151; N626; N813 |
 | P66 | the chain as drawn (Dec 23, E3611; art, by eye on phone-size pictures): its links a dashed line link px wide, dash px on and off, in the chain colour, from each | {link: 1.8, dash: [3, 1.5], log: [2.4, 1.2], line: 0.6, site: 0.4} | N845 |
 | P67 | the sea stakes as drawn (Dec 23, E3613; art, by eye on phone-size pictures): n stakes across each piece's tile along its run, each a line wide px wide standing  | {n: 3, tall: 5, wide: 1.3, lean: 0.8, site: 0.4} | N847 |
+| P68 | the ox figure, drawn until its pictures are read (v237, D740): the bison's brush without the hump and the mane, in a dun coat | {brush: quad, o: {col: #a8845c, len: 19, h: 9, legH: 6.4, legW: 1.3, head: 3.2, headY: 0.5, tail: 0.8, horn: {col: #e8dcc4, w: 0.7, pts: [13 | N150; N896 |
 
 ## tech
 
@@ -4192,4 +4203,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J135 | the card for several of his buildings picked together by a box (his ruling, Dec 19 2026 20:55: "If I group 10 wall segments and tap demolish it should do all";  | {title: Buildings, hint: All picked, gone: {n} taken down: {cost} back} | N730 |
 | J145 | his men drowned (P25; the open list item 25: his men drown and he does not see why; Albert, Dec 19 20:55: "Needs a visual warning"): the red floating word at th | {ice: ice, crack: cracking, log: {n} drowned at {at}: {word}: {fix}.} | N661; N676 |
 | J161 | the trade routes' board (P11, the open list item 80; Albert, Dec 15, N677: "I'm still not using the trade routes because I don't have a good interface"; Dec 23, | {title: Trade routes, open: Routes, noMarket: Build a Market first (Build, Work): it trains caravans and is where they load., none: No carav | N677; N195 |
+| J162 | cattle (v237, P32; Albert, N883: "Go for cattle."): the Pasture's tile (toOxen with its price, toSheep), why it is greyed (site, yoked; the price by the cost li | {toOxen: Oxen, toSheep: Sheep, site: Not built yet., yoked: Its pair is yoked: unyoke them first., ask: Oxen: the flock is sold off and it c | N883 |
 

@@ -34,7 +34,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **QAD** (Work and economy) Spoilage: Q = Q0 e^(−k t); at each season's turn the store loses ⌊Q (1 − e^(−k))⌋, k = −ln(1 − D217's year) ×  → N32, N33 · used by D217
 - **QAE** (Work and economy) Price: P = P0 (Q / Q0)^(−1/ε); the price a side meets is that to the power of its band (D239, the Han granary  → N34 · used by D270, D271
 - **QCA** (Work and economy) Effects: a kind's number = (base + Σ flat adds) × (1 + Σ boosts) × (1 − c1) × (1 − c2) …: boosts added, never  → N154, N155, N156, N176, N185 · used by D199, D228, D234, D239, D354, O1, O2, O3, O4, O5, O6, O7, O8, O9, O10, O11, O12, O13, O14, O15, O16, O17, O18, O19, O20, O21, O22, O23, O24, O25, O26, O27, O28, O29, O30, O31, O32, O33, O34, O35, O36, O37, O38, O39, O40, O41, O42, O43, O44, O45, O46, O47, O48, O49, O50, O51, O52, O53, O54, O55, O56, O57, O58, O59, O208, O60, O209, O61, O62, O63, O64, O65, O66, O67, O68, O69, O70, O71, O72, O73, O74, O75, O76, O77, O78, O79, O80, O200, O81, O82, O83, O84, O85, O86, O87, O88, O89, O90, O91, O92, O93, O94, O95, O96, O97, O98, O99, O100, O101, O102, O103, O104, O105, O106, O107, O108, O109, O110, O111, O112, O113, O114, O115, O116, O117, O118, O119, O120, O121, O122, O123, O124, O125, O126, O127, O128, O129, O130, O131, O132, O133, O134, O135, O136, O137, O138, O139, O140, O141, O142, O143, O144, O145, O146, O148, O149, O151, O260, O261, O152, O153, O154, O155, O156, O157, O158, O159, O160, O161, O162, O163, O164, O165, O166, O167, O168, O169, O170, O171, O172, O173, O174, O175, O176, O177, O178, O179, O180, O181, O182, O183, O184, O185, O186, O187, O188, O189, O190, O191, O192, O193, O194, O195, O196, O197, O198, O223, O224, O225, O226, O199, O201, O202, O205, O206, O207, O210, O211, O212, O213, O214, O215, O216, O217, O218, O219, O220, O221, O222, O227, O228, O229, O230, O231, O232, O233, O234, O235, O236, O237, O238, O239, O240, O241, O242, O243, O244, O245, O246, O247, O248, O249, O250, O251, O252, O253, O254, O255, O256, O257, O258, O259, O262, O263, O264, O265
-- **QCB** (Work and economy) Pace: Pandolf, Givoni & Goldman's walking cost M = 1.5W + 2(W + L)(L/W)² + η(W + L)(1.5V² + 0.35VG), W the bod → N13, N181, N19, N179, N185 · used by G9, G10, W1, W2, W3, W4, W5, W6, W17, W18, W23, W24, D224, D247, D355, O81, O84, O85, O86, O87, O106, O107, O110, O112, O113, O114, O131
+- **QCB** (Work and economy) Pace: Pandolf, Givoni & Goldman's walking cost M = 1.5W + 2(W + L)(L/W)² + η(W + L)(1.5V² + 0.35VG), W the bod → N13, N181, N19, N179, N185 · used by G9, G10, W1, W2, W3, W4, W5, W6, W17, W18, W23, W24, W31, D224, D247, D355, O81, O84, O85, O86, O87, O106, O107, O110, O112, O113, O114, O131
 - **QCI** (Work and economy) Standing spots: each stands on a spot of its own a pace d apart: n of them on the hex lattice round a point fi → N165 · used by D196
 - **QCJ** (Work and economy) Separation: two closer than d part along the line between them to d, each moved by the other's share of their  → N163, N167 · used by D196, D377
 - **QCK** (Work and economy) Mending: each villager mends M ÷ (k × T) health a second, M the building's health, T its build time (D125), k  → N168 · used by D201
@@ -85,9 +85,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **QBP** (The board (floor 1)) Upkeep: every unit of a side eats D131 × its share (its Upkeep, D211, × (1 + Σ research shares), QCA) a day fr → N170, N171 · used by D131, D211, D212, D467
 - **QBQ** (The board (floor 1)) The break: a wave goes home when fewer than D142 of the soldiers it set out with still stand → N76 · used by D142
 - **QBR** (The board (floor 1)) The score: people and army held at their cost, finished buildings standing at theirs, research paid (the ages  → N75 · used by D135
-- **QBS** (The board (floor 1)) Wounded balance: lost = 1 − health ÷ most health, read as blood lost. Under D167's class III edge (0.30) the b → N77, N78, N80 · used by W1, W2, W3, W4, W5, W17, W18, W23, D167, D168, D728
-- **QBT** (The board (floor 1)) Impact: a blow sends the struck one off at v = m_s · v_s ÷ (m_s + m_t), the perfectly inelastic collision, whe → N81, N82, N83, N18 · used by G5, G6, G7, G8, W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W13, W14, W17, W18, W19, W20, W21, W22, W23, D166, D168, D249, D458, HC3
-- **QBU** (The board (floor 1)) The stride: a walker's frame = ⌊frames a stride (D96) × metres walked ÷ its stride (W)⌋ mod D96, the stride it → N79 · used by W1, W2, W3, W4, W5, W6, W17, W18, W23, D96
+- **QBS** (The board (floor 1)) Wounded balance: lost = 1 − health ÷ most health, read as blood lost. Under D167's class III edge (0.30) the b → N77, N78, N80 · used by W1, W2, W3, W4, W5, W17, W18, W23, W31, D167, D168, D728
+- **QBT** (The board (floor 1)) Impact: a blow sends the struck one off at v = m_s · v_s ÷ (m_s + m_t), the perfectly inelastic collision, whe → N81, N82, N83, N18 · used by G5, G6, G7, G8, W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W13, W14, W17, W18, W19, W20, W21, W22, W23, W31, D166, D168, D249, D458, HC3
+- **QBU** (The board (floor 1)) The stride: a walker's frame = ⌊frames a stride (D96) × metres walked ÷ its stride (W)⌋ mod D96, the stride it → N79 · used by W1, W2, W3, W4, W5, W6, W17, W18, W23, W31, D96
 - **QBW** (The board (floor 1)) The opening view: the game opens on the player's Town Center, the camera's zoom set so a person stands D165's  → N115, N287 · used by D165
 - **QBX** (The board (floor 1)) The air's top: snow cover lowers the highest pitch that carries, from HX5's open to its snow value (fresh snow → N88 · used by HX5
 - **QBY** (The board (floor 1)) How far a sound carries: a sound with a reach R (HX7) is heard at full within floor × R and falls as 1 ÷ dista → N89 · used by HX7
@@ -247,7 +247,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N147** [art] Art: Base (the juice pass, Nov 3) → HC3
 - **N148** [design] Design: Apple's ambient audio session for games, carried from Mid (35-sound.js) → HX8
 - **N149** [design] Design: Albert, Nov 5 09:47 (three volumes) → HX10
-- **N150** [art] Art: preview 49 (18-figures.js), the last build before the camera turn → P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, P26, P27, P28, P29, P30, P31, P32, P33, P34, P43, P46, P47, P48
+- **N150** [art] Art: preview 49 (18-figures.js), the last build before the camera turn → P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, P26, P27, P28, P29, P30, P31, P32, P33, P34, P43, P46, P47, P48, P68
 - **N151** [art] Art: preview 49 (19-building-art.js) → PB1, PB3, PB4, PB18, PB19, PB20, PB5, PB6, PB7, PB8, PB10, PB11, PB12, PB13, PB14, PB15, PB16, PB17, PB21
 - **N152** [art] Art: preview 49 → PN1
 - **N153** [design] Design: Albert, Nov 5 12:21: comments in their own book, by letter code; five pages: 1 Index, 2 Citations, 3 I → named by no entry
@@ -717,7 +717,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N794** [science] Legibility on a phone (opened Dec 20 2026, read through search summaries). Character size on screens: a charac → D680
 - **N795** [science] Exaggeration in map-making (opened Dec 20 2026, read through search summaries). Roth R. E., Brewer C. A., Stry → D680
 - **N796** [design] Albert, Dec 21 2026 07:47 and 08:04 (his answers to Claude's six questions: walls, breaking, the training line → D291, D729, D731
-- **N797** [design] Albert, Dec 21 2026 08:17 (his answers on walls, sieges, towers, hauling, the clock, healing, obstacles and wa → QDC, QDD, D713, D714, D716, D729, D734, BW6, BW7, BW8, BW9
+- **N797** [design] Albert, Dec 21 2026 08:17 (his answers on walls, sieges, towers, hauling, the clock, healing, obstacles and wa → QDC, QDD, D713, D714, D716, D729, D734, D741, BW6, BW7, BW8, BW9, UT6
 - **N798** [design] Albert, Dec 21 2026 08:56 (walls walked on, Pioneers, ladders and wall units, the campaign, cattle, healing, t → D256, D712, D713, D714, D715, D716, D729, BW7
 - **N799** [design] Albert, Dec 21 2026 09:14 (wall height, reach from height, wall towers and gates, men on the wall, upkeep, att → D710, D712, D715, D717, D718, D719, D734
 - **N800** [design] Albert, Dec 21 2026 09:21 and 09:28 (the peoples, parked; water; his words). 09:21: "By the way.. regarding ch → D722, D724
@@ -728,7 +728,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N805** [design] Albert, Dec 21 2026 11:21 (healing buildings, engines, and how wounded men show; his words): "I think they sho → D728, D732
 - **N806** [design] Albert, Dec 21 2026 11:27 (a trail for wounded and sick men, and a soldier's card; his words): "I have a diffe → C79
 - **N807** [design] Albert, Dec 21 2026 11:35 (the red trail for wounded men; his words): "The red trail? Drop it." → named by no entry
-- **N808** [design] Albert, Dec 21 2026 11:59 (his answers to Claude's 11:55 list: 1 wall height about 8 m, 2 gates triple, 3 upke → QDD, D312, D709, D710, D718, D721
+- **N808** [design] Albert, Dec 21 2026 11:59 (his answers to Claude's 11:55 list: 1 wall height about 8 m, 2 gates triple, 3 upke → QDD, D312, D709, D710, D718, D721, D741
 - **N809** [design] Albert, Dec 21 2026 12:05 (his answers to P26's three asks: 1 the seven looked-up values, 2 how long an undefe → D720
 - **N810** [design] Albert, Dec 21 2026 13:08 (shown walls drawn at today's 2.25 m beside walls drawn at a true 8 m, asked how wal → D312, D709
 - **N811** [web] Applied Sciences 12(19), 10038 (2022), ascending speeds on a medium-long stairway: when climbing over 8 floors → D711
@@ -804,9 +804,10 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N880** [note] The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: "Logic check. Code Grammar. Cohesion → named by no entry
 - **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → X98
 - **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → named by no entry
-- **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → named by no entry
+- **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → W31, UT6, P68
 - **N891** [art] Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2)  → X97, X98, X99
 - **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → X98
 - **N900** [chosen] Albert, Dec 24 2026: his building pictures of that day, drawn by his image model (Gemini) from the work list C → X20, X37, X150, X151, X152, X153
 - **N901** [note] Measured Dec 24 2026 on the Pictures book of v231 (its 52 buildings), for the rule tools/art/blds.py sizes and → X20, X37, X150, X151
-- **N883** [design] Albert, Dec 24 2026, 19:38, playing v234 (his words): "When I build a house and the person is constructing it, → J9
+- **N883** [design] Albert, Dec 24 2026, 19:38, playing v234 (his words): "When I build a house and the person is constructing it, → D211, D741, UT6, J9, J162
+- **N884** [web] Draught animals, the Dec 21 2026 talk's source 9 (docs/log/Talk-2026-12-21.md; opened Dec 21 2026, read throug → D86, D741, UT6

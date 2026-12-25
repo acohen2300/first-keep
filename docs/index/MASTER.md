@@ -6,7 +6,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 ## index.html
 
 - **E1** First Keep v100 · the world reads its numbers from the Books (books/*.js), never from here: one home
-- **E2** A Book entry is { key, value, name, cite, law } under its code; the game sees each book as one objec · D53 (N112, N398, N400) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225)
+- **E2** A Book entry is { key, value, name, cite, law } under its code; the game sees each book as one objec · D53 (N112, N398, N400) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884)
 - **E3626** A book that never came is an empty book (E3624): in the page a phone gets the Pictures book is a fil
 - **E3** every code in every book
 - **E4** a slot's pointer, read
@@ -167,7 +167,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E277** QCA, the effects: what each side has learned, and each side's numbers worked out once until its lear · QCA (N154, N155, N156, N176, N185)
 - **E278** a thing's keys, the names an effect may reach it by: every head of its code's letters (B, BR for BR1 · BR1 (N144, N206)
 - **E3022** the numbers the sea's researches move (v194, P03): nav, 1 when the side has the Compass; beam, the t · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
-- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · D123 (N168, N176, N194, N195, N198, N225, N857) · D124 (N169, N176, N194, N195, N198, N225, N385) · D125 (N169, N168, N195, N198, N370) · SN1 (N133, N283) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
+- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · D123 (N168, N176, N194, N195, N198, N225, N857) · D124 (N169, N176, N194, N195, N198, N225, N385) · D125 (N169, N168, N195, N198, N370) · SN1 (N133, N283) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
 - **E280** the one window for a kind's number after research (QCA): flat adds first, then the boosts summed and · QCA (N154, N155, N156, N176, N185)
 - **E1590** a stat is looked up by its unit and then its name, two steps, not by a name strung together each tim
 - **E1591** one side's remembered stats, one row a unit: stat keeps each number under its name, statRow keeps th
@@ -288,7 +288,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E81** The Town Center: Who every corner · What one · Where Z2 on the road at D84, the same in all four (L1 · D84 (N112)
 - **E82** Floor 5, movables (layer 120): U units and M moveables are shells that walk. Each stands at a board  · QBL (N74)
 - **E83** one a corner (C5–C8); the player is 0 · C5 (N103) · C8 (N103, N308)
-- **E84** the units and moveables (layer 120), from their shells: name, look, pace (a D86 key) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225)
+- **E84** the units and moveables (layer 120), from their shells: name, look, pace (a D86 key) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884)
 - **E85** the tool a villager works a find with (WORKTOOL): axe, hands, pick, from the Sprites book (PN1 tool) · PN1 (N152, N164, N170, N195, N205, N683)
 - **E86** walking (L5, top rules): land or a ford is walked; a thing, a closed building or a step past the ang
 - **E2841** The ice in a thaw, and the bowl (v140, D470, N612, N614). soft: once the air has been above freezing · D470 (N612, N613, N614) · N612 · N614
@@ -324,8 +324,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2908** A berth (v165; D481 jetty, room). A boat is launched from a Dock and lands its catch there. The bert · D481 (N640, N642, N643, N644)
 - **E88** the pace's books (QCB): its states and Pandolf's coefficients (D224), the friction a step needs (G9) · QCB (N13, N181, N19, N179, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · G9 (N179, N19, N173) · G10 (N174, N179, N173)
 - **E360** the ground under a walker as it steps toward the tile to (QN, QR): its mud (the marsh always), its s · QN (N13) · QR (N179, N178, N174, N18) · D225 (N17, N173) · G9 (N179, N19, N173) · G8 (N107, N18, N178) · G10 (N174, N179, N173)
-- **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · QR (N179, N178, N174, N18)
+- **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · QR (N179, N178, N174, N18)
 - **E3008** what the wind and the waves leave of a boat's pace (v194; QCW, QCX, QCY): the first number is the wi · QCW (N644, N685, N686, N688) · QCX (N686, N689) · QCY (N687)
+- **E3724** A yoked engine moves at the oxen's pace (Albert, Dec 21, N808: engines move as they do now by defaul · N808 · N883 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · N884 · D741 (N797, N808, N883, N884)
 - **E374** the load, the ground's η (QN, research cuts); wind does not slow a walker (Albert, Nov 25; audit F2) · QN (N13)
 - **E375** aV² + bV + c = 0: a the walking term, b the grade and the wind as a grade (100F ÷ g), c the standing
 - **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
@@ -944,6 +945,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1220** Gather on a find: the nearest idle villager goes
 - **E1221** remember the ice answer this winter or this game
 - **E3600** P18, the standing order to send the wounded back (Claude's call in the record of Dec 21, his to over · P18 (N150)
+- **E3728** The Pasture's card (N883, pick 3: chosen on its card). Its row carries Oxen, or Sheep once it keeps  · N883 · D741 (N797, N808, N883, N884)
+- **E3729** The engines' yoke line on the War card (N883, pick 1: "Yoke oxen", greyed with the reason when no pa · N883
 - **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
@@ -1251,6 +1254,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E270** the stores' flow a minute: the last full minute, or before there is one the minute so far scaled up  · D189 (N132)
 - **E2699** The Steward (Albert, Nov 23, N569, D455): a side's Store keeps a mix; every few seconds idle and new · N569 · D455 (N569)
 - **E271** each minute (D188) the minute's in and out become the last minute's · D188 (N132)
+- **E3725** Raising cattle (Albert, N797 to N799, N808: raised at the Pasture, big, costly, a luxury, two oxen t · N797 · N799 · N808 · N883 · D741 (N797, N808, N883, N884) · D211 (N170, N574, N575, N275, N590, N345, N883)
 - **E2064** a side's head count of the kinds asked (all by default): its units plus everyone waiting in its buil
 - **E371** the army's ceiling: soldiers (a kind with a class), queued ones counted, against D226 (Mid's ARMYMAX · D226 (N176)
 - **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
@@ -1382,6 +1386,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E352** each season's turn: food in store spoils (QAD); in spring fish regrow (QY), lambs come (QY) and a te · QAD (N32, N33) · QY (N27) · QZ (N28)
 - **E1072** what grows back (the Regrow tick, D378, N353): the law is written once for the tick, not for fish by · D378 (N365, N353, N776, N780) · N353
 - **E353** a cut-out plot is replanted at D222's share of its price and is full again; from a drop-off, every c · D222 (N170, N235, N599)
+- **E3726** Yoking (N883, pick 1: a pair is yoked to one engine from the engine's own row; the oxen walk with it · N883 · D741 (N797, N808, N883, N884) · D376 (N326)
+- **E3727** The team stands in front of its engine. While the yoke is on the two oxen are set D741.ahead tiles a · D741 (N797, N808, N883, N884)
 - **E3283** P12, item 4 (N745, N746): a field worked until it is worn out is sown again by its worker at once wh · P12 (N150) · N745 · N746 · D222 (N170, N235, N599)
 - **E3284** P12, item 4: each beat a villager idle beside the worn-out field he worked (it is still his told pos · P12 (N150)
 - **E354** send a hunter: the given villager, or the nearest idle one, else the nearest from other work (not a 

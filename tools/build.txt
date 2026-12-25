@@ -1,16 +1,27 @@
-# Build (v236 (Dec 24, from v235: its record d89f351). His fault of 19:38 (N883): a picked builder raising a house finishes it before a newly placed one (E3723).)
-d89f351
+# Build (v237 (Dec 24, from v236: its record 6828abe). Cattle, first part (P32; Albert 19:34 "Go for cattle.", N883): a Pasture turned over to a pair of oxen, and the pair yoked to an engine.)
+6828abe
+index.html
 econ.js
 menu.js
+combat.js
+ai.js
+books/measure.js
+books/mass.js
+books/shells.js
 books/words.js
-books/comments.js
+books/screen.js
 books/citations.js
+books/comments.js
+books/looks/ox.js
 tools/check.py
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
+tools/static.py
+tools/art/pack.py
+tools/build.txt
+tools/kept.json
+RULINGS.md
 docs/index/INDEX.md
 docs/index/MASTER.md
-RULINGS.md
-LIST.md
-tools/kept.json
-tools/build.txt
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+books/ground.js
+books/sprites.js

@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 K, Q = 1.25, 90                      # the game's test of what is cloth (D490 tint); the webp quality every picture in the book has
 ROWS = {'front': 'front', 'front-right': 'frontRight', 'right': 'right', 'back-right': 'backRight', 'back': 'back'}
-NAMES = {'Villager': 'vil', 'Villager man': 'vil', 'Villager woman': 'vilw', 'Spearman': 'spear', 'Hoplite': 'hoplite', 'Pikeman': 'pikeman', 'Halberdier': 'halberdier', 'Swordsman': 'sword',
+NAMES = {'Ox': 'ox', 'Villager': 'vil', 'Villager man': 'vil', 'Villager woman': 'vilw', 'Spearman': 'spear', 'Hoplite': 'hoplite', 'Pikeman': 'pikeman', 'Halberdier': 'halberdier', 'Swordsman': 'sword',
          'Man-at-arms': 'manatarms', 'Archer': 'archer', 'Longbowman': 'longbow', 'Javelineer': 'jav', 'Crossbowman': 'crossbow', 'Arquebusier': 'arquebus', 'Musketeer': 'musketeer',
          'Chariot': 'chariot', 'Horseman': 'horseman', 'Cataphract': 'cata', 'Knight': 'knight', 'Horse archer': 'harcher', 'War elephant': 'elephant', 'Pioneer': 'pioneer',
          'Siege tower': 'stower', 'Catapult': 'catapult', 'Bombard': 'bombard', 'Ballista': 'ballista', 'Trebuchet': 'treb', 'Priest': 'priest', 'Medic': 'medic', 'Spy': 'spy',
