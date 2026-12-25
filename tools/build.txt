@@ -1,10 +1,7 @@
-# Build (v247 (Dec 25, from v246: its record 399a3cc). A site that is felled pays its destroyer by how far it was built (the war review of Dec 24, finding W17; N890).)
-399a3cc
-combat.js
-books/comments.js
+# Build (v248 (Dec 25, from v247: its record fca6a7f). Begun with the tests' own mends after the whole check on v247's code: the tide test without the weather's own storm, the check naming the test that meets a stray error, the whole check's kept matches.)
+fca6a7f
 tools/check.py
+tools/run.py
 tools/build.txt
 tools/kept.json
 RULINGS.md
-docs/index/INDEX.md
-docs/index/MASTER.md

@@ -3139,6 +3139,7 @@ async def dec22_tide():
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
         await run.step(pg, 2)
         out = await pg.evaluate(r"""(() => { const DT = 1 / D.step.hz, run = (s) => { for (let n = Math.round(s / DT); n > 0; n--) sim(DT); }, o = {}, N = fk.N; for (const u of fk.units().slice()) if (WAR.armed(u)) WAR.die(u, null, 'test'); run(1); if (typeof SANDS === 'undefined') return { found: false };
+  D.stormAt = Infinity; /* Dec 25: no storm of the weather's own in this test (on v246's dice one came while it waited for low water, covered the sands and left no time of low water to read); the test calls its own storm at the end */
   let n = 0, bad = 0; for (let k = 0; k < N * N; k++) if (SANDS[k]) { n++; if (RUN[k] || LAKER[k] || H[k] > -D.wade / 2) bad++; } o.sands = [n, bad]; o.period = Math.round(D.seaway.tide.hours * HOUR);
   let best = null; for (const [b, L] of SANDB) { for (const k of L) { for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = k + dy * N + dx, c = k - dy * N - dx; if (walkable(a, null) && !SANDS[a] && SANDS[c]) { best = [a, k, c]; break; } } if (best) break; } if (best) break; } if (!best) return Object.assign(o, { found: false });
   const [land, s1, s2] = best; let t = 0; while (!EBB && t < 400) { run(1); t++; } o.low = [EBB, walkable(s2, null), mayFloat(s2), +K.sea.toFixed(2) < -D.tides.bare];
