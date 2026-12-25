@@ -1,8 +1,9 @@
-# Build (v253: on Hard the computers read a strength map and strike where the least strength stands, as far as they can see)
-a716d8d
+# Build (v254: on Hard the heat map leads: every mark of the foe's is weighed, by the strength at it and along the way in, and the coldest is struck wherever it lies)
+24dfff6
 ai.js
 books/measure.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 RULINGS.md

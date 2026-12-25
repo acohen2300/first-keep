@@ -832,6 +832,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N903 |  | Albert, Dec 25 2026, by voice from the car, 10:40 to 10:58, and typed at 12:39: his design rulings of the drive, in his words as the call's  | opened |
 | N904 |  | Albert, Dec 24 2026, 22:28, with the log of a four-minute match on v238: \I can't control villagers more.\ Read by script that night: from 2 | opened |
 | N905 |  | Albert, Dec 25 2026, by voice from the car, 10:41 to 10:46, on replays (his words as the call's record gives them). \I don't even know what  | opened |
+| N906 |  | Albert, Dec 25 2026, 17:58, on reading that v253's Hard computers weigh his six nearest buildings: \I thought we were using a heat map for t | opened |
 
 ## colours
 
@@ -3389,7 +3390,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D738 | what a shop leaves in the store (P11, the open list item 131: "Your Mints may turn stone into gold you don't need"; his match of Nov 23, the list's note: his tw | {of: [stone, wood, food], steps: [0, 500, 1000, 2500, 5000], start: 500} | N851 |
 | D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough} | N797; N808; N883; N884 |
 | D742 | the villagers' six characters (Albert, Dec 24 2026, N882: "Villagers - that's fine for now. Per the Ecs system it wouldn't be a word, it would be adjusting the  | {rows: [{load: 1, pace: 1, flee: 0, clear: 0, blow: 1, work: 1, eats: 1}, {load: 1.125, pace: 0.92, flee: 0, clear: 0, blow: 1, work: 1, eat | N879; N882; N887; N893; N894; N895; N897; N400 |
-| D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only"): | {cell: 6, reach: 12, marks: 6} | N902 |
+| D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only";  | {cell: 6, reach: 12, road: 30} | N902; N906 |
 
 ## screen
 
