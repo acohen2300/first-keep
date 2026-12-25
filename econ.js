@@ -437,7 +437,7 @@ function sack(side, by) { const s = SIDES[side]; if (SIDES[by] && by !== side) f
 function fall(side) { fell.add(side); // E2733
   const left = D.players.filter((p) => !fell.has(p)), n = Math.floor((D.armyMax * D.fallen.share) / left.length); for (const p of left) SIDES[p].capA = ~~SIDES[p].capA + n; if (side !== ME) { tell(EW.fallen, { side: EW.sides[side], have: EW.have[+!EW.sides[side].endsWith('s')] }); if (left.includes(ME)) tell(EW.shared, { n }); } }
 const wonderUp = () => things().filter((q) => FK.tix(q).Wonder && up(q) && q.held != null).sort((a, b) => a.held - b.held)[0]; // E1071
-function judge() { if (result) return; const t = MENU.clock(bell), rivals = D.players.filter((p) => p !== ME); if (fell.has(ME)) return finish(false, EW.fell, { t }); if (rivals.every((p) => fell.has(p))) return finish(true, EW.rivals, { t }); // E448
+function judge() { if (result) return; const t = MENU.clock(bell), mine = turtle && turtle.teams.find((T) => T.includes(ME)) /* E3757 */, rivals = D.players.filter((p) => (mine ? !mine.includes(p) : p !== ME)); if (fell.has(ME)) return finish(false, EW.fell, { t }); if (rivals.every((p) => fell.has(p))) return finish(true, EW.rivals, { t }); // E448
   const w = wonderUp(); if (w && bell >= w.held) return finish(w.side === ME, EW.wonder[+(w.side !== ME)], { m: Math.round(D.wonderHold / MINUTE), side: EW.sides[w.side] });
   for (const m of D.bellSay.at) if (limit < Infinity && bell >= limit - m && !rang.has(m)) { rang.add(m); if (bell < limit - m + D.bellSay.late) tell(EW.left[+(m <= MINUTE)], { m: m / MINUTE }); }
   if (bell < limit) return; const [top] = D.players.filter((p) => !fell.has(p)).sort((a, b) => score(b).total - score(a).total); finish(top === ME, EW.bell[+(top !== ME)], { n: score(top).total, side: EW.sides[top], me: score(ME).total }); }
@@ -585,7 +585,7 @@ FK.on('tick', (dt) => { if (result) return; campRaise(dt); const send = FK.every
 const RL = D.relations, RG = D.regard, VA = D.vassal, DM = VA.demand, RW = fromBook('words').realm, SB = fromBook('sides'), [WARS, PEACE, ALLY] = SB.stances, [LO, HI] = VA.scale, notice = new Map(), gangs = new Map(), [ENVOY] = FK.ticked('Envoy');
 const nameOf2 = (q) => (typeof q === 'string' ? SB.names[q] : EW.sides[q]), courts = () => D.players.filter((p) => !fell.has(p)), oddsOf = (q, o) => WAR.odds(WAR.armyOf(q), o);
 const recallAt = (a, b) => { const w = WAR.waves[a], h = FK.seatOf(b); if (w && (w.to === b || (h && w.k === FK.tileAt(h.bx, h.by)))) WAR.recall(a, 'peace'); }; // E2465
-function declareWar(a, b, why) { if (a === b || WAR.atWar(a, b) || (truceLeft() != null && D.players.includes(a) && D.players.includes(b)) /* E3757 */) return; const was = WAR.stance(a, b) === ALLY; WAR.treaty(a, b, WARS); notice.delete(a + ' ' + b); notice.delete(b + ' ' + a);
+function declareWar(a, b, why) { if (a === b || WAR.atWar(a, b) || (turtle && D.players.includes(a) && D.players.includes(b)) /* E3757 */) return; const was = WAR.stance(a, b) === ALLY; WAR.treaty(a, b, WARS); notice.delete(a + ' ' + b); notice.delete(b + ' ' + a);
   if (a === ME || b === ME) tell(RW.war, { side: nameOf2(a === ME ? b : a), was: was ? RW.broken : '', why }); else tell(RW.between, { a: nameOf2(a), b: nameOf2(b) }); }
 function makePeace(a, b) { WAR.treaty(a, b, PEACE); recallAt(a, b); recallAt(b, a); }
 const alliesOn = () => FK.K.allies !== false; // E2691
@@ -593,7 +593,7 @@ function makeAlly(a, b) { if (!alliesOn()) return; WAR.treaty(a, b, ALLY); if (a
 const noticeLeft = (a, b) => Math.ceil(Math.max(notice.get(a + ' ' + b) ?? FK.K.t, FK.K.t) - FK.K.t);
 function relWhy(o, q, want) { const W = RW.why, rel = WAR.stance(o, q), s = SIDES[o]; // E506
   if (typeof q === 'string') { if (want === rel) return W.already; if (want === WARS) return ''; const n = want === PEACE ? RG.peaceAt : RG.allyAt; return regardOf(o, q) < n ? W.regard.replace('{n}', n) : want === PEACE ? '' : envoyWhy(o, rel); }
-  if (truceLeft() != null) return W.truce; /* E3757 */ if (q === o || fell.has(q)) return W.now; if (SIDES[q].lord === o && !SIDES[q].rebel) return W.vassal; if (s.lord === q && !s.rebel) return W.lord; if (want === rel) return W.already;
+  if (turtle) return turtle.rang ? W.teams : W.truce; /* E3757 */ if (q === o || fell.has(q)) return W.now; if (SIDES[q].lord === o && !SIDES[q].rebel) return W.vassal; if (s.lord === q && !s.rebel) return W.lord; if (want === rel) return W.already;
   return want === WARS ? (noticeLeft(o, q) ? W.notice.replace('{n}', noticeLeft(o, q)) : '') : envoyWhy(o, rel, want); }
 const envoyWhy = (o, rel, want = ALLY) => { const W = RW.why, c = D.cost[ENVOY]; return want === ALLY && !alliesOn() ? W.alliesOff : want === ALLY && rel === WARS ? W.peaceFirst : SIDES[o].envoyOut ? W.out : !FK.aged(ENVOY, o) ? W.age : !canPay(o, c) ? W.cost.replace('{cost}', Object.entries(c).map(([y, n]) => n + ' ' + y).join(fromBook('words').list.and)) : ''; }; // E2763
 function setRel(o, q, want) { if (relWhy(o, q, want)) return false; const rel = WAR.stance(o, q), g = typeof q === 'string' && gang(q);
