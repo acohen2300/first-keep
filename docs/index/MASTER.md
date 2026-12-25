@@ -1981,6 +1981,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2463** with no wave out it holds a choke on the road to the side it bears the grudge against (D390), while  · D390 (N460, N202)
 - **E2933** v175, the computers take and use vassals (N664; the numbers are the vassal book's own, D283 and D281 · N664 · D283 (N198, N199) · D281 (N198, N199)
 - **E543** the computers' economy (Mid's aiEconomy, without surplus selling, Albert 11:16 (5)): staff an idle s
+- **E3733** The computers and cattle (Albert, Dec 24, N883: "Go for cattle.", pick 5 of docs/log/Cattle-2026-12- · N883 · N796
 - **E2827** A rival's caravan with no route is given one at the head of its side's economy turn, at most once ev · D291 (N202, N370, N385, N796, N852)
 - **E2912** The computers and boats (v165; Albert, Dec 8: the computers use what there is). A computer that is n · D291 (N202, N370, N385, N796, N852)
 - **E3651** A computer's war boats sail while it saves (found Dec 24 by the whole check on v225's line, the rule

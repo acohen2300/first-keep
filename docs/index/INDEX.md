@@ -2786,6 +2786,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3732 |  | A Move takes broken men, even with the foe still on them (Albert, Dec 24 21:43, N885: \sometimes I guess the army gets scared and runs home  |  |
 | E3730 |  | Ploughing (Albert, Dec 24, N883: \Go for cattle.\, pick 2 of docs/log/Cattle-2026-12-24.md: a pair yoked to a Farm lets that Farm's farmer a |  |
 | E3731 |  | The Farm's card (N883, pick 2). Its row carries Plough, or Unyoke once a pair is yoked to it (the screen book's row, on the player's own bui |  |
+| E3733 |  | The computers and cattle (Albert, Dec 24, N883: \Go for cattle.\, pick 5 of docs/log/Cattle-2026-12-24.md: the same rules for every side, N7 |  |
 
 ## ground
 
