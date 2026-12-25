@@ -252,7 +252,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E73** a building picture's height, from its look
 - **E3569** The Well drawn (P33 item 181; D723): a stone ring, its side darker, the water in it, two posts under · P33 (N150, N176) · D723 (N802)
 - **E3578** drawings: a channel piece is a strip of water between stone lips that reaches toward the pieces it j
-- **E2660** the Bar (tavern) picture is drawn 26 wide and scaled to its 20-wide footprint (D8, 2 tiles of D.tile · D8 (N112)
+- **E2660** the Tavern's picture (the building was named the Bar till v250; N903) is drawn 26 wide and scaled to · N903 · D8 (N112)
 - **E1098** the trade booth, one frame in two states: the stop's empty booth (plain canvas, its wanted ware on t · N375
 - **E2847** The bridge as drawn (P58, C39): the sprite itself draws nothing; on the pass before each building th · P58 (N615) · C39 (N188)
 - **E3611** The chain across the water (P35 item 179; Albert, Dec 21, N797, and Dec 22, N842; the Golden Horn's  · P35 (N188) · N797 · N842 · N845
@@ -1135,6 +1135,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E706** as Base (Albert, Nov 7 20:48: all Base): a pause has no page, it drops the speeds, New game and the 
 - **E2817** A tap on the map that resumes play takes the Paused panel down with it (Dec 7 audit, v136): the tap 
 - **E341** a tap on open ground while the Build page is open marks what fits there (Base: the suggestion is sho
+- **E3752** A tap on open ground with any of his own picked is their order under the Build page as under every o · N904 · N841
 - **E429** what a tap on the map is under (a unit, else the thing on the tile if in sight), who of yours is pic · N582
 - **E3184** v198, P25, item 140 (N731: tapping one of your own soldiers while giving an order changed the pick i · P25 (N150, N176) · N731 · N582
 - **E1051** a tap on one of yours (N582: 'If you tap one and tap another one of YOUR units you grab them. Tap on · N582

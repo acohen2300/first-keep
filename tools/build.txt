@@ -1,7 +1,7 @@
-# Build (v250 (Dec 25, from v249: its record 6261226). The ambush on screen (Albert, Dec 23, N852: "the Ambush flow on screen (a unit tapped, then Ambush, the nearest place an ambush can lie shown as a green loading area like a ferry's, and how it is set once loaded)"; Dec 25 12:46: "I also want to lure and ambush flow sorted and executed"). The ambush's and the lure's rules are untouched (E3597). Every ambush of his is lit where it lies with the ferry's light, carries the ferry's pennant counting the men in, says Ambush set once, and a dashed line shows where Lure will run (E3751).)
-6261226
+# Build (v251: the Bar is the Tavern; a ground tap under the Build page orders whoever of his is picked)
+c3f9ffa
 menu.js
-books/words.js
+books/shells.js
 books/comments.js
 books/citations.js
 tools/check.py

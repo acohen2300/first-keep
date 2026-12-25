@@ -496,7 +496,7 @@ function heard(k, u, px, py) {
   if (S.ghost) { if (!line(S.ghost.code)) { const g = S.ghost, [i, j] = tileUnder(px, py), [, n] = B[g.code]; if (g.ok && i >= g.i && i < g.i + n && j >= g.j && j < g.j + n) { VERBS.build.run(); render(true); return ['place']; } ghostTo(px, py); render(true); return ['tap']; } if (k >= 0) { S.ghost.pts.push(wallSnap(S.ghost.pts.at(-1), k)); wallSet(S.ghost); render(true); return ['place']; } return ['err']; } // E1252
   const bk = BKS.find(([, x, y]) => Math.hypot(x - px, y - py) * 2 < SCR.mold.slot); if (bk) { letGo(); Object.assign(S, { subject: bk[0], cof: bk[0], ctab: MO.sides.L[0], cpage: 0, cs: null, tab: null, hide: false }); render(true); return ['book', bk[0]]; } // E1234
   if (FK.paused() && !S.tab && !S.ghost && !S.war) { FK.pause(false); render(true); return ['tap']; } // E706 E2817
-  if (S.tab === 'Build' && !u && onB(k) && !under(k)) { hintAt(k); render(true); return ['tap']; } // E341
+  if (S.tab === 'Build' && !u && onB(k) && !under(k) && !FK.picked().some(own)) { hintAt(k); render(true); return ['tap']; } // E341 E3752
   const t = u || (onB(k) && FK.inSight(under(k)) ? under(k) : null) || null, P = FK.picked().filter(own), army = P.some(isSoldier) && P.every((v) => isSoldier(v) || isBoat(v)) /* E2956 */, card = (x) => { if (S.war) VERBS.war.run(); letGo(); S.subject = x; S.tab = S.dm = null; render(true); return ['tap', x]; }; // E429
   if (S.add && FK.picked().includes(S.add) && t !== S.add && (t || onB(k))) { (S.add.plan ||= []).push([t, k]); render(true); return ['plan', t]; } // E1056
   if (u && own(u) && (FK.tix(u).Ferry || FK.tix(u).Carry) && P.length && !P.includes(u) && P.some((v) => !FK.tix(v).Float)) { /* E3560 */ tapDo(P, u, k); render(true); return ['order', u]; } // E2917

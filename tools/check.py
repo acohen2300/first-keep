@@ -424,6 +424,8 @@ def check_books():
     tally = Counter(how(e) for b in B.values() for e in b.values() if 'value' in e)
     why = [c for b in B.values() for c, e in b.items() if 'value' in e and how(e) == 'Chosen' and not any(KINDS.get(N.get(n, {}).get('kind')) == 'Chosen' for n in e.get('cite', [])) and 'tuning' not in e.get('name', '').lower()]
     rule('every entry is Sourced, Derived or Chosen, and a Chosen one says why (his call, a design, another game, or tuning)', not why, f'{len(why)} without, e.g. ' + ', '.join(why[:8]) if why else ', '.join(f'{k} {tally[k]}' for k in ('Sourced', 'Derived', 'Chosen')))
+    tav = [c for c, e in B['shells'].items() if e.get('look') == 'tavern']; bars = [c for c, e in B['shells'].items() if e.get('name') == 'Bar']
+    rule('the outlaws\' house is the Tavern (Albert, Dec 25, N903: "Yes, rename it to the tavern."): the one building drawn as the tavern is named Tavern, and no shell is named Bar', len(tav) == 1 and B['shells'][tav[0]].get('name') == 'Tavern' and not bars, f'{tav} {bars}')
     # units
     unset = sum(1 for e in B['measure'].values() for u in (e['unit'].values() if isinstance(e.get('unit'), dict) else [e.get('unit')]) if u == 'unset')
     rule('units: none unset', unset == 0, f'{unset} unset')
@@ -2973,6 +2975,22 @@ async def dec25_ambushflow():
         o['lure'] = await J(r"""(() => { const L = AF.mk('UM2', AF.far, 6); AF.AR = L; FK.select(L); const a = MENU.lureLine(), c = WAR.centreOf(L); FK.select(AF.SP); const b = MENU.lureLine(); FK.select(null); const n = MENU.lureLine(); return [L.filter(Boolean).length, !!a && a[1] === AF.q, !!a && Math.hypot(a[0].bx - c.bx, a[0].by - c.by) < 1, b, n]; })()""")
         o['risen'] = await J("(() => { WAR.rise(AF.SP); FK.select(AF.AR); return [MENU.ambushMarks().length, MENU.lureLine()]; })()")
         pg.meant = True
+        return o, pg.errors[:2]
+
+
+async def dec25_buildtap():
+    """Dec 25 (Albert, Dec 24 22:28, N904: "I can't control villagers more."; E3752). In the test world the Build page is opened with nothing picked and open ground near his Town Center is tapped until a tap marks what fits there (E341); then a villager of his is picked, the page opened again and the same ground tapped; then a Spearman is put by him, picked, and the same ground tapped. Returned: whether a tap with nothing picked was marked; for the villager, the tile tapped, where he is sent, whether he walks, whether anything was marked and the page; for the soldier, whether he has an order and whether anything was marked."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2); J = pg.evaluate; o = {}
+        o['none'] = await J(r"""(() => { const N = fk.N, h = fk.seatOf(0), V = ECON.villagersOf(0)[0], T = FK.D.tile; fk.pause(false); window.BT = { V };
+          const far = (k) => { const [x, y] = FK.tileMid(k); return fk.units().every((u) => Math.hypot(u.bx - x, u.by - y) > 3 * T); };
+          BT.tapK = (k) => { const [bx, by] = FK.tileMid(k), [vx, vy] = FK.toView(bx, by, FK.H[k] || 0); fk.cam.x = vx; fk.cam.y = vy; MENU.render(true); fk.tap(...fk.toScreen(vx, vy)); MENU.render(true); };
+          BT.page = () => { MENU.S.war = false; MENU.S.subject = null; MENU.S.tab = 'Build'; MENU.S.hint = null; MENU.render(true); };
+          fk.select([]); BT.page(); let k1 = null; for (let r = 5; r <= 14 && k1 == null; r++) for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const k = (h.j + dy * r) * N + h.i + dx * r; if (k1 != null || !fk.walkable(k) || !far(k)) continue; MENU.S.hint = null; BT.tapK(k); if (MENU.S.hint) k1 = k; }
+          BT.k1 = k1; return { found: k1 != null, hint: !!MENU.S.hint, picked: fk.picked().length, tab: MENU.S.tab }; })()""")
+        if o['none']['found']:
+            o['vil'] = await J(r"""(() => { const V = BT.V, k = BT.k1; fk.select([V]); BT.page(); BT.tapK(k); return { k, park: V.park ?? null, walks: !!V.path, hint: !!MENU.S.hint, tab: MENU.S.tab }; })()""")
+            o['sol'] = await J(r"""(() => { const M = FK.spawn('UM1', 0, BT.V.k, FK.rng); fk.select([M]); BT.page(); BT.tapK(BT.k1); return { ord: !!M.ord, hint: !!MENU.S.hint }; })()""")
         return o, pg.errors[:2]
 
 
@@ -6826,6 +6844,12 @@ async def check_game():
     rule('an ambush of his is marked where it lies as soon as it is ordered (E3751; Albert, Dec 23: "the nearest place an ambush can lie shown as a green loading area like a ferry\'s"): eight Spearmen told to lie in ambush by cover give one mark at the ambush\'s own place, counting eight men, not yet set, with at least one lit tile; no lure line while nobody is picked', af.get('found') is True and len(af1) == 1 and af1[0][0] is True and af1[0][1] == 8 and af1[0][3] is False and af1[0][4] >= 1 and af.get('line0') is None and not afe, f"{af}; errors {afe}")
     rule('the mark says when the ambush is set (E3751; "how it is set once loaded"): when all eight lie hidden the one mark counts eight lying and is set, and the words Ambush set have floated once', (af.get('set') or [0])[:4] == [1, 8, 8, True] and (af.get('set') or [0, 0, 0, 0, 0])[4] == 1 and not afe, f"{af}; errors {afe}")
     rule('the lure is shown before it is ordered, and the marks go with the ambush (E3751): with six Archers of his picked a dozen tiles from the set ambush, the line runs from their middle to the ambush\'s place; with the hidden men picked, or nobody, there is no line; called up, the ambush leaves no mark and no line', (af.get('lure') or [0])[:3] == [6, True, True] and (af.get('lure') or [0, 0, 0, 1, 1])[3:] == [None, None] and af.get('risen') == [0, None] and not afe, f"{af}; errors {afe}")
+    bt, bte = await dec25_buildtap()
+    btn, btv, bts = bt.get('none') or {}, bt.get('vil') or {}, bt.get('sol') or {}
+    rule('with nothing of his picked, a tap on open ground under the Build page still marks what fits there (E341): such ground is found near his Town Center, the tap marks it, and nothing is picked', btn.get('found') is True and btn.get('hint') is True and btn.get('picked') == 0, f'{btn}')
+    rule('with a villager of his picked, the same tap under the Build page is his order (E3752; Albert, Dec 24 22:28, N904: "I can\'t control villagers more."; Dec 22, N841: "I never tap move. I tap the map."): he walks, he is sent to the tile tapped, nothing is marked and the page stays open', btv.get('walks') is True and btv.get('k') is not None and btv.get('k') == btv.get('park') and btv.get('hint') is False and btv.get('tab') == 'Build', f'{btv}')
+    rule('and so with a soldier picked (E3752; whatever one can do all can do, N796): the tap gives him an order and nothing is marked', bts.get('ord') is True and bts.get('hint') is False, f'{bts}')
+    rule('the Dec 25 Build-page tap test met no error', not bte, f'{bte}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

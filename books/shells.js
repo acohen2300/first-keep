@@ -20,7 +20,7 @@ BOOK("shells", {
  "BTC8": {"name": "Camp tower", "layer": 110, "size": "D8", "style": "Closed", "look": "camptower", "shot": "arrow", "material": "timber", "ticks": ["Shoot", "Health", "Burn", "Hold"], "cite": ["N144", "N198", "N206"]},
  "BR1": {"name": "House", "layer": 110, "size": "D8", "style": "Closed", "look": "house", "material": "timber", "ticks": ["House", "Health", "Burn", "Research", "Repeat"], "cite": ["N144", "N206"]},
  "BCR1": {"name": "Market", "layer": 110, "size": "D9", "style": "Open", "look": "market", "material": "timber", "ticks": ["Trade", "Spawn", "Burn", "Health", "Research"], "cite": ["N144", "N195", "N206"]},
- "BCR2": {"name": "Bar", "layer": 110, "size": "D8", "style": "Closed", "look": "tavern", "material": "timber", "ticks": ["Burn", "Care", "Health"], "cite": ["N144", "N206"]},
+ "BCR2": {"name": "Tavern", "layer": 110, "size": "D8", "style": "Closed", "look": "tavern", "material": "timber", "ticks": ["Burn", "Care", "Health"], "cite": ["N144", "N206", "N903"]},
  "BCL1": {"name": "Farm", "layer": 110, "size": "D9", "style": "Open", "look": "farm", "material": "timber", "ticks": ["Field", "Health", "Soil", "Repeat", "Yoke"], "yield": "food", "rate": "D136", "cite": ["N144", "N170"]},
  "BCL2": {"name": "Tree farm", "layer": 110, "size": "D9", "style": "Open", "look": "treefarm", "material": "timber", "ticks": ["Field", "Health", "Repeat"], "yield": "wood", "rate": "D222.rate", "cite": ["N144", "N170"]},
  "BCL3": {"name": "Pasture", "layer": 110, "size": "D9", "style": "Open", "look": "pasture", "material": "timber", "ticks": ["Field", "Health", "Flock", "Repeat"], "yield": "food", "rate": "D219.milk", "cite": ["N144", "N170"]},

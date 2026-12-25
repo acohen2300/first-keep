@@ -829,6 +829,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N895 |  | Hunter, J. E., Schmidt, F. L. and Judiesch, M. K., Individual differences in output variability as a function of job complexity, Journal of  | opened |
 | N897 |  | Diocletian's Edict on Maximum Prices, AD 301, the chapter on wages: a farm labourer 25 denarii a day with food, a carpenter 50 with food, a  | opened |
 | N902 |  | Albert, Dec 25 2026, by voice from the car and typed after it, his build words of that day. 10:40: \So here's the word for tomorrow. Quote,  | opened |
+| N903 |  | Albert, Dec 25 2026, by voice from the car, 10:40 to 10:58, and typed at 12:39: his design rulings of the drive, in his words as the call's  | opened |
+| N904 |  | Albert, Dec 24 2026, 22:28, with the log of a four-minute match on v238: \I can't control villagers more.\ Read by script that night: from 2 | opened |
 
 ## colours
 
@@ -931,7 +933,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E774 |  | which kind a tree is: weighed by where it stands (wet low ground, the plain, the hills), one roll picks the kind and its variant |  |
 | E776 |  | water cells traced like the land: each depth band of the water drawn along its contour, so the shallows and the deep meet in curves, not til |  |
 | E777 |  | a tree's leaf stage: the year's place in seasons, each tree a little later or earlier by its own seed (lag), kept once per tree; the lag use |  |
-| E2660 |  | the Bar (tavern) picture is drawn 26 wide and scaled to its 20-wide footprint (D8, 2 tiles of D.tile), so it no longer spills onto the next  |  |
+| E2660 |  | the Tavern's picture (the building was named the Bar till v250; N903) is drawn 26 wide and scaled to its 20-wide footprint (D8, 2 tiles of D |  |
 | E2661 |  | the drawn corners (E21): each corner's up to 4 tile heights are sorted by a small insertion sort into two reused arrays (equal heights keep  |  |
 | E778 |  | every leaf a tree could hold is placed first, each with its own draw; the ones under the share kept are drawn, so a crown fills in spring an |  |
 | E779 |  | the contours painted band by band over the whole piece of land, lowest first, so a band laid in one cell is never painted over by the lower  |  |
@@ -2812,6 +2814,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3749 |  | The grids that file units, buildings and claimed spots by place are plain tables indexed by cell, not Maps (Albert, Dec 25: \build\ for unit |  |
 | E3750 |  | A kept list of the buildings that share a fact of their shell (Albert, Dec 25: \build\ for unit storage; the paper's member lists). bldsWher |  |
 | E3751 |  | The ambush on screen (Albert, Dec 23, N852, for the talk: \the Ambush flow on screen (a unit tapped, then Ambush, the nearest place an ambus |  |
+| E3752 |  | A tap on open ground with any of his own picked is their order under the Build page as under every other (Albert, Dec 24 22:28, N904: \I can |  |
 
 ## ground
 
@@ -3457,7 +3460,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | BTC8 | Camp tower | [Shoot, Health, Burn, Hold] | N144; N198; N206 |
 | BR1 | House | [House, Health, Burn, Research, Repeat] | N144; N206 |
 | BCR1 | Market | [Trade, Spawn, Burn, Health, Research] | N144; N195; N206 |
-| BCR2 | Bar | [Burn, Care, Health] | N144; N206 |
+| BCR2 | Tavern | [Burn, Care, Health] | N144; N206; N903 |
 | BCL1 | Farm | [Field, Health, Soil, Repeat, Yoke] | N144; N170 |
 | BCL2 | Tree farm | [Field, Health, Repeat] | N144; N170 |
 | BCL3 | Pasture | [Field, Health, Flock, Repeat] | N144; N170 |
