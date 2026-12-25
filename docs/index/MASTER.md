@@ -1637,6 +1637,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3033** the Throne changes hands (v195, P06; N695): broken down by a side it does not fall; it is that side' · N695 · D496 (N677, N684, N695)
 - **E2694** Who felled a building is kept as killer, as for a unit (Albert, Nov 22: the fallen alert named the w · I1 (N158, N159, N198)
 - **E3401** P25: a man of his drowned is told the moment he dies (MENU.drowned): his cause and the spot, before  · P25 (N150, N176)
+- **E3746** A site that is felled pays its destroyer by how far it was built (the war review of Dec 24, finding  · W17 (N170) · N890 · D233 (N188) · D204 (N168)
 - **E356** a building that falls pays its destroyer D233 of its price (Mid's plunderBld); game falls as a carca · D233 (N188) · N440
 - **E388** QAI a loss drains each armed soldier of its side within D231's crowd by 1 ÷ (D142 × n), n those near · QAI (N76, N188) · D231 (N188, N76, N16) · D142 (N76)
 - **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)

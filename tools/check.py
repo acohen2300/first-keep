@@ -2890,6 +2890,17 @@ async def dec25_woodsplace():
         return o, pg.errors[:2]
 
 
+async def dec25_siteloot():
+    """Dec 25 (the war review of Dec 24, finding W17, N890; E3746; D233: a building that falls pays its destroyer a share of its price). In the test world. A House of his laid as a site and not begun, one built to a half, and one finished are each felled by a foe's Spearman: what the foe's side is paid in wood for each, the House's price in wood, the share, and how far each was built."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2); J = pg.evaluate
+        o = await J(r"""(() => { const N = fk.N, h = fk.seatOf(0), q = D.players.find((p) => p !== 0 && fk.seatOf(p)), code = Object.keys(D.cost).find((c) => fk.SH[c] && fk.SH[c].name === 'House'), foe = fk.spawn('UM1', q, h.k ?? fk.tileAt(h.bx, h.by + (h.n + 3) * D.tile), fk.rng), out = [];
+          const lay = () => { for (let d = h.n + 3; d < 40; d++) for (const [x, y] of [[d, 0], [-d, 0], [0, d], [0, -d], [d, d], [-d, -d], [d, -d], [-d, d]]) { const t = ECON.site(0, code, h.i + x, h.j + y); if (t) return t; } return null; };
+          for (const part of [null, 0.5, 1]) { const t = lay(); if (!t) return { found: false }; if (part != null) { t.done = part; t.hp = t.hpMax * part; } const was = t.done, wood = SIDES[q].store.wood; WAR.die(t, foe); out.push([+(+was).toFixed(2), Math.round(SIDES[q].store.wood - wood)]); }
+          return { found: true, price: D.cost[code].wood, share: D.plunder, out }; })()""")
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -6721,6 +6732,9 @@ async def check_game():
     wp, wpe = await dec25_woodsplace()
     we = wp.get('end') or {}
     rule('men sent into standing woods take their places in them (the war review of Dec 24, finding W15, N890; E3745; D360: a person may walk in woods; on v245 the eight stopped four and five tiles short at the trees\' edge, two places in the woods, two men given one place): eight Spearmen and a Catapult on open ground nine tiles off are sent by one Move to a spot deep in standing woods, where a Spearman may stand and an engine may not: ninety seconds on the eight are on hold, each on a place of his own in the woods and within a tile of it, the nearest within two tiles of the spot and the farthest within four; the Catapult\'s place is outside the woods and it stands outside them', wp.get('found') is True and wp.get('man') is True and wp.get('engine') is False and (we.get('jobs'), we.get('inWoods'), we.get('places'), we.get('atPlace')) == ('hold', 8, 8, 8) and (we.get('nearest') or 9) <= 2 and (we.get('farthest') or 9) <= 4 and (we.get('engine') or [0, True, True])[1:3] == [False, False] and not wpe, f"{wp}; errors {wpe}")
+    sl, sle = await dec25_siteloot()
+    slo = sl.get('out') or []
+    rule('a site that is felled pays its destroyer by how far it was built (the war review of Dec 24, finding W17, N890; E3746; D233; on v246 a House not begun, one half built and one finished each paid the foe 7 wood of its 30): a House of his laid and not begun, felled by a foe\'s Spearman, pays the foe\'s side nothing; one built to a half pays half the share of its price in wood, rounded down; a finished one pays the share', sl.get('found') is True and len(slo) == 3 and [x[0] for x in slo] == [0, 0.5, 1] and slo[0][1] == 0 and slo[1][1] == int(sl['price'] * sl['share'] * 0.5) and slo[2][1] == int(sl['price'] * sl['share']) and slo[2][1] > slo[1][1] > 0 and not sle, f"{sl}; errors {sle}")
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

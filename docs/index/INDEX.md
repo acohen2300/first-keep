@@ -2805,6 +2805,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3743 |  | Hold on a man told to move, before he has his route (the war review of Dec 24, finding W5; N890; E3641). A Move hands a route at once only t |  |
 | E3744 |  | The hold mark is honoured wherever a marked man comes to rest, and breaking takes it off (the war review of Dec 24, finding W6; N890; E3641: |  |
 | E3745 |  | Ground is asked for the man who is to stand on it (the war review of Dec 24, finding W15; N890). A place asked with nobody named reads stand |  |
+| E3746 |  | A site that is felled pays its destroyer by how far it was built (the war review of Dec 24, finding W17; N890; D233). The share of a fallen  |  |
 
 ## ground
 
