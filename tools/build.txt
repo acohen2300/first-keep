@@ -1,16 +1,10 @@
-# Build (v243 (Dec 25, from v242: its record 5abe500). The villagers' six characters, the numbers (Albert, Dec 24, N882; the paper of Dec 24, N879): Sturdy and Quick's load and pace, Bold and Wary's distances and Bold's blow, Deft's hands and appetite, each measured in the running game.)
-5abe500
+# Build (v244 (Dec 25, from v243: its record 3d74d66). Boats as units, stage 0 (Albert, Dec 24, N882's hour: "Yes - why not."; the paper "Boats as units", stage 0), the part that changes no play: one door to the search remembers a way not found for a man under a budget too, and the waters are labelled by the land's own labelling.)
+3d74d66
 index.html
-menu.js
-books/measure.js
-books/words.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/build.txt
 tools/kept.json
 RULINGS.md
 docs/index/INDEX.md
 docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md

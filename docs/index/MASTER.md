@@ -338,6 +338,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E721** the path search keeps its working memory between searches (typed arrays stamped by a search number, 
 - **E2506** the no-way memory (E1309) also keeps apart where the walker stands: on land, on ice that bears him, 
 - **E3661** The chase asks the land first (review W1, N880; N874). A soldier's chase names a budget (D147), and  · W1 (N84, N108, N109, N110, N181, N524) · N880 · N874 · D147 (N114) · N470
+- **E3741** The door remembers under a budget too (the paper "Boats as units", stage 0; Albert, Dec 24: boats ar
 - **E2686** A remembered no-way is forgotten as soon as the land changes (a wall or building taken down or raise
 - **E1309** findPath, the way for everyone (Albert, Nov 21, N447): a caller that names a budget gets exactly tha · N447
 - **E90** most: the tiles it may open before giving up The search is weighted (f = g + D.tries.weight × h, N44 · N446
@@ -356,6 +357,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2581** regions() labels them for the most able walker, so a goal it calls out of reach is out of reach for  · D350 (N17, N173, N262, N263, N633, N634)
 - **E3666** Kept while what they are made of stands (review P3 and P15, N881). The ground's labels (E3661), made · P3 (N150, N176) · P15 (N150) · N881
 - **E2913** Waters (v165): the map's water a boat can use, labelled by which tiles join which, as the land is fo
+- **E3742** The waters are labelled by the land's own labelling (the paper "Boats as units", stage 0: one labell
 - **E2583** what keeps the labels true between makings: a building raised only shuts tiles (its ground could alr
 - **E2582** apart(): true only when no tile that meets the goal shares a region with the start or a tile next to · D238 (N188, N36, N37)
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)

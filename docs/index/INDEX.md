@@ -2800,6 +2800,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3738 |  | A save made before the characters (D742): its villagers hold no row, so each is given the first, the measure, whose numbers are all one: he  |  |
 | E3739 |  | The character on the card (D742, J163; the paper's section 4): with one villager picked his label stands beside his name, before the state w |  |
 | E3740 |  | How a row changes a number (D742): a row's number multiplies the shell's, except for the keys the book lists under add, the two distances of |  |
+| E3741 |  | The door remembers under a budget too (the paper \Boats as units\, stage 0; Albert, Dec 24: boats are units, \the same path finding\). Until |  |
+| E3742 |  | The waters are labelled by the land's own labelling (the paper \Boats as units\, stage 0: one labelling). The hand-written flood joined two  |  |
 
 ## ground
 
