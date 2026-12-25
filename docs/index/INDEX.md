@@ -2804,6 +2804,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3742 |  | The waters are labelled by the land's own labelling (the paper \Boats as units\, stage 0: one labelling). The hand-written flood joined two  |  |
 | E3743 |  | Hold on a man told to move, before he has his route (the war review of Dec 24, finding W5; N890; E3641). A Move hands a route at once only t |  |
 | E3744 |  | The hold mark is honoured wherever a marked man comes to rest, and breaking takes it off (the war review of Dec 24, finding W6; N890; E3641: |  |
+| E3745 |  | Ground is asked for the man who is to stand on it (the war review of Dec 24, finding W15; N890). A place asked with nobody named reads stand |  |
 
 ## ground
 

@@ -1662,6 +1662,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3641** Hold on men who are moving means hold when you get there (Albert, Dec 23 21:29, N864: "The weird thi · N864 · N672
 - **E3671** The clear-all he asked for (Albert, Dec 24 14:30, N876: "The game should have a clear all button som · N876 · D335 (N230, N431, N440, N584, N587, N592, N864, N876) · N796
 - **E2795** Hold when the order ends (Albert, Dec 2, N600): Hold with nobody picked acts on the soldiers last or · N600
+- **E3745** Ground is asked for the man who is to stand on it (the war review of Dec 24, finding W15; N890). A p · W15 (N87) · N890 · D360 (N367, N292, N294, N287)
 - **E237** to a tile, or near one that cannot be stood on (a building's); no way there, it strikes a foe buildi
 - **E999** one route for a whole order (Albert Nov 11, N325: 'clean up how army is controlled wholly'): a soldi · N325 · D372 (N325) · N25
 - **E3663** A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for ord · N874 · D372 (N325)
