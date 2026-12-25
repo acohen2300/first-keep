@@ -775,6 +775,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E175** a page that keeps its own height (SC20)
 - **E176** the new game's choices: the first is the label's row in Albert's template; built ones set the game, 
 - **E177** which choices are floors yet
+- **E3757** Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: "the concept i · N907 · D744 (N907) · SN51 (N395)
 - **E178** the base's columns, Albert's template: the five stores in the top bar's order, read from SN5's top ( · SN5 (N137, N241, N426, N427) · N560
 - **E179** the base's icons: one 24-unit box each, line icons in the cell's colour, finds in their own
 - **E2062** the icons, each made once at load from the Screen book's icons (SN19) · SN19 (N133, N386, N465)
@@ -1415,6 +1416,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3634** Every unit is drawn from eight sides, and turns to its work (Albert, Dec 23, N852, answer 11: "Bring · N852 · N856
 - **E224** a stroke of work (gathering or raising) faces its work and sounds on every other beat; the tick: tra
 - **E1008** who works what, counted without walking the whole map: only the things worked last step are cleared,
+- **E3757** Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: "the concept i · N907 · D744 (N907) · SN51 (N395)
 - **E2837** Rally points (Albert, Dec 7: 'We def need rally points'; as in Age of Empires II, StarCraft, Warcraf
 - **E2757** the safety net (Albert, Nov 28, N587): a part that fails is told to fault() (E656) and skipped, and  · N587
 - **E2936** v177 (N670, the outside audit's finding 5): Midwives asked for room for one more beside the two vill · N670
@@ -1958,6 +1960,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E682** a computer's estimate of what one more worker earns on a yield is kept for the slow beat (D182: the  · D182 (N122)
 - **E527** the army a side keeps: its personality's ceiling plus D291's armyAge an age, at most D226; at peace  · D291 (N202, N370, N385, N796, N852) · D226 (N176) · D285 (N198, N199, N202)
 - **E3633** The computers spend to win (Albert, Dec 23, N852, answer 10: "They should spend to win."; D291 chest · N852 · D291 (N202, N370, N385, N796, N852)
+- **E3757** Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: "the concept i · N907 · D744 (N907) · SN51 (N395)
 - **E2775** Every character fills its army by the middle of a match (rule 3): from fill s of match time the army
 - **E2788** The computers' ramp (Albert, Dec 1 2026, N598; D468): while a computer has fewer than the ramp's vil · N598 · D468 (N598)
 - **E1402** an aim put aside (D391) is passed over for its time: the age, the army, the place that trains the ar · D391 (N460, N202)

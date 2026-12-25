@@ -833,6 +833,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N904 |  | Albert, Dec 24 2026, 22:28, with the log of a four-minute match on v238: \I can't control villagers more.\ Read by script that night: from 2 | opened |
 | N905 |  | Albert, Dec 25 2026, by voice from the car, 10:41 to 10:46, on replays (his words as the call's record gives them). \I don't even know what  | opened |
 | N906 |  | Albert, Dec 25 2026, 17:58, on reading that v253's Hard computers weigh his six nearest buildings: \I thought we were using a heat map for t | opened |
+| N907 |  | Albert, Dec 25 2026, by voice from the car (09:45 to 10:03, his words as the call's record gives them) and typed at 12:39, on Turtle mode. T | opened |
 
 ## colours
 
@@ -2820,6 +2821,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3753 |  | Replays, the review side (Albert, Dec 25 by voice, N905: \Okay, so you build that.\; N902). The match is played again from its inputs, on th |  |
 | E3754 |  | An order's place along its drawn route is the picture's, not the rules': the draw keeps it beside itself (ORDAT, by the order) and it is no  |  |
 | E3755 |  | The strength map, read on Hard alone (Albert, Dec 25, N902: \a hard only\; \Yes build.\; his Dec 24 words on his v224 match, N867: \Had it f |  |
+| E3757 |  | Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: \the concept is there's a countdown and then a war\; a |  |
 
 ## ground
 
@@ -3391,6 +3393,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough} | N797; N808; N883; N884 |
 | D742 | the villagers' six characters (Albert, Dec 24 2026, N882: "Villagers - that's fine for now. Per the Ecs system it wouldn't be a word, it would be adjusting the  | {rows: [{load: 1, pace: 1, flee: 0, clear: 0, blow: 1, work: 1, eats: 1}, {load: 1.125, pace: 0.92, flee: 0, clear: 0, blow: 1, work: 1, eat | N879; N882; N887; N893; N894; N895; N897; N400 |
 | D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only";  | {cell: 6, reach: 12, road: 30} | N902; N906 |
+| D744 | Turtle mode (E3757; Albert, Dec 25, N907): hold, seconds after the bell that a defending computer sends no wave, so the battle is the attackers' to bring (tunin | {hold: 600} | N907 |
 
 ## screen
 
@@ -3424,12 +3427,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN47 | the building card (Design 13; Albert, Nov 17, N390): a bar over a box in the Jobs dock's two rectangles. (v164: a unit's picture is no longer drawn in a cell, A | {small: 3, disarm: 3000, top: [Train, Plant, Make], low: Learn, label: {Sell: Trade}, hide: [raise, scrap, helpers], direct: [plan, more, wh | N390 |
 | SN49 | (N70, his Nov 18 14:14 to 14:15: lift .12, left .10 of the width, the building drawn at an angle) a picked building's halo (N68, Design 15 F; his 18:39 "1." on  | {glow: 0.3, hold: 0.5, rx: 1.2, ry: 0.9, lift: 0.12, dx: 0.1} | N392 |
 | SN48 | the mold (Design 14; N68, Design 15: every tapped button drawn big, small 26 → 40, his 18:02 "Some of the buttons are too small" with Claude's 40, Apple 44 pt,  | {gap: 2, line: 44, ctl: 44, tile: 44, big: 44, small: 44, jobs: [people, food, wood, stone, gold, iron], settle: 1.2, pm: 22, pct: 100, flas | N391; N392; N410; N415; N433; N465; N532; N560; N683 |
-| SN51 | the new game's options, what each choice sets (its word is the Words book's say.opts, by place): a game's length in seconds, the scenario, daily or not, the haz | {len: [0, 900, 1800], scen: [open, siege, road, last], map: [null, coast, rivers, plains, islands, desert], daily: [false, true], hazard: [h | N395 |
+| SN51 | (v254, E3757: the mode, Turtle's truce in seconds, the player's side at the bell and the teams) the new game's options, what each choice sets (its word is the W | {len: [0, 900, 1800], scen: [open, siege, road, last], map: [null, coast, rivers, plains, islands, desert], daily: [false, true], hazard: [h | N395 |
 | SN52 | (P14, N725: on a Town Center, Shelter, which reads All clear and is lit gold while the alarm or Prep is on, and Prep beside it, lit gold while a building is boa | {build: [{verb: build, word: mold.build, cls: grn, when: [ghost]}], site: [{verb: scrap, arg: key, word: mold.demolish, wordIf: [scrapArmed, | N425; N430; N725 |
 | SN53 | (P19, item 86: a Priest, Medic or Spy picked, a tile for each of his skills, SN110, green while he is at it) the tile row, a list for each state of the mold, in | {jobs: [{each: jobs, verb: jsel, cls: ic, clsIf: [[rally, sel]]}], build: [{each: groupBuildings, verb: pick, cls: two, clsIf: [[picked, sel | N425; N876 |
 | SN54 | (Dec 23, Albert 21:07, N863: the channel's Build belongs on the left, "like where the people / learning things would be in other buildings": the Channel is the  | {Steward: [{verb: stew}, {each: yields, verb: stewMix, on: stewShort}], Train: [{verb: exchange, when: [trader]}, {verb: routes, when: [trad | N425; N863 |
 | SN55 | (follow, Albert, Dec 7: 'Add follow': a third round control, there only while there is someone to follow, his picked people or else the soldiers he last ordered | [follow, pause, mail] | N427 |
-| SN56 | the sheets, a list of parts for each, top to bottom. A part is one of: welcome (two words), toggle (a word list, the option it picks, its verb), pair (two pads  | {Start: [{pair: [{rows: [{welcome: [mold.setup.welcome, mold.setup.title]}, {toggle: mold.setup.modes, pick: daily, verb: mdaily}]}, {label: | N428 |
+| SN56 | the sheets, a list of parts for each, top to bottom. A part is one of: welcome (two words), toggle (a word list, the option it picks, its verb), pair (two pads  | {Start: [{pair: [{rows: [{welcome: [mold.setup.welcome, mold.setup.title]}, {toggle: mold.setup.modes, pick: daily, verb: mdaily}, {cells: s | N428 |
 | SN57 | the dark patch behind a word or clear icon that floats over the map (Albert, Nov 21, N443): the red ring's box, filled with the dark of the cards (b1), always o | {most: 0.4} | N443 |
 | SN58 | a tapped button's press (Albert, Nov 21, N445), like an iPhone's: the moment the finger lands it grows to grow times its size and lifts its light to lift times, | {grow: 1.06, lift: 1.25, down: 0.08, up: 0.35, hold: 0.12, spring: [0.34, 1.56, 0.64, 1]} | N445 |
 | SN61 | how near the room (people or the army's ceiling) a count turns gold on the bar and the War card, so the cap is seen coming (Albert, Nov 24: 'we need to get caps | 5 |  |
@@ -4182,7 +4185,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J14 | what Teach, prisoners, priests, Zeal and spies say (Mid's teachWhy, graduate, takePrisoner, payRansom, prisonersTick, priestTick, zealWhy, zeal, sabotage, intel | {teach: {label: Teach, none: Nothing newer to learn., busy: Already learning., vets: Research Veterans at the Barracks., age: Needs the {age | N194 |
 | J15 | what trade says: the goods' names, a caravan's sale, its spice, an ally's pay, a venture sent, home or lost, the coin debased, a caravan robbed, and why a trade | {goods: {wool: Wool, cloth: Cloth, beer: Beer, spice: Spice}, sold: A caravan sold {what} for {n} gold., reached: A caravan reached the stop | N195 |
 | J16 | what the war camp and the traps say (Mid's 38-camps and 38-natives words) | {why: {edge: Too near the edge of the map., water: A camp cannot stand in water., bld: A building stands there., find: A resource lies there | N198 |
-| J17 | what relations, envoys, regard, vassals and the league say (Mid's 11-orders, 36-economy, 38-natives and 17-ai words) | {why: {now: Not now., already: Already., vassal: Your vassal: see their card., lord: Your overlord., notice: Notice given: {n} s., regard: N | N198; N202 |
+| J17 | what relations, envoys, regard, vassals and the league say (Mid's 11-orders, 36-economy, 38-natives and 17-ai words) | {why: {now: Not now., truce: The truce holds until the bell., already: Already., vassal: Your vassal: see their card., lord: Your overlord., | N198; N202 |
 | J18 | the sky's news (Mid's WEATHER texts, wxWhy and skyTurn's signs, in v100's hourly chain; what v100's weather does not do is left out of the line) and the flood's | {turn: {rain: Rain: the ground softens., snow: Snow: the ground deepens and sight shortens., blizzard: Blizzard: a whiteout. Marches crawl a | N202; N203 |
 | J19 | what the wild says (Mid's news for finds, wayfarers, hiring, raids and the horde; EV_TEXT, each event's warning and start; EV_WHY, its why, kept for the chronic | {took: {name}: {got}{extra}., scroll:  and a scroll: {name}, wayfarer: {come: A wayfarer: reach him first to gain him., one: A wayfarer join | N205 |
 | J20 | what fire and sickness say (Mid's news for ignite, fireTick, repairTick's smoke, outbreak and the plague year) | {fire: {at: Fire at the {b} ({why}). {who}, who: [Nobody is near it., A neighbor runs with a bucket., Two neighbors run with buckets.], out: | N206 |
@@ -4246,4 +4249,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J162 | cattle (v237, P32; Albert, N883: "Go for cattle."): the Pasture's tile (toOxen with its price, toSheep), why it is greyed (site, yoked; the price by the cost li | {toOxen: Oxen, toSheep: Sheep, site: Not built yet., yoked: Its pair is yoked: unyoke them first., ask: Oxen: the flock is sold off and it c | N883 |
 | J163 | the villagers' six characters (Albert, Dec 24 2026, N879 and N882; D742, in the same order): labels, the word that stands beside Villager on the card when one v | {labels: [Steady, Sturdy, Quick, Bold, Wary, Deft], lines: [Steady: the measure. Every number as given: no gift, no cost., Sturdy: carries { | N879; N882 |
 | J164 | the words on an ambush's pennant on the map (E3751; Albert, Dec 23, N852: "the Ambush flow on screen"): while its men are still going to ground, how many lie hi | {going: {n} of {m} in, set: {n} hidden} | N852; N902 |
+| J165 | Turtle mode's words (E3757): the news at its start and at its bell, the chronicle's line, and the word before the truce's clock in the top bar | {begins: Turtle: peace until the bell. Build up., bell: The bell: the truce is over. War., chron: The truce ended at the bell, short: Truce  | N907 |
 
