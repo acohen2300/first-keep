@@ -2735,6 +2735,16 @@ async def dec25_aioxen():
         o['wave'] = await J("(() => { const side = __side; ECON.unyoke(__e); WAR.waves[side] = { S: [__e], to: 0, d: Infinity }; const a = ECON.yoked(__e); AI.think(side); const b = ECON.yoked(__e); WAR.waves[side] = null; AI.think(side); return [a, b, ECON.yoked(__e), ECON.pairs(side).length]; })()")
         return o, pg.errors[:2]
 
+async def dec25_pictap():
+    """Dec 25 (found in Albert's 77-minute log of v238, N886: in seven minutes of sending his Carracks about, 25 taps with nothing picked did nothing against 28 that picked a boat; E3734). A unit was picked only within a finger's circle at its feet (D246), so a boat's sail, which is most of what is seen of it, could not be tapped. In the test world a war boat of his floats at his zoom of that match and the screen round it is tapped on a grid ten points apart with nothing picked. Returned: how many grid points pick it, how far above its feet the highest of them is, the same with a villager picked, and the finger's circle."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2)
+        out = await pg.evaluate(r"""(() => { const N = fk.N, D = FK.D, o = {}; fk.pause(false); fk.fog(false); let k = null; for (let q = 0; q < N * N && k == null; q += 7) if (FK.afloat(q, { code: 'UB2', side: 0 })) k = q; if (k == null) return { found: false };
+  const u = FK.spawn('UB2', 0, k, FK.rng); cam.follow = false; cam.z = 1.3888; cam.x = u.vx; cam.y = u.vy; draw(); draw(); const [x, y] = fk.toScreen(...fk.vAt(u));
+  const scan = () => { let n = 0, top = 0; for (let dy = -140; dy <= 40; dy += 10) for (let dx = -110; dx <= 110; dx += 10) { const h = fk.hitAt(x + dx, y + dy); if (h && h[1] === u) { n++; top = Math.min(top, dy); } } return [n, -top]; };
+  fk.select([]); o.bare = scan(); fk.select([ECON.villagersOf(0)[0]]); o.picked = scan(); fk.select([]); o.r = D.touch.hit; o.found = true; return o; })()""")
+        return out, pg.errors[:2]
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -6529,6 +6539,11 @@ async def check_game():
     rule('a computer raises a pair when it has an engine and a Pasture to spare, and yokes it to an engine of its marching wave (Albert, Dec 24, N883, pick 5: the same rules for every side; E3733): with one Pasture, a Catapult and full stores it first raises a second Pasture and leaves the first its flock; once the second stands it turns one over to oxen; after a spring it has its pair and still a flock; with the Catapult in a marching wave a think yokes it, and with no wave the next unyokes it and the pair is free again',
          len(aseen[0]) == 2 and not any(p[1] for p in aseen[0]) and sum(p[1] for p in aseen[-1]) == 1 and ao.get('spring') == [1, [2], [True]] and ao.get('wave') == [False, True, False, 1],
          f"its Pastures as they changed [built, oxen, sheep] {aseen}; after a spring [free pairs, oxen, the other keeps sheep] {ao.get('spring')}; in a wave [before, after a think, after a think with no wave, free pairs] {ao.get('wave')} {ao.get('err') or ''}")
+    pt, pte = await dec25_pictap()
+    pt = pt if isinstance(pt, dict) and pt.get('found') else {'err': pt}
+    rule('a tap on a unit\'s picture picks it when nothing is picked, as a building\'s picture does (E3734; found in his 77-minute log of v238, N886: about half his taps at his boats missed; his rule N796, whatever one can do all can do): a war boat at his zoom is picked by a tap on its sail, more than a finger\'s circle above its feet, and by more of the grid than the circle alone; with a villager picked the picture is not a target, so a tap there still goes to the water (E1040)',
+         (pt.get('bare') or [0, 0])[1] > pt.get('r', 99) + 10 and (pt.get('bare') or [0])[0] > (pt.get('picked') or [99])[0] and (pt.get('picked') or [0, 99])[1] <= pt.get('r', 0) + 10,
+         f"nothing picked [grid points that pick it, the highest above its feet in px] {pt.get('bare')}; a villager picked {pt.get('picked')}; the circle {pt.get('r')} px {pt.get('err') or ''}")
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

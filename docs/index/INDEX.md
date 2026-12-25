@@ -822,6 +822,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N883 |  | Albert, Dec 24 2026, 19:38, playing v234 (his words): \When I build a house and the person is constructing it, if I set a new house they sto | opened |
 | N884 |  | Draught animals, the Dec 21 2026 talk's source 9 (docs/log/Talk-2026-12-21.md; opened Dec 21 2026, read through search summaries): cattle an | opened |
 | N885 |  | Albert, Dec 24 2026, 21:20 and 21:43, with his 108-minute log of v234 (Easy, Plains, Allies and Rival on; his words): \I can't control the a | opened |
+| N886 |  | Albert, Dec 24 2026, 23:33 to 23:51, with his 64-minute and 77-minute logs of one v238 match (Rivers, Easy, Allies and Rival on; his words): | opened |
 
 ## colours
 
@@ -2787,6 +2788,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3730 |  | Ploughing (Albert, Dec 24, N883: \Go for cattle.\, pick 2 of docs/log/Cattle-2026-12-24.md: a pair yoked to a Farm lets that Farm's farmer a |  |
 | E3731 |  | The Farm's card (N883, pick 2). Its row carries Plough, or Unyoke once a pair is yoked to it (the screen book's row, on the player's own bui |  |
 | E3733 |  | The computers and cattle (Albert, Dec 24, N883: \Go for cattle.\, pick 5 of docs/log/Cattle-2026-12-24.md: the same rules for every side, N7 |  |
+| E3734 |  | A tap on a unit's picture picks it (found in Albert's 77-minute log of v238, N886; his rule N796: whatever one can do all can do). A buildin |  |
 
 ## ground
 

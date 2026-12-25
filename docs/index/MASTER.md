@@ -737,6 +737,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E164** what is under the finger: the tile at the land's height and the nearest unit it may see (yours, or o · D246 (N190, N582, N600)
 - **E725** the finger's target is lift px a zoom ABOVE the figure's foot, its body; the sign was turned, so the
 - **E1040** what is under the finger while something is picked (E1038): another of your own units counts only if · D246 (N190, N582, N600)
+- **E3734** A tap on a unit's picture picks it (found in Albert's 77-minute log of v238, N886; his rule N796: wh · N886 · N796 · D246 (N190, N582, N600)
 - **E864** a tap anywhere on a building's drawn shape is the building: the front-most whose picture is solid un
 - **E935** with someone picked, a tap near a resource takes it, so the target is bigger than its tile (Albert, 
 - **E426** the hold's ring once the finger plainly holds, and the box being drawn (Mid's drawTouch)

@@ -1,7 +1,8 @@
-# Build (v240 (Dec 25, from v239: its record 7b24699). Cattle, third part (P32; N883, pick 5): the computers raise and yoke oxen. And what the whole check of Dec 25 found: the yoke line greyed in place of a long reason; two test names.)
-7b24699
-ai.js
+# Build (v241 (Dec 25, from v240: its record 9fcc0f5). A tap on a unit's picture picks it when nothing is picked, as a building's picture does (found in his 77-minute log, N886: about half his taps at his Carracks missed; E3734).)
+9fcc0f5
+index.html
 books/comments.js
+books/citations.js
 tools/check.py
 tools/build.txt
 tools/kept.json
@@ -10,5 +11,3 @@ docs/index/INDEX.md
 docs/index/MASTER.md
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
-menu.js
-books/words.js
