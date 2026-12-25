@@ -2631,6 +2631,24 @@ async def dec24_gatehouse():
   o.straight = gateOn(spot((i, j) => [0, 1, 2, 3, 4, 5, 6, 7, 8].map((d) => j * N + i + d))); o.stair = gateOn(spot((i, j) => ECON.wallLine(j * N + i, (j + 6) * N + i + 6)));
   o.twice = +(PIC.gate.from / PIC.wall.from).toFixed(2); o.own = !!PIC.gate.own; return Object.assign(o, { found: !!o.straight && !!o.stair }); })()""")
         return out, pg.errors[:2]
+async def dec24_queue():
+    """Dec 24 (Albert, 19:38, N883: "When I build a house and the person is constructing it, if I set a new house they stop and go to the new one without finishing the old one."; E3723). In the test world one villager of his is picked and a House is placed through the menu (pick, the ghost set on open ground, build); once he is raising it a second House is placed the same way, eight tiles off. Returned: whether he was raising the first when the second was placed, what he is aimed at just after, whether the second is on his list, what was said, and after time enough for both whether each House stands and who raised them."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2)
+        J = pg.evaluate
+        out = await J(r"""(() => { const o = { found: false }, N = fk.N, c = Object.keys(FK.B).find((x) => FK.B[x][3] === 'house'), h = fk.seatOf(0), V = ECON.villagersOf(0), u = V[0]; if (!c || !u) return o;
+  for (const v of V.slice(1)) { v.inside = true; v.job = 'wait'; v.wait = Infinity; } const ok = (i, j) => ECON.canPlace(c, i, j, 0), spots = []; for (let r = 5; r < 30 && spots.length < 2; r++) for (const [i, j] of [[h.i + r, h.j], [h.i - r, h.j], [h.i, h.j + r], [h.i, h.j - r]]) if (ok(i, j) && spots.every(([a, b]) => Math.hypot(a - i, b - j) >= 8) && spots.length < 2) spots.push([i, j]);
+  if (spots.length < 2) return Object.assign(o, { why: 'no room' }); const said = []; FK.on('say', (w) => said.push(String(w)));
+  const put = ([i, j]) => { const n0 = new Set(fk.blds()); fk.select([u]); if (!MENU.S.ghost || MENU.S.ghost.code !== c) MENU.act('pick', c); const G = MENU.S.ghost; if (!G) return null; G.i = i; G.j = j; G.ok = true; G.why = ''; MENU.act('build'); return fk.blds().find((b) => !n0.has(b) && b.code === c) || null; };
+  window.__q = { u, c, spots, put, said }; SIDES[0].store.wood += 2000; const A = put(spots[0]); window.__q.A = A; return Object.assign(o, { found: !!A, a0: !!A && u.target === A }); })()""")
+        if not out.get('found'): return out, pg.errors[:2]
+        for _ in range(40):
+            await run.step(pg, 1)
+            if await J("(() => { const { u, A } = window.__q; return u.job === 'build' && u.target === A && A.done > 0 && A.done < 1; })()"): break
+        out['mid'] = await J(r"""(() => { const q = window.__q, { u, A, spots, put, said } = q, n = said.length, raising = u.job === 'build' && u.target === A && A.done < 1, B = put(spots[1]); q.B = B; return { raising, placed: !!B, aim: u.target === A ? 'first' : u.target === B ? 'second' : 'other', listed: !!B && (u.sites || []).includes(B), said: said.slice(n).length }; })()""")
+        await run.step(pg, 150)
+        out['end'] = await J("(() => { const { u, A, B } = window.__q; return { first: !!A && A.done >= 1, second: !!B && B.done >= 1, job: u.job }; })()")
+        return out, pg.errors[:2]
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -6387,6 +6405,11 @@ async def check_game():
     rule('a gate follows a stepped wall (E3722; before, its three pieces lay along the tiles across the steps, two on the wall and one off it): a Gate planned on the middle of a Wall stepped straight across or up the screen is three pieces where three wall pieces stood, each given a look of the stepped run, the middle one with a fellow before and after it and each end with one', sr[0] == 3 and sr[3] == 3 and len(sr[1]) == 3 and all(n >= 16 for n in sr[1]) and sr[1][1] % 4 == 3 and sorted(n % 4 for n in (sr[1][0], sr[1][2])) == [1, 2], f"[pieces where a wall piece stood, their looks in order, banded, pieces] {sr}")
     rule('the gatehouse stands about twice the wall (his ruling of Dec 24, N892: "I like it different sized.", "The twice as tall thing."): the height the Gate\'s pictures are drawn at is 1.9 to 2.1 times the Wall\'s', 1.9 <= (gh.get('twice') or 0) <= 2.1, f"{gh.get('twice')} times")
     rule('the gatehouse test met no error', not ghe, '; '.join(ghe))
+    qu, que = await dec24_queue()
+    qu = qu if isinstance(qu, dict) and qu.get('found') else {'err': qu}
+    qm, qe = qu.get('mid') or {}, qu.get('end') or {}
+    rule('a picked builder finishes the house in hand (E3723; Albert, Dec 24 19:38, N883: "When I build a house and the person is constructing it, if I set a new house they stop and go to the new one without finishing the old one."; E945, first placed, first built, held only with nobody picked): his one villager, picked, is raising a House placed through the menu when a second is placed the same way: he stays on the first, the second is on his list, and in time both stand', qu.get('a0') is True and qm.get('raising') is True and qm.get('placed') is True and qm.get('aim') == 'first' and qm.get('listed') is True and qe.get('first') is True and qe.get('second') is True, f"sent to the first {qu.get('a0')}; when the second was placed {qm}; at the end {qe} {qu.get('err') or ''}")
+    rule('the builder queue test met no error', not que, '; '.join(que))
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

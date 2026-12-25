@@ -1100,6 +1100,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E335** a finger on a wall's corner moves it, on its line slides the whole wall; elsewhere it looks around a
 - **E726** the place bar says what Base's said (J34): where to press, then the name with 'tap Build, or drag it · J34 (N241)
 - **E336** Build: a wall line laid while the stores last, said in one toast; a building sent its nearest free v · N17
+- **E3723** A picked builder finishes the house in hand (Albert, Dec 24 19:38, N883: "When I build a house and t · N883
 - **E2756** The next spot after a building (Albert, Nov 27, N586: 'it should continue the pattern'; it stepped 2 · N586 · D310 (N206, N21, N22, N865)
 - **E337** while placing, the finger moves the ghost (a wall's corner or line), not the map; the drag holds onl
 - **E700** only a touch on or near the ghost moves it; a touch away from it falls through to the camera, so the · N409
@@ -1326,6 +1327,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E320** a builder remembers the work it left (its find and yield, and whether it was pulled off it) so it ca
 - **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
 - **E321** a new site gets the nearest free villager; with none free, your nearest worker is pulled off and goe
+- **E3723** A picked builder finishes the house in hand (Albert, Dec 24 19:38, N883: "When I build a house and t · N883
 - **E945** first placed, first built (Albert, Nov 10, N17 #4; AoE2's build queue): a site placed with a builder · N17
 - **E1027** Focus (Decisions Nov 11, #17; Design 08, Nov 12): a villager is focused only when her Attention is F · N437
 - **E3545** The villager a new site takes from his work is the one whose work yields least, each villager's yiel

@@ -809,3 +809,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → X98
 - **N900** [chosen] Albert, Dec 24 2026: his building pictures of that day, drawn by his image model (Gemini) from the work list C → X20, X37, X150, X151, X152, X153
 - **N901** [note] Measured Dec 24 2026 on the Pictures book of v231 (its 52 buildings), for the rule tools/art/blds.py sizes and → X20, X37, X150, X151
+- **N883** [design] Albert, Dec 24 2026, 19:38, playing v234 (his words): "When I build a house and the person is constructing it, → J9

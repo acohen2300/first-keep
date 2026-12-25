@@ -1,10 +1,10 @@
-# Build (v235 (Dec 24, from v234: its record 6d34851). The gatehouse of his kit of Dec 24 (N891), about twice the wall's height by his ruling (N892): three gate pieces are the three thirds of one gatehouse, a gate piece reading its fellow pieces (E3721); a gate follows a stepped wall (E3722).)
-6d34851
-books/art.js
-books/comments.js
+# Build (v236 (Dec 24, from v235: its record d89f351). His fault of 19:38 (N883): a picked builder raising a house finishes it before a newly placed one (E3723).)
+d89f351
 econ.js
-index.html
-tools/art/kit.py
+menu.js
+books/words.js
+books/comments.js
+books/citations.js
 tools/check.py
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md

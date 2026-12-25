@@ -819,6 +819,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N892 |  | Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at one size (it stands 1.95 time | opened |
 | N900 |  | Albert, Dec 24 2026: his building pictures of that day, drawn by his image model (Gemini) from the work list Claude wrote that morning (its  | opened |
 | N901 |  | Measured Dec 24 2026 on the Pictures book of v231 (its 52 buildings), for the rule tools/art/blds.py sizes and anchors a building's picture  | opened |
+| N883 |  | Albert, Dec 24 2026, 19:38, playing v234 (his words): \When I build a house and the person is constructing it, if I set a new house they sto | opened |
 
 ## colours
 
@@ -2773,6 +2774,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3761 |  | The Sea stakes from his picture (Dec 24 2026, N900). A boom piece (a Chain, the Sea stakes) was given no look at all, since neither had a pi |  |
 | E3721 |  | A gate piece reads its fellow pieces (Dec 24 2026; his gatehouse of that day, N891; his ruling N892; N878: \And the gates are still crooked. |  |
 | E3722 |  | A gate follows a stepped wall (Dec 24 2026; found in the photographs of the gatehouse, E3721). gateRow took the gate's three tiles along one |  |
+| E3723 |  | A picked builder finishes the house in hand (Albert, Dec 24 19:38, N883: \When I build a house and the person is constructing it, if I set a |  |
 
 ## ground
 
@@ -4121,7 +4123,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J6 | the map's lettered squares: a letter across, a number down (A1 to V22 on the board, D190) | ABCDEFGHIJKLMNOPQRSTUVWXYZ | N132 |
 | J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772 |
 | J8 | what the town is told when food, the seasons and the flock turn, or its people slip on ice, by the event that tells it (Mid's news; {n}, {m} and {at} filled in) | {hungry: Food stores empty: put villagers on food., fed: Your people are fed again., famine: Famine: no food in reach. Work soon slows, unti | N170; N173 |
-| J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); N71 (Des | {noBerth: No open water deep enough for a boat by this Dock, boatIced: The fishing boat is frozen in until the thaw., boatNoWay: A boat cann | N170; N395; N480; N890 |
+| J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); N71 (Des | {noBerth: No open water deep enough for a boat by this Dock, boatIced: The fishing boat is frozen in until the thaw., boatNoWay: A boat cann | N170; N395; N480; N890; N883 |
 | J10 | the army's words: the three squads (Mid's BN, the NATO names), the tempers, the shapes, the intents and the squad dials (Mid's TEMPER, FORM, INTENT) | {squads: [Alpha, Bravo, Charlie], all: Army, setup: Set up, mid: {train: [Train, train], squad: [Squad, squad], direct: [Direct, direct], fi | N188 |
 | J11 | orders you can follow, the quick action, the choke, the ambush and the War Director: what each says (Mid's 11-orders, 28-army-quick, 39-huddle words); a move is | {noLadder: A ladder goes against a wall: pick Pioneers, tap Ladder, then tap a wall piece., ladder: {n} Pioneers to make a ladder: {at}., no | N190; N600; N876 |
 | J12 | the Alarm's four orders (each a name and its icon), what it says, the danger's causes and the warnings (Mid's EMERGENCY, emgStart, emgStop, dangerWhy, watchHome | {cells: {square: {name: Gather, icon: gather}, hands: {name: Garrison, icon: garrison}, shelter: {name: Shelter, icon: shelter}, split: {nam | N192; N656 |
