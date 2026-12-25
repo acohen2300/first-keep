@@ -1,13 +1,11 @@
-# Build (v242 (Dec 25, from v241: its record 310b0f3). The villagers' six characters, first step (Albert, Dec 24, N882; the paper of Dec 24, N879): the book entry, the deal, the save, the one function every villager's number is read through, and the label on the card; every row still the measure's, so nothing plays differently yet.)
-310b0f3
+# Build (v243 (Dec 25, from v242: its record 5abe500). The villagers' six characters, the numbers (Albert, Dec 24, N882; the paper of Dec 24, N879): Sturdy and Quick's load and pace, Bold and Wary's distances and Bold's blow, Deft's hands and appetite, each measured in the running game.)
+5abe500
 index.html
-econ.js
-combat.js
 menu.js
 books/measure.js
-books/shells.js
 books/words.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/build.txt
 tools/kept.json

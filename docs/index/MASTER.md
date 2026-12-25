@@ -209,7 +209,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E995** the newest tab owns the save: a tab told another has opened pauses and stops saving, so two tabs nev
 - **E659** the save waits while you fight, at most D331's fight; a failed save says so once in D331's fail, wit · D331 (N230, N302) · N587
 - **E2783** Every save tells its size, and a failed one its reason, for the log (his v120 log: two failed saves,
-- **E3738** A save made before the characters (D742): its villagers hold no row, so each is given the first, the · D742 (N879, N882)
+- **E3738** A save made before the characters (D742): its villagers hold no row, so each is given the first, the · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E661** the game opened from a save: the fresh map from its seed, then the lists, the clock (before the job 
 - **E2846** Bridge pieces on the map (v142; Albert, Dec 7 23:33: 'Build bridge'; 23:27: 'a way to build a bride 
 - **E3237** A match opened from a save paints its fog at once; until the first tick the whole map showed (the co
@@ -327,7 +327,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E360** the ground under a walker as it steps toward the tile to (QN, QR): its mud (the marsh always), its s · QN (N13) · QR (N179, N178, N174, N18) · D225 (N17, N173) · G9 (N179, N19, N173) · G8 (N107, N18, N178) · G10 (N174, N179, N173)
 - **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · QR (N179, N178, N174, N18)
 - **E3008** what the wind and the waves leave of a boat's pace (v194; QCW, QCX, QCY): the first number is the wi · QCW (N644, N685, N686, N688) · QCX (N686, N689) · QCY (N687)
-- **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882)
+- **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E3724** A yoked engine moves at the oxen's pace (Albert, Dec 21, N808: engines move as they do now by defaul · N808 · N883 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · N884 · D741 (N797, N808, N883, N884)
 - **E374** the load, the ground's η (QN, research cuts); wind does not slow a walker (Albert, Nov 25; audit F2) · QN (N13)
 - **E375** aV² + bV + c = 0: a the walking term, b the grade and the wind as a grade (100F ÷ g), c the standing
@@ -361,8 +361,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
 - **E1041** the job door: every unit's job is one property with one setter, so all of the code's writes (75 in N · N29 · P2 (N150, N176)
-- **E3735** The villagers' characters (Albert, Dec 24 2026, N882; D742): the numbers a row may move, each by whe · N882 · D742 (N879, N882) · D254 (N192)
-- **E3736** The deal (D742; the paper's rules 1 and 2: dealt, not rolled; every side the same). The deck is the  · D742 (N879, N882)
+- **E3735** The villagers' characters (Albert, Dec 24 2026, N882; D742): the numbers a row may move, each by whe · N882 · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · D254 (N192)
+- **E3736** The deal (D742; the paper's rules 1 and 2: dealt, not rolled; every side the same). The deck is the  · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
+- **E3740** How a row changes a number (D742): a row's number multiplies the shell's, except for the keys the bo · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E92** a unit on a tile; its stand wanders in the tile (D82) · D82 (N112)
 - **E1042** the health door: every loss of health (a blow, fire, sabotage, a charge's trample, a flood, a sinkho · P3 (N150, N176)
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
@@ -952,7 +953,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3600** P18, the standing order to send the wounded back (Claude's call in the record of Dec 21, his to over · P18 (N150)
 - **E3728** The Pasture's card (N883, pick 3: chosen on its card). Its row carries Oxen, or Sheep once it keeps  · N883 · D741 (N797, N808, N883, N884)
 - **E3731** The Farm's card (N883, pick 2). Its row carries Plough, or Unyoke once a pair is yoked to it (the sc · N883
-- **E3739** The character on the card (D742, J163; the paper's section 4): with one villager picked his label st · D742 (N879, N882) · J163 (N879, N882)
+- **E3739** The character on the card (D742, J163; the paper's section 4): with one villager picked his label st · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · J163 (N879, N882)
 - **E3729** The engines' yoke line on the War card (N883, pick 1: "Yoke oxen", greyed with the reason when no pa · N883
 - **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
@@ -1190,7 +1191,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E643** a hint retires once learned: what you did, counted on this phone, to D325's learned · D325 (N224)
 - **E2818** The Jobs bar teaches what the old buttons taught (Google's read of v135, Dec 7): its plus, its Peopl
 - **E644** what each tap teaches: training a kind, a job, a building, the next age
-- **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882)
+- **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E645** the fourteen milestones' tests, and their numbers filled from the books
 - **E3223** The winter lesson is read by the last farming season (D.seasons.farm), as the economy reads winter; 
 - **E646** gold short while another store is full
@@ -1322,7 +1323,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E306** the forager (QV, QX): a find takes D195's cap (a tree one feller, a field one worker) or as many as  · QV (N23, N24) · QX (N25, N26) · D195 (N364, N322, N164, N166)
 - **E3647** A farmer waiting to sow keeps his field (found Dec 23 by the whole check on v224; P12 item 4, N745:  · P12 (N150) · N745
 - **E307** QV R = c / (c/g + 2d/v + w·c/(A·v)): c the load, g the rate crowded (QX), v the walk, d the walked l · QV (N23, N24) · QX (N25, N26)
-- **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882)
+- **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E3286** P12, item 5: the gap between two buildings in whole tiles, wall to wall (0 when they touch). · P12 (N150)
 - **E3280** P12 (the open list, item 4; Albert, Dec 17 of v193, N745: "Workers stay on the farms you build and d · P12 (N150) · N745
 - **E221** QV: the find of a yield whose rate of return R is best (the walk out, the walk home and the crowd co · QV (N23, N24) · D195 (N364, N322, N164, N166) · D137 (N114) · D197 (N164)
@@ -1612,7 +1613,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E386** what a squad lacks, by kind to train (Mid's musterGap): its plan less its soldiers and those musteri
 - **E230** the blow's strength (Mid's dmgOf): its blow after research, blades worn by frost, rain or snow (D234 · D234 (N188)
 - **E2830** Rain or falling snow counts once past D459's wet, here as everywhere else (Dec 7 audit). The strengt · D459 (N557) · D234 (N188)
-- **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882)
+- **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E282** who counters whom (Mid's vsMul): the most of the striker's counters (D138 vs, its ranks' added) over · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · QBO (N69, N188) · QAG (N36, N37, N188) · QAF (N35, N293)
 - **E387** where a blow comes from (Mid's fromWhere): the cosine between the line's facing (its own and its com · D232 (N188)
 - **E355** QBO the blow on a unit: × the counter; a villager's javelin on game × D221; on a soldier, an animal' · QBO (N69, N188) · D221 (N170) · D231 (N188, N76, N16) · D228 (N176) · D141 (N188) · D355 (N278, N279, N280)

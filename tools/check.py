@@ -2746,7 +2746,7 @@ async def dec25_pictap():
         return out, pg.errors[:2]
 
 async def dec25_chars():
-    """Dec 25 (Albert, Dec 24, N882: a villager's character is a row of numbers on the one shell, "it wouldn't be a word"; the paper of Dec 24, N879; E3735 to E3739; D742, J163). First step: the deal, the save, the one function and the card, every row still the measure's. Returned: each playing side's villagers' rows in the order they were born, at the start and after six more are made for each; the same after the match is started again on the same seed and on another; whether a save read back keeps every villager's row and gives a villager with none the first; a soldier's numbers through the function against the shell's; the card of one villager picked (his label, what a tap on it says) and of two."""
+    """Dec 25 (Albert, Dec 24, N882: a villager's character is a row of numbers on the one shell, "it wouldn't be a word"; the paper of Dec 24, N879; E3735 to E3739; D742, J163). The deal, the save, the one function and the card (the rows' numbers are measured in dec25_gifts). Returned: each playing side's villagers' rows in the order they were born, at the start and after six more are made for each; the same after the match is started again on the same seed and on another; whether a save read back keeps every villager's row and gives a villager with none the first; a soldier's numbers through the function against the shell's; the card of one villager picked (his label, what a tap on it says) and of two."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
         await run.step(pg, 2)
         J = pg.evaluate
@@ -2762,6 +2762,61 @@ async def dec25_chars():
         o['card'] = await J(r"""(() => { const V = ECON.villagersOf(0), W = fromBook('words').characters, tag = () => { const b = document.querySelector('button[data-v="character||"]'); return b ? b.innerText : null; }; MENU.S.war = false; MENU.S.tab = null; MENU.S.subject = null; fk.select([V[0]]); MENU.render(true); const one = tag(), had = new Set(MENU.mail.map((m) => m.text)); MENU.act('character'); const line = MENU.mail.map((m) => m.text).find((t) => !had.has(t)) || null; fk.select([V[0], V[1]]); MENU.render(true); const two = tag(); fk.select([]); return [one, W.labels[V[0].character], line, W.lines[V[0].character], two]; })()""")
         src = ''.join((ROOT / f).read_text(encoding='utf-8') for f in ('index.html', 'econ.js', 'combat.js', 'ai.js', 'menu.js', 'sound.js'))
         o['words'] = [w for w in books()['words']['J163']['value']['labels'] if re.search(r"['\"`]" + w + r"['\"`]", src)]
+        return o, pg.errors[:2]
+
+
+async def dec25_gifts():
+    """Dec 25 (Albert, Dec 24, N882; the paper of Dec 24, N879; D742, E3740, J163). The six rows' numbers, each measured in the running game and not read back from the book. Returned: the fullest load seen on a dealt Steady, Sturdy and Quick villager at work, and the speed each walked at under it; for one villager given each row in turn: the speed the game walks him at over the same stretch unloaded (the least and most of it, and the path he covered over the time it took), what he gathers and eats in the same seconds at one tree, his blow, whether a foe's soldier at a measured distance sends him to shelter, and whether he stays inside with a foe at a measured distance; the six lines the card says; the first six's mean load and pace."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2)
+        J = pg.evaluate
+        o = {'found': await J("!!(FK.numOf && FK.charRow && FK.D.characters && FK.D.characters.add)")}
+        if not o['found']: return o, pg.errors[:2]
+        await J(r"""(() => { const V = ECON.villagersOf(0), by = (r) => V.filter((u) => u.character === r), [M, S] = by(0), G = window.SIXV = { M, S, max: {}, laden: {}, who: { 0: S, 1: by(1)[0], 2: by(2)[0], 3: by(3)[0], 4: by(4)[0] }, B: null, t0: 0, took: null, F: null }; FK.on('tick', () => { for (const [r, u] of Object.entries(G.who)) { G.max[r] = Math.max(G.max[r] || 0, u.load || 0); if (u.load && u.load === G.max[r] && u.mps > 0 && u.job === 'walk') G.laden[r] = u.mps; } if (G.B != null && G.took == null) { const x = Math.hypot(G.M.bx - G.ax, G.M.by - G.ay) / FK.D.tile; if (G.t0 != null) { G.len += Math.hypot(G.M.bx - G.px, G.M.by - G.py); G.lo = Math.min(G.lo, G.M.mps); G.hi = Math.max(G.hi, G.M.mps); } else if (x >= 2) { G.t0 = FK.K.t; G.len = 0; G.lo = Infinity; G.hi = 0; } G.px = G.M.bx; G.py = G.M.by; if (G.t0 != null && x >= 10) G.took = [G.lo, G.hi, G.len / FK.D.upm / (FK.K.t - G.t0)]; } if (G.F && !G.F.gone) Object.assign(G.F, { path: null, vx: 0, vy: 0 }); if (G.still) Object.assign(G.M, { path: null, vx: 0, vy: 0 }); });
+          const h = fk.seatOf(0), T = fk.things().filter((t) => t.kind === 'tree' && !t.gone).sort((a, b) => fk.dist(a, h) - fk.dist(b, h))[0]; G.tree = T; ECON.gatherAt(M, T); })()""")
+        for _ in range(40):
+            await run.step(pg, 1)
+            if await J("SIXV.M.job === 'gather' && SIXV.M.load > 0 && !SIXV.M.path"): break
+        work = []
+        for row in (0, 5, 0, 5):
+            await J("(() => { const M = SIXV.M; M.character = %d; M.load = 0; SIXV.ate = M.ate || 0; })()" % row)
+            await run.step(pg, 4)
+            work.append(await J("(() => { const M = SIXV.M; return [M.character, M.load, (M.ate || 0) - SIXV.ate, M.job, !!M.thirst]; })()"))
+        o['work'] = work
+        o['stretch'] = await J(r"""(() => { const G = SIXV, M = G.M, h = fk.seatOf(0), N = fk.N, D = FK.D; M.character = 0; M.load = 0; for (let dj = h.n + 2; dj < h.n + 30; dj++) for (const sg of [1, -1]) { const j = h.j + sg * dj, row = Array.from({ length: 13 }, (_, x) => j * N + h.i + x); if (j > 0 && j < N && row.every((k) => fk.walkable(k, M))) { G.A = row[0]; G.Bk = row[12]; return [sg * dj, 12]; } } return null; })()""")
+        pace = []
+        for row in (0, 1, 2):
+            await J("(() => { const G = SIXV, M = G.M; Object.assign(M, { job: 'idle', target: null, then: null, spot: null, focus: null, load: 0, character: 0 }); G.B = null; fk.go(M, G.A); })()")
+            for _ in range(60):
+                await run.step(pg, 1)
+                if await J("SIXV.M.k === SIXV.A && !SIXV.M.path"): break
+            await J("(() => { const G = SIXV, M = G.M; M.character = %d; M.load = 0; G.took = null; G.t0 = null; G.ax = M.bx; G.ay = M.by; G.B = G.Bk; fk.go(M, G.Bk); })()" % row)
+            for _ in range(40):
+                await run.step(pg, 1)
+                if await J("SIXV.took != null"): break
+            pace.append(await J("[SIXV.M.character, SIXV.took]"))
+        o['pace'] = pace
+        o['blow'] = await J("(() => { const M = SIXV.M, out = []; for (const r of [0, 3]) { M.character = r; out.push(WAR.dmgOf(M)); } M.character = 0; return out; })()")
+        await J("(() => { SIXV.B = null; SIXV.still = true; WAR.treaty(0, 2, 'war'); Object.assign(SIXV.M, { job: 'idle', target: null, then: null, spot: null, path: null }); })()")
+        flee = []
+        for row, want in ((3, 6.5), (0, 6.5), (4, 6.5), (3, 7.5), (0, 7.5), (4, 7.5)):
+            d = await J(r"""(() => { const G = SIXV, M = G.M, T = FK.D.tile, w = %s; Object.assign(M, { scared: false, den: null, path: null, job: 'idle', target: null, then: null, emg: false, character: %d }); const sx = M.bx > fk.seatOf(0).bx ? 1 : -1; let d = null; for (const off of [0, -0.3, 0.3, -0.45, 0.45, -0.6, 0.6]) { if (G.F) FK.vanish(G.F); G.F = FK.spawn('UM2', 2, fk.tileAt(M.bx + sx * (w + off) * T, M.by), FK.rng); d = Math.hypot(G.F.bx - M.bx, G.F.by - M.by) / T; if (Math.abs(d - w) < 0.4) break; } return d; })()""" % (want, row))
+            await run.step(pg, 0.25)
+            flee.append([row, d, await J("!!SIXV.M.scared"), await J("Math.hypot(SIXV.F.bx - SIXV.M.bx, SIXV.F.by - SIXV.M.by) / FK.D.tile")])
+        o['flee'] = flee
+        o['inside'] = await J(r"""(() => { const G = SIXV, M = G.M, h = fk.seatOf(0), T = FK.D.tile; if (G.F) FK.vanish(G.F); G.F = null; G.still = false; Object.assign(M, { scared: false, den: null, path: null, job: 'idle', target: null, then: null, emg: false, character: 4 }); return ECON.lodge(M, h); })()""")
+        for _ in range(60):
+            await run.step(pg, 0.5)
+            if await J("!!SIXV.M.inside"):
+                break
+            await J("(() => { const G = SIXV, M = G.M, h = fk.seatOf(0), T = FK.D.tile; if (!G.F) { G.F = FK.spawn('UM2', 2, fk.tileAt(h.bx - 16 * T, h.by), FK.rng); } if (!M.den && !M.inside) ECON.lodge(M, h); })()")
+        clear = [await J("(() => { const G = SIXV, h = fk.seatOf(0); return [!!G.M.inside, G.F ? Math.hypot(G.F.bx - h.bx, G.F.by - h.by) / FK.D.tile : null]; })()")]
+        await run.step(pg, 1); clear.append([4, await J("!!SIXV.M.inside")])
+        await J("SIXV.M.character = 0"); await run.step(pg, 1); clear.append([0, await J("!!SIXV.M.inside")])
+        o['clear'] = clear
+        o['max'] = await J("SIXV.max"); o['laden'] = await J("SIXV.laden")
+        o['lines'] = await J(r"""(() => { const G = SIXV, M = G.S, out = []; if (G.F) FK.vanish(G.F); MENU.S.war = false; MENU.S.tab = null; MENU.S.subject = null; for (let r = 0; r < 6; r++) { M.character = r; fk.select([M]); MENU.render(true); const had = new Set(MENU.mail.map((m) => m.text)); MENU.act('character'); out.push(MENU.mail.map((m) => m.text).find((t) => !had.has(t)) || null); } M.character = 0; fk.select([]); return out; })()""")
+        o['town'] = await J("(() => { const V = ECON.villagersOf(0).slice().sort((a, b) => a.born - b.born).slice(0, 6), m = (k) => V.reduce((n, u) => n + FK.numOf(u, k), 0) / V.length; return [V.map((u) => u.character).sort().join(''), m('load'), m('pace') / FK.stat('UV', 0, 'spd'), FK.stat('UV', 0, 'carry')]; })()")
         return o, pg.errors[:2]
 
 
@@ -6568,9 +6623,20 @@ async def check_game():
     chs = ch.get('start') or []
     rule('a villager\'s character is dealt, not rolled, and every side is dealt the same (Albert, Dec 24, N882: a character is a row of numbers on the one Villager shell; the paper\'s rules 1 and 2; E3736, D742): each side that plays holds the same rows in the same order of birth, at the start and for six more made after; the first six born to a side hold one of each row; the match started again on the same seed deals the same, and on another seed deals another order', bool(chs) and all(r == chs[0][1] for _, r in chs) and sorted(chs[0][1][:6]) == list(range(6)) and all(r == ch['more'][0][1] for _, r in ch['more']) and sorted(chs[0][1][6:] + ch['more'][0][1])[:1] != [None] and ch['again'] == chs and ch['other'] != chs and all(r == ch['other'][0][1] for _, r in ch['other']) and not che, f'found {ch.get("found")}; start {chs}; six more {ch.get("more")}; again {ch.get("again")}; another seed {ch.get("other")}; errors {che}')
     sv, so = ch.get('save') or [0, 0, 1, None, None, False], ch.get('soldier') or [False]
-    rule('a villager keeps his row through a save, a villager of a save made before the rows is given the first, and nobody else\'s number moves (E3737, E3738; the paper\'s rule 4: one function gives a unit\'s own number): a save read back holds every villager\'s row and each side\'s count of the deal, one villager saved with no row comes back with the first; a soldier holds no row and his pace and blow through the function are the shell\'s; in this first step, with every row the measure\'s, a villager\'s load, pace, eating, flee and all-clear distance are the shell\'s too and his hands\' share is one', sv[0] > 0 and sv[0] == sv[1] and sv[2] <= 1 and sv[3] == 0 and sv[5] is True and all(so[:8]) and so[8] == 1, f'[villagers saved, read back, rows that differ, the row given to the one saved with none, the row he had, the deal\'s counts kept] {sv}; [soldier has no row, his pace, his blow, a villager\'s load, pace, eating, flee, clear as the shell\'s; his hands\' share] {so}')
+    rule('a villager keeps his row through a save, a villager of a save made before the rows is given the first, and nobody else\'s number moves (E3737, E3738; the paper\'s rule 4: one function gives a unit\'s own number): a save read back holds every villager\'s row and each side\'s count of the deal, one villager saved with no row comes back with the first; a soldier holds no row and his pace and blow through the function are the shell\'s; a Steady villager\'s load, pace, eating, flee and all-clear distance are the shell\'s too and his hands\' share is one', sv[0] > 0 and sv[0] == sv[1] and sv[2] <= 1 and sv[3] == 0 and sv[5] is True and all(so[:8]) and so[8] == 1, f'[villagers saved, read back, rows that differ, the row given to the one saved with none, the row he had, the deal\'s counts kept] {sv}; [soldier has no row, his pace, his blow, a villager\'s load, pace, eating, flee, clear as the shell\'s; his hands\' share] {so}')
     cd = ch.get('card') or [None] * 5
     rule('the character is on the card of one villager and nowhere else, and no code reads the word (E3739, J163; N882: "it wouldn\'t be a word"): with one villager picked his label stands on the card and is the book\'s for his row; a tap on it says his line from the book; with two picked no label is shown; none of the six labels is typed in the page\'s code', cd[0] is not None and cd[0] == cd[1] and cd[2] is not None and cd[2] == cd[3] and cd[4] is None and ch.get('words') == [], f'[label on the card, the book\'s, the tap\'s reply, the book\'s line, label with two picked] {cd}; labels typed in code {ch.get("words")}')
+    gf, gfe = await dec25_gifts()
+    gmx, gpc, gtw, near = gf.get('max') or {}, gf.get('pace') or [], gf.get('town') or [None, 0, 0, 1], (lambda a, b, tol=0.005: a is not None and abs(a / b - 1) < tol)
+    gsp = {r: v for r, v in gpc if v}
+    rule('Sturdy carries more and walks slower, Quick the reverse, and a town\'s first six balance (Albert, Dec 24, N882: a character adjusts "the hit point, speed, load, etc"; the paper\'s table; D742; measured in the running game): at work a dealt Steady villager\'s fullest load is 8, a Sturdy one\'s 9, a Quick one\'s 7, a Bold and a Wary one\'s 8; one villager walked unloaded over the same stretch as each is moved by the game at the Villager\'s own walk as Steady, 0.92 of it as Sturdy and 1.10 of it as Quick, the same from the stretch\'s first step to its last, and the path he covers over the time is no faster than that and within a tenth of it; the first six born hold one of each row, their loads average the shell\'s 8 exactly, and their paces a third of a hundredth over the shell\'s', gmx == {'0': 8, '1': 9, '2': 7, '3': 8, '4': 8} and len(gsp) == 3 and all(v[0] == v[1] and 0.9 * v[0] < v[2] <= v[0] * 1.001 for v in gsp.values()) and near(gsp[1][0], gsp[0][0] * 0.92) and near(gsp[2][0], gsp[0][0] * 1.10) and gtw[0] == '012345' and gtw[1] == gtw[3] == 8 and near(gtw[2], 1 + 0.02 / 6, 0.0005) and not gfe, f'found {gf.get("found")}; fullest loads by row {gmx}; speed under them {gf.get("laden")}; [row, [least speed, most, path over time]] {gpc}; [the first six\'s rows, mean load, mean pace against the shell\'s, the shell\'s load] {gtw}; errors {gfe}')
+    gfl, gcl, gbl = gf.get('flee') or [], gf.get('clear') or [[False, 0], [4, False], [0, True]], gf.get('blow') or [1, 1]
+    at = {3: 6, 0: 7, 4: 8}
+    rule('Bold runs later and strikes harder, Wary runs sooner and comes out later (D742, D254; measured in the running game): one villager, standing, with a foe\'s soldier put at a measured distance: as Bold he does not run with the foe between 6 and 7 tiles off where as Steady and as Wary he does; with the foe between 7 and 8 tiles off he runs only as Wary; every trial agrees with 6, 7 and 8 tiles; inside the Town Center with a foe between 15 and 17 tiles from it he stays in as Wary and comes out as Steady; his blow as Bold is 1.1 of his blow as Steady', len(gfl) == 6 and all(sc == (d < at[r]) for r, d, sc, _ in gfl) and any(r == 3 and 6 < d < 7 and not sc for r, d, sc, _ in gfl) and any(r == 0 and 6 < d < 7 and sc for r, d, sc, _ in gfl) and any(r == 0 and 7 < d < 8 and not sc for r, d, sc, _ in gfl) and any(r == 4 and 7 < d < 8 and sc for r, d, sc, _ in gfl) and gcl[0][0] is True and 15 < (gcl[0][1] or 0) < 17 and gcl[1] == [4, True] and gcl[2] == [0, False] and gbl[0] > 0 and near(gbl[1], gbl[0] * 1.1, 1e-9), f'[row, the foe\'s distance in tiles, ran, the distance after] {gfl}; [[inside, the foe\'s distance from the Town Center], [as Wary, still inside], [as Steady, still inside]] {gcl}; blow as Steady and as Bold {gbl}')
+    gwk = gf.get('work') or []
+    rule('Deft works faster with his hands and eats more (D742; measured in the running game): one villager at one tree, four seconds at a time, gathers 1.10 times as much as Deft as he does as Steady and eats 1.12 times as much, twice over, not thirsty in any of them', len(gwk) == 4 and [w[0] for w in gwk] == [0, 5, 0, 5] and all(w[3] == 'gather' and not w[4] and w[1] > 0 and w[2] > 0 for w in gwk) and all(near(gwk[i + 1][1], gwk[i][1] * 1.10, 0.01) and near(gwk[i + 1][2], gwk[i][2] * 1.12, 0.015) for i in (0, 2)), f'[row, gathered, eaten, job, thirsty] {gwk}')
+    gln = gf.get('lines') or [''] * 6
+    rule('each character\'s line says his gift, its cost and the remedy with the game\'s own numbers (J163, E3739; the world\'s rule 2: a negative is shown with its remedy in the same place): the six lines a tap on the label says hold no unfilled place; Sturdy\'s says 9 where others carry 8 and 8% slower, Quick\'s 10% faster and 7 where others carry 8, Bold\'s 6 tiles where others run at 7 and 10% harder, Wary\'s 8 tiles where others run at 7 and 17, not 15, Deft\'s 10% faster and 12% more', len(gln) == 6 and all(x and '{' not in x and 'NaN' not in x and 'undefined' not in x for x in gln) and all(re.search(pat, gln[i]) for i, pat in ((1, r'carries 9 where others carry 8.*walks 8% slower'), (2, r'walks 10% faster.*carries 7 where others carry 8'), (3, r'at 6 tiles where others run at 7.*strikes 10% harder'), (4, r'at 8 tiles where others run at 7.*within 17, not 15'), (5, r'works 10% faster.*eats 12% more'))), str(gln))
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

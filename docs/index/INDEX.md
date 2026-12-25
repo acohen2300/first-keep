@@ -823,6 +823,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N884 |  | Draught animals, the Dec 21 2026 talk's source 9 (docs/log/Talk-2026-12-21.md; opened Dec 21 2026, read through search summaries): cattle an | opened |
 | N885 |  | Albert, Dec 24 2026, 21:20 and 21:43, with his 108-minute log of v234 (Easy, Plains, Allies and Rival on; his words): \I can't control the a | opened |
 | N886 |  | Albert, Dec 24 2026, 23:33 to 23:51, with his 64-minute and 77-minute logs of one v238 match (Rivers, Easy, Allies and Rival on; his words): | opened |
+| N887 |  | Vegetius, Epitoma rei militaris 1.19 (Milner's translation, Liverpool 1993, chapter heading \Recruits should be trained in carrying a burden | opened |
+| N893 |  | Bohannon, R. W., Comfortable and maximum walking speed of adults aged 20-79 years: reference values and determinants, Age and Ageing 26 (199 | opened |
+| N894 |  | Ydenberg, R. C. and Dill, L. M., The economics of fleeing from predators, Advances in the Study of Behavior 16 (1986) 229-249: the first mod | opened |
+| N895 |  | Hunter, J. E., Schmidt, F. L. and Judiesch, M. K., Individual differences in output variability as a function of job complexity, Journal of  | opened |
+| N897 |  | Diocletian's Edict on Maximum Prices, AD 301, the chapter on wages: a farm labourer 25 denarii a day with food, a carpenter 50 with food, a  | opened |
 
 ## colours
 
@@ -2791,9 +2796,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3734 |  | A tap on a unit's picture picks it (found in Albert's 77-minute log of v238, N886; his rule N796: whatever one can do all can do). A buildin |  |
 | E3735 |  | The villagers' characters (Albert, Dec 24 2026, N882; D742): the numbers a row may move, each by where the shell's own number is read: load  |  |
 | E3736 |  | The deal (D742; the paper's rules 1 and 2: dealt, not rolled; every side the same). The deck is the rows' numbers in order, shuffled (Fisher |  |
-| E3737 |  | One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, with its side's research, times what the un |  |
+| E3737 |  | One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, with its side's research, changed by what t |  |
 | E3738 |  | A save made before the characters (D742): its villagers hold no row, so each is given the first, the measure, whose numbers are all one: he  |  |
 | E3739 |  | The character on the card (D742, J163; the paper's section 4): with one villager picked his label stands beside his name, before the state w |  |
+| E3740 |  | How a row changes a number (D742): a row's number multiplies the shell's, except for the keys the book lists under add, the two distances of |  |
 
 ## ground
 
@@ -3363,7 +3369,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D739 | a crowded find (Albert, Dec 23 2026, his Siege match on v218, N849: "Why next to bush but not working"; twenty villagers sent at one bush of a patch of fifteen  | {spread: 4, reach: 3, check: 1, glow: 2.2} | QX; N849; N852 |
 | D738 | what a shop leaves in the store (P11, the open list item 131: "Your Mints may turn stone into gold you don't need"; his match of Nov 23, the list's note: his tw | {of: [stone, wood, food], steps: [0, 500, 1000, 2500, 5000], start: 500} | N851 |
 | D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough} | N797; N808; N883; N884 |
-| D742 | the villagers' six characters, first step (Albert, Dec 24 2026, N882: "Villagers - that's fine for now. Per the Ecs system it wouldn't be a word, it would be ad | {rows: [{load: 1, pace: 1, flee: 1, clear: 1, blow: 1, work: 1, eats: 1}, {load: 1, pace: 1, flee: 1, clear: 1, blow: 1, work: 1, eats: 1},  | N879; N882 |
+| D742 | the villagers' six characters (Albert, Dec 24 2026, N882: "Villagers - that's fine for now. Per the Ecs system it wouldn't be a word, it would be adjusting the  | {rows: [{load: 1, pace: 1, flee: 0, clear: 0, blow: 1, work: 1, eats: 1}, {load: 1.125, pace: 0.92, flee: 0, clear: 0, blow: 1, work: 1, eat | N879; N882; N887; N893; N894; N895; N897; N400 |
 
 ## screen
 
@@ -4217,5 +4223,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J145 | his men drowned (P25; the open list item 25: his men drown and he does not see why; Albert, Dec 19 20:55: "Needs a visual warning"): the red floating word at th | {ice: ice, crack: cracking, log: {n} drowned at {at}: {word}: {fix}.} | N661; N676 |
 | J161 | the trade routes' board (P11, the open list item 80; Albert, Dec 15, N677: "I'm still not using the trade routes because I don't have a good interface"; Dec 23, | {title: Trade routes, open: Routes, noMarket: Build a Market first (Build, Work): it trains caravans and is where they load., none: No carav | N677; N195 |
 | J162 | cattle (v237, P32; Albert, N883: "Go for cattle."): the Pasture's tile (toOxen with its price, toSheep), why it is greyed (site, yoked; the price by the cost li | {toOxen: Oxen, toSheep: Sheep, site: Not built yet., yoked: Its pair is yoked: unyoke them first., ask: Oxen: the flock is sold off and it c | N883 |
-| J163 | the villagers' six characters (Albert, Dec 24 2026, N879 and N882; D742, in the same order): labels, the word that stands beside Villager on the card when one v | {labels: [Steady, Sturdy, Quick, Bold, Wary, Deft], lines: [Steady: the measure. Every number as given: no gift, no cost., Sturdy: no differ | N879; N882 |
+| J163 | the villagers' six characters (Albert, Dec 24 2026, N879 and N882; D742, in the same order): labels, the word that stands beside Villager on the card when one v | {labels: [Steady, Sturdy, Quick, Bold, Wary, Deft], lines: [Steady: the measure. Every number as given: no gift, no cost., Sturdy: carries { | N879; N882 |
 

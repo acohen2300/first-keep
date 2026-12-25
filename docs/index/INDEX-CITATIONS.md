@@ -488,7 +488,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N397** [design] Albert, Nov 18 20:46 to 22:02 (Design 20; The List 35 and 37). 20:55: "The villagers die on their own. I saw i → D311
 - **N398** [design] Albert, Nov 19, 2026 (Drafts 2 and 6; the land audit). 11:15 and 11:51: the road strip by the Statute of Winch → W24, D53, D87, D345, D379
 - **N399** [science] Australian National University, Fenner School, Forest Mensuration (fennerschool-associated.anu.edu.au/mensurat → D345
-- **N400** [science] Knapik, J. et al., Soldier Load Carriage: Historical, Physiological, Biomechanical and Medical Aspects (US Arm → W24, D53, D87
+- **N400** [science] Knapik, J. et al., Soldier Load Carriage: Historical, Physiological, Biomechanical and Medical Aspects (US Arm → W24, D53, D87, D742
 - **N401** [science] Soule, R. G. and Goldman, R. F. (1972), Terrain coefficients for energy cost prediction, Journal of Applied Ph → D106
 - **N402** [science] Barnes, Lehman & Mulla (2014), Priority-Flood: an optimal depression-filling and watershed-labeling algorithm, → D380
 - **N403** [science] Jefferson & McGee (2013), channel heads in the forested North Carolina Piedmont: A·S^1.27 >= 380 m² (100 heads → D380
@@ -813,3 +813,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N884** [web] Draught animals, the Dec 21 2026 talk's source 9 (docs/log/Talk-2026-12-21.md; opened Dec 21 2026, read throug → D86, D741, UT6
 - **N885** [design] Albert, Dec 24 2026, 21:20 and 21:43, with his 108-minute log of v234 (Easy, Plains, Allies and Rival on; his  → named by no entry
 - **N886** [design] Albert, Dec 24 2026, 23:33 to 23:51, with his 64-minute and 77-minute logs of one v238 match (Rivers, Easy, Al → named by no entry
+- **N887** [history] Vegetius, Epitoma rei militaris 1.19 (Milner's translation, Liverpool 1993, chapter heading "Recruits should b → D742
+- **N893** [science] Bohannon, R. W., Comfortable and maximum walking speed of adults aged 20-79 years: reference values and determ → D742
+- **N894** [science] Ydenberg, R. C. and Dill, L. M., The economics of fleeing from predators, Advances in the Study of Behavior 16 → D742
+- **N895** [science] Hunter, J. E., Schmidt, F. L. and Judiesch, M. K., Individual differences in output variability as a function  → D742
+- **N897** [history] Diocletian's Edict on Maximum Prices, AD 301, the chapter on wages: a farm labourer 25 denarii a day with food → D742
