@@ -2901,6 +2901,24 @@ async def dec25_siteloot():
         return o, pg.errors[:2]
 
 
+async def dec25_sparehand():
+    """Dec 25 (found by the whole check on v247's code in dec25_aioxen; E3747). In the test world: his Well with its one tender, a Workshop of his laid as a site and not finished, and a second villager sent to the Well, which is full. Returned: whether the Well has its tender, how far the Workshop is built, what the order itself threw, the game's faults that name the work search three seconds on, and the second villager's job and whether he still holds the Well."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2); J = pg.evaluate
+        o = await J(r"""(() => { const h = fk.seatOf(0), col = FK.SIDES[0].col, WELL = Object.keys(FK.SH).find((c) => (FK.SH[c].ticks || []).includes('Well')), SHOP = Object.keys(D.makes)[0];
+          const put = (f, r0) => { for (let r = r0; r < 40; r++) for (const [i, j] of [[h.i + r, h.j], [h.i - r, h.j], [h.i, h.j + r], [h.i, h.j - r], [h.i + r, h.j + r], [h.i - r, h.j - r]]) { const t = f(i, j); if (t) return t; } return null; };
+          const well = FK.blds().find((b) => b.side === 0 && FK.has(b, 'Well') && ECON.up(b)) || put((i, j) => ECON.canPlace(WELL, i, j, 0) && fk.build(WELL, i, j, col), 5), shop = put((i, j) => ECON.site(0, SHOP, i, j), 8); window.SP6 = { well, shop }; return { found: !!(well && shop), shop: FK.SH[SHOP].name }; })()""")
+        if not o.get('found'): return o, pg.errors[:2]
+        for _ in range(30):
+            await run.step(pg, 1)
+            if await J("ECON.villagersOf(0).some((u) => u.target === SP6.well && ECON.jobOf(u) === 'tend')"): break
+        o['set'] = await J(r"""(() => { const { well, shop } = SP6, V = ECON.villagersOf(0), tender = V.find((u) => u.target === well), v = V.find((u) => u !== tender && !u.inside && u.target !== shop); SP6.v = v; SP6.n0 = fk.faults().reduce((n, f) => n + f.n, 0); const had = !!tender; let threw = null; try { ECON.gatherAt(v, well); } catch (e) { threw = String(e.message).slice(0, 80); } return [had, +(shop.done || 0).toFixed(2), ECON.up(shop), threw]; })()""")
+        await run.step(pg, 3)
+        o['after'] = await J(r"""(() => { const { well, v, n0 } = SP6, F = fk.faults(); return [F.reduce((n, f) => n + f.n, 0) - n0, F.filter((f) => /rateOf|bestFind|look/.test(f.at.join(' '))).length, v.job, v.target === well, ECON.villagersOf(0).filter((u) => u.target === well).length]; })()""")
+        pg.meant = True
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -6736,6 +6754,9 @@ async def check_game():
     sl, sle = await dec25_siteloot()
     slo = sl.get('out') or []
     rule('a site that is felled pays its destroyer by how far it was built (the war review of Dec 24, finding W17, N890; E3746; D233; on v246 a House not begun, one half built and one finished each paid the foe 7 wood of its 30): a House of his laid and not begun, felled by a foe\'s Spearman, pays the foe\'s side nothing; one built to a half pays half the share of its price in wood, rounded down; a finished one pays the share', sl.get('found') is True and len(slo) == 3 and [x[0] for x in slo] == [0, 0.5, 1] and slo[0][1] == 0 and slo[1][1] == int(sl['price'] * sl['share'] * 0.5) and slo[2][1] == int(sl['price'] * sl['share']) and slo[2][1] > slo[1][1] > 0 and not sle, f"{sl}; errors {sle}")
+    sh, she = await dec25_sparehand()
+    shs, sha = sh.get('set') or [False, 1, True, 'not run'], sh.get('after') or [1, 1, '', True, 0]
+    rule('a villager sent to a Well that has its tender does not break the work search (E3747; found by the whole check on v247\'s code: with a shop still a site anywhere, the order threw "reading \'rate\'" of nothing, and again at every look): his Well has its one tender and his Workshop is laid and not finished; a second villager sent to the Well: the order throws nothing, three seconds on the game has logged no fault, he does not hold the Well and it has its one tender still', sh.get('found') is True and shs[0] is True and shs[1] < 1 and shs[2] is False and shs[3] is None and sha[0] == 0 and sha[1] == 0 and sha[3] is False and sha[4] == 1 and not she, f"{sh}; errors {she}")
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

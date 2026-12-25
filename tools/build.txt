@@ -1,7 +1,11 @@
-# Build (v248 (Dec 25, from v247: its record fca6a7f). Begun with the tests' own mends after the whole check on v247's code: the tide test without the weather's own storm, the check naming the test that meets a stray error, the whole check's kept matches.)
+# Build (v248 (Dec 25, from v247: its record fca6a7f). A fault found by the whole check on v247's code: a villager sent to a Well that has its tender broke the work search while a shop was still a site (E3747). With it the tests' own mends: the tide test without the weather's own storm, the check naming the test that meets a stray error, the whole check's kept matches.)
 fca6a7f
+econ.js
+books/comments.js
 tools/check.py
 tools/run.py
 tools/build.txt
 tools/kept.json
 RULINGS.md
+docs/index/INDEX.md
+docs/index/MASTER.md

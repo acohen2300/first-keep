@@ -1358,6 +1358,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E308** a lost find (Mid's decision 1): it delivers what it carries, then looks from where the find ran out  · D197 (N164)
 - **E2690** A villager on a spent farm, mine or shaft (a worked building with nothing left that does not regrow)
 - **E1089** the focus rule in one home (Albert, Nov 11: a focused unit stays on its job; its find gone, it walks · N364
+- **E3747** A villager with nothing to look for goes idle (found by the whole check on v247's code, Dec 25, in t
 - **E1299** a find nobody can have (all run out, full or out of reach) leaves the villager idle, where you can s · N441
 - **E309** builders who finish a place of work take it up (Mid's startWork): a field if nobody works it; a camp
 - **E310** a box over finds (Mid's boxCut): n villagers, idle first then the nearest, cut the finds in it, from

@@ -64,7 +64,7 @@ async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True,
                 await pg.evaluate(f'fk.reset({int(seed)}); fk.pause(true);')
             try: yield pg
             finally:
-                if pg.errors and not getattr(pg, 'meant', False): LEFT.append(next((f.function for f in inspect.stack(0) if f.function not in ('game', '__aexit__', '__aenter__', '_agen_wrap')), '?') + ': ' + pg.errors[0][:160])   # Dec 25: the test's name stands before its error (the whole check on v247's code met one it could not place)
+                if pg.errors and not getattr(pg, 'meant', False): LEFT.append(next((f.function for f in inspect.stack(0) if f.function not in ('game', '__aexit__', '__aenter__', '_agen_wrap', '_still')), '?') + ': ' + pg.errors[0][:160])   # Dec 25: the test's name stands before its error (the whole check on v247's code met one it could not place)
                 await b.close()
 
 async def tap(pg, label):
