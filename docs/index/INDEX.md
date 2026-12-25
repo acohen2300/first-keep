@@ -821,6 +821,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N901 |  | Measured Dec 24 2026 on the Pictures book of v231 (its 52 buildings), for the rule tools/art/blds.py sizes and anchors a building's picture  | opened |
 | N883 |  | Albert, Dec 24 2026, 19:38, playing v234 (his words): \When I build a house and the person is constructing it, if I set a new house they sto | opened |
 | N884 |  | Draught animals, the Dec 21 2026 talk's source 9 (docs/log/Talk-2026-12-21.md; opened Dec 21 2026, read through search summaries): cattle an | opened |
+| N885 |  | Albert, Dec 24 2026, 21:20 and 21:43, with his 108-minute log of v234 (Easy, Plains, Allies and Rival on; his words): \I can't control the a | opened |
 
 ## colours
 
@@ -2782,6 +2783,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3727 |  | The team stands in front of its engine. While the yoke is on the two oxen are set D741.ahead tiles ahead of the engine along the way it is g |  |
 | E3728 |  | The Pasture's card (N883, pick 3: chosen on its card). Its row carries Oxen, or Sheep once it keeps oxen (the screen book's row, shown on th |  |
 | E3729 |  | The engines' yoke line on the War card (N883, pick 1: \Yoke oxen\, greyed with the reason when no pair is free). With engines that can be ha |  |
+| E3732 |  | A Move takes broken men, even with the foe still on them (Albert, Dec 24 21:43, N885: \sometimes I guess the army gets scared and runs home  |  |
 
 ## ground
 

@@ -811,3 +811,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N901** [note] Measured Dec 24 2026 on the Pictures book of v231 (its 52 buildings), for the rule tools/art/blds.py sizes and → X20, X37, X150, X151
 - **N883** [design] Albert, Dec 24 2026, 19:38, playing v234 (his words): "When I build a house and the person is constructing it, → D211, D741, UT6, J9, J162
 - **N884** [web] Draught animals, the Dec 21 2026 talk's source 9 (docs/log/Talk-2026-12-21.md; opened Dec 21 2026, read throug → D86, D741, UT6
+- **N885** [design] Albert, Dec 24 2026, 21:20 and 21:43, with his 108-minute log of v234 (Easy, Plains, Allies and Rival on; his  → named by no entry

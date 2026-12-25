@@ -2680,6 +2680,21 @@ async def dec24_cattle():
         o['back'] = await J(r"""(() => { const t = __p, D = FK.D, O = ECON.herd(t), r = [O.map((u) => u.job), O.map((u) => FK.dist(u, t) / D.tile)]; r.push(ECON.cattle(0, t), !!t.cattle, t.sheep, ECON.herd(t).length, fk.units().filter((u) => u.code === D.cattle.ox).length, FK.jobOdd()); return r; })()""")
         return o, pg.errors[:2]
 
+async def dec24_rally():
+    """Dec 24 (Albert, 21:43, N885: "sometimes I guess the army gets scared and runs home and I can't stop them to come back"; his Dec 2 ruling N599, E2792: a Move still takes broken men; E3732). In the test world nineteen Archers of his are set on by twelve Mali horsemen; once they are fighting they are told to Move twenty-six tiles off, and three seconds on, with a third of them dead, most have broken and run. They are then given the same Move again. Returned: how many had broken when the second Move was given; a second later, how many of the living are still running, how many carry the order, and the lowest nerve among them."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2)
+        J = pg.evaluate
+        await J(r"""(() => { const N = fk.N, h = fk.seatOf(0), A = 'UM2', H = 'UM22'; fk.pause(false); fk.fog(false);
+  const P = []; for (let i = 0; i < 19; i++) P.push(FK.spawn(A, 0, (h.j + 10 + (i % 4)) * N + h.i - 4 + Math.floor(i / 4), FK.rng)); const F = []; for (let i = 0; i < 12; i++) F.push(FK.spawn(H, 2, (h.j + 30 + (i % 3)) * N + h.i - 3 + Math.floor(i / 3), FK.rng)); window.__P = P; window.__F = F; WAR.order(F, null, (h.j + 12) * N + h.i); })()""")
+        await run.step(pg, 9)
+        o = await J(r"""(() => { const P = __P.filter((u) => !u.gone), N = fk.N, h = fk.seatOf(0), k = (h.j - 12) * N + h.i - 2; window.__k = k; return { found: true, fighting: P.filter((u) => u.job === 'fight').length, first: !!WAR.order(P, null, k) }; })()""")
+        await run.step(pg, 3)
+        o.update(await J(r"""(() => { const P = __P.filter((u) => !u.gone), R = P.filter((u) => WAR.broken(u)); window.__R = R; return { alive: P.length, broke: R.length, second: !!WAR.order(P, null, __k) }; })()"""))
+        await run.step(pg, 1)
+        o.update(await J(r"""(() => { const R = __R.filter((u) => !u.gone); return { left: R.length, running: R.filter((u) => WAR.broken(u)).length, ordered: R.filter((u) => !!u.ord).length, nerve: R.length ? Math.min(...R.map((u) => u.mor)) : null, after: FK.D.nerve.after }; })()"""))
+        return o, pg.errors[:2]
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -6457,6 +6472,11 @@ async def check_game():
     rule('the yoke lasts through a save, ends when an ox is killed, and the oxen go home when unyoked (N883, pick 1: the oxen can be killed, and go back to their Pasture when unyoked; pick 3: one pair for each Pasture; E3725, E3726): read back from a save the engine is still yoked to its two oxen of that Pasture at the oxen\'s pace; with one ox killed the yoke is off, the engine moves as the other does, and the one left walks home and grazes; the next spring the Pasture has its pair again; yoked again, the Pasture cannot be turned back until they are unyoked; unyoked they walk home; turned back, the oxen are gone and a flock starts again; no job outside the list was set',
          (ct.get('saved') or [])[:2] == [True, True] and abs((ct.get('saved') or [0, 0, 0])[2] - SPD['ox'] / SPD['push']) < 0.01 and kl[:3] == [True, 1, False] and abs((kl[3] or 0) - 1) < 0.01 and kl[4:] == [0, True, 'walk', 'graze'] and hm[:1] == ['graze'] and hm[1] < 2 and hm[2:] == [CAT['pair'], 1] and ry == [True, 'yoked', False, True, False, [True, True]] and bk[:1] == [['graze', 'graze']] and all(d < 2 for d in bk[1]) and bk[2:] == [True, False, FLK['start'], 0, 0, []],
          f"saved {ct.get('saved')}; an ox killed {kl}; home {hm}; yoked again {ry}; back {bk} {ct.get('err') or ''}")
+    rl, rle = await dec24_rally()
+    rl = rl if isinstance(rl, dict) and rl.get('found') else {'err': rl}
+    rule('a Move takes men who have broken, even with the foe still on them (E3732; Albert, Dec 24 21:43, N885: "sometimes I guess the army gets scared and runs home and I can\'t stop them to come back"; his ruling of Dec 2, N599, E2792: an attack leaves a broken man where he is, a Move still takes him): nineteen Archers set on by horsemen are told to Move, and with a third of them dead most break and run; given the Move again, a second later none of the living is still running and each carries the order (until now they broke again in the same moment, their nerve still at nothing, and kept running with the order said as given)',
+         rl.get('fighting', 0) >= 15 and rl.get('first') is True and rl.get('broke', 0) >= 8 and rl.get('second') is True and rl.get('left', 0) > 0 and rl.get('running') == 0 and rl.get('ordered') == rl.get('left'),
+         f"fighting when first told {rl.get('fighting')}; alive {rl.get('alive')}, broken {rl.get('broke')} when told again; a second on: living {rl.get('left')}, still running {rl.get('running')}, carrying the order {rl.get('ordered')} {rl.get('err') or ''}")
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

@@ -1786,6 +1786,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3634** Every unit is drawn from eight sides, and turns to its work (Albert, Dec 23, N852, answer 11: "Bring · N852 · N856
 - **E2955** (N675) war boats can be sent at a boxed group: each takes the one of the group nearest to itself as  · N675
 - **E413** the obvious order for what is picked (Mid's order, Albert Nov 2): a foe is fought, a beast hunted, a
+- **E3732** A Move takes broken men, even with the foe still on them (Albert, Dec 24 21:43, N885: "sometimes I g · N885 · N599 · D231 (N188, N76, N16)
 - **E946** an order you give marks each unit sent: its foot ring stays green from the order until its walk ends · N17 · N423 · N429
 - **E2952** (N674) hold stays through an attack: soldiers on hold sent at something out of reach go to it, strik · N674
 - **E1027** Focus (Decisions Nov 11, #17; Design 08, Nov 12): a villager is focused only when her Attention is F · N437

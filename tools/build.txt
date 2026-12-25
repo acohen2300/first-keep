@@ -1,21 +1,9 @@
-# Build (v237 (Dec 24, from v236: its record 6828abe). Cattle, first part (P32; Albert 19:34 "Go for cattle.", N883): a Pasture turned over to a pair of oxen, and the pair yoked to an engine.)
-6828abe
-index.html
-econ.js
-menu.js
+# Build (v238 (Dec 24, from v237: its record 450e02a). His fault of 21:43 (N885): "the army gets scared and runs home and I can't stop them to come back": a Move takes broken men, as he ruled Dec 2 (N599, E2792); E3732.)
+450e02a
 combat.js
-ai.js
-books/measure.js
-books/mass.js
-books/shells.js
-books/words.js
-books/screen.js
-books/citations.js
 books/comments.js
-books/looks/ox.js
+books/citations.js
 tools/check.py
-tools/static.py
-tools/art/pack.py
 tools/build.txt
 tools/kept.json
 RULINGS.md
@@ -23,5 +11,3 @@ docs/index/INDEX.md
 docs/index/MASTER.md
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
-books/ground.js
-books/sprites.js
