@@ -8,7 +8,7 @@
 #   python3 tools/check.py --one        remembered, one test at a time          --serial   the old way: straight through, nothing remembered
 # Every build first writes tools/build.txt: the commit it starts from on the first line, then each file it may change, one a line. Any other file changed fails.
 import math, asyncio, contextlib, json, pathlib, re, sys
-import run, blocks
+import run, blocks, replay
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -2992,6 +2992,50 @@ async def dec25_buildtap():
             o['vil'] = await J(r"""(() => { const V = BT.V, k = BT.k1; fk.select([V]); BT.page(); BT.tapK(k); return { k, park: V.park ?? null, walks: !!V.path, hint: !!MENU.S.hint, tab: MENU.S.tab }; })()""")
             o['sol'] = await J(r"""(() => { const M = FK.spawn('UM1', 0, BT.V.k, FK.rng); fk.select([M]); BT.page(); BT.tapK(BT.k1); return { ord: !!M.ord, hint: !!MENU.S.hint }; })()""")
         return o, pg.errors[:2]
+
+
+async def dec25_replay():
+    """Dec 25 (Albert, by voice, N905: "Okay, so you build that."; E3753). A match is begun the way the phone begins it, by the Start button alone with its own seed, and played for a little over a minute through the page's own inputs, the picture drawn between the rule steps as a phone draws it: a villager tapped and given a job, a box cast round villagers and a tap sending them, the Town Center tapped and a research begun, Pause pressed and the map tapped to go on, a House chosen under Build, its ghost moved by one tap and built by the next, and a villager dismissed by two presses of his button a moment apart. The text of the shared log is then given to tools/replay.py, which plays it again on a fresh page; a second replay leaves out the tap that sent the villagers. Last, the session's match is saved and the save loaded. Returned: the journal's rows by kind, what each input did, the head, the marks of the session and of the two replays, the player's report, and the journal after the load."""
+    go = "(s) => { const DT = 1 / D.step.hz; for (let n = Math.round(s / DT), i = 0; i < n; i++) { sim(DT); if (i % 7 === 3) { FK.alpha(((i * 37) % 100) / 100); draw(); } } }"
+    async with run.game(setup=('Normal',), test=True, begin=False) as pg:
+        await pg.evaluate('Math.random = () => 0.42; 0'); await pg.locator('button:has-text("Start")').first.tap(); J = pg.evaluate; o = {}   # the Start button draws the match's seed from Math.random: held still here so the session is the same each run; the rules never read it
+        await J(r"""(() => { window.RS = { see: (vx, vy, z) => { fk.cam.x = vx; fk.cam.y = vy; if (z) fk.cam.z = z; MENU.render(true); draw(); },
+          tapU: (u, dx, dy, z) => { const [vx, vy] = FK.vAt(u); RS.see(vx + dx, vy + dy, z); fk.tap(...FK.toScreen(vx, vy)); MENU.render(true); },
+          tapK: (k, dx, dy) => { const [bx, by] = FK.tileMid(k), [vx, vy] = FK.toView(bx, by, FK.H[k] || 0); RS.see(vx + dx, vy + dy); const at = FK.toScreen(vx, vy); fk.tap(...at); MENU.render(true); return at; },
+          press: (pre) => { MENU.render(true); const b = [...document.querySelectorAll('[data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith(pre)); if (!b) throw new Error('no button ' + pre); b.click(); MENU.render(true); return b.dataset.v; },
+          last: () => MENU.log.taps.at(-1), ring: (r) => { const N = fk.N, h = fk.seatOf(0); return [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([dx, dy]) => (h.j + dy * r) * N + h.i + dx * r).filter((k) => fk.walkable(k)); } }; })()""")
+        await J(go, 2)
+        o['job'] = await J("(() => { const V = ECON.villagersOf(0); RS.V = V.slice(); RS.tapU(V[0], 30, -40, 1.4); const n = fk.picked().length; return [n, RS.press('vjob|wood|')]; })()")
+        await J(go, 1)
+        o['box'] = await J(r"""(() => { const V = RS.V.slice(1, 4), c = WAR.centreOf(V); RS.see(...FK.toView(c.bx, c.by, 0), 1); const P = V.map((u) => FK.toScreen(...FK.vAt(u))), xs = P.map(([x]) => x), ys = P.map(([, y]) => y); FK.alpha(0.37);
+          FK.fire('drop', { x0: Math.min(...xs) - 40, y0: Math.min(...ys) - 60, x: Math.max(...xs) + 40, y: Math.max(...ys) + 40, mode: 'box', t: performance.now() - 700 }, false); MENU.render(true); const G = fk.picked().slice(), n = G.length; let sent = null;
+          for (const k of [...RS.ring(11), ...RS.ring(13)]) { if (!fk.picked().length) break; RS.tapK(k, -25, 35); if (RS.last().includes('order')) { sent = k; break; } } return [n, sent != null, G.filter((u) => !!u.path).length]; })()""")
+        await J(go, 3)
+        o['learn'] = await J("(() => { const h = fk.seatOf(0); if (fk.picked().length) RS.press('mhome||'); RS.see(h.vx, h.vy, 1.2); fk.tap(...FK.toScreen(h.vx, h.vy)); MENU.render(true); const sub = MENU.S.subject === h, v = RS.press('research|'); return [sub, v.split('|')[0], RS.last().slice(-2)[0]]; })()")
+        await J(go, 2)
+        o['pause'] = await J("(() => { RS.press('pause||'); const p1 = fk.paused(); RS.tapK(RS.ring(9)[0], 10, 10); return [p1, fk.paused()]; })()")
+        await J(go, 1)
+        o['build'] = await J(r"""(() => { const b0 = FK.blds().filter((t) => t.side === 0).length; if (fk.picked().length || MENU.S.subject) RS.press('mhome||'); RS.tapU(RS.V[4], -20, 30, 1.3); const n = fk.picked().length; RS.press('mtab|Build|'); const v = RS.press('pick|BR1|'); let done = false;
+          for (const k of RS.ring(8)) { const at = RS.tapK(k, 20, -30), g = MENU.S.ghost; if (g && g.ok) { draw(); fk.tap(...at); MENU.render(true); done = true; break; } } return [n, v, done, FK.blds().filter((t) => t.side === 0).length - b0]; })()""")
+        await J(go, 3)
+        o['dismiss'] = await J("(() => { RS.alive = () => FK.units().filter((u) => !u.gone && u.hp > 0).length; RS.press('mhome||'); RS.tapU(RS.V[5], 10, -15, 1.3); const n = fk.picked().length; RS.u0 = RS.alive(); return [n, RS.press('exitU|').split('|')[0], RS.alive() - RS.u0]; })()")
+        await pg.wait_for_timeout(450)   # the second press confirms only once the first has stood a moment (E1055): the journal's wait carries it
+        o['dismiss'].append(await J("(() => { RS.press('exitU|'); return RS.alive() - RS.u0; })()"))
+        await J(go, 53)
+        o['kinds'] = await J("(() => { const c = {}; for (const r of MENU.log.ins) c[r[1]] = (c[r[1]] || 0) + 1; return c; })()")
+        o['end'] = await J("Math.round(FK.K.t * D.step.hz)")
+        text = await J("MENU.logText()"); log = json.loads(text); o['head'] = [bool(log.get('head')), (log.get('head') or {}).get('size'), (log.get('head') or {}).get('test'), bool(log.get('insCols')), len(log.get('ins') or [])]
+        o['mark'] = await replay.mark(pg)
+        o['load'] = await J("(() => { const a = JSON.stringify(MENU.log.ins), S = JSON.parse(pack()); fk.resume(S); const I = MENU.log.ins; return [JSON.stringify(I.slice(0, -1)) === a, I.at(-1)[1], !!MENU.log.head]; })()")
+        errs = pg.errors[:2]
+    async with replay.match(log) as p2:
+        o['rep'] = await replay.play(p2, log, end=o['end']); o['mark2'] = await replay.mark(p2)
+    less = dict(log); order = next((i for i, r in enumerate(log['ins']) if r[1] == 't' and 'order' in r), None)
+    if order is not None:
+        less['ins'] = log['ins'][:order] + log['ins'][order + 1:]
+        async with replay.match(less) as p3:
+            await replay.play(p3, less, end=o['end']); o['mark3'] = await replay.mark(p3)
+    return o, errs
 
 
 async def dec23_snow():
@@ -6850,6 +6894,13 @@ async def check_game():
     rule('with a villager of his picked, the same tap under the Build page is his order (E3752; Albert, Dec 24 22:28, N904: "I can\'t control villagers more."; Dec 22, N841: "I never tap move. I tap the map."): he walks, he is sent to the tile tapped, nothing is marked and the page stays open', btv.get('walks') is True and btv.get('k') is not None and btv.get('k') == btv.get('park') and btv.get('hint') is False and btv.get('tab') == 'Build', f'{btv}')
     rule('and so with a soldier picked (E3752; whatever one can do all can do, N796): the tap gives him an order and nothing is marked', bts.get('ord') is True and bts.get('hint') is False, f'{bts}')
     rule('the Dec 25 Build-page tap test met no error', not bte, f'{bte}')
+    rp, rpe = await dec25_replay()
+    rpk, rpr = rp.get('kinds') or {}, rp.get('rep') or {}
+    rule('a match played through the page\'s own inputs is written down input by input, and the shared log carries it (E3753; Albert, Dec 25, N905: "Okay, so you build that."): the villager was picked and given his job, the box picked more than one and a tap sent every one of them, the Town Center\'s card began a research, Pause held and a tap on the map went on, the House was chosen, placed and begun, and a villager was dismissed by the second press and not the first; the journal holds taps, a box and buttons; the log\'s text carries the rows, the words that name their columns, and a head with the screen\'s size and the page\'s test word', (rp.get('job') or [0])[0] == 1 and (rp.get('box') or [0, 0, 0])[0] >= 2 and (rp.get('box') or [0, 0, 0])[1] is True and (rp.get('box') or [0, 0, 1])[2] == (rp.get('box') or [0])[0] and rp.get('learn') == [True, 'research', 1] and rp.get('pause') == [True, False] and (rp.get('build') or [0, 0, 0, 0])[2:] == [True, 1] and rp.get('dismiss') == [1, 'exitU', 0, -1] and rpk.get('t', 0) >= 6 and rpk.get('x') == 1 and rpk.get('c', 0) >= 6 and (rp.get('head') or [0])[:4] == [True, [390, 844], '?test', True] and (rp.get('head') or [0, 0, 0, 0, 0])[4] == sum(rpk.values()), f'{ {k: rp.get(k) for k in ("job", "box", "learn", "pause", "build", "dismiss", "kinds", "head")} }')
+    rule('the same inputs at the same steps give the same match (E3753; E99: the rules take fixed steps whatever is drawn): tools/replay.py, given the shared log\'s text and a fresh page, presses every input after its own wait on a held clock, its own journal comes out row for row the same, the first minute\'s row agrees, and the match ends at the session\'s mark (the saved match less the menu\'s own log, whose times are off the wall clock), though the session drew its picture between the steps and began by the Start button alone', rp.get('mark') is not None and rp.get('mark') == rp.get('mark2') and rpr.get('input_differs') is None and rpr.get('minute_differs') is None and rpr.get('minutes') == 1 and rpr.get('skipped') == 0 and rpr.get('pressed') == sum(rpk.values()) and not rpr.get('threw') and not rpr.get('errors'), f'{rp.get("mark")} {rp.get("mark2")} {rpr}')
+    rule('the mark answers to the inputs (E3753): a replay that leaves out the one tap that sent the villagers ends at another mark', rp.get('mark3') is not None and rp.get('mark3') != rp.get('mark'), f'{rp.get("mark")} {rp.get("mark3")}')
+    rule('the journal is kept with the saved match (E3753): after the save is loaded the rows stand as they were, a row marks the load, and the head is there', rp.get('load') == [True, 'L', True], f'{rp.get("load")}')
+    rule('the Dec 25 replay test met no error', not rpe, f'{rpe}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

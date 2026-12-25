@@ -760,6 +760,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
 - **E2874** Save, on the Pause sheet (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a sa
 - **E3601** P18, sickness shown on the man (his N806: wounded or sick people shown so you can tell; Dec 23, his  · P18 (N150) · N806 · N849 · C79 (N806, N849)
+- **E3753** Replays, the review side (Albert, Dec 25 by voice, N905: "Okay, so you build that."; N902). The matc · N905 · N902 · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E166** the door: what the modules may touch
 - **E167** the test hook
 
@@ -1101,6 +1102,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E205** a page or a card is a bottom sheet: it opens from the bottom edge over the base's rows and hides the
 - **E843** after a card is drawn: the mold's line and base put in and fitted, the dark patches laid (E1306), th
 - **E941** the pop-up over the map holds one thing, the ice's Clear button. The quick action (a tap on open gro · N369
+- **E3753** Replays, the review side (Albert, Dec 25 by voice, N905: "Okay, so you build that."; N902). The matc · N905 · N902 · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E1136** the first tap on a cell of the box selects it (the bar reads it); the same cell tapped again goes on · SN47 (N390)
 - **E3704** The slowest tap of each minute, for the copied log (the review of Dec 24, finding M4, first step onl · N890
 - **E730** the Build card as Base's: opening it reads the middle of the view and opens the tab of what fits the
@@ -1593,6 +1595,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E227** First Keep v100 · combat.js (floor 10): health, the blow (QBO, QBT), the foe (QAG, QAF), nerve and t · QBO (N69, N188) · QBT (N81, N82, N83, N18) · QAG (N36, N37, N188) · QAF (N35, N293) · QAI (N76, N188) · QAO (N45) · QBQ (N76) · QAJ (N39, N40)
 - **E961** the standards drawn this frame, kept so the lights put a torch on each after dark (v80's fire staff 
 - **E170** its numbers live in books/measure.js (D); nothing is typed here
+- **E3754** An order's place along its drawn route is the picture's, not the rules': the draw keeps it beside it
 - **E406** the orders, missions and the War Director's measures and words; the groups on the march (ORD), the m
 - **E285** the Sides book (I) and the stances made in play, each pair's own; a new game forgets them
 - **E2202** each kind's wild group, read from the Sides book (I3) once at load instead of searched at every look · I3 (N158)
@@ -2045,6 +2048,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3708** Whether he walls is read by the minutes each match lasted (the review of Dec 24, finding W11; N890). · W11 (N524) · N890
 - **E3041** the briefing (v195, P07): what the rivals have read about him, in the mail when a Rival match begins
 - **E3234** Rival mode's recovery runs when its start fails: the guard answered success on a failure, so a broke
+- **E3753** Replays, the review side (Albert, Dec 25 by voice, N905: "Okay, so you build that."; N902). The matc · N905 · N902 · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E3042** the Playbook sheet and the Rival rule (v195, P07): the Score sheet's tile opens the Playbook: what t
 - **E712** the computers' first buildings (D342), standing and free when the match begins: Mid's handicap for a · D342 (N244)
 - **E683** the computers' clocks start spread over one turn (react ÷ how many), so no two think on the same fra

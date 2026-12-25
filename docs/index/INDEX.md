@@ -831,6 +831,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N902 |  | Albert, Dec 25 2026, by voice from the car and typed after it, his build words of that day. 10:40: \So here's the word for tomorrow. Quote,  | opened |
 | N903 |  | Albert, Dec 25 2026, by voice from the car, 10:40 to 10:58, and typed at 12:39: his design rulings of the drive, in his words as the call's  | opened |
 | N904 |  | Albert, Dec 24 2026, 22:28, with the log of a four-minute match on v238: \I can't control villagers more.\ Read by script that night: from 2 | opened |
+| N905 |  | Albert, Dec 25 2026, by voice from the car, 10:41 to 10:46, on replays (his words as the call's record gives them). \I don't even know what  | opened |
 
 ## colours
 
@@ -2815,6 +2816,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3750 |  | A kept list of the buildings that share a fact of their shell (Albert, Dec 25: \build\ for unit storage; the paper's member lists). bldsWher |  |
 | E3751 |  | The ambush on screen (Albert, Dec 23, N852, for the talk: \the Ambush flow on screen (a unit tapped, then Ambush, the nearest place an ambus |  |
 | E3752 |  | A tap on open ground with any of his own picked is their order under the Build page as under every other (Albert, Dec 24 22:28, N904: \I can |  |
+| E3753 |  | Replays, the review side (Albert, Dec 25 by voice, N905: \Okay, so you build that.\; N902). The match is played again from its inputs, on th |  |
+| E3754 |  | An order's place along its drawn route is the picture's, not the rules': the draw keeps it beside itself (ORDAT, by the order) and it is no  |  |
 
 ## ground
 
@@ -3251,7 +3254,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D332 | the save beat: every 60 s, phase 5 frames, off the other beats' frames (N23, Gemini audit 2: a save writes about 565 KB, a hitch every 10 s on a phone; the game | [60, 5] | N230; N320 |
 | D333 | the test field (?test, Mid's testField): Mid's seed, every store, the age and the War Council's ladder; you and one rival at war, each army in rows of a kind at | {seed: 11, store: 5000, age: 2, techs: [engage, command, formations], army: [[150, [[UM1, 10], [UM2, 8], [UM10, 4], [UM5, 2]]], [750, [[UM1, | N229 |
 | D340 | the draw rate at rest (SoRen's tick: 50 ms a frame live, 150 ms idle, 250 ms dark): paused, at the end, or with nothing moving (no page rests the world now: the | {idle: 15, dark: 4} | N238; N369; N776; N779 |
-| D335 | (v145: a line of news folds into any of the last fold lines that says the same, place aside, within within seconds, so two things struck in turn make two lines  | {row: 60, taps: fk.taps, orders: 100000, news: 100000, fold: 6, within: 30, errors: 60, stack: 4, part: 30000, say: [no way, broke, cleared] | N230; N431; N440; N584; N587; N592; N864; N876 |
+| D335 | (v252: noRedo, the buttons a replay does not press again, because they leave the match or the page or only make a sound, E3753) (v145: a line of news folds into | {row: 60, taps: fk.taps, orders: 100000, news: 100000, fold: 6, within: 30, errors: 60, stack: 4, part: 30000, say: [no way, broke, cleared] | N230; N431; N440; N584; N587; N592; N864; N876 |
 | D341 | the day's fraction at which the sun stands highest: a match opens at sunrise on the spring equinox (the year begins at declination 0, March 21; sunrise at hour  | 0.25 | QA; N240; N250 |
 | D348 | how the ground takes the light and meets the water: a slope leans warm to the sun or cool to the sky by its lean, at most lean (one light law with the buildings | {lean: 0.12, face: -0.28, steep: 4, seam: 0.6, mask: 4, foam: 0.6, moss: 0.28} | N258; N260; N300 |
 | D347 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | 0.75 | N250 |
