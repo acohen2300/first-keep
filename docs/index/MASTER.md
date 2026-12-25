@@ -1658,6 +1658,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E236** a side's wave in the field: its soldiers at the start, so nerve can be read (QBQ) · QBQ (N76)
 - **E2928** v171, the Defend ring (Albert, N656: Nov 21 "tap Defend, then the unit or building; the defended one · N656 · N325
 - **E2819** One reset for every order (Dec 7 audit of v135; Albert: 'Can you fix it all'): what an older order l
+- **E3743** Hold on a man told to move, before he has his route (the war review of Dec 24, finding W5; N890; E36 · W5 (N85, N524) · N890 · D372 (N325)
 - **E3641** Hold on men who are moving means hold when you get there (Albert, Dec 23 21:29, N864: "The weird thi · N864 · N672
 - **E3671** The clear-all he asked for (Albert, Dec 24 14:30, N876: "The game should have a clear all button som · N876 · D335 (N230, N431, N440, N584, N587, N592, N864, N876) · N796
 - **E2795** Hold when the order ends (Albert, Dec 2, N600): Hold with nobody picked acts on the soldiers last or · N600
@@ -1678,6 +1679,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1484** backing off: away from the middle of the shooters that reach it, spare tiles past the deepest of the
 - **E2717** No wall on the straight line to the foe: search a way that may pass through the foe's buildings (eac
 - **E3587** a chaser takes a new road when his road no longer leads to his quarry (Dec 21; found by the whole ch
+- **E3744** The hold mark is honoured wherever a marked man comes to rest, and breaking takes it off (the war re · W6 (N111) · N890 · N672 · N674
 - **E1485** no way to the foe (N470): strike what is in the way (E1481), keeping the first foe and whether it wa · N470
 - **E3186** v198, P25, item 141 (an audit, Dec 19: a chase searches only D.chase tiles, so a man who picked his  · P25 (N150, N176)
 - **E1489** nothing to break: the old no way (logged, foe dropped, the told foe kept so it does not pick it agai

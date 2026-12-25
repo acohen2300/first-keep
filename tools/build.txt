@@ -1,6 +1,6 @@
-# Build (v244 (Dec 25, from v243: its record 3d74d66). Boats as units, stage 0 (Albert, Dec 24, N882's hour: "Yes - why not."; the paper "Boats as units", stage 0), the part that changes no play: one door to the search remembers a way not found for a man under a budget too, and the waters are labelled by the land's own labelling.)
-3d74d66
-index.html
+# Build (v245 (Dec 25, from v244: its record cd316bb). Hold, two faults found by the war review of Dec 24 (W5, W6; N890) against his rule of Dec 23 (N864, E3641): Hold tapped on men just told to move stopped the ones not yet handed a route; the hold mark was not honoured wherever a marked man came to rest, outlived a rout, and a man on Hold told a target walked home after.)
+cd316bb
+combat.js
 books/comments.js
 tools/check.py
 tools/build.txt
