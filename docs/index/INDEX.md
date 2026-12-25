@@ -2789,6 +2789,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3731 |  | The Farm's card (N883, pick 2). Its row carries Plough, or Unyoke once a pair is yoked to it (the screen book's row, on the player's own bui |  |
 | E3733 |  | The computers and cattle (Albert, Dec 24, N883: \Go for cattle.\, pick 5 of docs/log/Cattle-2026-12-24.md: the same rules for every side, N7 |  |
 | E3734 |  | A tap on a unit's picture picks it (found in Albert's 77-minute log of v238, N886; his rule N796: whatever one can do all can do). A buildin |  |
+| E3735 |  | The villagers' characters (Albert, Dec 24 2026, N882; D742): the numbers a row may move, each by where the shell's own number is read: load  |  |
+| E3736 |  | The deal (D742; the paper's rules 1 and 2: dealt, not rolled; every side the same). The deck is the rows' numbers in order, shuffled (Fisher |  |
+| E3737 |  | One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, with its side's research, times what the un |  |
+| E3738 |  | A save made before the characters (D742): its villagers hold no row, so each is given the first, the measure, whose numbers are all one: he  |  |
+| E3739 |  | The character on the card (D742, J163; the paper's section 4): with one villager picked his label stands beside his name, before the state w |  |
 
 ## ground
 
@@ -3358,6 +3363,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D739 | a crowded find (Albert, Dec 23 2026, his Siege match on v218, N849: "Why next to bush but not working"; twenty villagers sent at one bush of a patch of fifteen  | {spread: 4, reach: 3, check: 1, glow: 2.2} | QX; N849; N852 |
 | D738 | what a shop leaves in the store (P11, the open list item 131: "Your Mints may turn stone into gold you don't need"; his match of Nov 23, the list's note: his tw | {of: [stone, wood, food], steps: [0, 500, 1000, 2500, 5000], start: 500} | N851 |
 | D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough} | N797; N808; N883; N884 |
+| D742 | the villagers' six characters, first step (Albert, Dec 24 2026, N882: "Villagers - that's fine for now. Per the Ecs system it wouldn't be a word, it would be ad | {rows: [{load: 1, pace: 1, flee: 1, clear: 1, blow: 1, work: 1, eats: 1}, {load: 1, pace: 1, flee: 1, clear: 1, blow: 1, work: 1, eats: 1},  | N879; N882 |
 
 ## screen
 
@@ -3483,7 +3489,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | BF4 | Caltrops | [Trap, Health] | N144; N198 |
 | BS1 | Throne | [] | N144 |
 | BS2 | Wonder | [Wonder, Health] | N144 |
-| UV | Villager | [Walk, Gather, Build, Fight, Health] | N144; N170 |
+| UV | Villager | [Walk, Gather, Build, Fight, Health] | N144; N170; N882 |
 | UM1 | Spearman | [Walk, Fight, Health] | N144; N170; N176 |
 | UM6 | Swordsman | [Walk, Fight, Health] | N144; N170; N176 |
 | UM2 | Archer | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
@@ -4211,4 +4217,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J145 | his men drowned (P25; the open list item 25: his men drown and he does not see why; Albert, Dec 19 20:55: "Needs a visual warning"): the red floating word at th | {ice: ice, crack: cracking, log: {n} drowned at {at}: {word}: {fix}.} | N661; N676 |
 | J161 | the trade routes' board (P11, the open list item 80; Albert, Dec 15, N677: "I'm still not using the trade routes because I don't have a good interface"; Dec 23, | {title: Trade routes, open: Routes, noMarket: Build a Market first (Build, Work): it trains caravans and is where they load., none: No carav | N677; N195 |
 | J162 | cattle (v237, P32; Albert, N883: "Go for cattle."): the Pasture's tile (toOxen with its price, toSheep), why it is greyed (site, yoked; the price by the cost li | {toOxen: Oxen, toSheep: Sheep, site: Not built yet., yoked: Its pair is yoked: unyoke them first., ask: Oxen: the flock is sold off and it c | N883 |
+| J163 | the villagers' six characters (Albert, Dec 24 2026, N879 and N882; D742, in the same order): labels, the word that stands beside Villager on the card when one v | {labels: [Steady, Sturdy, Quick, Bold, Wary, Deft], lines: [Steady: the measure. Every number as given: no gift, no cost., Sturdy: no differ | N879; N882 |
 

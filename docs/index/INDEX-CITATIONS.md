@@ -800,10 +800,10 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N876** [design] Albert, Dec 24 2026, 14:30 (his words; built in v232 as the Clear tile of the pause screen, E3670 to E3672): " → D335, SN53, J11, J28
 - **N877** [design] Albert, Dec 24 2026 (his words), on technology. 14:54: "I'd like it if you can search the internet and coding  → named by no entry
 - **N878** [design] Albert, Dec 24 2026 (his words), on one system for things that are the same. 14:59: "Also there are systems th → named by no entry
-- **N879** [design] Albert, Dec 24 2026 (his words; asked for, on paper first). 15:01: "This is also a good time to make a feature → named by no entry
+- **N879** [design] Albert, Dec 24 2026 (his words; asked for, on paper first). 15:01: "This is also a good time to make a feature → D742, J163
 - **N880** [note] The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: "Logic check. Code Grammar. Cohesion → named by no entry
 - **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → X98
-- **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → named by no entry
+- **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → D742, UV, J163
 - **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → W31, UT6, P68
 - **N891** [art] Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2)  → X97, X98, X99
 - **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → X98

@@ -1,8 +1,13 @@
-# Build (v241 (Dec 25, from v240: its record 9fcc0f5). A tap on a unit's picture picks it when nothing is picked, as a building's picture does (found in his 77-minute log, N886: about half his taps at his Carracks missed; E3734).)
-9fcc0f5
+# Build (v242 (Dec 25, from v241: its record 310b0f3). The villagers' six characters, first step (Albert, Dec 24, N882; the paper of Dec 24, N879): the book entry, the deal, the save, the one function every villager's number is read through, and the label on the card; every row still the measure's, so nothing plays differently yet.)
+310b0f3
 index.html
+econ.js
+combat.js
+menu.js
+books/measure.js
+books/shells.js
+books/words.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/build.txt
 tools/kept.json
