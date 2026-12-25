@@ -236,6 +236,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2870** Buildings seated (v150; Albert, Dec 8 08:11: buildings seem thin). Every building drawn by block has
 - **E294** research shows on its building (Mid's UP, PB12): the steps learned of those its row names, none, som · PB12 (N151, N160) · PB3 (N151, N160) · PB4 (N151, N160) · PB6 (N151, N160)
 - **E2401** a building's level is drawn every frame: the two counts that read the side's learned steps (how many
+- **E3721** A gate piece reads its fellow pieces (Dec 24 2026; his gatehouse of that day, N891; his ruling N892; · N891 · N892 · N878
 - **E3667** A tree cut does not void what is remembered (review P4, N881). The remembered no-way (E1309, E2686)  · P4 (N150, N176) · N881
 - **E2869** Ramparts (v150; Albert, Dec 8 08:11: walls and towers flat and not substantial). A wall piece, a gat
 - **E3060** A stepped run's look (v197; his open list, item 77, Dec 19, N699: "diagonal walls.. not diagonal to  · N699
@@ -1264,6 +1265,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2848** Where a bridge may be laid, and laying a whole one (v142). A piece must be free, on water too deep t
 - **E1068** by water (N341): any water or marsh tile within r tiles of a footprint; a Shore building needs it, s · N341
 - **E1294** how far apart two buildings stand: the wider of their two lanes (D206 lanes, else lane), or none bet · D206 (N168, N369, N421, N438, N583, N586) · N438
+- **E3722** A gate follows a stepped wall (Dec 24 2026; found in the photographs of the gatehouse, E3721). gateR
 - **E3553** A gate is three tiles wide (P31 item 156; ruled triple, N808). It lies along the wall: the axis is t · P31 (N150, N176) · N808
 - **E314** why a building may not stand here, Mid's rules in order: the edge, the limit, the ground under it (a · N421 · N438
 - **E3613** Stakes in the shallows (P35 item 179; Albert, Dec 21, N797: 'stakes are a palisade in the shallows', · P35 (N188) · N797 · N842 · N847

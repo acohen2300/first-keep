@@ -79,7 +79,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | X95 | the stakes trap's picture (Albert's new look, drawn by his image model Dec 18 to 19, N684, with his side's blue on flags and cloth; cut, cleaned, sized against  | {src: data:image/webp;base64,U…, at: [23.0, 34.0]} | N683; N684 |
 | X96 | the caltrops trap's picture (Albert's new look, drawn by his image model Dec 18 to 19, N684, with his side's blue on flags and cloth; cut, cleaned, sized agains | {src: data:image/webp;base64,U…, at: [25.0, 17.1]} | N683; N684 |
 | X97 | the Wall's thirty-two pictures (v234, his wall kit of Dec 24, N891, put together by tools/art/kit.py: his one wall section cut to whole battlements of one tile' | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [20.5, 97.4], band: [[6.4, 109.5], [34.6, 109.5]], rise: [87, 102], row: 13}, {src: d | N891; N699; N683 |
-| X98 | the Gate's thirty-two pictures (v197, his new kit of Dec 19, N699: his gatehouse cut to one tile's run about its door, mirrored for the second direction; his ga | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [17.0, 102.0], band: [[4.4, 101.9], [29.6, 114.5]], rise: [56, 60], row: 28}, {src: d | N699; N683; N881 |
+| X98 | the Gate's thirty-two pictures (v235, his three-tile gatehouse of Dec 24, N891, put together by tools/art/kit.py: sheared to the game's slant, made three tiles  | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [17.6, 199.0], band: [[3.5, 203.6], [31.7, 217.6]], row: 33}, {src: data:image/webp;b | N891; N892; N699; N683; N881 |
 | X99 | the Palisade's thirty-two pictures (v234, his palisade kit of Dec 24, N891, put together by tools/art/kit.py as the Wall's are: his row of stakes cut to whole s | {join: 1, looks: [{src: data:image/webp;base64,U…, at: [13.0, 54.6]}, {src: data:image/webp;base64,U…, at: [35.0, 63.0], band: [[20.9, 71.4] | N891; N699; N683 |
 | X115 | the Oak's pictures through the year (Albert's season sheets, Dec 17, N683), at q pixels to a tree's own unit, as tall in summer as the game drew the kind: in bu | {q: 12, tree: 1, poses: {bud: {src: data:image/webp;base64,U…, at: [141.2, 256.2]}, spring: {src: data:image/webp;base64,U…, at: [150.4, 266 | N683 |
 | X116 | the Maple's pictures through the year (Albert's season sheets, Dec 17, N683), at q pixels to a tree's own unit, as tall in summer as the game drew the kind: in  | {q: 12, tree: 1, poses: {bud: {src: data:image/webp;base64,U…, at: [106.8, 254.2]}, spring: {src: data:image/webp;base64,U…, at: [108.3, 263 | N683 |
@@ -2771,6 +2771,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3669 |  | A dragged line is laid in the shapes the pictures can draw (review P9, N881; his words of Dec 24, N878: \The walls are still not smooth.\; E |  |
 | E3760 |  | A look by people (Dec 24 2026; Albert's pictures of that day, N900: a Wonder and a Hall for each of the six peoples, where one of each serve |  |
 | E3761 |  | The Sea stakes from his picture (Dec 24 2026, N900). A boom piece (a Chain, the Sea stakes) was given no look at all, since neither had a pi |  |
+| E3721 |  | A gate piece reads its fellow pieces (Dec 24 2026; his gatehouse of that day, N891; his ruling N892; N878: \And the gates are still crooked. |  |
+| E3722 |  | A gate follows a stepped wall (Dec 24 2026; found in the photographs of the gatehouse, E3721). gateRow took the gate's three tiles along one |  |
 
 ## ground
 

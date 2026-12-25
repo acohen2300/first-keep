@@ -805,7 +805,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → X98
 - **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → named by no entry
 - **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → named by no entry
-- **N891** [art] Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2)  → X97, X99
-- **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → named by no entry
+- **N891** [art] Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2)  → X97, X98, X99
+- **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → X98
 - **N900** [chosen] Albert, Dec 24 2026: his building pictures of that day, drawn by his image model (Gemini) from the work list C → X20, X37, X150, X151, X152, X153
 - **N901** [note] Measured Dec 24 2026 on the Pictures book of v231 (its 52 buildings), for the rule tools/art/blds.py sizes and → X20, X37, X150, X151

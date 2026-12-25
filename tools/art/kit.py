@@ -2,8 +2,7 @@
 # Gemini; N878: "The walls are still not smooth. And the gates are still crooked."; N892: the gatehouse about twice the wall's height).
 #   python3 tools/art/kit.py [--dry] [--sheet OUT.png] [--mock OUT.png] [SHEETS]
 # SHEETS is the folder of the five sheets (docs/art/kit if not given): wall-kit.jpg, palisade-kit.jpg, gatehouse-3-tile.jpg, wall-kit-extra-pieces.jpg,
-# palisade-kit-extra-pieces.jpg (his Drive's "Wall kit.jpg" and so on, named without spaces), each on a white ground. It writes the thirty-two looks of X97 (wall) and X99 (palisade) into books/art.js with their names (the Gate's, X98, are built and shown on the sheet but not
-# yet written: a gate piece must first read its fellow pieces, a later build); --dry writes nothing; --sheet saves the looks side by side, numbered, their anchors marked; --mock saves walls put together from the looks as the game puts them together.
+# palisade-kit-extra-pieces.jpg (his Drive's "Wall kit.jpg" and so on, named without spaces), each on a white ground. It writes the thirty-two looks of X97 (wall), X98 (gate) and X99 (palisade) into books/art.js with their names; --dry writes nothing; --sheet saves the looks side by side, numbered, their anchors marked; --mock saves walls put together from the looks as the game puts them together.
 #
 # The game's geometry is read from the books, not typed here: a tile (D12), the grid's turn and the camera's rise (A1, A2), a building picture's pixels to the unit (D490 q),
 # the heights (D312) and the share of them a wall is drawn at (D709). A tile's run along either run of the tiles is RUN pixels across the screen and DROP down it; a step of
@@ -465,11 +464,6 @@ class Gatehouse:
             ax = mid + k * RUN; ay = self.foot + y(ax) - self.deep / 2; part_, at = trimmed(pic[:, a:b].copy(), (ax - a, ay)); out.append((part_, at, self.walk + y(ax) - ay + at[1]))
         return out
 
-def footing(pic):
-    """The line of a picture's foot, for the band of its side's colour (D490 band): two points, or three where the foot turns (a corner, an end)."""
-    top, low = edges(pic); xs = np.where(low >= 0)[0]; a, b = int(xs[0]) + 1, int(xs[-1]) - 1; chord = low[a] + (low[b] - low[a]) * (np.arange(a, b + 1) - a) / max(1, b - a); off = low[a:b + 1] - chord; m = a + int(np.abs(off).argmax())
-    return [[a, float(low[a]) + 1], [b + 1, float(low[b]) + 1]] if abs(off[m - a]) < 2.5 else [[a, float(low[a]) + 1], [m + 0.5, float(low[m]) + 1], [b + 1, float(low[b]) + 1]]
-
 def gate(sheets, W):
     """The Gate's thirty-two looks from his three-tile gatehouse. A gate piece reads its fellow gate pieces (E3721), so the looks a row of three is given are the three
     thirds of one gatehouse: along the tiles down right 8, 10, 2 and down left 4, 5, 1; straight across the screen 17, 23, 18 or 21, 19, 22; straight up it 25, 31, 26 or
@@ -492,12 +486,12 @@ def gate(sheets, W):
     out = []
     for o in looks:
         e = dict(pic=o['pic'], at=(round(float(o['at'][0]), 1), round(float(o['at'][1]), 1)), row=int(round(o['row'])))
-        if solid(o['pic'])[-3:].any(): e['band'] = footing(o['pic'])
         out.append(e)
-    return out, dict(size=G.size, stone=G.stone, shown=G.shown, raised=G.raised, slant=G.slant, deep=G.deep / (math.cos(TURN) * Q))
+    return banded(out, TOPS), dict(size=G.size, stone=G.stone, shown=G.shown, raised=G.raised, slant=G.slant, deep=G.deep / (math.cos(TURN) * Q))
 
 LEVELS = "one for each way its four neighbours can be wall, gate or palisade (its level, PB18: the game's 0 or 1 for the tile down right, down left, up left, up right, read as a number from 0 to 15), then sixteen for a stepped run laid straight across or up the screen (16 and on: 16, 8 for up, 4 for the lower or right-hand steps, 2 if a piece lies before it, 1 if one lies after)"
 NAME = {'wall': "the Wall's thirty-two pictures (v234, his wall kit of Dec 24, N891, put together by tools/art/kit.py: his one wall section cut to whole battlements of one tile's run, sheared to the game's slant, its far edge faded into the art a tile before so neighbours meet without a seam, raised to the book's height by repeating its own courses, and mirrored for the second direction; a wall's end is his end piece; where a wall turns or meets another the two sections are joined, the battlements running round the turn, with no tower, since his own corner, T and crossing drawings are each at their own size and would not meet the section at the tile's edge; where it stands alone, his lone post; his wall drawn straight across and straight up the screen for a stepped run), " + LEVELS + "; at, row and rise as before; from: the height the wall is drawn at, so the game's own raising adds nothing; band: the side's colour along the foot of a look whose foot is one straight line (D490 pics band, as the Gate and every building carries it), since this kit has no tower to fly a flag from: a run, a run's meeting with another on its far side and a run across the screen carry it, cut to their own tile's run; an end, a turn toward or away from the eye, a crossing and a run laid up the screen do not, the runs beside them do",
+        'gate': "the Gate's thirty-two pictures (v235, his three-tile gatehouse of Dec 24, N891, put together by tools/art/kit.py: sheared to the game's slant, made three tiles long, raised to about twice the wall's height by his ruling, N892, a third of the raising given to its doors and the rest to the stone over the arch, and cut in three at the tiles' edges; drawn along either run of the tiles, straight across the screen and straight up it), indexed as the Wall's are, " + LEVELS + "; own: a gate piece that has a fellow gate piece beside it is given its look by its fellows alone (E3721), so a row of three is the three thirds of one gatehouse: its two ends and its doors; along the tiles down right 8, 10, 2 and down left 4, 5, 1; across the screen 17, 23, 18 or 21, 19, 22; up it 25, 31, 26 or 29, 27, 30; every other look is the middle third of its run, the doors, for a piece with no fellow; band: the threshold in its side's colour; from: the height it is drawn at, so the game's own raising adds nothing",
         'palisade': "the Palisade's thirty-two pictures (v234, his palisade kit of Dec 24, N891, put together by tools/art/kit.py as the Wall's are: his row of stakes cut to whole stakes of one tile's run, sheared to the game's slant and mirrored for the second direction, his end piece, his lone post, his stakes drawn straight across and straight up the screen for a stepped run; drawn as tall as the sheet has them at that size; band as the Wall's), " + LEVELS}
 
 def entry_line(code, e): return f' "{code}": ' + json.dumps(e, ensure_ascii=False, separators=(',', ':'))
@@ -524,4 +518,5 @@ def main():
     if dry: return
     written('X97', 'wall', W, {'from': round(said['shown'], 2)}, NAME['wall'], ['N891', 'N699', 'N683'])
     written('X99', 'palisade', F, {}, NAME['palisade'], ['N891', 'N699', 'N683'])
+    written('X98', 'gate', Gt, {'from': round(saidG['shown'], 2), 'own': 1}, NAME['gate'], ['N891', 'N892', 'N699', 'N683', 'N881'])
 if __name__ == '__main__': main()
