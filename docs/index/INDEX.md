@@ -2784,6 +2784,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3728 |  | The Pasture's card (N883, pick 3: chosen on its card). Its row carries Oxen, or Sheep once it keeps oxen (the screen book's row, shown on th |  |
 | E3729 |  | The engines' yoke line on the War card (N883, pick 1: \Yoke oxen\, greyed with the reason when no pair is free). With engines that can be ha |  |
 | E3732 |  | A Move takes broken men, even with the foe still on them (Albert, Dec 24 21:43, N885: \sometimes I guess the army gets scared and runs home  |  |
+| E3730 |  | Ploughing (Albert, Dec 24, N883: \Go for cattle.\, pick 2 of docs/log/Cattle-2026-12-24.md: a pair yoked to a Farm lets that Farm's farmer a |  |
+| E3731 |  | The Farm's card (N883, pick 2). Its row carries Plough, or Unyoke once a pair is yoked to it (the screen book's row, on the player's own bui |  |
 
 ## ground
 
@@ -3246,7 +3248,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D372 | a group marches on one route (measured Nov 11: twenty picked soldiers each searched the whole way at every tap, a step stalled up to 104 ms, a tap on water 215  | {near: 12, tries: 600, stagger: 0.05, most: 2, snap: 8} | N325 |
 | D373 | Defend answers the foe striking what is worth most: your hall, then your people, a building, a soldier (the order Claude proposed Nov 11 15:39; the numbers only | {seat: 4, folk: 3, bld: 2, soldier: 1} | N325 |
 | D375 | Prep (Albert, Nov 11, talk; yes Nov 12 05:27): every villager boards up the nearest building. add: the health boarding adds, as a share of the building's own, + | {add: {wood: 0.5, stone: 1}, back: 0.5, time: {wood: 0.25, stone: 0.5}, cost: {wood: 0.2, stone: 0.3}, least: 30, planks: 4, techs: [fortpos | N326 |
-| D376 | (v237: graze, an ox at its Pasture, and haul, an ox yoked to an engine or walking to it; E3726) every job a unit may hold (N30, the job door E1041): a job not i | [idle, walk, gather, carry, back, wait, build, repair, raise, board, school, inside, shelter, march, hold, fight, rout, follow, scout, sab,  | N326 |
+| D376 | (v238: plough, an ox yoked to a Farm; E3730) (v237: graze, an ox at its Pasture, and haul, an ox yoked to an engine or walking to it; E3726) every job a unit ma | [idle, walk, gather, carry, back, wait, build, repair, raise, board, school, inside, shelter, march, hold, fight, rout, follow, scout, sab,  | N326 |
 | D377 | who gives way when two people meet (Albert, Nov 13 09:39, N339): each has a level by what it is doing: at work (standing at a task: gathering, building, holding | {work: 3, move: 2, rest: 1, working: [gather, build, hold], resting: [idle, wait]} | QCJ; N339; N344 |
 | D378 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {fish: {r: 2}, bush: {r: 8, root: 0.25}, bld: {r: 2, root: 0.25}} | QY; N365; N353; N776; N780 |
 | D379 | a trade road, tiles: w its worn width, the Twelve Tables' 8 feet for a straight road, 2.45 m; clear the strip each side kept clear underneath, the Statute of Wi | {w: 1.96, clear: 48.77, rim: 0.96, waves: 6, dim: 1.3, wave: 40, cost: 3, soft: 2, cut: 0.25, ford: 8} | N372; N373; N374; N379; N381; N383; N398; N407 |
@@ -3352,7 +3354,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D740 | a unit's pictures in a file of their own (Albert, Dec 23, N852: "Bring them all in. Do all the new art. All the photos. Everything."; "You'll have to raise it m | {of: [archer, arquebus, ballista, bandit, bear, bison, boar, bombard, caravan, carrack, cata, catapult, chariot, crossbow, deer, elephant, e | N852; N853; N844 |
 | D739 | a crowded find (Albert, Dec 23 2026, his Siege match on v218, N849: "Why next to bush but not working"; twenty villagers sent at one bush of a patch of fifteen  | {spread: 4, reach: 3, check: 1, glow: 2.2} | QX; N849; N852 |
 | D738 | what a shop leaves in the store (P11, the open list item 131: "Your Mints may turn stone into gold you don't need"; his match of Nov 23, the list's note: his tw | {of: [stone, wood, food], steps: [0, 500, 1000, 2500, 5000], start: 500} | N851 |
-| D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4} | N797; N808; N883; N884 |
+| D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough} | N797; N808; N883; N884 |
 
 ## screen
 
@@ -3429,7 +3431,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | BR1 | House | [House, Health, Burn, Research, Repeat] | N144; N206 |
 | BCR1 | Market | [Trade, Spawn, Burn, Health, Research] | N144; N195; N206 |
 | BCR2 | Bar | [Burn, Care, Health] | N144; N206 |
-| BCL1 | Farm | [Field, Health, Soil, Repeat] | N144; N170 |
+| BCL1 | Farm | [Field, Health, Soil, Repeat, Yoke] | N144; N170 |
 | BCL2 | Tree farm | [Field, Health, Repeat] | N144; N170 |
 | BCL3 | Pasture | [Field, Health, Flock, Repeat] | N144; N170 |
 | BCL4 | Quarry | [Field, Health, Research, Repeat, Store] | N144; N235; N342 |

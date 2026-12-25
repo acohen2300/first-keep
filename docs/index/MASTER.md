@@ -946,6 +946,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1221** remember the ice answer this winter or this game
 - **E3600** P18, the standing order to send the wounded back (Claude's call in the record of Dec 21, his to over · P18 (N150)
 - **E3728** The Pasture's card (N883, pick 3: chosen on its card). Its row carries Oxen, or Sheep once it keeps  · N883 · D741 (N797, N808, N883, N884)
+- **E3731** The Farm's card (N883, pick 2). Its row carries Plough, or Unyoke once a pair is yoked to it (the sc · N883
 - **E3729** The engines' yoke line on the War card (N883, pick 1: "Yoke oxen", greyed with the reason when no pa · N883
 - **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
@@ -1388,6 +1389,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E353** a cut-out plot is replanted at D222's share of its price and is full again; from a drop-off, every c · D222 (N170, N235, N599)
 - **E3726** Yoking (N883, pick 1: a pair is yoked to one engine from the engine's own row; the oxen walk with it · N883 · D741 (N797, N808, N883, N884) · D376 (N326)
 - **E3727** The team stands in front of its engine. While the yoke is on the two oxen are set D741.ahead tiles a · D741 (N797, N808, N883, N884)
+- **E3730** Ploughing (Albert, Dec 24, N883: "Go for cattle.", pick 2 of docs/log/Cattle-2026-12-24.md: a pair y · N883 · D741 (N797, N808, N883, N884)
 - **E3283** P12, item 4 (N745, N746): a field worked until it is worn out is sown again by its worker at once wh · P12 (N150) · N745 · N746 · D222 (N170, N235, N599)
 - **E3284** P12, item 4: each beat a villager idle beside the worn-out field he worked (it is still his told pos · P12 (N150)
 - **E354** send a hunter: the given villager, or the nearest idle one, else the nearest from other work (not a 

@@ -1,8 +1,12 @@
-# Build (v238 (Dec 24, from v237: its record 450e02a). His fault of 21:43 (N885): "the army gets scared and runs home and I can't stop them to come back": a Move takes broken men, as he ruled Dec 2 (N599, E2792); E3732.)
-450e02a
-combat.js
+# Build (v239 (Dec 24, from v238: its record 0788274). Cattle, second part (P32; N883, pick 2): a pair yoked to a Farm lets its farmer also work one Farm touching it; the Plow research first.)
+0788274
+econ.js
+menu.js
+books/measure.js
+books/shells.js
+books/words.js
+books/screen.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/build.txt
 tools/kept.json
