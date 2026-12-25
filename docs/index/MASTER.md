@@ -1168,6 +1168,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2953** (N674) a held soldier of his wears a gold bar under his feet, picked or not, so hold can be seen on  · N674
 - **E2969** (v186; Albert, Dec 13, N676: "I asked for 3 markers - empty - some - full and a weight marker that s · N676 · N673
 - **E2970** (v186; Albert, Dec 12, N673: the boat should "cast a light or beam onto the ground" showing where un · N673
+- **E3751** The ambush on screen (Albert, Dec 23, N852, for the talk: "the Ambush flow on screen (a unit tapped, · N852 · D252 (N190)
 - **E2948** (N673, his rulings 2 and 3) on the map: a ring on a ferry with people aboard, his or an enemy's in s · N673
 - **E2968** (v185; Albert, Dec 13, N676: "visible lines or markers for ambush - and high ground and low ground - · N676
 - **E3145** One rule for saying a floating word (v185's, unchanged): over the group, once, and not again until i · P63 (N676, N852, N844) · J90 (N722)

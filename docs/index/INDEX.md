@@ -828,6 +828,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N894 |  | Ydenberg, R. C. and Dill, L. M., The economics of fleeing from predators, Advances in the Study of Behavior 16 (1986) 229-249: the first mod | opened |
 | N895 |  | Hunter, J. E., Schmidt, F. L. and Judiesch, M. K., Individual differences in output variability as a function of job complexity, Journal of  | opened |
 | N897 |  | Diocletian's Edict on Maximum Prices, AD 301, the chapter on wages: a farm labourer 25 denarii a day with food, a carpenter 50 with food, a  | opened |
+| N902 |  | Albert, Dec 25 2026, by voice from the car and typed after it, his build words of that day. 10:40: \So here's the word for tomorrow. Quote,  | opened |
 
 ## colours
 
@@ -2810,6 +2811,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3748 |  | A thing reads its shell's ticks from one record that it carries (Albert, Dec 24: \the entire game is supposed to be similar to an ECS system |  |
 | E3749 |  | The grids that file units, buildings and claimed spots by place are plain tables indexed by cell, not Maps (Albert, Dec 25: \build\ for unit |  |
 | E3750 |  | A kept list of the buildings that share a fact of their shell (Albert, Dec 25: \build\ for unit storage; the paper's member lists). bldsWher |  |
+| E3751 |  | The ambush on screen (Albert, Dec 23, N852, for the talk: \the Ambush flow on screen (a unit tapped, then Ambush, the nearest place an ambus |  |
 
 ## ground
 
@@ -4234,4 +4236,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J161 | the trade routes' board (P11, the open list item 80; Albert, Dec 15, N677: "I'm still not using the trade routes because I don't have a good interface"; Dec 23, | {title: Trade routes, open: Routes, noMarket: Build a Market first (Build, Work): it trains caravans and is where they load., none: No carav | N677; N195 |
 | J162 | cattle (v237, P32; Albert, N883: "Go for cattle."): the Pasture's tile (toOxen with its price, toSheep), why it is greyed (site, yoked; the price by the cost li | {toOxen: Oxen, toSheep: Sheep, site: Not built yet., yoked: Its pair is yoked: unyoke them first., ask: Oxen: the flock is sold off and it c | N883 |
 | J163 | the villagers' six characters (Albert, Dec 24 2026, N879 and N882; D742, in the same order): labels, the word that stands beside Villager on the card when one v | {labels: [Steady, Sturdy, Quick, Bold, Wary, Deft], lines: [Steady: the measure. Every number as given: no gift, no cost., Sturdy: carries { | N879; N882 |
+| J164 | the words on an ambush's pennant on the map (E3751; Albert, Dec 23, N852: "the Ambush flow on screen"): while its men are still going to ground, how many lie hi | {going: {n} of {m} in, set: {n} hidden} | N852; N902 |
 

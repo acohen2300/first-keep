@@ -2954,6 +2954,28 @@ async def dec25_grid():
         return o, pg.errors[:2]
 
 
+async def dec25_ambushflow():
+    """Dec 25 (Albert, Dec 23, N852: the Ambush flow on screen; Dec 25: "sorted and executed"; E3751). In the test world, rivals' waves held back: eight Spearmen of his are set down by cover near his Town Center and told to lie in ambush; the marks are read at once, and again when all lie hidden, with the floating words; six Archers of his are set down a dozen tiles off and picked, and the lure's line is read; the Spearmen are picked instead, then nobody; the ambush is called up and the marks read again. Returned: each reading."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2); J = pg.evaluate
+        o = await J(r"""(() => { const h = fk.seatOf(0), N = fk.N, hk = h.j * N + h.i, tl = (a, b) => Math.hypot((a % N) - (b % N), Math.floor(a / N) - Math.floor(b / N));
+          for (const u of fk.units().slice()) if (WAR.armed(u) || (u.side < 0 && fk.stat(u.code, u.side, 'atk') > 0)) WAR.die(u, null, 'test');
+          let q = null, way = null; for (let r = 30; r <= 60 && q == null; r += 6) for (const [ax, ay] of [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const k = WAR.coverNear(hk + ay * r * N + ax * r); if (k == null || tl(k, hk) < 26) continue; for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) { let ok = true; for (let d = 3; d <= 18 && ok; d++) { const p = k + dy * d * N + dx * d; if (!fk.walkable(p) || FK.cover(p)) ok = false; } if (ok) { q = k; way = [dx, dy]; break; } } if (q != null) break; }
+          if (q == null) return { found: false, why: 'no place' }; const [dx, dy] = way, at = (d) => q + dy * d * N + dx * d, mk = (c, k, n) => Array.from({ length: n }, (_, i) => fk.spawn(c, 0, k + (dx ? i * N : i), fk.rng));
+          const SP = mk('UM1', at(4), 8); FK.select(null); const got = WAR.ambush(SP), m0 = MENU.ambushMarks(); window.AF = { SP, q: got, far: at(15), mk };
+          return { found: SP.every(Boolean) && got != null, first: m0.map((A) => [A.k === got, A.n, A.lying, A.set, A.tiles.length]), line0: MENU.lureLine() }; })()""")
+        if not o.get('found'): return o, pg.errors[:2]
+        for _ in range(40):
+            await run.step(pg, 1)
+            if await J("AF.SP.every((u) => u.hid)"): break
+        await run.step(pg, 1)
+        o['set'] = await J(r"""(() => { const m = MENU.ambushMarks(); return [m.length, m[0] && m[0].n, m[0] && m[0].lying, m[0] && m[0].set, MENU.floats().filter((f) => f.w === 'ambush').length, AF.SP.every((u) => u.hid)]; })()""")
+        o['lure'] = await J(r"""(() => { const L = AF.mk('UM2', AF.far, 6); AF.AR = L; FK.select(L); const a = MENU.lureLine(), c = WAR.centreOf(L); FK.select(AF.SP); const b = MENU.lureLine(); FK.select(null); const n = MENU.lureLine(); return [L.filter(Boolean).length, !!a && a[1] === AF.q, !!a && Math.hypot(a[0].bx - c.bx, a[0].by - c.by) < 1, b, n]; })()""")
+        o['risen'] = await J("(() => { WAR.rise(AF.SP); FK.select(AF.AR); return [MENU.ambushMarks().length, MENU.lureLine()]; })()")
+        pg.meant = True
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -6799,6 +6821,11 @@ async def check_game():
     gr, gre = await dec25_grid()
     rule('the grid that files units by place finds the same units as a plain look at every unit (E3749; the grid is a plain table indexed by cell: on v248 it was a Map made anew each step): 240 soldiers set down over the whole map, its corners past nought and past the map\'s side among them; for forty of them and three reaches the units found near are those a plain look finds under the same test; buildings near twelve places are found; two units moved far off the board find each other', gr.get('put', 0) >= 200 and (gr.get('span') or [0, 0, 1])[0] < 0 and (gr.get('span') or [0, 0, 1])[1] > (gr.get('span') or [0, 0, 1])[2] and gr.get('asked') == 120 and gr.get('found', 0) > 100 and gr.get('bad') == 0 and gr.get('far') == [1, True] and gr.get('bfound', 0) > 0 and gr.get('bbad') == 0 and gr.get('map') == [False, True] and not gre, f"{gr}; errors {gre}")
     rule('a kept list of buildings by a fact of their shell is the plain filter of every building, in its order, and is renewed when a building is raised (E3750): the list of seats and houses equals the filter; asked twice it is the same list; after a House is raised it is a new list that holds the House and equals the filter again', (gr.get('list') or [0, False, False])[0] > 0 and (gr.get('list') or [0, False, False])[1:] == [True, True] and gr.get('raised') == [True, True, True, True] and not gre, f"{gr}; errors {gre}")
+    af, afe = await dec25_ambushflow()
+    af1 = (af.get('first') or [[False, 0, 0, True, 0]])
+    rule('an ambush of his is marked where it lies as soon as it is ordered (E3751; Albert, Dec 23: "the nearest place an ambush can lie shown as a green loading area like a ferry\'s"): eight Spearmen told to lie in ambush by cover give one mark at the ambush\'s own place, counting eight men, not yet set, with at least one lit tile; no lure line while nobody is picked', af.get('found') is True and len(af1) == 1 and af1[0][0] is True and af1[0][1] == 8 and af1[0][3] is False and af1[0][4] >= 1 and af.get('line0') is None and not afe, f"{af}; errors {afe}")
+    rule('the mark says when the ambush is set (E3751; "how it is set once loaded"): when all eight lie hidden the one mark counts eight lying and is set, and the words Ambush set have floated once', (af.get('set') or [0])[:4] == [1, 8, 8, True] and (af.get('set') or [0, 0, 0, 0, 0])[4] == 1 and not afe, f"{af}; errors {afe}")
+    rule('the lure is shown before it is ordered, and the marks go with the ambush (E3751): with six Archers of his picked a dozen tiles from the set ambush, the line runs from their middle to the ambush\'s place; with the hidden men picked, or nobody, there is no line; called up, the ambush leaves no mark and no line', (af.get('lure') or [0])[:3] == [6, True, True] and (af.get('lure') or [0, 0, 0, 1, 1])[3:] == [None, None] and af.get('risen') == [0, None] and not afe, f"{af}; errors {afe}")
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

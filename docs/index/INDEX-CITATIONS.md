@@ -772,7 +772,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N849** [design] Albert, Dec 23 2026, while playing The Siege on v218 (his 12-minute log). 06:29, with two pictures: "What are  → C79, D737, D739
 - **N850** [design] Albert, Dec 23 2026. 07:21, of the Trebuchets of his 184-minute match (N848): "What was wrong with the treb?"  → D718
 - **N851** [design] The Mint and the stone, and the rivals' idle stores (the open list of Dec 19, docs/log/Open-2026-12-19.md, sec → D738
-- **N852** [design] Albert, Dec 23 2026, 08:58, his answers to Claude's twenty-nine open calls of 08:14 (the numbers are that list → X140, C82, D67, D108, D138, D291, D718, D740, D739, SN2, SN34, UM24, P63
+- **N852** [design] Albert, Dec 23 2026, 08:58, his answers to Claude's twenty-nine open calls of 08:14 (the numbers are that list → X140, C82, D67, D108, D138, D291, D718, D740, D739, SN2, SN34, UM24, P63, J164
 - **N853** [web] GitHub Docs, GitHub Pages limits (read Dec 23 2026 through a search excerpt of the page): published GitHub Pag → D740
 - **N854** [design] Albert, Dec 23 2026, 09:19, to Claude's answers on the open calls: "7. Brown and yellow make sense. Can we fad → X140, C81, C83, D311
 - **N855** [design] Albert, Dec 23 2026, on who makes the units' game pack. 11:52, asked which chat the 09:09 brief was for: "Art  → named by no entry
@@ -818,3 +818,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N894** [science] Ydenberg, R. C. and Dill, L. M., The economics of fleeing from predators, Advances in the Study of Behavior 16 → D742
 - **N895** [science] Hunter, J. E., Schmidt, F. L. and Judiesch, M. K., Individual differences in output variability as a function  → D742
 - **N897** [history] Diocletian's Edict on Maximum Prices, AD 301, the chapter on wages: a farm labourer 25 denarii a day with food → D742
+- **N902** [design] Albert, Dec 25 2026, by voice from the car and typed after it, his build words of that day. 10:40: "So here's  → J164
