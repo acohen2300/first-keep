@@ -102,6 +102,9 @@ def check_rules():
     # a comment code ends its line: anything after // E123 on the same line is commented out (Nov 23: a code put mid-line silently cut the rest of hit())
     cut = [f'{f}:{n}' for f in CODE for n, l in enumerate((ROOT / f).read_text(encoding='utf-8').split('\n'), 1) for m in re.finditer(r'// (E\d+)', l) if not re.fullmatch(r'(\s+E\d+)*\s*', l[m.end():])]
     rule('every // E code ends its line, so no code hides behind a comment', not cut, ', '.join(cut[:6]))
+    # E3748 (Dec 25): a question with a fixed tick name reads the thing's record, tix(t).Name; has() is for a name held in a variable. On v248 384 questions went through has() with a fixed name
+    fixed = [f'{f}:{n}' for f in CODE for n, l in enumerate((ROOT / f).read_text(encoding='utf-8').split('\n'), 1) for m in re.finditer(r"(?<![.\w])(?:FK\.)?has\([^()]*(?:\([^()]*\)[^()]*)*,\s*'[^']+'\s*\)", l)]
+    rule('no question with a fixed tick name goes through has(): it reads the record the thing carries, tix(t).Name (E3748)', not fixed, f'{len(fixed)}: ' + ', '.join(fixed[:6]) if fixed else '')
     # rule 11: every file changed since the build began is named in the build's list; the rest are proven untouched by diff
     import subprocess
     if not BUILD.exists(): rule('rule 11: the build names the files it may change (tools/build.txt)', False, 'no tools/build.txt'); return
@@ -2916,6 +2919,19 @@ async def dec25_sparehand():
         await run.step(pg, 3)
         o['after'] = await J(r"""(() => { const { well, v, n0 } = SP6, F = fk.faults(); return [F.reduce((n, f) => n + f.n, 0) - n0, F.filter((f) => /rateOf|bestFind|look/.test(f.at.join(' '))).length, v.job, v.target === well, ECON.villagersOf(0).filter((u) => u.target === well).length]; })()""")
         pg.meant = True
+        return o, pg.errors[:2]
+
+
+async def dec25_tix():
+    """Dec 25 (Albert: "build" for unit storage; E3748). In a running game: for every shell in the Shells book and every tick any shell carries, the book's own list, has() and the record tix() hands out are compared, asked both of a bare shell code and of a thing; then a unit, a building and a tree of the map are asked, and the unit's listed fields and the save's text are searched for the record; then nothing and an unknown shell are asked, and a write to a record is tried. Returned: shells and ticks counted, the mismatches, and the answers."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2); J = pg.evaluate
+        o = await J(r"""(() => { const SH = FK.SH, codes = Object.keys(SH).filter((c) => Array.isArray(SH[c].ticks)), names = [...new Set(codes.flatMap((c) => SH[c].ticks))], bad = [];
+          for (const c of codes) for (const k of names) { const book = SH[c].ticks.includes(k), a = FK.has({ code: c }, k), b = FK.tix({ code: c })[k], d = FK.tix({ kind: 'unit', code: c })[k]; if (a !== book || b !== book || d !== book) bad.push([c, k, book, a, b, d]); }
+          const U = fk.units(), u = U[0], v = U.find((x) => x !== u && x.code === u.code), w = U.find((x) => x.code !== u.code), b = FK.blds()[0], tree = fk.things().find((t) => !t.code && t.kind !== 'bld' && FK.KIND[t.kind]);
+          const one = { same: !!v && FK.tix(u) === FK.tix(v), other: !!w && FK.tix(u) !== FK.tix(w), keys: Object.keys(u).includes('tix') || Object.keys(b).includes('tix'), own: Object.getOwnPropertyNames(u).includes('tix'), save: /"tix"/.test(pack()), bld: SH[b.code].ticks.every((k) => FK.tix(b)[k] === true), tree: tree ? [tree.kind, SH[FK.KIND[tree.kind].code].ticks.every((k) => FK.tix(tree)[k] === true), names.filter((k) => FK.tix(tree)[k]).length === SH[FK.KIND[tree.kind].code].ticks.length] : null };
+          const none = [names.some((k) => FK.tix(null)[k]), names.some((k) => FK.tix({ code: 'no such shell' })[k]), FK.has(null, names[0]), FK.has(u, 'no such tick')]; let wrote = null; try { FK.tix(u)[names[0]] = !FK.tix(u)[names[0]]; } catch (e) { wrote = 'threw'; } const held = FK.tix(u)[names[0]] === SH[u.code].ticks.includes(names[0]);
+          return { shells: codes.length, ticks: names.length, bad: bad.slice(0, 4), nbad: bad.length, one, none, held }; })()""")
         return o, pg.errors[:2]
 
 
@@ -6757,6 +6773,10 @@ async def check_game():
     sh, she = await dec25_sparehand()
     shs, sha = sh.get('set') or [False, 1, True, 'not run'], sh.get('after') or [1, 1, '', True, 0]
     rule('a villager sent to a Well that has its tender does not break the work search (E3747; found by the whole check on v247\'s code: with a shop still a site anywhere, the order threw "reading \'rate\'" of nothing, and again at every look): his Well has its one tender and his Workshop is laid and not finished; a second villager sent to the Well: the order throws nothing, three seconds on the game has logged no fault, he does not hold the Well and it has its one tender still', sh.get('found') is True and shs[0] is True and shs[1] < 1 and shs[2] is False and shs[3] is None and sha[0] == 0 and sha[1] == 0 and sha[3] is False and sha[4] == 1 and not she, f"{sh}; errors {she}")
+    tx, txe = await dec25_tix()
+    txo = tx.get('one') or {}
+    rule('a thing reads its shell\'s ticks from one record (E3748; Albert, Dec 25: "build" for unit storage): for every shell of the Shells book and every tick any shell carries, the record answers as the book lists, asked of a bare shell code and of a thing, and has() answers the same', tx.get('shells', 0) > 100 and tx.get('ticks', 0) > 50 and tx.get('nbad') == 0 and not txe, f"{tx}; errors {txe}")
+    rule('the record rides on the thing and is not one of its fields (E3748): two units of one shell carry the same record and a unit of another shell another; it is not among a unit\'s or a building\'s listed fields and not in the save\'s text; a building and a tree of the map answer every tick of their shells; nothing and an unknown shell answer no tick; a write to a record changes nothing', txo.get('same') is True and txo.get('other') is True and txo.get('keys') is False and txo.get('own') is True and txo.get('save') is False and txo.get('bld') is True and (txo.get('tree') or [0, False, False])[1:] == [True, True] and tx.get('none') == [False, False, False, False] and tx.get('held') is True and not txe, f"{tx}; errors {txe}")
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

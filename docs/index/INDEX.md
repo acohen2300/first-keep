@@ -2807,6 +2807,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3745 |  | Ground is asked for the man who is to stand on it (the war review of Dec 24, finding W15; N890). A place asked with nobody named reads stand |  |
 | E3746 |  | A site that is felled pays its destroyer by how far it was built (the war review of Dec 24, finding W17; N890; D233). The share of a fallen  |  |
 | E3747 |  | A villager with nothing to look for goes idle (found by the whole check on v247's code, Dec 25, in the computers' oxen test). A place that g |  |
+| E3748 |  | A thing reads its shell's ticks from one record that it carries (Albert, Dec 24: \the entire game is supposed to be similar to an ECS system |  |
 
 ## ground
 

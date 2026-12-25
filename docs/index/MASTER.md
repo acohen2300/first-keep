@@ -13,6 +13,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E5** S the shells (books/shells.js): a row names its layer, ticks its capabilities (SC) and points each s
 - **E2180** ticked(cap) lists the shells that tick a capability, in book order; the shells never change in a mat
 - **E708** a shell's ticks as a Set, built once from the Shells book: has() is asked hundreds of thousands of t
+- **E3748** A thing reads its shell's ticks from one record that it carries (Albert, Dec 24: "the entire game is
 - **E6** The frames (QBD). The grid is square in its own frame; the board frame is the grid turned A1 about t · QBD (N66) · A1 (N90, N625, N626) · A2 (N91, N625, N626)
 - **E2884** The ground is drawn flat (v155, the water map, piece one; Albert, Dec 8 20:19 and 21:07, N629). toVi · N629 · A10 (N629)
 - **E7** QBE: the most a tile may step up or down over its own width and still be a slope · QBE (N64)
