@@ -1,9 +1,8 @@
-# Build (v256: on Hard the strength map counts walls, picks the breach and bends the wave's road round his strength)
-32a890f
+# Build (v257: a Move sends the men who have a way when the man at the group's middle has none, and says how many stay)
+c58b872
 index.html
-ai.js
 combat.js
-books/measure.js
+books/words.js
 books/comments.js
 books/citations.js
 tools/check.py

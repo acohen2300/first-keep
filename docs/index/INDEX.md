@@ -835,6 +835,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N906 |  | Albert, Dec 25 2026, 17:58, on reading that v253's Hard computers weigh his six nearest buildings: \I thought we were using a heat map for t | opened |
 | N907 |  | Albert, Dec 25 2026, by voice from the car (09:45 to 10:03, his words as the call's record gives them) and typed at 12:39, on Turtle mode. T | opened |
 | N908 |  | Albert, Dec 25 2026, typed at 19:53 and 19:55, after v254 (the heat map leads on Hard) and after sending the log of his 200-minute v248 matc | opened |
+| N909 |  | Albert, Dec 25 2026, 19:46: his log of a 200-minute match on v248 (Normal, Plains, fertile land, seed 360623247, Rival on; won at 199:44, sc | opened |
 
 ## colours
 
@@ -2824,6 +2825,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3755 |  | The strength map, read on Hard alone (Albert, Dec 25, N902: \a hard only\; \Yes build.\; his Dec 24 words on his v224 match, N867: \Had it f |  |
 | E3757 |  | Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: \the concept is there's a countdown and then a war\; a |  |
 | E3758 |  | Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: \For the heatmap, does it consider walls as  |  |
+| E3759 |  | A Move sends the men who have a way (v257; Albert's log of his 200-minute v248 match, N909; his Dec 24 words, N885: \I can't control the arm |  |
 
 ## ground
 
@@ -4216,7 +4218,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J46 | the Start page's Fog of war row (Albert, Nov 9 item 6, 19:37: it should have been there) | {label: Fog of war, on: On, off: Off} | N287 |
 | J47 | the crossing card when the way runs through woods (Albert, Nov 9 19:59) | {title: Through the woods?, lead: The woods slow the march and break the line: arrows are lost in the trunks, and every man fights his own f | N287 |
 | J48 | the Daily challenge: its row's label, why the dangers can't be tapped while it is on (Albert, Nov 10, #14), and the ordinals for rank in the Top Info Ribbon (#2 | {label: Daily Challenge, set: Today's challenge sets this., ranks: [1st, 2nd, 3rd, 4th], idle: idle, army: army} | N306 |
-| J50 | the Controller's words the War card still says: why a button cannot act, and what it says once it has (Albert, Nov 11; its buttons, pages and Execute went with  | {why: {none: No soldiers picked, spot: Tap a spot on the map, noAttack: No one is under attack, wardTap: Tap one of yours to guard it., busy | N325; N465; N656 |
+| J50 | the Controller's words the War card still says: why a button cannot act, and what it says once it has (Albert, Nov 11; its buttons, pages and Execute went with  | {why: {none: No soldiers picked, spot: Tap a spot on the map, noAttack: No one is under attack, wardTap: Tap one of yours to guard it., busy | N325; N465; N656; N909 |
 | J51 | the Market's Sell and Buy, the Workshop's Make, a camp's Hire, a caravan's route and why it stands idle (Audit D, Albert Nov 11 09:52: show it all; Nov 11 22:48 | {sell: Sell, buy: Buy, short: Needs {n} to sell, gold: Not enough gold, make: Make, hire: Hire, route: Trade route, routed: Caravan set on t | N322; N326 |
 | J52 | Prep's words | {started: Prep: everyone boards up., short: Not enough wood or stone to board every building., off: The boards come off. Back to work., earl | N326 |
 | J53 | the pace meter's second line: the drawing layers, in the order they are drawn (N29) | [land, clouds, things, fog, marks, sky, lights] | N208 |

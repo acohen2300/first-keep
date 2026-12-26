@@ -343,6 +343,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3661** The chase asks the land first (review W1, N880; N874). A soldier's chase names a budget (D147), and  · W1 (N84, N108, N109, N110, N181, N524) · N880 · N874 · D147 (N114) · N470
 - **E3741** The door remembers under a budget too (the paper "Boats as units", stage 0; Albert, Dec 24: boats ar
 - **E2686** A remembered no-way is forgotten as soon as the land changes (a wall or building taken down or raise
+- **E3759** A Move sends the men who have a way (v257; Albert's log of his 200-minute v248 match, N909; his Dec  · N909 · N885
 - **E1309** findPath, the way for everyone (Albert, Nov 21, N447): a caller that names a budget gets exactly tha · N447
 - **E90** most: the tiles it may open before giving up The search is weighted (f = g + D.tries.weight × h, N44 · N446
 - **E2716** A way through: the same search, but the tiles of the buildings in thru (a foe's walls, gates, houses
@@ -1011,7 +1012,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
 - **E1130** the building card's parts (Design 13, N390): KB its numbers and lists (SN47), KW its words (J60), KP · N390 · SN47 (N390) · J60 (N390)
 - **E201** war mode: Albert's War rows. Left the people's orders, the middle box (map, squads and their dials, 
-- **E731** the Controller's parts (Albert Nov 11, N325): its words J50, its sizes SN41, its thin icons SN42, it · N325 · J50 (N325, N465, N656) · SN41 (N325) · SN42 (N325) · C37 (N325) · N25
+- **E731** the Controller's parts (Albert Nov 11, N325): its words J50, its sizes SN41, its thin icons SN42, it · N325 · J50 (N325, N465, N656, N909) · SN41 (N325) · SN42 (N325) · C37 (N325) · N25
 - **E3525** His men running are marked as his men struck are (Dec 20, P24's open part: a rout was told by its ho · P24 (N150, N176) · N662
 - **E3534** A rival's standing Wonder is one of the alert places: the map's edge points to it while it is off th · N662 · N793
 - **E1104** the two look buttons beside Home on the top row: the alert red while something is under attack, the  · N378 · N397
@@ -1682,7 +1683,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3663** A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for ord · N874 · D372 (N325)
 - **E1000** the route of an order: the soldier nearest the middle of the group finds the way once; each other so · D372 (N325) · N447
 - **E3187** v198, P25, the open list's item 139 ("Tap to move and they don't move", never reproduced; found by a · P25 (N150, N176)
-- **E1001** a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it ca · D372 (N325) · J50 (N325, N465, N656)
+- **E1001** a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it ca · D372 (N325) · J50 (N325, N465, N656, N909)
 - **E391** a foe building in the way is struck (Mid's findBlocker)
 - **E1480** a soldier with no way to its foe (N470), its numbers (D400) · N470 · D400 (N470)
 - **E1481** what is in a soldier's way to its foe: the tiles on the straight line from it to the foe, one by one
@@ -1829,6 +1830,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
 - **E2909** The fishing boat's round (v165; Albert, Dec 8, N642: fish as "flat berries"; D481). The boat is not  · N642 · D481 (N640, N642, N643, N644) · N365
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
+- **E3759** A Move sends the men who have a way (v257; Albert's log of his 200-minute v248 match, N909; his Dec  · N909 · N885
 - **E2766** A Move notes its forward, the way from the group's middle to the place (Albert, Nov 28: "toward the 
 - **E1567** the order is marked; an order at a foe is marked foe (E1291) and, when the foe is a unit in a group,
 - **E1002** Defend (Albert Nov 11, N325: 'Defend goes right to the attack', no spot to pick): of the foes now st · N325 · D373 (N325)
