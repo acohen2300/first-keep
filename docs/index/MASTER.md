@@ -313,9 +313,12 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E789** clear off: everyone of yours on the ice goes to the nearest land
 - **E790** each beat the ice under every loaded tile of deep water is weighed (a thaw leaves them on ice too th
 - **E2849** What a bay bears (v142, D471, N616). Every beat, for each finished piece with somebody on it, the ma · D471 (N615, N616, N617) · N616
+- **E3810** What stands on a bridge is weighed in one place (Dec 26, N935; his 225-minute Islands match, N926: 4 · N935 · N926 · D471 (N615, N616, N617)
 - **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
 - **E3227** A new match clears the reach of the last one and his remembered ice answer (a load after the start b
 - **E2621** the ice's holes and cracks: none at a new game; they go in the save and come back on load, so broken
+- **E3811** No walker steps onto a bridge that is full (Dec 26, N935; whatever one can do all can do: every side · N935
+- **E3812** A walker on a bridge, or whose way leads over one, does not cut a corner over water (Dec 26, N935; f · N935
 - **E328** a gate is walkable only to those its owner does not count a foe: asked of combat.js by the shut hook
 - **E2501** the failing load (E1540) is for the way off only: one standing on the ice may step where it holds hi
 - **E2502** ice-shy (E1017) and go around keep a walker off the ice, but never shut the way off for one already 
@@ -1438,6 +1441,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E353** a cut-out plot is replanted at D222's share of its price and is full again; from a drop-off, every c · D222 (N170, N235, N599)
 - **E3726** Yoking (N883, pick 1: a pair is yoked to one engine from the engine's own row; the oxen walk with it · N883 · D741 (N797, N808, N883, N884) · D376 (N326)
 - **E3727** The team stands in front of its engine. While the yoke is on the two oxen are set D741.ahead tiles a · D741 (N797, N808, N883, N884)
+- **E3811** No walker steps onto a bridge that is full (Dec 26, N935; whatever one can do all can do: every side · N935
 - **E3730** Ploughing (Albert, Dec 24, N883: "Go for cattle.", pick 2 of docs/log/Cattle-2026-12-24.md: a pair y · N883 · D741 (N797, N808, N883, N884)
 - **E3283** P12, item 4 (N745, N746): a field worked until it is worn out is sown again by its worker at once wh · P12 (N150) · N745 · N746 · D222 (N170, N235, N599)
 - **E3284** P12, item 4: each beat a villager idle beside the worn-out field he worked (it is still his told pos · P12 (N150)
@@ -1785,6 +1789,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3597** P18 item 171, the lure: a feigned flight into an ambush, for every side (Albert, Dec 21, N796: a gro · P18 (N150) · N796
 - **E2670** A soldier walking but jammed in a crowd, no further along his road (D454, N566): first he finds his  · D454 (N566, N589, N636) · N566
 - **E2713** Progress is counted in tiles of road left, not the straight line to his place: a road that bends rou
+- **E3813** Men waiting their turn at a full bridge are a queue, not a jam (Dec 26, N935; E2899's rule widened): · N935
 - **E3058** Only a man who has truly come further along his road marks his order as gaining (P25; found Dec 19 b · P25 (N150, N176) · N566
 - **E2759** A slow walker is not a jammed one (Albert, Nov 28, N589: his engines stood down on a bank): the jam  · N589 · D454 (N566, N589, N636)
 - **E2899** A queue is not a jam (v161, N636; D454). Each time a marcher comes further along his road he stamps  · N636 · D454 (N566, N589, N636) · N566

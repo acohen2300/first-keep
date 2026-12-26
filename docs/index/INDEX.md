@@ -853,6 +853,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N924 |  | The rework's fourth build, Dec 26 2026, from the slow steps left after v272 (N923), timed again on three kept states of his v228 match (spri | opened |
 | N925 |  | The rework's fifth build, Dec 26 2026 (v274), and what the day's five builds came to. Three things, each from the timing of the slow steps l | opened |
 | N926 |  | Albert, Dec 26 2026, 13:52, while the fifth build's whole check ran: \Bullet point the whole pipeline… everything open.. what you need from  | opened |
+| N935 |  | Dec 26 2026, the bridge's step-on rule (E3810 to E3813), built by a helper of Claude's on Albert's v269 match log (N926: 44 of his soldiers  | opened |
 | N937 |  | Dec 26 2026, a helper's build on the day's sprint (N926: the small items, 'war boats on the army cards'; Albert's ask, Dec 24 08:23, N868: \ | opened |
 | N927 |  | Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its settings, Rival on; won; \FYI\). R | opened |
 
@@ -2879,6 +2880,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3793 |  | boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, claimed) finds a tile of the unit's own |  |
 | E3794 |  | boats as units, stage 5, first part (N926; the plan's stage 5; its faults M24 and M28). Who is inside what is kept once: ECON.aboard(thing)  |  |
 | E3795 |  | boats as units, stage 6, first slice (N926; the plan's stage 6): one carry and one drop for all who carry. takers(unit, yield) are the drop- |  |
+| E3810 |  | What stands on a bridge is weighed in one place (Dec 26, N935; his 225-minute Islands match, N926: 44 of his soldiers and 73 of the computer |  |
+| E3811 |  | No walker steps onto a bridge that is full (Dec 26, N935; whatever one can do all can do: every side, the wild, villagers, oxen in the yoke) |  |
+| E3812 |  | A walker on a bridge, or whose way leads over one, does not cut a corner over water (Dec 26, N935; found building E3811: men pushed off thei |  |
+| E3813 |  | Men waiting their turn at a full bridge are a queue, not a jam (Dec 26, N935; E2899's rule widened): while a man of the order has been refus |  |
 | E3820 |  | the War card's box for his war boats (Albert, Dec 24, N868: war boats \need their own slot\ on the army cards; N937). While he has a war boa |  |
 | E3821 |  | (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick from the picked soldiers alone, so a tap on |  |
 | E3796 |  | a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 \whatever one can do all can do\). WAR.attack keeps of |  |
