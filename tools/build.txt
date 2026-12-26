@@ -1,5 +1,5 @@
-# Build (v268: two Ranges train double in the same time, three triple (Albert, Dec 26 06:54): a Train tap goes to the least busy building of its kind, the tapped one first among equals, not to the tapped one until its line is full)
-6d8d4dd
+# Build (v269: each building's line is its own (Albert, Dec 26 07:03: "pretend the ranges are not connected. Each one of three is independent"): a Train tap goes to the building tapped and nowhere else, refused when its line is full; v268's sharing and the Nov 21 carry-over are taken out)
+3a16664
 econ.js
 menu.js
 books/words.js
