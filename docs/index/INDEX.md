@@ -841,6 +841,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N912 |  | Albert, Dec 25 2026, 21:27, on the item \2 ranges\ he had asked to be reminded of at 15:49 (Claude had guessed the two Ranges that fell in h | opened |
 | N913 |  | The log of Albert's 41-minute match on v256 of Dec 25 2026 (Hard, Plains, fertile land, seed 4125351044, Rival on; still playing at 41:10),  | opened |
 | N914 |  | The Natives' engine, stage 1, as the sheet \First Keep: the Natives' engine\ (Claude's, Dec 25 2026, made at Albert's word of 12:42 that day | opened |
+| N915 |  | A forty-five minute Normal match played by the computers alone on v262's code, Dec 26 2026 (seed 1234, the player's side left idle, the bell | opened |
 
 ## colours
 
@@ -2842,6 +2843,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3770 |  | An order is judged from the orderer's own side (v262; the war review of Dec 24, N880, finding W8; N796, whatever one can do all can do; E241 |  |
 | E3771 |  | A computer's soldier who holds a place with nothing to do goes back to the pool (v262; the war review's W18, N880; E2823 mended the same for |  |
 | E3772 |  | The mines' loop walks a copy of the units (v262; the war review's W25, N880): bringing a wall piece down can kill the men standing on it, wh |  |
+| E3773 |  | A wild thing that is after no one neither rings nor holds a computer's alarm (v263, N915). The alarm's rule (E3166) rang it while foes stood |  |
 
 ## ground
 

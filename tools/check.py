@@ -3272,6 +3272,28 @@ async def dec25_orders():
         return o, pg.errors[:2]
 
 
+async def dec26_bell():
+    """Dec 26 (a forty-five minute Normal match on v262's code, seed 1234, N915; E3773, E3166). The test world. (men) With the match paused, the alarm of the computer is rung at a spot where eight of the player's Spearmen stand, its alarm's clock is put back past the All clear's wait, and it takes one turn. (A) The wild within sixty tiles of the computer's Town Center is taken away and one Wolf is stood thirty tiles from it, set back on its spot every ten seconds with no prey; the computer boards up (ECON.prep, as its own boardUp does) and the match runs a hundred and sixty seconds. (wolf) Paused again, its alarm is rung at the Wolf's spot with the clock put back: once with one of its villagers as the Wolf's prey, once with none; a turn each. Returned: for each turn whether the alarm is still on and whether its clock began again; for (A) the alarm, the boards, who is inside and who idle at 60, 100 and 160 seconds, when the boards went up, how many foes the old rule counts within the home reach, and whether the Wolf ever took prey."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        o = {}
+        o['a'] = await J(r"""(() => { fk.fog(false); fk.pause(true); ECON.setBell(Infinity); for (const p of D.players.slice(1)) { AI.per(p).bold = D.ai.turn.never; AI.per(p).waveMin = Infinity; } const p = 2, h = fk.seatOf(p), T = D.tile, R = D.ai.turn.threat * T, m = AI.mind[p], old = D.ai.home.secs + 1, wolf = fromBook('sides').beasts.find((c) => FK.SH[c].name === 'Wolf');
+      for (const u of FK.units().slice()) if (!SIDES[u.side] && Math.hypot(u.bx - h.bx, u.by - h.by) < R * 1.5) fk.vanish(u); for (const u of WAR.armyOf(0)) fk.vanish(u); for (const y in SIDES[p].store) SIDES[p].store[y] += 2000;
+      const spotAt = (tiles, who) => { for (let a = 0; a < 16; a++) { const x = h.bx + Math.cos(a * Math.PI / 8) * tiles * T, y = h.by + Math.sin(a * Math.PI / 8) * tiles * T, k = fk.tileAt(x, y); if (k >= 0) { const f = FK.freeBy(k, who); if (f >= 0 && !FK.river(f)) { const [fx, fy] = FK.tileMid(f), d = Math.hypot(fx - h.bx, fy - h.by); if (d < R * 0.9 && d > tiles * T * 0.8) return f; } } } return -1; };
+      const k = spotAt(30, { code: wolf, side: SIDES.length }), [wx, wy] = FK.tileMid(k), ring = (at) => { ECON.alarm('shelter', p, at); m.ringT = FK.K.t - old; };
+      const S = [...Array(8)].map(() => fk.spawn('UM1', 0, FK.freeBy(k, { code: 'UM1', side: 0 }), fk.rng)); for (const u of S) Object.assign(u, { job: 'hold', stand: true }); ring({ bx: wx, by: wy }); AI.think(p); const men = { war: WAR.atWar(p, 0), on: ECON.alarmOn(p), fresh: m.ringT === FK.K.t, n: S.length }; for (const u of S) fk.vanish(u); ECON.allClear(p);
+      const w = fk.spawn(wolf, SIDES.length, k, fk.rng); window.BELL9 = { p, h, w, m, old, ring, hunted: false, pin: () => { if (w.target) BELL9.hunted = true; Object.assign(w, { bx: wx, by: wy, path: null, target: null }); FK.place(w); }, st: () => { const V = ECON.villagersOf(p); return { on: ECON.alarmOn(p), boarded: ECON.boarded(p), idle: V.filter((u) => !u.inside && !ECON.jobOf(u)).length, ins: V.filter((u) => u.inside).length, v: V.length, near: ECON.foesNear(p, h, R).length, hunted: BELL9.hunted, gone: !!w.gone, far: Math.round(Math.hypot(w.bx - h.bx, w.by - h.by) / T) }; } };
+      fk.pause(false); const was = BELL9.st(); ECON.prep(p); Object.assign(m, { ringT: FK.K.t, boardT: FK.K.t }); return { men, was, grp: WAR.groupOf(w), off: ECON.alarmOn(p) }; })()""")
+        up = None
+        for i in range(16):
+            await run.step(pg, 10); s = await J('(BELL9.pin(), BELL9.st())')
+            if up is None and s.get('boarded'): up = (i + 1) * 10
+            if i in (5, 9, 15): o['A%d' % ((i + 1) * 10)] = s
+        o['up'] = up
+        o['w'] = await J(r"""(() => { const { p, w, m, old, ring } = BELL9, V = ECON.villagersOf(p); fk.pause(true); if (ECON.alarmOn(p)) ECON.allClear(p); ring({ bx: w.bx, by: w.by }); w.target = V[0]; AI.think(p); const hunted = { on: ECON.alarmOn(p), fresh: m.ringT === FK.K.t }; w.target = null; m.ringT = FK.K.t - old; AI.think(p); return { hunted, loose: { on: ECON.alarmOn(p) } }; })()""")
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7206,6 +7228,14 @@ async def check_game():
     rule('a peace is the orderer\'s own peace, and only the player is told of his own (E3770): at peace with the player a computer\'s order at his man is refused and the player is told nothing; the player\'s own order at that computer\'s man is refused and he is told to make it a foe first', odB.get('st') == 'peace' and odB.get('refused2') is True and odB.get('toldMe') == 0 and odB.get('refused3') is True and odB.get('last') == odB.get('foeFirst'), f'{odB}')
     rule('a computer\'s soldier who holds a place with nothing to do goes back to the pool (E3771; the war review\'s W18, N880): marched six tiles with no wave out he holds there with a place of his own; forty seconds and four of his side\'s turns on he is idle with none', od0.get('job') == 'hold' and od0.get('goal') is True and od0.get('wave') is False and od1.get('alive') is True and od1.get('job') in ('idle', 'walk') and od1.get('goal') is False, f'{od0} {od1}')
     rule('the Dec 25 orders test met no error', not ode, f'{ode}')
+    bl, ble = await dec26_bell()
+    bla, bl60, bl100, bl160, blw = bl.get('a') or {}, bl.get('A60') or {}, bl.get('A100') or {}, bl.get('A160') or {}, bl.get('w') or {}
+    rule('a foe\'s soldiers at the raid\'s spot hold a computer\'s alarm (E3166): with eight of the player\'s Spearmen there and the alarm quiet past its wait, its next turn leaves the alarm on and starts the wait again', (bla.get('men') or {}).get('war') is True and (bla.get('men') or {}).get('on') is True and (bla.get('men') or {}).get('fresh') is True, f"{bla.get('men')}")
+    rule('the scene is what it says: one Wolf, a beast, stands within the home reach of the boarded-up computer all the while (the old rule counts it), takes no prey, and the boards are up within a minute', bla.get('grp') == 'beast' and bl.get('up') is not None and bl.get('up') <= 60 and bl60.get('boarded') is True and all((x.get('near') or 0) >= 1 and x.get('hunted') is False and x.get('gone') is False for x in (bl60, bl100, bl160)), f"{bla.get('grp')} up {bl.get('up')} {bl60}")
+    rule('a wild thing that is after no one does not hold a computer\'s alarm (E3773, N915): boarded up with one loose Wolf thirty tiles from its Town Center, a hundred seconds on the computer has sounded All clear and its boards are down', bl100.get('on') is False and bl100.get('boarded') is False, f'{bl100}')
+    rule('and its people are back at work (E3773): at a hundred and sixty seconds nobody is inside and nobody stands idle', bl160.get('on') is False and bl160.get('ins') == 0 and bl160.get('idle') == 0 and (bl160.get('v') or 0) >= 7, f'{bl160}')
+    rule('a wild thing whose prey is one of the side\'s own holds the alarm, and the same thing with no prey does not (E3773): rung at the Wolf\'s spot and quiet past the wait, the alarm stays on and the wait starts again while a villager is its prey; with no prey the next turn sounds All clear', (blw.get('hunted') or {}).get('on') is True and (blw.get('hunted') or {}).get('fresh') is True and (blw.get('loose') or {}).get('on') is False, f'{blw}')
+    rule('the Dec 26 alarm test met no error', not ble, f'{ble}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

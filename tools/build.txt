@@ -1,12 +1,8 @@
-# Build (v262: the war review's W8, W18 and W25: an order is judged from the orderer's own side; a computer's soldier who holds a place with nothing to do goes back to the pool; the mines' loop walks a copy)
-006ce58
-combat.js
+# Build (v263: a wild thing that is after no one does not ring or hold a computer's alarm; one wolf within forty tiles of a computer's Town Center kept its town boarded up for sixteen minutes)
+9a8f9a4
 ai.js
-econ.js
-books/words.js
 books/comments.js
 books/citations.js
-books/measure.js
 tools/check.py
 tools/kept.json
 RULINGS.md

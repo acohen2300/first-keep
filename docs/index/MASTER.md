@@ -2035,6 +2035,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1407** the brewer is the personality dealt for this match (D390), not a fixed side · D390 (N460, N202)
 - **E544** the war (Mid's decideWar, QAF): a wave out is judged by its progress (D289): a blow or a step nearer · QAF (N35, N293) · D289 (N202, N600, N676)
 - **E3168** A computer boards up sparingly (his item 136), after its archers are sent into its towers (so its vi · D283 (N198, N199) · D550 (N725)
+- **E3773** A wild thing that is after no one neither rings nor holds a computer's alarm (v263, N915). The alarm · N915 · D291 (N202, N370, N385, N796, N852) · I4 (N158, N170)
 - **E3251** A computer does not ring its alarm against a raid its villagers there would clearly win by ganging u · P14 (N150)
 - **E2918** A computer's wave by sea (v167; D291 econ.ferries, boardWait, ferryMax, landR). When a wave has a ma · D291 (N202, N370, N385, N796, N852)
 - **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
