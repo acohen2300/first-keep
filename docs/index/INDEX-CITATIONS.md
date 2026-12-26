@@ -827,3 +827,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N908** [design] Albert, Dec 25 2026, typed at 19:53 and 19:55, after v254 (the heat map leads on Hard) and after sending the l → D743
 - **N909** [design] Albert, Dec 25 2026, 19:46: his log of a 200-minute match on v248 (Normal, Plains, fertile land, seed 36062324 → J50
 - **N910** [design] Albert, Dec 25 2026, 20:32, with the log of a 69-minute match on v255 (Normal, Coast, fertile land, seed 36666 → J28
+- **N911** [design] Albert, Dec 25 2026. 21:27, with the log of a 41-minute match on v256 (Hard, Plains, fertile land, seed 412535 → J9
+- **N912** [design] Albert, Dec 25 2026, 21:27, on the item "2 ranges" he had asked to be reminded of at 15:49 (Claude had guessed → named by no entry

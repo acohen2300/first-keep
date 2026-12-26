@@ -837,6 +837,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N908 |  | Albert, Dec 25 2026, typed at 19:53 and 19:55, after v254 (the heat map leads on Hard) and after sending the log of his 200-minute v248 matc | opened |
 | N909 |  | Albert, Dec 25 2026, 19:46: his log of a 200-minute match on v248 (Normal, Plains, fertile land, seed 360623247, Rival on; won at 199:44, sc | opened |
 | N910 |  | Albert, Dec 25 2026, 20:32, with the log of a 69-minute match on v255 (Normal, Coast, fertile land, seed 3666676334, Rival on; still playing | opened |
+| N911 |  | Albert, Dec 25 2026. 21:27, with the log of a 41-minute match on v256 (Hard, Plains, fertile land, seed 4125351044, Rival on; still playing) | opened |
+| N912 |  | Albert, Dec 25 2026, 21:27, on the item \2 ranges\ he had asked to be reminded of at 15:49 (Claude had guessed the two Ranges that fell in h | opened |
 
 ## colours
 
@@ -2830,6 +2832,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3762 |  | A unit cannot stand off the board, and the camera cannot be sent nowhere (v257; Albert, Dec 25 20:32, N910: \I broke it\). place() gave a un |  |
 | E3763 |  | The journal holds where a building is laid (v258; his 69-minute v255 match of Dec 25, N910, the first log with the journal, could not be pla |  |
 | E3764 |  | A unit set back on the board is told (v258; N910): place() records it at the one door for errors (E656) with the unit's name, so the mail sa |  |
+| E3765 |  | The channel's wheel is a ghost like any building's (v259; Albert, Dec 25 21:27 and 21:31, N911: \Why can't I find a river bank to make my ch |  |
+| E3766 |  | The reader applies a row's camera before anything else, and the replay draws after it (v259). A row carries the camera as it stood when the  |  |
 
 ## ground
 
@@ -4185,7 +4189,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J6 | the map's lettered squares: a letter across, a number down (A1 to V22 on the board, D190) | ABCDEFGHIJKLMNOPQRSTUVWXYZ | N132 |
 | J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772 |
 | J8 | what the town is told when food, the seasons and the flock turn, or its people slip on ice, by the event that tells it (Mid's news; {n}, {m} and {at} filled in) | {hungry: Food stores empty: put villagers on food., fed: Your people are fed again., famine: Famine: no food in reach. Work soon slows, unti | N170; N173 |
-| J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); N71 (Des | {noBerth: No open water deep enough for a boat by this Dock, boatIced: The fishing boat is frozen in until the thaw., boatNoWay: A boat cann | N170; N395; N480; N890; N883 |
+| J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); N71 (Des | {noBerth: No open water deep enough for a boat by this Dock, boatIced: The fishing boat is frozen in until the thaw., boatNoWay: A boat cann | N170; N395; N480; N890; N883; N911 |
 | J10 | the army's words: the three squads (Mid's BN, the NATO names), the tempers, the shapes, the intents and the squad dials (Mid's TEMPER, FORM, INTENT) | {squads: [Alpha, Bravo, Charlie], all: Army, setup: Set up, mid: {train: [Train, train], squad: [Squad, squad], direct: [Direct, direct], fi | N188 |
 | J11 | orders you can follow, the quick action, the choke, the ambush and the War Director: what each says (Mid's 11-orders, 28-army-quick, 39-huddle words); a move is | {noLadder: A ladder goes against a wall: pick Pioneers, tap Ladder, then tap a wall piece., ladder: {n} Pioneers to make a ladder: {at}., no | N190; N600; N876 |
 | J12 | the Alarm's four orders (each a name and its icon), what it says, the danger's causes and the warnings (Mid's EMERGENCY, emgStart, emgStop, dangerWhy, watchHome | {cells: {square: {name: Gather, icon: gather}, hands: {name: Garrison, icon: garrison}, shelter: {name: Shelter, icon: shelter}, split: {nam | N192; N656 |

@@ -59,7 +59,7 @@ async def play(pg, log, end=None, stops=()):
         if row[0] > end: break
         await reach(row[0])
         if row[3]: await pg.clock.fast_forward(row[3])   # the wait since the row before, in milliseconds on the wall clock
-        try: ok = await pg.evaluate('(row) => { MENU.render(true); draw(); return MENU.redo(row); }', row)
+        try: ok = await pg.evaluate('(row) => { if (MENU.see) MENU.see(row); MENU.render(true); draw(); return MENU.redo(row); }', row)   # the row's camera first, then the picture, then the input: a tap meets what was on the screen when it was given (E3766)
         except Exception as e: threw.append([ins.index(row), str(e).split('\n')[0][:160]]); continue   # a replay that has parted from the log can press what is no longer there: say so and go on
         if ok: done += 1; kept.append(row)
         else: skipped += 1

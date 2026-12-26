@@ -1,15 +1,15 @@
-# Build (v258: the journal records where a building is laid, so his matches replay; place() says which unit it pulled back onto the board)
-4d3b2b7
-index.html
+# Build (v259: the channel's wheel is a ghost: it stands on the nearest riverbank at once, drags along the bank, shows its route and price as it moves, and a tap on it builds)
+c006597
 menu.js
 econ.js
-tools/replay.py
-tools/check.py
-tools/kept.json
+index.html
+books/words.js
 books/comments.js
 books/citations.js
-books/words.js
 books/measure.js
+tools/check.py
+tools/replay.py
+tools/kept.json
 RULINGS.md
 docs/index/INDEX.md
 docs/index/MASTER.md

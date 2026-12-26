@@ -923,6 +923,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3027** ship controls on the screen (v194, P05; his Dec 17 words: no trail lines for ships, no hold, "are th · P56 (N600, N604, N781, N782)
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
+- **E3765** The channel's wheel is a ghost like any building's (v259; Albert, Dec 25 21:27 and 21:31, N911: "Why · N911
 - **E3579** the channel's plan, from the Water house's card: tap a riverbank for the noria, tap the Town Center 
 - **E1055** the unit card of the call (Design 08, P2b): a called unit's card opens with its status and how many  · N371 · N62 · N385
 - **E3180** Dismiss lets go everyone it is for at once (v198, P25; Albert, Dec 17, N730: "I can't mass dismiss", · P25 (N150, N176) · N730
@@ -1244,6 +1245,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3224** The shared log writes the hazards drawn as a list; as a set they were written as nothing.
 - **E2978** (v187; Albert, Dec 15, N677: his 47-minute log of v186 held one minute of frame numbers) the log's f · N677 · N584
 - **E2779** The log's block, one for the pause card and the end card (Albert, Nov 29, N592): its label says the  · N592
+- **E3766** The reader applies a row's camera before anything else, and the replay draws after it (v259). A row 
 - **E672** copied to the clipboard, or through a hidden box where the clipboard is refused
 - **E2781** The log's wider record (Albert, Nov 29, N592: "more broad in the scope that it records"), each a gap · N592
 - **E673** the menu's part of the save: the mail, the news, the options, the match log (with the research and s
@@ -1589,6 +1591,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E666** the economy's part of the save: a finished game clears the save instead
 - **E3164** A save made before P14 kept his alarm as one list of his villagers: it becomes his side's. · P14 (N150)
 - **E3573** the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dr · P33 (N150, N176) · N800 · N802 · N824 · QDE (N824, N825, N826, N827, N828, N830)
+- **E3765** The channel's wheel is a ghost like any building's (v259; Albert, Dec 25 21:27 and 21:31, N911: "Why · N911
 - **E3574** what the router may cross: the player's own walls are passed under; his other buildings only on the 
 - **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
 - **E3576** the water a channel brings: it flows while the noria and every piece stand finished and its end stan
