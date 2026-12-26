@@ -1715,6 +1715,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2782** A wave's end is told with its reason (broke, stalled, lost, done, peace, or recalled), for the log
 - **E2466** a wave called back: a computer's wave sends home only the soldiers it set out with (its guard, choke
 - **E493** guards (Mid's escortPick, guardsOf): soldiers told to escort a caravan or garrison a stop keep to it
+- **E3774** What an older order left on a soldier, two leftovers found by trying the orders in pairs (v264; the  · W20 (N524) · N880 · N916
 - **E2963** (N676: "Fall back - keeps hold. It's the opposite of advance. Defend can have hold or not.. retreat  · N676
 - **E1046** the convoy: an escort that falls behind walks back to its caravan, and the caravan waits while any o · N30
 - **E2710** A wave sets out only on a whole route to its mark: with none it is no wave, and the attack says so (

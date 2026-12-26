@@ -1,6 +1,6 @@
-# Build (v263: a wild thing that is after no one does not ring or hold a computer's alarm; one wolf within forty tiles of a computer's Town Center kept its town boarded up for sixteen minutes)
-9a8f9a4
-ai.js
+# Build (v264: what an older order left on a soldier, the war review's W20: a Hold that waits for arrival is kept by Defend as a hold at the post; Ambush, Lure and Retreat release a guard whole)
+6c08331
+combat.js
 books/comments.js
 books/citations.js
 tools/check.py

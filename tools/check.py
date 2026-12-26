@@ -3294,6 +3294,24 @@ async def dec26_bell():
         return o, pg.errors[:2]
 
 
+async def dec26_guard():
+    """Dec 26 (the war review's W20, N880; the order pairs tried Dec 26, N916; E3774, E2963, E2928). The test world with every army and every wild thing taken off. (A) Four Spearmen are sent on a Move sixteen tiles off, told Hold three seconds on while they march (holdThere, the Hold tile's own door), then posted as the guards of the player's Well (ward, the Defend tap's door); the match runs forty-four seconds. (B) Four more, standing by cover seven or so tiles from the Well, are posted as its guards and then told to lie in ambush from where they were stood (ambushAt, which the Lure / Ambush tile's door calls with the group's middle). Returned: for (A) how many carried a hold for their arrival, the marks at once after Defend and forty-four seconds on (guards of the Well, held, a hold still waiting, within five tiles of it); for (B) whether the ambush was laid, and how many still guard the Well at once and forty seconds on, how many lie in ambush."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        o = {}
+        o['a'] = await J(r"""(() => { fk.fog(false); fk.pause(false); ECON.setBell(Infinity); for (const p of D.players.slice(1)) { AI.per(p).bold = D.ai.turn.never; AI.per(p).waveMin = Infinity; } for (const p of D.players) for (const u of WAR.armyOf(p)) fk.vanish(u); for (const u of FK.units().slice()) if (!SIDES[u.side]) fk.vanish(u); const h = fk.seatOf(0), T = D.tile, B = fk.blds().find((t) => t.side === 0 && t !== h && !t.gone && t.hp > 0 && !ECON.wallish(t)), far = (p, t) => Math.round(Math.hypot(p.bx - t.bx, p.by - t.by) / T), who = { code: 'UM1', side: 0 };
+      let k = -1, q = null; for (let r = 8; r < 40 && q == null; r += 2) for (let i = 0; i < 24 && q == null; i++) { const a = (i * 2 * Math.PI) / 24, c = fk.tileAt(B.bx + Math.cos(a) * r * T, B.by + Math.sin(a) * r * T); if (c >= 0) { const f = FK.freeBy(c, who); if (f >= 0 && WAR.coverNear(f) != null) { k = f; q = WAR.coverNear(f); } } }
+      const mk = (at, n = 4) => [...Array(n)].map(() => fk.spawn('UM1', 0, at, fk.rng)), by = (dx, dy) => FK.freeBy(fk.tileAt(B.bx + dx * T, B.by + dy * T), who), A = mk(by(-10, 0)), G = q == null ? [] : mk(k);
+      window.LEFT9 = { B, A, G, k, st: (S) => ({ esc: S.filter((u) => u.esc === B).length, stand: S.filter((u) => u.stand).length, hNext: S.filter((u) => u.holdNext).length, amb: S.filter((u) => u.amb).length, hid: S.filter((u) => u.hid).length, near: S.filter((u) => far(u, B) <= 5).length, alive: S.filter((u) => u.hp > 0 && !u.gone).length, guards: WAR.guardsOf(B).filter((u) => S.includes(u)).length }) };
+      return { name: FK.SH[B.code].name, cover: q != null, moved: !!WAR.order(A, null, by(-10, 16)) }; })()""")
+        await run.step(pg, 3)
+        o['A0'] = await J("(() => { const { A, B } = LEFT9, pend0 = WAR.holdThere(A), pend = A.filter((u) => u.holdNext).length, w = WAR.ward(A, B); return { pend0, pend, w, ...LEFT9.st(A) }; })()")
+        o['B0'] = await J("(() => { const { G, B, k } = LEFT9, w = WAR.ward(G, B), g0 = WAR.guardsOf(B).filter((u) => G.includes(u)).length, q = WAR.ambushAt(k, G); return { w, g0, laid: q != null, ...LEFT9.st(G) }; })()")
+        await run.step(pg, 44)
+        o['A1'] = await J("LEFT9.st(LEFT9.A)"); o['B1'] = await J("LEFT9.st(LEFT9.G)")
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7236,6 +7254,12 @@ async def check_game():
     rule('and its people are back at work (E3773): at a hundred and sixty seconds nobody is inside and nobody stands idle', bl160.get('on') is False and bl160.get('ins') == 0 and bl160.get('idle') == 0 and (bl160.get('v') or 0) >= 7, f'{bl160}')
     rule('a wild thing whose prey is one of the side\'s own holds the alarm, and the same thing with no prey does not (E3773): rung at the Wolf\'s spot and quiet past the wait, the alarm stays on and the wait starts again while a villager is its prey; with no prey the next turn sounds All clear', (blw.get('hunted') or {}).get('on') is True and (blw.get('hunted') or {}).get('fresh') is True and (blw.get('loose') or {}).get('on') is False, f'{blw}')
     rule('the Dec 26 alarm test met no error', not ble, f'{ble}')
+    gd, gde = await dec26_guard()
+    gda, gA0, gA1, gB0, gB1 = gd.get('a') or {}, gd.get('A0') or {}, gd.get('A1') or {}, gd.get('B0') or {}, gd.get('B1') or {}
+    rule('the scene is what it says: four men on a Move told Hold while they march each carry a hold for their arrival, Defend posts all four on the Well, and four more by cover are posted on it before they are told to lie in ambush', gda.get('moved') is True and gda.get('cover') is True and gA0.get('pend0') == 4 and gA0.get('pend') == 4 and gA0.get('w') == 4 and gB0.get('w') == 4 and gB0.get('g0') == 4, f'{gda} {gA0} {gB0}')
+    rule('a Hold that waits for arrival is kept by Defend as a hold at the post (E3774; E2963: "a held soldier posted as a guard is on hold at his post"): at once all four are held with no hold left waiting, and forty-four seconds on all four still guard the Well, held, within five tiles of it', gA0.get('stand') == 4 and gA0.get('hNext') == 0 and gA0.get('guards') == 4 and gA1.get('guards') == 4 and gA1.get('esc') == 4 and gA1.get('stand') == 4 and gA1.get('hNext') == 0 and gA1.get('near') == 4 and gA1.get('alive') == 4, f'{gA0} {gA1}')
+    rule('Ambush releases a guard, as every order does (E3774; E2928: "A guard is released by any order"): the four guards told to lie in ambush are laid and at once none of them guards the Well; forty-four seconds on all four are in the ambush and none guards', gB0.get('laid') is True and gB0.get('guards') == 0 and gB0.get('esc') == 0 and gB0.get('amb') == 4 and gB1.get('guards') == 0 and gB1.get('amb') == 4 and gB1.get('alive') == 4, f'{gB0} {gB1}')
+    rule('the Dec 26 guard test met no error', not gde, f'{gde}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)
