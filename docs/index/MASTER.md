@@ -386,6 +386,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2762** a villager delivers only to a finished drop site of his side that takes what he carries: an unfinish · N7
 - **E3658** Who is near is asked of the grid (the freezes of his v228 match, N874; review M5, N880). Three quest · N874 · N880
 - **E97** to a tile along a building's edge (the ring of tiles round it, byB)
+- **E3781** the far way (N921; the path service's first piece, sprint/tech.md 3.1 and its ants row): the walked  · N921 · D230 (N112, N446, N447, N792, N721)
 - **E296** the walked length (QBL) from a tile to beside a building: a straight step one tile, a diagonal √2; n · QBL (N74)
 - **E297** QCI standing spots: everyone stands on a spot of its own a pace (D196) apart. A point's spots lie on · QCI (N165) · D196 (N164, N165, N166, N167, N338, N608) · D128 (N176)
 - **E298** a find's working ring (Mid's WORK_R, D196): as many spots as fit a pace apart round it, ⌊2π·r ÷ pace · D196 (N164, N165, N166, N167, N338, N608) · D169 (N112)
@@ -1342,6 +1343,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
 - **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
 - **E306** the forager (QV, QX): a find takes D195's cap (a tree one feller, a field one worker) or as many as  · QV (N23, N24) · QX (N25, N26) · D195 (N364, N322, N164, N166)
+- **E3780** the way memory (E307, QV's d): a find's walked way to a drop-off is kept for that find and that drop · QV (N23, N24) · N921
 - **E3647** A farmer waiting to sow keeps his field (found Dec 23 by the whole check on v224; P12 item 4, N745:  · P12 (N150) · N745
 - **E307** QV R = c / (c/g + 2d/v + w·c/(A·v)): c the load, g the rate crowded (QX), v the walk, d the walked l · QV (N23, N24) · QX (N25, N26)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)

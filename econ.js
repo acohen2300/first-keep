@@ -138,14 +138,14 @@ const jobOf = (u) => (u.target && (u.job === 'gather' || u.job === 'carry' || (u
 const HANDS = { t: -Infinity, at: new Map() }, holdOf = (t) => FO.hold[t.kind] ?? FO.hold.other, handsOn = (t) => { const now = FK.K.t; if (!(now >= HANDS.t && now - HANDS.t < D.crowd.check)) { HANDS.t = now; HANDS.at = new Map(); for (const u of villagersOf(ME)) { const q = u.target; if (q && q.kind !== 'bld' && jobOf(u) && !u.inside) HANDS.at.set(q, (HANDS.at.get(q) || 0) + 1); } } return HANDS.at.get(t) || 0; }, fullFinds = () => { handsOn(null); return [...HANDS.at].filter(([t, n]) => n >= holdOf(t)).map(([t]) => t); }, /* E3622 */ jobs = (side) => { const n = Object.fromEntries([...YIELDS, 'build', 'idle'].map((k) => [k, 0])); for (const u of villagersOf(side)) { const j = jobOf(u); if (j in n) n[j]++; else if (!j && idleU(u)) n.idle++; } return n; }, idleU = (u) => isIdle(u) || u.job === 'wait', idlers = (side) => villagersOf(side).filter((u) => !jobOf(u) && idleU(u) && !u.inside && !u.den); // E1249
 const findsOf = (y) => (y === KIND.tree.yield ? all() : things()).filter((t) => yieldOf(t) === y && alive(t) && (t.kind !== 'bld' || (SIDES[t.side] && !(t.amount <= 0))));
 // E306
-const WAY = new WeakMap(), FO = D.forage, SR = D.search, capOf = (t) => (t.kind === 'bld' && FK.tix(t).Well ? D.water.tender /* E3604 */ : FO.cap[t.kind] ?? FK.ring(t).m);
+const WAY = new WeakMap(), wayOf = (t, b, make) => { const M = WAY.get(t) || WAY.set(t, new WeakMap()).get(t); if (!M.has(b)) M.set(b, make()); return M.get(b); }, /* E3780 */ FO = D.forage, SR = D.search, capOf = (t) => (t.kind === 'bld' && FK.tix(t).Well ? D.water.tender /* E3604 */ : FO.cap[t.kind] ?? FK.ring(t).m);
 const others = (u, t) => Math.max(0, ~~t.wk - (u.target === t)) + +(WAITS.has(t) && WAITS.get(t) !== u) /* E3647 */, full = (u, t) => others(u, t) >= capOf(t);
 const span = (t) => (t.kind === 'bld' ? (t.n + 2) * D.tile * Math.SQRT1_2 : FK.ring(t).r + D.tile);
 function forage(u, t, b, low) { // E307
   const s = !low && t.kind !== 'bld' && FK.spotFor(u, t); if (s === null) return 0;
   const c = FK.numOf(u, 'load'), v = FK.numOf(u, 'pace') /* E3737 */ * D.upm, life = c * FO.life, g = rateOf(t, u.side) / (1 + others(u, t) / (FO.hold[t.kind] ?? FO.hold.other));
   const A = t.amount == null || (u.target === t && FO.cap[t.kind]) ? life : Math.min(Math.max(1, t.amount), life);
-  const d = !b ? 0 : low ? Math.max(0, dist(t, b) - span(t) - span(b)) : WAY.get(t)?.b === b ? WAY.get(t).d : WAY.set(t, { b, d: FK.wayLen(FK.tileAt(...(s ? [s.x, s.y] : [t.bx, t.by])), b, u) }).get(t).d;
+  const d = !b ? 0 : low ? Math.max(0, dist(t, b) - span(t) - span(b)) : wayOf(t, b, () => FK.wayLen(FK.tileAt(...(s ? [s.x, s.y] : [t.bx, t.by])), b, u)); // E3780
   return c / (c / g + (2 * d) / v + (dist(u, t) * c) / (A * v));
 }
 const forageNow = (u) => jobOf(u) && jobOf(u) !== 'build' && alive(u.target) && forage(u, u.target, FK.dropFor(u, u.carry));

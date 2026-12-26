@@ -3380,6 +3380,26 @@ async def dec26_lines():
         return o, pg.errors[:2]
 
 
+async def dec26_ways():
+    """Dec 26 (the path service, first piece; E3780, E3781, N921). The test world with every army and wild animal taken off and the match paused. First: a second drop-off for stone is raised beside his Town Center's other side, a stone find is weighed by one villager against the Town Center, against the second drop-off, then against each again; counted: how many times the walked way was asked for, and the four rates. Then, for his villager and his Town Center: the finds 32 tiles and more away that his people can reach are taken, twelve of them spread through the list; for each the walked way is asked once, the searches it ran are counted, and the way is compared with the searched path's own length. Then a find nearer than 32 tiles the same way; then the same far finds asked for one of his soldiers (given for the test)."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 1)
+        o = await J("""(() => { fk.pause(true); ECON.setBell(Infinity); for (const p of D.players) for (const u of WAR.armyOf(p)) fk.vanish(u); for (const u of fk.units().slice()) if (!SIDES[u.side]) fk.vanish(u);
+  const h = fk.seatOf(0), N = fk.N, k0 = fk.tileAt(h.bx, h.by), hi = k0 % N, hj = Math.floor(k0 / N), u = fk.units().find((v) => v.side === 0 && fk.tix(v).Gather), far = D.tries.long;
+  const put = (code) => { for (let r = 6; r < 40; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[hi + d, hj - r], [hi + d, hj + r], [hi - r, hj + d], [hi + r, hj + d]]) if (ECON.canPlace(code, i, j)) { const t = ECON.site(0, code, i, j); t.done = 1; return t; } return null; };
+  const y = 'stone', code = Object.keys(fk.SH).find((c) => c !== h.code && (fk.SH[c].drop || []).includes(y) && D.cost[c]), b2 = code && put(code);
+  let asks = 0, runs = 0; const wl = FK.wayLen, sp = window.searchPath; FK.wayLen = (...a) => { asks++; return wl(...a); }; window.searchPath = function (...a) { runs++; return sp.apply(this, a); };
+  const stones = fk.things().filter((t) => ECON.yieldOf(t) === y && t.kind !== 'bld' && fk.spotFor(u, t)).sort((p, q) => fk.dist(p, h) - fk.dist(q, h)), t = stones[0];
+  const R = t && b2 ? [ECON.forage(u, t, h), ECON.forage(u, t, b2), ECON.forage(u, t, h), ECON.forage(u, t, b2)] : [], memo = { asks, R, b2: !!b2, takes: !!(b2 && fk.takes(b2, y)), stone: !!t };
+  const cheb = (k) => Math.max(Math.abs(k % N - hi), Math.abs(Math.floor(k / N) - hj)), len = (p) => (p ? p.reduce((L, q, n) => L + stepLen(q, p[n - 1] ?? q), 0) : Infinity), spotK = (f) => { const s = fk.spotFor(u, f); return s ? fk.tileAt(s.x, s.y) : -1; };
+  const all = fk.things().filter((f) => ECON.yieldOf(f) && f.kind !== 'bld' && !f.down).map(spotK).filter((k) => k >= 0), R0 = reach(0), farK = all.filter((k) => cheb(k) >= far && R0.has(k)), step = Math.max(1, Math.floor(farK.length / 12)), pick = farK.filter((k, n) => n % step === 0).slice(0, 12);
+  const ask = (k, who) => { const r0 = runs, w = wl(k, h, who), ran = runs - r0, p = findPath(k, byB(h), k0, undefined, who), L = len(p); return { d: cheb(k), ran, w: Math.round(w / D.tile * 10) / 10, L: L < Infinity ? Math.round(L / D.tile * 10) / 10 : -1 }; };
+  const fars = pick.map((k) => ask(k, u)), nearK = all.filter((k) => cheb(k) < far && cheb(k) > 6 && R0.has(k))[0], near = nearK == null ? null : ask(nearK, u);
+  const [sc] = Object.keys(fk.SH).filter((c) => fk.tix({ code: c }).Fight && !fk.tix({ code: c }).Float && fk.SH[c].name === 'Spearman'), s = fk.spawn(sc, 0, u.k, fk.rng), sold = pick.slice(0, 4).map((k) => ask(k, s));
+  FK.wayLen = wl; window.searchPath = sp; return { memo, nFar: farK.length, far, fars, near, sold, soldier: fk.SH[sc].name }; })()""")
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7353,6 +7373,14 @@ async def check_game():
     rule('and the Archers come from each building at the same time (E3779; "2 ranges mean I can train double the amount on the same time. 3 ranges means triple"): after the time one Archer takes, three have come out, one from each line', lio.get('n') == 3 and lio.get('len') == [lcap - 1] * 3, f"{lio} after {li.get('secs')} s")
     rule('a tap on a full line is refused whatever room the other Ranges have, and nothing is said of another Range (E3779, E1523): with one place in each line a tap on the first is taken, the next on it is refused, the other two lines are as they were, and no note names another building', lim.get('one') is True and lim.get('two') is False and lim.get('len') == [lcap, lcap - 1, lcap - 1] and lim.get('other') is False and (lim.get('refused') or 0) >= 1, f'{lim}')
     rule('the Dec 26 lines test met no error', not lie, f'{lie}')
+    wy, wye = await dec26_ways()
+    wym, wyf, wyn, wys = wy.get('memo') or {}, wy.get('fars') or [], wy.get('near') or {}, wy.get('sold') or []
+    wyr = [round(x['w'] / x['L'], 2) for x in wyf if x.get('L', -1) > 0]
+    rule('a find\'s walked way is kept for each drop-off (E3780; until v269 one drop-off a find, so two villagers with different nearest drop-offs searched it again at every look): one stone find weighed against his Town Center, against a second drop-off, then against each again asks the way twice in all, and each drop-off\'s second rate is its first', wym.get('b2') is True and wym.get('takes') is True and wym.get('stone') is True and wym.get('asks') == 2 and len(wym.get('R') or []) == 4 and wym['R'][0] == wym['R'][2] and wym['R'][1] == wym['R'][3] and wym['R'][0] != wym['R'][1] and min(wym['R']) > 0, f'{wym}')
+    rule('a villager\'s far way is read from the chunk map with no search (E3781, N921): twelve finds 32 tiles and more from his Town Center that his people can reach, spread through the list; none runs a search, and each way is within a quarter of the searched path\'s own length', wy.get('far') == 32 and len(wyf) == 12 and all(x.get('ran') == 0 and x.get('d', 0) >= 32 for x in wyf) and len(wyr) == 12 and min(wyr) >= 0.75 and max(wyr) <= 1.25, f"far way over searched way {wyr}; {wyf[:3]}")
+    rule('a near way is still searched and is the path\'s own length (E3781, E296): a find nearer than 32 tiles runs one search and gives the length of the path found', bool(wyn) and wyn.get('d', 99) < 32 and wyn.get('ran') == 1 and wyn.get('w') == wyn.get('L') and wyn.get('L', -1) > 0, f'{wyn}')
+    rule('and a soldier\'s way is searched however far (E3781: the map answers for those whose reach is kept, the villagers): the same far finds asked for a Spearman each run one search and give the path\'s own length', len(wys) == 4 and all(x.get('ran') == 1 and x.get('w') == x.get('L') and x.get('L', -1) > 0 for x in wys), f'{wys}')
+    rule('the Dec 26 ways test met no error', not wye, f'{wye}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

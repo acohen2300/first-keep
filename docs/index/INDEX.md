@@ -847,6 +847,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N918 |  | A seventy-five minute Normal match played by the computers alone on v265's code, Dec 26 2026 (seed 31, a coast map; Claude's probes watch, o | opened |
 | N919 |  | Two raids played twice, Dec 26 2026, on v266's code by the computers alone (Claude's probe prepab in the sprint's work folder): as the game  | opened |
 | N920 |  | Albert on training at more than one building of a kind. Dec 25 2026, 21:27, with the log of his 41-minute match on v256: \2 ranges means I s | opened |
+| N921 |  | Albert, Dec 26 2026, 08:51 (he stopped a running probe to get this read): \Did you do the system rework yet? The full optimization? Let me k | opened |
 
 ## colours
 
@@ -1293,7 +1294,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E304 |  | QCJ separation, neighbours only (the M3 grid): two closer than a pace part to a pace, each moved by the other's share of their mass (the Mas |  |
 | E305 |  | a find drawn smaller as it is used: PN1's left share and the rest by what is left (Mid's nodeScale) |  |
 | E306 |  | the forager (QV, QX): a find takes D195's cap (a tree one feller, a field one worker) or as many as its ring has spots; the others on it cro |  |
-| E307 |  | QV R = c / (c/g + 2d/v + w·c/(A·v)): c the load, g the rate crowded (QX), v the walk, d the walked length to the drop-off (cached per find), |  |
+| E307 |  | QV R = c / (c/g + 2d/v + w·c/(A·v)): c the load, g the rate crowded (QX), v the walk, d the walked length to the drop-off (kept per find and |  |
 | E308 |  | a lost find (Mid's decision 1): it delivers what it carries, then looks from where the find ran out within the look (D197), widening over ta |  |
 | E309 |  | builders who finish a place of work take it up (Mid's startWork): a field if nobody works it; a camp (a drop-off that takes fewer than every |  |
 | E310 |  | a box over finds (Mid's boxCut): n villagers, idle first then the nearest, cut the finds in it, from the nearest open one outside when none  |  |
@@ -2855,6 +2856,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3777 |  | Two savings that change no result (v267, N919; his Dec 25 words, N902: \We want to be fully optimized and as lean and elegant as possible\). |  |
 | E3778 |  | A computer boards up to prepare, not once a raid is under way (v267, N919). E3168 has it board up \only for an army at its gates\: enough of |  |
 | E3779 |  | Each building's line is its own (v269; Albert, Dec 26 2026, 07:03, N920: \Tap a range, tap spawn 10 times the line maxes out at its max. The |  |
+| E3780 |  | the way memory (E307, QV's d): a find's walked way to a drop-off is kept for that find and that drop-off, one for each drop-off it has been  |  |
+| E3781 |  | the far way (N921; the path service's first piece, sprint/tech.md 3.1 and its ants row): the walked length from a tile to a drop-off, when t |  |
 
 ## ground
 
