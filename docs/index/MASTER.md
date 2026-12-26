@@ -379,6 +379,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1042** the health door: every loss of health (a blow, fire, sabotage, a charge's trample, a flood, a sinkho · P3 (N150, N176)
 - **E3764** A unit set back on the board is told (v258; N910): place() records it at the one door for errors (E6 · N910
 - **E3762** A unit cannot stand off the board, and the camera cannot be sent nowhere (v257; Albert, Dec 25 20:32 · N910
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911)
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
 - **E93** a path of one tile (already there) walks to its middle: no step past the end
@@ -456,6 +457,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3624** A unit's pictures are a file of their own (Albert, Dec 23 08:58, N852: "Bring them all in. Do all th · N852 · D740 (N852, N853, N844) · N853
 - **E3050** His units in frames (v196, P09; the open list, items 19 and 62; his v193 read, Dec 17: "I don't like
 - **E3057** A ramp is let down and taken up by degrees (v196, the independent review of P09): each look with a r
+- **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
 - **E2876** The strike shown (v152; Albert, Dec 8 19:55: "more theatrical and dynamic. More aggressive"). Every 
 - **E2991** plain: a look that takes no side keeps its own colours (v191; Albert, Dec 16, N681). A figure's pict · N681
 - **E2985** The knight (v188; Albert, Dec 16, N678: "Can you figure out a novel way to get the knight in there?" · N678 · D490 (N678, N679, N680, N682, N683)
@@ -851,6 +853,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E404** the squads' words and the step each dial waits for (Engagement, Formations, Battalions)
 - **E819** the villager's square (Albert, Nov 8 21:35-21:46): a tap on your villager opens four boxes above its
 - **E2956** (N675: "Boats need the same control as units"; "Box around boats grab the boats. Same as units."; "i · N675
+- **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
 - **E2915** The war boat (v166; Albert, Dec 8, N642: a 10 m oared war boat with archers, "like an archer shaped  · N642
 - **E2925** v169 (N651). A tap on open water with villagers picked sends them to fish from the nearest shore to  · N651
 - **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
@@ -1396,6 +1399,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1032** an order's food is charged by the ground marched, not by the tap (Decisions Nov 11, #4; Albert: "mov · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · N29
 - **E2787** Grazing (Albert, Nov 30, N597; D467): a unit whose Upkeep is a rider's or an elephant's, with no pat · N597 · D467 (N597)
 - **E2909** The fishing boat's round (v165; Albert, Dec 8, N642: fish as "flat berries"; D481). The boat is not  · N642 · D481 (N640, N642, N643, N644) · N365
+- **E3792** boats as units, stage 3, the parts that change no play (N926; the plan's stage 3). One maker of a ca · N926
 - **E2922** v169 (Albert, Dec 10 2026, N651: fish in all water, no spots, never running out; "Fish can be drawn  · N651
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
 - **E3246** A thing placed during a match (a meteor, the mercenaries' camp, a shoal) takes its place in the dept
@@ -1404,13 +1408,16 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2912** The computers and boats (v165; Albert, Dec 8: the computers use what there is). A computer that is n · D291 (N202, N370, N385, N796, N852)
 - **E3310** P19, item 84, the ice card: a work set to Sound ends once its holes are bored as far as the ice bear · P19 (N150)
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
+- **E3794** boats as units, stage 5, first part (N926; the plan's stage 5; its faults M24 and M28). Who is insid · N926
 - **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
+- **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
 - **E3562** A wall tower's stocks (P31 item 165; D717): stone and firewood carried in from the store one for one · P31 (N150, N176) · D717 (N799, N815, N812)
 - **E2945** (N673, his ruling 3: "If you tap units and tap a boat it goes to the boat and the boat helps a bit w · N673
 - **E2946** (N673: "it's difficult to get off") where the land the ferry was sent at is farther than people can  · N673
 - **E3655** A boat the tide leaves on the sand is told so (his question, Dec 23, N864: "do boats run ashore?"; f · N864
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911)
 - **E2949** (N673: "It's difficult to load") when a ferry comes to rest, everyone sent to board it is looked at  · N673
 - **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842)
 - **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
@@ -1534,6 +1541,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E488** a caravan with no route runs to the farthest ally's Market or Town Center for distance² pay (QCE), t · QCE (N195, N197) · N422
 - **E489** robbers leave a caravan alone near its side's trade post or tower, or with a soldier of its side bes
 - **E490** each frame the caravans; each beat a stop's holder, an armed caravan's blow and a whole route's pay;
+- **E3791** boats as units, stage 2: one shooter (N926; the plan's stage 2 and the sameness paper's family d). W · N926
 - **E491** a caravan taken by a side pays its cargo and goods to the taker; one killed by the wild is robbed (t
 - **E494** The war camp (F25, Mid's 38-camps; Albert, Nov 5 11:16 (7)): a wagon of two sizes (D287) unpacks whe · D287 (N198, N199, N200) · D279 (N198, N199)
 - **E495** A camp's pieces: each spot [code, across, along toward home] turned by the facing and snapped to a t
@@ -1678,6 +1686,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3746** A site that is felled pays its destroyer by how far it was built (the war review of Dec 24, finding  · W17 (N170) · N890 · D233 (N188) · D204 (N168)
 - **E356** a building that falls pays its destroyer D233 of its price (Mid's plunderBld); game falls as a carca · D233 (N188) · N440
 - **E388** QAI a loss drains each armed soldier of its side within D231's crowd by 1 ÷ (D142 × n), n those near · QAI (N76, N188) · D231 (N188, N76, N16) · D142 (N76)
+- **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
 - **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
 - **E3580** the outside audit, Dec 21, finding F1: the day's new harms (stones and hot water from the wall, a ti
 - **E3567** The campaign (P31 item 192; his Dec 21 words, N799: a siege's bodies and costs shown against its ris · P31 (N150, N176) · N799
@@ -1779,9 +1788,11 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3028** taking a boat (v194, P05; D494 board; his Dec 10 "pirates and commandeering"; N694). An unarmed boat · D494 (N683, N684) · N694
 - **E3029** pirates (v194, P05; D495; N694): a wild galley, the fifth of the wild's groups, with its own stance  · D495 (N684, N694) · N694
 - **E3026** war boats on their own (v194, P05; D494; his Dec 17 word of v193: "war boats don't attack war boats  · D494 (N683, N684)
+- **E3791** boats as units, stage 2: one shooter (N926; the plan's stage 2 and the sameness paper's family d). W · N926
 - **E3659** A war boat hunts by the search every walker uses (N874; N878: "the boat path finding should be the s · N874 · N878 · D400 (N470)
 - **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
 - **E2961** (N676: "Held men on a move can fire or kill enemies on their way to the hold point"; "A man who fire · N676
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
 - **E396** a soldier's day (Mid's solTick): nerve, healing by a shelter (QP), its drill; it keeps its foe while · QP (N16) · D238 (N188, N36, N37) · D132 (N114, N164)
 - **E408** a charge spent: the pace drops to D249 slow and settles back to the walker's own (QP, N16); while it · D249 (N190, N191, N16, N82, N572) · QP (N16) · N16
@@ -1935,6 +1946,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3595** wounds are not counted twice (Dec 22; found by v207's whole check, the thirst rule: dead 90 s on whe
 - **E3054** A Medic who heals a man is marked with the time (tendT), so she is drawn tending (v196, P09; her Ten
 - **E3603** The wounds line as he ruled it on Dec 22 (N842: "30%", "I meant 30% under", "Drop the dying"): a per · N842
+- **E3794** boats as units, stage 5, first part (N926; the plan's stage 5; its faults M24 and M28). Who is insid · N926
 - **E3391** a spy by night (Albert, Dec 19 20:55, N773: "Harder."; D650): the distance at which a foe sees throu · N773 · D650 (N773, N774, N218, N215)
 - **E471** a shooting building watches for spies within its sight of one, more with research (Mid's watchtower,
 - **E3392** a foe's shooting building watches a spy within its distance by this light (E3391)
@@ -2003,6 +2015,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E649** a computer chases its crown (Mid's chaseCrown): the wellbeing chaser builds each place of care it la
 - **E1021** a computer thinks in slices across steps (E684): its hall can fall between two slices, and the next 
 - **E2731** A computer whose last Town Center has fallen but whose villagers live on tries to rebuild (Albert, N
+- **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
 - **E3638** A computer with no Town Center lets its men out (Dec 23, his 123-minute match on v221, N861: White's · N861
 - **E3175** A computer with no Town Center still sounds its All clear (E3166), so the villagers its alarm or Pre
 - **E3584** the computers' water (P33; his talk record: the computers doing all of it): in the Water wheel's age · P33 (N150, N176)

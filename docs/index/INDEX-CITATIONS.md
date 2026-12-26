@@ -842,3 +842,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N923** [note] The rework's third build, Dec 26 2026: the land's regions mended in place (E3784). Measured on v271 in 120 s o → named by no entry
 - **N924** [note] The rework's fourth build, Dec 26 2026, from the slow steps left after v272 (N923), timed again on three kept  → named by no entry
 - **N925** [note] The rework's fifth build, Dec 26 2026 (v274), and what the day's five builds came to. Three things, each from  → D230
+- **N926** [design] Albert, Dec 26 2026, 13:52, while the fifth build's whole check ran: "Bullet point the whole pipeline… everyth → named by no entry

@@ -1,13 +1,18 @@
-# Build (v274: the rework's fifth build (N925): a computer's eye is a disc and only its rim is counted when the light moves every reach (the look's worst 62 to 116 ms to 27 to 34); its site sweep mans a channel with the channel's crew of six, not a builder for each of a hundred pieces; a long search that runs out goes to a lane of chunks along the chunk map's way, the map mended with the regions (the worst search 43 ms to 10))
-9d70f78
+# Build (v275: boats as units, stages 1 to 5's first part: no tick Ferry; one shooter; one cast maker, one fire loop, Docks from the kept list; one send and one refusal for boats; who is inside what kept once; the pipeline list brought up to date)
+57037c6
 index.html
+econ.js
+combat.js
 ai.js
-books/measure.js
+menu.js
+books/shells.js
+books/words.js
 books/comments.js
 books/citations.js
 tools/check.py
 tools/kept.json
 RULINGS.md
+LIST.md
 docs/index/INDEX.md
 docs/index/MASTER.md
 docs/index/CITATIONS.md

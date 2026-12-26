@@ -852,6 +852,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N923 |  | The rework's third build, Dec 26 2026: the land's regions mended in place (E3784). Measured on v271 in 120 s of a kept minute-63 state of hi | opened |
 | N924 |  | The rework's fourth build, Dec 26 2026, from the slow steps left after v272 (N923), timed again on three kept states of his v228 match (spri | opened |
 | N925 |  | The rework's fifth build, Dec 26 2026 (v274), and what the day's five builds came to. Three things, each from the timing of the slow steps l | opened |
+| N926 |  | Albert, Dec 26 2026, 13:52, while the fifth build's whole check ran: \Bullet point the whole pipeline… everything open.. what you need from  | opened |
 
 ## colours
 
@@ -2870,6 +2871,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3786 |  | a long search that runs out goes to a lane (N925; the path service: the chunk map as the search's guide, sprint/tech.md 3.1 stage 5). A walk |  |
 | E3788 |  | a computer's eye is a disc (N925): its place in fog cells and its reach are kept, not a list of the cells; the count is raised and lowered b |  |
 | E3789 |  | a computer's site sweep sends builders to its channel only up to the channel's crew (N925; E3584, D.channel crew: 'its crew are its own vill |  |
+| E3790 |  | boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick Ferry is gone. The Ferry's shell reads  |  |
+| E3791 |  | boats as units, stage 2: one shooter (N926; the plan's stage 2 and the sameness paper's family d). Whom a thing may shoot from where it stan |  |
+| E3792 |  | boats as units, stage 3, the parts that change no play (N926; the plan's stage 3). One maker of a cast: castAt(k, z, ice) makes the endless  |  |
+| E3793 |  | boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, claimed) finds a tile of the unit's own |  |
+| E3794 |  | boats as units, stage 5, first part (N926; the plan's stage 5; its faults M24 and M28). Who is inside what is kept once: ECON.aboard(thing)  |  |
 
 ## ground
 
@@ -3618,7 +3624,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UM22 | Mali horseman | [Walk, Fight, Health] | N144; N170; N176; N225 |
 | UB1 | Fishing boat | [Walk, Float, Fish, Health] | N640; N641; N642 |
 | UB2 | War boat | [Walk, Float, Volley, Health] | N643; N644; N642 |
-| UB3 | Ferry | [Walk, Float, Ferry, Health] | N644; N642 |
+| UB3 | Ferry | [Walk, Float, Carry, Health] | N644; N642 |
 | MH9 | Pirates | [Walk, Float, Volley, Health] | N684; N694 |
 | UT6 | Ox | [Walk, Draught, Health] | N797; N883; N884; N896 |
 
@@ -4226,7 +4232,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J6 | the map's lettered squares: a letter across, a number down (A1 to V22 on the board, D190) | ABCDEFGHIJKLMNOPQRSTUVWXYZ | N132 |
 | J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772 |
 | J8 | what the town is told when food, the seasons and the flock turn, or its people slip on ice, by the event that tells it (Mid's news; {n}, {m} and {at} filled in) | {hungry: Food stores empty: put villagers on food., fed: Your people are fed again., famine: Famine: no food in reach. Work soon slows, unti | N170; N173 |
-| J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); N71 (Des | {noBerth: No open water deep enough for a boat by this Dock, boatIced: The fishing boat is frozen in until the thaw., boatNoWay: A boat cann | N170; N395; N480; N890; N883; N911 |
+| J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); N71 (Des | {noBerth: No open water deep enough for a boat by this Dock, boatIced: Your {name} is frozen in at {at} until the thaw., boatNoWay: A boat c | N170; N395; N480; N890; N883; N911 |
 | J10 | the army's words: the three squads (Mid's BN, the NATO names), the tempers, the shapes, the intents and the squad dials (Mid's TEMPER, FORM, INTENT) | {squads: [Alpha, Bravo, Charlie], all: Army, setup: Set up, mid: {train: [Train, train], squad: [Squad, squad], direct: [Direct, direct], fi | N188 |
 | J11 | orders you can follow, the quick action, the choke, the ambush and the War Director: what each says (Mid's 11-orders, 28-army-quick, 39-huddle words); a move is | {noLadder: A ladder goes against a wall: pick Pioneers, tap Ladder, then tap a wall piece., ladder: {n} Pioneers to make a ladder: {at}., no | N190; N600; N876 |
 | J12 | the Alarm's four orders (each a name and its icon), what it says, the danger's causes and the warnings (Mid's EMERGENCY, emgStart, emgStop, dangerWhy, watchHome | {cells: {square: {name: Gather, icon: gather}, hands: {name: Garrison, icon: garrison}, shelter: {name: Shelter, icon: shelter}, split: {nam | N192; N656 |
