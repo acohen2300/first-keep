@@ -773,6 +773,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2620** a new game: the clock, the flood and the weather are reset before the map and units are made, so the
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
+- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
 - **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
 - **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
 - **E2874** Save, on the Pause sheet (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a sa
@@ -1622,6 +1623,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E666** the economy's part of the save: a finished game clears the save instead
 - **E3164** A save made before P14 kept his alarm as one list of his villagers: it becomes his side's. · P14 (N150)
 - **E3573** the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dr · P33 (N150, N176) · N800 · N802 · N824 · QDE (N824, N825, N826, N827, N828, N830)
+- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
 - **E3765** The channel's wheel is a ghost like any building's (v259; Albert, Dec 25 21:27 and 21:31, N911: "Why · N911
 - **E3574** what the router may cross: the player's own walls are passed under; his other buildings only on the 
 - **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
@@ -2028,6 +2030,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3638** A computer with no Town Center lets its men out (Dec 23, his 123-minute match on v221, N861: White's · N861
 - **E3175** A computer with no Town Center still sounds its All clear (E3166), so the villagers its alarm or Pre
 - **E3584** the computers' water (P33; his talk record: the computers doing all of it): in the Water wheel's age · P33 (N150, N176)
+- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
 - **E3787** a computer's site sweep (every D291 site seconds: a builder for each unfinished building that is not · D291 (N202, N370, N385, N796, N852) · N924 · W13 (N524)
 - **E3789** a computer's site sweep sends builders to its channel only up to the channel's crew (N925; E3584, D. · N925
 - **E530** shelter before it is needed: a Home (the Apartment is cut, Nov 28) when the people come within D152  · D152 (N202)

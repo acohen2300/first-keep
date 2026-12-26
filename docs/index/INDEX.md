@@ -856,6 +856,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N935 |  | Dec 26 2026, the bridge's step-on rule (E3810 to E3813), built by a helper of Claude's on Albert's v269 match log (N926: 44 of his soldiers  | opened |
 | N937 |  | Dec 26 2026, a helper's build on the day's sprint (N926: the small items, 'war boats on the army cards'; Albert's ask, Dec 24 08:23, N868: \ | opened |
 | N927 |  | Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its settings, Rival on; won; \FYI\). R | opened |
+| N928 |  | Albert, Dec 26 2026, 16:56, with the log of his 39-minute match on v274 (Coast; sent 16:52: \They are getting better and it's more fun\; in  | opened |
+| N929 |  | Wikipedia, Saqiyah: a mechanical water-lifting device, a wheel or chain of pots traditionally set in motion by animals such as oxen or donke | opened |
 
 ## colours
 
@@ -2888,6 +2890,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3821 |  | (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick from the picked soldiers alone, so a tap on |  |
 | E3796 |  | a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 \whatever one can do all can do\). WAR.attack keeps of |  |
 | E3797 |  | a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when anyone in it fought or was hurt, or whe |  |
+| E3799 |  | the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: \The big issue is that the channel needs to be able to be from a |  |
 
 ## ground
 
