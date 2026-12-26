@@ -100,7 +100,7 @@ BOOK("shells", {
  "MH3": {"name": "Robbers", "layer": 120, "look": "robber", "pace": "D86.robber", "body": "person", "ticks": ["Walk", "Fight", "Health"], "cite": ["N144", "N205"]},
  "MH4": {"name": "Vagabonds", "layer": 120, "look": "vagabond", "pace": "D86.vagabond", "body": "person", "ticks": ["Walk", "Health"], "cite": ["N144", "N205"]},
  "MH5": {"name": "Wayfarers", "layer": 120, "look": "wayfarer", "pace": "D86.wayfarer", "body": "person", "ticks": ["Walk", "Join", "Health"], "cite": ["N144", "N205"]},
- "MH6": {"name": "Rebels", "layer": 120, "class": "Foot", "look": "bandit", "pace": "D86.walk", "body": "person", "ticks": ["Walk", "Fight", "Health"], "cite": ["N144", "N198"]},
+ "MH6": {"name": "Rebels", "one": "Rebel", "layer": 120, "class": "Foot", "look": "bandit", "pace": "D86.walk", "body": "person", "ticks": ["Walk", "Fight", "Health"], "cite": ["N144", "N198"]},
  "MW3": {"name": "Deer", "layer": 120, "look": "deer", "pace": "D86.deer", "body": "deer", "ticks": ["Walk", "Wander", "Prey", "Health"], "cite": ["N144", "N170"]},
  "MW4": {"name": "Wolf", "layer": 120, "look": "wolf", "pace": "D86.wolf", "body": "wolf", "ticks": ["Walk", "Wander", "Fight", "Health"], "cite": ["N144"]},
  "MW6": {"name": "Bear", "layer": 120, "look": "bear", "pace": "D86.bear", "body": "bear", "ticks": ["Walk", "Wander", "Fight", "Health"], "cite": ["N144"]},

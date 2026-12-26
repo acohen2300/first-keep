@@ -1,14 +1,16 @@
-# Build (v259: the channel's wheel is a ghost: it stands on the nearest riverbank at once, drags along the bank, shows its route and price as it moves, and a tap on it builds)
-c006597
-menu.js
+# Build (v260: a computer's soldiers leave the wild alone as the player's do, unless it attacks their side or they were sent at its find; "Your rebels are attacked")
+67d9840
+combat.js
 econ.js
+menu.js
 index.html
 books/words.js
 books/comments.js
 books/citations.js
 books/measure.js
+books/sides.js
+books/shells.js
 tools/check.py
-tools/replay.py
 tools/kept.json
 RULINGS.md
 docs/index/INDEX.md

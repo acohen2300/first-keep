@@ -839,6 +839,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N910 |  | Albert, Dec 25 2026, 20:32, with the log of a 69-minute match on v255 (Normal, Coast, fertile land, seed 3666676334, Rival on; still playing | opened |
 | N911 |  | Albert, Dec 25 2026. 21:27, with the log of a 41-minute match on v256 (Hard, Plains, fertile land, seed 4125351044, Rival on; still playing) | opened |
 | N912 |  | Albert, Dec 25 2026, 21:27, on the item \2 ranges\ he had asked to be reminded of at 15:49 (Claude had guessed the two Ranges that fell in h | opened |
+| N913 |  | The log of Albert's 41-minute match on v256 of Dec 25 2026 (Hard, Plains, fertile land, seed 4125351044, Rival on; still playing at 41:10),  | opened |
 
 ## colours
 
@@ -2834,6 +2835,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3764 |  | A unit set back on the board is told (v258; N910): place() records it at the one door for errors (E656) with the unit's name, so the mail sa |  |
 | E3765 |  | The channel's wheel is a ghost like any building's (v259; Albert, Dec 25 21:27 and 21:31, N911: \Why can't I find a river bank to make my ch |  |
 | E3766 |  | The reader applies a row's camera before anything else, and the replay draws after it (v259). A row carries the camera as it stood when the  |  |
+| E3767 |  | A computer's soldiers leave the wild alone as the player's do (v260; his 200-minute v248 match, N909: red lost 129 soldiers to the wild cros |  |
+| E3768 |  | A line about one member of a band names one (v260; his v256 Hard match, N913: \Your rebels is attacked at Y26.\). The shells of the bands ar |  |
 
 ## ground
 

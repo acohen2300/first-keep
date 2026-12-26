@@ -1581,6 +1581,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E631** the last step of the hidden age ends the match for everyone: everyone wins, the crowns say who won w
 - **E632** a side's people: its civilisation, and the bonus row it holds from the start (Mid's CIVS fx, applied · QCA (N154, N155, N156, N176, N185)
 - **E633** the War crown's count (Mid's warCredit): a side destroying another side's unit or building is credit
+- **E3768** A line about one member of a band names one (v260; his v256 Hard match, N913: "Your rebels is attack · N913
 - **E2695** An attack alert names the unit as the game shows it (its rank and civ name), not the shell's base na
 - **E634** a raid on yours: an enemy strikes or fells one of your things; told by the mail, by sight, by ear or · QCH (N223)
 - **E2744** An attack on yours is heard and felt as well as written (Albert: 'I haven't looked at the news feed 
@@ -1617,6 +1618,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3035** the Throne's garrison and the computers (v195, P06; N695, his locked decision D-004 in the first gam · N695
 - **E289** the wild looking at a side: an animal fights everyone; a group fights a side at war with it, but sta
 - **E937** tame: a unit of the wild (of no side, an animal or not) that is not attacking your side is not a tar
+- **E3767** A computer's soldiers leave the wild alone as the player's do (v260; his 200-minute v248 match, N909 · N909 · N796 · N695
 - **E228** tiles from a unit to a thing: to a building's footprint, in the grid's frame
 - **E229** gone: pulled down (econ marks it) or dead (die marks it)
 - **E3559** Stone walls against foot soldiers (P31 items 159 and 167). Only a shot that breaks stone (D716: the  · P31 (N150, N176) · D716 (N797, N798, N814) · D714 (N797, N798)

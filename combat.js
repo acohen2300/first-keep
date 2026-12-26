@@ -16,7 +16,7 @@ const [WARS, , ALLY] = SB.stances, atWar = (a, b) => stance(a, b) === WARS, frie
 const allySlot = (a, b, s) => { if (SIDES[a] && SIDES[b]) for (const [x, y] of [[a, b], [b, a]]) if (s === ALLY) SIDES[x].ally = y; else if (SIDES[x].ally === y) SIDES[x].ally = null; }; // E2521
 function isFoe(o, x, me) { if (x.side === o) return false; if (!SIDES[x.side]) { const g = groupOf(x); return g === 'beast' || atWar(o, g); } if (SIDES[o]) return atWar(o, x.side); // E288
   const g = (me && groupOf(me)) || 'nat'; return g === 'beast' || (atWar(x.side, g) && (x.side === ME || !!(me && me.native && me.find && (me.find.struck || {})[x.side]))); /* E3035 */ } // E289
-const tame = (u, v) => u.side === ME && v.kind === 'unit' && !SIDES[v.side] && !(v.target && v.target.side === ME); // E937
+const tame = (u, v) => !!SIDES[u.side] && v.kind === 'unit' && !SIDES[v.side] && !(v.target && v.target.side === u.side) && !(u.loot && v.find === u.loot); // E937 E3767
 const foeOf = (side, b, a) => !b.hid && !b.veil && !FK.tix(b).Envoy && isFoe(side, b, a) && FK.inSight(b, side, a), enemies = (a, b) => foeOf(a.side, b, a);
 const edgeDist = (u, t) => { if (t.kind !== 'bld') return FK.dist(u, t) / T; const [sx, sy] = FK.fromBoard(u.bx, u.by); return Math.hypot(Math.max(0, t.i * T - sx, sx - (t.i + t.n) * T), Math.max(0, t.j * T - sy, sy - (t.j + t.n) * T)) / T; }; // E228
 const alive = (t) => t.hp > 0 && !t.gone, up = (t) => t.done >= 1 && alive(t), due = (x) => !(x > 0), half = (x) => x / 2; // E229
