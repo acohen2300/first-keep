@@ -2876,6 +2876,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3792 |  | boats as units, stage 3, the parts that change no play (N926; the plan's stage 3). One maker of a cast: castAt(k, z, ice) makes the endless  |  |
 | E3793 |  | boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, claimed) finds a tile of the unit's own |  |
 | E3794 |  | boats as units, stage 5, first part (N926; the plan's stage 5; its faults M24 and M28). Who is inside what is kept once: ECON.aboard(thing)  |  |
+| E3795 |  | boats as units, stage 6, first slice (N926; the plan's stage 6): one carry and one drop for all who carry. takers(unit, yield) are the drop- |  |
 
 ## ground
 

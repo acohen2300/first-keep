@@ -1367,6 +1367,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2740** Sent to a find that is full, she takes the nearest find of the same kind with room, within her searc
 - **E3047** (v195, a fault found by the bridge test, Dec 19) a villager set to gather beside his find stops walk
 - **E222** a find no path reaches, or with no spot free on its ring, is left alone a while (D137), and the next · D137 (N114) · N343 · N437
+- **E3795** boats as units, stage 6, first slice (N926; the plan's stage 6): one carry and one drop for all who  · N926
 - **E3229** A load is carried to the next drop when the nearest cannot be reached (the open list, item 24: villa
 - **E1057** a unit's record for its card (Design 08): spans of what it gathered (merged while the kind stays the
 - **E320** a builder remembers the work it left (its find and yield, and whether it was pulled off it) so it ca
