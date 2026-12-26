@@ -833,3 +833,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N914** [design] The Natives' engine, stage 1, as the sheet "First Keep: the Natives' engine" (Claude's, Dec 25 2026, made at A → D282, I8, J19
 - **N915** [note] A forty-five minute Normal match played by the computers alone on v262's code, Dec 26 2026 (seed 1234, the pla → named by no entry
 - **N916** [note] The orders tried in pairs, Dec 26 2026 (Claude's probes w20a, w20b and w20m in the sprint's work folder; v263' → named by no entry
+- **N917** [note] A sixty-minute Hard match played by the computers alone on v264's code, Dec 26 2026 (seed 99, a coast map; the → named by no entry

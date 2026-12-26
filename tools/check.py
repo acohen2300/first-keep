@@ -3312,6 +3312,21 @@ async def dec26_guard():
         return o, pg.errors[:2]
 
 
+async def dec26_board():
+    """Dec 26 (a Hard match played by the computers alone, seed 99, N917; E3775, E1500, E1501, E3163). The test world, paused, with every army and wild thing taken off. The computer's boardable building farthest from its Town Center is found (a Mill); one of its villagers is stood five tiles from it on the town's side, and six of the player's Spearmen are stood on hold in a row three tiles beyond it. The computer's Prep is rung (ECON.prep, the door its own boardUp and his Prep tile use). Returned, read at once: how many villagers are headed to board that building; how many boarders' trips run toward a Spearman by the shelter's own test (E1500: the trip passes within the danger's near distance of him, nearer than she stands now); how many are headed to board anything."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        o = await J(r"""(() => { fk.fog(false); fk.pause(true); ECON.setBell(Infinity); const p = 2, h = fk.seatOf(p), T = D.tile, far = (a, b) => Math.hypot(a.bx - b.bx, a.by - b.by) / T; for (const q of D.players) for (const u of WAR.armyOf(q)) fk.vanish(u); for (const u of FK.units().slice()) if (!SIDES[u.side]) fk.vanish(u);
+      const ok = (b) => b.side === p && b.done >= 1 && !b.board && !b.noBoard && !ECON.wallish(b) && !FK.tix(b).Field && !FK.tix(b).Trap, C = fk.blds().filter(ok).sort((a, b) => far(b, h) - far(a, h)), X = C[0], V = ECON.villagersOf(p), ux = (X.bx - h.bx) / (far(X, h) * T), uy = (X.by - h.by) / (far(X, h) * T);
+      const put = (u, x, y) => { const k = FK.freeBy(fk.tileAt(x, y), u), [mx, my] = FK.tileMid(k); Object.assign(u, { bx: mx, by: my, path: null, job: 'idle', target: null, load: 0 }); FK.place(u); };
+      put(V[0], X.bx - ux * 5 * T, X.by - uy * 5 * T); const S = [...Array(6)].map((_, i) => fk.spawn('UM1', 0, FK.freeBy(fk.tileAt(X.bx + ux * (X.n / 2 + 3) * T + (i - 3) * T * uy, X.by + uy * (X.n / 2 + 3) * T - (i - 3) * T * ux), { code: 'UM1', side: 0 }), fk.rng)); for (const u of S) Object.assign(u, { job: 'hold', stand: true, goal: u.k });
+      const near = D.danger.near * T, runsAt = (u, b, f) => { const ex = b.bx - u.bx, ey = b.by - u.by, s = Math.max(0, Math.min(1, ((f.bx - u.bx) * ex + (f.by - u.by) * ey) / (ex * ex + ey * ey || 1))), d = Math.hypot(u.bx + s * ex - f.bx, u.by + s * ey - f.by); return d < near && d < Math.hypot(u.bx - f.bx, u.by - f.by); };
+      const from = V.map((u) => ({ bx: u.bx, by: u.by })); ECON.prep(p);
+      const T2 = V.map((u, i) => ({ job: u.job, then: u.then || null, b: u.target && u.target.kind === 'bld' ? u.target : null, i })), boards = T2.filter((x) => x.b && (x.job === 'board' || x.then === 'board'));
+      return { name: FK.SH[X.code].name, n: C.length, v: V.length, foes: S.length, war: WAR.atWar(p, 0), foeToX: Math.round(far(S[0], X)), toX: boards.filter((x) => x.b === X).length, boards: boards.length, atFoe: boards.filter((x) => S.some((f) => runsAt(from[x.i], x.b, f))).length, on: ECON.alarmOn(p) }; })()""")
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7260,6 +7275,11 @@ async def check_game():
     rule('a Hold that waits for arrival is kept by Defend as a hold at the post (E3774; E2963: "a held soldier posted as a guard is on hold at his post"): at once all four are held with no hold left waiting, and forty-four seconds on all four still guard the Well, held, within five tiles of it', gA0.get('stand') == 4 and gA0.get('hNext') == 0 and gA0.get('guards') == 4 and gA1.get('guards') == 4 and gA1.get('esc') == 4 and gA1.get('stand') == 4 and gA1.get('hNext') == 0 and gA1.get('near') == 4 and gA1.get('alive') == 4, f'{gA0} {gA1}')
     rule('Ambush releases a guard, as every order does (E3774; E2928: "A guard is released by any order"): the four guards told to lie in ambush are laid and at once none of them guards the Well; forty-four seconds on all four are in the ambush and none guards', gB0.get('laid') is True and gB0.get('guards') == 0 and gB0.get('esc') == 0 and gB0.get('amb') == 4 and gB1.get('guards') == 0 and gB1.get('amb') == 4 and gB1.get('alive') == 4, f'{gB0} {gB1}')
     rule('the Dec 26 guard test met no error', not gde, f'{gde}')
+    bo, boe = await dec26_board()
+    rule('the scene is what it says: the computer has villagers and more than one building to board, six of the player\'s Spearmen, its foes, stand within five tiles of the one farthest out, and its Prep is rung', (bo.get('v') or 0) >= 4 and (bo.get('n') or 0) >= 2 and bo.get('foes') == 6 and bo.get('war') is True and (bo.get('foeToX') or 99) <= 5 and bo.get('on') is True, f'{bo}')
+    rule('a villager does not go to board a building whose trip runs toward the danger, as she does not shelter in one (E3775; E1500, E1501): on Prep none is headed for the building the Spearmen stand by, and no boarder\'s trip runs at a Spearman', bo.get('toX') == 0 and bo.get('atFoe') == 0, f'{bo}')
+    rule('the rest of the town is still boarded (E3775, E3163): at least one villager is headed to board another building', (bo.get('boards') or 0) >= 1 and bo.get('toX') == 0, f'{bo}')
+    rule('the Dec 26 boards test met no error', not boe, f'{boe}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

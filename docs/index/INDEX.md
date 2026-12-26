@@ -843,6 +843,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N914 |  | The Natives' engine, stage 1, as the sheet \First Keep: the Natives' engine\ (Claude's, Dec 25 2026, made at Albert's word of 12:42 that day | opened |
 | N915 |  | A forty-five minute Normal match played by the computers alone on v262's code, Dec 26 2026 (seed 1234, the player's side left idle, the bell | opened |
 | N916 |  | The orders tried in pairs, Dec 26 2026 (Claude's probes w20a, w20b and w20m in the sprint's work folder; v263's code; the test world with ev | opened |
+| N917 |  | A sixty-minute Hard match played by the computers alone on v264's code, Dec 26 2026 (seed 99, a coast map; the player's side left idle; Clau | opened |
 
 ## colours
 
@@ -2846,6 +2847,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3772 |  | The mines' loop walks a copy of the units (v262; the war review's W25, N880): bringing a wall piece down can kill the men standing on it, wh |  |
 | E3773 |  | A wild thing that is after no one neither rings nor holds a computer's alarm (v263, N915). The alarm's rule (E3166) rang it while foes stood |  |
 | E3774 |  | What an older order left on a soldier, two leftovers found by trying the orders in pairs (v264; the war review's W20, N880; the pairs, N916) |  |
+| E3775 |  | A villager does not go to board a building whose trip runs toward the danger (v265, N917): the one sense the shelter already had (E1501: \wh |  |
 
 ## ground
 

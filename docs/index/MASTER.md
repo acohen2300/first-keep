@@ -1478,6 +1478,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3323** The bell (P24; the P14 helper's open points: no sound for the bell; the computers do not tell him wh · P24 (N150, N176) · P14 (N150)
 - **E1033** Prep (D375): one tap and every villager, working, idle or sheltered, stops and walks to the nearest  · D375 (N326)
 - **E3163** Prep for any side: a side's villagers board up its own buildings, paid from its own store and made c · D375 (N326)
+- **E3775** A villager does not go to board a building whose trip runs toward the danger (v265, N917): the one s · N917
 - **E3324** what he is told of a computer's alarm or board-up: its colour's name, with its Town Center as the pl
 - **E3173** Whatever leaves the board leaves the alarm's lists too: a villager who dies is no longer waited for,
 - **E3172** Every side's blows are watched: one landing on a building near its Town Center (D255 home) marks its · D255 (N192)

@@ -1,6 +1,6 @@
-# Build (v264: what an older order left on a soldier, the war review's W20: a Hold that waits for arrival is kept by Defend as a hold at the post; Ambush, Lure and Retreat release a guard whole)
-6c08331
-combat.js
+# Build (v265: a villager does not go to board a building whose trip runs toward the danger, as she does not shelter in one: a computer that boarded up with an army at its gates lost fifty-two of sixty-two villagers in eighty seconds)
+38eaf22
+econ.js
 books/comments.js
 books/citations.js
 tools/check.py
