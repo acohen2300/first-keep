@@ -79,6 +79,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2875** Off a building's ground (v152; Albert, Dec 8 20:52: "any unit that is in the middle of construction 
 - **E44** the free tile nearest a spot
 - **E45** a shell on a tile; its stand wanders within the tile by D82 on the dice, so no wood is a grid · D82 (N112)
+- **E3784** the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 pa · N923 · D230 (N112, N446, N447, N792, N721)
 - **E3783** the sea's own version (SEAV; N922; E3667 was the first step, the trees taken out of the key): the se · N922
 - **E2905** Ice over a shoal is walked (v164; Albert, Dec 10 2026 15:29: "Walkable like a farm"). A find that is
 - **E46** the n free tiles nearest a spot: a grove (marked as woods, the trees follow) or a berry patch
@@ -282,7 +283,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3574** what the router may cross: the player's own walls are passed under; his other buildings only on the 
 - **E2736** A wall or gate piece may stand on a bank or in water shallow enough to wade, and beside the trees, s
 - **E1069** a Shore building (the dock) is laid on the beach or in the shallows: the board spares it the flat-gr · N348
-- **E3549** The land's regions learn that a wall has closed: a building placed marks them stale and they are mad
+- **E3549** The land's regions learn that a wall has closed: (since v272, E3784: a building placed names its til
 - **E710** a new building slides into the things list at its depth instead of re-sorting ten thousand things, w
 - **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
 - **E3576** the water a channel brings: it flows while the noria and every piece stand finished and its end stan
@@ -365,7 +366,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3666** Kept while what they are made of stands (review P3 and P15, N881). The ground's labels (E3661), made · P3 (N150, N176) · P15 (N150) · N881
 - **E2913** Waters (v165): the map's water a boat can use, labelled by which tiles join which, as the land is fo
 - **E3742** The waters are labelled by the land's own labelling (the paper "Boats as units", stage 0: one labell
-- **E2583** what keeps the labels true between makings: a building raised only shuts tiles (its ground could alr
+- **E2583** (until v271; since v272 the labels are mended in place at the tiles named, E3784, and labOpen only n
 - **E2582** apart(): true only when no tile that meets the goal shares a region with the start or a tile next to · D238 (N188, N36, N37)
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
@@ -1446,6 +1447,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3281** P12, item 4: at a drop-off a villager on a wild find who was not sent to it by a tap goes to a field · P12 (N150) · N437
 - **E326** a crew of n raises a site at n^0.7 (QAC), counted once a tick; frost slows stone work; the site's he · QAC (N31)
 - **E2846** Bridge pieces on the map (v142; Albert, Dec 7 23:33: 'Build bridge'; 23:27: 'a way to build a bride 
+- **E3784** the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 pa · N923 · D230 (N112, N446, N447, N792, N721)
 - **E2834** Villagers fight (Albert, Dec 7; D469): each beat the soldiers striking a villager hand to hand are f · D469 (N606, N602, N607, N608, N609)
 - **E1311** a villager with a load does not carry it to a drop-off while the alarm holds her (u.emg): the drop-o
 - **E3531** Each side's danger map is drawn on its own step of the beat, one step of the game after the side bef · D98 (N112) · N792

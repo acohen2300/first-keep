@@ -849,6 +849,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N920 |  | Albert on training at more than one building of a kind. Dec 25 2026, 21:27, with the log of his 41-minute match on v256: \2 ranges means I s | opened |
 | N921 |  | Albert, Dec 26 2026, 08:51 (he stopped a running probe to get this read): \Did you do the system rework yet? The full optimization? Let me k | opened |
 | N922 |  | The rework's second build, Dec 26 2026: two savings that change no result, found by timing each part of the slow steps left after v270 (N921 | opened |
+| N923 |  | The rework's third build, Dec 26 2026: the land's regions mended in place (E3784). Measured on v271 in 120 s of a kept minute-63 state of hi | opened |
 
 ## colours
 
@@ -2081,7 +2082,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E2580 |  | the land's regions (routes2, Nov 21): every tile one walker or another might stand on, labelled by the connected piece of land (or ice) it l |  |
 | E2581 |  | regions() labels them for the most able walker, so a goal it calls out of reach is out of reach for everyone: woods, gates of any side, floo |  |
 | E2582 |  | apart(): true only when no tile that meets the goal shares a region with the start or a tile next to it. The goal's tiles are looked for rin |  |
-| E2583 |  | what keeps the labels true between makings: a building raised only shuts tiles (its ground could already be walked or was water), and a tree |  |
+| E2583 |  | (until v271; since v272 the labels are mended in place at the tiles named, E3784, and labOpen only names its tile) what keeps the labels tru |  |
 | E2540 |  | a new scar (a fall, a blade's cut, worn earth, a burn and its stones, a strike) is drawn onto the live land sheet by itself as well as into  |  |
 | E2541 |  | a picked unit's ring and the white band outside it: blurred once into a small picture for each ring size (again only when the zoom or the sc |  |
 | E2542 |  | who can hide a tree: only what stands near the screen (the same margin drawThings keeps) is looked at, before any picture is fetched for it; |  |
@@ -2667,7 +2668,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3546 |  | A wandering thing's stroll searches a small budget of tiles (D230 stroll), not the whole land: a stroll at a tile it could not reach searche |  |
 | E3547 |  | The save compares the map's arrays with the fresh map's in a plain loop; a callback a tile, a million calls a save, was about half of what a |  |
 | E3548 |  | With no frost banked (no freezing degree-days) no water is iced, so the question is answered before the ice's thickness is worked out; a sea |  |
-| E3549 |  | The land's regions learn that a wall has closed: a building placed marks them stale and they are made again at most once in the forget time  |  |
+| E3549 |  | The land's regions learn that a wall has closed: (since v272, E3784: a building placed names its tiles and the labels are mended at once, ma |  |
 | E3550 |  | A wave breaks the wall where breaking it opens a way: a piece with open ground on two opposite sides. It took the nearest piece, and when th |  |
 | E3551 |  | The clock for real spans (P20, item 190; law QDC): a real span of h hours takes an hour's share of the game's day up to an hour, rises on on |  |
 | E3552 |  | A wall and a gate stand 8 m in the math and are drawn at about a third of it, as every building is (P31 item 152; Albert, Dec 21, N808 and N |  |
@@ -2861,6 +2862,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3781 |  | the far way (N921; the path service's first piece, sprint/tech.md 3.1 and its ants row): the walked length from a tile to a drop-off, when t |  |
 | E3782 |  | the look takes an eye's old cells off the count before it tests the rim, in place of copying them into a set to subtract them in the test (E |  |
 | E3783 |  | the sea's own version (SEAV; N922; E3667 was the first step, the trees taken out of the key): the sea's labels (E2913) are rebuilt when a we |  |
+| E3784 |  | the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 part 2; replaces E2583's keeping and E3549 |  |
 
 ## ground
 

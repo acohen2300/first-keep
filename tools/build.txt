@@ -1,6 +1,7 @@
-# Build (v271: the rework, two savings that change no result (N922): the look no longer copies every eye's cells into a set when the light moves every reach (124 ms in one look on a kept minute-63 state), and the sea's labels are rebuilt only when a wet tile changes, not at every change to the land (53 relabellings in 120 s))
-d279479
+# Build (v272: the path service, the reach tables mended in place (N923): where a find is used up, a building raised or taken down, a thing laid or a bridge piece finished, the land's region labels are mended at the tiles named, not relabelled whole (28 whole relabellings and 28 of the shut-gate copy in 120 s of a kept minute-63 state, to 2); they are made whole only where a region may have split)
+0eb3d9f
 index.html
+econ.js
 books/comments.js
 books/citations.js
 tools/check.py

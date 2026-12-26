@@ -3423,6 +3423,28 @@ async def dec26_same():
         return o, pg.errors[:2]
 
 
+async def dec26_mend():
+    """Dec 26 (the path service, the reach tables mended in place; E3784, N923). The test world, paused, armies and wild animals taken off. The whole relabellings of the land's regions are counted, and after every change the kept labels are compared with a fresh labelling of the land (the same tiles walkable, the same tiles together). In turn: a House is raised on open ground by his Town Center; a stone find on dry land is used up; the House is taken down; eight wall pieces are raised in a ring round one free tile, the four corner pieces first and then three of the four beside it, and then the eighth, which closes it; then one of the pieces beside the tile is taken down. For the ring: whether the tile inside is its own region when closed and joined to the land outside when opened."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 1)
+        o = await J("""(() => { fk.pause(true); ECON.setBell(Infinity); for (const p of D.players) for (const u of WAR.armyOf(p)) fk.vanish(u); for (const u of fk.units().slice()) if (!SIDES[u.side]) fk.vanish(u);
+  const h = fk.seatOf(0), N = fk.N, k0 = fk.tileAt(h.bx, h.by), hi = k0 % N, hj = Math.floor(k0 / N), tmp = new Int32Array(N * N), l0 = window.labelled; let whole = 0; window.labelled = function (L, ok) { if (L === LAB) whole++; return l0(L, ok); };
+  const same = (A, B) => { const m = new Map(), r = new Map(); for (let k = 0; k < N * N; k++) { const a = A[k], b = B[k]; if (!a !== !b) return false; if (!a) continue; if (m.has(a) ? m.get(a) !== b : r.has(b)) return false; m.set(a, b); r.set(b, a); } return true; };
+  const ask = () => { const a = whole, L = regions(), n = whole - a, top = (LABI + 1) * ICE.key, a2 = ICEA(); l0(tmp, (k) => mayWalk(k, top, a2)); return { n, same: same(L, tmp) }; }; regions();
+  const put = (code, far) => { for (let r = 6; r < far; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[hi + d, hj - r], [hi + d, hj + r], [hi - r, hj + d], [hi + r, hj + d]]) if (ECON.canPlace(code, i, j, 0)) { const t = ECON.site(0, code, i, j); t.done = 1; return t; } return null; };
+  const [HC] = fk.bought('House'), house = put(HC, 40), a1 = ask();
+  const find = fk.things().filter((t) => t.kind !== 'bld' && ECON.yieldOf(t) === 'stone' && t.amount > 0 && H[t.k] > 0).sort((p, q) => fk.dist(p, h) - fk.dist(q, h))[0]; if (find) fk.take(find, find.amount); const a2 = ask();
+  if (house) WAR.die(house, null, 'test'); const a3 = ask(), down = house ? !fk.blds().includes(house) : null;
+  const wc = Object.keys(fk.SH).find((c) => fk.B[c] && (fk.SH[c].ticks || []).includes('Line') && fk.B[c][1] === 1 && !fk.B[c][2]); let c = -1; const open = (k) => LAB[k] !== 0 && OCC[k] === 0 && !FOR[k] && H[k] > 0;
+  for (let r = 10; r < 60 && c < 0; r++) for (let d = -r; d <= r && c < 0; d++) { const i = hi + d, j = hj - r, k = j * N + i; if (i > 1 && j > 1 && i < N - 2 && j < N - 2 && open(k) && D.ways.every(([dx, dy]) => open((j + dy) * N + i + dx))) c = k; }
+  const ring = [], ci = c % N, cj = Math.floor(c / N), outK = c >= 0 ? (cj - 2) * N + ci : -1; let a4 = null, a5 = null, a6 = null, in4 = null, in5 = null, in6 = null;
+  if (wc && c >= 0) { const W = [...D.ways.filter(([x, y]) => x && y), ...D.ways.filter(([x, y]) => !(x && y))]; for (const [dx, dy] of W.slice(0, W.length - 1)) { const t = ECON.site(0, wc, ci + dx, cj + dy); if (t) { t.done = 1; ring.push(t); } } a4 = ask(); in4 = LAB[c] !== 0 && LAB[c] === LAB[outK];
+    { const [dx, dy] = W[W.length - 1], t = ECON.site(0, wc, ci + dx, cj + dy); if (t) { t.done = 1; ring.push(t); } } a5 = ask(); in5 = LAB[c] !== 0 && LAB[c] !== LAB[outK];
+    const gone = ring.find((t) => t.i === ci || t.j === cj); if (gone) WAR.die(gone, null, 'test'); a6 = ask(); in6 = LAB[c] !== 0 && LAB[c] === LAB[outK]; }
+  window.labelled = l0; return { house: !!house, a1, find: find ? find.kind : null, a2, down, a3, wall: wc ? fk.SH[wc].name : null, ring: ring.length, a4, in4, a5, in5, a6, in6 }; })()""")
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7411,6 +7433,12 @@ async def check_game():
     rule('what changes on dry land leaves the sea\'s labels alone (E3783; until v270 the sea was relabelled whole at every change to the land): a House raised on dry land and a stone find used up on dry land each relabel the sea no times, and the kept labels still match a fresh labelling', sms.get('house') is True and sms.get('dry') is True and (sms.get('a1') or {}) == {'n': 0, 'same': True} and sms.get('find') == 'stone' and sms.get('gone') is True and (sms.get('a2') or {}) == {'n': 0, 'same': True}, f'{sms}')
     rule('and what changes on the water relabels it (E3783): a Bridge piece laid on a water tile relabels the sea once, its finishing once more, the kept labels match a fresh labelling after each, and the tile floats before the piece is finished and not after', sms.get('piece') == 'Bridge' and (sms.get('a3') or {}) == {'n': 1, 'same': True} and (sms.get('a4') or {}) == {'n': 1, 'same': True} and sms.get('f3') is True and sms.get('f4') is False, f'{sms}')
     rule('the Dec 26 same-result test met no error', not sme, f'{sme}')
+    md, mde = await dec26_mend()
+    mok = {'n': 0, 'same': True}
+    rule('the land\'s regions are mended in place, not relabelled whole (E3784, N923; until v271 a find used up or a building taken down relabelled all 215,000 tiles, and a building raised left the labels stale up to five seconds): a House raised on open ground, a stone find used up on dry land and the House taken down each relabel nothing whole, and after each the kept labels are a fresh labelling\'s, the same tiles walkable and the same tiles together', md.get('house') is True and md.get('find') == 'stone' and md.get('down') is True and md.get('a1') == mok and md.get('a2') == mok and md.get('a3') == mok, f"House {md.get('a1')}, stone {md.get('a2')}, House down {md.get('a3')}")
+    rule('a wall that closes still cuts the land (E3784, E3549): seven Wall pieces of a ring of eight leave the tile inside joined to the land outside; the eighth cuts it off, it is a region of its own, and the labels are a fresh labelling\'s after both (where a tile shut may split a region the labels are made whole, once)', md.get('wall') == 'Wall' and md.get('ring') == 8 and md.get('in4') is True and (md.get('a4') or {}).get('same') is True and md.get('in5') is True and md.get('a5') == {'n': 1, 'same': True}, f"seven pieces {md.get('a4')} joined {md.get('in4')}; the eighth {md.get('a5')} cut off {md.get('in5')}")
+    rule('and a wall opened joins it again with no whole relabel (E3784): one piece beside the tile is taken down; the tile inside is joined to the land outside, nothing is relabelled whole, and the labels are a fresh labelling\'s', md.get('in6') is True and md.get('a6') == mok, f"{md.get('a6')} joined {md.get('in6')}")
+    rule('the Dec 26 mend test met no error', not mde, f'{mde}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

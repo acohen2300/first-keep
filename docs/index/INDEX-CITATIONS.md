@@ -839,3 +839,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N920** [design] Albert on training at more than one building of a kind. Dec 25 2026, 21:27, with the log of his 41-minute matc → named by no entry
 - **N921** [note] Albert, Dec 26 2026, 08:51 (he stopped a running probe to get this read): "Did you do the system rework yet? T → named by no entry
 - **N922** [note] The rework's second build, Dec 26 2026: two savings that change no result, found by timing each part of the sl → named by no entry
+- **N923** [note] The rework's third build, Dec 26 2026: the land's regions mended in place (E3784). Measured on v271 in 120 s o → named by no entry
