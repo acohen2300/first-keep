@@ -853,6 +853,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N924 |  | The rework's fourth build, Dec 26 2026, from the slow steps left after v272 (N923), timed again on three kept states of his v228 match (spri | opened |
 | N925 |  | The rework's fifth build, Dec 26 2026 (v274), and what the day's five builds came to. Three things, each from the timing of the slow steps l | opened |
 | N926 |  | Albert, Dec 26 2026, 13:52, while the fifth build's whole check ran: \Bullet point the whole pipeline… everything open.. what you need from  | opened |
+| N927 |  | Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its settings, Rival on; won; \FYI\). R | opened |
 
 ## colours
 
@@ -2877,6 +2878,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3793 |  | boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, claimed) finds a tile of the unit's own |  |
 | E3794 |  | boats as units, stage 5, first part (N926; the plan's stage 5; its faults M24 and M28). Who is inside what is kept once: ECON.aboard(thing)  |  |
 | E3795 |  | boats as units, stage 6, first slice (N926; the plan's stage 6): one carry and one drop for all who carry. takers(unit, yield) are the drop- |  |
+| E3796 |  | a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 \whatever one can do all can do\). WAR.attack keeps of |  |
+| E3797 |  | a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when anyone in it fought or was hurt, or whe |  |
 
 ## ground
 
@@ -3328,7 +3331,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D360 | (fell: a Pioneer fells every tree within lane of itself as it goes, a lane an engine can follow; a felled tree is drawn low times its size, lying where it stood | {foot: {r: 7, a: 0.5, core: 0.45}, enter: {person: 1, horse: 1}, fell: {lane: 30, low: 0.5}, eta: 1.5, walk: 1.7, stems: 0.05, trunk: 0.3, e | N367; N292; N294; N287 |
 | D361 | (in or under woods an eye looks between the trunks: a ray goes on while the chance a line is still clear, e^(-stems x trunk x metres of wood, D360), stays above | {dark: 0.88, seen: 0.5, cell: 4, rays: 2, rim: 16, wall: 0, see: 0.5} | N290; N287 |
 | D362 | fog seen from the camera (Albert, Nov 9 item 4): radiation fog a layer depth m deep (Roach: tens to a couple of hundred m); the camera's height from the zoom: t | {depth: 100, fov: 60, rad: 0.0174533, km: 1000, step: 0.05} | N291; N287 |
-| D363 | (bands, v162: when a kept picture has to be drawn again whole though the old one still covers the screen, after a zoom has settled or when the land's ms have pa | {ms: 10000, margin: 192, settle: 160, slide: [0.5, 0.62, 0.74, 0.86], cell: 256, span: 64, bands: 4} | N287; N334 |
+| D363 | (bands 8 from v275, Claude's call for him to overturn: a strip is an eighth of a picture and the new picture is shown eight frames after it is begun; in his v26 | {ms: 10000, margin: 192, settle: 160, slide: [0.5, 0.62, 0.74, 0.86], cell: 256, span: 64, bands: 8} | N287; N334 |
 | D365 | the wet sand's top: the band the water darkens at its edge (N11) | 2 | N112 |
 | D366 | (v147: the snow's cover is drawn in 20 steps of depth where it was 6, whose first step whitened every tile with a drift of six tenths or more at once; Albert, D | {season: [0, 0.22, 0.45, 0.68, 0.85, 1], step: 2, year: 7919, light: {slope: 0.6, patch: 0.07, sun: 0.22, shade: 0.3}, shadow: {dx: 0.8, dy: | N301; N305; N304 |
 | D367 | what a villager carries home, drawn on the back while walking to drop off: a bundle rx by ry figure px, dx behind and dy up from the feet, in its store's colour | {dx: 4, dy: 16, rx: 3.2, ry: 2.4} | N306 |

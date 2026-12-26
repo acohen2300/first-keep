@@ -1742,6 +1742,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3774** What an older order left on a soldier, two leftovers found by trying the orders in pairs (v264; the  · W20 (N524) · N880 · N916
 - **E2963** (N676: "Fall back - keeps hold. It's the opposite of advance. Defend can have hold or not.. retreat  · N676
 - **E1046** the convoy: an escort that falls behind walks back to its caravan, and the caravan waits while any o · N30
+- **E3796** a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 "whatever one  · N927 · N796
 - **E2710** A wave sets out only on a whole route to its mark: with none it is no wave, and the attack says so (
 - **E372** the army: a side's soldiers, the kinds with a class (Mid's armyOf); BUSY names who keeps to its own 
 - **E392** a group dressed into its shape at a tile (Mid's formUp): facing from home to there, the squads in or
@@ -2075,8 +2076,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3662** A bridge given up stays given up for a while, and is across only when it is (review W3, N880; N874). · W3 (N85, N524) · N880 · N874 · D289 (N202, N600, N676)
 - **E3046** the bridge is laid and built (v195, P07; D499): every piece paid for at once and laid from its own s · D499 (N698, N684)
 - **E3711** Ferries are in hand only when they are there or one could be ordered (the review of Dec 24, finding  · W7 (N524) · N890
+- **E3796** a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 "whatever one  · N927 · N796
 - **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
+- **E3797** a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when · N927 · D289 (N202, N600, N676)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600

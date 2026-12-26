@@ -7,6 +7,7 @@ ai.js
 menu.js
 books/shells.js
 books/words.js
+books/measure.js
 books/comments.js
 books/citations.js
 tools/check.py

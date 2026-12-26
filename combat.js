@@ -121,7 +121,7 @@ FK.on('gone', (t) => { for (const u of guardsOf(t)) Object.assign(u, { esc: null
 FK.on('tick', () => { for (const u of units()) if (u.esc && !alive(u.esc)) unpost(u); }); // E2928
 FK.on('tick', () => { for (const c of units()) if (FK.tix(c).Trade && c.side >= 0) { const G = guardsOf(c).filter(alive); c.convoy = G.length > 0 && G.some((g) => gap(g, c) > D.trade.near * D.trade.wait); } }); // E1046
 function homeAll(S) { let n = 0; for (const u of S) { const h = home(u.side); Object.assign(u, { job: 'rout', routAt: null, target: null, goal: null, then: 'idle', ord: null, co: null, was: null, focus: null, aimT: null, sent: false, drill: null, wall: false, stand: false, holdNext: false, mute: false, amb: null, hid: false, esc: null }); if (!h) u.job = 'idle'; else Object.assign(u, { path: null, homing: true, rp: turnOf(n++) }); /* E3663 */ } }
-function attack(side, k, army = orders(side)) { if (!army.length) return 0; waves[side] = { n0: army.length, k, t: 0, hp: 0 }; if (!dress(army, k)) { waves[side] = null; return 0; } if (side === ME) FK.fire('event', 'march', army[0]); return army.length; } // E2710
+function attack(side, k, army = orders(side), least = 1) { const men = army.filter((u) => !FK.sundered(u.k, atK(k, u), k, u)); /* E3796 */ if (men.length < least) return 0; waves[side] = { n0: men.length, k, t: 0, hp: 0, men }; if (!dress(men, k)) { waves[side] = null; return 0; } if (side === ME) FK.fire('event', 'march', men[0]); return men.length; } // E2710
 const armyOf = (side) => units().filter((u) => u.side === side && ECON.soldier(u.code)), BUSY = { rout: (u) => u.job === 'rout' }, armyFree = (side, ...skip) => armyOf(side).filter((u) => !skip.some((k) => BUSY[k](u))); // E372
 // E392
 const FG = D.figures, turn = 2 * Math.PI; // E3121
