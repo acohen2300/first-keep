@@ -788,7 +788,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N865** [paper] Hamada, M., 1969, Fire (Kyouritsu Publishing), as written out by Takatani, T., 2016, Fire spreading analysis o → QDF, D310
 - **N866** [design] Albert, Dec 24 2026, 07:30: his log of a 217-minute match on v224 (Normal, Rivers, stony land, seed 1569177586 → named by no entry
 - **N867** [design] Albert, Dec 24 2026 (his words, after his 217-minute match on v224, N866). 07:40: "Did the rival mode help the → named by no entry
-- **N868** [design] Albert, Dec 24 2026 (his words). 07:58: "Can you give me a list of what you owe me, what I owe you, the pipeli → named by no entry
+- **N868** [design] Albert, Dec 24 2026 (his words). 07:58: "Can you give me a list of what you owe me, what I owe you, the pipeli → J175
 - **N869** [design] Albert, Dec 24 2026, 08:32 (his words; talk, no build said). Asked whether by anchors he meant a boat left alo → X153
 - **N870** [design] Albert, Dec 24 2026, 08:33 (his words; talk, no build said), a fourth mode after N869's three: "Empire mode -  → named by no entry
 - **N871** [design] Albert, Dec 24 2026, 08:36 (his ruling), shown Claude's picture of the wound sign as the game draws it (a hurt → D728
@@ -843,4 +843,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N924** [note] The rework's fourth build, Dec 26 2026, from the slow steps left after v272 (N923), timed again on three kept  → named by no entry
 - **N925** [note] The rework's fifth build, Dec 26 2026 (v274), and what the day's five builds came to. Three things, each from  → D230
 - **N926** [design] Albert, Dec 26 2026, 13:52, while the fifth build's whole check ran: "Bullet point the whole pipeline… everyth → named by no entry
+- **N937** [note] Dec 26 2026, a helper's build on the day's sprint (N926: the small items, 'war boats on the army cards'; Alber → J175
 - **N927** [note] Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its sett → named by no entry

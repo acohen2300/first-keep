@@ -981,7 +981,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3729** The engines' yoke line on the War card (N883, pick 1: "Yoke oxen", greyed with the reason when no pa · N883
 - **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
+- **E3821** (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick fro
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
+- **E3820** the War card's box for his war boats (Albert, Dec 24, N868: war boats "need their own slot" on the a · N868 · N937 · J175 (N868, N937)
 - **E3249** The host is gathered once per question: asked again for every soldier, it cost about 3.5 ms a render
 - **E1284** the minus and plus at the end of the troop row: they act on the type last tapped while any of it is  · N433
 - **E2668** The War card's Mode controller (N565): three formations (Line, Specialty, Wide; all but Line need Fo · N565
