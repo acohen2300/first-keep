@@ -1806,6 +1806,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3564** Engines set up on site (P31 items 160, 162, 163; D718): an engine whose stats give set-up hours (the · P31 (N150, N176) · D718 (N799, N808, N816, N817, N850, N852)
 - **E410** the walk over the straight line (Mid's routeK): the way by A* (QBL), its steps summed, held within D · QBL (N74) · D247 (N190)
 - **E1296** what befalls a band under an order is counted on the order (foe dead, lost sight, no way, broke, new · D335 (N230, N431, N440, N584, N587, N592, N864, N876) · N440
+- **E3770** An order is judged from the orderer's own side (v262; the war review of Dec 24, N880, finding W8; N7 · N880 · W8 (N524) · N796
 - **E411** a group's order you can follow (Mid's march): its tile, label, start and walk ratio; each soldier ca
 - **E2760** A new order wipes the jam memory (N589): a group told again while it walked kept the last road's cou · N589
 - **E412** each soldier's one word (Mid's armyStatus): rout, fight, rally (sent home, walking to the flag, or a · D247 (N190)
@@ -1822,6 +1823,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3555** The wall tower (P31 item 155): made from a Wall's card the way a gate is, it takes that piece's plac · P31 (N150, N176)
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
+- **E3772** The mines' loop walks a copy of the units (v262; the war review's W25, N880): bringing a wall piece  · W25 (N258, N259) · N880
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
 - **E3568** Wall upkeep (P31 item 166; D721): at each turn of the year every side pays its rate of each finished · P31 (N150, N176) · D721 (N808, N820)
 - **E3594** thirst and wounds take health without a blow (Dec 22; found by v207's whole check, the held detachme
@@ -2017,6 +2019,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E541** with nothing short, the personality's mix: no stone and less gold in the Stone age, no iron before t
 - **E3167** Villagers the alarm or Prep sent in are not put back to work by the computer's economy until All cle
 - **E542** every waiting or idle villager goes to the first yield in need it can find work for, else the one pa · N337
+- **E3771** A computer's soldier who holds a place with nothing to do goes back to the pool (v262; the war revie · W18 (N170) · N880
 - **E688** a computer's soldier holding a choke whose time is up, or sent to help an ally and still there D285' · D285 (N198, N199, N202)
 - **E2932** v175, the computers use the Defend ring and the mass garrison (N664; the numbers D487). posts: a blo · N664 · D487 (N664)
 - **E3166** A computer rings its alarm by his rule (E3162): when a foe has struck one of its villagers or buildi · D550 (N725) · D291 (N202, N370, N385, N796, N852) · D487 (N664)

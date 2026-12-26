@@ -2839,6 +2839,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3767 |  | A computer's soldiers leave the wild alone as the player's do (v260; his 200-minute v248 match, N909: red lost 129 soldiers to the wild cros |  |
 | E3768 |  | A line about one member of a band names one (v260; his v256 Hard match, N913: \Your rebels is attacked at Y26.\). The shells of the bands ar |  |
 | E3769 |  | One people (v261; the Natives' engine, stage 1, N914: \One people. The four groups under one owner; regard pulled toward the Natives'; a foe |  |
+| E3770 |  | An order is judged from the orderer's own side (v262; the war review of Dec 24, N880, finding W8; N796, whatever one can do all can do; E241 |  |
+| E3771 |  | A computer's soldier who holds a place with nothing to do goes back to the pool (v262; the war review's W18, N880; E2823 mended the same for |  |
+| E3772 |  | The mines' loop walks a copy of the units (v262; the war review's W25, N880): bringing a wall piece down can kill the men standing on it, wh |  |
 
 ## ground
 
