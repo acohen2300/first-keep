@@ -3124,6 +3124,21 @@ async def dec25_stayers():
     return out
 
 
+async def dec25_offboard():
+    """Dec 25 (Albert, 20:32, N910: "I broke it", with the log of his v255 match: the Idle button at 69:14.7, then the camera's place no number and "The provided value is non-finite" in groundGlow 146 times; E3762). In the test world a villager of his is sent to open ground and left to stand idle. He is then set far beyond the board's edge and placed; then his place is made no number and he is placed again. The Jobs page's Idle button is pressed and six frames are drawn. Last the camera is sent to a place that is no number. Returned: for each placing, whether his tile is on the board and his place on the screen a number, and for the first whether the tile is on the board's edge; after the Idle button, whether the camera's place is a number, how many are picked, and the faults; after the last, whether the camera stayed and whether a fault says so."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await run.step(pg, 2); J = pg.evaluate
+        await J("(() => { fk.pause(false); const u = ECON.villagersOf(0)[0]; window.OB9 = { u }; WAR.order([u], null, fk.tileAt(u.bx + 150, u.by)); })()")
+        await run.step(pg, 20)
+        o = await J(r"""(() => { const { u } = OB9, N = fk.N, fin = (x) => typeof x === 'number' && isFinite(x), edge = (k) => { const i = k % N, j = Math.floor(k / N); return i === 0 || j === 0 || i === N - 1 || j === N - 1; }, o = { idle: ECON.idlers(0).includes(u) }, k0 = u.k;
+          u.bx = 1e9; u.by = 1e9; FK.place(u); o.far = { on: u.k >= 0 && u.k < N * N, edge: u.k >= 0 && edge(u.k), seen: fin(u.vx) && fin(u.vy), at: fin(u.bx) && fin(u.by) };
+          const k1 = u.k; u.bx = NaN; u.by = NaN; FK.place(u); o.nan = { on: u.k >= 0 && u.k < N * N, same: u.k === k1, seen: fin(u.vx) && fin(u.vy), at: fin(u.bx) && fin(u.by) };
+          MENU.S.tab = 'Jobs'; MENU.S.idleI = null; MENU.render(true); const I = ECON.idlers(0); MENU.S.idleI = I.indexOf(u) - 1; MENU.act('idle'); let now = performance.now(); const pump = (n) => { for (let i = 0; i < n; i++) { now += 40; const q = window.__q; window.__q = null; if (q) q(now); } }; pump(6);
+          o.jump = { cam: fin(fk.cam.x) && fin(fk.cam.y), picked: fk.picked().length, his: fk.picked()[0] === u, faults: FK.faults().map((F) => F.line).slice(0, 2) };
+          const c0 = [fk.cam.x, fk.cam.y]; FK.camGo(NaN, c0[1]); pump(3); o.nowhere = { stayed: fin(fk.cam.x) && fin(fk.cam.y), said: FK.faults().some((F) => /no place/.test(F.line)) }; return o; })()""")
+        return o, [e for e in pg.errors if 'no place' not in e][:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7013,6 +7028,12 @@ async def check_game():
     rule('the same when only his own search can tell he has no way (E3759): the ring a second old, the land\'s regions not yet drawn again, the ringed man an Archer among four Spearmen; the Move is planned from him, his search fails, and the four are sent all the same while he stays and the news says so', syB.get('found') is True and syB.get('laid') == 8 and syB.get('cut') is False and syB.get('shut') is True and syB.get('middle') is True and syg.get('picked') == 0 and syg.get('gone') == 4 and syg.get('orders') == 1 and syg.get('ringed') is False and syg.get('toldStay') is True and syg.get('toldNone') is False, f'{syB}')
     rule('a man with no way, picked alone, is refused as before and told so (E3759; E1001): the ringed man alone is picked and other open ground tapped: he has no order, he is still picked, and the news says they cannot get there', sys2.get('picked') == 1 and sys2.get('ringed') is False and sys2.get('toldNone') is True, f'{sys2}')
     rule('the Dec 25 stayers test met no error', not syA.get('errs') and not syB.get('errs'), f'{syA.get("errs")} {syB.get("errs")}')
+    ob, obe = await dec25_offboard()
+    obf, obn, obj, obw = ob.get('far') or {}, ob.get('nan') or {}, ob.get('jump') or {}, ob.get('nowhere') or {}
+    rule('a unit cannot stand off the board (E3762; Albert, Dec 25 20:32, N910: "I broke it"): an idle villager set far beyond the edge is placed on a tile of the board\'s edge, with a place on the screen that is a number; one whose place is no number at all stays on the tile he had', ob.get('idle') is True and obf == {'on': True, 'edge': True, 'seen': True, 'at': True} and obn == {'on': True, 'same': True, 'seen': True, 'at': True}, f'{obf} {obn}')
+    rule('the Idle button cannot break the camera (E3762; N910: in his v255 match it jumped to an idle villager with no place on the screen, and from 69:15 every frame threw): pressed for that villager, six frames on the camera\'s place is a number, he is the one picked, and no fault is recorded', obj.get('cam') is True and obj.get('picked') == 1 and obj.get('his') is True and obj.get('faults') == [], f'{obj}')
+    rule('the camera refuses a place that is no number and says so (E3762): sent there, it stays where it is and a fault names it', obw == {'stayed': True, 'said': True}, f'{obw}')
+    rule('the Dec 25 off-the-board test met no error', not obe, f'{obe}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

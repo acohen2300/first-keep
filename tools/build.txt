@@ -1,4 +1,4 @@
-# Build (v257: a Move sends the men who have a way when the man at the group's middle has none, and says how many stay)
+# Build (v257: a Move sends the men who have a way when the man at the group's middle has none; a unit cannot stand off the board and the camera cannot be sent nowhere)
 c58b872
 index.html
 combat.js

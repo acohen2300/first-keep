@@ -372,6 +372,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3740** How a row changes a number (D742): a row's number multiplies the shell's, except for the keys the bo · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E92** a unit on a tile; its stand wanders in the tile (D82) · D82 (N112)
 - **E1042** the health door: every loss of health (a blow, fire, sabotage, a charge's trample, a flood, a sinkho · P3 (N150, N176)
+- **E3762** A unit cannot stand off the board, and the camera cannot be sent nowhere (v257; Albert, Dec 25 20:32 · N910
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
 - **E93** a path of one tile (already there) walks to its middle: no step past the end
