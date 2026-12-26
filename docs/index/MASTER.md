@@ -79,6 +79,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2875** Off a building's ground (v152; Albert, Dec 8 20:52: "any unit that is in the middle of construction 
 - **E44** the free tile nearest a spot
 - **E45** a shell on a tile; its stand wanders within the tile by D82 on the dice, so no wood is a grid · D82 (N112)
+- **E3783** the sea's own version (SEAV; N922; E3667 was the first step, the trees taken out of the key): the se · N922
 - **E2905** Ice over a shoal is walked (v164; Albert, Dec 10 2026 15:29: "Walkable like a farm"). A find that is
 - **E46** the n free tiles nearest a spot: a grove (marked as woods, the trees follow) or a berry patch
 - **E2739** The home finds keep their kinds, amounts and distances from the Town Center (Albert's Nov 10 #6, so 
@@ -622,6 +623,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E992** a computer's side sees in a plain circle of its sight: it knows what is there, no rays through woods
 - **E870** seen now: a unit whose tile is in sight; a building any of whose corners is
 - **E877** an eye facing no fog: every point round its rim already seen by others, so it casts nothing; eyes in
+- **E3782** the look takes an eye's old cells off the count before it tests the rim, in place of copying them in · N922
 - **E3668** The fog and the eyes painted when they change (review P8 and P2, N881). The fog's picture was marked · P8 (N150) · P2 (N150, N176) · N881
 - **E2641** a computer's circle (E992) does not care what stands on the land, so a felled tree or a new building
 - **E2640** an eye that leans on another's sight (a twin in its cell, or its rim already seen) is looked at agai

@@ -848,6 +848,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N919 |  | Two raids played twice, Dec 26 2026, on v266's code by the computers alone (Claude's probe prepab in the sprint's work folder): as the game  | opened |
 | N920 |  | Albert on training at more than one building of a kind. Dec 25 2026, 21:27, with the log of his 41-minute match on v256: \2 ranges means I s | opened |
 | N921 |  | Albert, Dec 26 2026, 08:51 (he stopped a running probe to get this read): \Did you do the system rework yet? The full optimization? Let me k | opened |
+| N922 |  | The rework's second build, Dec 26 2026: two savings that change no result, found by timing each part of the slow steps left after v270 (N921 | opened |
 
 ## colours
 
@@ -2858,6 +2859,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3779 |  | Each building's line is its own (v269; Albert, Dec 26 2026, 07:03, N920: \Tap a range, tap spawn 10 times the line maxes out at its max. The |  |
 | E3780 |  | the way memory (E307, QV's d): a find's walked way to a drop-off is kept for that find and that drop-off, one for each drop-off it has been  |  |
 | E3781 |  | the far way (N921; the path service's first piece, sprint/tech.md 3.1 and its ants row): the walked length from a tile to a drop-off, when t |  |
+| E3782 |  | the look takes an eye's old cells off the count before it tests the rim, in place of copying them into a set to subtract them in the test (E |  |
+| E3783 |  | the sea's own version (SEAV; N922; E3667 was the first step, the trees taken out of the key): the sea's labels (E2913) are rebuilt when a we |  |
 
 ## ground
 

@@ -3400,6 +3400,29 @@ async def dec26_ways():
         return o, pg.errors[:2]
 
 
+async def dec26_same():
+    """Dec 26 (the rework's same-result savings; E3782, E3783, N922). The test world, paused, the fog of war on. First the eyes: the air's visibility is set to 600 m and one look is taken; then to 500 m, which changes every eye's reach, and one more look is taken while every set built from more than fifty items is counted; then each side's count of eyes on every fog cell is counted afresh from the kept casts and compared with the count the look keeps. Then the sea's labels: with the relabellings of the sea counted, a House is raised on dry land beside his Town Center and the sea's labels are asked for; a find on dry land is used up and they are asked for; a Dock is raised on the nearest shore and they are asked for; after each the kept labels are compared with a fresh labelling of the sea."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 1)
+        o = await J("""(() => { fk.pause(true); ECON.setBell(Infinity); const fog0 = FOGON; FOGON = true; K.vis = 600; look(1);
+  const S0 = window.Set; let big = 0; window.Set = class extends S0 { constructor(it) { super(it); if (it && it.length > 50) big++; } }; const eyes0 = D.players.map((s) => [...(CAST.get(s) || new Map()).values()].filter((c) => !c.skip && c.tiles.length > 50).length);
+  K.vis = 500; look(1); window.Set = S0;
+  const count = D.players.map((s) => { const V = visOf(s), R = new Uint16Array(V.length); let eyes = 0; for (const c of (CAST.get(s) || new Map()).values()) if (!c.skip) { eyes++; for (const q of c.tiles) R[q]++; } let diff = 0, seen = 0; for (let q = 0; q < V.length; q++) { if (V[q] !== R[q]) diff++; if (V[q]) seen++; } return { eyes, diff, seen }; });
+  FOGON = fog0; const sight = { eyes0, big, count };
+  const h = fk.seatOf(0), N = fk.N, k0 = fk.tileAt(h.bx, h.by), hi = k0 % N, hj = Math.floor(k0 / N), tmp = new Int32Array(N * N);
+  const same = (A, B) => { const m = new Map(), r = new Map(); for (let k = 0; k < N * N; k++) { const a = A[k], b = B[k]; if (!a !== !b) return false; if (!a) continue; if (m.has(a) ? m.get(a) !== b : r.has(b)) return false; m.set(a, b); r.set(b, a); } return true; };
+  let labs = 0; const l0 = window.labelled; window.labelled = function (L, ok) { if ([...WLABS.values()].some((w) => w.lab === L)) labs++; return l0(L, ok); };
+  const ask = () => { const a = labs, W = waters(), n = labs - a; l0(tmp, (k) => mayFloat(k)); return { n, same: same(W, tmp) }; }; waters();
+  const put = (code, far) => { for (let r = 6; r < far; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[hi + d, hj - r], [hi + d, hj + r], [hi - r, hj + d], [hi + r, hj + d]]) if (ECON.canPlace(code, i, j, 0)) { const t = ECON.site(0, code, i, j); t.done = 1; return t; } return null; };
+  const dryB = (b) => { for (let y = b.j; y < b.j + b.n; y++) for (let x = b.i; x < b.i + b.n; x++) if (!(H[y * N + x] > 0)) return false; return true; };
+  const [HC] = fk.bought('House'), house = put(HC, 40), a1 = ask();
+  const find = fk.things().filter((t) => t.kind !== 'bld' && t.kind !== 'tree' && ECON.yieldOf(t) === 'stone' && t.amount > 0 && H[t.k] > 0 && !fk.tix(t).Regrow).sort((p, q) => fk.dist(p, h) - fk.dist(q, h))[0]; if (find) fk.take(find, find.amount); const a2 = ask();
+  const sc = Object.keys(fk.SH).find((c) => fk.B[c] && (fk.SH[c].ticks || []).includes('Span') && !fk.SH[c].ticks.includes('Boom')); const wet = []; for (let k = 0; k < N * N; k++) if (mayFloat(k)) wet.push(k); const far = (k) => Math.hypot(k % N - hi, Math.floor(k / N) - hj); wet.sort((p, q) => far(p) - far(q)); let piece = null, wk = -1; for (const k of wet.slice(0, 400)) { piece = sc ? ECON.site(0, sc, k % N, Math.floor(k / N)) : null; if (piece) { wk = k; break; } }
+  const a3 = ask(), f3 = wk >= 0 && mayFloat(wk); if (piece) { piece.done = 1; fk.walkChanged(); } const a4 = ask(), f4 = wk >= 0 && mayFloat(wk);
+  window.labelled = l0; return { sight, sea: { house: !!house, dry: !!house && dryB(house), a1, find: find ? find.kind : null, gone: find ? !fk.things().includes(find) : null, a2, piece: piece ? fk.SH[piece.code].name : null, a3, f3, a4, f4 } }; })()""")
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7381,6 +7404,13 @@ async def check_game():
     rule('a near way is still searched and is the path\'s own length (E3781, E296): a find nearer than 32 tiles runs one search and gives the length of the path found', bool(wyn) and wyn.get('d', 99) < 32 and wyn.get('ran') == 1 and wyn.get('w') == wyn.get('L') and wyn.get('L', -1) > 0, f'{wyn}')
     rule('and a soldier\'s way is searched however far (E3781: the map answers for those whose reach is kept, the villagers): the same far finds asked for a Spearman each run one search and give the path\'s own length', len(wys) == 4 and all(x.get('ran') == 1 and x.get('w') == x.get('L') and x.get('L', -1) > 0 for x in wys), f'{wys}')
     rule('the Dec 26 ways test met no error', not wye, f'{wye}')
+    sm, sme = await dec26_same()
+    smi, sms = sm.get('sight') or {}, sm.get('sea') or {}
+    rule('a look copies no eye\'s cells when every reach changes (E3782; until v270 each eye that kept cells had them copied into a set to test its rim, 7,000 cells an eye late in a match): the air\'s visibility goes from 600 m to 500 m, ten and more eyes keep cells, and the next look builds no set of more than fifty items', sum(smi.get('eyes0') or []) >= 10 and smi.get('big') == 0, f'{smi}')
+    rule('and the look\'s count of eyes on each cell is still the kept casts\' own (E3782): for every side, counted afresh from each eye\'s kept cells, no cell differs, and his side sees cells', len(smi.get('count') or []) == 4 and all(c.get('diff') == 0 for c in smi['count']) and smi['count'][0].get('seen', 0) > 0 and smi['count'][0].get('eyes', 0) >= 1, f"{smi.get('count')}")
+    rule('what changes on dry land leaves the sea\'s labels alone (E3783; until v270 the sea was relabelled whole at every change to the land): a House raised on dry land and a stone find used up on dry land each relabel the sea no times, and the kept labels still match a fresh labelling', sms.get('house') is True and sms.get('dry') is True and (sms.get('a1') or {}) == {'n': 0, 'same': True} and sms.get('find') == 'stone' and sms.get('gone') is True and (sms.get('a2') or {}) == {'n': 0, 'same': True}, f'{sms}')
+    rule('and what changes on the water relabels it (E3783): a Bridge piece laid on a water tile relabels the sea once, its finishing once more, the kept labels match a fresh labelling after each, and the tile floats before the piece is finished and not after', sms.get('piece') == 'Bridge' and (sms.get('a3') or {}) == {'n': 1, 'same': True} and (sms.get('a4') or {}) == {'n': 1, 'same': True} and sms.get('f3') is True and sms.get('f4') is False, f'{sms}')
+    rule('the Dec 26 same-result test met no error', not sme, f'{sme}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

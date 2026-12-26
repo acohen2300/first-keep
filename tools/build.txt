@@ -1,7 +1,6 @@
-# Build (v270: the path service, first piece, the walked way from a find to a drop-off (Albert, Dec 26 08:51: "Did you do the system rework yet? The full optimization?"; his Dec 24 "Yes. Let's group and optimize."): it is kept for each drop-off, not for the last one asked, and a villager's far way is read from a chunk map of the land's regions with no search (measured on a kept minute-63 state: one side's villagers weighed the same far stone at every look, ten to seventeen whole-map searches, 72 to 142 ms a step))
-59b2429
+# Build (v271: the rework, two savings that change no result (N922): the look no longer copies every eye's cells into a set when the light moves every reach (124 ms in one look on a kept minute-63 state), and the sea's labels are rebuilt only when a wet tile changes, not at every change to the land (53 relabellings in 120 s))
+d279479
 index.html
-econ.js
 books/comments.js
 books/citations.js
 tools/check.py
