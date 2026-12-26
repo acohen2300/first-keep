@@ -840,6 +840,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N911 |  | Albert, Dec 25 2026. 21:27, with the log of a 41-minute match on v256 (Hard, Plains, fertile land, seed 4125351044, Rival on; still playing) | opened |
 | N912 |  | Albert, Dec 25 2026, 21:27, on the item \2 ranges\ he had asked to be reminded of at 15:49 (Claude had guessed the two Ranges that fell in h | opened |
 | N913 |  | The log of Albert's 41-minute match on v256 of Dec 25 2026 (Hard, Plains, fertile land, seed 4125351044, Rival on; still playing at 41:10),  | opened |
+| N914 |  | The Natives' engine, stage 1, as the sheet \First Keep: the Natives' engine\ (Claude's, Dec 25 2026, made at Albert's word of 12:42 that day | opened |
 
 ## colours
 
@@ -2837,6 +2838,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3766 |  | The reader applies a row's camera before anything else, and the replay draws after it (v259). A row carries the camera as it stood when the  |  |
 | E3767 |  | A computer's soldiers leave the wild alone as the player's do (v260; his 200-minute v248 match, N909: red lost 129 soldiers to the wild cros |  |
 | E3768 |  | A line about one member of a band names one (v260; his v256 Hard match, N913: \Your rebels is attacked at Y26.\). The shells of the bands ar |  |
+| E3769 |  | One people (v261; the Natives' engine, stage 1, N914: \One people. The four groups under one owner; regard pulled toward the Natives'; a foe |  |
 
 ## ground
 
@@ -3221,7 +3223,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D287 | the war camp's two sizes (Albert, Nov 5 11:16 (7); Mid's outpost and camp, 38-camps campLayout): each opens in its first age (one, two from the age after); the  | {small: {first: 1, reach: 9, spots: [[BTC5, -6, 0], [BTC6, -3, 0], [BTC7, 0, 0], [BI5, 3, 0], [BTC8, 6, 0]]}, large: {first: 2, tech: campwa | N198; N199; N200 |
 | D280 | field traps (off: the loop is not called until the Natives lay traps, Albert, Nov 27: traps parked, the code turned off; audit N6) (Mid's trapsTick, CALTROPS, S | {scout: 6, r: 1, beat: [0.3333, 5], kinds: {pit: {hurt: {foot: 0.4, horse: 0.4}, stuck: {foot: 4, horse: 4}}, net: {take: {not: [Engines]}}, | N198; N199 |
 | D281 | relations (Mid's NOTICE, judgeEnvoy, PEACE.truce, overlordWhy, sendHelp): war comes notice s after it is declared (no ambush from peace); an envoy is heard with | {notice: 30, at: 3, peace: 0.6, weak: 0.3, strong: 0.7, truce: {gold: 120, odds: 2, round: 10}, overlord: 2, help: {keep: 0.5}} | QAF; N198; N199 |
-| D282 | a wild group's regard for each side (Mid's REGARD), on scale: it starts at regard0; at peaceAt the group leaves the side be, under it the group is a foe; at all | {regard0: 20, peaceAt: 40, allyAt: 70, slack: 10, decay: 0.1, hitCost: 2, hitGap: 3, warCost: 20, giftMax: 300, giftStep: 50, danegeld: 0.5, | QCD; N198; N199; N201 |
+| D282 | a wild group's regard for each side (Mid's REGARD), on scale: it starts at regard0; at peaceAt the group leaves the side be, under it the group is a foe; at all | {regard0: 20, peaceAt: 40, allyAt: 70, slack: 10, pull: 0.1, hitCost: 2, hitGap: 3, warCost: 20, giftMax: 300, giftStep: 50, danegeld: 0.5,  | QCD; N198; N199; N201; N914 |
 | D283 | vassals and tribute (Mid's VASSAL, DEMAND, makeVassal, surrenderWhy, rebel, vassalTick; its fair TAX row as the one tribute: Albert, Nov 5 11:16 (2), the tax ra | {r: 45, tau: 195, garrison: 0.5, garrisonMax: 15, kill: 1, protectMax: 20, decay: 0.98, gift: [60, 150], giftShare: 0.1, giftFrom: 50, giftA | QCG; QP; N198; N199 |
 | D288 | the loyalty a lord's building buys near a vassal's Town Center (Mid's BLD invest: a house, farm, store, tower, market, baths, theatre, tavern, town, castle, pas | {BR1: 1, BCL1: 2, BI4: 2, BW3: 6, BCR1: 10, BP4: 5, BP5: 6, BCR2: 4, BTC1: 15, BTC2: 20, BCL3: 2, BP10: 6, BCT1: 6, BI6: 6, BP9: 3} | QCG; N198; N199 |
 | D284 | Dynamic Diplomacy (Mid's LEAGUE): with least sides standing, when the leader's score is lead × the next best's the others (not the player, not its vassals) ally | {lead: 1.4, release: 1.15, least: 3, floor: 1} | N198; N199 |
@@ -3600,6 +3602,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | I5 | the wild's groups by name (Mid's GANG) | {nat: Natives, out: Outlaws, ban: Bandits, rob: Robbers, pir: Pirates} | N198 |
 | I6 | each stance's word, in the Relations card's order (Mid's REL_WORD) | {war: Foe, peace: Neutral, ally: Friend} | N198 |
 | I7 | a group whose gifts need its seat standing: the Natives' the Throne (Mid's giftWhy; since v195, P06, the Throne stands at the middle of a map whose middle is dr | {nat: BS1} | N198 |
+| I8 | one people (the Natives' engine, stage 1; E3769): the bands that answer to a head group while the head's seat stands in no side's hands. The Natives are the hea | {nat: [out, ban, rob, pir]} | N914 |
 
 ## sound
 
@@ -4202,7 +4205,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J16 | what the war camp and the traps say (Mid's 38-camps and 38-natives words) | {why: {edge: Too near the edge of the map., water: A camp cannot stand in water., bld: A building stands there., find: A resource lies there | N198 |
 | J17 | what relations, envoys, regard, vassals and the league say (Mid's 11-orders, 36-economy, 38-natives and 17-ai words) | {why: {now: Not now., truce: The truce holds until the bell., teams: The teams are set for this match., already: Already., vassal: Your vass | N198; N202 |
 | J18 | the sky's news (Mid's WEATHER texts, wxWhy and skyTurn's signs, in v100's hourly chain; what v100's weather does not do is left out of the line) and the flood's | {turn: {rain: Rain: the ground softens., snow: Snow: the ground deepens and sight shortens., blizzard: Blizzard: a whiteout. Marches crawl a | N202; N203 |
-| J19 | what the wild says (Mid's news for finds, wayfarers, hiring, raids and the horde; EV_TEXT, each event's warning and start; EV_WHY, its why, kept for the chronic | {took: {name}: {got}{extra}., scroll:  and a scroll: {name}, wayfarer: {come: A wayfarer: reach him first to gain him., one: A wayfarer join | N205 |
+| J19 | what the wild says (Mid's news for finds, wayfarers, hiring, raids and the horde; EV_TEXT, each event's warning and start; EV_WHY, its why, kept for the chronic | {took: {name}: {got}{extra}., scroll:  and a scroll: {name}, wayfarer: {come: A wayfarer: reach him first to gain him., one: A wayfarer join | N205; N914 |
 | J20 | what fire and sickness say (Mid's news for ignite, fireTick, repairTick's smoke, outbreak and the plague year) | {fire: {at: Fire at the {b} ({why}). {who}, who: [Nobody is near it., A neighbor runs with a bucket., Two neighbors run with buckets.], out: | N206 |
 | J21 | a board at peace, the hidden age, standing down and the crowns (Mid's peaceTick, standDown, enlightenTick, CROWN_NAME); {age}, {n} and {side} filled in | {truce: The whole board is at peace., opens: A year of peace: the {age} opens., stood: {n} soldiers stood down to work., they: {side} stood  | N222 |
 | J22 | the mail (Mid's GROUPS, QUIET, urgentCls, DIR8, tell): the groups a line goes to; the quiet kinds wait in the mail unshown; a warning is urgent; a fight out of  | {title: Mail, empty: Nothing yet., groups: {war: War, home: Home, land: Land, trade: Trade, realm: Realm, chronicle: Chronicle, lesson: Less | N223 |

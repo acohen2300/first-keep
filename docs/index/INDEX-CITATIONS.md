@@ -830,3 +830,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N911** [design] Albert, Dec 25 2026. 21:27, with the log of a 41-minute match on v256 (Hard, Plains, fertile land, seed 412535 → J9
 - **N912** [design] Albert, Dec 25 2026, 21:27, on the item "2 ranges" he had asked to be reminded of at 15:49 (Claude had guessed → named by no entry
 - **N913** [design] The log of Albert's 41-minute match on v256 of Dec 25 2026 (Hard, Plains, fertile land, seed 4125351044, Rival → named by no entry
+- **N914** [design] The Natives' engine, stage 1, as the sheet "First Keep: the Natives' engine" (Claude's, Dec 25 2026, made at A → D282, I8, J19

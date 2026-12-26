@@ -1,15 +1,14 @@
-# Build (v260: a computer's soldiers leave the wild alone as the player's do, unless it attacks their side or they were sent at its find; "Your rebels are attacked")
-67d9840
-combat.js
+# Build (v261: the Natives' engine, stage 1, one people: the bands' regard is pulled toward the Natives', a blow on a band at its post costs with the Natives, a foe of the Natives is refused hiring)
+64d412f
 econ.js
+combat.js
 menu.js
 index.html
+books/sides.js
+books/measure.js
 books/words.js
 books/comments.js
 books/citations.js
-books/measure.js
-books/sides.js
-books/shells.js
 tools/check.py
 tools/kept.json
 RULINGS.md

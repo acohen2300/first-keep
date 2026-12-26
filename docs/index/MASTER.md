@@ -1537,8 +1537,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E505** Relations (F28, Mid's 11-orders diplomacy): one stance a pair of sides (combat.js treaty, the Sides  · D281 (N198, N199) · QAF (N35, N293)
 - **E2465** peace or a new lord calls back a wave marching on that side: a computer's wave by the side it set ou · D390 (N460, N202)
 - **E2691** The Start page's Allies switch (Albert, Nov 22: it lets the computers or me join together): on, any 
-- **E506** Why a side cannot take a stance toward another, or a group, now (Mid's relWhy, envoyWhy): a group by · D282 (N198, N199, N201)
+- **E506** Why a side cannot take a stance toward another, or a group, now (Mid's relWhy, envoyWhy): a group by · D282 (N198, N199, N201, N914)
 - **E2763** an emissary's reason not to go: with Alliances off no alliance can be asked for, before anything is  · N8
+- **E3769** One people (v261; the Natives' engine, stage 1, N914: "One people. The four groups under one owner;  · N914
 - **E507** An envoy rides from the Town Center to the court (its Town Center) or the group (its nearest band), 
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E508** The answer (Mid's judgeEnvoy): at war and not asked for peace, the envoy is killed; the player answe
@@ -1555,7 +1556,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E595** in a summer storm lightning strikes a wooden building now and then, and a forge throws sparks (Mid's
 - **E596** sickness: a town's people near its seat or a depot; more cases from outside in summer and winter, fe
 - **E597** each health beat: cases from outside, the spread β S I / N (QAQ), and each sick one cured by a heale · QAQ (N47, N48) · N47 · N397
-- **E509** A wild group's regard for each side (Mid's gangState, regardOf, addRegard, gangSync): peace and war  · D282 (N198, N199, N201)
+- **E509** A wild group's regard for each side (Mid's gangState, regardOf, addRegard, gangSync): peace and war  · D282 (N198, N199, N201, N914)
 - **E510** Gifts (Mid's giftGain, QCD): each gift in the window buys less regard than the last, as the Danegeld · QCD (N201, N198)
 - **E511** Vassals and tribute (F28, Mid's 36-economy; Albert, Nov 5 11:16 (2): tribute, the tax rate parked; Q · QCG (N198)
 - **E512** A side becomes a vassal (Mid's makeVassal): by surrender, its army beaten and the lord's soldiers at
@@ -1650,6 +1651,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2706** an elephant struck by a shot or a thrown blow loses D463 panic × the share of its health the blow to · D463 (N570, N571, N573) · N573
 - **E2821** A Move during a fight means leave (Albert, Dec 7). An order to ground given while its men are being  · D420 (N490, N600, N601, N602, N603, N676)
 - **E231** a blow lands (QBO); it shakes the struck one's nerve by where it comes from (QAI), sends it off by t · QBO (N69, N188) · QAI (N76, N188) · QBT (N81, N82, N83, N18)
+- **E3769** One people (v261; the Natives' engine, stage 1, N914: "One people. The four groups under one owner;  · N914
 - **E518** A blow on a shooter's stake, or on one of a wild group (its regard falls).
 - **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
 - **E3660** One alarm for a drowning, and only when the ice did it (review W2, N880; N874). E1017 is his words a · W2 (N85, N524) · N880 · N874 · D372 (N325)
