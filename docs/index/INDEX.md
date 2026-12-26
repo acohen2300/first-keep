@@ -846,6 +846,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N917 |  | A sixty-minute Hard match played by the computers alone on v264's code, Dec 26 2026 (seed 99, a coast map; the player's side left idle; Clau | opened |
 | N918 |  | A seventy-five minute Normal match played by the computers alone on v265's code, Dec 26 2026 (seed 31, a coast map; Claude's probes watch, o | opened |
 | N919 |  | Two raids played twice, Dec 26 2026, on v266's code by the computers alone (Claude's probe prepab in the sprint's work folder): as the game  | opened |
+| N920 |  | Albert, Dec 26 2026, 06:54, after Claude's night report listed \2 ranges\ for his talk (two Ranges already train at once, six in line each:  | opened |
 
 ## colours
 
@@ -2853,6 +2854,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3776 |  | The walking law gives a pace for every load (v266, N918). The law (QCB, E361, E375) sets the walker's power to what walking unloaded at his  |  |
 | E3777 |  | Two savings that change no result (v267, N919; his Dec 25 words, N902: \We want to be fully optimized and as lean and elegant as possible\). |  |
 | E3778 |  | A computer boards up to prepare, not once a raid is under way (v267, N919). E3168 has it board up \only for an army at its gates\: enough of |  |
+| E3779 |  | Two Ranges train double in the same time, three triple (v268; Albert, Dec 26 06:54, N920: \2 ranges mean I can train double the amount on th |  |
 
 ## ground
 

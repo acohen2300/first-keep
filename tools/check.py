@@ -782,16 +782,15 @@ async def spoils():
         return a, await pg.evaluate("[ECON.fell(2), fk.units().filter((u) => u.side === 2).length]")
 
 async def full_lines():
-    """Two barracks of yours: a Train tap on one whose line is full goes to the other's line, with a note naming where it went; with both full it is refused."""
+    """Two barracks of yours: a Train tap on one whose line is full goes to the other's line, with a note naming where it went; with both full it is refused. (Dec 26, E3779: the taps that fill the first line are now shared between the two, so it takes one short of two full lines to fill the first and leave the second one place.)"""
     async with run.game(SEED, test=True) as pg:
         await run.step(pg, 1)
         return await pg.evaluate("""(() => { for (const u of fk.units().filter((v) => v.side === 0 && ECON.soldier(v.code))) fk.vanish(u);
   const h = fk.seatOf(0), N = fk.N, k0 = fk.tileAt(h.bx, h.by), [H] = fk.bought('House'), put = (code) => { for (let r = 8; r < 40; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[k0 % N + d, Math.floor(k0 / N) - r], [k0 % N + d, Math.floor(k0 / N) + r], [k0 % N - r, Math.floor(k0 / N) + d], [k0 % N + r, Math.floor(k0 / N) + d]]) if (ECON.canPlace(code, i, j)) { const t = ECON.site(0, code, i, j); t.done = 1; return t; } return null; };
   const b1 = put('BM1'), b2 = put('BM1'), [c] = fk.trains('BM1', 0).filter((x) => fk.aged(x, 0)), cap = fk.stat('BM1', 0, 'queue'), got = [cap];
   for (let n = 0; n < 9 && ECON.popCap(0) < ECON.popOf(0) + 2 * cap + 1; n++) put(H);
-  for (let n = 0; n < cap; n++) ECON.queue(b1, c);
+  for (let n = 0; n < 2 * cap - 1; n++) ECON.queue(b1, c);
   got.push(b1.q.length, MENU.act('train', c, b1), b1.q.length, b2.q.length, MENU.mail[0] && MENU.mail[0].text);
-  for (let n = 1; n < cap; n++) MENU.act('train', c, b1);
   got.push(b2.q.length, MENU.act('train', c, b2), b1.q.length, b2.q.length, MENU.log.no['train: ' + MENU.WD.say.lineFull] || 0, MENU.WD.say.lineOther.replace('{b}', ECON.nameOf('BM1').toLowerCase()));
   return got; })()"""), pg.errors
 async def thin_ice():
@@ -3365,6 +3364,21 @@ async def dec26_lean():
       return { foes: S.length, men: D.vassal.surrender.men, far, threat: D.ai.turn.threat, raid, nBoard: m.nBoard || 0, on: ECON.alarmOn(p), called: ECON.villagersOf(p).filter((u) => u.emg).length }; }""", blow)
             e1 = e1 + pg.errors[:2]
     return o, e1
+
+
+async def dec26_lines():
+    """Dec 26 (Albert, Dec 26 06:54, N920: "2 ranges mean I can train double the amount on the same time. 3 ranges means triple"; Dec 25 21:27: "Not that they carry over"; E3779, E1520). The test world with every army and wild thing taken off, his side at the last age with full stores and Houses for the room. Three Ranges of his are raised. One Train tap for an Archer on the first; five more on the same Range; the match runs the time one Archer takes and a second more; then the first Range is tapped until nothing more is taken, and the second once more. Returned: the three lines after one tap and after six; the note the sixth tap left and the words for a shared line; how many Archers have come out after one Archer's time and the lines then; how many of the later taps were taken, the lines at the end, whether the last was taken, and whether a note in the mail says a line was full."""
+    async with run.game(SEED, test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 1)
+        o = await J("""(() => { fk.pause(false); ECON.setBell(Infinity); for (const p of D.players) for (const u of WAR.armyOf(p)) fk.vanish(u); for (const u of fk.units().slice()) if (!SIDES[u.side]) fk.vanish(u);
+  const h = fk.seatOf(0), N = fk.N, k0 = fk.tileAt(h.bx, h.by), [H] = fk.bought('House'), put = (code) => { for (let r = 8; r < 40; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[k0 % N + d, Math.floor(k0 / N) - r], [k0 % N + d, Math.floor(k0 / N) + r], [k0 % N - r, Math.floor(k0 / N) + d], [k0 % N + r, Math.floor(k0 / N) + d]]) if (ECON.canPlace(code, i, j)) { const t = ECON.site(0, code, i, j); t.done = 1; return t; } return null; };
+  SIDES[0].age = D.ages.length; const R = Object.keys(D.trains).find((c) => fk.SH[c].name === 'Range'), A = put(R), B = put(R), C3 = put(R), [c] = fk.trains(R, 0).filter((x) => fk.aged(x, 0)), cap = fk.stat(R, 0, 'queue'); for (let n = 0; n < 12 && ECON.popCap(0) < ECON.popOf(0) + 3 * cap + 2; n++) put(H); for (const y in SIDES[0].store) SIDES[0].store[y] += 20000;
+  const len = () => [A, B, C3].map((b) => (b.q || []).length), one = MENU.act('train', c, A), l1 = len(), more = [1, 2, 3, 4, 5].map(() => MENU.act('train', c, A)).every(Boolean), l6 = len(), secs = A.qt;
+  window.LINE9 = { A, B, c, cap, len, n0: fk.units().filter((u) => u.side === 0 && u.code === c).length }; return { ranges: [A, B, C3].filter(Boolean).length, unit: fk.SH[c].name, cap, one, l1, more, l6, secs, note: MENU.mail[0] && MENU.mail[0].text, share: MENU.WD.say.lineShare && MENU.WD.say.lineShare.replace('{b}', ECON.nameOf(R).toLowerCase()), other: MENU.WD.say.lineOther.replace('{b}', ECON.nameOf(R).toLowerCase()) }; })()""")
+        await run.step(pg, (o.get('secs') or 0) + 1)
+        o['out'] = await J("(() => { const { c, n0, len } = LINE9; return { n: fk.units().filter((u) => u.side === 0 && u.code === c).length - n0, len: len() }; })()")
+        o['fill'] = await J("""(() => { const { A, B, c, cap, len } = LINE9; let took = 0; for (let n = 0; n < 3 * cap + 3; n++) if (MENU.act('train', c, A)) took++; const full = len(), last = MENU.act('train', c, B); return { took, full, last, saidFull: MENU.mail.some((m) => m.text === MENU.WD.say.lineOther.replace('{b}', ECON.nameOf(A.code).toLowerCase())) }; })()""")
+        return o, pg.errors[:2]
 
 
 async def dec23_snow():
@@ -6209,7 +6223,7 @@ async def check_game():
     sp, sq = await spoils()
     rule('a side\'s last Town Center falls: the felling side takes the whole store, the fallen keep what every side starts with and fight on; with its last villager dead and soldiers left it is not beaten (Albert, Nov 24; the fall rule of Dec 19, N710: no villager and no soldier, which replaced Nov 28\'s no unit of any kind)', all(sp[0]) and all(sp[1]) and not sp[2] and sp[3] > 0 and not sq[0] and sq[1] > 0, f'conqueror got all: {sp[0]}; fallen keep the start: {sp[1]}; beaten at the seat: {sp[2]}; units standing: {sp[3]}; beaten with no villagers, soldiers left: {sq}')
     fl, fe = await full_lines()
-    rule('a Train tap on a full line goes to the least busy barracks with room, says so in a note, and is refused only when every line is full', fl[1:5] == [fl[0], True, fl[0], 1] and fl[5] == fl[11] and fl[6:11] == [fl[0], False, fl[0], fl[0], 1] and not fe, f'line size, first filled, tap taken, the two lines, the note, second filled, last tap taken, the two lines, refused: {fl}; errors: {fe[:2]}')
+    rule('a Train tap on a full line goes to the least busy barracks with room, says so in a note, and is refused only when every line is full', fl[1:5] == [fl[0], True, fl[0], fl[0]] and fl[5] == fl[11] and fl[6:11] == [fl[0], False, fl[0], fl[0], 1] and not fe, f'line size, first filled, tap taken, the two lines, the note, second filled, last tap taken, the two lines, refused: {fl}; errors: {fe[:2]}')
     ti = await thin_ice()
     rule('thin ice: at four fifths of the thickness that bears him safely no soldier of any side gets a way onto the ice (since v140 a computer may by its nature risk a little under safe, a raider to about nine tenths, and his own go only with his leave: the v140 rules), none drowns, the ice stays whole; ice that bears yours lets the computer\'s on as well, one set of rules for every side (Albert, Nov 24)', ti is not None and ti[0] == [False] * 4 and ti[1] == [0, 0] and ti[2] == [True, True] and not ti[3], f'ways {ti and ti[0]}, drowned and holes {ti and ti[1]}, bears (yours, computer) {ti and ti[2]}, errors {ti and ti[3]}')
     ac, ae = await alarmed()
@@ -7334,6 +7348,13 @@ async def check_game():
     rule('a computer still boards up to prepare (E3778, E3168): ten of a foe\'s soldiers stand thirty tiles from its Town Center, inside its threat reach, no blow struck; at its next turn it boards up and its villagers are called', lnc.get('foes') == 10 and lnc.get('far') == 30 and lnc.get('raid') is False and lnc.get('nBoard') == 1 and lnc.get('on') is True and (lnc.get('called') or 0) >= 4, f'{lnc}')
     rule('a computer does not board up once a raid is under way (E3778, N919): the same ten, and one of them has struck one of its villagers; at its next turn it does not board up and no villager is called by Prep', lnb.get('raid') is True and lnb.get('nBoard') == 0 and lnb.get('called') == 0, f'{lnb}')
     rule('the Dec 26 lean test met no error', not lne, f'{lne}')
+    li, lie = await dec26_lines()
+    lio, lif = li.get('out') or {}, li.get('fill') or {}
+    rule('two Ranges train double in the same time, three triple (Albert, Dec 26, N920; E3779): with three Ranges of his a first Train tap goes to the Range he tapped, and six taps on that one Range put two Archers in each of the three lines', li.get('ranges') == 3 and li.get('one') is True and li.get('l1') == [1, 0, 0] and li.get('more') is True and li.get('l6') == [2, 2, 2], f"{li.get('l1')} {li.get('l6')}")
+    rule('and they come out three at a time (E3779): after the time one Archer takes, three Archers have come out and each line holds one', lio.get('n') == 3 and lio.get('len') == [1, 1, 1], f"{lio} after {li.get('secs')} s")
+    rule('the note says where the unit went, and says a line was full only when it was (E3779, E1523): the sixth tap, gone to another Range with the tapped line not full, leaves the shared-line words; filling all three leaves the full-line words once the tapped line is full and another has room', li.get('share') is not None and li.get('note') == li.get('share') and li.get('share') != li.get('other') and lif.get('saidFull') is True, f"{li.get('note')!r} {lif}")
+    rule('a Train tap is refused only when every line of the kind is full (E1520): from one in each line, fifteen more taps are taken and the rest refused, the three lines stand full, and a tap on another Range is refused', lif.get('took') == 3 * (li.get('cap') or 0) - 3 and lif.get('full') == [li.get('cap')] * 3 and lif.get('last') is False, f'{lif}')
+    rule('the Dec 26 lines test met no error', not lie, f'{lie}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

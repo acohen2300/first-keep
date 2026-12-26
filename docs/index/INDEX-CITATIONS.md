@@ -836,3 +836,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N917** [note] A sixty-minute Hard match played by the computers alone on v264's code, Dec 26 2026 (seed 99, a coast map; the → named by no entry
 - **N918** [note] A seventy-five minute Normal match played by the computers alone on v265's code, Dec 26 2026 (seed 31, a coast → named by no entry
 - **N919** [note] Two raids played twice, Dec 26 2026, on v266's code by the computers alone (Claude's probe prepab in the sprin → named by no entry
+- **N920** [design] Albert, Dec 26 2026, 06:54, after Claude's night report listed "2 ranges" for his talk (two Ranges already tra → named by no entry

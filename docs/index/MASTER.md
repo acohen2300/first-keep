@@ -933,6 +933,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2903** A unit's numbers on its train tile (v164; Albert, Dec 10 2026 15:29: "remove the pics move all up an · SN45 (N386, N627, N638) · N386
 - **E3261** The train tile says a unit is held for its research before anything else that can change, as the bui
 - **E2911** The boat on the screens (v165). A Train tile at a Dock with no berth says so. A tile's row of number
+- **E3779** Two Ranges train double in the same time, three triple (v268; Albert, Dec 26 06:54, N920: "2 ranges  · N920 · N480 · J9 (N170, N395, N480, N890, N883, N911)
 - **E1523** Train (N480): refused as That line is full only when every line of that building's kind is full, the · N480
 - **E1113** a card's tab: choosing one shows its cells from the first page and lets go of a chosen people (N385) · N385
 - **E1125** the button on a unit at work: it takes the last one of that kind out of the line and says so (E1112'
@@ -1332,6 +1333,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E293** research (Mid's researchWhy and research): a step is refused when known, before its age, before its 
 - **E327** of the buildings that can take an order, the one with the shortest line (Mid's shortest)
 - **E1520** the line a train order goes to (N480): the tapped building's own while it has room, else the least b · N480
+- **E3779** Two Ranges train double in the same time, three triple (v268; Albert, Dec 26 06:54, N920: "2 ranges  · N920 · N480 · J9 (N170, N395, N480, N890, N883, N911)
 - **E1030** one schedule for everything that waits its turn in a building (Decisions Nov 11, #19): for each item
 - **E3585** P33 items 186 and 188: the Mill's Water wheel is researched only with a Mill by flowing water, a riv · P33 (N150, N176)
 - **E3701** A research is refused when the line it would join is full (the review of Dec 24, finding M11; N890). · N890

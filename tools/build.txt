@@ -1,8 +1,8 @@
-# Build (v267: a computer boards up to prepare, not once a raid is under way; and two same-result savings in the rules: a tower counts the men inside it only when it shoots, the tile stamp tests the squared distance before it takes the root)
-a4f9bb8
-index.html
-combat.js
-ai.js
+# Build (v268: two Ranges train double in the same time, three triple (Albert, Dec 26 06:54): a Train tap goes to the least busy building of its kind, the tapped one first among equals, not to the tapped one until its line is full)
+6d8d4dd
+econ.js
+menu.js
+books/words.js
 books/comments.js
 books/citations.js
 tools/check.py
