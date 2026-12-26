@@ -850,6 +850,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N921 |  | Albert, Dec 26 2026, 08:51 (he stopped a running probe to get this read): \Did you do the system rework yet? The full optimization? Let me k | opened |
 | N922 |  | The rework's second build, Dec 26 2026: two savings that change no result, found by timing each part of the slow steps left after v270 (N921 | opened |
 | N923 |  | The rework's third build, Dec 26 2026: the land's regions mended in place (E3784). Measured on v271 in 120 s of a kept minute-63 state of hi | opened |
+| N924 |  | The rework's fourth build, Dec 26 2026, from the slow steps left after v272 (N923), timed again on three kept states of his v228 match (spri | opened |
 
 ## colours
 
@@ -2863,6 +2864,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3782 |  | the look takes an eye's old cells off the count before it tests the rim, in place of copying them into a set to subtract them in the test (E |  |
 | E3783 |  | the sea's own version (SEAV; N922; E3667 was the first step, the trees taken out of the key): the sea's labels (E2913) are rebuilt when a we |  |
 | E3784 |  | the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 part 2; replaces E2583's keeping and E3549 |  |
+| E3785 |  | a computer's Dock search goes from the nearest site outward and stops at the first that can be placed and has a berth (N924). It lays the sa |  |
+| E3787 |  | a computer's site sweep (every D291 site seconds: a builder for each unfinished building that is not wall and that nobody has as his target) |  |
 
 ## ground
 

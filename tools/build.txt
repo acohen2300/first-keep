@@ -1,7 +1,7 @@
-# Build (v272: the path service, the reach tables mended in place (N923): where a find is used up, a building raised or taken down, a thing laid or a bridge piece finished, the land's region labels are mended at the tiles named, not relabelled whole (28 whole relabellings and 28 of the shut-gate copy in 120 s of a kept minute-63 state, to 2); they are made whole only where a region may have split)
-0eb3d9f
-index.html
+# Build (v273: the rework, the slow steps left after v272 (N924): a computer's site sweep leaves its bridge plan's pieces to the bridge's crew (E3046; the reviews' W13 and M2: 53 pieces each sent a builder in one step, 83 ms, and up to 75 villagers stood on the bridge); its Dock search goes from the nearest site outward (the same site, 32 to 42 ms to 18); two tests mended to the regions' knowing a new wall at once (the whole check's only failures on v272))
+fe09480
 econ.js
+ai.js
 books/comments.js
 books/citations.js
 tools/check.py
