@@ -1,12 +1,15 @@
-# Build (v257: a Move sends the men who have a way when the man at the group's middle has none; a unit cannot stand off the board and the camera cannot be sent nowhere)
-c58b872
+# Build (v258: the journal records where a building is laid, so his matches replay; place() says which unit it pulled back onto the board)
+4d3b2b7
 index.html
-combat.js
-books/words.js
-books/comments.js
-books/citations.js
+menu.js
+econ.js
+tools/replay.py
 tools/check.py
 tools/kept.json
+books/comments.js
+books/citations.js
+books/words.js
+books/measure.js
 RULINGS.md
 docs/index/INDEX.md
 docs/index/MASTER.md
