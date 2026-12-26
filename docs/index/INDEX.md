@@ -851,6 +851,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N922 |  | The rework's second build, Dec 26 2026: two savings that change no result, found by timing each part of the slow steps left after v270 (N921 | opened |
 | N923 |  | The rework's third build, Dec 26 2026: the land's regions mended in place (E3784). Measured on v271 in 120 s of a kept minute-63 state of hi | opened |
 | N924 |  | The rework's fourth build, Dec 26 2026, from the slow steps left after v272 (N923), timed again on three kept states of his v228 match (spri | opened |
+| N925 |  | The rework's fifth build, Dec 26 2026 (v274), and what the day's five builds came to. Three things, each from the timing of the slow steps l | opened |
 
 ## colours
 
@@ -2866,6 +2867,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3784 |  | the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 part 2; replaces E2583's keeping and E3549 |  |
 | E3785 |  | a computer's Dock search goes from the nearest site outward and stops at the first that can be placed and has a berth (N924). It lays the sa |  |
 | E3787 |  | a computer's site sweep (every D291 site seconds: a builder for each unfinished building that is not wall and that nobody has as his target) |  |
+| E3786 |  | a long search that runs out goes to a lane (N925; the path service: the chunk map as the search's guide, sprint/tech.md 3.1 stage 5). A walk |  |
+| E3788 |  | a computer's eye is a disc (N925): its place in fog cells and its reach are kept, not a list of the cells; the count is raised and lowered b |  |
+| E3789 |  | a computer's site sweep sends builders to its channel only up to the channel's crew (N925; E3584, D.channel crew: 'its crew are its own vill |  |
 
 ## ground
 
@@ -3196,7 +3200,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D226 | the most soldiers a side may have, queued ones counted (Mid's ARMYMAX: the phone's ceiling); a fallen side's share adds to it | 120 | N176 |
 | D227 | the most soldiers a squad holds (Mid's BNSIZE), with the squads | 40 | N176 |
 | D229 | weather by one intensity I, 0 to 1, drawn at a wet spell's start (QCL): the drops drawn on the glass, the biggest falling glass px/s across the screen whatever  | {pool: 240, glass: 420, rain: {most: 50, n0: 4.1, exp: -0.21, dMin: 0.5, dMax: 4, beta: 2.24, pow: 0.75, mp: {a: 0.072, b: 0.88}}, snow: {mo | QCL; QJ; QK; N9; N10; N180; N182; N183; N184; N186; N187; N185; N210; N211; N212; N213; N214; N282 |
-| D230 | weight 1 for a search that starts within long tiles of where it aims, since Nov 21 21:24 (plain A*: the 1.5 weighting sent villagers to other spots round a bush | {way: 20000, spot: 100, stroll: 500, weight: 1, long: 32, wlong: 2, climb: 1, far: 200000, cell: 16, forget: 5, keep: 4096} | QBL; N112; N446; N447; N792; N721 |
+| D230 | lane, since Dec 26 (v274, E3786, N925; tuning, Claude's, his to move): a long search that has opened this many tiles and not arrived is begun again in a lane of | {way: 20000, spot: 100, stroll: 500, weight: 1, long: 32, wlong: 2, climb: 1, far: 200000, cell: 16, forget: 5, keep: 4096, lane: 4000} | QBL; N112; N446; N447; N792; N721; N925 |
 | D228 | the share of a blow a soldier takes before its armour research, which keeps the lowest share it reaches (Mid's stats armor) | 1 | QCA; N176 |
 | D231 | a soldier's nerve, 1 when steady (Albert, Nov 10 18:55: soldiers ran like big babies; measured 10 v 10, the first ran at 7.8 s with one dead a side: a blow no l | {full: 1, kill: 0.04, odds: 0.02, crowd: 10, outnumbered: 1.5, tau: 15, shelter: 1.5, shelterR: 6, routHit: 1.5, after: 0.6, wild: 0.5, flee | QAI; QP; QAO; N188; N76; N16 |
 | D232 | where a blow comes from: a comrade within cover tiles on that side covers it; the line's facing sums those within line tiles; a blow is from behind past the beh | {cover: 3, line: 4, cos: 0.5, behind: -0.5, melee: 2} | QBO; N188 |

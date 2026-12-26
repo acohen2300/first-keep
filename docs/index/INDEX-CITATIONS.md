@@ -841,3 +841,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N922** [note] The rework's second build, Dec 26 2026: two savings that change no result, found by timing each part of the sl → named by no entry
 - **N923** [note] The rework's third build, Dec 26 2026: the land's regions mended in place (E3784). Measured on v271 in 120 s o → named by no entry
 - **N924** [note] The rework's fourth build, Dec 26 2026, from the slow steps left after v272 (N923), timed again on three kept  → named by no entry
+- **N925** [note] The rework's fifth build, Dec 26 2026 (v274), and what the day's five builds came to. Three things, each from  → D230

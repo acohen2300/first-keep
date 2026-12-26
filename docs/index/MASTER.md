@@ -79,7 +79,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2875** Off a building's ground (v152; Albert, Dec 8 20:52: "any unit that is in the middle of construction 
 - **E44** the free tile nearest a spot
 - **E45** a shell on a tile; its stand wanders within the tile by D82 on the dice, so no wood is a grid · D82 (N112)
-- **E3784** the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 pa · N923 · D230 (N112, N446, N447, N792, N721)
+- **E3784** the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 pa · N923 · D230 (N112, N446, N447, N792, N721, N925)
 - **E3783** the sea's own version (SEAV; N922; E3667 was the first step, the trees taken out of the key): the se · N922
 - **E2905** Ice over a shoal is walked (v164; Albert, Dec 10 2026 15:29: "Walkable like a farm"). A find that is
 - **E46** the n free tiles nearest a spot: a grove (marked as woods, the trees follow) or a berry patch
@@ -347,12 +347,13 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3661** The chase asks the land first (review W1, N880; N874). A soldier's chase names a budget (D147), and  · W1 (N84, N108, N109, N110, N181, N524) · N880 · N874 · D147 (N114) · N470
 - **E3741** The door remembers under a budget too (the paper "Boats as units", stage 0; Albert, Dec 24: boats ar
 - **E2686** A remembered no-way is forgotten as soon as the land changes (a wall or building taken down or raise
+- **E3786** a long search that runs out goes to a lane (N925; the path service: the chunk map as the search's gu · N925 · D230 (N112, N446, N447, N792, N721, N925)
 - **E3759** A Move sends the men who have a way (v257; Albert's log of his 200-minute v248 match, N909; his Dec  · N909 · N885
 - **E1309** findPath, the way for everyone (Albert, Nov 21, N447): a caller that names a budget gets exactly tha · N447
 - **E90** most: the tiles it may open before giving up The search is weighted (f = g + D.tries.weight × h, N44 · N446
 - **E2716** A way through: the same search, but the tiles of the buildings in thru (a foe's walls, gates, houses
-- **E3526** A long search (it starts long tiles or more from where it aims, D230) weighs the distance still to g · D230 (N112, N446, N447, N792, N721) · N446 · N447 · N792
-- **E3537** A search counts an uphill step at its walker's own time for it, by the game's pace (Pandolf's grade  · D230 (N112, N446, N447, N792, N721) · N721
+- **E3526** A long search (it starts long tiles or more from where it aims, D230) weighs the distance still to g · D230 (N112, N446, N447, N792, N721, N925) · N446 · N447 · N792
+- **E3537** A search counts an uphill step at its walker's own time for it, by the game's pace (Pandolf's grade  · D230 (N112, N446, N447, N792, N721, N925) · N721
 - **E452** the danger map's home on the walking grid (econ draws it) and each side's reach, cached by what chan
 - **E453** the tiles a side's people can walk to: one flood fill over the walking grid (a queue, a typed array)
 - **E3226** A side's reach is walked by one of its villagers on land (or any unit on land): the side's oldest un
@@ -388,7 +389,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2762** a villager delivers only to a finished drop site of his side that takes what he carries: an unfinish · N7
 - **E3658** Who is near is asked of the grid (the freezes of his v228 match, N874; review M5, N880). Three quest · N874 · N880
 - **E97** to a tile along a building's edge (the ring of tiles round it, byB)
-- **E3781** the far way (N921; the path service's first piece, sprint/tech.md 3.1 and its ants row): the walked  · N921 · D230 (N112, N446, N447, N792, N721)
+- **E3781** the far way (N921; the path service's first piece, sprint/tech.md 3.1 and its ants row): the walked  · N921 · D230 (N112, N446, N447, N792, N721, N925)
 - **E296** the walked length (QBL) from a tile to beside a building: a straight step one tile, a diagonal √2; n · QBL (N74)
 - **E297** QCI standing spots: everyone stands on a spot of its own a pace (D196) apart. A point's spots lie on · QCI (N165) · D196 (N164, N165, N166, N167, N338, N608) · D128 (N176)
 - **E298** a find's working ring (Mid's WORK_R, D196): as many spots as fit a pace apart round it, ⌊2π·r ÷ pace · D196 (N164, N165, N166, N167, N338, N608) · D169 (N112)
@@ -417,7 +418,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E303** a path's last point is reached within near-enough (D196), any point within a pace when the crowd has · D196 (N164, N165, N166, N167, N338, N608)
 - **E312** nudged off its spot, it gives way while pushed and steps back once the crowd lets go: no tug of war 
 - **E102** wildlife wanders: after a Poisson wait (QM, mean D94) it walks to a free tile within D95 · QM (N12) · D94 (N112) · D95 (N112)
-- **E3546** A wandering thing's stroll searches a small budget of tiles (D230 stroll), not the whole land: a str · D230 (N112, N446, N447, N792, N721)
+- **E3546** A wandering thing's stroll searches a small budget of tiles (D230 stroll), not the whole land: a str · D230 (N112, N446, N447, N792, N721, N925)
 - **E304** QCJ separation, neighbours only (the M3 grid): two closer than a pace part to a pace, each moved by  · QCJ (N163, N167) · QBT (N81, N82, N83, N18)
 - **E3540** Two who meet do not push while one squeezes past the other (D706); a walker pressed back by one of h · D706 (N339, N447)
 - **E807** QCJ while two soldiers form up (D242): the one of lower precedence gives the whole way, softly (foot · QCJ (N163, N167) · D242 (N188, N273)
@@ -622,6 +623,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E878** a sight cell's woods: how much of it is wood and its ground under the trees, so a ray through the tr
 - **E869** an eye's tiles: every tile in its reach whose ground, a body high, its line clears over the tops bet
 - **E992** a computer's side sees in a plain circle of its sight: it knows what is there, no rays through woods
+- **E3788** a computer's eye is a disc (N925): its place in fog cells and its reach are kept, not a list of the  · N925
 - **E870** seen now: a unit whose tile is in sight; a building any of whose corners is
 - **E877** an eye facing no fog: every point round its rim already seen by others, so it casts nothing; eyes in
 - **E3782** the look takes an eye's old cells off the count before it tests the rim, in place of copying them in · N922
@@ -1448,7 +1450,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3281** P12, item 4: at a drop-off a villager on a wild find who was not sent to it by a tap goes to a field · P12 (N150) · N437
 - **E326** a crew of n raises a site at n^0.7 (QAC), counted once a tick; frost slows stone work; the site's he · QAC (N31)
 - **E2846** Bridge pieces on the map (v142; Albert, Dec 7 23:33: 'Build bridge'; 23:27: 'a way to build a bride 
-- **E3784** the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 pa · N923 · D230 (N112, N446, N447, N792, N721)
+- **E3784** the land's regions are mended in place (N923; the path service's reach tables, sprint/tech.md 3.1 pa · N923 · D230 (N112, N446, N447, N792, N721, N925)
 - **E2834** Villagers fight (Albert, Dec 7; D469): each beat the soldiers striking a villager hand to hand are f · D469 (N606, N602, N607, N608, N609)
 - **E1311** a villager with a load does not carry it to a drop-off while the alarm holds her (u.emg): the drop-o
 - **E3531** Each side's danger map is drawn on its own step of the beat, one step of the game after the side bef · D98 (N112) · N792
@@ -1850,7 +1852,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1027** Focus (Decisions Nov 11, #17; Design 08, Nov 12): a villager is focused only when her Attention is F · N437
 - **E1053** Attention (Design 08): Normal is the default and no tap focuses; Focus pins a villager to the find o · N437
 - **E1301** a villager you walk to a spot yourself remembers it (park), so she is not sent home from it when idl · N441
-- **E1293** villagers sent to a find no path reaches within the search (D230) are told so at once, rather than g · D230 (N112, N446, N447, N792, N721) · N437
+- **E1293** villagers sent to a find no path reaches within the search (D230) are told so at once, rather than g · D230 (N112, N446, N447, N792, N721, N925) · N437
 - **E475** a support troop told: a priest at a foe converts, a spy at a foe building sabotages, else it walks t
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
 - **E2909** The fishing boat's round (v165; Albert, Dec 8, N642: fish as "flat berries"; D481). The boat is not  · N642 · D481 (N640, N642, N643, N644) · N365
@@ -2005,6 +2007,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3175** A computer with no Town Center still sounds its All clear (E3166), so the villagers its alarm or Pre
 - **E3584** the computers' water (P33; his talk record: the computers doing all of it): in the Water wheel's age · P33 (N150, N176)
 - **E3787** a computer's site sweep (every D291 site seconds: a builder for each unfinished building that is not · D291 (N202, N370, N385, N796, N852) · N924 · W13 (N524)
+- **E3789** a computer's site sweep sends builders to its channel only up to the channel's crew (N925; E3584, D. · N925
 - **E530** shelter before it is needed: a Home (the Apartment is cut, Nov 28) when the people come within D152  · D152 (N202)
 - **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
 - **E531** a drop-off where D291's crew work a yield whose nearest find stands far from one · D291 (N202, N370, N385, N796, N852)
