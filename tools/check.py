@@ -3340,6 +3340,33 @@ async def dec26_load():
         return o, pg.errors[:2]
 
 
+async def dec26_lean():
+    """Dec 26 (E3777, E3778; N919). The test world with every army and wild thing taken off. (stamp) Eight discs of half a tile to twenty and a half tiles, two of them at the board's corners, are stamped by FK.stamp and by the stamp as it was written before v267 (its loop copied here, the root taken for every tile of the box): the tiles and the three numbers handed to the caller for each are compared. (towers) ECON.within is counted while the match runs three seconds with no foe anywhere; then three of a computer's Spearmen, made too strong to fall, are stood two tiles from the player's Town Center for twelve seconds, and the shots it fires are counted beside the counts of its garrison. (prep) In a second world, paused, the computer's soldiers gone and its stores filled, ten of the player's Spearmen are stood on hold thirty tiles from its Town Center, inside its threat reach of forty; in one world it takes a turn at once; in the other a blow of one of them on one of its villagers is told first (the event the game fires), then it takes its turn. Returned: for the stamp how many discs gave the same list and how many tiles in all; the garrison counts and shots, quiet and under fire; for each prep world whether it boarded up and how many villagers were called."""
+    o = {}
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        o['a'] = await J(r"""(() => { fk.fog(false); fk.pause(false); ECON.setBell(Infinity); for (const p of D.players.slice(1)) { AI.per(p).bold = D.ai.turn.never; AI.per(p).waveMin = Infinity; } for (const q of D.players) for (const u of WAR.armyOf(q)) fk.vanish(u); for (const u of FK.units().slice()) if (!SIDES[u.side]) fk.vanish(u);
+      const T = D.tile, N = fk.N, h = fk.seatOf(0), discs = [[h.bx, h.by, 0.5 * T], [h.bx + 3.3 * T, h.by - 1.7 * T, 3 * T], [h.bx - 7.25 * T, h.by + 2.5 * T, 11 * T], [h.bx + 0.01, h.by + 0.02, 20.5 * T], [FK.B0 + T, FK.B0 + T, 6 * T], [FK.B1 - T, FK.B1 - 2 * T, 9 * T], [h.bx, h.by, T], [h.bx + 5 * T, h.by + 5 * T, 5 * T]];
+      const old = (bx, by, r, fn) => { const box = [[bx - r, by - r], [bx + r, by - r], [bx - r, by + r], [bx + r, by + r]].map(([x, y]) => fromBoard(x, y)), i0 = Math.max(0, Math.floor(Math.min(...box.map((p) => p[0])) / T)), i1 = Math.min(N - 1, Math.ceil(Math.max(...box.map((p) => p[0])) / T)), j0 = Math.max(0, Math.floor(Math.min(...box.map((p) => p[1])) / T)), j1 = Math.min(N - 1, Math.ceil(Math.max(...box.map((p) => p[1])) / T)), hh = T * 0.5, [ax, ay] = toBoard(hh, hh), [ix, iy] = toBoard(hh + T, hh), [jx, jy] = toBoard(hh, hh + T);
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = ax + i * (ix - ax) + j * (jx - ax) - bx, dy = ay + i * (iy - ay) + j * (jy - ay) - by, d = Math.hypot(dx, dy); if (d <= r) fn(j * N + i, d, dx, dy); } };
+      let same = 0, tiles = 0; for (const [x, y, r] of discs) { const A = [], B = []; FK.stamp(x, y, r, (k, d, dx, dy) => A.push(k, d, dx, dy)); old(x, y, r, (k, d, dx, dy) => B.push(k, d, dx, dy)); tiles += B.length / 4; if (A.length === B.length && A.every((v, i) => v === B[i])) same++; }
+      const tw = fk.blds().filter((b) => D.tower[b.code] && b.done >= 1), w0 = ECON.within; window.LEAN9 = { calls: 0, shots: 0, tw }; ECON.within = function (b) { LEAN9.calls++; return w0.apply(this, arguments); }; FK.on('event', (e) => { if (e === 'shot') LEAN9.shots++; });
+      return { discs: discs.length, same, tiles, towers: tw.length }; })()""")
+        await run.step(pg, 3)
+        o['quiet'] = await J(r"""(() => { const quiet = { calls: LEAN9.calls, shots: LEAN9.shots }; LEAN9.calls = LEAN9.shots = 0; const t = LEAN9.tw.find((b) => b.side === 0), T = D.tile, k = FK.freeBy(fk.tileAt(t.bx + (t.n / 2 + 2) * T, t.by), { code: 'UM1', side: 2 }); for (const u of [0, 1, 2].map(() => fk.spawn('UM1', 2, k, fk.rng))) Object.assign(u, { job: 'hold', stand: true, goal: u.k, hp: 1e6, hpMax: 1e6 }); return quiet; })()""")
+        await run.step(pg, 12)
+        o['fire'] = await J("({ calls: LEAN9.calls, shots: LEAN9.shots })"); e1 = pg.errors[:2]
+    for blow in (False, True):
+        async with run.game(SEED, setup=('Normal',), test=True) as pg:
+            J = pg.evaluate; await run.step(pg, 2)
+            o['blow' if blow else 'calm'] = await J(r"""(blow) => { fk.fog(false); fk.pause(true); ECON.setBell(Infinity); for (const p of D.players.slice(1)) { AI.per(p).bold = D.ai.turn.never; AI.per(p).waveMin = Infinity; } for (const q of D.players) for (const u of WAR.armyOf(q)) fk.vanish(u); for (const u of FK.units().slice()) if (!SIDES[u.side]) fk.vanish(u); const p = 2, h = fk.seatOf(p), T = D.tile, m = AI.mind[p]; for (const y in SIDES[p].store) SIDES[p].store[y] += 2000;
+      const k = FK.freeBy(fk.tileAt(h.bx + 30 * T, h.by), { code: 'UM1', side: 0 }), S = [...Array(D.vassal.surrender.men + 2)].map(() => fk.spawn('UM1', 0, FK.freeBy(k, { code: 'UM1', side: 0 }), fk.rng)); for (const u of S) Object.assign(u, { job: 'hold', stand: true, goal: u.k });
+      const V = ECON.villagersOf(p), far = Math.round(Math.hypot(S[0].bx - h.bx, S[0].by - h.by) / T); if (blow) FK.fire('event', 'struck', V[0], S[0]); const raid = !!ECON.raidAt(p); AI.think(p);
+      return { foes: S.length, men: D.vassal.surrender.men, far, threat: D.ai.turn.threat, raid, nBoard: m.nBoard || 0, on: ECON.alarmOn(p), called: ECON.villagersOf(p).filter((u) => u.emg).length }; }""", blow)
+            e1 = e1 + pg.errors[:2]
+    return o, e1
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7300,6 +7327,13 @@ async def check_game():
     rule('where the law has no pace for the load he drags it (E3776; D86): his pace under that load is the share that men dragging a load bear to men walking (D86.drag over D86.walk) of his pace with none', ld.get('ratio') is not None and abs(ld.get('ratio') - (ld.get('share') or 0)) < 1e-9 and 0.3 < (ld.get('share') or 0) < 0.6, f"{ld.get('ratio')} {ld.get('share')}")
     rule('and he walks (E3776): six seconds on he has moved more than two tiles, carrying the load, and his place is a number', ldb.get('fin') is True and (ldb.get('moved') or 0) > 2 and ldb.get('load') == 27, f'{ldb}')
     rule('the Dec 26 load test met no error (no unit was set back on the map\'s edge)', not lde, f'{lde}')
+    ln, lne = await dec26_lean()
+    lna, lnq, lnf, lnc, lnb = ln.get('a') or {}, ln.get('quiet') or {}, ln.get('fire') or {}, ln.get('calm') or {}, ln.get('blow') or {}
+    rule('the tile stamp gives what it gave (E3777): eight discs from half a tile to twenty and a half tiles, two at the board\'s corners, hand the caller the same tiles with the same distance and offsets as the stamp did before the squared-distance test, more than two thousand tiles in all', lna.get('discs') == 8 and lna.get('same') == 8 and (lna.get('tiles') or 0) > 2000, f'{lna}')
+    rule('a tower counts the men inside it only when it shoots (E3777, E3557): with towers standing and no foe anywhere, three seconds pass with no count; with three Spearmen under the Town Center\'s arrows for twelve seconds it shoots, and counts once for each shot', (lna.get('towers') or 0) >= 1 and lnq.get('calls') == 0 and lnq.get('shots') == 0 and (lnf.get('shots') or 0) >= 3 and lnf.get('calls') == lnf.get('shots'), f'{lna} {lnq} {lnf}')
+    rule('a computer still boards up to prepare (E3778, E3168): ten of a foe\'s soldiers stand thirty tiles from its Town Center, inside its threat reach, no blow struck; at its next turn it boards up and its villagers are called', lnc.get('foes') == 10 and lnc.get('far') == 30 and lnc.get('raid') is False and lnc.get('nBoard') == 1 and lnc.get('on') is True and (lnc.get('called') or 0) >= 4, f'{lnc}')
+    rule('a computer does not board up once a raid is under way (E3778, N919): the same ten, and one of them has struck one of its villagers; at its next turn it does not board up and no villager is called by Prep', lnb.get('raid') is True and lnb.get('nBoard') == 0 and lnb.get('called') == 0, f'{lnb}')
+    rule('the Dec 26 lean test met no error', not lne, f'{lne}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

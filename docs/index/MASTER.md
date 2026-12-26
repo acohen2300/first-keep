@@ -46,6 +46,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E24** the four roads: corner to middle
 - **E25** every tile whose middle lies within r of a board point: fn(k, d, dx, dy)
 - **E768** the board point of each tile's middle stepped across the square, not turned afresh for every tile (a
+- **E3777** Two savings that change no result (v267, N919; his Dec 25 words, N902: "We want to be fully optimize · N919 · N902
 - **E27** a wandering line (QAZ) from a to b, pinned at both ends; null when any point fails ok · QAZ (N60)
 - **E28** a channel: discs along a line; w the half-width, deep the bed; the bank falls over D32 · D32 (N112, N303, N304)
 - **E1259** the smallest-first queue, one home: the roads' search and the water's flood
@@ -1879,8 +1880,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
 - **E2834** Villagers fight (Albert, Dec 7; D469): each beat the soldiers striking a villager hand to hand are f · D469 (N606, N602, N607, N608, N609)
 - **E2757** the safety net (Albert, Nov 28, N587): a part that fails is told to fault() (E656) and skipped, and  · N587
-- **E3557** A building shoots empty (Albert, Dec 22, 20:08, N843, of his own Dec 21 ruling N798 after a match on · N843 · N798
 - **E1026** a tower, Town Center or castle shoots: its reach is measured from the tile it stands on. A building 
+- **E3557** A building shoots empty (Albert, Dec 22, 20:08, N843, of his own Dec 21 ruling N798 after a match on · N843 · N798
+- **E3777** Two savings that change no result (v267, N919; his Dec 25 words, N902: "We want to be fully optimize · N919 · N902
 - **E1010** which villager a wild animal is fighting, gathered once a step; before, every villager searched ever
 - **E398** in reach: it faces its foe; a shooter reloading with a blade near steps back (Mid's KITE), then stri
 - **E3608** Two units face eight ways (Albert, Dec 22, N844; a trial on the Hoplite and the Knight before all 51 · N844 · D735 (N844)
@@ -2037,6 +2039,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2916** The computers' war boats (v166; D291 econ.warBoats). While a side it is at war with has a boat or a  · D291 (N202, N370, N385, N796, N852)
 - **E1407** the brewer is the personality dealt for this match (D390), not a fixed side · D390 (N460, N202)
 - **E544** the war (Mid's decideWar, QAF): a wave out is judged by its progress (D289): a blow or a step nearer · QAF (N35, N293) · D289 (N202, N600, N676)
+- **E3778** A computer boards up to prepare, not once a raid is under way (v267, N919). E3168 has it board up "o · N919
 - **E3168** A computer boards up sparingly (his item 136), after its archers are sent into its towers (so its vi · D283 (N198, N199) · D550 (N725)
 - **E3773** A wild thing that is after no one neither rings nor holds a computer's alarm (v263, N915). The alarm · N915 · D291 (N202, N370, N385, N796, N852) · I4 (N158, N170)
 - **E3251** A computer does not ring its alarm against a raid its villagers there would clearly win by ganging u · P14 (N150)

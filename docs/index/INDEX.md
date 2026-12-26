@@ -845,6 +845,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N916 |  | The orders tried in pairs, Dec 26 2026 (Claude's probes w20a, w20b and w20m in the sprint's work folder; v263's code; the test world with ev | opened |
 | N917 |  | A sixty-minute Hard match played by the computers alone on v264's code, Dec 26 2026 (seed 99, a coast map; the player's side left idle; Clau | opened |
 | N918 |  | A seventy-five minute Normal match played by the computers alone on v265's code, Dec 26 2026 (seed 31, a coast map; Claude's probes watch, o | opened |
+| N919 |  | Two raids played twice, Dec 26 2026, on v266's code by the computers alone (Claude's probe prepab in the sprint's work folder): as the game  | opened |
 
 ## colours
 
@@ -2850,6 +2851,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3774 |  | What an older order left on a soldier, two leftovers found by trying the orders in pairs (v264; the war review's W20, N880; the pairs, N916) |  |
 | E3775 |  | A villager does not go to board a building whose trip runs toward the danger (v265, N917): the one sense the shelter already had (E1501: \wh |  |
 | E3776 |  | The walking law gives a pace for every load (v266, N918). The law (QCB, E361, E375) sets the walker's power to what walking unloaded at his  |  |
+| E3777 |  | Two savings that change no result (v267, N919; his Dec 25 words, N902: \We want to be fully optimized and as lean and elegant as possible\). |  |
+| E3778 |  | A computer boards up to prepare, not once a raid is under way (v267, N919). E3168 has it board up \only for an army at its gates\: enough of |  |
 
 ## ground
 

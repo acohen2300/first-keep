@@ -123,7 +123,7 @@ function stamp(bx, by, r, fn) { // E25
   const i0 = Math.max(0, Math.floor(Math.min(...box.map((p) => p[0])) / D.tile)), i1 = Math.min(N - 1, Math.ceil(Math.max(...box.map((p) => p[0])) / D.tile));
   const j0 = Math.max(0, Math.floor(Math.min(...box.map((p) => p[1])) / D.tile)), j1 = Math.min(N - 1, Math.ceil(Math.max(...box.map((p) => p[1])) / D.tile));
   const h = D.tile * 0.5, [ax, ay] = toBoard(h, h), [ix, iy] = toBoard(h + D.tile, h), [jx, jy] = toBoard(h, h + D.tile); // E768
-  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = ax + i * (ix - ax) + j * (jx - ax) - bx, dy = ay + i * (iy - ay) + j * (jy - ay) - by, d = Math.hypot(dx, dy); if (d <= r) fn(j * N + i, d, dx, dy); }
+  const far = r * r * (1 + Math.sqrt(Number.EPSILON)); /* E3777 */ for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = ax + i * (ix - ax) + j * (jx - ax) - bx, dy = ay + i * (iy - ay) + j * (jy - ay) - by; if (dx * dx + dy * dy > far) continue; const d = Math.hypot(dx, dy); if (d <= r) fn(j * N + i, d, dx, dy); }
 }
 const between = (roll, [lo, hi]) => lo + roll() * (hi - lo), count = (roll, [lo, hi]) => Math.floor(between(roll, [lo, hi + 1]));
 // E27

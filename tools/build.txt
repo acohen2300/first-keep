@@ -1,6 +1,8 @@
-# Build (v266: the walking law gives a pace for every load: a villager of the strong character with four or five carry researches carried more than the law has a pace for, his place became not a number and he stood for ever)
-2a0cf9b
+# Build (v267: a computer boards up to prepare, not once a raid is under way; and two same-result savings in the rules: a tower counts the men inside it only when it shoots, the tile stamp tests the squared distance before it takes the root)
+a4f9bb8
 index.html
+combat.js
+ai.js
 books/comments.js
 books/citations.js
 tools/check.py
