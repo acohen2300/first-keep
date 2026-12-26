@@ -1,6 +1,6 @@
-# Build (v265: a villager does not go to board a building whose trip runs toward the danger, as she does not shelter in one: a computer that boarded up with an army at its gates lost fifty-two of sixty-two villagers in eighty seconds)
-38eaf22
-econ.js
+# Build (v266: the walking law gives a pace for every load: a villager of the strong character with four or five carry researches carried more than the law has a pace for, his place became not a number and he stood for ever)
+2a0cf9b
+index.html
 books/comments.js
 books/citations.js
 tools/check.py

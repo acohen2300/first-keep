@@ -3327,6 +3327,19 @@ async def dec26_board():
         return o, pg.errors[:2]
 
 
+async def dec26_load():
+    """Dec 26 (a Normal match played by the computers alone, seed 31, N918; E3776; the law QCB; D87, D742, D86). The test world with every army and wild thing taken off. The player's side is taught every research that raises a villager's carry (five: Baskets, Rollers and sledges, Wheelbarrow, Wagons, Mine wagons); one of his villagers is given the character with the largest load (the row that carries 1.125 times a full load at 0.92 of the pace) and stood idle. Returned: the side's carry and that villager's full load; the ground under him (mud, snow, rise); pace() for him with no load and with his full load, whether the second is a number, their ratio, and the share D86.drag over D86.walk; then, sent eight tiles off under the full load, how far he has moved six seconds on and whether his place is a number."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        o = await J(r"""(() => { fk.fog(false); fk.pause(false); ECON.setBell(Infinity); for (const p of D.players.slice(1)) { AI.per(p).bold = D.ai.turn.never; AI.per(p).waveMin = Infinity; } for (const q of D.players) for (const u of WAR.armyOf(q)) fk.vanish(u); for (const u of FK.units().slice()) if (!SIDES[u.side]) fk.vanish(u);
+      const T = Object.entries(BOOKS.tech).filter(([, e]) => (e.value.fx || []).some((f) => f.s === 'carry')).map(([id]) => id); for (const id of T) fk.learn(0, id); const [A] = ECON.villagersOf(0), rows = D.characters.rows, strong = rows.findIndex((r) => r.load === Math.max(...rows.map((x) => x.load)));
+      Object.assign(A, { character: strong, target: null, job: 'idle', path: null, carry: 'wood' }); const full = FK.numOf(A, 'load'), g = footing(A); A.load = 0; const p0 = pace(A); A.load = full; const p1 = pace(A), k = FK.freeBy(fk.tileAt(A.bx + 8 * D.tile, A.by), A), from = { bx: A.bx, by: A.by }; window.LOAD9 = { A, from }; const went = FK.go(A, k); if (went) A.job = 'walk';
+      return { techs: T.length, carry: FK.stat('UV', 0, 'carry'), full, mud: g.mud, snow: g.snow, rise: g.rise, p0, p1: Number.isFinite(p1) ? p1 : null, share: D.speed.drag / D.speed.walk, ratio: Number.isFinite(p1 / p0) ? p1 / p0 : null, went: !!went }; })()""")
+        await run.step(pg, 6)
+        o['b'] = await J("(() => { const { A, from } = LOAD9; return { fin: Number.isFinite(A.bx) && Number.isFinite(A.by), moved: Math.hypot(A.bx - from.bx, A.by - from.by) / D.tile, load: A.load }; })()")
+        return o, pg.errors[:2]
+
+
 async def dec23_snow():
     """Dec 23 (his ruling, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math and nature. I'm sure there's a formula for accumulation and melt"; again Dec 23, N852, answer 28; E3636, D108; sources N859, N860). First the page's own step for the snow on the ground, called with plain numbers: an hour of the heaviest snow in -5 air; half as hard; under the line that counts as falling; a dry day at +5 on 50 mm; an hour at +5 dry and in rain a fifth of the heaviest; a day at 0; a hot day on 1 mm. Then the game itself with the weather held: every season's air is set to -5 with no daily swing and the forecast to snow at full strength; after a minute for the fall to ease in, the snow on the ground is read over one game hour. Then the air is set to +5 and the sky dry; after a minute, read again over one hour. The books: no snowfall number and no rain multiplier are left."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -7280,6 +7293,13 @@ async def check_game():
     rule('a villager does not go to board a building whose trip runs toward the danger, as she does not shelter in one (E3775; E1500, E1501): on Prep none is headed for the building the Spearmen stand by, and no boarder\'s trip runs at a Spearman', bo.get('toX') == 0 and bo.get('atFoe') == 0, f'{bo}')
     rule('the rest of the town is still boarded (E3775, E3163): at least one villager is headed to board another building', (bo.get('boards') or 0) >= 1 and bo.get('toX') == 0, f'{bo}')
     rule('the Dec 26 boards test met no error', not boe, f'{boe}')
+    ld, lde = await dec26_load()
+    ldb = ld.get('b') or {}
+    rule('the scene is what it says: with the five carry researches a villager\'s carry is 24 and the strong character\'s full load 27; he stands on flat firm ground and is sent eight tiles off', ld.get('techs') == 5 and ld.get('carry') == 24 and ld.get('full') == 27 and ld.get('mud') == 0 and ld.get('snow') == 0 and ld.get('rise') == 0 and ld.get('went') is True, f'{ld}')
+    rule('the walking law gives a pace for every load (E3776; QCB): under his full load of 27 the strong villager\'s pace is a number above zero and below his pace with no load', ld.get('p1') is not None and 0 < ld.get('p1') < (ld.get('p0') or 0), f"{ld.get('p0')} {ld.get('p1')}")
+    rule('where the law has no pace for the load he drags it (E3776; D86): his pace under that load is the share that men dragging a load bear to men walking (D86.drag over D86.walk) of his pace with none', ld.get('ratio') is not None and abs(ld.get('ratio') - (ld.get('share') or 0)) < 1e-9 and 0.3 < (ld.get('share') or 0) < 0.6, f"{ld.get('ratio')} {ld.get('share')}")
+    rule('and he walks (E3776): six seconds on he has moved more than two tiles, carrying the load, and his place is a number', ldb.get('fin') is True and (ldb.get('moved') or 0) > 2 and ldb.get('load') == 27, f'{ldb}')
+    rule('the Dec 26 load test met no error (no unit was set back on the map\'s edge)', not lde, f'{lde}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

@@ -1152,7 +1152,7 @@ function pace(u, g = footing(u)) { // E361
   const c = u.code, s = u.side, m = W[SH[c].mount || SH[c].body].kg, L = u.load * W.carried.kg, M = m + L, yk = !!u.yoke && u.yoke.on, v0 = numOf(u, 'pace') /* E3737 */ * (yk ? D.speed.ox / ref(SH[c].pace) : 1); // E3724
   const vOf = (mud) => { const eta = (1 + stat(c, s, 'mud') * mud + stat(c, s, 'snow') * g.snow) * (inWoods(u.k) ? D.woods.eta : 1); // E374
     const a = PAN.walk * eta * M, b = PAN.grade * PACE.pct * Math.max(0, eta * M * g.rise), q = PAN.stand * m + PAN.load * M * (L / m) ** 2 - (PAN.stand + PAN.walk * v0 * v0) * m;
-    return (Math.sqrt(b * b - 4 * a * q) - b) / (2 * a); }; // E375
+    const r = (Math.sqrt(b * b - 4 * a * q) - b) / (2 * a); return r > 0 ? r : (v0 * D.speed.drag) / D.speed.walk; }; // E375 E3776
   const v = yk && g.mud ? vOf(0) - (vOf(0) - vOf(g.mud)) * D.cattle.mud : vOf(g.mud); // E3724
   return Object.entries(PACE.state).reduce((v, [k, f]) => (u[k] ? v * f : v), (inWoods(u.k) && SH[c].mount ? Math.min(v, D.woods.walk) : v) * (u.pacex ?? D.bases.pace) * evKnob('spd') * (1 - FAM.pace * (1 - (u.fam ?? 1)))) * (1 - (!!u.wary && (g.ice * (g.need - Math.min(g.need, g.on))) / g.need)) * weatherShare(c, s, true); // E2852
 }
