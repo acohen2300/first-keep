@@ -1211,7 +1211,7 @@ async def rules_bugs():
         out['deer'] = [out['deer'], await pg.evaluate("ZD.hp")]
         out['raid'].append(await pg.evaluate("ZR.every((u) => !u.horde && u.home === u.camp)"))
         P = 2
-        out['fall'] = [await pg.evaluate(f"""(() => {{ for (const t of fk.rest().filter((t) => t.side === {P} && t.kind === 'bld' && t.code.startsWith('BTC'))) fk.unbuild(t); for (const u of units.filter((u) => u.side === {P} && fk.has(u, 'Gather'))) fk.vanish(u); fk.spawn('UM1', {P}, fk.seatOf(0).k, fk.rng); return 0; }})()""")]
+        out['fall'] = [await pg.evaluate(f"""(() => {{ for (const t of fk.rest().filter((t) => t.side === {P} && t.kind === 'bld' && t.code.startsWith('BTC'))) fk.unbuild(t); for (const u of units.filter((u) => u.side === {P} && fk.has(u, 'Gather'))) fk.vanish(u); fk.spawn('UM1', {P}, (fk.N >> 1) * fk.N + (fk.N >> 1) /* the map's middle tile: a Town Center has no tile of its own (E3764 told it) */, fk.rng); return 0; }})()""")]
         await run.step(pg, 10); out['fall'].append(await pg.evaluate(f"ECON.fell({P})"))
         await pg.evaluate(f"""(() => {{ for (const u of units.filter((u) => u.side === {P})) fk.vanish(u); const h = fk.rest().find((t) => t.side === {P} && t.kind === 'bld'); let m = null; for (let d = 3; !m && d < 12; d++) for (const [a, b] of [[d, 0], [-d, 0], [0, d], [0, -d]]) if (!m) m = ECON.site({P}, 'BM1', h.i + a, h.j + b); if (m) m.done = 1; return !!m; }})()""")
         await run.step(pg, 10); out['fall'].append(await pg.evaluate(f"ECON.fell({P})"))
@@ -1239,7 +1239,7 @@ async def computers_win():
     async with run.game(1792591865, test=True) as pg:
         await run.step(pg, 20)
         out = await pg.evaluate("""(() => { const df = D.ai.diff.map((d) => Object.keys(d).sort().join() + ':' + d.react + ':' + d.safe); const a = WAR.armyOf(2).length, b = WAR.armyOf(3).length;
-          for (const u of WAR.armyOf(3)) fk.vanish(u); const lose = ECON.losing(2, 3); for (let i = 0; i < 6; i++) fk.spawn('UM1', 2, fk.seatOf(2).k, fk.rng); return { df, a, b, lose, back: ECON.losing(3, 2) }; })()""")
+          for (const u of WAR.armyOf(3)) fk.vanish(u); const lose = ECON.losing(2, 3); for (let i = 0; i < 6; i++) fk.spawn('UM1', 2, (fk.N >> 1) * fk.N + (fk.N >> 1) /* the map's middle tile: a Town Center has no tile of its own (E3764 told it) */, fk.rng); return { df, a, b, lose, back: ECON.losing(3, 2) }; })()""")
         return out, pg.errors[:2]
 
 async def slow_start():
@@ -1452,7 +1452,7 @@ async def log_card():
         J = pg.evaluate
         await J("fk.pause(false); ECON.setBell(Infinity); 0")
         await run.step(pg, 155)
-        await J("(() => { for (let i = 0; i < 4; i++) fk.spawn('UM1', 2, fk.seatOf(2).k, fk.rng); const A = WAR.armyOf(2); WAR.waves[2] = { n0: A.length, k: fk.tileAt(fk.seatOf(3).bx, fk.seatOf(3).by), S: A, to: 3, d: Infinity, pt: K.t }; return 0; })()")
+        await J("(() => { for (let i = 0; i < 4; i++) fk.spawn('UM1', 2, (fk.N >> 1) * fk.N + (fk.N >> 1) /* the map's middle tile: a Town Center has no tile of its own (E3764 told it) */, fk.rng); const A = WAR.armyOf(2); WAR.waves[2] = { n0: A.length, k: fk.tileAt(fk.seatOf(3).bx, fk.seatOf(3).by), S: A, to: 3, d: Infinity, pt: K.t }; return 0; })()")
         await run.step(pg, 31); await J("WAR.recall(2, 'broke'); 0"); await run.step(pg, 61)
         await J("fk.pause(true); MENU.S.tab = null; D.log.part0 = D.log.part; D.log.part = Math.ceil(MENU.logText().length / 3); MENU.S.logS = null; MENU.render(true); 0"); await pg.wait_for_timeout(200)
         CARD = "({ lab: (document.querySelector('BOX .logb .lab') || {}).textContent, cells: [...document.querySelectorAll('BOX .logb .cell')].map((b) => b.dataset.v.split('|').slice(0, 2).join('|') + (b.classList.contains('dim') ? ' dim' : '') + (b.classList.contains('on') ? ' lit' : '')), tips: !!document.querySelector('BOX .logb .lab + .mt + .lab') })"
