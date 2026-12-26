@@ -126,6 +126,7 @@ Opened Dec 25 and 26 (work on no line above; from the audit of Dec 26: the big f
 - [ ] On the board mock-up, also his to rule: moonshine, the five dials, spoils, Economy debt.
 - [ ] Islands: a whole bridge burns once lit. How a bridge should stand fire is his to rule; no pick.
 - [ ] Islands, from his v269 match (225 minutes, won): after minute 65 no computer's wave was aimed at him; their waves ended stalled with nearly every man alive (62 of 63, 64 of 65, 102 of 102). The plan's stage 9 (a bridge given up goes on to ferries) is the mend.
+- [ ] Replays: his v269 match played again from its journal parts from his log at minute 8 (green's and white's food and gold by a few units; all his inputs pressed; the same in two runs; drawing, the save and the wall clock ruled out). Not tried: his phone's browser against the desk's. Until it holds, a long match of his cannot be watched again.
 - [ ] Bridges break under an army: 44 of his soldiers drowned in that match (11 at once), 53 of red's, 20 of green's. Should an army cross a bridge fewer at a time by itself? His to rule.
 - [ ] Siege towers: he trained 98 in that match and kept 30 to 45 standing; they fight, shoot and carry. Too good as shields? His to say.
 - [ ] A wave that gets no nearer its mark: call it home? His to rule; Claude's pick: yes, with a cool-off.
