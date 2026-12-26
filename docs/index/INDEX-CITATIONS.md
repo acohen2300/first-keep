@@ -824,3 +824,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N905** [design] Albert, Dec 25 2026, by voice from the car, 10:41 to 10:46, on replays (his words as the call's record gives t → named by no entry
 - **N906** [design] Albert, Dec 25 2026, 17:58, on reading that v253's Hard computers weigh his six nearest buildings: "I thought  → D743
 - **N907** [design] Albert, Dec 25 2026, by voice from the car (09:45 to 10:03, his words as the call's record gives them) and typ → D744, J165
+- **N908** [design] Albert, Dec 25 2026, typed at 19:53 and 19:55, after v254 (the heat map leads on Hard) and after sending the l → D743

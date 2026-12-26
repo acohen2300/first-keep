@@ -1,10 +1,8 @@
-# Build (v255: Turtle mode's first build: a Specialty page on the Start sheet, a truce by treaty with its clock, the bell, and the attacker or defender pick)
-977cd89
-menu.js
-econ.js
+# Build (v256: on Hard the strength map counts walls, picks the breach and bends the wave's road round his strength)
+32a890f
+index.html
 ai.js
-books/words.js
-books/screen.js
+combat.js
 books/measure.js
 books/comments.js
 books/citations.js

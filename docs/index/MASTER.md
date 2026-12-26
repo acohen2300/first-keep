@@ -310,6 +310,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E789** clear off: everyone of yours on the ice goes to the nearest land
 - **E790** each beat the ice under every loaded tile of deep water is weighed (a thaw leaves them on ice too th
 - **E2849** What a bay bears (v142, D471, N616). Every beat, for each finished piece with somebody on it, the ma · D471 (N615, N616, N617) · N616
+- **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
 - **E3227** A new match clears the reach of the last one and his remembered ice answer (a load after the start b
 - **E2621** the ice's holes and cracks: none at a new game; they go in the save and come back on load, so broken
 - **E328** a gate is walkable only to those its owner does not count a foe: asked of combat.js by the shut hook
@@ -1688,6 +1689,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1482** on each tile, the enemy building standing there (not the foe itself); the first wall or gate wins, e
 - **E1488** the wall or gate first; no wall or gate on the line, the first other enemy building; nothing, none
 - **E3648** A computer's Pioneers (the audit of fairness, A1 and A2, Dec 23; Albert, Dec 21, N796: "whatever one · A1 (N90, N625, N626) · A2 (N91, N625, N626) · N796 · N861 · D291 (N202, N370, N385, N796, N852)
+- **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
 - **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600
 - **E1483** the enemy shooters (Shoot, built) within look tiles whose reach covers the soldier where it stands
 - **E1484** backing off: away from the middle of the shooters that reach it, spare tiles past the deepest of the
@@ -2024,6 +2026,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3662** A bridge given up stays given up for a while, and is across only when it is (review W3, N880; N874). · W3 (N85, N524) · N880 · N874 · D289 (N202, N600, N676)
 - **E3046** the bridge is laid and built (v195, P07; D499): every piece paid for at once and laid from its own s · D499 (N698, N684)
 - **E3711** Ferries are in hand only when they are there or one could be ordered (the review of Dec 24, finding  · W7 (N524) · N890
+- **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
@@ -2037,7 +2040,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3049** a crossing counted (v195, P07): a computer has crossed the water to a foe when a ferry wave of its l
 - **E2773** Allies go together (rule 2): a computer weighs a rival on its own free soldiers and its computer all
 - **E3654** A wave waits at a wall only for Pioneers who are at work (found Dec 24 rereading E3648 before his ev
-- **E3755** The strength map, read on Hard alone (Albert, Dec 25, N902: "a hard only"; "Yes build."; his Dec 24  · N902 · N867 · D743 (N902, N906) · N906 · D304 (N202)
+- **E3755** The strength map, read on Hard alone (Albert, Dec 25, N902: "a hard only"; "Yes build."; his Dec 24  · N902 · N867 · D743 (N902, N906, N908) · N906 · D304 (N202)
 - **E2967** (v184; N676: "they try different routes ... like a smart real player. If they are getting crushed go · N676 · D289 (N202, N600, N676)
 - **E2462** what a wave marches at, as dealt (D390): seat, the foe's Town Center; near, the foe's standing build · D390 (N460, N202)
 - **E522** The computer's relations (Mid's aiDiplomacy, allyDuty, peaceAll): its personality's bold and the dif · D304 (N202) · D285 (N198, N199, N202)
