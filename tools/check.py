@@ -3127,7 +3127,7 @@ async def dec25_stayers():
 async def dec25_offboard():
     """Dec 25 (Albert, 20:32, N910: "I broke it", with the log of his v255 match: the Idle button at 69:14.7, then the camera's place no number and "The provided value is non-finite" in groundGlow 146 times; E3762). In the test world a villager of his is sent to open ground and left to stand idle. He is then set far beyond the board's edge and placed; then his place is made no number and he is placed again. The Jobs page's Idle button is pressed and six frames are drawn. Last the camera is sent to a place that is no number. Returned: for each placing, whether his tile is on the board and his place on the screen a number, and for the first whether the tile is on the board's edge; after the Idle button, whether the camera's place is a number, how many are picked, and the faults; after the last, whether the camera stayed and whether a fault says so."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
-        await run.step(pg, 2); J = pg.evaluate
+        await run.step(pg, 2); J = pg.evaluate; pg.meant = True   # the last step sends the camera nowhere on purpose: that fault is looked for, and every other error is returned and ruled on
         await J("(() => { fk.pause(false); const u = ECON.villagersOf(0)[0]; window.OB9 = { u }; WAR.order([u], null, fk.tileAt(u.bx + 150, u.by)); })()")
         await run.step(pg, 20)
         o = await J(r"""(() => { const { u } = OB9, N = fk.N, fin = (x) => typeof x === 'number' && isFinite(x), edge = (k) => { const i = k % N, j = Math.floor(k / N); return i === 0 || j === 0 || i === N - 1 || j === N - 1; }, o = { idle: ECON.idlers(0).includes(u) }, k0 = u.k;
