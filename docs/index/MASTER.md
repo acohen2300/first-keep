@@ -372,6 +372,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3740** How a row changes a number (D742): a row's number multiplies the shell's, except for the keys the bo · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E92** a unit on a tile; its stand wanders in the tile (D82) · D82 (N112)
 - **E1042** the health door: every loss of health (a blow, fire, sabotage, a charge's trample, a flood, a sinkho · P3 (N150, N176)
+- **E3764** A unit set back on the board is told (v258; N910): place() records it at the one door for errors (E6 · N910
 - **E3762** A unit cannot stand off the board, and the camera cannot be sent nowhere (v257; Albert, Dec 25 20:32 · N910
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
@@ -1125,6 +1126,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3723** A picked builder finishes the house in hand (Albert, Dec 24 19:38, N883: "When I build a house and t · N883
 - **E2756** The next spot after a building (Albert, Nov 27, N586: 'it should continue the pattern'; it stepped 2 · N586 · D310 (N206, N21, N22, N865)
 - **E337** while placing, the finger moves the ghost (a wall's corner or line), not the map; the drag holds onl
+- **E3763** The journal holds where a building is laid (v258; his 69-minute v255 match of Dec 25, N910, the firs · N910
 - **E700** only a touch on or near the ghost moves it; a touch away from it falls through to the camera, so the · N409
 - **E338** the ghost's own art tinted green where it fits and red where not, one tinted copy a sprite and colou
 - **E339** while a wall or gate is placed: a red line where a foe could walk in, or Sealed over the Town Center

@@ -3134,9 +3134,47 @@ async def dec25_offboard():
           u.bx = 1e9; u.by = 1e9; FK.place(u); o.far = { on: u.k >= 0 && u.k < N * N, edge: u.k >= 0 && edge(u.k), seen: fin(u.vx) && fin(u.vy), at: fin(u.bx) && fin(u.by) };
           const k1 = u.k; u.bx = NaN; u.by = NaN; FK.place(u); o.nan = { on: u.k >= 0 && u.k < N * N, same: u.k === k1, seen: fin(u.vx) && fin(u.vy), at: fin(u.bx) && fin(u.by) };
           MENU.S.tab = 'Jobs'; MENU.S.idleI = null; MENU.render(true); const I = ECON.idlers(0); MENU.S.idleI = I.indexOf(u) - 1; MENU.act('idle'); let now = performance.now(); const pump = (n) => { for (let i = 0; i < n; i++) { now += 40; const q = window.__q; window.__q = null; if (q) q(now); } }; pump(6);
-          o.jump = { cam: fin(fk.cam.x) && fin(fk.cam.y), picked: fk.picked().length, his: fk.picked()[0] === u, faults: FK.faults().map((F) => F.line).slice(0, 2) };
+          o.jump = { cam: fin(fk.cam.x) && fin(fk.cam.y), picked: fk.picked().length, his: fk.picked()[0] === u, faults: FK.faults().map((F) => F.line).filter((l) => !/left the map/.test(l)).slice(0, 2) }; o.told = FK.faults().filter((F) => /Villager left the map/.test(F.line)).map((F) => [F.n, F.at.length > 0]);
           const c0 = [fk.cam.x, fk.cam.y]; FK.camGo(NaN, c0[1]); pump(3); o.nowhere = { stayed: fin(fk.cam.x) && fin(fk.cam.y), said: FK.faults().some((F) => /no place/.test(F.line)) }; return o; })()""")
-        return o, [e for e in pg.errors if 'no place' not in e][:2]
+        return o, [e for e in pg.errors if 'no place' not in e and 'left the map' not in e][:2]
+
+
+async def dec25_buildlog():
+    """Dec 25 (Albert, 20:32, N910: the log of his 69-minute v255 match, the first with the journal, could not be played again: it parted at his first building; E3763). A match is begun by the Start button alone, as on the phone, and buildings are laid the way a finger lays them, by pointer events on the canvas, which the ghost's own handler takes before the map hears them: a House is chosen under Build, its ghost is dragged to open ground and let go, and a tap on the ghost builds it; the ghost steps to the next spot (E2756) and a second tap builds a second House. Then a Wall is chosen, two corners are tapped on the map, the second corner is dragged three tiles farther, and the Build button lays it. The shared log is played again on a fresh page by tools/replay.py; a second replay leaves the ghost's rows out. Returned: what each step did, the journal's rows by kind and its build rows, the marks of the session and of the two replays, and the player's report."""
+    go = "(s) => { const DT = 1 / D.step.hz; for (let n = Math.round(s / DT), i = 0; i < n; i++) { sim(DT); if (i % 7 === 3) { FK.alpha(((i * 37) % 100) / 100); draw(); } } }"
+    async with run.game(setup=('Normal',), test=True, begin=False) as pg:
+        await pg.evaluate('Math.random = () => 0.42; 0'); await pg.locator('button:has-text("Start")').first.tap(); J = pg.evaluate; o = {}
+        await J(r"""(() => { const P = D.place, N = fk.N; window.BL = { see: (vx, vy, z) => { fk.cam.follow = false; fk.cam.x = vx; fk.cam.y = vy; if (z) fk.cam.z = z; MENU.render(true); draw(); },
+          press: (pre) => { MENU.render(true); const b = [...document.querySelectorAll('[data-v]')].find((x) => x.offsetParent !== null && x.dataset.v.startsWith(pre)); if (!b) return null; b.click(); MENU.render(true); return b.dataset.v; },
+          ptr: (type, x, y) => canvas.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 5, pointerType: 'touch', bubbles: true, cancelable: true })),
+          ghostAt: () => { const g = MENU.S.ghost, n = FK.B[g.code][1]; return FK.toScreen(...FK.toView(...FK.toBoard((g.i + n * P.half) * D.tile, (g.j + n * P.half) * D.tile), D.land)); },
+          onMap: (k) => FK.toScreen(...FK.toView(...FK.tileMid(k), Math.max(D.land, FK.H[k]))),
+          mine: () => FK.blds().filter((t) => t.side === 0).length,
+          pick: (code) => { if (MENU.S.ghost || fk.picked().length || MENU.S.subject) BL.press('mhome||'); if (MENU.S.tab !== 'Build') BL.press('mtab|Build|'); let v = BL.press('pick|' + code + '|'); if (v) return v; for (const b of [...document.querySelectorAll('[data-v^="group|"]')].map((x) => x.dataset.v)) { BL.press(b); v = BL.press('pick|' + code + '|'); if (v) return v; } return null; } }; })()""")
+        await J(go, 2)
+        o['house'] = await J(r"""(() => { const P = D.place, N = fk.N, h = fk.seatOf(0), b0 = BL.mine(); BL.see(h.vx + 40, h.vy + 60, 1.3); const v = BL.pick('BR1'), g = MENU.S.ghost; if (!g) return { v }; const at0 = [g.i, g.j]; let drags = 0, ok = false;
+          const ring = (r) => [[1, 0], [0, 1], [1, 1], [-1, 1], [1, -1], [-1, 0], [0, -1], [-1, -1]].map(([dx, dy]) => (h.j + dy * r) * N + h.i + dx * r);
+          for (const k of [...ring(10), ...ring(12), ...ring(14)]) { if (!fk.walkable(k)) continue; const [sx, sy] = BL.onMap(k), [w, hh] = FK.size(); if (sx < 30 || sx > w - 30 || sy < 120 || sy > hh - 260) continue; const [gx, gy] = BL.ghostAt(); BL.ptr('pointerdown', gx, gy); BL.ptr('pointermove', (gx + sx) / 2, (gy + sy) / 2 + P.lift); BL.ptr('pointermove', sx, sy + P.lift); BL.ptr('pointerup', sx, sy + P.lift); drags++; if (MENU.S.ghost.ok && (g.i !== at0[0] || g.j !== at0[1])) { ok = true; break; } }
+          const at1 = [g.i, g.j], [gx, gy] = BL.ghostAt(); draw(); BL.ptr('pointerdown', gx, gy); BL.ptr('pointerup', gx, gy); MENU.render(true); const n1 = BL.mine() - b0, first = FK.blds().find((t) => t.side === 0 && t.code === 'BR1' && t.i === at1[0] && t.j === at1[1]); let n2 = n1, at2 = null;
+          if (MENU.S.ghost && MENU.S.ghost.ok) { at2 = [MENU.S.ghost.i, MENU.S.ghost.j]; const [x, y] = BL.ghostAt(); draw(); BL.ptr('pointerdown', x, y); BL.ptr('pointerup', x, y); MENU.render(true); n2 = BL.mine() - b0; }
+          return { v, drags, ok, moved: at0.join() !== at1.join(), n1, at: !!first, n2, stepped: !!at2 && at2.join() !== at1.join() }; })()""")
+        await J(go, 3)
+        o['wall'] = await J(r"""(() => { const N = fk.N, h = fk.seatOf(0), b0 = BL.mine(), v = BL.pick('BW1'), g = MENU.S.ghost; if (!g) return { v }; let A = null; for (const dj of [15, 17, 19, -15, -17]) { const a = (h.j + dj) * N + h.i - 4; if ([...Array(11)].every((_, n) => fk.walkable(a + n) && FK.H[a + n] === FK.H[a])) { A = a; break; } } if (A == null) return { v, A };
+          const [bx, by] = FK.tileMid(A + 5), [vx, vy] = FK.toView(bx, by, FK.H[A]); BL.see(vx, vy + 40, 1.3); fk.tap(...BL.onMap(A)); MENU.render(true); fk.tap(...BL.onMap(A + 6)); MENU.render(true); const c0 = g.cells.length, p0 = g.pts.slice();
+          draw(); const [x0, y0] = BL.onMap(g.pts[1]), [x1, y1] = BL.onMap(A + 9); BL.ptr('pointerdown', x0, y0); BL.ptr('pointermove', (x0 + x1) / 2, (y0 + y1) / 2); BL.ptr('pointermove', x1, y1); BL.ptr('pointerup', x1, y1); MENU.render(true); const c1 = g.cells.length, p1 = g.pts.slice(), bad = g.bad;
+          const b = BL.press('build|'); return { v, pts0: p0.length, c0, c1, far: p1[1] - p0[1], bad, b: b && b.split('|')[0], laid: BL.mine() - b0 }; })()""")
+        await J(go, 20)
+        o['kinds'] = await J("(() => { const c = {}; for (const r of MENU.log.ins) c[r[1]] = (c[r[1]] || 0) + 1; return c; })()")
+        o['builds'] = await J("MENU.log.ins.filter((r) => r[1] === 'c' && r[4].split('|')[0] === 'build').length")
+        o['cols'] = await J("/ g = a building/.test(MENU.WD.start ? MENU.WD.start.insCols : JSON.parse(MENU.logText()).insCols)")
+        o['end'] = await J("Math.round(FK.K.t * D.step.hz)")
+        log = json.loads(await J("MENU.logText()")); o['mark'] = await replay.mark(pg); errs = pg.errors[:2]
+    async with replay.match(log) as p2:
+        o['rep'] = await replay.play(p2, log, end=o['end']); o['mark2'] = await replay.mark(p2)
+    less = dict(log); less['ins'] = [r for r in log['ins'] if r[1] != 'g']
+    async with replay.match(less) as p3:
+        await replay.play(p3, less, end=o['end']); o['mark3'] = await replay.mark(p3)
+    return o, errs
 
 
 async def dec23_snow():
@@ -7033,7 +7071,15 @@ async def check_game():
     rule('a unit cannot stand off the board (E3762; Albert, Dec 25 20:32, N910: "I broke it"): an idle villager set far beyond the edge is placed on a tile of the board\'s edge, with a place on the screen that is a number; one whose place is no number at all stays on the tile he had', ob.get('idle') is True and obf == {'on': True, 'edge': True, 'seen': True, 'at': True} and obn == {'on': True, 'same': True, 'seen': True, 'at': True}, f'{obf} {obn}')
     rule('the Idle button cannot break the camera (E3762; N910: in his v255 match it jumped to an idle villager with no place on the screen, and from 69:15 every frame threw): pressed for that villager, six frames on the camera\'s place is a number, he is the one picked, and no fault is recorded', obj.get('cam') is True and obj.get('picked') == 1 and obj.get('his') is True and obj.get('faults') == [], f'{obj}')
     rule('the camera refuses a place that is no number and says so (E3762): sent there, it stays where it is and a fault names it', obw == {'stayed': True, 'said': True}, f'{obw}')
+    rule('a unit set back on the board is told (E3764): the two placings are one kind of fault that names the unit, counted twice, with the trail of calls kept', ob.get('told') == [[2, True]], f'{ob.get("told")}')
     rule('the Dec 25 off-the-board test met no error', not obe, f'{obe}')
+    bl, ble = await dec25_buildlog()
+    blh, blw, blr, blk = bl.get('house') or {}, bl.get('wall') or {}, bl.get('rep') or {}, bl.get('kinds') or {}
+    rule('buildings are laid as a finger lays them, by pointer events on the canvas (E3763): a House\'s ghost is dragged to open ground and a tap on it builds it there, the ghost steps on and a second tap builds a second; a Wall\'s second corner is dragged three tiles farther and the Build button lays the longer wall', blh.get('ok') is True and blh.get('moved') is True and blh.get('n1') == 1 and blh.get('at') is True and blh.get('n2') == 2 and blh.get('stepped') is True and blw.get('pts0') == 2 and blw.get('far') == 3 and (blw.get('c1') or 0) == (blw.get('c0') or 0) + 3 and not blw.get('bad') and blw.get('b') == 'build' and (blw.get('laid') or 0) >= (blw.get('c1') or 99), f'{blh} {blw}')
+    rule('the journal holds where each building was laid (E3763; Albert\'s v255 log, N910: 71 buildings chosen and not one built in its journal, so it could not be played again): the session\'s journal has a row g for each drag of the ghost, a row w for the wall corner dragged, and a button row build for each of the two taps on the ghost and for the wall, and the log says what g and w are', (blk.get('g') or 0) == (blh.get('drags') or -1) and blk.get('w') == 1 and bl.get('builds') == 3 and bl.get('cols') is True, f'{blk} builds {bl.get("builds")} cols {bl.get("cols")}')
+    rule('a match with buildings in it plays again to the same state (E3763): the replay presses every input, takes each as the session did, meets no error, and ends on the session\'s mark', blr.get('pressed') == blr.get('inputs') and (blr.get('inputs') or 0) > 8 and not blr.get('skipped') and blr.get('input_differs') is None and not blr.get('threw') and not blr.get('errors') and bl.get('mark2') == bl.get('mark'), f'{blr} marks {bl.get("mark")} {bl.get("mark2")}')
+    rule('the ghost\'s rows carry the place: a replay without them ends in another state', bl.get('mark3') is not None and bl.get('mark3') != bl.get('mark'), f'{bl.get("mark")} {bl.get("mark3")}')
+    rule('the Dec 25 building-journal test met no error', not ble, f'{ble}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

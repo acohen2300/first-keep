@@ -2828,6 +2828,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3758 |  | Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: \For the heatmap, does it consider walls as  |  |
 | E3759 |  | A Move sends the men who have a way (v257; Albert's log of his 200-minute v248 match, N909; his Dec 24 words, N885: \I can't control the arm |  |
 | E3762 |  | A unit cannot stand off the board, and the camera cannot be sent nowhere (v257; Albert, Dec 25 20:32, N910: \I broke it\). place() gave a un |  |
+| E3763 |  | The journal holds where a building is laid (v258; his 69-minute v255 match of Dec 25, N910, the first log with the journal, could not be pla |  |
+| E3764 |  | A unit set back on the board is told (v258; N910): place() records it at the one door for errors (E656) with the unit's name, so the mail sa |  |
 
 ## ground
 
@@ -4202,7 +4204,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the six peoples (Mid's CIVS names, wonders and halls; TITLE_SHORT, short card titles for long names); the Start card's line for the people you pick | {roman: {name: Roman, wonder: Colosseum, hall: Forum}, han: {name: Han, wonder: Weiyang Palace, hall: Taixue}, persian: {name: Persian, wond | N225 |
 | J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234 |
-| J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910 |
+| J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234; N161 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
 | J31 | a Build cell's second line when the store cannot pay: the sign before each shortfall, the amount you are short of each store (Albert, Nov 10, #24: what you are  | − | N132 |
