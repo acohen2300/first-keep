@@ -792,6 +792,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
+- **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
 - **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
 - **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
@@ -1803,6 +1804,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E407** the archers' arc (Mid's dress 'arc'): each on a circle of the arc's radius round the foe, a rank's g
 - **E2665** Specialty (N565): each class forms its own block in its own shape; centre blocks stack backward from · N565
 - **E2808** Forming up (Albert, Dec 2, N600; his four pictures: 65 archers took 2 min 46 s of game clock, some t · N600 · N605
+- **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E2822** A soldier who broke picks no building until his next order (E1279); the next order is any forming-up
 - **E2826** One standard an order, carried in the middle of the men it formed up (Albert, Dec 7: 'the flags are 
 - **E3592** a standing group told a new shape keeps its middle where it was (Dec 22; found by v206's whole check

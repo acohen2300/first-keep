@@ -2951,6 +2951,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3863 |  | the home water is fresh. Every home has its water (the pond, the lake of rounds, the spring or the creek's pond; D homeWater), cut into the  |  |
 | E3864 |  | boats that vanish: they foundered (his words of Dec 27, N952). Three things. The sea takes time to rise after a lull too: the time a wind ha | N952; N687 |
 | E3865 |  | the ghost's mark is of the match and not of the menu. His third ghost run (Dec 27, 16:43, v283, eleven minutes with nothing touched; N953):  |  |
+| E3866 |  | men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: \if I tap a location for a group to go to, and some overflow to  |  |
 
 ## ground
 
