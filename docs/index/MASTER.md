@@ -191,6 +191,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E685** a frame runs the queue's jobs in turn, a slice each, up to D339's slices (QCR: counted, not timed, s · D339 (N236, N237) · QCR (N237)
 - **E67** a slow beat's turn (D182–D184): the step whose seconds played cross it, its phase in Mid's frames (D · D182 (N122) · D184 (N122) · D98 (N112)
 - **E695** at rest (paused, a full-screen page, the end) the world draws D340's idle frames a second, as SoRen  · D340 (N238, N369, N776, N779)
+- **E3860** the ghost: a second copy of the rules on a second thread (Albert, Dec 27, 11:07: "Continue and proce · N947
 - **E3806** the log says which part of the rules was slow. A slow frame's parts gave the rules' whole time; the  · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E715** the loop as Mid's (41-boot frame): the world steps at a fixed rate (D343) however the frames come, c · D343 (N112)
 - **E2858** What ate a frame (v145). His 64-minute log of Dec 8 showed frames of 0.6 and 1.4 seconds and nothing
@@ -1282,6 +1283,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3224** The shared log writes the hazards drawn as a list; as a set they were written as nothing.
 - **E2978** (v187; Albert, Dec 15, N677: his 47-minute log of v186 held one minute of frame numbers) the log's f · N677 · N584
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
+- **E3860** the ghost: a second copy of the rules on a second thread (Albert, Dec 27, 11:07: "Continue and proce · N947
 - **E2779** The log's block, one for the pause card and the end card (Albert, Nov 29, N592): its label says the  · N592
 - **E3766** The reader applies a row's camera before anything else, and the replay draws after it (v259). A row 
 - **E672** copied to the clipboard, or through a hidden box where the clipboard is refused

@@ -38,8 +38,8 @@ async def match(log, root=run.ROOT, looks=True):
             finally: await b.close()
 
 async def mark(pg):
-    """The match's mark: the saved match less the menu's own log (its taps, timings and this journal), which holds times off the wall clock and so differs between any two plays."""
-    return hashlib.sha256((await pg.evaluate("(() => { const S = JSON.parse(pack()); delete S.menu.told; delete S.menu.more; return JSON.stringify(S); })()")).encode()).hexdigest()[:16]
+    """The match's mark: the saved match less the menu's own log (its taps, timings and this journal), which holds times off the wall clock and so differs between any two plays, and less the lightning's glow and bolts (K.flash, K.bolts), which are drawn by lot off no seed and timed by the wall clock (E3860: found Dec 27 when a copy of the rules that draws nothing parted from its match at the first storm, in that one number)."""
+    return hashlib.sha256((await pg.evaluate("(() => { const S = JSON.parse(pack()); delete S.menu.told; delete S.menu.more; delete S.K.flash; delete S.K.bolts; return JSON.stringify(S); })()")).encode()).hexdigest()[:16]
 
 async def to_step(pg, n):
     """Runs the match on to rule step n (steps since the start), in the game's own fixed steps."""

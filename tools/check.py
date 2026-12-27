@@ -3770,6 +3770,29 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_ghost():
+    """Dec 27 (his "Continue and proceed. Don't skip.", 11:07; N947; E3860). On the kept seed's page the ghost is switched on (as ?ghost in the link does), a match is begun by the Start verb with Rival on, and two minutes of rule steps are run by hand with nothing else touched. Returned: whether the copy came up on its thread and began the same seed and land with the same count of units; the two minute rows (the match's mark, the copy's, whether they agree, both step times, inputs, faults); the copy's errors; whether the log carries the ghost's rows and their words."""
+    async with run.game(SEED, setup=('Normal',), begin=False) as pg:
+        J = pg.evaluate
+        if not await J("typeof fk.ghostOn === 'function'"): return {'old': True}, pg.errors[:2]
+        await J("fk.ghostOn().then(() => 0)")
+        await J("(() => { MENU.S.opt.rival = true; MENU.act('start'); fk.pause(true); return 0; })()")
+        g = {}
+        for _ in range(120):
+            await asyncio.sleep(0.25); g = await J("fk.ghost()")
+            if g['begun'] or g['errors']: break
+        o = {'up': g['up'], 'begun': g['begun'], 'here': await J("[FK.seed(), FK.mapKind(), units.length]"), 'rows': []}
+        for m in (1, 2):
+            await J("(() => { const DT = 1 / D.step.hz; for (let i = 0; i < D.log.row * D.step.hz; i++) sim(DT); return 0; })()")
+            for _ in range(240):
+                await asyncio.sleep(0.25); g = await J("fk.ghost()"); r = g['rows'].get(str(m))
+                if g['errors'] or (r and r['here'] and r['there']): break
+            o['rows'].append(r)
+        L = json.loads(await J("MENU.logText()"))
+        o['errors'] = g['errors']; o['log'] = [bool(L.get('ghostCols')), sorted((L.get('ghost') or {}).get('rows', {}).keys())]
+        return o, pg.errors[:2]
+
+
 async def dec27_keep():
     """Dec 27 (his "Proceed", 10:50; N947; E3859). In the test world the page has not asked the browser to keep its storage. The asking is then run against a stand-in storage that counts the calls and grants it: what the page holds after, and whether a second asking calls again. The log's saves line: whether it carries the answer."""
     async with run.game(SEED, test=True) as pg:
@@ -3848,7 +3871,7 @@ async def dec27_rival():
     """Dec 27 (the outside audit, N945; E3844, E3845, E3846). In the test world the Rival's memory is set and read through its own doors. (a) A playbook of four games and one kept match are saved, then reading his habits is made to throw: the playbook's games and the kept matches after. (b) The match in hand, made six minutes long with one plan of the first computer's and that computer above him on score, is filed as won by him: how often the plan is marked tried and worked; the same filed as lost by him, and as left. (c) The match in hand marked not plain is filed: whether a match was kept."""
     async with run.game(SEED, test=True) as pg:
         await run.step(pg, 2)
-        r = await pg.evaluate("""(() => { const K = D.rival.store, R = AI.rival, MIN = D.minute, p = D.players[1], set = (k, v) => localStorage.setItem(k, JSON.stringify(v)), clear = () => { localStorage.removeItem(K.book); localStorage.removeItem(K.plays); };
+        r = await pg.evaluate("""(() => { const K = D.rival.store, R = AI.rival, MIN = D.log.row, p = D.players[1], set = (k, v) => localStorage.setItem(k, JSON.stringify(v)), clear = () => { localStorage.removeItem(K.book); localStorage.removeItem(K.plays); };
           set(K.book, { games: 4, hist: ['kept'], lessons: {} }); set(K.plays, [{ sides: { 0: { mix: [] } }, P: {} }]); const real = Array.prototype.map; let threw = false; try { const G = R.plays(); Object.defineProperty(G, 'x', { value: 1 }); } catch (e) {} const ps = R.plays; R.habits(); const before = [R.book().games, R.plays().length];
           localStorage.setItem(K.plays, JSON.stringify([{ sides: { 0: { mix: [1], cls: null } }, P: {} }])); let h = 'none'; try { h = R.habits(); } catch (e) { threw = true; } const kept = [R.book().games, R.plays().length, threw];
           const run1 = (end, plain) => { clear(); const G = R.rec(); G.filed = false; G.t = 6 * MIN; G.plain = plain; G.plans = { [p]: ['zz'] }; G.P = G.P || {}; G.P[p] = G.P[p] || {}; G.sides[p].score = 900; G.sides[0].score = 100; G.sides[p].fell = null; G.seed = Math.round(Math.random() * 1e9); const t0 = fk.K.t, sc = ECON.score; fk.K.t = 6 * MIN; ECON.score = (q) => ({ total: q === p ? 900 : 100 }); R.file(end); ECON.score = sc; fk.K.t = t0; const L = (R.book().lessons || {}).zz || null; return [R.plays().length, L ? Math.round(L.tried) : null, L ? Math.round(L.worked) : null]; };
@@ -8068,6 +8091,10 @@ async def check_game():
     kp7, kp7e = await dec27_keep()
     rule('the page asks the browser to keep its storage, once, and the log says the answer (E3859; his "Proceed" of Dec 27, N947; until v280 it never asked, and a phone short of room may clear the saves): not asked in the test world; asked of a stand-in that grants it, it is called once, the answer is held and is in the log\'s saves line, and a second asking does not call again', not kp7.get('old') and kp7.get('before') == {'asked': False, 'ok': None} and kp7.get('calls') == 1 and kp7.get('after') == {'asked': True, 'ok': True} and kp7.get('again') and kp7.get('log') is True, f"{kp7}")
     rule('the Dec 27 keep test met no error', not kp7e, f'{kp7e}')
+    gh7, gh7e = await dec27_ghost()
+    rule('the ghost: a second copy of the rules runs on a second thread from the same start and stays the same match (E3860; his "Don\'t skip" of Dec 27, N947; until v280 there was none): the copy comes up, begins the same seed and land with the same count of units, and with nothing touched its mark is the match\'s own at minute one and minute two, with no fault and no error in it', not gh7.get('old') and gh7.get('up') and gh7.get('begun') == gh7.get('here') and len(gh7.get('rows') or []) == 2 and all(r and r['same'] is True and r['faults'] == 0 and r['inputs'] == 0 and r['ms'] > 0 and r['msThere'] > 0 for r in gh7['rows']) and not gh7.get('errors'), f"{gh7}")
+    rule('the log carries the ghost\'s rows and the words for them (E3860)', not gh7.get('old') and gh7.get('log') == [True, ['1', '2']], f"{gh7.get('log')}")
+    rule('the Dec 27 ghost test met no error', not gh7e, f'{gh7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()

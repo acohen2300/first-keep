@@ -2939,6 +2939,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3857 |  | the mist's sheet keeps its buffer and its lowest ground. Each repaint of the mist made a new pixel buffer and found the lowest ground cell a |  |
 | E3858 |  | the snow's outline is drawn up a few rows a frame. Each time the snow deepened by one of its twenty steps the outline of the snow-covered gr |  |
 | E3859 |  | the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when it runs short of room or the site has not |  |
+| E3860 |  | the ghost: a second copy of the rules on a second thread (Albert, Dec 27, 11:07: \Continue and proceed. Don't skip.\; the tech paper's first |  |
 
 ## ground
 
@@ -3514,6 +3515,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D755 | a building that wears another's pictures in its own material until its own are drawn (Dec 26, E3832, N940: the Stone bridge wears the timber Bridge's pictures i | {stone: {keep: 0.12, light: 1.06}} | N940 |
 | D760 | the small map's side as a share of the screen's width, about a third, and never more than the small map's own px (D314): on a phone 390 wide a square of 133 (De | 0.34 | N943 |
 | D756 | a boat with her anchor up and nothing to do drifts (Dec 26, E3833, N941; Albert, Dec 24, N868, N869: "Boats need anchors."; "Both - for fishing too."): she is c | {share: 0.03} | N941; N942 |
+| D761 | the ghost, a second copy of the rules on a second thread (E3860, N947): the match tells it how far to run every every rule steps (one second of the match); a ma | {every: 30, bytes: 8, radix: 16, pad: 2, round: 100, errs: 5, err: 300, hash: SHA-256, type: text/javascript, skip: [sw.js, books/art.js, lo | N947 |
 
 ## screen
 

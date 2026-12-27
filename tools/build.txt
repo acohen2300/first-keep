@@ -2,10 +2,12 @@
 6e312d2
 index.html
 menu.js
+books/measure.js
 books/comments.js
 books/citations.js
 books/words.js
 tools/check.py
+tools/replay.py
 tools/kept.json
 RULINGS.md
 LIST.md
