@@ -2902,6 +2902,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3801 |  | a computer bridges with what it can pay (Dec 26, N931; whatever one can do all can do, N796). Until v276 bridgeWave laid the timber Bridge a |  |
 | E3802 |  | a Stone bridge is beyond foot soldiers and arrows as a stone wall is (Dec 26, N931; Albert, Dec 21, N797, N798: foot soldiers do nothing to  |  |
 | E3803 |  | a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: after minute 65 no wave was aimed at him,  |  |
+| E3804 |  | a computer that means to have engines raises the shop that makes them (Dec 26, N932; the war review of Dec 24, W14, N880: train does nothing |  |
 
 ## ground
 

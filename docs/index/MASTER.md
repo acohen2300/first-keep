@@ -2057,6 +2057,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3648** A computer's Pioneers (the audit of fairness, A1 and A2, Dec 23; Albert, Dec 21, N796: "whatever one · A1 (N90, N625, N626) · A2 (N91, N625, N626) · N796 · N861 · D291 (N202, N370, N385, N796, N852)
 - **E537** engines to break what soldiers cannot, by D291's cycle and the age's late engine · D291 (N202, N370, N385, N796, N852)
 - **E3637** The computers and the Heavy trebuchet (Dec 23; his rule of Dec 21, N796: "whatever one can do all ca · N796 · A3 (N64) · D291 (N202, N370, N385, N796, N852) · D286 (N198, N199, N367, N857)
+- **E3804** a computer that means to have engines raises the shop that makes them (Dec 26, N932; the war review  · N932 · W14 (N97) · N880 · D303 (N202, N203, N222)
 - **E2861** A computer deals at the Market (v146, D476; Albert, Dec 8 2026: fair is for everyone). On its turn,  · D476 (N623)
 - **E3619** A computer deals for what it is saving for (P11, item 130: "The computers don't sell surplus or try  · P11 (N150) · N851
 - **E538** research while not saving: its personality's list in order, each through the first step it waits on; · D291 (N202, N370, N385, N796, N852)
