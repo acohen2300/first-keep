@@ -233,6 +233,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3051** A frame makes at most D490 strips.make new pictures for the frames of strips (the open list, items 6 · D490 (N678, N679, N680, N682, N683)
 - **E3242** The screen shakes only while time runs: paused, every redraw (a pan, a zoom) shifted the picture and
 - **E68** the screen jolts with a heavy impact (QBT) · QBT (N81, N82, N83, N18)
+- **E3858** the snow's outline is drawn up a few rows a frame. Each time the snow deepened by one of its twenty  · N946 · D366 (N301, N305, N304)
 - **E1061** the ground picture repaints when what is on it changes (Albert's freeze fix, Nov 13, N334): the seas · N334
 - **E880** the land kept while the camera holds still: one copy drawn back instead of the ground, the meadow, t
 - **E3238** The frame's draw and over events and the match's start event are each run guarded (each), so one han

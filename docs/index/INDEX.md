@@ -2936,6 +2936,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3855 |  | the sounds' left-and-right nodes are shared. Each sound heard off to one side made a new panner node, and each of its tones another, never t |  |
 | E3856 |  | only the things in view are walked each frame. The list of things is kept in depth order (top of the screen first), so what is on screen is  |  |
 | E3857 |  | the mist's sheet keeps its buffer and its lowest ground. Each repaint of the mist made a new pixel buffer and found the lowest ground cell a |  |
+| E3858 |  | the snow's outline is drawn up a few rows a frame. Each time the snow deepened by one of its twenty steps the outline of the snow-covered gr |  |
 
 ## ground
 

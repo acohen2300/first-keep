@@ -506,7 +506,7 @@ function draw() { DRAWN++; // E3051
   want = false; SPARE.done = false; lap(true);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (jolt.t > 0 && frameDt) { /* E3242 */ jolt.t -= frameDt; ctx.translate((glance() * 2 - 1) * jolt.px, (glance() * 2 - 1) * jolt.px); } // E68
-  seasonNow(); slideSheet(LANDS, [show.K, SEASON.key, snowStep(), BLOOMY].join(), // E1061
+  seasonNow(); snowWork(); /* E3858 */ slideSheet(LANDS, [show.K, SEASON.key, snowShown(), BLOOMY].join(), // E1061
   () => { const [gx, gy] = toScreen(-ox, -oy); ctx.fillStyle = deepest; ctx.fillRect(-D.landCache.margin, -D.landCache.margin, cw + D.landCache.margin * 2, ch + D.landCache.margin * 2); drawGround(gx, gy); drawPaper(gx, gy); ctx.drawImage(scarCv, gx, gy, gw * cam.z, gh * cam.z); if (show.K) drawSkin(); }, D.landCache.ms); lap(); // E880
   drawSands(); /* E3606 */ drawGlints(); drawClouds(); lap(); drawThings(); drawUnder(); lap(); const mk = K.beta > 0 ? `${Math.round(K.beta / D.fogLayer.step)}|${Math.round(camHigh() / D.fogLayer.step)}` : ''; if (FOGON) slideSheet(FOGS, FOGV + '|' + mk, () => { if (mk) drawMist(); drawFog(); }); else if (mk) slideSheet(MISTS, mk, drawMist); lap(); each('draw', ctx, cam.z); /* E3238 */ lap(); // E975
   if (show.K) { drawSky(frameDt); lap(); drawLights(cam.z); lap(); } each('over', ctx, cam.z); /* E3238 */
@@ -1956,7 +1956,7 @@ function makeSoil() { // E800
   const sg = Math.log(1 + MDW.cv * MDW.cv); MDRIFT.fill(1); for (const k of land) MDRIFT[k] = Math.exp((MDW.lift - Math.sqrt(sg)) * rel[k] - sg * half); /* E2864 */
   const patch = field(oct()); score(patch); LIGHT.width = LIGHT.height = N; const lx = LIGHT.getContext('2d'), li = lx.createImageData(N, N), [sun, shade] = [SUN, SHADOW].map(hexRGB), A4 = sun.length + 1; // E901
   for (const k of land) { const v = clamp((MLEAN[k] / D.lay.lean) * PL.light.slope + patch[k] * PL.light.patch, -PL.light.shade, PL.light.sun); li.data.set([...(v > 0 ? sun : shade), Math.round(Math.abs(v) * D.meadow.opaque)], k * A4); }
-  lx.putImageData(li, 0, 0); SNOWP.clear(); BLOOMY = NaN;
+  lx.putImageData(li, 0, 0); SNOWP.clear(); SNOWJ.job = null; /* E3858 */ BLOOMY = NaN;
   GLINTS = []; for (let k = 0; k < N * N; k++) if (H[k] < -D.wade && r() < PL.glint.per) GLINTS.push([((k % N) + r()) * T, (Math.floor(k / N) + r()) * T, r() * TAU, PL.glint.len[0] + r() * PL.glint.len[1]]); }
 function makeBlooms(y) { // E906
   const r = dice(seed + MDW.seed), ry = dice(seed + MDW.seed + (y + 1) * PL.year), grass = []; for (let k = 0; k < N * N; k++) if (MGRASS[k]) grass.push(k); const F = MDW.flowers; MBLOOM = []; BLOOMY = y;
@@ -1966,18 +1966,20 @@ function seasonNow() { // E902
   const rgb = cs[i - 1].map((v, n) => Math.round((v + (cs[i][n] - v) * e) / q) * q), key = rgb.join(); if (key !== SEASON.key) { SEASON.key = key; SEASON.col = `rgb(${key})`; }
   const y = Math.floor(yt() / D.season / TREE.year); if (y !== BLOOMY) makeBlooms(y); }
 const snowStep = () => Math.min(PL.snow.steps, Math.round((K.snow / G.snow.full) * PL.snow.steps)); // E907
-function snowPath(s) { if (SNOWP.has(s)) return SNOWP.get(s); // E907
-  const T = D.tile, t = (G.snow.covers * PL.snow.steps) / (s * G.snow.full), p = new Path2D(), f = (i, j) => (H[j * N + i] > 0 ? MDRIFT[j * N + i] : 0), at = (x, y, h) => { const [a, b] = V((x + DRW.half) * T, (y + DRW.half) * T, h); return [a + ox, b + oy]; }, hh = (i, j) => Math.max(0, H[j * N + i]);
-  for (let j = 0; j < N - 1; j++) { let run = -1; for (let i = 0; i < N; i++) { const q = i < N - 1 ? [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([x, y]) => ({ x, y, v: f(x, y), h: hh(x, y) })) : null, ins = q ? q.map((c) => c.v >= t) : [], all = q && ins.every(Boolean);
+const SNOWJ = { job: null, shown: 0 }; // E3858
+function snowRow(J) { const { t, p } = J, j = J.j++, T = D.tile, fk = (k) => (H[k] > 0 ? MDRIFT[k] : 0), f = (i, j) => fk(j * N + i), at = (x, y, h) => { const [a, b] = V((x + DRW.half) * T, (y + DRW.half) * T, h); return [a + ox, b + oy]; }, hh = (i, j) => Math.max(0, H[j * N + i]); // E907
+  let run = -1; for (let i = 0; i < N; i++) { const k = j * N + i; if (run < 0 && i < N - 1 && fk(k) < t && fk(k + 1) < t && fk(k + N) < t && fk(k + N + 1) < t) continue; /* E3858 */ const q = i < N - 1 ? [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([x, y]) => ({ x, y, v: f(x, y), h: hh(x, y) })) : null, ins = q ? q.map((c) => c.v >= t) : [], all = q && ins.every(Boolean);
       const flat = all && q[0].h === q[1].h && q[3].h === q[1 + 1].h, joins = flat && run >= 0 && q[0].h === hh(run, j) && q[3].h === hh(run, j + 1); // E2865
       if (run >= 0 && !joins) { [at(run, j, hh(run, j)), at(i, j, hh(i, j)), at(i, j + 1, hh(i, j + 1)), at(run, j + 1, hh(run, j + 1))].forEach(([x, y], n) => (n ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); run = -1; }
       if (flat) { if (run < 0) run = i; continue; }
       if (!q || !ins.some(Boolean)) continue; const poly = []; q.forEach((c, n) => { const d = q[(n + 1) % q.length]; if (ins[n]) poly.push(at(c.x, c.y, c.h)); if (ins[n] !== ins[(n + 1) % q.length]) { const u = (t - c.v) / (d.v - c.v); poly.push(at(c.x + (d.x - c.x) * u, c.y + (d.y - c.y) * u, c.h + (d.h - c.h) * u)); } });
       poly.forEach(([x, y], n) => (n ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); } }
-  SNOWP.set(s, p); return p; }
+function snowWork(ms = PL.snow.slice) { const J = SNOWJ.job; if (!J) return; const t0 = performance.now(); while (J.j < N - 1 && performance.now() - t0 < ms) snowRow(J); if (J.j >= N - 1) { SNOWP.set(J.s, J.p); SNOWJ.job = null; } dirty(); } // E3858
+const snowShown = () => { const s = snowStep(); if (!s || SNOWP.has(s)) return (SNOWJ.shown = s); if (!SNOWJ.job || SNOWJ.job.s !== s) SNOWJ.job = { s, t: (G.snow.covers * PL.snow.steps) / (s * G.snow.full), p: new Path2D(), j: 0 }; return SNOWP.has(SNOWJ.shown) ? SNOWJ.shown : 0; }; // E3858
+function snowPath(s) { return SNOWP.get(s); }
 function drawPaper(gx, gy) { // E901
   const T = D.tile, M = D.landCache.margin, [x0, y0] = S(0, 0, D.land), [x1, y1] = S(N * T, 0, D.land), [x2, y2] = S(0, N * T, D.land); ctx.save(); ctx.setTransform((dpr * (x1 - x0)) / N, (dpr * (y1 - y0)) / N, (dpr * (x2 - x0)) / N, (dpr * (y2 - y0)) / N, dpr * (x0 + M), dpr * (y0 + M)); ctx.imageSmoothingEnabled = true; ctx.drawImage(LIGHT, 0, 0); ctx.restore();
-  const s = snowStep(); if (s > 0) { const P = snowPath(s), SH = PL.shadow; ctx.save(); ctx.translate(gx, gy); ctx.scale(cam.z, cam.z); ctx.translate(SH.dx, SH.dy); ctx.fillStyle = PC.shadow; ctx.fill(P); ctx.translate(-SH.dx, -SH.dy); ctx.fillStyle = C.ground.snow; ctx.fill(P); ctx.restore(); }
+  const s = snowShown(); /* E3858 */ if (s > 0) { const P = snowPath(s), SH = PL.shadow; ctx.save(); ctx.translate(gx, gy); ctx.scale(cam.z, cam.z); ctx.translate(SH.dx, SH.dy); ctx.fillStyle = PC.shadow; ctx.fill(P); ctx.translate(-SH.dx, -SH.dy); ctx.fillStyle = C.ground.snow; ctx.fill(P); ctx.restore(); }
   if (cam.z >= MDW.flowers.near) flowers(cam.z); }
 function drawGlints() { if (!GLINTS.length || K.ice || lessMotion || cam.z < PL.glint.near) return; const G2 = PL.glint, t = performance.now() / DRW.ms, z = cam.z; ctx.save(); ctx.strokeStyle = PC.glint; ctx.lineWidth = G2.w; ctx.lineCap = 'round'; // E908
   for (const [x, y, ph, len] of GLINTS) { const [sx, sy] = toScreen(...V(x, y, 0)); if (sx < 0 || sy < 0 || sx > cw || sy > ch) continue; const a = Math.sin(t * G2.rate + ph); if (a <= 0) continue; ctx.globalAlpha = a * G2.a; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + len * z, sy); ctx.stroke(); }
