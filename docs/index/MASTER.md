@@ -1658,6 +1658,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3767** A computer's soldiers leave the wild alone as the player's do (v260; his 200-minute v248 match, N909 · N909 · N796 · N695
 - **E228** tiles from a unit to a thing: to a building's footprint, in the grid's frame
 - **E229** gone: pulled down (econ marks it) or dead (die marks it)
+- **E3802** a Stone bridge is beyond foot soldiers and arrows as a stone wall is (Dec 26, N931; Albert, Dec 21,  · N931 · N797 · N798 · N930 · D716 (N797, N798, N814)
 - **E3559** Stone walls against foot soldiers (P31 items 159 and 167). Only a shot that breaks stone (D716: the  · P31 (N150, N176) · D716 (N797, N798, N814) · D714 (N797, N798)
 - **E382** a side knows a step of research by its key
 - **E383** the player's three squads (Mid's battalions): each one's plan by class, its shape, temper and intent

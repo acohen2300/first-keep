@@ -2899,6 +2899,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3832 |  | a building that wears another's pictures until its own are drawn is washed in its own material (N940; D755 wash): the Stone bridge's shell h |  |
 | E3800 |  | the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: \Aren't they supposed to mess up the bridge u |  |
 | E3801 |  | a computer bridges with what it can pay (Dec 26, N931; whatever one can do all can do, N796). Until v276 bridgeWave laid the timber Bridge a |  |
+| E3802 |  | a Stone bridge is beyond foot soldiers and arrows as a stone wall is (Dec 26, N931; Albert, Dec 21, N797, N798: foot soldiers do nothing to  |  |
 
 ## ground
 
