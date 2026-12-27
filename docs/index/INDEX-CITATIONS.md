@@ -853,3 +853,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N931** [design] Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Clau → named by no entry
 - **N941** [design] Dec 26 2026, boats' anchors, built by a helper of Claude's under Albert's words of that day (20:02: "Well only → D756, J180
 - **N932** [design] Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: "W → named by no entry
+- **N942** [web] Leeway, the share of the wind's speed a drifting craft makes through the water, for the anchors' drift (D756). → D756

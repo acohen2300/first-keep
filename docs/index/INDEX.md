@@ -863,6 +863,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N931 |  | Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Claude's; 20:02: \Well only 2 hour | opened |
 | N941 |  | Dec 26 2026, boats' anchors, built by a helper of Claude's under Albert's words of that day (20:02: \Well only 2 hours left try to get as mu | opened |
 | N932 |  | Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: \Well only 2 hours left try to g | opened |
+| N942 |  | Leeway, the share of the wind's speed a drifting craft makes through the water, for the anchors' drift (D756). FAO AGRIS record of Arthur A. | opened |
 
 ## colours
 
@@ -3480,7 +3481,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only";  | {cell: 6, reach: 12, road: 30, shun: 2} | N902; N906; N908 |
 | D744 | Turtle mode (E3757; Albert, Dec 25, N907): hold, seconds after the bell that a defending computer sends no wave, so the battle is the attackers' to bring (tunin | {hold: 600} | N907 |
 | D755 | a building that wears another's pictures in its own material until its own are drawn (Dec 26, E3832, N940: the Stone bridge wears the timber Bridge's pictures i | {stone: {keep: 0.12, light: 1.06}} | N940 |
-| D756 | a boat with her anchor up and nothing to do drifts (Dec 26, E3833, N941; Albert, Dec 24, N868, N869: "Boats need anchors."; "Both - for fishing too."): she is c | {share: 0.03} | N941 |
+| D756 | a boat with her anchor up and nothing to do drifts (Dec 26, E3833, N941; Albert, Dec 24, N868, N869: "Boats need anchors."; "Both - for fishing too."): she is c | {share: 0.03} | N941; N942 |
 
 ## screen
 

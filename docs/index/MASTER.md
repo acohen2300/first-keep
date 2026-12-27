@@ -423,7 +423,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3564** Engines set up on site (P31 items 160, 162, 163; D718): an engine whose stats give set-up hours (the · P31 (N150, N176) · D718 (N799, N808, N816, N817, N850, N852)
 - **E303** a path's last point is reached within near-enough (D196), any point within a pace when the crowd has · D196 (N164, N165, N166, N167, N338, N608)
 - **E312** nudged off its spot, it gives way while pushed and steps back once the crowd lets go: no tug of war 
-- **E3833** a boat with her anchor up drifts (Dec 26, N941; Albert, Dec 24, N868, N869: "Boats need anchors.", a · N941 · N868 · N869 · N798 · D756 (N941)
+- **E3833** a boat with her anchor up drifts (Dec 26, N941; Albert, Dec 24, N868, N869: "Boats need anchors.", a · N941 · N868 · N869 · N798 · D756 (N941, N942)
 - **E102** wildlife wanders: after a Poisson wait (QM, mean D94) it walks to a free tile within D95 · QM (N12) · D94 (N112) · D95 (N112)
 - **E3546** A wandering thing's stroll searches a small budget of tiles (D230 stroll), not the whole land: a str · D230 (N112, N446, N447, N792, N721, N925)
 - **E304** QCJ separation, neighbours only (the M3 grid): two closer than a pace part to a pace, each moved by  · QCJ (N163, N167) · QBT (N81, N82, N83, N18)
