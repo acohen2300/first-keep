@@ -1,5 +1,16 @@
-# Build (v281: its whole check, recorded)
-110321e
+# Build (v282: the ghost says where the two copies part; the log's slow frame names its own longest part, not the next frame's; his ghost run of Dec 27, 13:50)
+cd10fb0
+index.html
+menu.js
+books/comments.js
+books/citations.js
+books/measure.js
+books/words.js
+tools/check.py
+tools/kept.json
 RULINGS.md
 LIST.md
-tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md

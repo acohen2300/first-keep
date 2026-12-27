@@ -3790,6 +3790,16 @@ async def dec27_ghost():
             o['rows'].append(r)
         L = json.loads(await J("MENU.logText()"))
         o['errors'] = g['errors']; o['log'] = [bool(L.get('ghostCols')), sorted((L.get('ghost') or {}).get('rows', {}).keys())]
+        # E3861: a third minute after one unit's health is nudged here and not there: the log must say where the two part
+        if 'parted' in g:
+            await J("(() => { const u = units.find((x) => x.side === 0); u.hp -= 1; window.NUDGED = units.indexOf(u); const DT = 1 / D.step.hz; for (let i = 0; i < D.log.row * D.step.hz; i++) sim(DT); return 0; })()")
+            for _ in range(240):
+                await asyncio.sleep(0.25); g = await J("fk.ghost()")
+                if g['errors'] or g['parted']: break
+            o['parted'] = g['parted']; o['nudged'] = await J("NUDGED"); o['third'] = (g['rows'].get('3') or {}).get('same')
+        # E3861: a slow frame names its own longest part: one rule step is made to take 80 ms inside a part named ghostSlow, frames are run by the page's own loop, and the log's slow frame for that minute is read
+        if await J("'was' in FK.frameParts()"):
+            o['slow'] = await J("""(() => { let once = true; FK.on('tick', function ghostSlow() { if (!once) return; once = false; const t0 = performance.now(); while (performance.now() - t0 < 80) {} }); fk.pause(false); let n = performance.now(); for (let i = 0; i < 12; i++) { n += 1000 / 30; if (i === 6) once = true; else once = false; loop(n); } fk.pause(true); const P = JSON.parse(MENU.logText()).slowParts; return Object.values(P).filter((r) => r[0] >= 80).map((r) => [r[0] >= 80, r[3] >= 80, String(r[4]).slice(0, 9)]); })()""")
         return o, pg.errors[:2]
 
 
@@ -8094,6 +8104,8 @@ async def check_game():
     gh7, gh7e = await dec27_ghost()
     rule('the ghost: a second copy of the rules runs on a second thread from the same start and stays the same match (E3860; his "Don\'t skip" of Dec 27, N947; until v280 there was none): the copy comes up, begins the same seed and land with the same count of units, and with nothing touched its mark is the match\'s own at minute one and minute two, with no fault and no error in it', not gh7.get('old') and gh7.get('up') and gh7.get('begun') == gh7.get('here') and len(gh7.get('rows') or []) == 2 and all(r and r['same'] is True and r['faults'] == 0 and r['inputs'] == 0 and r['ms'] > 0 and r['msThere'] > 0 for r in gh7['rows']) and not gh7.get('errors'), f"{gh7}")
     rule('the log carries the ghost\'s rows and the words for them (E3860)', not gh7.get('old') and gh7.get('log') == [True, ['1', '2']], f"{gh7.get('log')}")
+    rule('the ghost says where the two copies part (E3861; his ghost run of Dec 27, N948: on his phone the marks differed from minute 2 and nothing said where): one unit of his is given one less health here and not there, and at the third minute the marks differ and the log names that unit\'s health as a place they differ', gh7.get('third') is False and gh7.get('parted') and gh7['parted'].get('minute') == 3 and any(d[0] == f".units.{gh7.get('nudged')}.hp" for d in gh7['parted'].get('at', [])), f"third same {gh7.get('third')}, nudged unit {gh7.get('nudged')}, parted {str(gh7.get('parted'))[:300]}")
+    rule('a slow frame\'s longest part in the log is its own (E3861; his v278 log, N948: frames of 260 to 348 ms whose named part took 2 ms, read a frame late): a rule step made to take 80 ms in a part named ghostSlow gives a slow frame whose longest part is 80 ms or more and is that part', gh7.get('slow') == [[True, True, 'ghostSlow']], f"{gh7.get('slow')}")
     rule('the Dec 27 ghost test met no error', not gh7e, f'{gh7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')

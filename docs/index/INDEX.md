@@ -869,6 +869,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N945 |  | The outside audit of v277, Dec 27 2026. Albert, Dec 26, 23:45: \get the entire code into my Google Drive docs. Prepare it for audit. Remove  | opened |
 | N946 |  | The phone's load, measured. Albert, Dec 27, 08:12: \Now what\; Claude offered the outside audit's phone-drain list (N945), hardest first; 08 | opened |
 | N947 |  | The save measured, and the second thread weighed. Albert, Dec 27, 10:50: \Go on to the next one. Proceed.\ (the one list's second line: the  | opened |
+| N948 |  | His two logs of Dec 27 afternoon. 13:44, a 159-minute match on v278 (Desert, Normal, won; 198 wall pieces at minute 36): the slowest frames  | opened |
 
 ## colours
 
@@ -2940,6 +2941,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3858 |  | the snow's outline is drawn up a few rows a frame. Each time the snow deepened by one of its twenty steps the outline of the snow-covered gr |  |
 | E3859 |  | the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when it runs short of room or the site has not |  |
 | E3860 |  | the ghost: a second copy of the rules on a second thread (Albert, Dec 27, 11:07: \Continue and proceed. Don't skip.\; the tech paper's first |  |
+| E3861 |  | two things his logs of Dec 27 showed (N948). The ghost says where the copies part: on his iPhone the copy matched the match for one minute a |  |
 
 ## ground
 
@@ -3515,7 +3517,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D755 | a building that wears another's pictures in its own material until its own are drawn (Dec 26, E3832, N940: the Stone bridge wears the timber Bridge's pictures i | {stone: {keep: 0.12, light: 1.06}} | N940 |
 | D760 | the small map's side as a share of the screen's width, about a third, and never more than the small map's own px (D314): on a phone 390 wide a square of 133 (De | 0.34 | N943 |
 | D756 | a boat with her anchor up and nothing to do drifts (Dec 26, E3833, N941; Albert, Dec 24, N868, N869: "Boats need anchors."; "Both - for fishing too."): she is c | {share: 0.03} | N941; N942 |
-| D761 | the ghost, a second copy of the rules on a second thread (E3860, N947): the match tells it how far to run every every rule steps (one second of the match); a ma | {every: 30, bytes: 8, radix: 16, pad: 2, round: 100, errs: 5, err: 300, hash: SHA-256, type: text/javascript, skip: [sw.js, books/art.js, lo | N947 |
+| D761 | the ghost, a second copy of the rules on a second thread (E3860, N947): the match tells it how far to run every every rule steps (one second of the match); a ma | {every: 30, bytes: 8, radix: 16, pad: 2, round: 100, errs: 5, err: 300, keep: 3, diffs: 12, cut: 60, hash: SHA-256, type: text/javascript, s | N947 |
 
 ## screen
 
