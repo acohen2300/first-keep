@@ -860,6 +860,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N929 |  | Wikipedia, Saqiyah: a mechanical water-lifting device, a wheel or chain of pots traditionally set in motion by animals such as oxen or donke | opened |
 | N940 |  | Albert, Dec 26 2026, on bridges, after v275 made every walker wait its turn at a bridge head. 18:43: \Aren't they supposed to mess up the br | opened |
 | N930 |  | Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: \Aren't they supposed to mess up the bridge unl | opened |
+| N931 |  | Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Claude's; 20:02: \Well only 2 hour | opened |
 
 ## colours
 
@@ -2897,6 +2898,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3831 |  | nothing without the Burn tick is set alight (N940; found building the Stone bridge: setAlight, the one door the boats' fires come through, E |  |
 | E3832 |  | a building that wears another's pictures until its own are drawn is washed in its own material (N940; D755 wash): the Stone bridge's shell h |  |
 | E3800 |  | the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: \Aren't they supposed to mess up the bridge u |  |
+| E3801 |  | a computer bridges with what it can pay (Dec 26, N931; whatever one can do all can do, N796). Until v276 bridgeWave laid the timber Bridge a |  |
 
 ## ground
 
@@ -3417,7 +3419,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D496 | the Throne (v195, P06; Albert, Dec 15, N677: "We should build the throne when we do the house relaying"; N695, the first game's numbers). It stands at the middl | {code: BS1, yard: 6, garrison: 8, perAge: 2, kinds: [UM1, UM1, UM2], regrow: 30, gunAge: 4, gunMax: 0.5, take: 0.3333, tithe: 0.1, traps: {n | N677; N684; N695 |
 | D497 | dry lands (v195, P06; Albert, Dec 8, N637: his "no water desert"): the kinds of land that are desert; on them a corner grows trees of the forest's number (D345) | {kinds: [desert], trees: 0.3} | N637; N684; N696 |
 | D498 | Rival mode (v195, P07; Albert, Dec 17 and 18, N697: "Side 1: plays like the best computer did on the game before. Side 2: plays like you. Side 3: plays to count | {roles: [null, champion, mirror, counter], keep: 3, need: 3, least: 5, fade: 0.8, hist: 30, beat: [60, 7], seed: 104729, try: 0.25, late: 20 | N697; N684 |
-| D499 | a computer bridges water (v195, P07; the open list, item 25; N698): when it cannot reach the side it means to strike by land, it looks for the fewest water tile | {most: 80, crew: 4, wait: 600} | N698; N684 |
+| D499 | (stretch, v277, E3801: a computer that cannot pay the whole bridge lays the pieces it can pay, stretch of them at the least, six, a bay and a half of D471, some | {most: 80, crew: 4, wait: 600, stretch: 6} | N698; N684 |
 | D550 | the alarm's reach (P14; his open list items 133 and 136, N725): when the alarm is rung, the villagers within reach tiles of the raid go inside and the rest keep | {reach: 20, again: 600} | N725 |
 | D530 | (P15; Albert, Dec 17, N715: formations "slow, loose and all one shape", the five he named "formed fast", tight and unlike each other; N716) the five shapes on t | {wall: {ranks: 2, most: 20}, crescent: {ranks: 2, most: 20}, square: {ranks: 1, most: 9}} | N715; N716 |
 | D520 | (Albert, Dec 19 2026 17:39, N710: "when a side is down to 5 or fewer, record each remaining unit's kind, tile and whether it is hidden") the match log writes a  | 5 | N710 |

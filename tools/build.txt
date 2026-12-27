@@ -1,5 +1,5 @@
-# Build (v276: the timber bridge on the crossing card, Normal, Thin out, One at a time, as the woods and the ice are; the Stone bridge)
-0ca06cc
+# Build (v277: a computer bridges with what it can pay, stone when it can, a stretch at a time when it is short)
+fe6425e
 index.html
 econ.js
 combat.js
