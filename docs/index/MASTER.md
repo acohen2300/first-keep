@@ -548,6 +548,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3009** under sail (QCW): a boat with a rig sails when the wind is over light air, by the wind's strength up · QCW (N644, N685, N686, N688)
 - **E3013** a boat's sides (v194; D492; QDA): what a metre of sinking weighs for her kind; her freeboard now, by · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · QDA (N690, N691)
 - **E3014** water over her side at a tile, in kg a second (QCZ), and through a holed hull (QDA). Both are nothin · QCZ (N687, N690) · QDA (N690, N691) · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3864** boats that vanish: they foundered (his words of Dec 27, N952). Three things. The sea takes time to r · N952 · N687
 - **E3016** a boat with water aboard is slower, by up to D492's slow when full: the second part of E3008's waves · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
 - **E3021** feeling her way (v194, P03; QDB): how much of her pace a boat keeps by what she can see, worked once · QDB (N692)
 - **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
@@ -787,6 +788,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
 - **E2620** a new game: the clock, the flood and the weather are reset before the map and units are made, so the
 - **E3862** the ghost's mark leaves out the mailbox. His second ghost run (Dec 27, 15:19, v282, eleven minutes w · N949
+- **E3865** the ghost's mark is of the match and not of the menu. His third ghost run (Dec 27, 16:43, v283, elev · N953
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
@@ -1437,6 +1439,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
 - **E3246** A thing placed during a match (a meteor, the mercenaries' camp, a shoal) takes its place in the dept
 - **E2929** v172, the ice worked: sounding and flooding (N661; N657 to N660; D486). Villagers picked and frozen  · N661 · N657 · N660 · D486 (N657, N658, N659, N660, N661)
+- **E3864** boats that vanish: they foundered (his words of Dec 27, N952). Three things. The sea takes time to r · N952 · N687
 - **E3785** a computer's Dock search goes from the nearest site outward and stops at the first that can be place · N924
 - **E2912** The computers and boats (v165; Albert, Dec 8: the computers use what there is). A computer that is n · D291 (N202, N370, N385, N796, N852)
 - **E3310** P19, item 84, the ice card: a work set to Sound ends once its holes are bored as far as the ice bear · P19 (N150)

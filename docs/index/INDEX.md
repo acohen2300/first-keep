@@ -873,6 +873,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N949 |  | His second ghost run. Albert, Dec 27, 15:19, a log of 11 minutes on v282 with ?ghost, nothing touched (one input, the pause at 11:21; 1,798  | opened |
 | N950 |  | His rulings of Dec 27, 16:01, on the twelve calls Claude put to him at 15:40 with a pick on each, and three asks at 16:06. 16:01: \1. No don | opened |
 | N951 |  | Albert, Dec 27, 16:32, answering Claude's five points and giving the word: \1. Shouldn't they be able to do the same things as me? Yes look  | opened |
+| N952 |  | Albert, Dec 27, 16:01, on boats: \The problem with boats is that I make them and they just vanish.\; 16:32: \5. Look into boats.\ and \Build | opened |
+| N953 |  | Albert, Dec 27, 16:43, with the log of an eleven-minute ghost run on v283 (seed 252180599, Desert, his iPhone, the match begun and nothing t | opened |
 
 ## colours
 
@@ -2947,6 +2949,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3861 |  | two things his logs of Dec 27 showed (N948). The ghost says where the copies part: on his iPhone the copy matched the match for one minute a |  |
 | E3862 |  | the ghost's mark leaves out the mailbox. His second ghost run (Dec 27, 15:19, v282, eleven minutes with nothing touched; N949): the copy and |  |
 | E3863 |  | the home water is fresh. Every home has its water (the pond, the lake of rounds, the spring or the creek's pond; D homeWater), cut into the  |  |
+| E3864 |  | boats that vanish: they foundered (his words of Dec 27, N952). Three things. The sea takes time to rise after a lull too: the time a wind ha | N952; N687 |
+| E3865 |  | the ghost's mark is of the match and not of the menu. His third ghost run (Dec 27, 16:43, v283, eleven minutes with nothing touched; N953):  |  |
 
 ## ground
 

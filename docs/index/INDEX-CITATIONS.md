@@ -668,7 +668,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N684** [chosen] Albert, Dec 19 2026 (the same chat; his words). Of the two gunships Gemini drew: "Maybe use both cannon ships. → X1, X2, X3, X4, X5, X6, X7, X8, X9, X10, X11, X12, X13, X14, X15, X16, X17, X18, X19, X20, X21, X22, X23, X24, X25, X26, X27, X28, X29, X30, X31, X32, X33, X34, X35, X36, X37, X88, X89, X90, X91, X92, X93, X94, X95, X96, X140, D478, D491, D492, D493, D494, D495, D496, D497, D498, D499, MH9, P65, O73, O77, O78, O79, O264, O265, J63, J66, J67, J69
 - **N685** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves no → QCW, D491
 - **N686** [history, to open] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves no → QCW, QCX, D491
-- **N687** [science, to open] U.S. Army Corps of Engineers, Coastal Engineering Research Center, Shore Protection Manual, 4th edition, 1984, → QCY, QCZ, D491, D492
+- **N687** [science, to open] U.S. Army Corps of Engineers, Coastal Engineering Research Center, Shore Protection Manual, 4th edition, 1984, → QCY, QCZ, E3864, D491, D492
 - **N688** [science, to open] The Beaufort wind scale (World Meteorological Organization): force 1, light air, 0.3 to 1.5 m/s; force 4, mode → QCW, D491
 - **N689** [science, to open] Drag, F = ½ ρ C A v²: air at sea level 1.225 kg/m³ (the standard atmosphere), sea water about 1025 kg/m³; a bl → QCX, D491
 - **N690** [science, to open] Seakeeping and hydraulics, textbook results. The probability that a wave's rise against a ship's side exceeds  → QCZ, QDA, D492
@@ -863,3 +863,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N949** [design] His second ghost run. Albert, Dec 27, 15:19, a log of 11 minutes on v282 with ?ghost, nothing touched (one inp → named by no entry
 - **N950** [design] His rulings of Dec 27, 16:01, on the twelve calls Claude put to him at 15:40 with a pick on each, and three as → named by no entry
 - **N951** [design] Albert, Dec 27, 16:32, answering Claude's five points and giving the word: "1. Shouldn't they be able to do th → named by no entry
+- **N952** [note] Albert, Dec 27, 16:01, on boats: "The problem with boats is that I make them and they just vanish."; 16:32: "5 → E3864
+- **N953** [note] Albert, Dec 27, 16:43, with the log of an eleven-minute ghost run on v283 (seed 252180599, Desert, his iPhone, → named by no entry
