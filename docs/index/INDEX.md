@@ -865,6 +865,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N932 |  | Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: \Well only 2 hours left try to g | opened |
 | N943 |  | Albert on the small map, Nov 25 to 28 2026 (RULINGS.md, the lines on what was built with no way in and on the homes he agreed): \The small m | opened |
 | N942 |  | Leeway, the share of the wind's speed a drifting craft makes through the water, for the anchors' drift (D756). FAO AGRIS record of Arthur A. | opened |
+| N944 |  | Dec 26 2026, Hold for every boat, built by a helper of Claude's the night the anchors were built (N941), under Albert's words of that evenin | opened |
 
 ## colours
 
@@ -2912,6 +2913,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3842 |  | the small map's ground wears the season's green (N943; found looking at it: the land's drawing is kept as paper, off-white, and the board la |  |
 | E3804 |  | a computer that means to have engines raises the shop that makes them (Dec 26, N932; the war review of Dec 24, W14, N880: train does nothing |  |
 | E3805 |  | an ally's wave strikes from its own side (Dec 26, N932; Albert, Dec 24, N867: \The other sides could have teamed up and came at me come on 2 |  |
+| E3835 |  | a held boat does nothing by herself (Dec 26, N944; Albert, Dec 24, N868, N869, asked whether by anchors he meant a boat left alone drifting  |  |
+| E3836 |  | Hold is on every boat's card (Dec 26, N944). The tile that was the war boat's alone (SN52: when warboat) shows for every boat of his (when b |  |
 
 ## ground
 

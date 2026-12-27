@@ -855,3 +855,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N932** [design] Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: "W → named by no entry
 - **N943** [design] Albert on the small map, Nov 25 to 28 2026 (RULINGS.md, the lines on what was built with no way in and on the  → D760
 - **N942** [web] Leeway, the share of the wind's speed a drifting craft makes through the water, for the anchors' drift (D756). → D756
+- **N944** [design] Dec 26 2026, Hold for every boat, built by a helper of Claude's the night the anchors were built (N941), under → named by no entry

@@ -866,6 +866,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E819** the villager's square (Albert, Nov 8 21:35-21:46): a tap on your villager opens four boxes above its
 - **E2956** (N675: "Boats need the same control as units"; "Box around boats grab the boats. Same as units."; "i · N675
 - **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
+- **E3836** Hold is on every boat's card (Dec 26, N944). The tile that was the war boat's alone (SN52: when warb · N944 · SN52 (N425, N430, N725)
 - **E2915** The war boat (v166; Albert, Dec 8, N642: a 10 m oared war boat with archers, "like an archer shaped  · N642
 - **E2925** v169 (N651). A tap on open water with villagers picked sends them to fish from the nearest shore to  · N651
 - **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
@@ -1430,6 +1431,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
 - **E3562** A wall tower's stocks (P31 item 165; D717): stone and firewood carried in from the store one for one · P31 (N150, N176) · D717 (N799, N815, N812)
+- **E3835** a held boat does nothing by herself (Dec 26, N944; Albert, Dec 24, N868, N869, asked whether by anch · N944 · N868 · N869
 - **E2945** (N673, his ruling 3: "If you tap units and tap a boat it goes to the boat and the boat helps a bit w · N673
 - **E2946** (N673: "it's difficult to get off") where the land the ferry was sent at is farther than people can  · N673
 - **E3655** A boat the tide leaves on the sand is told so (his question, Dec 23, N864: "do boats run ashore?"; f · N864
