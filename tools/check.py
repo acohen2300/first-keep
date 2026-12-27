@@ -3770,6 +3770,14 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_keep():
+    """Dec 27 (his "Proceed", 10:50; N947; E3859). In the test world the page has not asked the browser to keep its storage. The asking is then run against a stand-in storage that counts the calls and grants it: what the page holds after, and whether a second asking calls again. The log's saves line: whether it carries the answer."""
+    async with run.game(SEED, test=True) as pg:
+        await run.step(pg, 1)
+        r = await pg.evaluate("""(async () => { if (!fk.keepStore) return { old: true }; const before = { ...fk.kept() }; let n = 0; const st = { persist: () => { n++; return Promise.resolve(true); } }; await fk.keepStore(st); const again = fk.keepStore(st); return { before, calls: n, after: { ...fk.kept() }, again: again === null, log: JSON.parse(MENU.logText()).saves.kept }; })()""")
+        return r, pg.errors[:2]
+
+
 async def dec27_snow():
     """Dec 27 (his "Build", 08:22; N946; E3858). On the kept seed the snow is set to its full depth and one frame is drawn: whether the full outline is whole after that one frame, and which step is on screen. Frames are then drawn until it is whole (six hundred at most): how many it took, the longest any one frame's snow work ran, and which step is on screen at the end. Then the ground is made again by a reset: whether a half-made outline is dropped."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -8057,6 +8065,9 @@ async def check_game():
     sn7, sn7e = await dec27_snow()
     rule('the snow\'s outline is drawn up a few rows a frame, not all at once (E3858; his "Build" of Dec 27, N946; until v279 the game froze up to a second and more each time the snow deepened): at full snow the outline is not whole after one frame and the bare ground stays on screen; it is whole within six hundred frames, the full step then on screen, and no frame\'s snow work ran longer than ten slices', not sn7.get('old') and sn7.get('wholeAfterOne') is False and sn7.get('shownAfterOne') == 0 and sn7.get('pending') and sn7.get('whole') and sn7.get('shown') == sn7.get('full') == sn7.get('steps') and 1 < sn7.get('frames') < 600 and sn7.get('worst') <= 10 * sn7.get('slice'), f"{sn7}")
     rule('the Dec 27 snow test met no error', not sn7e, f'{sn7e}')
+    kp7, kp7e = await dec27_keep()
+    rule('the page asks the browser to keep its storage, once, and the log says the answer (E3859; his "Proceed" of Dec 27, N947; until v280 it never asked, and a phone short of room may clear the saves): not asked in the test world; asked of a stand-in that grants it, it is called once, the answer is held and is in the log\'s saves line, and a second asking does not call again', not kp7.get('old') and kp7.get('before') == {'asked': False, 'ok': None} and kp7.get('calls') == 1 and kp7.get('after') == {'asked': True, 'ok': True} and kp7.get('again') and kp7.get('log') is True, f"{kp7}")
+    rule('the Dec 27 keep test met no error', not kp7e, f'{kp7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()

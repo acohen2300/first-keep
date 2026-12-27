@@ -868,6 +868,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N944 |  | Dec 26 2026, Hold for every boat, built by a helper of Claude's the night the anchors were built (N941), under Albert's words of that evenin | opened |
 | N945 |  | The outside audit of v277, Dec 27 2026. Albert, Dec 26, 23:45: \get the entire code into my Google Drive docs. Prepare it for audit. Remove  | opened |
 | N946 |  | The phone's load, measured. Albert, Dec 27, 08:12: \Now what\; Claude offered the outside audit's phone-drain list (N945), hardest first; 08 | opened |
+| N947 |  | The save measured, and the second thread weighed. Albert, Dec 27, 10:50: \Go on to the next one. Proceed.\ (the one list's second line: the  | opened |
 
 ## colours
 
@@ -2937,6 +2938,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3856 |  | only the things in view are walked each frame. The list of things is kept in depth order (top of the screen first), so what is on screen is  |  |
 | E3857 |  | the mist's sheet keeps its buffer and its lowest ground. Each repaint of the mist made a new pixel buffer and found the lowest ground cell a |  |
 | E3858 |  | the snow's outline is drawn up a few rows a frame. Each time the snow deepened by one of its twenty steps the outline of the snow-covered gr |  |
+| E3859 |  | the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when it runs short of room or the site has not |  |
 
 ## ground
 

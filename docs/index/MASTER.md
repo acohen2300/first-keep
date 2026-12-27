@@ -783,6 +783,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E165** The seed of the day (QBF): the date as YYYYMMDD, the same map for everyone that day; a seed in the a · QBF (N65)
 - **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
 - **E2620** a new game: the clock, the flood and the weather are reset before the map and units are made, so the
+- **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
 - **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
@@ -1280,6 +1281,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2798** The age tip is gone (Albert, Dec 2, N600): he reaches each age late on purpose, his ruling, and the  · N600
 - **E3224** The shared log writes the hazards drawn as a list; as a set they were written as nothing.
 - **E2978** (v187; Albert, Dec 15, N677: his 47-minute log of v186 held one minute of frame numbers) the log's f · N677 · N584
+- **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2779** The log's block, one for the pause card and the end card (Albert, Nov 29, N592): its label says the  · N592
 - **E3766** The reader applies a row's camera before anything else, and the replay draws after it (v259). A row 
 - **E672** copied to the clipboard, or through a hidden box where the clipboard is refused

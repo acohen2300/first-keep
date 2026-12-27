@@ -1,10 +1,10 @@
-# Build (v280: the phone's load, measured: drawing only the things in view, the mist's sheet, the menu's fit; his "Build" of Dec 27, 08:22)
-04378f5
+# Build (v281: the game asks the phone to keep its storage; the log says whether it was granted; his "Go on to the next one. Proceed." of Dec 27, 10:50)
+6e312d2
 index.html
 menu.js
 books/comments.js
 books/citations.js
-books/measure.js
+books/words.js
 tools/check.py
 tools/kept.json
 RULINGS.md
@@ -13,7 +13,3 @@ docs/index/INDEX.md
 docs/index/MASTER.md
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
-docs/log/Gaps-2026-12-24.md
-docs/log/Tech-2026-12-24.md
-docs/log/Compare-2026-12-25.md
-docs/log/Trends-2026-12-25.md
