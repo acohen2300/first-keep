@@ -190,6 +190,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E685** a frame runs the queue's jobs in turn, a slice each, up to D339's slices (QCR: counted, not timed, s · D339 (N236, N237) · QCR (N237)
 - **E67** a slow beat's turn (D182–D184): the step whose seconds played cross it, its phase in Mid's frames (D · D182 (N122) · D184 (N122) · D98 (N112)
 - **E695** at rest (paused, a full-screen page, the end) the world draws D340's idle frames a second, as SoRen  · D340 (N238, N369, N776, N779)
+- **E3806** the log says which part of the rules was slow. A slow frame's parts gave the rules' whole time; the  · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E715** the loop as Mid's (41-boot frame): the world steps at a fixed rate (D343) however the frames come, c · D343 (N112)
 - **E2858** What ate a frame (v145). His 64-minute log of Dec 8 showed frames of 0.6 and 1.4 seconds and nothing
 - **E2814** Paused, the screen is let go to sleep (E696 promised it; Google's read of v135, Dec 7): the lock was
@@ -1260,6 +1261,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2859** The log's news folds wider (v145, D335). A line folded only into the line just before it, so two thi · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E1297** the copy log counts each side's losses, villagers and soldiers: by the killer's side, or with no kil · N440
 - **E1298** the copy log writes what befalls a band the moment it matters (D335 say), and each band order's end: · D335 (N230, N431, N440, N584, N587, N592, N864, N876) · N440
+- **E3806** the log says which part of the rules was slow. A slow frame's parts gave the rules' whole time; the  · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E3703** The slow frame's packing time is its own (the review of Dec 24, finding M3; N890). The save's packin · N890
 - **E2894** The log's frame numbers, put right and added to (v158). A slow frame's parts (rules, drawing, save) 
 - **E2883** The log carries the frame averages (v154). The test machine draws in software and has no phone's gra

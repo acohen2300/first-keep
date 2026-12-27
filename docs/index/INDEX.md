@@ -2915,6 +2915,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3805 |  | an ally's wave strikes from its own side (Dec 26, N932; Albert, Dec 24, N867: \The other sides could have teamed up and came at me come on 2 |  |
 | E3835 |  | a held boat does nothing by herself (Dec 26, N944; Albert, Dec 24, N868, N869, asked whether by anchors he meant a boat left alone drifting  |  |
 | E3836 |  | Hold is on every boat's card (Dec 26, N944). The tile that was the war boat's alone (SN52: when warboat) shows for every boat of his (when b |  |
+| E3806 |  | the log says which part of the rules was slow. A slow frame's parts gave the rules' whole time; the rules are the climate, the step, each sy |  |
 
 ## ground
 

@@ -1,16 +1,10 @@
-# Build (v277: a computer bridges with what it can pay, stone when it can, a stretch at a time when it is short)
-fe6425e
+# Build (v278: the log names the slowest part of the rules in a slow frame)
+ae1257c
 index.html
-econ.js
-combat.js
-ai.js
 menu.js
-books/shells.js
-books/screen.js
 books/words.js
 books/measure.js
 books/comments.js
-books/citations.js
 tools/check.py
 tools/kept.json
 RULINGS.md
