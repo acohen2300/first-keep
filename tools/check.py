@@ -3770,6 +3770,17 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_tower():
+    """Dec 27 (the outside audit, N945; E3851). In the test world he is given a Siege tower five tiles from his court and three Spearmen beside it, who board it; six seconds are run. The tower is then set twelve tiles further along the row, the three are stood down as the computers stand their garrisons down (their job set to idle), and half a second is run. Returned: how many boarded, whether each is out, and how many tiles each stands from the tower."""
+    async with run.game(SEED, test=True) as pg:
+        await run.step(pg, 2)
+        r = await pg.evaluate("""(() => { const tc = Object.keys(fk.SH).find((c) => fk.B[c] == null && (fk.SH[c].ticks || []).includes('Carry') && !(fk.SH[c].ticks || []).includes('Float')), [fc] = fk.kinds('Foot'), h = fk.seatOf(0), k0 = fk.tileAt(h.bx, h.by) + 5;
+          const T = fk.spawn(tc, 0, k0, fk.rng), L = [0, 1, 2].map(() => fk.spawn(fc, 0, k0 + 1, fk.rng)), n = ECON.boardFerry(L, T); for (let i = 0; i < 6 * D.step.hz; i++) sim(1 / D.step.hz); const inside = L.filter((u) => u.inside === T).length;
+          let far = null; for (let d = 12; d < 20 && far == null; d++) if (fk.walkable(k0 + d, T)) far = k0 + d; [T.bx, T.by] = FK.tileMid(far); FK.place(T); T.path = null; for (const u of L) u.job = 'idle'; for (let i = 0; i < D.step.hz / 2; i++) sim(1 / D.step.hz);
+          return { n, inside, out: L.filter((u) => !u.inside).length, far: L.map((u) => Math.round(fk.dist(u, T) / D.tile)) }; })()""")
+        return r, pg.errors[:2]
+
+
 async def dec27_allies():
     """Dec 27 (the outside audit, N945; E3850). On the kept seed laid as Coast, the three computers are made allies of one another and each at war with him, as a Turtle match of three against one sets them. Each is given twenty Spearmen at its home; five steps are run so sight is made; any wave is recalled and the cool-offs cleared; then the first computer's war decision is run with nothing asked of the odds. Returned: at whom each computer's wave goes."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -8017,6 +8028,11 @@ async def check_game():
     al7, al7e = await dec27_allies()
     rule('a leader calls every ally it has, not the one in its ally slot (E3850; the outside audit, N945; until v278 three allied computers sent two waves): with the three computers allied to one another and at war with him, the first one\'s wave takes both others with it, all three at him', al7.get('friends') == [True, True, True] and al7.get('to') == [0, 0, 0], f"{al7}")
     rule('the Dec 27 allies test met no error', not al7e, f'{al7e}')
+    tw7, tw7e = await dec27_tower()
+    rule('men leave a siege tower where the tower is (E3851; the outside audit, N945; until v278 they were put out where they had boarded): three Spearmen board a Siege tower, the tower is set twelve tiles on and they are stood down; all three are out and none stands more than three tiles from it', tw7.get('inside') == 3 and tw7.get('out') == 3 and max(tw7.get('far') or [99]) <= 3, f"{tw7}")
+    rule('the Dec 27 tower test met no error', not tw7e, f'{tw7e}')
+    why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
+    rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

@@ -2928,6 +2928,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3848 |  | a shot's speed is worked out once for each range and height, and the search for it has an end. Every arrow, bolt and ball loosed had its lau |  |
 | E3849 |  | the frame loop begins when the start has finished. The page asked for its first frame in the same breath as it began to open the save store, |  |
 | E3850 |  | a computer's allies are every side it stands allied with, not the one in its ally slot. A side's record held one ally, the last one written; |  |
+| E3851 |  | men leave a siege tower where the tower is. A ferry carries its passengers' places along with it each step; a siege tower did not, and when  |  |
+| E3852 |  | the map of wall tops is made once a step. Each man on a wall who thought of coming down, each posting, each docking tower made the whole map |  |
+| E3853 |  | the soil's lean at the map's edge. The lean reads the relief of the four tiles round a tile; on the first and last rows two of those are off |  |
+| E3854 |  | a gun's smoke is sized with the zoom. The flash and the puffs were a fixed count of pixels whatever the zoom, so the smoke of one hand gun c |  |
+| E3855 |  | the sounds' left-and-right nodes are shared. Each sound heard off to one side made a new panner node, and each of its tones another, never t |  |
 
 ## ground
 

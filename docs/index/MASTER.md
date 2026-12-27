@@ -735,6 +735,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E804** a tile's wetness by its wetness index and its snow by its drift: one home each for the step, the foo
 - **E805** a step's wear on the grass: the pressure of everything that walks there (body, mount, kit and the lo
 - **E800** made once a map: which tiles are grass, bare or other land; a micro-relief, and on it each tile's fl
+- **E3853** the soil's lean at the map's edge. The lean reads the relief of the four tiles round a tile; on the 
 - **E2864** Snow lies deeper the higher the ground (v147, D353 lift): the drift a tile holds is multiplied by e^ · D353 (N299, N264, N265, N266, N267, N268, N269, N270, N287)
 - **E901** over the baked ground: the hills' sun and shade and the meadow's soft patches as one small soft pict
 - **E906** the flowers come up in new places each year; the pebbles stay where they lie
@@ -1470,6 +1471,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2757** the safety net (Albert, Nov 28, N587): a part that fails is told to fault() (E656) and skipped, and  · N587
 - **E2936** v177 (N670, the outside audit's finding 5): Midwives asked for room for one more beside the two vill · N670
 - **E3521** The tool in hand is this tick's work alone (Albert, Dec 20, from his screen recording of v197: a wom
+- **E3851** men leave a siege tower where the tower is. A ferry carries its passengers' places along with it eac
 - **E2504** coming out: one whose building fell while the Alarm holds her (her alarm mark) stays marked and scar
 - **E3628** The Well's tender is seen hauling water (Albert, Dec 23, N854: "I had Gemini make a well and someone · N854 · X140 (N852, N854, N684)
 - **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
@@ -1879,6 +1881,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1563** the group is closing when its middle moved toward the band's middle faster than front.come tiles a s
 - **E1564** a soldier's man: whoever struck him in the last look (D.scan) if that foe is a unit within his reach
 - **E2972** (v187; Albert, Dec 15, N677: "Held men should kill everything in reach ... held men just getting kil · N677 · N676
+- **E3852** the map of wall tops is made once a step. Each man on a wall who thought of coming down, each postin
 - **E3555** The wall tower (P31 item 155): made from a Wall's card the way a gate is, it takes that piece's plac · P31 (N150, N176)
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
@@ -1955,6 +1958,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E399** the missiles in flight (N388): each is its look's picture from the Sprites book, drawn once a size a · N388 · D12 (N112) · D245 (N188, N39, N40, N388)
 - **E3472** P23 (the open list, items 13 and 36): a shot's picture is drawn at its true size or at least D680's  · P23 (N150, N176) · D680 (N388, N789, N794, N795)
 - **E3473** P23 (item 13, "Bigger fire on arrow volleys, and fire from trebuchets"): a burning shot trails a str · P23 (N150, N176)
+- **E3854** a gun's smoke is sized with the zoom. The flash and the puffs were a fixed count of pixels whatever 
 - **E400** a blow's sparks (Mid's sparkDraw)
 - **E960** an army's standard groups the soldiers of one order, one rally or one march (Albert, Nov 10, N17 #8: · N17
 - **E401** the standards (Mid's drawStandards): a group of D sprites' least on the move carries its side's flag
@@ -2050,6 +2054,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1021** a computer thinks in slices across steps (E684): its hall can fall between two slices, and the next 
 - **E2731** A computer whose last Town Center has fallen but whose villagers live on tries to rebuild (Albert, N
 - **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
+- **E3851** men leave a siege tower where the tower is. A ferry carries its passengers' places along with it eac
 - **E3638** A computer with no Town Center lets its men out (Dec 23, his 123-minute match on v221, N861: White's · N861
 - **E3175** A computer with no Town Center still sounds its All clear (E3166), so the villagers its alarm or Pre
 - **E3584** the computers' water (P33; his talk record: the computers doing all of it): in the Water wheel's age · P33 (N150, N176)
@@ -2171,6 +2176,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E255** a battle's many blows never clip a phone speaker
 - **E697** the page hidden, the sound engine is suspended and resumed on return (was closed, as SoRen's sound.o
 - **E2220** one panner for a whole sound, not one for each of its parts (a knock is up to four): fewer nodes mad
+- **E3855** the sounds' left-and-right nodes are shared. Each sound heard off to one side made a new panner node
 - **E256** QAY: each mode dies with time constant tau ÷ Hz, to 80 dB down · QAY (N59)
 - **E257** QAX: the ear sits over the screen's middle at the height a lens of HX1's field of view needs to see  · QAX (N58) · HX1 (N58)
 - **E258** full within the closest zoom's height, then falling as 1 ÷ distance (the inverse-square law in ampli
