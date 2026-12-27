@@ -13,3 +13,7 @@ docs/index/INDEX.md
 docs/index/MASTER.md
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
+docs/log/Gaps-2026-12-24.md
+docs/log/Tech-2026-12-24.md
+docs/log/Compare-2026-12-25.md
+docs/log/Trends-2026-12-25.md
