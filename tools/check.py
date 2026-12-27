@@ -3770,6 +3770,15 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_shots():
+    """Dec 27 (the outside audit, N945; E3848, E3849). In the test world: the launch speed asked for a range of a thousand million metres, which no speed reaches, and how long the asking took; the launch speed for 120 m level asked twice, and how long the second asking took beside the first. And the page's own last line, read from the file: whether the frame loop is asked for only when the start has finished."""
+    async with run.game(SEED, test=True) as pg:
+        await run.step(pg, 2)
+        r = await pg.evaluate("""(() => { const t0 = performance.now(), far = WAR.speedFor(1e9, 0), t1 = performance.now(), a = WAR.speedFor(120.2, 0), t2 = performance.now(); let b = null; for (let i = 0; i < 200; i++) b = WAR.speedFor(120.2, 0); const t3 = performance.now(); return { far: Number.isFinite(far), farMs: Math.round(t1 - t0), same: a === b, first: t2 - t1, twoHundred: t3 - t2 }; })()""")
+        src = (ROOT / 'index.html').read_text(encoding='utf-8')
+        return r, {'old': 'boot(); requestAnimationFrame(loop)' in src, 'new': bool(re.search(r'boot\(\)[^;]*\.then\(\(\) => requestAnimationFrame\(loop\)\)', src))}, pg.errors[:2]
+
+
 async def dec27_traps():
     """Dec 27 (the outside audit, N945; E3847). In the test world the first computer is given a finished net (the trap whose card takes prisoners) fourteen tiles from his court, clear of his own villagers. A soldier of his of a class the net's card says it cannot hold is stood on it for two seconds: whether the net still stands, whether anything was said. Then a villager of his is stood on it for two seconds: whether the net is gone and the villager with it. And one man's pace in the quicksand over his pace out of it, beside the walking states' number."""
     async with run.game(SEED, test=True) as pg:
@@ -7991,6 +8000,10 @@ async def check_game():
     rule('a net is sprung only by one it can hold (E3847; the outside audit, N945; until v278 the net was used up and "Caught" said before the test): a soldier of a class the net cannot hold stands on a computer\'s net two seconds and the net still stands, he is free and nothing is said; a villager stands on it and the net is gone and the villager taken', tp7.get('net') and tp7['first'] == {'stands': True, 'free': True, 'said': 0} and tp7['second'] == {'gone': True, 'taken': True}, f"{tp7}")
     rule('quicksand slows a man by the walking states\' number, which is its one home (E3847; the event card carried a second copy nothing read): his pace in it over his pace out of it is that number, and the event card has no slow of its own', tp7.get('net') and tp7['sand'][0] == tp7['sand'][1] and tp7['sand'][2] is False, f"[measured, the book, a second copy] {tp7.get('sand')}")
     rule('the Dec 27 traps test met no error', not tp7e, f'{tp7e}')
+    sh7, bt7, sh7e = await dec27_shots()
+    rule('a shot\'s speed is found once for each range and height, and the search ends (E3848; the outside audit, N945; until v278 the doubling had no limit and every shot searched afresh): a range no speed reaches comes back with a finite speed inside two seconds, and two hundred askings for one range cost less than the first one did', sh7.get('far') and sh7['farMs'] < 2000 and sh7['same'] and sh7['twoHundred'] < sh7['first'], f"{sh7}")
+    rule('the frame loop begins when the start has finished (E3849; until v278 the first frame was asked for while the save store was still opening): the page\'s last line asks for the loop after the start', bt7 == {'old': False, 'new': True}, f"{bt7}")
+    rule('the Dec 27 shots test met no error', not sh7e, f'{sh7e}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

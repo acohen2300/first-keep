@@ -2105,6 +2105,6 @@ window.fk = FK; // E167
 <script src="combat.js"></script>
 <script src="ai.js"></script>
 <script src="sound.js"></script>
-<script>resize(); boot(); requestAnimationFrame(loop);</script>
+<script>resize(); boot().catch(fault).then(() => requestAnimationFrame(loop)); /* E3849 */</script>
 </body>
 </html>

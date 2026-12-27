@@ -789,6 +789,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3753** Replays, the review side (Albert, Dec 25 by voice, N905: "Okay, so you build that."; N902). The matc · N905 · N902 · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E166** the door: what the modules may touch
 - **E167** the test hook
+- **E3849** the frame loop begins when the start has finished. The page asked for its first frame in the same br
 
 ## menu.js
 
@@ -1851,6 +1852,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E397** QAJ the missile: projectile motion with quadratic drag (the arrow's, W10), loosed at A5's rise, step · QAJ (N39, N40) · W10 (N524, N189, N873) · A5 (N39, N188) · N388
 - **E3583** the outside audit, Dec 21, findings F12 and F13: a flight asked for with no speed or a broken number
 - **E3556** Reach by real proportions, with the wind (P31 item 154, law QDD): a bow's reach is its flat reach sc · P31 (N150, N176) · QDD (N524, N189, N797, N808)
+- **E3848** a shot's speed is worked out once for each range and height, and the search for it has an end. Every
 - **E983** a bow's reach from a height: the arrow's flight (its drag and gravity, QAJ) at the speed that carrie · QAJ (N39, N40)
 - **E3471** P23: a Tower whose look has reached its Gun tower step (D680 towerGun) looses a gun's ball, drawn so · P23 (N150, N176) · D680 (N388, N789, N794, N795)
 - **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
