@@ -861,6 +861,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N940 |  | Albert, Dec 26 2026, on bridges, after v275 made every walker wait its turn at a bridge head. 18:43: \Aren't they supposed to mess up the br | opened |
 | N930 |  | Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: \Aren't they supposed to mess up the bridge unl | opened |
 | N931 |  | Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Claude's; 20:02: \Well only 2 hour | opened |
+| N941 |  | Dec 26 2026, boats' anchors, built by a helper of Claude's under Albert's words of that day (20:02: \Well only 2 hours left try to get as mu | opened |
 | N932 |  | Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: \Well only 2 hours left try to g | opened |
 
 ## colours
@@ -2901,6 +2902,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3800 |  | the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: \Aren't they supposed to mess up the bridge u |  |
 | E3801 |  | a computer bridges with what it can pay (Dec 26, N931; whatever one can do all can do, N796). Until v276 bridgeWave laid the timber Bridge a |  |
 | E3802 |  | a Stone bridge is beyond foot soldiers and arrows as a stone wall is (Dec 26, N931; Albert, Dec 21, N797, N798: foot soldiers do nothing to  |  |
+| E3833 |  | a boat with her anchor up drifts (Dec 26, N941; Albert, Dec 24, N868, N869: \Boats need anchors.\, and asked whether he meant a boat left al |  |
+| E3834 |  | the anchor's tile (Dec 26, N941): on the card of every boat of his (the fishing boat, the Ferry, the war boats: the card's boat condition, E |  |
 | E3803 |  | a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: after minute 65 no wave was aimed at him,  |  |
 | E3804 |  | a computer that means to have engines raises the shop that makes them (Dec 26, N932; the war review of Dec 24, W14, N880: train does nothing |  |
 
@@ -3476,6 +3479,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only";  | {cell: 6, reach: 12, road: 30, shun: 2} | N902; N906; N908 |
 | D744 | Turtle mode (E3757; Albert, Dec 25, N907): hold, seconds after the bell that a defending computer sends no wave, so the battle is the attackers' to bring (tunin | {hold: 600} | N907 |
 | D755 | a building that wears another's pictures in its own material until its own are drawn (Dec 26, E3832, N940: the Stone bridge wears the timber Bridge's pictures i | {stone: {keep: 0.12, light: 1.06}} | N940 |
+| D756 | a boat with her anchor up and nothing to do drifts (Dec 26, E3833, N941; Albert, Dec 24, N868, N869: "Boats need anchors."; "Both - for fishing too."): she is c | {share: 0.03} | N941 |
 
 ## screen
 
@@ -4335,4 +4339,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J164 | the words on an ambush's pennant on the map (E3751; Albert, Dec 23, N852: "the Ambush flow on screen"): while its men are still going to ground, how many lie hi | {going: {n} of {m} in, set: {n} hidden} | N852; N902 |
 | J165 | Turtle mode's words (E3757): the news at its start and at its bell, the chronicle's line, and the word before the truce's clock in the top bar | {begins: Turtle: peace until the bell. Build up., bell: The bell: the truce is over. War., chron: The truce ended at the bell, short: Truce  | N907 |
 | J175 | (Boats, not War boats: the box is one of seven and the longer word ran past it with a count like 3/12; Claude's call at the merge, his to overturn) the War card | Boats | N868; N937 |
+| J180 | a boat's anchor (E3833, E3834; Albert, Dec 24, N868, N869): weigh and drop, the tile on the card of every boat of his, reading Weigh anchor while it is down and | {weigh: Weigh anchor, drop: Drop anchor, adrift: Your {name} is adrift at {at}: drop her anchor.} | N868; N869; N941 |
 

@@ -788,8 +788,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N865** [paper] Hamada, M., 1969, Fire (Kyouritsu Publishing), as written out by Takatani, T., 2016, Fire spreading analysis o → QDF, D310
 - **N866** [design] Albert, Dec 24 2026, 07:30: his log of a 217-minute match on v224 (Normal, Rivers, stony land, seed 1569177586 → named by no entry
 - **N867** [design] Albert, Dec 24 2026 (his words, after his 217-minute match on v224, N866). 07:40: "Did the rival mode help the → named by no entry
-- **N868** [design] Albert, Dec 24 2026 (his words). 07:58: "Can you give me a list of what you owe me, what I owe you, the pipeli → J175
-- **N869** [design] Albert, Dec 24 2026, 08:32 (his words; talk, no build said). Asked whether by anchors he meant a boat left alo → X153
+- **N868** [design] Albert, Dec 24 2026 (his words). 07:58: "Can you give me a list of what you owe me, what I owe you, the pipeli → J175, J180
+- **N869** [design] Albert, Dec 24 2026, 08:32 (his words; talk, no build said). Asked whether by anchors he meant a boat left alo → X153, J180
 - **N870** [design] Albert, Dec 24 2026, 08:33 (his words; talk, no build said), a fourth mode after N869's three: "Empire mode -  → named by no entry
 - **N871** [design] Albert, Dec 24 2026, 08:36 (his ruling), shown Claude's picture of the wound sign as the game draws it (a hurt → D728
 - **N872** [design] Albert, Dec 17 2026, of v193 (the open list of Dec 19, item 20; his words as that list kept them): "Trees flic → D690
@@ -851,4 +851,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N940** [design] Albert, Dec 26 2026, on bridges, after v275 made every walker wait its turn at a bridge head. 18:43: "Aren't t → D755, BW10
 - **N930** [design] Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: "Aren't they supp → named by no entry
 - **N931** [design] Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Clau → named by no entry
+- **N941** [design] Dec 26 2026, boats' anchors, built by a helper of Claude's under Albert's words of that day (20:02: "Well only → D756, J180
 - **N932** [design] Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: "W → named by no entry
