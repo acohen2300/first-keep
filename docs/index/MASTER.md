@@ -2101,6 +2101,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2916** The computers' war boats (v166; D291 econ.warBoats). While a side it is at war with has a boat or a  · D291 (N202, N370, N385, N796, N852)
 - **E1407** the brewer is the personality dealt for this match (D390), not a fixed side · D390 (N460, N202)
 - **E544** the war (Mid's decideWar, QAF): a wave out is judged by its progress (D289): a blow or a step nearer · QAF (N35, N293) · D289 (N202, N600, N676)
+- **E3850** a computer's allies are every side it stands allied with, not the one in its ally slot. A side's rec
 - **E3778** A computer boards up to prepare, not once a raid is under way (v267, N919). E3168 has it board up "o · N919
 - **E3168** A computer boards up sparingly (his item 136), after its archers are sent into its towers (so its vi · D283 (N198, N199) · D550 (N725)
 - **E3773** A wild thing that is after no one neither rings nor holds a computer's alarm (v263, N915). The alarm · N915 · D291 (N202, N370, N385, N796, N852) · I4 (N158, N170)

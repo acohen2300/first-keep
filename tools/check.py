@@ -3770,6 +3770,16 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_allies():
+    """Dec 27 (the outside audit, N945; E3850). On the kept seed laid as Coast, the three computers are made allies of one another and each at war with him, as a Turtle match of three against one sets them. Each is given twenty Spearmen at its home; five steps are run so sight is made; any wave is recalled and the cool-offs cleared; then the first computer's war decision is run with nothing asked of the odds. Returned: at whom each computer's wave goes."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        o = await pg.evaluate("""(() => { fk.reset(SEED9, 'coast'); fk.pause(true); const [s, a, b] = D.players.filter((p) => p !== 0), [fc] = fk.kinds('Foot'); for (const [x, y] of [[s, a], [s, b], [a, b]]) WAR.treaty(x, y, 'ally'); for (const x of [s, a, b]) WAR.treaty(x, 0, 'war');
+  const put = (side, n) => { const h = fk.seatOf(side), taken = new Set(); for (let i = 0; i < n; i++) { const k = fk.freeBy(fk.tileAt(h.bx, h.by), { code: fc, side }, true, taken); taken.add(k); fk.spawn(fc, side, k, fk.rng); } }; for (const x of [s, a, b]) put(x, 20); for (let i = 0; i < 5; i++) sim(1 / D.step.hz);
+  for (const x of [s, a, b]) { if (WAR.waves[x]) WAR.recall(x, 'test'); AI.mind[x].cool = {}; } AI.decideWar(s, { ...AI.per(s), bold: 0, waveMin: 1, guard: 0 });
+  return { to: [s, a, b].map((x) => (WAR.waves[x] ? WAR.waves[x].to : null)), friends: [WAR.friendly(s, a), WAR.friendly(s, b), WAR.friendly(a, b)] }; })()""".replace('SEED9', str(SEED)))
+        return o, pg.errors[:2]
+
+
 async def dec27_shots():
     """Dec 27 (the outside audit, N945; E3848, E3849). In the test world: the launch speed asked for a range of a thousand million metres, which no speed reaches, and how long the asking took; the launch speed for 120 m level asked twice, and how long the second asking took beside the first. And the page's own last line, read from the file: whether the frame loop is asked for only when the start has finished."""
     async with run.game(SEED, test=True) as pg:
@@ -8004,6 +8014,9 @@ async def check_game():
     rule('a shot\'s speed is found once for each range and height, and the search ends (E3848; the outside audit, N945; until v278 the doubling had no limit and every shot searched afresh): a range no speed reaches comes back with a finite speed inside two seconds, and two hundred askings for one range cost less than the first one did', sh7.get('far') and sh7['farMs'] < 2000 and sh7['same'] and sh7['twoHundred'] < sh7['first'], f"{sh7}")
     rule('the frame loop begins when the start has finished (E3849; until v278 the first frame was asked for while the save store was still opening): the page\'s last line asks for the loop after the start', bt7 == {'old': False, 'new': True}, f"{bt7}")
     rule('the Dec 27 shots test met no error', not sh7e, f'{sh7e}')
+    al7, al7e = await dec27_allies()
+    rule('a leader calls every ally it has, not the one in its ally slot (E3850; the outside audit, N945; until v278 three allied computers sent two waves): with the three computers allied to one another and at war with him, the first one\'s wave takes both others with it, all three at him', al7.get('friends') == [True, True, True] and al7.get('to') == [0, 0, 0], f"{al7}")
+    rule('the Dec 27 allies test met no error', not al7e, f'{al7e}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

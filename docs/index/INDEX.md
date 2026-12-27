@@ -2927,6 +2927,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3847 |  | a net is sprung only by one it can hold. The net was used up, and \Caught\ said, before the test of whether the one who stepped on it is one |  |
 | E3848 |  | a shot's speed is worked out once for each range and height, and the search for it has an end. Every arrow, bolt and ball loosed had its lau |  |
 | E3849 |  | the frame loop begins when the start has finished. The page asked for its first frame in the same breath as it began to open the save store, |  |
+| E3850 |  | a computer's allies are every side it stands allied with, not the one in its ally slot. A side's record held one ally, the last one written; |  |
 
 ## ground
 
