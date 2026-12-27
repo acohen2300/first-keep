@@ -851,3 +851,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N940** [design] Albert, Dec 26 2026, on bridges, after v275 made every walker wait its turn at a bridge head. 18:43: "Aren't t → D755, BW10
 - **N930** [design] Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: "Aren't they supp → named by no entry
 - **N931** [design] Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Clau → named by no entry
+- **N932** [design] Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: "W → named by no entry

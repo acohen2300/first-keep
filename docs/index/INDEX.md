@@ -861,6 +861,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N940 |  | Albert, Dec 26 2026, on bridges, after v275 made every walker wait its turn at a bridge head. 18:43: \Aren't they supposed to mess up the br | opened |
 | N930 |  | Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: \Aren't they supposed to mess up the bridge unl | opened |
 | N931 |  | Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Claude's; 20:02: \Well only 2 hour | opened |
+| N932 |  | Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: \Well only 2 hours left try to g | opened |
 
 ## colours
 
@@ -2900,6 +2901,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3800 |  | the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: \Aren't they supposed to mess up the bridge u |  |
 | E3801 |  | a computer bridges with what it can pay (Dec 26, N931; whatever one can do all can do, N796). Until v276 bridgeWave laid the timber Bridge a |  |
 | E3802 |  | a Stone bridge is beyond foot soldiers and arrows as a stone wall is (Dec 26, N931; Albert, Dec 21, N797, N798: foot soldiers do nothing to  |  |
+| E3803 |  | a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: after minute 65 no wave was aimed at him,  |  |
 
 ## ground
 
@@ -3290,7 +3292,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D284 | Dynamic Diplomacy (Mid's LEAGUE): with least sides standing, when the leader's score is lead × the next best's the others (not the player, not its vassals) ally | {lead: 1.4, release: 1.15, least: 3, floor: 1} | N198; N199 |
 | D285 | the computer's relations (Mid's aiDiplomacy, allyDuty and peaceAll): losing at war (odds under peace, fewer than its personality's waveMin soldiers) it asks pea | {lift: 0.15, peace: 0.3, stand: 0.5, allyAt: 600, envoy: 180, help: {gap: 30, near: 32, stay: 20}} | QAF; N198; N199; N202 |
 | D286 | a building or a unit that needs research before it is placed or trained (Mid's BLD tech); the Pioneer needs Pioneer corps (Albert, Nov 14, N367: "Not just age,  | {UM23: pioneers, UM24: counterweight} | N198; N199; N367; N857 |
-| D289 | a wave (Mid's WAVE and decideWar; Albert, Nov 28, the four rules: "All four"): a rival whose army is under losing of its own, or with no Town Center, is losing  | {broke: 0.35, stall: 45, step: 3, fight: 30, cool: 180, threat: 0.75, settle: 0.4, full: 2, wonder: 4, riders: Riders, lost: 10, losing: 0.5 | QAF; N202; N600; N676 |
+| D289 | (bored, v277, E3803: a computer whose army has stood full and unsent this long marches on its best mark whatever the odds: the odds it asks for with a full army | {broke: 0.35, stall: 45, step: 3, fight: 30, cool: 180, threat: 0.75, settle: 0.4, full: 2, wonder: 4, riders: Riders, lost: 10, losing: 0.5 | QAF; N202; N600; N676 |
 | D290 | a computer saving for an age (Mid's SAVE): progress counts in steps of the age's price; stall s without one and it spends freely for spend s | {step: 0.02, stall: 90, spend: 45} | N202 |
 | D291 | (Dec 24, E3649, the audit's fairness A4 and A5: wallMen, the most shooters a computer posts on its own wall walk when foes stronger than its men come near its s | {site: 3, drop: {crew: 2, near: 11}, mill: 3, threat: 40, scout: {at: 60, food: 200}, line: 2, spare: 50, extra: 250, tower: {stone: 120, ou | QCM; QCN; N202; N370; N385; N796; N852 |
 | D292 | (N26: the night's wash and the weather's veil together never hide more than stops photographic stops of the picture, a quarter of the light left: film's day for | {month: 29.53, twilight: 12, dark: 1.1, cast: 0.07, stops: 2} | QB; QC; QCO; N2; N203; N327 |
