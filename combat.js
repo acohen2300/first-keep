@@ -559,10 +559,10 @@ function traps() { for (const b of things().slice()) { if (b.kind !== 'bld' || !
   FK.unitsNear(b, TP.scout * T, (v) => { if (b.gone || !alive(v) || v.inside || !SIDES[v.side] || v.side === b.side || friendly(v.side, b.side) || gap(v, b) > TP.scout) return;
     if (FK.tix(v).Scout && !b.seen[v.side]) { b.seen[v.side] = true; if (v.side === ME) say(CT.found, { what: CT.names[kind], at: MENU.coord(b.bx, b.by) }); return; }
     if (!b.seen[v.side] && gap(v, b) <= TP.r) spring(b, v, kind, E); }); } }
-function spring(b, v, kind, E) { const horse = FK.SH[v.code].mount ? 'horse' : 'foot', name = FK.rankName(v.code, v.side).toLowerCase(); // E520
+function spring(b, v, kind, E) { const horse = FK.SH[v.code].mount ? 'horse' : 'foot', name = FK.rankName(v.code, v.side).toLowerCase(), held = !E.take || FK.tix(v).Gather || (armed(v) && !E.take.not.includes(clsOf(v.code))); if (!held) return; /* E3847 */ // E520
   if (E.hits) { if (K.t - (v.spikeT ?? -Infinity) < E.again) return; v.spikeT = K.t; b.hits = -~b.hits; b.seen[v.side] = true; if (b.hits >= E.hits) FK.unbuild(b); } else FK.unbuild(b);
   if (v.side === ME) { say(CT.hit[kind], { name, lame: E.hits && E.stuck[horse] ? CT.lame : '' }); MENU.floatWord('trap', v); } /* E3144 */ else if (b.side === ME) say(CT.caught, { what: CT.names[kind], name, side: fromBook('words').end.sides[v.side] });
-  if (E.take) { if (FK.tix(v).Gather || (armed(v) && !E.take.not.includes(clsOf(v.code)))) ECON.takePrisoner(b.side, v); return; }
+  if (E.take) { ECON.takePrisoner(b.side, v); return; }
   FK.harm(v, v.hpMax * E.hurt[horse], b); v.hurtT = K.t; if ((E.stuck || {})[horse]) v.stuck = K.t + E.stuck[horse]; if (!alive(v)) die(v, null, 'trap'); }
 FK.on('save', (X) => { X.war = { waves, homeT, routSaid, ordT, ORD, MS, rel, SQ, raid, pirateAt }; }); // E667 E3232
 FK.on('load', ({ war: W }) => { ({ homeT, routSaid, ordT } = W); pirateAt = W.pirateAt ?? null; /* E3232 */ const keep = { waves, ORD, MS, rel, SQ, raid }; for (const k in keep) FK.refill(keep[k], W[k]); });

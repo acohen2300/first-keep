@@ -3770,6 +3770,22 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_traps():
+    """Dec 27 (the outside audit, N945; E3847). In the test world the first computer is given a finished net (the trap whose card takes prisoners) fourteen tiles from his court, clear of his own villagers. A soldier of his of a class the net's card says it cannot hold is stood on it for two seconds: whether the net still stands, whether anything was said. Then a villager of his is stood on it for two seconds: whether the net is gone and the villager with it. And one man's pace in the quicksand over his pace out of it, beside the walking states' number."""
+    async with run.game(SEED, test=True) as pg:
+        await run.step(pg, 2)
+        r = await pg.evaluate("""(() => { const TP = D.trap, code = Object.keys(fk.SH).find((c) => fk.SH[c].trap && TP.kinds[fk.SH[c].trap].take), E = TP.kinds[fk.SH[code].trap], h = fk.seatOf(0), foe = D.players[1]; WAR.treaty(0, foe, 'war');
+          let net = null; for (let d = 14; d < 24 && !net; d++) for (const [dx, dy] of [[d, 0], [0, d], [-d, 0], [0, -d]]) { try { net = ECON.site(foe, code, h.i + dx, h.j + dy); } catch (e) { net = null; } if (net) break; } if (!net) return { net: false }; net.done = 1; net.hp = net.hpMax;
+          const bad = Object.keys(fk.SH).find((c) => fk.B[c] == null && fk.SH[c].class && E.take.not.includes(fk.SH[c].class) && !(fk.SH[c].ticks || []).includes('Gather') && !(fk.SH[c].ticks || []).includes('Scout') && !(fk.SH[c].ticks || []).includes('Float')), [vil] = D.trains[h.code];
+          const said = []; const off = FK.on ? null : null; const hear = (m) => said.push(String(m)); const was = MENU.say; MENU.say = (...a) => { hear(a[0]); return was(...a); };
+          const stand = (c) => { const u = fk.spawn(c, 0, FK.tileAt(net.bx, net.by), fk.rng); u.bx = net.bx; u.by = net.by; FK.place(u); u.hold = true; for (let i = 0; i < 2 * D.step.hz; i++) { u.bx = net.bx; u.by = net.by; sim(1 / D.step.hz); } return u; };
+          const a = stand(bad), first = { stands: fk.things().includes(net) && !net.gone, free: units.includes(a) && a.side === 0 && !a.gone, said: said.length }; a.hp = 0; a.gone = true; const i0 = units.indexOf(a); if (i0 >= 0) units.splice(i0, 1);
+          const b = stand(vil), second = { gone: !fk.things().includes(net) || !!net.gone, taken: !units.includes(b) || b.side !== 0 || !!b.gone || !!b.inside || !!b.held }; MENU.say = was;
+          const u = units.find((x) => x.side === 0 && !x.dead && !x.gone), p0 = pace(u); u.sand = true; const p1 = pace(u); u.sand = false;
+          return { net: true, bad, cls: fk.SH[bad].class, first, second, sand: [Math.round((p1 / p0) * 100) / 100, D.pace.state.sand, 'slow' in D.events.rows.quicksand] }; })()""")
+        return r, pg.errors[:2]
+
+
 async def dec27_rival():
     """Dec 27 (the outside audit, N945; E3844, E3845, E3846). In the test world the Rival's memory is set and read through its own doors. (a) A playbook of four games and one kept match are saved, then reading his habits is made to throw: the playbook's games and the kept matches after. (b) The match in hand, made six minutes long with one plan of the first computer's and that computer above him on score, is filed as won by him: how often the plan is marked tried and worked; the same filed as lost by him, and as left. (c) The match in hand marked not plain is filed: whether a match was kept."""
     async with run.game(SEED, test=True) as pg:
@@ -7971,6 +7987,10 @@ async def check_game():
     rule('a plan is marked as having worked only when it beat him (E3845; until v278 a computer above him on score was credited even when he won): the first computer\'s plan, it standing above him on score, is tried and not worked in a match he won, tried and worked in one he lost; in one he left it is tried, and worked only if it led him on score', rv7.get('won') == [1, 1, 0] and rv7.get('lost') == [1, 1, 1] and (rv7.get('left') or [0, 0])[:2] == [1, 1], f"[matches kept, tried, worked] won {rv7.get('won')}, lost {rv7.get('lost')}, left {rv7.get('left')}")
     rule('only an ordinary match is filed (E3846; until v278 a Siege or a Turtle match fed his habits): a match marked not plain leaves no match kept and no lesson', rv7.get('scen') == [0, None, None], f"{rv7.get('scen')}")
     rule('the Dec 27 rival test met no error', not rv7e, f'{rv7e}')
+    tp7, tp7e = await dec27_traps()
+    rule('a net is sprung only by one it can hold (E3847; the outside audit, N945; until v278 the net was used up and "Caught" said before the test): a soldier of a class the net cannot hold stands on a computer\'s net two seconds and the net still stands, he is free and nothing is said; a villager stands on it and the net is gone and the villager taken', tp7.get('net') and tp7['first'] == {'stands': True, 'free': True, 'said': 0} and tp7['second'] == {'gone': True, 'taken': True}, f"{tp7}")
+    rule('quicksand slows a man by the walking states\' number, which is its one home (E3847; the event card carried a second copy nothing read): his pace in it over his pace out of it is that number, and the event card has no slow of its own', tp7.get('net') and tp7['sand'][0] == tp7['sand'][1] and tp7['sand'][2] is False, f"[measured, the book, a second copy] {tp7.get('sand')}")
+    rule('the Dec 27 traps test met no error', not tp7e, f'{tp7e}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)

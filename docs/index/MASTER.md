@@ -2002,6 +2002,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E813** a scout set to Stealth (its card) goes on foot at D224's sneak and takes the spy's veil (E472): unse · D224 (N13, N173, N181, N185, N198, N281, N328, N345)
 - **E589** a scout left to itself goes for a find whose guards have fallen, else loops the land
 - **E519** Field traps (F25, Mid's trapsTick, trapShown): hidden from all but their side, its allies and a side · D280 (N198, N199)
+- **E3847** a net is sprung only by one it can hold. The net was used up, and "Caught" said, before the test of 
 - **E520** A trap sprung: caltrops spike each walker once a while and wear flat; the others go off once; a net 
 - **E667** the war's part of the save: the waves, the orders, the relations, the squads
 - **E3232** The pirates' clock is saved and loaded with the war: after a reopen a galley came within seconds eve

@@ -2924,6 +2924,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3844 |  | an error in the Rival's memory no longer empties it. The safety net caught any error in reading or filing and threw away the play log, the p |  |
 | E3845 |  | a plan is marked as having worked only when it beat him. A surviving computer's plans were credited whenever it stood above him on score at  |  |
 | E3846 |  | only an ordinary match is filed. A Siege, a Silk Road, a Last Keep or a Turtle match was filed like any other, so one of them bent what Mirr |  |
+| E3847 |  | a net is sprung only by one it can hold. The net was used up, and \Caught\ said, before the test of whether the one who stepped on it is one |  |
 
 ## ground
 
