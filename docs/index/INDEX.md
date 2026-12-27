@@ -870,6 +870,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N946 |  | The phone's load, measured. Albert, Dec 27, 08:12: \Now what\; Claude offered the outside audit's phone-drain list (N945), hardest first; 08 | opened |
 | N947 |  | The save measured, and the second thread weighed. Albert, Dec 27, 10:50: \Go on to the next one. Proceed.\ (the one list's second line: the  | opened |
 | N948 |  | His two logs of Dec 27 afternoon. 13:44, a 159-minute match on v278 (Desert, Normal, won; 198 wall pieces at minute 36): the slowest frames  | opened |
+| N949 |  | His second ghost run. Albert, Dec 27, 15:19, a log of 11 minutes on v282 with ?ghost, nothing touched (one input, the pause at 11:21; 1,798  | opened |
+| N950 |  | His rulings of Dec 27, 16:01, on the twelve calls Claude put to him at 15:40 with a pick on each, and three asks at 16:06. 16:01: \1. No don | opened |
 
 ## colours
 
@@ -2942,6 +2944,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3859 |  | the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when it runs short of room or the site has not |  |
 | E3860 |  | the ghost: a second copy of the rules on a second thread (Albert, Dec 27, 11:07: \Continue and proceed. Don't skip.\; the tech paper's first |  |
 | E3861 |  | two things his logs of Dec 27 showed (N948). The ghost says where the copies part: on his iPhone the copy matched the match for one minute a |  |
+| E3862 |  | the ghost's mark leaves out the mailbox. His second ghost run (Dec 27, 15:19, v282, eleven minutes with nothing touched; N949): the copy and |  |
 
 ## ground
 

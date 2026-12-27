@@ -785,6 +785,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E165** The seed of the day (QBF): the date as YYYYMMDD, the same map for everyone that day; a seed in the a · QBF (N65)
 - **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
 - **E2620** a new game: the clock, the flood and the weather are reset before the map and units are made, so the
+- **E3862** the ghost's mark leaves out the mailbox. His second ghost run (Dec 27, 15:19, v282, eleven minutes w · N949
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old

@@ -51,6 +51,23 @@ Live: v282 (the ghost says where the copies part; fast gate, whole check owed). 
 41. [!] Not to build, from the gaps paper (his to overturn): multiplayer or a ladder; timers and paid speed-ups; god powers and heroes; a command wheel on a long press (ruled out Nov 21); a music score and voices; a map editor; difficulty by cheating; capture points; per-man veterancy; quality that drops by itself (ruled out Nov 25). And from the tech paper, fashionable and no help here: WebGPU for the rules, shared-memory threads, an ECS library, a sprite renderer on the graphics chip.
 42. [!] Parked by him: the peoples by history (P36, Dec 21); engines' set-up (with War and walls above); traps on your own land (Dec 25); Gemini's boarded pictures (Dec 22).
 
+Ruled by him Dec 27, 16:01 and 16:06 (N950; his words whole in the citation). Each changes a line above; where they disagree with the line, this is what stands:
+- Line 2, the rules on a second thread: NOT parked. "Build it. We were planning a rebuild anyway." The ghost on his iPhone (v281 to v283): the second thread runs the rules, about a quarter faster than the first, and the same match as far as checked. BUILD, his word given.
+- Line 6, heat: a Cool switch he sets is agreed ("I don't see how that could hurt"). And: look for shedding that compensates and does not lessen the play or the effects. BUILD the switch; the research first for the second.
+- Lines 7 and 8, the computers' waves: no calling home as a rule; "The root needs fixing." His lead: his own men are flaky and less effective when not on Hold. Found: the computers never give Hold or To Death. BUILD: trace with that first.
+- Line 8, what the computers see: "Fair is fair. If I see, they see. If I don't, they don't." BUILD: the computers see what their own people see, by day as by night.
+- Line 25, the Siege tower: no rule that it needs archers aboard; he does not want archers in siege units or towers, and the 200 people limit is already too few. Stays as it is. (The limit itself: his complaint, on the balance line.)
+- Line 25, a bridge on fire: by real-life math and science, with the weather (wind, summer, rain, snow). And, in general: ask Gemini for fire animations, the fires being all by code today. BUILD after sources are read; the art is his to ask of Gemini (Claude writes the ask).
+- Lines 16 to 18, the sea: a full navy, new boats; boats are units with other pictures, water is blue ground; Anchor is Hold renamed, a button in the boat's controls, not a state boats start in. A fault to trace first: "I make them and they just vanish."
+- Line 13, orders while paused: not for fighting or research; only for complex matters (trade, vessels, markets, tributes) on the second card, the swipe card, which is not yet built. Joins line 11, the slide-up board.
+- Line 14: "What's a saved group?" asked, answered Dec 27; not ruled. Ruled: soldiers and boats jump to idle as villagers do; every unit has the same features, villager, army or boat. BUILD.
+- Line 38, Clear: does not clear builds. It is for what is stuck in the system, not for play.
+- Line 39, the old builds v101 to v187: delete them from the site, with a text file of what differs between them kept, or better, moved to an archive elsewhere. BUILD (Claude's call on the place, told to him first).
+- Line 10, the Natives refusing a foe: not understood as put; to be put again in plain words.
+- New, 16:06: a held group can be turned to face where he wants, by a tap, or better by dragging round a clock shape. TALK the control once, then BUILD.
+- New, 16:06: men sent to a spot do not spill to the far side of a wall; they cross only when he taps the far side. BUILD.
+- New, 16:06: the channel on a Desert. His match refused it 24 times: a Desert has no river or lake, and his Dec 26 ruling was "any ground water". Claude's pick, his to rule: where a map has no river or lake the channel starts at a Well (the qanat of the dry lands).
+
 ## The pipeline (Dec 19, his "Build all": read this first; it is the order of work and where it stands)
 
 His words, Dec 19 08:51 and 08:58 (N684): "make the pipeline cover every single open item"; "arrange in order from hardest / longest / most complex at the start to ending with the easiest and most simple"; "Each build it's own commit"; "Don't do intensive testing every round - only when it makes sense"; "I don't want you to get stuck or pause. I want you to keep going unless I interrupt. Don't stall out or punt waiting on a decision on me. Use the build rules as a stand in for me and what I would answer"; "Build all. Follow the \"rules\". Do your best." The numbers in brackets are the items of docs/log/Open-2026-12-19.md, the whole open list as he was given it (151 items).

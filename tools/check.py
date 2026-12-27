@@ -3790,6 +3790,8 @@ async def dec27_ghost():
             o['rows'].append(r)
         L = json.loads(await J("MENU.logText()"))
         o['errors'] = g['errors']; o['log'] = [bool(L.get('ghostCols')), sorted((L.get('ghost') or {}).get('rows', {}).keys())]
+        # E3862: a letter put in the mail here and not there must not part the marks: checked on minute two's row, taken after it
+        if await J("typeof markText === 'function' && !('mail' in (JSON.parse(markText()).menu || {}))"): o['mailFree'] = True
         # E3861: a third minute after one unit's health is nudged here and not there: the log must say where the two part
         if 'parted' in g:
             await J("(() => { const u = units.find((x) => x.side === 0); u.hp -= 1; window.NUDGED = units.indexOf(u); const DT = 1 / D.step.hz; for (let i = 0; i < D.log.row * D.step.hz; i++) sim(DT); return 0; })()")
@@ -8105,6 +8107,7 @@ async def check_game():
     rule('the ghost: a second copy of the rules runs on a second thread from the same start and stays the same match (E3860; his "Don\'t skip" of Dec 27, N947; until v280 there was none): the copy comes up, begins the same seed and land with the same count of units, and with nothing touched its mark is the match\'s own at minute one and minute two, with no fault and no error in it', not gh7.get('old') and gh7.get('up') and gh7.get('begun') == gh7.get('here') and len(gh7.get('rows') or []) == 2 and all(r and r['same'] is True and r['faults'] == 0 and r['inputs'] == 0 and r['ms'] > 0 and r['msThere'] > 0 for r in gh7['rows']) and not gh7.get('errors'), f"{gh7}")
     rule('the log carries the ghost\'s rows and the words for them (E3860)', not gh7.get('old') and gh7.get('log') == [True, ['1', '2']], f"{gh7.get('log')}")
     rule('the ghost says where the two copies part (E3861; his ghost run of Dec 27, N948: on his phone the marks differed from minute 2 and nothing said where): one unit of his is given one less health here and not there, and at the third minute the marks differ and the log names that unit\'s health as a place they differ', gh7.get('third') is False and gh7.get('parted') and gh7['parted'].get('minute') == 3 and any(d[0] == f".units.{gh7.get('nudged')}.hp" for d in gh7['parted'].get('at', [])), f"third same {gh7.get('third')}, nudged unit {gh7.get('nudged')}, parted {str(gh7.get('parted'))[:300]}")
+    rule('the ghost\'s mark leaves out the menu\'s mail (E3862; his second ghost run, N949: on his phone the copies differed from minute 2 in the mail alone, a tip the phone remembers having shown): the text the mark is taken of holds no mail', gh7.get('mailFree') is True, f"{gh7.get('mailFree')}")
     rule('a slow frame\'s longest part in the log is its own (E3861; his v278 log, N948: frames of 260 to 348 ms whose named part took 2 ms, read a frame late): a rule step made to take 80 ms in a part named ghostSlow gives a slow frame whose longest part is 80 ms or more and is that part', gh7.get('slow') == [[True, True, 'ghostSlow']], f"{gh7.get('slow')}")
     rule('the Dec 27 ghost test met no error', not gh7e, f'{gh7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))

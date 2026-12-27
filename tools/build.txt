@@ -1,10 +1,8 @@
-# Build (v282: the ghost says where the two copies part; the log's slow frame names its own longest part, not the next frame's; his ghost run of Dec 27, 13:50)
-cd10fb0
+# Build (v283: the ghost's mark leaves out the mailbox; his v282 ghost run of Dec 27, 15:19)
+ac130fc
 index.html
-menu.js
 books/comments.js
 books/citations.js
-books/measure.js
 books/words.js
 tools/check.py
 tools/kept.json

@@ -860,3 +860,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N946** [design] The phone's load, measured. Albert, Dec 27, 08:12: "Now what"; Claude offered the outside audit's phone-drain  → named by no entry
 - **N947** [design] The save measured, and the second thread weighed. Albert, Dec 27, 10:50: "Go on to the next one. Proceed." (th → D761
 - **N948** [design] His two logs of Dec 27 afternoon. 13:44, a 159-minute match on v278 (Desert, Normal, won; 198 wall pieces at m → named by no entry
+- **N949** [design] His second ghost run. Albert, Dec 27, 15:19, a log of 11 minutes on v282 with ?ghost, nothing touched (one inp → named by no entry
+- **N950** [design] His rulings of Dec 27, 16:01, on the twelve calls Claude put to him at 15:40 with a pick on each, and three as → named by no entry
