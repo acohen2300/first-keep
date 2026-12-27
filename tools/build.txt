@@ -1,10 +1,15 @@
-# Build (v278: the log names the slowest part of the rules in a slow frame)
-ae1257c
+# Build (v279: the outside audit's confirmed bugs, each its own commit)
+e40cfaf
 index.html
+econ.js
+combat.js
+ai.js
 menu.js
+sound.js
 books/words.js
 books/measure.js
 books/comments.js
+books/citations.js
 tools/check.py
 tools/kept.json
 RULINGS.md

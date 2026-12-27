@@ -866,6 +866,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N943 |  | Albert on the small map, Nov 25 to 28 2026 (RULINGS.md, the lines on what was built with no way in and on the homes he agreed): \The small m | opened |
 | N942 |  | Leeway, the share of the wind's speed a drifting craft makes through the water, for the anchors' drift (D756). FAO AGRIS record of Arthur A. | opened |
 | N944 |  | Dec 26 2026, Hold for every boat, built by a helper of Claude's the night the anchors were built (N941), under Albert's words of that evenin | opened |
+| N945 |  | The outside audit of v277, Dec 27 2026. Albert, Dec 26, 23:45: \get the entire code into my Google Drive docs. Prepare it for audit. Remove  | opened |
 
 ## colours
 
@@ -2916,6 +2917,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3835 |  | a held boat does nothing by herself (Dec 26, N944; Albert, Dec 24, N868, N869, asked whether by anchors he meant a boat left alone drifting  |  |
 | E3836 |  | Hold is on every boat's card (Dec 26, N944). The tile that was the war boat's alone (SN52: when warboat) shows for every boat of his (when b |  |
 | E3806 |  | the log says which part of the rules was slow. A slow frame's parts gave the rules' whole time; the rules are the climate, the step, each sy |  |
+| E3807 |  | a Wonder of his team's wins for him. The judge knew his Turtle team for the rivals' fall and asked of a Wonder only whether it was his own,  |  |
+| E3808 |  | the Siege is won by holding. Its words say Hold for thirty and its length is thirty minutes, but at the bell the judge gave the match to the |  |
+| E3809 |  | the Daily plays the scenario it shows. The day's draw rolls a scenario with the rest and the start sheet shows it locked, but the match's st |  |
+| E3843 |  | on the Silk Road every court starts with what he starts with. The scenario's all gave every court the age and the store, and its Market and  |  |
 
 ## ground
 
@@ -3345,7 +3350,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D327 | the peace beat: every second, phase 2 frames (Mid's tick % 30 === 2: peaceTick, postTick, newsTick) | [1, 2] | N222; N223 |
 | D328 | the lesson beat: every 3 s, phase 7 frames (Mid's tick % 90 === 7: milestoneTick) | [3, 7] | N224 |
 | D329 | the land's character (Mid's LAND): one of rows rolled a game on a dice of its own (seed: the game's seed XOR this, so the roll moves no other draw), the same in | {seed: 1013904223, rows: {fertile: {amt: {food: 1.4, wood: 1, stone: 0.8, gold: 1, iron: 1}, extra: bush}, timber: {amt: {food: 1, wood: 1.3 | N229 |
-| D330 | the scenarios (Mid's SCENARIOS): an age, a store at least this, research with what it waits on, your relation with every court (rel) and theirs with each other  | {open: {}, siege: {age: 3, store: {food: 1200, wood: 900, stone: 900, gold: 500, iron: 150}, techs: [masonry, greattower], rel: war, blds: [ | N229 |
+| D330 | the scenarios (Mid's SCENARIOS): an age, a store at least this, research with what it waits on, (hold, v279, E3808: the match is won by standing when its length | {open: {}, siege: {age: 3, store: {food: 1200, wood: 900, stone: 900, gold: 500, iron: 150}, techs: [masonry, greattower], rel: war, blds: [ | N229 |
 | D331 | (Albert, Nov 11: one slot, in IndexedDB db/store; N322) the save (Mid's saveGame): its place on the phone, one place per build folder, in slots that roll (the n | {key: fk.save, db: first-keep, store: saves, slots: 1, now: now, fight: 60, fail: 60, tags: {ref: @, map: $M, set: $S, num: $N, base: #, own | N230; N302 |
 | D336 | a quarry's stone a second, to its one worker, never running out (Mid's quarry) | 0.45 | N235 |
 | D339 | the slow work (a computer's turn) is done in slices from one queue, each in turn, at most slices a frame, each resuming where it stopped; counted in slices, not | {slices: 4} | QCR; N236; N237 |

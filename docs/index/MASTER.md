@@ -1530,6 +1530,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E447** a side falls (Mid's fall): its killer takes its stores and D233 of what its buildings cost; its peop · D233 (N188) · D258 (N192)
 - **E1071** the standing wonder nearest its win (N351): one home for the judge and for the countdown under the c · N351
 - **E448** who wins (Mid's judge): your fall loses; every rival fallen wins; a Wonder standing D257 s wins for  · D257 (N192, N370) · D259 (N192)
+- **E3807** a Wonder of his team's wins for him. The judge knew his Turtle team for the rivals' fall and asked o
+- **E3808** the Siege is won by holding. Its words say Hold for thirty and its length is thirty minutes, but at 
 - **E449** the end (Mid's finish): won or lost, the text and the score (Mid's level played comes with the hazar
 - **E226** the score (QBR): what a side holds, cost ÷ D135, everything it gathered ÷ D135, and what it paid for · QBR (N75) · D135 (N75)
 - **E458** Teach (Mid's teachTo, teachWhy, teach): an older soldier learns the newer kind its shell's teach slo · D263 (N194)
@@ -1633,8 +1635,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2744** An attack on yours is heard and felt as well as written (Albert: 'I haven't looked at the news feed 
 - **E663** New game (Mid's applyScenario and testField): the scenario's buildings and people placed by the plac
 - **E664** A scenario (D330): the age, the store and the research for you (or every court), the relations, the  · D330 (N229)
+- **E3843** on the Silk Road every court starts with what he starts with. The scenario's all gave every court th
 - **E3615** The art trial (his N849: "Knights take forever. Can you make a small simulation to get to see the ne · N849 · D737 (N849, N844, N229)
 - **E665** The test field (D333): you and one rival at war, the other two gone, every store full, both armies d · D333 (N229)
+- **E3809** the Daily plays the scenario it shows. The day's draw rolls a scenario with the rest and the start s
 - **E666** the economy's part of the save: a finished game clears the save instead
 - **E3164** A save made before P14 kept his alarm as one list of his villagers: it becomes his side's. · P14 (N150)
 - **E3573** the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dr · P33 (N150, N176) · N800 · N802 · N824 · QDE (N824, N825, N826, N827, N828, N830)
