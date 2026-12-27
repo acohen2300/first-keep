@@ -2133,10 +2133,13 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3510** P17, item 83 (Albert, Dec 15, N677: a computer may make him its vassal, "Sure why not."): a computer · P17 (N150) · N677
 - **E523** Dynamic Diplomacy (Mid's LEAGUE, leagueTick): when one side runs far ahead, the others (not the play
 - **E3037** Rival mode's play log (v195, P07; D498; N697): a record of the match in hand, one entry a side: its  · D498 (N697, N684) · N697
+- **E3844** an error in the Rival's memory no longer empties it. The safety net caught any error in reading or f
 - **E3044** Rival mode's safety net (v195; Albert, Dec 19: "implement built in safety nets"): the game calls its
 - **E3586** Rival mode's safety net, narrowed (Dec 21; the outside audit's fix list, item 3; Albert, N831: "Buil · N831
+- **E3846** only an ordinary match is filed. A Siege, a Silk Road, a Last Keep or a Turtle match was filed like 
 - **E3038** a match is filed (v195, P07): at its end, or at the next match's start if it was left. Shorter than  · D498 (N697, N684)
 - **E3707** A match is filed once (the review of Dec 24, finding W10; N890). E3038: a match is filed at its end, · W10 (N524, N189, N873) · N890
+- **E3845** a plan is marked as having worked only when it beat him. A surviving computer's plans were credited 
 - **E3039** his habits (v195, P07): from his side's entries in the play log, the newest weighing most: his villa
 - **E3708** Whether he walls is read by the minutes each match lasted (the review of Dec 24, finding W11; N890). · W11 (N524) · N890
 - **E3041** the briefing (v195, P07): what the rivals have read about him, in the mail when a Rival match begins

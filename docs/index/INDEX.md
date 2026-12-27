@@ -2921,6 +2921,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3808 |  | the Siege is won by holding. Its words say Hold for thirty and its length is thirty minutes, but at the bell the judge gave the match to the |  |
 | E3809 |  | the Daily plays the scenario it shows. The day's draw rolls a scenario with the rest and the start sheet shows it locked, but the match's st |  |
 | E3843 |  | on the Silk Road every court starts with what he starts with. The scenario's all gave every court the age and the store, and its Market and  |  |
+| E3844 |  | an error in the Rival's memory no longer empties it. The safety net caught any error in reading or filing and threw away the play log, the p |  |
+| E3845 |  | a plan is marked as having worked only when it beat him. A surviving computer's plans were credited whenever it stood above him on score at  |  |
+| E3846 |  | only an ordinary match is filed. A Siege, a Silk Road, a Last Keep or a Turtle match was filed like any other, so one of them bent what Mirr |  |
 
 ## ground
 

@@ -3770,6 +3770,18 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_rival():
+    """Dec 27 (the outside audit, N945; E3844, E3845, E3846). In the test world the Rival's memory is set and read through its own doors. (a) A playbook of four games and one kept match are saved, then reading his habits is made to throw: the playbook's games and the kept matches after. (b) The match in hand, made six minutes long with one plan of the first computer's and that computer above him on score, is filed as won by him: how often the plan is marked tried and worked; the same filed as lost by him, and as left. (c) The match in hand marked not plain is filed: whether a match was kept."""
+    async with run.game(SEED, test=True) as pg:
+        await run.step(pg, 2)
+        r = await pg.evaluate("""(() => { const K = D.rival.store, R = AI.rival, MIN = D.minute, p = D.players[1], set = (k, v) => localStorage.setItem(k, JSON.stringify(v)), clear = () => { localStorage.removeItem(K.book); localStorage.removeItem(K.plays); };
+          set(K.book, { games: 4, hist: ['kept'], lessons: {} }); set(K.plays, [{ sides: { 0: { mix: [] } }, P: {} }]); const real = Array.prototype.map; let threw = false; try { const G = R.plays(); Object.defineProperty(G, 'x', { value: 1 }); } catch (e) {} const ps = R.plays; R.habits(); const before = [R.book().games, R.plays().length];
+          localStorage.setItem(K.plays, JSON.stringify([{ sides: { 0: { mix: [1], cls: null } }, P: {} }])); let h = 'none'; try { h = R.habits(); } catch (e) { threw = true; } const kept = [R.book().games, R.plays().length, threw];
+          const run1 = (end, plain) => { clear(); const G = R.rec(); G.filed = false; G.t = 6 * MIN; G.plain = plain; G.plans = { [p]: ['zz'] }; G.P = G.P || {}; G.P[p] = G.P[p] || {}; G.sides[p].score = 900; G.sides[0].score = 100; G.sides[p].fell = null; G.seed = Math.round(Math.random() * 1e9); const t0 = fk.K.t; fk.K.t = 6 * MIN; R.file(end); fk.K.t = t0; const L = (R.book().lessons || {}).zz || null; return [R.plays().length, L ? Math.round(L.tried) : null, L ? Math.round(L.worked) : null]; };
+          const E = fromBook('words').rival.ends; return { before, kept, won: run1(E.won, true), lost: run1(E.lost, true), left: run1(E.left, true), scen: run1(E.lost, false) }; })()""")
+        return r, pg.errors[:2]
+
+
 async def dec27_modes():
     """Dec 27 (the outside audit of v277's blind copy, N945; E3807, E3808, E3809, E3843). Four matches begun from the Start sheet with the menu's answers set for the test. (a) The Silk Road: for every court, its Markets and its villagers a second in. (b) The Siege, its length cut to a minute and a computer's stores made a million so it leads the score: the result after sixty-two seconds. (c) The Daily on with the Siege as its drawn scenario: his age and his towers a second in. (d) Turtle, three against one with him among the three, the truce a minute: a Wonder of his first ally's is stood finished with its time already held: the result two seconds on."""
     out = {}
@@ -7954,6 +7966,11 @@ async def check_game():
     rule('the Daily plays the scenario it shows (E3809; until v278 every Daily played as Open): with the Siege drawn he begins in the Siege\'s age with its two towers', (md.get('daily') or [0, 0])[0] >= 3 and (md.get('daily') or [0, 0])[1] == 2, f"[his age, his towers] {md.get('daily')}")
     rule('a Wonder of his team\'s wins for him (E3807; until v278 an ally\'s Wonder standing its time lost him the match): in Turtle, three against one with him among the three, his ally\'s Wonder holds its time and he has won', (md.get('turtle') or [None])[0] == 'attack' and (md.get('won') or [None])[0] is True, f"[his role, the ally's, the Wonder] {md.get('turtle')}; the result {md.get('won')}")
     rule('the Dec 27 modes test met no error', not mde, f'{mde}')
+    rv7, rv7e = await dec27_rival()
+    rule('an error in the Rival\'s memory no longer empties it (E3844; the outside audit, N945; until v278 any error threw away the play log and the playbook together): with a kept match that makes reading his habits throw, the playbook keeps its four games and the match stays kept, and nothing is thrown at the caller', rv7.get('kept') == [4, 1, False], f"[games, matches kept] before {rv7.get('before')}, after the error [games, kept, thrown] {rv7.get('kept')}")
+    rule('a plan is marked as having worked only when it beat him (E3845; until v278 a computer above him on score was credited even when he won): the first computer\'s plan, it standing above him on score, is tried and not worked in a match he won, tried and worked in one he lost; in one he left it is tried, and worked only if it led him on score', rv7.get('won') == [1, 1, 0] and rv7.get('lost') == [1, 1, 1] and (rv7.get('left') or [0, 0])[:2] == [1, 1], f"[matches kept, tried, worked] won {rv7.get('won')}, lost {rv7.get('lost')}, left {rv7.get('left')}")
+    rule('only an ordinary match is filed (E3846; until v278 a Siege or a Turtle match fed his habits): a match marked not plain leaves no match kept and no lesson', rv7.get('scen') == [0, None, None], f"{rv7.get('scen')}")
+    rule('the Dec 27 rival test met no error', not rv7e, f'{rv7e}')
     sn, sne = await dec23_snow()
     sn = sn if isinstance(sn, dict) and sn.get('found') else {'err': sn}
     near = lambda x, y, tol=0.02: isinstance(x, (int, float)) and abs(x - y) <= tol * abs(y)
