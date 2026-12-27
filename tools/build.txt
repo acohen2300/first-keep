@@ -1,11 +1,12 @@
-# Build (v275: boats as units, stages 1 to 5's first part: no tick Ferry; one shooter; one cast maker, one fire loop, Docks from the kept list; one send and one refusal for boats; who is inside what kept once; the pipeline list brought up to date)
-57037c6
+# Build (v276: the timber bridge on the crossing card, Normal, Thin out, One at a time, as the woods and the ice are; the Stone bridge)
+0ca06cc
 index.html
 econ.js
 combat.js
 ai.js
 menu.js
 books/shells.js
+books/screen.js
 books/words.js
 books/measure.js
 books/comments.js

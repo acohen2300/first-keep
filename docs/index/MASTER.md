@@ -315,6 +315,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2849** What a bay bears (v142, D471, N616). Every beat, for each finished piece with somebody on it, the ma · D471 (N615, N616, N617) · N616
 - **E3810** What stands on a bridge is weighed in one place (Dec 26, N935; his 225-minute Islands match, N926: 4 · N935 · N926 · D471 (N615, N616, N617)
 - **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
+- **E3800** the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: "Aren · N930 · D471 (N615, N616, N617) · D351 (N263)
 - **E3227** A new match clears the reach of the last one and his remembered ice answer (a load after the start b
 - **E2621** the ice's holes and cracks: none at a new game; they go in the save and come back on load, so broken
 - **E3811** No walker steps onto a bridge that is full (Dec 26, N935; whatever one can do all can do: every side · N935
@@ -923,6 +924,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
 - **E2839** Priests convert by themselves (v139; Albert, Dec 7, asked for priests to be worked out from the olde · N611 · D265 (N194, N611)
 - **E2837** Rally points (Albert, Dec 7: 'We def need rally points'; as in Age of Empires II, StarCraft, Warcraf
+- **E3800** the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: "Aren · N930 · D471 (N615, N616, N617) · D351 (N263)
 - **E2845** The gamble (Albert, Dec 7 23:24: yes, an army may gamble on thin ice, 'the ice based off personality · D470 (N612, N613, N614)
 - **E2843** Room at the shore (v140, D470). fits: a unit about to step from land onto ice counts what it would a · D470 (N612, N613, N614)
 - **E792** the ice card's answers: a way to cross for the units asked about, remembered for this winter or this

@@ -848,3 +848,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N927** [note] Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its sett → named by no entry
 - **N928** [design] Albert, Dec 26 2026, 16:56, with the log of his 39-minute match on v274 (Coast; sent 16:52: "They are getting  → named by no entry
 - **N929** [web] Wikipedia, Saqiyah: a mechanical water-lifting device, a wheel or chain of pots traditionally set in motion by → named by no entry
+- **N930** [design] Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: "Aren't they supp → named by no entry

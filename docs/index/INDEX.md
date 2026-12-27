@@ -858,6 +858,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N927 |  | Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its settings, Rival on; won; \FYI\). R | opened |
 | N928 |  | Albert, Dec 26 2026, 16:56, with the log of his 39-minute match on v274 (Coast; sent 16:52: \They are getting better and it's more fun\; in  | opened |
 | N929 |  | Wikipedia, Saqiyah: a mechanical water-lifting device, a wheel or chain of pots traditionally set in motion by animals such as oxen or donke | opened |
+| N930 |  | Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: \Aren't they supposed to mess up the bridge unl | opened |
 
 ## colours
 
@@ -2891,6 +2892,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3796 |  | a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 \whatever one can do all can do\). WAR.attack keeps of |  |
 | E3797 |  | a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when anyone in it fought or was hurt, or whe |  |
 | E3799 |  | the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: \The big issue is that the channel needs to be able to be from a |  |
+| E3800 |  | the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: \Aren't they supposed to mess up the bridge u |  |
 
 ## ground
 
@@ -3115,7 +3117,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D97 | a work beat | 0.4 | N112 |
 | D349 | the pace meter (Albert, Nov 8 13:38: measure on the phone itself): its line centred across the screen, top px from the top, just under the message line (Albert, | {top: 92, font: 600 13px system-ui, tau: 0.5, blur: 3, lap: 0.1, small: 600 10px system-ui, step: 14} | N208; N321 |
 | D350 | ice on the water, by the real rules (Albert, Nov 8 14:15: the math, the weight, how ice grows and how long it takes, the size of the lake). Freezing degree-days | {steps: 6, span: 12, a: 0.9, alpha: {bare: 2.7, snow: 1.4}, onset: {metre: 3, fetch: 0.5, per: 100}, load: {safe: 3.5, fail: 10.5}, flow: 0. | QQ; N17; N173; N262; N263; N633; N634 |
-| D351 | how your people cross ice, your choice (Albert, Nov 8 14:21: one at a time, single file, thin out, normal, stick to edges; remember this winter or this game): a | {modes: [normal, file, thin, one, edge, around], rules: {normal: {}, file: {gap: 1}, thin: {gap: 3, fit: true}, one: {most: 1, fit: true}, e | N263 |
+| D351 | (span, v276, E3800: what the card offers for a timber bridge: Remember this game alone, a bridge standing winter and summer; and three ways of the six: Normal s | {modes: [normal, file, thin, one, edge, around], rules: {normal: {}, file: {gap: 1}, thin: {gap: 3, fit: true}, one: {most: 1, fit: true}, e | N263 |
 | D98 | frames a second, the screen's own rate on most phones (Albert, Nov 8 13:38: snappy; was 30); the draw budget (D321) drops to its fps when a phone cannot keep up | 60 | N112 |
 | D99 | the latitude | 45 | QA; N112 |
 | D100 | the seasons' mean air, spring to winter, each at its season's middle (v147; Albert, Dec 8 2026 07:36: "Move to mid winter"; until then each was read as its seas | [10, 22, 12, -6] | N112; N624 |
@@ -4303,7 +4305,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J66 | the floating words (v185; Albert, Dec 13, N676; P63): one for each thing on the ground or in the air that changes what a group of his soldiers can do, said over | {mud: Mud, snow: Deep snow, woods: Woods, strange: Strange ground, high: High ground, low: Low ground, rain: Rain, snowing: Snowfall, frost: | N676; N684 |
 | J67 | the sea's words to him (v194, P02; N684): a boat of his lost to the waves, alone or with people aboard; the first warning that one under his order is filling; t | {aground: Your {name} lies on the sand at {at} until the tide comes back., founder: Your {name} foundered in heavy seas at {at}., tide: The  | N684 |
 | J68 | Rival mode's words (v195, P07; N697): the sheet's title, the tile that opens it, the three parts' names, the briefing's lines, what they have read of him, the t | {title: Playbook, open: Playbook, names: {champion: Champion, mirror: Mirror, counter: Counter}, few: Rival mode: {n} of {need} matches on r | N697; N771 |
-| J69 | a computer's bridge (v195, P07; E3046): told when one is begun toward him and when it is across | {begun: {side} are laying a bridge toward you, {n} pieces, at {at}., across: {side}'s bridge is across, at {at}. Their soldiers can walk to  | N684 |
+| J69 | a computer's bridge (v195, P07; E3046): told when one is begun toward him and when it is across; card (E3800, N930): the crossing card's title when his order's  | {begun: {side} are laying a bridge toward you, {n} pieces, at {at}., across: {side}'s bridge is across, at {at}. Their soldiers can walk to  | N684 |
 | J95 | the alarm's switch and what it says (P14, N725): All clear, the switch's word while the alarm or Prep is on, on the Town Center card and on Jobs; rang, said whe | {allClear: All clear, rang: Shelter: {n} near the raid go inside, {m} keep working.} | N725 |
 | J100 | what a Dismiss says once it is done (v198, P25, item 8; E3180): how many went | {said: {n} dismissed} | N730 |
 | J90 | the remedy beside a red floating word (P22; the open list item 109; RULES, the world, rule 2: the loss, its remedy and whether you have it in the same place; Al | {sep: : , join:  · , fix: {mud: go round, or {roads}, snow: {snowclear}, strange: scout it first, low: take the high ground, rain: {oiling}, | N722 |
