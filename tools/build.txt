@@ -1,19 +1,5 @@
-# Build (v284: his rulings of Dec 27, 16:01 to 16:32, each its own commit: the home water is fresh; and those that follow)
-cb987ad
-index.html
-menu.js
-econ.js
-combat.js
-ai.js
-books/comments.js
-books/citations.js
-books/measure.js
-books/words.js
-tools/check.py
-tools/kept.json
+# Build (v284's record)
+69d5b30
 RULINGS.md
 LIST.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
+tools/kept.json
