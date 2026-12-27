@@ -858,6 +858,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N927 |  | Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its settings, Rival on; won; \FYI\). R | opened |
 | N928 |  | Albert, Dec 26 2026, 16:56, with the log of his 39-minute match on v274 (Coast; sent 16:52: \They are getting better and it's more fun\; in  | opened |
 | N929 |  | Wikipedia, Saqiyah: a mechanical water-lifting device, a wheel or chain of pots traditionally set in motion by animals such as oxen or donke | opened |
+| N940 |  | Albert, Dec 26 2026, on bridges, after v275 made every walker wait its turn at a bridge head. 18:43: \Aren't they supposed to mess up the br | opened |
 | N930 |  | Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: \Aren't they supposed to mess up the bridge unl | opened |
 
 ## colours
@@ -2892,6 +2893,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3796 |  | a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 \whatever one can do all can do\). WAR.attack keeps of |  |
 | E3797 |  | a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when anyone in it fought or was hurt, or whe |  |
 | E3799 |  | the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: \The big issue is that the channel needs to be able to be from a |  |
+| E3830 |  | the Stone bridge carries any army (Albert, Dec 26, N940: \Aren't they supposed to mess up the bridge unless it's stone?\, \And yes build sto |  |
+| E3831 |  | nothing without the Burn tick is set alight (N940; found building the Stone bridge: setAlight, the one door the boats' fires come through, E |  |
+| E3832 |  | a building that wears another's pictures until its own are drawn is washed in its own material (N940; D755 wash): the Stone bridge's shell h |  |
 | E3800 |  | the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: \Aren't they supposed to mess up the bridge u |  |
 
 ## ground
@@ -3134,9 +3138,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D117 | sight by real math (QAL, QAM, QAN), looked again every tick s: a person is made out by day at day m; the eye's range falls with the light as the log of E from f | {tick: 0.5, day: 1500, body: 1.7, earth: 12742000, ref: 400, floor: 1.6e-05, albedo: {grass: 0.2, snow: 0.8}, sun: [[-12, 0.008], [-6, 3.4], | QAL; QAM; QAN; N41; N215; N216; N217; N218; N220; N247; N248 |
 | D120 | a shadow at most this many heights | 3 | QAT; N112 |
 | D122 | the sides in play, by corner: you (0) and the three computers, Mid's Raiders (1), Rivals (2) and Fortress (3), the rival across the board listed first (v100's o | [0, 2, 1, 3] | N114; N202; N203 |
-| D123 | what a thing costs (Mid's BLD and UNIT cost, by the 10:31 rule, every building that had none too (F26+F27); a second Town Center Mid's town, each unit the Mid k | {BP11: {stone: 30, wood: 10}, BP12: {stone: 100, wood: 50}, BP13: {wood: 120, stone: 20}, BP14: {stone: 1}, BTC1: {wood: 400, stone: 300, fo | N168; N176; N194; N195; N198; N225; N857 |
+| D123 | (Dec 26: BW10, the Stone bridge, twenty stone a piece and no wood: Claude's call, his to overturn, N940) what a thing costs (Mid's BLD and UNIT cost, by the 10: | {BP11: {stone: 30, wood: 10}, BP12: {stone: 100, wood: 50}, BP13: {wood: 120, stone: 20}, BP14: {stone: 1}, BTC1: {wood: 400, stone: 300, fo | N168; N176; N194; N195; N198; N225; N857 |
 | D124 | seconds to train (Mid's UNIT t for every unit, Albert, Nov 5 10:06); N62 (N385): the Ram has no time here, so no one trains it: cut from the Siege workshop for  | {UV: 8, UB1: 30, UB2: 45, UB3: 40, UM1: 10, UM6: 12, UM2: 10, UM7: 9, UM8: 12, UM9: 14, UM10: 12, UM3: 16, UM11: 14, UM12: 28, UM23: 20, UM1 | N169; N176; N194; N195; N198; N225; N385 |
-| D125 | one villager's seconds to raise a site (Mid's build times, BLD t; the Town Center a second one, Mid's town; every building that had none, Mid's, F26+F27); the W | {BP11: 20, BP12: 30, BP13: 40, BP14: 10, BTC1: 60, BR1: 12, BI1: 15, BI2: 15, BI3: 15, BCL1: 10, BM1: 25, BM2: 25, BM3: 25, BM4: 30, BW1: 10 | N169; N168; N195; N198; N370 |
+| D125 | (Dec 26: BW10, the Stone bridge, twenty seconds a piece, two and a half times the timber piece's: Claude's call, his to overturn, N940) one villager's seconds t | {BP11: 20, BP12: 30, BP13: 40, BP14: 10, BTC1: 60, BR1: 12, BI1: 15, BI2: 15, BI3: 15, BCL1: 10, BM1: 25, BM2: 25, BM3: 25, BM4: 30, BW1: 10 | N169; N168; N195; N198; N370 |
 | D126 | n villagers raise it at n^this | 0.7 | QAC; N114 |
 | D127 | the people a building houses (Mid's Apartment housed twenty; cut Nov 28) | {BTC1: 10, BR1: 5} | N69; N235; N578 |
 | D128 | the most people, soldiers among them (Mid's POPMAX, by the 10:31 rule) | 180 | N176 |
@@ -3150,7 +3154,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D136 | a farm's food a second (Albert, Nov 11, N24 #16: the old game's 0.4 × 1.25, so 15 farms feed 60 villagers and 120 soldiers at the Medieval age; the climb by res | 0.5 | N69; N322; N324 |
 | D137 | a find no path reached is left alone for | 60 | N114 |
 | D138 | (v237: UT6, the Ox: the bison's health, no blow, a short sight; chosen, to be tuned; N883) (Dec 23: UM24, the Heavy trebuchet, his N852 answer 8: the Trebuchet' | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857 |
-| D139 | (v195, P06: BS1, the Throne, 3,600, three quarters of a Castle; tuning, mine, his to move) a building's health, Age of Empires II's by Albert's call (Nov 5 10:0 | {BP11: 400, BP12: 900, BP13: 500, BP14: 300, BTC1: 2400, BR1: 550, BI1: 600, BI2: 600, BI3: 600, BCL1: 480, BM1: 1200, BM2: 1200, BM3: 1200, | N69; N169; N170; N196; N198; N769 |
+| D139 | (Dec 26: BW10, the Stone bridge, a Wall piece's 1,800: Claude's call, his to overturn, N940) (v195, P06: BS1, the Throne, 3,600, three quarters of a Castle; tun | {BP11: 400, BP12: 900, BP13: 500, BP14: 300, BTC1: 2400, BR1: 550, BI1: 600, BI2: 600, BI3: 600, BCL1: 480, BM1: 1200, BM2: 1200, BM3: 1200, | N69; N169; N170; N196; N198; N769 |
 | D141 | a blow from behind the line lands this much harder (Mid's FLANK) | 1.3 | QBO; N188 |
 | D142 | a wave breaks under this share of its start (QBQ); a soldier's loss drains each one near 1 ÷ (this × n) (QAI) | 0.3 | QBQ; QAI; N76 |
 | D143 | what shoots: its blow, seconds a shot, the reach of its bow from the ground and its height (tiles), its reach's research (rng adds): Mid's watchtower, Town Cent | {BW3: {atk: 10, rof: 1.2, bow: 10.6, h: 4.4, rng: 0}, BTC1: {atk: 7, rof: 1, bow: 10.6, h: 3.4, rng: 0}, BTC8: {atk: 6, rof: 1.4, bow: 9, h: | QAJ; QBO; N188; N39; N40; N194; N195 |
@@ -3465,6 +3469,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D742 | the villagers' six characters (Albert, Dec 24 2026, N882: "Villagers - that's fine for now. Per the Ecs system it wouldn't be a word, it would be adjusting the  | {rows: [{load: 1, pace: 1, flee: 0, clear: 0, blow: 1, work: 1, eats: 1}, {load: 1.125, pace: 0.92, flee: 0, clear: 0, blow: 1, work: 1, eat | N879; N882; N887; N893; N894; N895; N897; N400 |
 | D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only";  | {cell: 6, reach: 12, road: 30, shun: 2} | N902; N906; N908 |
 | D744 | Turtle mode (E3757; Albert, Dec 25, N907): hold, seconds after the bell that a defending computer sends no wave, so the battle is the attackers' to bring (tunin | {hold: 600} | N907 |
+| D755 | a building that wears another's pictures in its own material until its own are drawn (Dec 26, E3832, N940: the Stone bridge wears the timber Bridge's pictures i | {stone: {keep: 0.12, light: 1.06}} | N940 |
 
 ## screen
 
@@ -3582,6 +3587,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | BW7 | Ladder | [Health, Burn, Ladder] | N144; N797; N798 |
 | BW8 | Chain | [Health, Span, Boom] | N845; N842; N797 |
 | BW9 | Sea stakes | [Health, Burn, Span, Boom, Stake] | N847; N842; N797 |
+| BW10 | Stone bridge | [Health, Span] | N940; N615 |
 | BW4 | Palisade | [Health, Line, Burn] | N144; N206 |
 | BF5 | Abatis | [Health, Burn] | N144; N198; N206 |
 | BF1 | Pit | [Trap, Health] | N144; N198 |

@@ -596,7 +596,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N612** [source] Loads near each other on ice, and the table the bowl was checked against (pages opened Dec 7 2026, read throug → D470
 - **N613** [paper] A moving load on ice (opened Dec 7 2026, read through summaries). Takizawa, T. (1988), Field studies on respon → D470
 - **N614** [source] Standing loads and thaw (opened Dec 7 2026, read through summaries). CRREL, Safety on Floating Ice Sheets: a l → D470
-- **N615** [history] Timber bridges of armies (opened Dec 8 2026, read through summaries). Caesar, Gallic War 4.17-18 (livius.org): → X138, D471, BW5, P58
+- **N615** [history] Timber bridges of armies (opened Dec 8 2026, read through summaries). Caesar, Gallic War 4.17-18 (livius.org): → X138, D471, BW5, BW10, P58
 - **N616** [science] The strength of a timber beam. USDA Forest Products Laboratory, Wood Handbook (General Technical Report FPL-GT → D471
 - **N617** [history] Soldiers in step on a bridge. Wikipedia, Broughton Suspension Bridge (opened Dec 8 2026): 12 April 1831, 74 me → D471
 - **N618** [science] Wind chill. US National Weather Service, Wind Chill Chart (weather.gov/safety/cold-wind-chill-chart, found in  → D473
@@ -848,4 +848,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N927** [note] Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its sett → named by no entry
 - **N928** [design] Albert, Dec 26 2026, 16:56, with the log of his 39-minute match on v274 (Coast; sent 16:52: "They are getting  → named by no entry
 - **N929** [web] Wikipedia, Saqiyah: a mechanical water-lifting device, a wheel or chain of pots traditionally set in motion by → named by no entry
+- **N940** [design] Albert, Dec 26 2026, on bridges, after v275 made every walker wait its turn at a bridge head. 18:43: "Aren't t → D755, BW10
 - **N930** [design] Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: "Aren't they supp → named by no entry

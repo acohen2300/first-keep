@@ -314,8 +314,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E790** each beat the ice under every loaded tile of deep water is weighed (a thaw leaves them on ice too th
 - **E2849** What a bay bears (v142, D471, N616). Every beat, for each finished piece with somebody on it, the ma · D471 (N615, N616, N617) · N616
 - **E3810** What stands on a bridge is weighed in one place (Dec 26, N935; his 225-minute Islands match, N926: 4 · N935 · N926 · D471 (N615, N616, N617)
-- **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
+- **E3830** the Stone bridge carries any army (Albert, Dec 26, N940: "Aren't they supposed to mess up the bridge · N940 · D471 (N615, N616, N617) · BW10 (N940, N615)
 - **E3800** the timber bridge is on the crossing card, as the woods and the ice are (Albert, Dec 26, N930: "Aren · N930 · D471 (N615, N616, N617) · D351 (N263)
+- **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
 - **E3227** A new match clears the reach of the last one and his remembered ice answer (a load after the start b
 - **E2621** the ice's holes and cracks: none at a new game; they go in the save and come back on load, so broken
 - **E3811** No walker steps onto a bridge that is full (Dec 26, N935; whatever one can do all can do: every side · N935
@@ -485,6 +486,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3056** A picture asked for that is not in the book, or not yet read, is no picture (v196, the independent r
 - **E2982** picOf: the picture to draw at this zoom. Each is kept at full size and at smaller sizes made by halv · D490 (N678, N679, N680, N682, N683)
 - **E3490** A picture's size (its mip) is chosen from the zoom, the smallest still sharp; given a thing to keep  · D690 (N872) · P27 (N150, N176)
+- **E3832** a building that wears another's pictures until its own are drawn is washed in its own material (N940 · N940 · D755 (N940)
 - **E2989** A picture at one size, made when first wanted (v190). The picture is laid out whole and, for a figur
 - **E2996** a joined piece (a Wall, Gate or Palisade picture) gets no outline of the game's: the pieces meet edg
 - **E2987** The room for repainted figure pictures (v189; Albert, Dec 16, N679: "Is 4mg too big for a game?"). A · N679 · D490 (N678, N679, N680, N682, N683)
@@ -1585,6 +1587,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E593** a wooden building catches fire, and the nearest villagers of its side run with buckets (Mid's ignite
 - **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
 - **E594** a fire burns its building and, every few seconds, may light a wooden neighbour; a building that burn
+- **E3831** nothing without the Burn tick is set alight (N940; found building the Stone bridge: setAlight, the o · N940
 - **E595** in a summer storm lightning strikes a wooden building now and then, and a forge throws sparks (Mid's
 - **E596** sickness: a town's people near its seat or a depot; more cases from outside in summer and winter, fe
 - **E597** each health beat: cases from outside, the spread β S I / N (QAQ), and each sick one cured by a heale · QAQ (N47, N48) · N47 · N397
