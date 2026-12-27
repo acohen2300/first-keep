@@ -2111,6 +2111,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E545** the wave sets out, its guard kept home; a few riders go for the foe's nearest drop-off to draw the d
 - **E2711** A rival no route reaches now is left alone cool s, so the next turn weighs another (Nov 24: red sent
 - **E3049** a crossing counted (v195, P07): a computer has crossed the water to a foe when a ferry wave of its l
+- **E3805** an ally's wave strikes from its own side (Dec 26, N932; Albert, Dec 24, N867: "The other sides could · N932 · N867
 - **E2773** Allies go together (rule 2): a computer weighs a rival on its own free soldiers and its computer all
 - **E3654** A wave waits at a wall only for Pioneers who are at work (found Dec 24 rereading E3648 before his ev
 - **E3755** The strength map, read on Hard alone (Albert, Dec 25, N902: "a hard only"; "Yes build."; his Dec 24  · N902 · N867 · D743 (N902, N906, N908) · N906 · D304 (N202)

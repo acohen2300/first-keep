@@ -2906,6 +2906,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3834 |  | the anchor's tile (Dec 26, N941): on the card of every boat of his (the fishing boat, the Ferry, the war boats: the card's boat condition, E |  |
 | E3803 |  | a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: after minute 65 no wave was aimed at him,  |  |
 | E3804 |  | a computer that means to have engines raises the shop that makes them (Dec 26, N932; the war review of Dec 24, W14, N880: train does nothing |  |
+| E3805 |  | an ally's wave strikes from its own side (Dec 26, N932; Albert, Dec 24, N867: \The other sides could have teamed up and came at me come on 2 |  |
 
 ## ground
 
