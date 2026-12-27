@@ -725,7 +725,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
 - **E2809** What a soldier is doing, shown at his feet (Albert, Dec 2, N600: 'all these things need to be explai · N600 · N588
 - **E620** the small map: the ground, the fog, buildings you know (a seat is a star), units you see, an army co
+- **E3840** the small map has its place again: top right, folding away (Albert, Nov 25 to 28, N943: "the small m · N943 · SN55 (N427) · SN19 (N133, N386, N465) · D760 (N943) · D314 (N208)
+- **E3842** the small map's ground wears the season's green (N943; found looking at it: the land's drawing is ke · N943
 - **E2060** the mini map: drawn into the box a card sets (FK.miniBox), a square of the box's shorter side centre
+- **E3841** the small map wears the fog of war (N943; found giving it its place: it drew the whole ground, so wi · N943 · D361 (N290, N287)
 - **E747** the mirage's dots on the small map, in the colour of what is coming
 - **E900** the ground's soil and paper (N11): wet and snow on the ground for play, and the light, season, snow, · N11
 - **E804** a tile's wetness by its wetness index and its snow by its drift: one home each for the step, the foo
@@ -807,6 +810,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2723** The pause card: Speed and Sounds stand side by side, halving its height (it took about 30% of the sc
 - **E866** the menus' sizes, once: every px in the style read from the Screen book's css entry (SN35); a row wo · SN35 (N283, N287, N386) · N423
 - **E1271** a cell of the single strip is thinner than a finger, so each cell that can be tapped takes taps a fu
+- **E3840** the small map has its place again: top right, folding away (Albert, Nov 25 to 28, N943: "the small m · N943 · SN55 (N427) · SN19 (N133, N386, N465) · D760 (N943) · D314 (N208)
 - **E1303** the dark patch's look (SN57): the red ring's box, filled with the cards' dark (b1) at SCR.patch.most · SN57 (N443)
 - **E2794** The research tile's third line (Albert, Dec 1: 'For the tech I'd change it to a shortened effect. +1 · N599 · SN63 (N599) · J40 (N160, N385)
 - **E1310** the small card (Mail; SN33) keeps Albert's width, and its rows wrap their words onto more lines inst · SN33 (N286, N564)

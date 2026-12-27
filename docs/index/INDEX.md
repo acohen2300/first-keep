@@ -863,6 +863,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N931 |  | Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Claude's; 20:02: \Well only 2 hour | opened |
 | N941 |  | Dec 26 2026, boats' anchors, built by a helper of Claude's under Albert's words of that day (20:02: \Well only 2 hours left try to get as mu | opened |
 | N932 |  | Dec 26 2026, the computer that sits on a full army, Claude's build under Albert's words of that day (20:02: \Well only 2 hours left try to g | opened |
+| N943 |  | Albert on the small map, Nov 25 to 28 2026 (RULINGS.md, the lines on what was built with no way in and on the homes he agreed): \The small m | opened |
 | N942 |  | Leeway, the share of the wind's speed a drifting craft makes through the water, for the anchors' drift (D756). FAO AGRIS record of Arthur A. | opened |
 
 ## colours
@@ -2906,6 +2907,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3833 |  | a boat with her anchor up drifts (Dec 26, N941; Albert, Dec 24, N868, N869: \Boats need anchors.\, and asked whether he meant a boat left al |  |
 | E3834 |  | the anchor's tile (Dec 26, N941): on the card of every boat of his (the fishing boat, the Ferry, the war boats: the card's boat condition, E |  |
 | E3803 |  | a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: after minute 65 no wave was aimed at him,  |  |
+| E3840 |  | the small map has its place again: top right, folding away (Albert, Nov 25 to 28, N943: \the small map keep and fix\; its home \the small ma |  |
+| E3841 |  | the small map wears the fog of war (N943; found giving it its place: it drew the whole ground, so with the fog on it showed the shape of lan |  |
+| E3842 |  | the small map's ground wears the season's green (N943; found looking at it: the land's drawing is kept as paper, off-white, and the board la |  |
 | E3804 |  | a computer that means to have engines raises the shop that makes them (Dec 26, N932; the war review of Dec 24, W14, N880: train does nothing |  |
 | E3805 |  | an ally's wave strikes from its own side (Dec 26, N932; Albert, Dec 24, N867: \The other sides could have teamed up and came at me come on 2 |  |
 
@@ -3481,6 +3485,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only";  | {cell: 6, reach: 12, road: 30, shun: 2} | N902; N906; N908 |
 | D744 | Turtle mode (E3757; Albert, Dec 25, N907): hold, seconds after the bell that a defending computer sends no wave, so the battle is the attackers' to bring (tunin | {hold: 600} | N907 |
 | D755 | a building that wears another's pictures in its own material until its own are drawn (Dec 26, E3832, N940: the Stone bridge wears the timber Bridge's pictures i | {stone: {keep: 0.12, light: 1.06}} | N940 |
+| D760 | the small map's side as a share of the screen's width, about a third, and never more than the small map's own px (D314): on a phone 390 wide a square of 133 (De | 0.34 | N943 |
 | D756 | a boat with her anchor up and nothing to do drifts (Dec 26, E3833, N941; Albert, Dec 24, N868, N869: "Boats need anchors."; "Both - for fishing too."): she is c | {share: 0.03} | N941; N942 |
 
 ## screen
@@ -3497,7 +3502,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN16 | the Mail card, as Base (the Nov 7 re-read, item 13) | {ticks: [Tall], rows: title, the messages newest first, each with its group; a tap on one with a place goes there} | N241 |
 | SN15 | the Welcome back card, as Base: a saved game opens paused behind it; the pause itself has no page (the speeds, New game and the volumes drop under the pause but | {ticks: [Tall], rows: title Welcome back, Resume, New game} | N241 |
 | SN14 | words on the map (Mid's LABEL, mapFont, tag): px whatever the zoom, as a screen's words (Albert, Nov 8 21:21: a label must not scale with the zoom; 12 is Mid's, | {px: 12, pad: [10, 4, 13, 19, 5, 1]} | N208 |
-| SN19 | the menu's icons, every one (24-unit paths; N71: the 39 that menu.js typed moved here, Design 18, 3): close, back, the resources, the seasons, the bar's, the or | {follow: <path d=\M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\/><circle cx=\12\ cy=\12\ r=\3\/>, yard: <circle cx=\12\ cy=\12\ r=\3\/><circ | N133; N386; N465 |
+| SN19 | the menu's icons, every one (24-unit paths; N71: the 39 that menu.js typed moved here, Design 18, 3): close, back, the resources, the seasons, the bar's, the or | {map: <path d=\M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z\/><path d=\M9 4v13.5M15 6.5V20\/>, follow: <path d=\M2 12s4-7 10-7 10 7 10 7-4 7- | N133; N386; N465 |
 | SN20 | the type rule: card titles in the display font at title (weight, px); row headers in column 1 head; inside a box, the first line first and the second line secon | {ui: Barlow Semi Condensed, display: IM Fell English SC, crumb: [600, 20], title: [600, 17], head: [600, 14], first: [400, 14], second: [400 | N283; N285; N287; N410 |
 | SN21 | the jobs rows: the two rows and a job's − and + gap apart, columns as the mold; icon, count and word at the second line's size, icons icon px; one ink and one f | {gap: 3, icon: 12} | N283 |
 | SN31 | Info Help Ribbon 1, the help line: h tall on its tray (44 since Nov 21, was 22: the line is the fold row, so it takes the 44 px tap size, N564), text pad in fro | {h: 44, pad: 10} | N283; N564 |
@@ -3519,7 +3524,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN52 | (P14, N725: on a Town Center, Shelter, which reads All clear and is lit gold while the alarm or Prep is on, and Prep beside it, lit gold while a building is boa | {build: [{verb: build, word: mold.build, cls: grn, when: [ghost]}], site: [{verb: scrap, arg: key, word: mold.demolish, wordIf: [scrapArmed, | N425; N430; N725 |
 | SN53 | (P19, item 86: a Priest, Medic or Spy picked, a tile for each of his skills, SN110, green while he is at it) the tile row, a list for each state of the mold, in | {jobs: [{each: jobs, verb: jsel, cls: ic, clsIf: [[rally, sel]]}], build: [{each: groupBuildings, verb: pick, cls: two, clsIf: [[picked, sel | N425; N876 |
 | SN54 | (Dec 23, Albert 21:07, N863: the channel's Build belongs on the left, "like where the people / learning things would be in other buildings": the Channel is the  | {Steward: [{verb: stew}, {each: yields, verb: stewMix, on: stewShort}], Train: [{verb: exchange, when: [trader]}, {verb: routes, when: [trad | N425; N863 |
-| SN55 | (follow, Albert, Dec 7: 'Add follow': a third round control, there only while there is someone to follow, his picked people or else the soldiers he last ordered | [follow, pause, mail] | N427 |
+| SN55 | (map, v277, E3840, N943: the small map's control, the leftmost, always there, lit while the small map is open; follow, Albert, Dec 7: 'Add follow': a third roun | [map, follow, pause, mail] | N427 |
 | SN56 | the sheets, a list of parts for each, top to bottom. A part is one of: welcome (two words), toggle (a word list, the option it picks, its verb), pair (two pads  | {Start: [{pair: [{rows: [{welcome: [mold.setup.welcome, mold.setup.title]}, {toggle: mold.setup.modes, pick: daily, verb: mdaily}, {cells: s | N428 |
 | SN57 | the dark patch behind a word or clear icon that floats over the map (Albert, Nov 21, N443): the red ring's box, filled with the dark of the cards (b1), always o | {most: 0.4} | N443 |
 | SN58 | a tapped button's press (Albert, Nov 21, N445), like an iPhone's: the moment the finger lands it grows to grow times its size and lifts its light to lift times, | {grow: 1.06, lift: 1.25, down: 0.08, up: 0.35, hold: 0.12, spring: [0.34, 1.56, 0.64, 1]} | N445 |
