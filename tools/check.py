@@ -3481,8 +3481,9 @@ async def dec26_spancard():
     TAP = "BR9.tap = (U, k) => { fk.select(U); MENU.render(true); const [bx, by] = fk.tileMid(k), [vx, vy] = fk.toView(bx, by, Math.max(0, H[k])); fk.cam.x = vx; fk.cam.y = vy; MENU.render(true); fk.fire('tap', k, null, ...fk.toScreen(vx, vy)); MENU.render(true); }; BR9.card = () => { const I = MENU.S.ice; return [!!I, !!(I && I.bridge), [...document.querySelectorAll('[data-v]')].filter((b) => b.offsetParent !== null && b.dataset.v.startsWith('iceMode')).map((b) => b.dataset.v.split('|')[1]).join(), [...document.querySelectorAll('.tt')].filter((b) => b.offsetParent !== null).map((b) => b.textContent.trim()).join()]; }; BR9.ways = (U = BR9.S) => { const c = {}; for (const u of U) c[u.span ?? 'none'] = (c[u.span ?? 'none'] || 0) + 1; return c; }; BR9.over9 = (U) => U.filter((u) => (u.path || []).some((k) => !k.length && fk.spanned(k))).length; 0"
     async with run.game(SEED, test=True) as pg:
         J = pg.evaluate; await run.step(pg, 1)
-        o = await J(br9("0")); await J(CTL); await J(TAP)
+        o = await J(br9("0")); await J(CTL)
         if o.get('pieces'):
+            await J(TAP)
             out['light'] = await J("(() => { const U = BR9.S.slice(0, 2); BR9.tap(U, BR9.goal); return [BR9.over9(U), ...BR9.card().slice(0, 2), BR9.ways(U)]; })()")
             out['heavy'] = await J("(() => { BR9.tap(BR9.S, BR9.goal); return [BR9.over9(BR9.S), ...BR9.card(), BR9.ways(), Math.floor(spanSafe() / massOf(BR9.rc))]; })()")
             await run.step(pg, 20)
@@ -3497,8 +3498,9 @@ async def dec26_spancard():
         e = pg.errors[:2]
     async with run.game(SEED, test=True) as pg:
         J = pg.evaluate; await run.step(pg, 1)
-        o = await J(br9("0")); await J(CTL); await J(TAP)
+        o = await J(br9("0")); await J(CTL)
         if o.get('pieces'):
+            await J(TAP)
             await J("(() => { const m = massOf(BR9.rc), n = Math.floor(spanSafe() / m), C = BR9.F.cells; BR9.on = Array.from({ length: n }, (_, i) => fk.spawn(BR9.rc, 0, C[Math.min(C.length - 1, i % C.length)], fk.rng)); for (const u of BR9.on) u.path = null; return n; })()")
             await run.step(pg, 0.1)
             out['temper'] = await J("(() => { const k = BR9.F.cells[0], at = BR9.a, ask = (side, span) => { SPANW = null; const u = fk.spawn(BR9.rc, side, at, fk.rng); u.k = at; if (span) u.span = span; const r = mayStep(u, k); fk.vanish(u); return r; }, each = () => ({ rivals: D.players.slice(1).map((p) => [AI.per(p).name, ask(p, null)]), mine: [ask(0, null), ask(0, 'thin'), ask(0, 'one')] }); const on = BR9.on.filter((u) => fk.spanned(u.k)).length, full = each(); for (const u of BR9.on) fk.vanish(u); SPANW = null; const empty = each(); return { on, bears: Math.floor(spanSafe() / massOf(BR9.rc)), full, empty }; })()")
@@ -3509,8 +3511,9 @@ async def dec26_spancard():
         e += pg.errors[:2]
     async with run.game(SEED, test=True) as pg:
         J = pg.evaluate; await run.step(pg, 1)
-        o = await J(br9("0", True)); await J(CTL); await J(TAP)
+        o = await J(br9("0", True)); await J(CTL)
         if o.get('pieces'):
+            await J(TAP)
             out['stone'] = await J("(() => { fk.K.iceMem = { mode: D.crossing.modes[0], year: -1 }; BR9.tap(BR9.S, BR9.goal); return [BR9.over9(BR9.S), !!MENU.S.ice, BR9.ways()]; })()")
             t = None
             for s in range(24):
