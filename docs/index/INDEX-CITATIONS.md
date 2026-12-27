@@ -857,3 +857,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N942** [web] Leeway, the share of the wind's speed a drifting craft makes through the water, for the anchors' drift (D756). → D756
 - **N944** [design] Dec 26 2026, Hold for every boat, built by a helper of Claude's the night the anchors were built (N941), under → named by no entry
 - **N945** [design] The outside audit of v277, Dec 27 2026. Albert, Dec 26, 23:45: "get the entire code into my Google Drive docs. → named by no entry
+- **N946** [design] The phone's load, measured. Albert, Dec 27, 08:12: "Now what"; Claude offered the outside audit's phone-drain  → named by no entry

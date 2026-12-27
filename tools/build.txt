@@ -1,15 +1,10 @@
-# Build (v279: the outside audit's confirmed bugs, each its own commit)
-e40cfaf
+# Build (v280: the phone's load, measured: drawing only the things in view, the mist's sheet, the menu's fit; his "Build" of Dec 27, 08:22)
+04378f5
 index.html
-econ.js
-combat.js
-ai.js
 menu.js
-sound.js
-books/words.js
-books/measure.js
 books/comments.js
 books/citations.js
+books/measure.js
 tools/check.py
 tools/kept.json
 RULINGS.md

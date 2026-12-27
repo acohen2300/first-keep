@@ -404,6 +404,7 @@ const cam = { x: 0, y: 0, z: 1 }, show = { speed: D.speeds.at(0), P: /[?&]fps\b/
 let cw, ch, dpr, zmin, zmax = D.open.most / (W.person.height * D.upm), want = true, camSeen = '';
 const toScreen = (vx, vy) => [(vx - cam.x) * cam.z + cw / 2, (vy - cam.y) * cam.z + ch / 2];
 const S = (sx, sy, h) => { const [x, y] = V(sx, sy, h); return toScreen(x, y); };
+const vyFrom = (v) => { let lo = 0, hi = things.length; while (lo < hi) { const m = (lo + hi) >> 1; if (things[m].vy < v) lo = m + 1; else hi = m; } return lo; }, viewSpan = (m) => [vyFrom(cam.y - (ch * DRW.half + m) / cam.z - 1), vyFrom(cam.y + (ch * DRW.half + m) / cam.z + 1)]; // E3856
 function fit() { const [l, t] = toView(B0, B0, D.land), [r, b] = toView(B1, B1, 0); cam.x = (l + r) / 2; cam.y = (t + b) / 2; cam.z = Math.min((cw - D.camfit.side) / (r - l), (ch - D.camfit.top) / (b - t)); zmin = cam.z / 2; }
 function resize() { const [w0, h0] = [cw, ch]; dpr = Math.min(2, devicePixelRatio || 1) * (show.res || 1); cw = innerWidth; ch = innerHeight; canvas.width = cw * dpr; canvas.height = ch * dpr; if (cw !== w0 || ch !== h0) fit(); dirty(); } // E698
 function dirty() { want = true; } // E973
@@ -1721,7 +1722,7 @@ let TOPV = 0; const FARC = Math.ceil(NC_ * Math.SQRT2); /* E3668 */ function loo
   for (const s of D.players) { const S = new Set(), M = memOf(s), T = famOf(s); for (const e of all) if (e.side === s) T[famCell(tileAt(e.bx, e.by))] = K.t; for (const t of all) if (SIDES[t.side] && t.side !== s && (!FOGON || seenNow(t, s))) { S.add(t); if (t.kind === 'bld' && !M.has(t)) { M.add(t); if (s === ME && t.done >= 1) wear(t); } } SEEN.set(s, S); } }
 const FOGC = document.createElement('canvas'); FOGC.width = FOGC.height = NC_; const FOGX = FOGC.getContext('2d'), FOGI = FOGX.createImageData(NC_, NC_); // E871
 const MISTC = document.createElement('canvas'), MISTS = newSheet(); MISTC.width = MISTC.height = NC_; // E896
-function drawMist() { const L = D.fogLayer, X = MISTC.getContext('2d'), I = X.createImageData(NC_, NC_), d = I.data, ink = hexRGB(SKYC.fog), A = ink.length, low = Math.min(...CGND), top = low + L.depth * D.upm, camH = camHigh();
+const MISTI = { I: null, g: null, v: null, low: 0 }; function drawMist() { const L = D.fogLayer, X = MISTC.getContext('2d'), I = MISTI.I && MISTI.I.width === NC_ ? MISTI.I : (MISTI.I = X.createImageData(NC_, NC_)), d = I.data, ink = hexRGB(SKYC.fog), A = ink.length, low = MISTI.g === CGND && MISTI.v === GRV ? MISTI.low : ((MISTI.g = CGND), (MISTI.v = GRV), (MISTI.low = CGND.reduce((a, b) => Math.min(a, b), Infinity))), /* E3857 */ top = low + L.depth * D.upm, camH = camHigh();
   for (let c = 0, p = 0; c < NC_ * NC_; c++, p += A + 1) { const deep = Math.max(0, top - CGND[c]) / D.upm, path = Math.min(deep, camH); d.set(ink, p); d[p + A] = Math.round((1 - Math.exp((-K.beta * path) / L.km)) * D.meadow.opaque); } X.putImageData(I, 0, 0);
   const T = D.tile * SCELL, M = D.landCache.margin, [x0, y0] = S(0, 0, D.land), [x1, y1] = S(NC_ * T, 0, D.land), [x2, y2] = S(0, NC_ * T, D.land); ctx.save(); ctx.setTransform(dpr * (x1 - x0) / NC_, dpr * (y1 - y0) / NC_, dpr * (x2 - x0) / NC_, dpr * (y2 - y0) / NC_, dpr * (x0 + M), dpr * (y0 + M)); ctx.imageSmoothingEnabled = true; ctx.drawImage(MISTC, 0, 0); ctx.restore(); }
 const FLAT = new WeakMap(), flat = (sp, col) => { let m = FLAT.get(sp); if (!m) FLAT.set(sp, (m = new Map())); let c = m.get(col); if (!c) { c = Object.assign(document.createElement('canvas'), { width: sp.width, height: sp.height, q: sp.q, ax: sp.ax, ay: sp.ay }); const x = c.getContext('2d'); x.drawImage(sp, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); m.set(col, c); } return c; }; // E947
@@ -1739,6 +1740,7 @@ const fam = (side, k) => (!SIDES[side] ? 1 : 1 - (1 - Math.max(+bldsNear(...tile
 const inSight = (t, side = ME, eye) => !t || !SIDES[t.side] || !SIDES[side] || t.side === side || !FOGON || seenNow(t, side) || (!!eye && dist(eye, t) < sightOf(eye) && sees(eye, t)); // E624
 // E150
 function shadowVec(h) { const sun = clamp(K.alt / A.fade, 0, 1) * D.air.shade * K.light, moon = K.moonAlt > 0 && MO.cast * K.moonLit * nightOf(), by = moon > sun, alt = Math.max(by ? K.moonAlt : K.alt, A.low) * RAD, len = Math.min(D.shadowMax, 1 / Math.tan(alt)) * h, th = 2 * Math.PI * (dayPhase() - by * moonPhase()) + Math.PI / 2; /* E2942 */ return [Math.cos(th) * len, Math.sin(th) * len * TILT, Math.max(sun, moon)]; } // E151
+let SHADEMAX = null; const SHADEH = () => SHADEMAX ?? (SHADEMAX = Math.max(...Object.keys(KIND).map((k) => (PDR.nodeH[KIND[k].look] || 0) * artOf(k)))); // E3856
 function drawShadows(s) { // E152
   const [dx, dy, a] = shadowVec(1); if (a < 0.02) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.sky.shadow;
   for (const t of blds()) { if (fire('hide', t)) continue; const o = t.col && lookOf(t), h = ((o && o.at[1] / PX.q) || BLDTOP[B[t.code][3]] || 40) * 0.7, [x, y] = toScreen(t.vx, t.vy); if (x < -200 * s || x > cw + 200 * s || y < -200 * s || y > ch + 200 * s) continue; // E2642
@@ -1748,7 +1750,7 @@ function drawShadows(s) { // E152
     ctx.fill(); }
   for (const u of units) { if (u.inside || !inSight(u) || (u.veil && u.side !== ME)) continue; const [x, y] = toScreen(...vAt(u)); if (x < -40 * s || x > cw + 40 * s || y < -40 * s || y > ch + 40 * s) continue; const h = 18, f = s * FIG();
     ctx.beginPath(); ctx.ellipse(x + (dx * h * f) / 2, y + (dy * h * f) / 2, Math.max(4 * f, (Math.hypot(dx, dy) * h * f) / 2), 2.5 * f, Math.atan2(dy, dx), 0, A.round * RAD); ctx.fill(); }
-  const [tr, or] = DRS.shade.r; if (DRAW.lvl < DRW.lv.shadows) { ctx.beginPath(); for (const t of things) { const h = t.kind !== 'bld' && !t.inner && PDR.nodeH[(KIND[t.kind] || {}).look]; if (!h) continue; const [x, y] = toScreen(t.vx, t.vy), r = (treeAt(t.k) ? tr : or) * s * t.size * artOf(t.kind), L = Math.hypot(dx, dy) * h * s * artOf(t.kind); if (x < -L || x > cw + L || y < -L || y > ch + L) continue; // E623
+  const [tr, or] = DRS.shade.r; if (DRAW.lvl < DRW.lv.shadows) { ctx.beginPath(); const [i0, i1] = viewSpan(Math.hypot(dx, dy) * SHADEH() * s); /* E3856 */ for (let i = i0; i < i1; i++) { const t = things[i], h = t.kind !== 'bld' && !t.inner && PDR.nodeH[(KIND[t.kind] || {}).look]; if (!h) continue; const [x, y] = toScreen(t.vx, t.vy), r = (treeAt(t.k) ? tr : or) * s * t.size * artOf(t.kind), L = Math.hypot(dx, dy) * h * s * artOf(t.kind); if (x < -L || x > cw + L || y < -L || y > ch + L) continue; // E623
     ctx.moveTo(x + r, y); const w = Math.max(r * DRS.shade.wide, (PDR.nodeW[(KIND[t.kind] || {}).look] || 0) * s * t.size * artOf(t.kind)); /* E2896 */ ctx.ellipse(x + (L / Math.hypot(dx, dy)) * dx * DRS.shade.lean, y + (L / Math.hypot(dx, dy)) * dy * DRS.shade.lean, Math.max(L * DRS.shade.lean + r, w), w, Math.atan2(dy, dx), -Math.PI, Math.PI); } ctx.fill(); }
   ctx.restore();
 }
@@ -2034,7 +2036,7 @@ function drawThings() {
     // E855
     if (dots) rect(x - 1, y - 1, 2, 2, u.side >= 0 ? SIDES[u.side].col : C.white); else { drawUnit(u, x, y, s * FIG()); if (u.side === ME && !inWoods(u.k)) MINE.push({ u, x, y, z: s * FIG() }); } }; // E160
   MINE.length = HID.length = 0; COVER.clear(); COVERED.clear(); UNDER.clear(); if (!dots) { covers(s, m); for (const u of us) if (UNDER.has(u)) unit(u, true); /* E2878 */ drawWoods(); drawShadows(s); }
-  for (const t of things) {
+  const [i0, i1] = viewSpan(m); /* E3856 */ for (let i = i0; i < i1; i++) { const t = things[i];
     while (n < us.length && (us[n].atop != null ? us[n].gy < t.vy : us[n].vy <= t.vy)) unit(us[n++]); // E3554
     if (t.deep && !dots && !COVER.has(t) && !K.burn.has(t)) continue;
     const [x, y] = toScreen(t.vx, t.vy); if (x < -m || x > cw + m || y < -m || y > ch + m) continue;

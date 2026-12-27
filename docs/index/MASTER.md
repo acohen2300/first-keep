@@ -163,6 +163,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E550** burnt ground and rubble where a building fell (not a wall)
 - **E63** The view (layer 140): one camera, drag to pan, pinch or wheel to zoom; the overlays are drawn each f
 - **E64** (the Pace meter starts on when the page is opened with ?fps, so a phone can show it: Albert, Nov 10 
+- **E3856** only the things in view are walked each frame. The list of things is kept in depth order (top of the
 - **E698** a draw-level change redraws the canvas at its new sharpness; only a real change of the window's size
 - **E973** asking for a fresh picture marks the frame wanted; the loop draws every frame while the game runs, a
 - **E65** The door (floor 8): the modules (menu, econ, combat, ai) hang on these hooks and read the world thro
@@ -642,6 +643,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2640** an eye that leans on another's sight (a twin in its cell, or its rim already seen) is looked at agai
 - **E871** the fog of war's veil: one pixel a tile, dark where never seen, dim where seen before, clear in sigh
 - **E896** the weather's fog as a sheet: each 5 m cell veiled by Beer-Lambert through the fog above it, the lay
+- **E3857** the mist's sheet keeps its buffer and its lowest ground. Each repaint of the mist made a new pixel b
 - **E947** your people under the canopy drawn as a flat ghost in your side's colour, the figure's outline only, · N17
 - **E958** your people behind a tree or a building show through it as a silhouette, as Age of Empires II draws  · N17
 - **E985** a person counts as hidden by what is drawn in front of him only if that thing has ink at the middle 

@@ -867,6 +867,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N942 |  | Leeway, the share of the wind's speed a drifting craft makes through the water, for the anchors' drift (D756). FAO AGRIS record of Arthur A. | opened |
 | N944 |  | Dec 26 2026, Hold for every boat, built by a helper of Claude's the night the anchors were built (N941), under Albert's words of that evenin | opened |
 | N945 |  | The outside audit of v277, Dec 27 2026. Albert, Dec 26, 23:45: \get the entire code into my Google Drive docs. Prepare it for audit. Remove  | opened |
+| N946 |  | The phone's load, measured. Albert, Dec 27, 08:12: \Now what\; Claude offered the outside audit's phone-drain list (N945), hardest first; 08 | opened |
 
 ## colours
 
@@ -2933,6 +2934,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3853 |  | the soil's lean at the map's edge. The lean reads the relief of the four tiles round a tile; on the first and last rows two of those are off |  |
 | E3854 |  | a gun's smoke is sized with the zoom. The flash and the puffs were a fixed count of pixels whatever the zoom, so the smoke of one hand gun c |  |
 | E3855 |  | the sounds' left-and-right nodes are shared. Each sound heard off to one side made a new panner node, and each of its tones another, never t |  |
+| E3856 |  | only the things in view are walked each frame. The list of things is kept in depth order (top of the screen first), so what is on screen is  |  |
+| E3857 |  | the mist's sheet keeps its buffer and its lowest ground. Each repaint of the mist made a new pixel buffer and found the lowest ground cell a |  |
 
 ## ground
 

@@ -3770,6 +3770,17 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_view():
+    """Dec 27 (his "Build", 08:22; N946; E3856). On the kept seed, at three camera places (his court at the opening zoom, the map's middle at the widest zoom, a corner at twice the opening zoom): the things the old whole-list test would draw (on screen within the drawing margin), how many of them fall outside the slice now walked, the slice's length beside the whole list, and whether the list is in depth order. The same for the tree shadows with the longest shadow's margin."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        await run.step(pg, 3)
+        r = await pg.evaluate("""(() => { const h = fk.seatOf(0), z0 = cam.z, out = [], sorted = things.every((t, i) => !i || things[i - 1].vy <= t.vy), mid = things[things.length >> 1];
+          for (const [x, y, z] of [[h.vx, h.vy, z0], [mid.vx, mid.vy, zmin], [things[0].vx, things[0].vy, z0 * 2]]) { cam.x = x; cam.y = y; cam.z = z; const m = D.past * z, [a, b] = viewSpan(m), on = (t, mm) => { const [sx, sy] = toScreen(t.vx, t.vy); return sx >= -mm && sx <= cw + mm && sy >= -mm && sy <= ch + mm; };
+            const [dx, dy] = shadowVec(1), L = Math.hypot(dx, dy) * SHADEH() * z, [c, d] = viewSpan(L); let seen = 0, missed = 0, shade = 0, shadeMissed = 0; things.forEach((t, i) => { if (on(t, m)) { seen++; if (i < a || i >= b) missed++; } const hh = t.kind !== 'bld' && PDR.nodeH[(KIND[t.kind] || {}).look]; if (hh && on(t, Math.hypot(dx, dy) * hh * z * artOf(t.kind))) { shade++; if (i < c || i >= d) shadeMissed++; } });
+            out.push({ seen, missed, walked: b - a, shade, shadeMissed, all: things.length }); } return { sorted, out }; })()""")
+        return r, pg.errors[:2]
+
+
 async def dec27_tower():
     """Dec 27 (the outside audit, N945; E3851). In the test world he is given a Siege tower five tiles from his court and three Spearmen beside it, who board it; six seconds are run. The tower is then set twelve tiles further along the row, the three are stood down as the computers stand their garrisons down (their job set to idle), and half a second is run. Returned: how many boarded, whether each is out, and how many tiles each stands from the tower."""
     async with run.game(SEED, test=True) as pg:
@@ -8031,6 +8042,9 @@ async def check_game():
     tw7, tw7e = await dec27_tower()
     rule('men leave a siege tower where the tower is (E3851; the outside audit, N945; until v278 they were put out where they had boarded): three Spearmen board a Siege tower, the tower is set twelve tiles on and they are stood down; all three are out and none stands more than three tiles from it', tw7.get('inside') == 3 and tw7.get('out') == 3 and max(tw7.get('far') or [99]) <= 3, f"{tw7}")
     rule('the Dec 27 tower test met no error', not tw7e, f'{tw7e}')
+    vw7, vw7e = await dec27_view()
+    rule('only the things in view are walked each frame, and none in view is left out (E3856; his "Build" of Dec 27, N946; until v279 every thing on the map was tested every frame, twice): at three camera places the list is in depth order, every thing and every tree shadow the whole-list test would draw lies inside the slice walked, and at the opening zoom the slice is under half the list', vw7.get('sorted') and all(o['missed'] == 0 and o['shadeMissed'] == 0 and o['seen'] > 0 for o in vw7['out']) and vw7['out'][0]['walked'] * 2 < vw7['out'][0]['all'], f"{vw7}")
+    rule('the Dec 27 view test met no error', not vw7e, f'{vw7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()
