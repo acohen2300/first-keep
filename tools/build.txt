@@ -1,8 +1,13 @@
-# Build (v283: the ghost's mark leaves out the mailbox; his v282 ghost run of Dec 27, 15:19)
-ac130fc
+# Build (v284: his rulings of Dec 27, 16:01 to 16:32, each its own commit: the home water is fresh; and those that follow)
+cb987ad
 index.html
+menu.js
+econ.js
+combat.js
+ai.js
 books/comments.js
 books/citations.js
+books/measure.js
 books/words.js
 tools/check.py
 tools/kept.json

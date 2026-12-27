@@ -862,3 +862,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N948** [design] His two logs of Dec 27 afternoon. 13:44, a 159-minute match on v278 (Desert, Normal, won; 198 wall pieces at m → named by no entry
 - **N949** [design] His second ghost run. Albert, Dec 27, 15:19, a log of 11 minutes on v282 with ?ghost, nothing touched (one inp → named by no entry
 - **N950** [design] His rulings of Dec 27, 16:01, on the twelve calls Claude put to him at 15:40 with a pick on each, and three as → named by no entry
+- **N951** [design] Albert, Dec 27, 16:32, answering Claude's five points and giving the word: "1. Shouldn't they be able to do th → named by no entry

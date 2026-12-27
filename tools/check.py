@@ -3770,6 +3770,16 @@ async def dec26_wave():
             o['stall'] = await J("(() => ({ wave: !!WAR.waves[2], ended: WAVE9.ended, secs: Math.round(FK.K.t - WAVE9.t0), walked: Math.round(WAVE9.d0 - WAVE9.far()), alive: !WAVE9.walker.gone, job: WAVE9.walker.job }))()")
         return o, pg.errors[:2]
 
+async def dec27_pond():
+    """Dec 27 (his "Build", 16:32; N951; E3863). On his Desert seed of that day (4266808428) and on the kept seed laid as Desert and as Plains: the water that does not reach the map's edge but by a river, how much of it counts as fresh, how many sea tiles do, and whether a place for the channel's wheel is found from his court."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        out = []
+        for sd, mp in ((4266808428, 'desert'), (SEED, 'desert'), (SEED, 'plains')):
+            out.append(await pg.evaluate("""([sd, mp]) => { fk.reset(sd, mp); const N = fk.N, sea = new Uint8Array(N * N), Q = [], wet = (k) => H[k] <= 0 && !RUN[k]; for (let i = 0; i < N; i++) for (const k of [i, (N - 1) * N + i, i * N, i * N + N - 1]) if (wet(k) && !sea[k]) { sea[k] = 1; Q.push(k); } while (Q.length) { const k = Q.pop(), i = k % N, j = (k - i) / N; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const x = i + a, y = j + b; if (x < 0 || y < 0 || x >= N || y >= N) continue; const q = y * N + x; if (wet(q) && !sea[q]) { sea[q] = 1; Q.push(q); } } }
+              let inland = 0, fresh = 0, salt = 0; for (let k = 0; k < N * N; k++) { if (wet(k) && !sea[k]) { inland++; if (FK.fresh(k)) fresh++; } else if (sea[k] && FK.fresh(k)) salt++; } return { mp, inland, fresh, salt, spot: !!ECON.chanNear(0, fk.seatOf(0)) }; }""", [sd, mp]))
+        return out, pg.errors[:2]
+
+
 async def dec27_ghost():
     """Dec 27 (his "Continue and proceed. Don't skip.", 11:07; N947; E3860). On the kept seed's page the ghost is switched on (as ?ghost in the link does), a match is begun by the Start verb with Rival on, and two minutes of rule steps are run by hand with nothing else touched. Returned: whether the copy came up on its thread and began the same seed and land with the same count of units; the two minute rows (the match's mark, the copy's, whether they agree, both step times, inputs, faults); the copy's errors; whether the log carries the ghost's rows and their words."""
     async with run.game(SEED, setup=('Normal',), begin=False) as pg:
@@ -8110,6 +8120,9 @@ async def check_game():
     rule('the ghost\'s mark leaves out the menu\'s mail (E3862; his second ghost run, N949: on his phone the copies differed from minute 2 in the mail alone, a tip the phone remembers having shown): the text the mark is taken of holds no mail', gh7.get('mailFree') is True, f"{gh7.get('mailFree')}")
     rule('a slow frame\'s longest part in the log is its own (E3861; his v278 log, N948: frames of 260 to 348 ms whose named part took 2 ms, read a frame late): a rule step made to take 80 ms in a part named ghostSlow gives a slow frame whose longest part is 80 ms or more and is that part', gh7.get('slow') == [[True, True, 'ghostSlow']], f"{gh7.get('slow')}")
     rule('the Dec 27 ghost test met no error', not gh7e, f'{gh7e}')
+    pd7, pd7e = await dec27_pond()
+    rule('the home water is fresh, on a Desert too (E3863; his word of Dec 27, N951: "Our rules are home pocket has a pond"; until v283 the home\'s own water was taken for sea and his Desert match refused the channel 24 times): on his Desert seed, the kept seed as Desert and as Plains, there is inland water, all of it counts as fresh, no sea tile does, and a place for the channel\'s wheel is found from his court', len(pd7) == 3 and all(o['inland'] > 0 and o['fresh'] == o['inland'] and o['salt'] == 0 and o['spot'] for o in pd7), f"{pd7}")
+    rule('the Dec 27 pond test met no error', not pd7e, f'{pd7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()

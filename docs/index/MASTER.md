@@ -58,6 +58,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E31** The land's shape: the seed's relief; the same plain at every home (Z3); the pocket and the middle gr · D380 (N407, N402, N403, N404, N405, N62, N268)
 - **E32** Water from the shape, once: Priority-Flood from the sea (N402), flow to the lowest neighbour, rivers · N402 · N403 · N404 · D32 (N112, N303, N304)
 - **E2897** A river's bed and current (v161; Albert, Dec 8, N633; D479). Each channel tile stamps its disc of ha · N633 · D479 (N633, N62, N635) · D29 (N112)
+- **E3863** the home water is fresh. Every home has its water (the pond, the lake of rounds, the spring or the c · N951
 - **E33** Fords (TC4): where a river crosses a lane from a home to the middle, and once along each river
 - **E1018** every lake has a ford (D374): a shallow bed through its middle, toward the middle of the map, laid w · D374 (N326)
 - **E38** Forest (TF1): Who the map · What where the trees grow (the trees themselves come on floor 3) · Where · D345 (N256, N249, N362, N363, N398, N399)

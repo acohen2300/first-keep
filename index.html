@@ -170,6 +170,8 @@ function makeTerrain(roll) {
   // E31
   for (let k = 0; k < n; k++) if (LK[k] && !LAKER[k]) { const all = [k]; let deep = k; LAKER[k] = 1; for (const q of all) { if (inner[q] > inner[deep]) deep = q; nbr(q, (r) => { if (LK[r] && !LAKER[r]) { LAKER[r] = 1; all.push(r); } }); }
     const a = Math.sqrt((all.length * T * T) / Math.PI); for (const q of all) LAKER[q] = a / D.upm; if (all.length >= NA.least) { const [x, y] = at(deep); lakes.push({ x, y, r: inner[deep], a }); } }
+  { const sea = new Uint8Array(n), Q = [], wet = (k) => H[k] <= 0 && !RUN[k] && !LAKER[k]; for (let i = 0; i < N; i++) for (const k of [i, (N - 1) * N + i, i * N, i * N + N - 1]) if (wet(k) && !sea[k]) { sea[k] = 1; Q.push(k); } for (let p = 0; p < Q.length; p++) nbr(Q[p], (r) => { if (wet(r) && !sea[r]) { sea[r] = 1; Q.push(r); } });
+    for (let k = 0; k < n; k++) if (wet(k) && !sea[k]) { const all = [k]; LAKER[k] = 1; for (const q of all) nbr(q, (r) => { if (wet(r) && !sea[r]) { LAKER[r] = 1; all.push(r); } }); const a = Math.sqrt((all.length * T * T) / Math.PI); for (const q of all) LAKER[q] = a / D.upm; } } // E3863
   for (let k = 0; k < n; k++) if (CL[k] && !up[k]) { const pts = []; let w = 0; for (let q = k; CL[q]; q = to[q]) { pts.push(at(q)); w += CL[q]; if (up[q] > 1) break; up[q] = 2; } if (pts.length > 1) RIV.push({ pts, w: w / pts.length }); }
   // E33
   for (const R of RIV) for (const [x, y] of [...R.pts.filter(([x, y]) => laneDist(x, y) < D.lane).filter((p, i) => i % D.mapgen.ford.every === 0), R.pts[Math.floor(between(roll, [R.pts.length * D.mapgen.ford.from, R.pts.length * D.mapgen.ford.to]))]]) wadeTo(x, y, R.w + D.ford * half, FORD);
