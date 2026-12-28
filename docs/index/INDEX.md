@@ -885,6 +885,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N961 |  | The second thread's copy under his real play, measured on the desk (Claude, Dec 28, 02:10 to 04:00; /home/claude/work/ghost: replayg.py, dbg | opened |
 | N962 |  | The second thread's copy under his longest match, and what it found (Claude, Dec 28, 05:30 to 07:10; /home/claude/work/ghost: replayg.py, re | opened |
 | N963 |  | The whole check of v289's first form and what it showed (Claude, Dec 28, 07:05 to 08:45; /home/claude/work/ring: when.py, hole.py, hole3.py, | opened |
+| N964 |  | Albert, Dec 28, 09:16, answering Claude's status of 07:45 and its three asks (the points are his numbers). \1. Did it move because the peopl | opened |
 
 ## colours
 
@@ -2969,7 +2970,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3871 |  | a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: \look at the bug when they come to attack me they run |  |
 | E3872 |  | the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parking the second thread: \No don't park. Bui |  |
 | E3873 |  | a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: \they have to learn\). The odds a wave is sent on count only what |  |
-| E3874 |  | a computer's wave goes under the To the Death order, and a beaten round teaches its side (Albert, Dec 27, 16:01, N950, on waves that get no  |  |
+| E3874 |  | To the Death is used his way by the computers, not as a default, and a beaten round teaches its side (Albert, Dec 28, 09:16, N964: \To the d |  |
 | E3876 |  | a wave that is losing men and hurting nothing is called home (Claude, Dec 28, on what To the Death cost, N960, N962; his words of Dec 27, N9 |  |
 | E3877 |  | the picture no longer changes when the rules look a group of foes over (found Dec 28 by the second thread's copy, N962: his 148-minute match |  |
 | E3878 |  | a computer keeps its ring shut (found Dec 28 when the whole check of v289 failed the ring's rule, N963). A computer laid its ring (E3868) an |  |

@@ -1,5 +1,15 @@
-# Build (v289's record)
-9f5b44e
+# Build (v290: To the Death is not a default; the computers use it his way and Rival learns his use of it (his words of Dec 28, 09:16, N964; E3874 rewritten))
+63aa7c9
+ai.js
+books/comments.js
+books/citations.js
+books/measure.js
+books/words.js
+tools/check.py
+tools/kept.json
 RULINGS.md
 LIST.md
-tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md

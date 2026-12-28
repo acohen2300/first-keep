@@ -2161,7 +2161,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3233** A computer with no free men for a wave does not send one: the wall step asked for the first of none 
 - **E545** the wave sets out, its guard kept home; a few riders go for the foe's nearest drop-off to draw the d
 - **E2711** A rival no route reaches now is left alone cool s, so the next turn weighs another (Nov 24: red sent
-- **E3874** a computer's wave goes under the To the Death order, and a beaten round teaches its side (Albert, De · N950 · N954 · N957 · N958 · N960 · N796 · D289 (N202, N600, N676, N954, N957)
+- **E3874** To the Death is used his way by the computers, not as a default, and a beaten round teaches its side · N964 · N950 · N960 · N962 · D289 (N202, N600, N676, N954, N957) · D498 (N697, N684, N954, N957) · N954
 - **E3049** a crossing counted (v195, P07): a computer has crossed the water to a foe when a ferry wave of its l
 - **E3805** an ally's wave strikes from its own side (Dec 26, N932; Albert, Dec 24, N867: "The other sides could · N932 · N867
 - **E2773** Allies go together (rule 2): a computer weighs a rival on its own free soldiers and its computer all

@@ -875,3 +875,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N961** [note] The second thread's copy under his real play, measured on the desk (Claude, Dec 28, 02:10 to 04:00; /home/clau → named by no entry
 - **N962** [note] The second thread's copy under his longest match, and what it found (Claude, Dec 28, 05:30 to 07:10; /home/cla → named by no entry
 - **N963** [note] The whole check of v289's first form and what it showed (Claude, Dec 28, 07:05 to 08:45; /home/claude/work/rin → named by no entry
+- **N964** [note] Albert, Dec 28, 09:16, answering Claude's status of 07:45 and its three asks (the points are his numbers). "1. → named by no entry
