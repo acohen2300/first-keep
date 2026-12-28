@@ -1,5 +1,19 @@
-# Build (v285's record)
-4767afe
+# Build (v286: the computers' defence brain on his word of Dec 27, 18:58 (N954), each part its own commit: a computer's wall as the cheapest closed ring; and those that follow)
+10b28fe
+index.html
+menu.js
+econ.js
+combat.js
+ai.js
+books/comments.js
+books/citations.js
+books/measure.js
+books/words.js
+tools/check.py
+tools/kept.json
 RULINGS.md
 LIST.md
-tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md

@@ -3819,6 +3819,25 @@ async def dec27_reach():
           K.t += 1; fell(tree); K.t += D.beats.slow[0] + 1; const set = reach(0), r1 = REACH.get(0); return { found: true, again: r1.t !== t0, has: set.has(tree.k), walk: walkable(tree.k, r1.who) }; })()"""), pg.errors[:2]
 
 
+RING_FLOOD = """(s, B) => { const N = fk.N, h = fk.seatOf(s), foe = units.find((u) => u.side === 0 && !fk.tix(u).Float), W = (D.ai.defence || { window: 40 }).window, ci = h.i + Math.floor(h.n / 2), cj = h.j + Math.floor(h.n / 2), seen = new Set(), Q = [], can = (p) => (FK.walkable(p, foe) || (FK.ebbs ? FK.ebbs(p) : false)) && !(FK.gate ? FK.gate(p) : false) && !B.has(p);
+  for (let y = h.j - 1; y <= h.j + h.n; y++) for (let x = h.i - 1; x <= h.i + h.n; x++) { const k = y * N + x; if (can(k)) { seen.add(k); Q.push(k); } }
+  for (let a = 0; a < Q.length; a++) { const k = Q[a], i = k % N, j = (k - i) / N; if (Math.max(Math.abs(i - ci), Math.abs(j - cj)) > W) return false; for (const [dx, dy] of D.ways) { const x = i + dx, y = j + dy, q = y * N + x; if (x < 0 || y < 0 || x >= N || y >= N || seen.has(q) || !can(q)) continue; if (dx && dy && !(can(j * N + x) && can(y * N + i))) continue; seen.add(q); Q.push(q); } } return true; }"""
+
+
+async def dec27_ring():
+    """Dec 27 (his "They never close boarders" and his yes to the walls by a formula, 18:44 and 18:58; N954; E3868; D762). First, on the kept seed's match after six minutes: the plan of a wall for the computer, and whether a foe on foot, standing by its Town Center with every piece of the plan built, the sands bared and every gate shut, can walk out of the square the plan is made in (on a build without the ring, the old arc is the plan). Then a match begun from the Start sheet on a Coast with three computers, each made a side that walls, run 26 minutes: for each computer, its wall pieces and gate pieces standing, and whether a foe by its Town Center can walk out past what is built."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        J = pg.evaluate
+        plan = await J("""(F) => { const DT = 1 / D.step.hz; for (let i = 0; i < 6 * 60 * D.step.hz; i++) sim(DT); const N = fk.N, s = [1, 2, 3].find((x) => fk.seatOf(x)), neu = typeof AI.ringPlan === 'function', P = neu ? AI.ringPlan(s) : AI.wallPlan(fk.seatOf(s)); if (!P) return { neu, plan: null };
+          return { neu, pieces: P.length, gates: P.filter(([, c]) => fk.tix({ kind: 'bld', code: c }).Gate).length, closed: (0, eval)('(' + F + ')')(s, new Set(P.map(([k]) => k))), placeable: P.filter(([k, c]) => ECON.canPlace(c, k % N, Math.floor(k / N), s)).length }; }""", RING_FLOOD)
+        e1 = pg.errors[:2]
+    async with run.game(SEED, setup=('Normal',), begin=False) as pg:
+        J = pg.evaluate
+        await J("(() => { Math.random = () => (%d + 0.5) / 4294967296; MENU.S.opt.rival = false; MENU.S.opt.len = 0; MENU.S.opt.map = 1 + Object.keys(D.maps).indexOf('coast'); MENU.act('start'); for (const s of [1, 2, 3]) AI.per(s).walls = true; return 0; })()" % SEED)
+        built = await J("""(F) => { const DT = 1 / D.step.hz; for (let i = 0; i < 26 * 60 * D.step.hz; i++) sim(DT); const flood = (0, eval)('(' + F + ')'); return [1, 2, 3].map((s) => { if (!fk.seatOf(s)) return { s, fallen: true }; const M = blds().filter((b) => b.side === s && b.done >= 1); return { s, walls: M.filter((b) => fk.tix(b).Line).length, gates: M.filter((b) => fk.tix(b).Gate).length, closed: flood(s, new Set()), vil: ECON.villagersOf(s).length }; }); }""", RING_FLOOD)
+        return {'plan': plan, 'built': built}, (e1 + pg.errors[:2])
+
+
 async def dec27_ghost():
     """Dec 27 (his "Continue and proceed. Don't skip.", 11:07; N947; E3860). On the kept seed's page the ghost is switched on (as ?ghost in the link does), a match is begun by the Start verb with Rival on, and two minutes of rule steps are run by hand with nothing else touched. Returned: whether the copy came up on its thread and began the same seed and land with the same count of units; the two minute rows (the match's mark, the copy's, whether they agree, both step times, inputs, faults); the copy's errors; whether the log carries the ghost's rows and their words."""
     async with run.game(SEED, setup=('Normal',), begin=False) as pg:
@@ -8172,6 +8191,10 @@ async def check_game():
     rc7, rc7e = await dec27_reach()
     rule('a felled tree does not have the map of where a side can reach worked out whole again (E3867; his "seems to be going slow" of Dec 27, N954: the felled tree\'s tile was already joined to each side\'s map on the spot, and the map was still flooded again over the whole land at the next asking ten seconds on, 7 to 15 ms on the desk each time, for nothing): a tree beside his reach is felled and eleven seconds pass: the map is not worked out again, and it holds the tree\'s tile', rc7.get('found') is True and rc7.get('again') is False and (rc7.get('has') is True or rc7.get('walk') is False), f"{rc7}")
     rule('the Dec 27 reach test met no error', not rc7e, f'{rc7e}')
+    rg7, rg7e = await dec27_ring()
+    rule('a computer plans its wall as a closed ring (E3868, D762; his words of Dec 27, N954: "They never close boarders"; until v285 the plan was an arc of a fixed circle some 144 degrees wide): on the kept seed after six minutes the plan has pieces, every piece can be placed, it has its two gates, and with every piece built, the sands bared and the gates shut a foe by the Town Center cannot walk out of the square the plan is made in', bool(rg7['plan'].get('neu')) and rg7['plan'].get('pieces', 0) > 0 and rg7['plan'].get('placeable') == rg7['plan'].get('pieces') and rg7['plan'].get('gates') == 2 and rg7['plan'].get('closed') is True, f"{rg7['plan']}")
+    rule('and builds it (E3868; in his v283 match of Dec 27 two of three computers built no piece and none closed, N954): three computers that wall, on a Coast, 26 minutes: each still stands, has more than 30 wall pieces and at least three gate pieces standing and more than 40 villagers, and a foe by its Town Center cannot walk out past what is built', len(rg7['built']) == 3 and all(not b.get('fallen') and b['walls'] > 30 and b['gates'] >= 3 and b['vil'] > 40 and b['closed'] is True for b in rg7['built']), f"{rg7['built']}")
+    rule('the Dec 27 ring test met no error', not rg7e, f'{rg7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()
