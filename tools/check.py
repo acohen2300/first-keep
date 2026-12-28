@@ -3853,6 +3853,19 @@ async def dec27_learn():
         return r, pg.errors[:2]
 
 
+async def dec27_siege():
+    """Dec 27 (his "they run when they get to my hit radius", 18:37, and "a strong offensive", 19:56; N954, N957, N958; E3871). A match begun from the Start sheet on Plains with three computers; his town is given the ring the computers' planner makes for it, every piece built by the test, and 24 Archers on hold inside; nothing else is touched for 19 minutes. Returned: whether his town read as shut at the start, each wave at him that ended (when, whose, men sent, men left, why), and whether each computer has noted his wall."""
+    async with run.game(SEED, setup=('Normal',), begin=False) as pg:
+        J = pg.evaluate
+        if not await J("typeof AI.ringPlan === 'function'"): return {'old': True}, pg.errors[:2]
+        made = await J("""(F) => { Math.random = () => (%d + 0.5) / 4294967296; MENU.S.opt.rival = false; MENU.S.opt.len = 0; MENU.S.opt.map = 1 + Object.keys(D.maps).indexOf('plains'); MENU.act('start'); const N = fk.N, h = fk.seatOf(0), P = AI.ringPlan(0); if (!P) return null;
+          for (const [k, c] of P) { const t = ECON.site(0, c, k %% N, Math.floor(k / N)); if (t) { t.done = 1; t.hp = t.hpMax; } } const arch = Object.keys(D.train).find((c) => FK.SH[c] && FK.SH[c].class === 'Archers'), S = []; for (let n = 0; n < 24; n++) { const u = fk.spawn(arch, 0, (h.j + h.n + 2 + (n %% 3)) * N + h.i - 4 + Math.floor(n / 3), fk.rng); if (u) S.push(u); } WAR.hold(S); SIDES[0].store.food += 20000;
+          window.WEND7 = []; FK.on('wave', (side, w, how) => { if (w && w.to === 0) WEND7.push([Math.round(K.t), side, w.n0, w.S ? w.S.filter((u) => !u.gone).length : null, how || 'recalled']); }); window.FLOOD7 = (0, eval)('(' + F + ')'); return [P.length, S.length, FLOOD7(0, new Set())]; }""" % SEED, RING_FLOOD)
+        if not made: return {'made': None}, pg.errors[:2]
+        r = await J("""() => { const DT = 1 / D.step.hz; for (let i = 0; i < 19 * 60 * D.step.hz; i++) sim(DT); return { ends: WEND7, noted: [1, 2, 3].map((s) => !!AI.mind[s].walled), shut: FLOOD7(0, new Set()) }; }""")
+        return {'made': made, **r}, pg.errors[:2]
+
+
 async def dec27_ghost():
     """Dec 27 (his "Continue and proceed. Don't skip.", 11:07; N947; E3860). On the kept seed's page the ghost is switched on (as ?ghost in the link does), a match is begun by the Start verb with Rival on, and two minutes of rule steps are run by hand with nothing else touched. Returned: whether the copy came up on its thread and began the same seed and land with the same count of units; the two minute rows (the match's mark, the copy's, whether they agree, both step times, inputs, faults); the copy's errors; whether the log carries the ghost's rows and their words."""
     async with run.game(SEED, setup=('Normal',), begin=False) as pg:
@@ -8218,6 +8231,9 @@ async def check_game():
     rule('Rival reads his wall and how he strikes, and the mirror takes his wall for its own (E3870; his words of Dec 27, N954: "The one who mirrors me should atleast be watching my walls and copying me"; until v285 the mirror took walls as yes or no and at most four towers): three kept matches with his wall 18.4 tiles out, three gates, six towers, closed, nine strikes in ten from the flank, with riders: his habits read 18.4, 3, closed, flank, Riders, walled; the mirror is dealt walls, a yard of 18, three gates and six towers', not ln7.get('old') and ln7.get('habits') == [18.4, 3, True, 'flank', 'Riders', True] and ln7.get('mirror') == ['mirror', True, 18, 3, 6], f"habits [wall out, gates, closed, way, strikes with, walled] {ln7.get('habits')}; the mirror [role, walls, yard, gates, towers] {ln7.get('mirror')}")
     rule('a computer whose plan gives its yard plans its ring by it (E3870, E3868): on the kept seed after six minutes the ring planned with a yard of 15 tiles comes nearer its Town Center than the ring planned with the book\'s 22', not ln7.get('old') and bool(ln7.get('ring')) and ln7['ring'][3] < ln7['ring'][1], f"[pieces, nearest piece] by the book, then [pieces, nearest piece] with a yard of 15: {ln7.get('ring')}")
     rule('the Dec 27 learning test met no error', not ln7e, f'{ln7e}')
+    sg7, sg7e = await dec27_siege()
+    rule('a wave with nothing to break a wall does not go at a town that is walled shut (E3871; his words of Dec 27, N954: "they run when they get to my hit radius"; watched, N958: on v286 five waves went at such a town in 19 minutes and four were called home stalled with their men routed): his town walled shut with 24 Archers on hold, three computers at war with him, 19 minutes: the town read as shut and still does, no wave at him is called home stalled, at most one wave at him has ended, and every computer has noted his wall', not sg7.get('old') and bool(sg7.get('made')) and sg7['made'][2] is True and sg7.get('shut') is True and not any(e[4] == 'stalled' for e in sg7.get('ends', [])) and len(sg7.get('ends', [])) <= 1 and all(sg7.get('noted', [False])), f"{sg7}")
+    rule('the Dec 27 siege test met no error', not sg7e, f'{sg7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()
