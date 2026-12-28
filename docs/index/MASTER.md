@@ -2044,7 +2044,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E244** each yield's camp: the drop-off that takes it in
 - **E1400** each match deals every computer its plan from the match seed (D390, N460): a number stream of its ow · D390 (N460, N202) · N460
 - **E2460** after every side's plan is dealt, each draws two more from the same stream (D390), so the plans deal · D390 (N460, N202)
-- **E3040** a Rival match is dealt (v195, P07; D498): every computer is dealt as ever from the seed, then given  · D498 (N697, N684)
+- **E3040** a Rival match is dealt (v195, P07; D498): every computer is dealt as ever from the seed, then given  · D498 (N697, N684, N954, N957)
 - **E2692** Each computer is named after the personality it was dealt this match (Albert, Nov 22 18:55, option a
 - **E245** a spot: the nearest free footprint to a point, searched in rings, kept off the home's own ring so th
 - **E2461** a spot (D390, Albert Nov 21: the enemies do the same thing every game): each ring round the point is · D390 (N460, N202)
@@ -2054,6 +2054,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E331** an arc of wall round the Town Center facing the middle, four-connected; its two squares nearest the 
 - **E3553** A gate is three tiles wide (P31 item 156; ruled triple, N808). It lies along the wall: the axis is t · P31 (N150, N176) · N808
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956) · N955
+- **E3870** Rival learns from more than who won (Albert, Dec 27, N954: "Have the rival mode learn from wall plac · N954 · N957 · D498 (N697, N684, N954, N957)
 - **E3869** a computer's towers stand where they cover the most of its wall (Albert, Dec 27, N954: "why do the c · N954 · D762 (N954, N955, N956) · N956
 - **E434** the narrowest gap on the road to a foe (Mid's gapOnRoad): from D251 ai.from tiles out to half way, e · D251 (N190)
 - **E435** the computer holds a gap (Mid's chokeClaim): once each D251 ai.every, with enough idle foot, files d · D251 (N190)
@@ -2161,12 +2162,12 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E522** The computer's relations (Mid's aiDiplomacy, allyDuty, peaceAll): its personality's bold and the dif · D304 (N202) · D285 (N198, N199, N202)
 - **E3510** P17, item 83 (Albert, Dec 15, N677: a computer may make him its vassal, "Sure why not."): a computer · P17 (N150) · N677
 - **E523** Dynamic Diplomacy (Mid's LEAGUE, leagueTick): when one side runs far ahead, the others (not the play
-- **E3037** Rival mode's play log (v195, P07; D498; N697): a record of the match in hand, one entry a side: its  · D498 (N697, N684) · N697
+- **E3037** Rival mode's play log (v195, P07; D498; N697): a record of the match in hand, one entry a side: its  · D498 (N697, N684, N954, N957) · N697
 - **E3844** an error in the Rival's memory no longer empties it. The safety net caught any error in reading or f
 - **E3044** Rival mode's safety net (v195; Albert, Dec 19: "implement built in safety nets"): the game calls its
 - **E3586** Rival mode's safety net, narrowed (Dec 21; the outside audit's fix list, item 3; Albert, N831: "Buil · N831
 - **E3846** only an ordinary match is filed. A Siege, a Silk Road, a Last Keep or a Turtle match was filed like 
-- **E3038** a match is filed (v195, P07): at its end, or at the next match's start if it was left. Shorter than  · D498 (N697, N684)
+- **E3038** a match is filed (v195, P07): at its end, or at the next match's start if it was left. Shorter than  · D498 (N697, N684, N954, N957)
 - **E3707** A match is filed once (the review of Dec 24, finding W10; N890). E3038: a match is filed at its end, · W10 (N524, N189, N873) · N890
 - **E3845** a plan is marked as having worked only when it beat him. A surviving computer's plans were credited 
 - **E3039** his habits (v195, P07): from his side's entries in the play log, the newest weighing most: his villa

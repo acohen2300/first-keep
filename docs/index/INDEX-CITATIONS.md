@@ -865,6 +865,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N951** [design] Albert, Dec 27, 16:32, answering Claude's five points and giving the word: "1. Shouldn't they be able to do th → named by no entry
 - **N952** [note] Albert, Dec 27, 16:01, on boats: "The problem with boats is that I make them and they just vanish."; 16:32: "5 → E3864
 - **N953** [note] Albert, Dec 27, 16:43, with the log of an eleven-minute ghost run on v283 (seed 252180599, Desert, his iPhone, → named by no entry
-- **N954** [note] Albert, Dec 27: 17:40, with a 46-minute log of a v283 match (Desert, seed 4199760036): "I'm playing - seems to → D762
+- **N954** [note] Albert, Dec 27: 17:40, with a 46-minute log of a v283 match (Desert, seed 4199760036): "I'm playing - seems to → D498, D762
 - **N955** [web] Walling in strategy games, looked up Dec 27 on his word ("try to find better smarter and more advanced math fo → D762
 - **N956** [web] Placing towers by coverage, looked up Dec 27 on his word ("How do those tower defense games work?", "find bett → D762
+- **N957** [note] Albert, Dec 27, 19:56, after Claude listed walls, towers, the mirror's wall and what Rival would keep for defe → D498
