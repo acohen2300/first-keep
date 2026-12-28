@@ -372,6 +372,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1014** what a side can walk to is kept through building changes for one slow beat (D-beats.slow): before, e
 - **E2734** A side with no Town Center left may raise one again whatever its age or the limit, and its reach sta
 - **E3530** The reach's flood walks the eight ways itself and passes over a tile already reached before asking a · N792
+- **E3867** a felled tree or an emptied find does not have a side's reach worked out whole again (his v283 logs  · N954
 - **E978** a tile that opens (a tree felled, a rock mined out) joins each side's reach where it touches it, flo
 - **E2580** the land's regions (routes2, Nov 21): every tile one walker or another might stand on, labelled by t
 - **E2581** regions() labels them for the most able walker, so a goal it calls out of reach is out of reach for  · D350 (N17, N173, N262, N263, N633, N634)

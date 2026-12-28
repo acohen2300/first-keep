@@ -875,6 +875,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N951 |  | Albert, Dec 27, 16:32, answering Claude's five points and giving the word: \1. Shouldn't they be able to do the same things as me? Yes look  | opened |
 | N952 |  | Albert, Dec 27, 16:01, on boats: \The problem with boats is that I make them and they just vanish.\; 16:32: \5. Look into boats.\ and \Build | opened |
 | N953 |  | Albert, Dec 27, 16:43, with the log of an eleven-minute ghost run on v283 (seed 252180599, Desert, his iPhone, the match begun and nothing t | opened |
+| N954 |  | Albert, Dec 27: 17:40, with a 46-minute log of a v283 match (Desert, seed 4199760036): \I'm playing - seems to be going slow.\; 18:35, with  | opened |
 
 ## colours
 
@@ -2952,6 +2953,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3864 |  | boats that vanish: they foundered (his words of Dec 27, N952). Three things. The sea takes time to rise after a lull too: the time a wind ha | N952; N687 |
 | E3865 |  | the ghost's mark is of the match and not of the menu. His third ghost run (Dec 27, 16:43, v283, eleven minutes with nothing touched; N953):  |  |
 | E3866 |  | men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: \if I tap a location for a group to go to, and some overflow to  |  |
+| E3867 |  | a felled tree or an emptied find does not have a side's reach worked out whole again (his v283 logs of Dec 27, N954). Where a side can reach |  |
 
 ## ground
 
