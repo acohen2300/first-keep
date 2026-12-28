@@ -1,19 +1,5 @@
-# Build (v285: his rulings of Dec 27 continued, each its own commit: men sent to a spot stay on its side of a wall; and those that follow)
-b24ba5c
-index.html
-menu.js
-econ.js
-combat.js
-ai.js
-books/comments.js
-books/citations.js
-books/measure.js
-books/words.js
-tools/check.py
-tools/kept.json
+# Build (v285's record)
+4767afe
 RULINGS.md
 LIST.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
+tools/kept.json
