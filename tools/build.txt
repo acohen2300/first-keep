@@ -1,15 +1,5 @@
-# Build (v294: a wall piece can be tapped: what the finger is on wins, a wall catches the tap of men who can hurt it, Siege towers sent to a wall are said and logged, a primed piece stays primed; his words of Dec 28 17:00 and "Build." of 17:24, N968; E3884, E3885, E3886)
-5168949
-index.html
-menu.js
-combat.js
-books/measure.js
-books/words.js
-books/comments.js
-books/citations.js
-tools/check.py
+# Build (v294's record)
+6346319
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
