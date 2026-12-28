@@ -1770,6 +1770,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E999** one route for a whole order (Albert Nov 11, N325: 'clean up how army is controlled wholly'): a soldi · N325 · D372 (N325) · N25
 - **E3663** A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for ord · N874 · D372 (N325)
 - **E1000** the route of an order: the soldier nearest the middle of the group finds the way once; each other so · D372 (N325) · N447
+- **E3882** a move to ground his men cannot reach is not refused (Dec 28; found in his v290 match, N966: "they w · N966
 - **E3187** v198, P25, the open list's item 139 ("Tap to move and they don't move", never reproduced; found by a · P25 (N150, N176)
 - **E1001** a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it ca · D372 (N325) · J50 (N325, N465, N656, N909)
 - **E391** a foe building in the way is struck (Mid's findBlocker)

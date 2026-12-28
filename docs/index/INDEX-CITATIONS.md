@@ -877,3 +877,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N963** [note] The whole check of v289's first form and what it showed (Claude, Dec 28, 07:05 to 08:45; /home/claude/work/rin → named by no entry
 - **N964** [note] Albert, Dec 28, 09:16, answering Claude's status of 07:45 and its three asks (the points are his numbers). "1. → named by no entry
 - **N965** [note] Albert, Dec 28, 10:24 to 11:49, as v290 was in its whole check. 10:24: "It would be better to wait for. V290 f → named by no entry
+- **N966** [note] Albert, Dec 28, 14:17 to 14:55. 14:17, with the log of a v290 match (Desert, seed 1058455664, 253 minutes, won → named by no entry

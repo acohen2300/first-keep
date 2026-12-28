@@ -887,6 +887,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N963 |  | The whole check of v289's first form and what it showed (Claude, Dec 28, 07:05 to 08:45; /home/claude/work/ring: when.py, hole.py, hole3.py, | opened |
 | N964 |  | Albert, Dec 28, 09:16, answering Claude's status of 07:45 and its three asks (the points are his numbers). \1. Did it move because the peopl | opened |
 | N965 |  | Albert, Dec 28, 10:24 to 11:49, as v290 was in its whole check. 10:24: \It would be better to wait for. V290 for the ghost and reg play.\ 10 | opened |
+| N966 |  | Albert, Dec 28, 14:17 to 14:55. 14:17, with the log of a v290 match (Desert, seed 1058455664, 253 minutes, won, Rival on): \Long one\; 14:18 | opened |
 
 ## colours
 
@@ -2978,6 +2979,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3879 |  | the land is painted soft first when there is no old picture to show (Dec 28; line 3 of the list, the land's drawing, first part; N965; D363  |  |
 | E3880 |  | the log says what was painted around each minute's slowest frame (Dec 28, N965). His phone's logs gave, for a minute's slowest frame, the ms |  |
 | E3881 |  | the land's timer rests while nothing lies on it (Dec 28; D363 rest, Claude's call for him to overturn; N965). The land's kept picture was pa |  |
+| E3882 |  | a move to ground his men cannot reach is not refused (Dec 28; found in his v290 match, N966: \they went in for attack or were in the middle  |  |
 
 ## ground
 
