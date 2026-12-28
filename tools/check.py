@@ -3853,17 +3853,73 @@ async def dec27_learn():
         return r, pg.errors[:2]
 
 
+def _rounds7(starts):
+    R = []
+    for t, _s, n, _d in starts:
+        if R and t - R[-1][0] <= 5: R[-1][1] += n
+        else: R.append([t, n])
+    return R
+def _left7(d):
+    ends, seen, bad = d.get('ends', []), {}, []
+    for t, s, n, dth in d.get('starts', []):
+        k = seen.get(s, 0); seen[s] = k + 1; mine = [e for e in ends if e[1] == s]
+        if dth == n and k < len(mine) and mine[k][4] in ('broke', 'stalled', 'lost') and mine[k][3] is not None and mine[k][3] >= max(1, n * d.get('broke', 0)): bad.append(mine[k])
+    return bad
+
+
 async def dec27_siege():
-    """Dec 27 (his "they run when they get to my hit radius", 18:37, and "a strong offensive", 19:56; N954, N957, N958; E3871). A match begun from the Start sheet on Plains with three computers; his town is given the ring the computers' planner makes for it, every piece built by the test, and 24 Archers on hold inside; nothing else is touched for 19 minutes. Returned: whether his town read as shut at the start, each wave at him that ended (when, whose, men sent, men left, why), and whether each computer has noted his wall."""
+    """Dec 27 (his "they run when they get to my hit radius", 18:37, and "a strong offensive", 19:56; N954, N957, N958, N960; E3871, E3873, E3874). A match begun from the Start sheet on Plains with three computers; his town is given the ring the computers' planner makes for it, every piece built by the test, and 24 Archers on hold inside; nothing else is touched for 19 minutes. Returned: whether his town read as shut at the start, each wave at him as it set out (when, whose, men, how many of them under the To the Death order), each wave at him that ended (when, whose, men sent, men left, why), what each computer remembers of his strength, the share of a wave left at which a side calls it home, and how long a side remembers."""
     async with run.game(SEED, setup=('Normal',), begin=False) as pg:
         J = pg.evaluate
         if not await J("typeof AI.ringPlan === 'function'"): return {'old': True}, pg.errors[:2]
         made = await J("""(F) => { Math.random = () => (%d + 0.5) / 4294967296; MENU.S.opt.rival = false; MENU.S.opt.len = 0; MENU.S.opt.map = 1 + Object.keys(D.maps).indexOf('plains'); MENU.act('start'); const N = fk.N, h = fk.seatOf(0), P = AI.ringPlan(0); if (!P) return null;
           for (const [k, c] of P) { const t = ECON.site(0, c, k %% N, Math.floor(k / N)); if (t) { t.done = 1; t.hp = t.hpMax; } } const arch = Object.keys(D.train).find((c) => FK.SH[c] && FK.SH[c].class === 'Archers'), S = []; for (let n = 0; n < 24; n++) { const u = fk.spawn(arch, 0, (h.j + h.n + 2 + (n %% 3)) * N + h.i - 4 + Math.floor(n / 3), fk.rng); if (u) S.push(u); } WAR.hold(S); SIDES[0].store.food += 20000;
-          window.WEND7 = []; FK.on('wave', (side, w, how) => { if (w && w.to === 0) WEND7.push([Math.round(K.t), side, w.n0, w.S ? w.S.filter((u) => !u.gone).length : null, how || 'recalled']); }); window.FLOOD7 = (0, eval)('(' + F + ')'); return [P.length, S.length, FLOOD7(0, new Set())]; }""" % SEED, RING_FLOOD)
+          window.WEND7 = []; window.WGO7 = []; window.WSEEN7 = new WeakSet(); FK.on('wave', (side, w, how) => { if (w && w.to === 0) WEND7.push([Math.round(K.t), side, w.n0, w.S ? w.S.filter((u) => !u.gone).length : null, how || 'recalled']); }); window.FLOOD7 = (0, eval)('(' + F + ')'); return [P.length, S.length, FLOOD7(0, new Set())]; }""" % SEED, RING_FLOOD)
         if not made: return {'made': None}, pg.errors[:2]
-        r = await J("""() => { const DT = 1 / D.step.hz; for (let i = 0; i < 19 * 60 * D.step.hz; i++) sim(DT); return { ends: WEND7, noted: [1, 2, 3].map((s) => !!AI.mind[s].walled), shut: FLOOD7(0, new Set()) }; }""")
+        r = await J("""() => { const DT = 1 / D.step.hz; for (let i = 0; i < 19 * 60 * D.step.hz; i++) { sim(DT); for (const s of [1, 2, 3]) { const w = WAR.waves[s]; if (w && w.S && w.to === 0 && !WSEEN7.has(w)) { WSEEN7.add(w); WGO7.push([Math.round(K.t), s, w.S.length, w.S.filter((u) => u.heart === 'death').length]); } } }
+          return { starts: WGO7, ends: WEND7, saw: [1, 2, 3].map((s) => Math.round((((AI.mind[s] || {}).saw || {})[0] || {}).q || 0)), broke: D.ai.wave.broke, mind: D.ai.wave.mind || 0 }; }""")
         return {'made': made, **r}, pg.errors[:2]
+
+
+async def dec27_probe():
+    """Dec 27 (E3871: one probe on foot, then only with the means). The same match and ring as dec27_siege, but his wall is made too strong to fall in the time and he has no archers. When the first waves at him are out and have reached his wall, every man of them is removed by the test, as if shot from behind the wall; then 8 minutes run with the town still shut, a piece of his wall is taken down, and up to 8 more minutes run. Returned: whether a first wave went at the shut town, whether each side whose wave ended there noted the beating, the waves at him that set out while the town stood shut after it (when, whose, men, engines among them, pioneers with them), whether the town read as shut until the piece came down, and whether a wave set out at him once it was open."""
+    async with run.game(SEED, setup=('Normal',), begin=False) as pg:
+        J = pg.evaluate
+        if not await J("typeof AI.ringPlan === 'function' && typeof AI.shutIn === 'function'"): return {'old': True}, pg.errors[:2]
+        made = await J("""() => { Math.random = () => (%d + 0.5) / 4294967296; MENU.S.opt.rival = false; MENU.S.opt.len = 0; MENU.S.opt.map = 1 + Object.keys(D.maps).indexOf('plains'); MENU.act('start'); const N = fk.N, P = AI.ringPlan(0); if (!P) return null; window.WALL7 = [];
+          for (const [k, c] of P) { const t = ECON.site(0, c, k %% N, Math.floor(k / N)); if (t) { t.done = 1; t.hpMax *= 1000; t.hp = t.hpMax; WALL7.push(t); } } SIDES[0].store.food += 20000; window.WGO7 = []; window.WSEEN7 = new WeakSet();
+          window.SEE7 = () => { for (const s of [1, 2, 3]) { const w = WAR.waves[s]; if (w && w.S && w.to === 0 && !WSEEN7.has(w)) { WSEEN7.add(w); WGO7.push([Math.round(K.t), s, w.S.length, w.S.filter((u) => FK.SH[u.code].class === 'Engines').length, w.pio ? w.pio.P.length : 0, AI.shutIn(0)]); } } }; return [P.length, AI.shutIn(0)]; }""" % SEED)
+        if not made: return {'made': None}, pg.errors[:2]
+        r = await J("""() => { const DT = 1 / D.step.hz, HZ = D.step.hz, out = () => [1, 2, 3].map((s) => WAR.waves[s]).filter((w) => w && w.S && w.to === 0); let i = 0;
+          for (; i < 12 * 60 * HZ && !out().length; i++) { sim(DT); SEE7(); } const first = WGO7.length, t0 = K.t; for (let n = 0; n < 4 * 60 * HZ && !out().some((w) => w.S.some((u) => !u.gone && WALL7.some((b) => Math.hypot(b.bx - u.bx, b.by - u.by) < 3 * D.tile))); n++) { sim(DT); SEE7(); }
+          const hit = out().map((w) => [w.S[0] ? w.S[0].side : 0, w.S.length, w.S.filter((u) => FK.SH[u.code].class === 'Engines').length, w.pio ? w.pio.P.length : 0]); for (const w of out()) for (const u of w.S.slice()) { u.hp = 0; u.gone = true; const k = units.indexOf(u); if (k >= 0) units.splice(k, 1); } for (let n = 0; n < 20 * HZ; n++) { sim(DT); SEE7(); }
+          const noted = hit.map(([s]) => ((AI.mind[s] || {}).beaten || {})[0] != null), mark = WGO7.length; let shutAll = AI.shutIn(0); for (let n = 0; n < 8 * 60 * HZ; n++) { sim(DT); SEE7(); if (n %% (10 * HZ) === 0) shutAll = shutAll && AI.shutIn(0); }
+          const while_ = WGO7.slice(mark), wl = WALL7.find((b) => !b.gone && b.hp > 0); harm(wl, wl.hp + 1); const m2 = WGO7.length; let after = null; for (let n = 0; n < 8 * 60 * HZ && WGO7.length === m2; n++) { sim(DT); SEE7(); } after = WGO7.slice(m2)[0] || null;
+          return { first: WGO7.slice(0, mark), hit, noted, shut: while_, shutAll, open: !AI.shutIn(0), after }; }""".replace('%%', '%'))
+        return {'made': made, **r}, pg.errors[:2]
+
+
+async def dec27_ghostin():
+    """Dec 27 (his ruling of 16:01 on the rules on a second thread, "No don't park. Build it", N950, and "You must start the hard builds tonight", 22:04, N959; E3872; the first stage). On the kept seed's page the ghost is switched on and a match begun by the Start verb; after twenty seconds the Jobs tab is pressed and two of his people are sent to wood by the Jobs row's own plus button, pressed twice, each as a finger presses it; the match is run to its third minute by hand. Returned: the wood-cutters before and after the presses, the inputs journaled, and the second and third minute rows (whether the copy's mark agrees with the match's, inputs given)."""
+    async with run.game(SEED, setup=('Normal',), begin=False) as pg:
+        J = pg.evaluate
+        if not await J("typeof fk.ghostOn === 'function'"): return {'old': True}, pg.errors[:2]
+        await J("fk.ghostOn().then(() => 0)")
+        await J("(() => { MENU.S.opt.rival = false; MENU.act('start'); fk.pause(true); return 0; })()")
+        g = {}
+        for _ in range(120):
+            await asyncio.sleep(0.25); g = await J("fk.ghost()")
+            if g['begun'] or g['errors']: break
+        o = {'up': g['up'], 'begun': bool(g['begun']), 'rows': {}}
+        o['press'] = await J("""(() => { const DT = 1 / D.step.hz; for (let i = 0; i < 20 * D.step.hz; i++) sim(DT); MENU.render(true); const was = ECON.jobs(0).wood || 0, tab = document.querySelector('[data-v="mtab|Jobs|"]'); if (!tab) return { button: false, tab: false }; tab.click(); MENU.render(true); const b = document.querySelector('[data-v="jpm|wood:1|"]'); if (!b) return { button: false, tab: true }; b.click(); MENU.render(true); (document.querySelector('[data-v="jpm|wood:1|"]') || b).click(); for (let i = 0; i < 5 * D.step.hz; i++) sim(DT); return { button: true, was, now: ECON.jobs(0).wood || 0, ins: MENU.log.ins.length }; })()""")
+        for m in (1, 2, 3):
+            await J("(m) => { const DT = 1 / D.step.hz, hz = D.step.hz; while (Math.round(FK.K.t * hz) < m * D.log.row * hz) sim(DT); return 0; }", m)
+            for _ in range(240):
+                await asyncio.sleep(0.25); g = await J("fk.ghost()"); r = g['rows'].get(str(m))
+                if (r and r.get('here') and r.get('there')) or g['errors']: break
+            o['rows'][m] = [r.get('same'), r.get('inputs')] if r else None
+        o['errors'] = g['errors'][:2]; o['parted'] = g.get('parted')
+        return o, pg.errors[:2]
 
 
 async def dec27_ghost():
@@ -8232,8 +8288,15 @@ async def check_game():
     rule('a computer whose plan gives its yard plans its ring by it (E3870, E3868): on the kept seed after six minutes the ring planned with a yard of 15 tiles comes nearer its Town Center than the ring planned with the book\'s 22', not ln7.get('old') and bool(ln7.get('ring')) and ln7['ring'][3] < ln7['ring'][1], f"[pieces, nearest piece] by the book, then [pieces, nearest piece] with a yard of 15: {ln7.get('ring')}")
     rule('the Dec 27 learning test met no error', not ln7e, f'{ln7e}')
     sg7, sg7e = await dec27_siege()
-    rule('a wave with nothing to break a wall does not go at a town that is walled shut (E3871; his words of Dec 27, N954: "they run when they get to my hit radius"; watched, N958: on v286 five waves went at such a town in 19 minutes and four were called home stalled with their men routed): his town walled shut with 24 Archers on hold, three computers at war with him, 19 minutes: the town read as shut and still does, no wave at him is called home stalled, at most one wave at him has ended, and every computer has noted his wall', not sg7.get('old') and bool(sg7.get('made')) and sg7['made'][2] is True and sg7.get('shut') is True and not any(e[4] == 'stalled' for e in sg7.get('ends', [])) and len(sg7.get('ends', [])) <= 1 and all(sg7.get('noted', [False])), f"{sg7}")
+    rule('a wave at a walled town breaks in or stays away, and a side whose wave was broken remembers it (E3871, E3873; his words of Dec 27, N954: "they run when they get to my hit radius"; watched, N958: on v286 five waves went at such a town in 19 minutes and four were called home stalled with their men routed): his town walled shut with 24 Archers on hold, three computers at war with him, 19 minutes: the town read as shut at the start, waves at him ended, none was called home stalled, and every side whose wave was broken holds a memory of his strength', not sg7.get('old') and bool(sg7.get('made')) and sg7['made'][2] is True and len(sg7.get('ends', [])) > 0 and not any(e[4] == 'stalled' for e in sg7['ends']) and all(sg7.get('saw', [0, 0, 0])[e[1] - 1] > 0 for e in sg7['ends'] if e[4] == 'broke'), f"{sg7}")
+    rule('a computer\'s wave goes under the To the Death order and each round sent after a beating is larger (E3874; his question of Dec 27, N950: "Does the computer use hold and to the death?"; N957: "they have to learn"): in the same match every wave at him set out with all its men under that order, none of them was called home with more than the broke share of its men left, and each round of waves that set out within the remembering time of the round before it was larger than that round', not sg7.get('old') and len(sg7.get('starts', [])) > 0 and all(st[3] == st[2] > 0 for st in sg7['starts']) and not _left7(sg7) and all(b[1] > a[1] for a, b in zip(_rounds7(sg7['starts']), _rounds7(sg7['starts'])[1:]) if b[0] - a[0] <= sg7.get('mind', 0)), f"{sg7} rounds {_rounds7(sg7.get('starts', []))} left {_left7(sg7)}")
     rule('the Dec 27 siege test met no error', not sg7e, f'{sg7e}')
+    pb7, pb7e = await dec27_probe()
+    rule('one probe on foot at a town walled shut, then only with the means (E3871): his wall too strong to fall and the first waves at it removed as if shot from behind it: a first wave did go, each side whose wave ended there noted the beating, in the 8 minutes after it no side so beaten set out at him again without engines or pioneers while the town stood shut (a side not yet beaten there has its own one probe), and once a piece of the wall was down a wave set out again', not pb7.get('old') and bool(pb7.get('made')) and pb7['made'][1] is True and len(pb7.get('first', [])) > 0 and len(pb7.get('hit', [])) > 0 and all(pb7.get('noted', [False])) and pb7.get('shutAll') is True and not any(w[3] == 0 and w[4] == 0 and w[1] in [h[0] for h in pb7.get('hit', [])] for w in pb7.get('shut', [[0, 0, 0, 0, 0]])) and pb7.get('open') is True and pb7.get('after') is not None, f"{pb7}")
+    rule('the Dec 27 probe test met no error', not pb7e, f'{pb7e}')
+    gi7, gi7e = await dec27_ghostin()
+    rule('the second thread\'s copy is given his inputs and stays the same match (E3872, the first stage of the rules on a second thread; his ruling of Dec 27, N950: "No don\'t park. Build it"; until v286 the copy was given none and parted from the match at his first order): two of his people sent to wood by the Jobs row\'s button twenty seconds in: the button is there, the wood-cutters go up, the presses are journaled, and at the second and third minutes the copy\'s mark is the match\'s with the inputs counted', not gi7.get('old') and gi7.get('up') and gi7.get('begun') and bool(gi7.get('press', {}).get('button')) and gi7['press']['now'] > gi7['press']['was'] and gi7['press']['ins'] >= 2 and all(gi7['rows'].get(m) and gi7['rows'][m][0] is True and (gi7['rows'][m][1] or 0) >= 2 for m in (2, 3)) and not gi7.get('errors'), f"{gi7}")
+    rule('the Dec 27 ghost input test met no error', not gi7e, f'{gi7e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()

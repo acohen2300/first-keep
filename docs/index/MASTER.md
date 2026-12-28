@@ -790,6 +790,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2620** a new game: the clock, the flood and the weather are reset before the map and units are made, so the
 - **E3862** the ghost's mark leaves out the mailbox. His second ghost run (Dec 27, 15:19, v282, eleven minutes w · N949
 - **E3865** the ghost's mark is of the match and not of the menu. His third ghost run (Dec 27, 16:43, v283, elev · N953
+- **E3872** the rules on a second thread, first stage: the copy is given his inputs (Albert, Dec 27, 16:01, N950 · N950 · N959 · N954
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
@@ -1183,6 +1184,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E343** what fits a spot: a drop-off for finds far from theirs, more of what stands round you, a wall in a n
 - **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
 - **E2755** what the thumbs did, for the copied log (Albert, Nov 26, N584): one short row for every tap on the m · N584
+- **E3872** the rules on a second thread, first stage: the copy is given his inputs (Albert, Dec 27, 16:01, N950 · N950 · N959 · N954
 - **E772** every tap on the map sounds once, by what it did: a pick the unit's voice, an order the go, a double
 - **E1252** placing: a still tap on the green ghost builds it; a tap elsewhere moves it (Design 17, 4, 16)
 - **E1234** a tap on a ready book opens that building's card on Learn (Design 15 E): the book wins over what is  · N420
@@ -1983,6 +1985,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3001** an army's standard from his picture, in the army's side colour, in place of the drawn pole and flag;
 - **E329** a gate is shut to a foe of its owner, and to an unknown walker (the seal's foe)
 - **E238** QAF a group's power: each one's health × its blow (Mid's dmgOf), the blow at least D194, over D193 p · QAF (N35, N293) · D194 (N157) · D193 (N157, N188)
+- **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957)
 - **E283** QAF the odds an army gives itself against a side, the one home the computers read, counting only the · QAF (N35, N293) · D193 (N157, N188)
 - **E284** against theirs: its soldiers, its towers (not its seat) at D177 each, its people at D192 (Mid's powe · D177 (N157) · D192 (N157)
 - **E465** priests, medics and spies (Mid's 14-sim-troops, spyTick): the support troops' own work, the heal of 
@@ -2031,6 +2034,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E667** the war's part of the save: the waves, the orders, the relations, the squads
 - **E3232** The pirates' clock is saved and loaded with the war: after a reopen a galley came within seconds eve
 - **E691** a captive is taken alive: gone from the field with no corpse, no killer and no blow to anyone's nerv
+- **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957)
 - **E3475** P23: the shots in the air and the guns' puffs, for the tests. · P23 (N150, N176)
 
 ## ai.js
@@ -2055,7 +2059,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3553** A gate is three tiles wide (P31 item 156; ruled triple, N808). It lies along the wall: the axis is t · P31 (N150, N176) · N808
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956) · N955
 - **E3870** Rival learns from more than who won (Albert, Dec 27, N954: "Have the rival mode learn from wall plac · N954 · N957 · D498 (N697, N684, N954, N957)
-- **E3871** a wave with nothing to break a wall does not go at a closed one (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957)
+- **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957)
 - **E3869** a computer's towers stand where they cover the most of its wall (Albert, Dec 27, N954: "why do the c · N954 · D762 (N954, N955, N956) · N956
 - **E434** the narrowest gap on the road to a foe (Mid's gapOnRoad): from D251 ai.from tiles out to half way, e · D251 (N190)
 - **E435** the computer holds a gap (Mid's chokeClaim): once each D251 ai.every, with enough idle foot, files d · D251 (N190)
@@ -2141,6 +2145,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3711** Ferries are in hand only when they are there or one could be ordered (the review of Dec 24, finding  · W7 (N524) · N890
 - **E3796** a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 "whatever one  · N927 · N796 · D142 (N76)
 - **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
+- **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
 - **E3797** a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when · N927 · D289 (N202, N600, N676, N954, N957)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
@@ -2153,6 +2158,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3233** A computer with no free men for a wave does not send one: the wall step asked for the first of none 
 - **E545** the wave sets out, its guard kept home; a few riders go for the foe's nearest drop-off to draw the d
 - **E2711** A rival no route reaches now is left alone cool s, so the next turn weighs another (Nov 24: red sent
+- **E3874** a computer's wave goes under the To the Death order, and a beaten round teaches its side (Albert, De · N950 · N954 · N957 · N958 · N960 · N796 · D289 (N202, N600, N676, N954, N957)
 - **E3049** a crossing counted (v195, P07): a computer has crossed the water to a foe when a ferry wave of its l
 - **E3805** an ally's wave strikes from its own side (Dec 26, N932; Albert, Dec 24, N867: "The other sides could · N932 · N867
 - **E2773** Allies go together (rule 2): a computer weighs a rival on its own free soldiers and its computer all

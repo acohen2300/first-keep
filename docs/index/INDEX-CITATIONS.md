@@ -870,3 +870,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N956** [web] Placing towers by coverage, looked up Dec 27 on his word ("How do those tower defense games work?", "find bett → D762
 - **N957** [note] Albert, Dec 27, 19:56, after Claude listed walls, towers, the mirror's wall and what Rival would keep for defe → D289, D498
 - **N958** [note] The attacks that go home, watched on the desk (Claude, Dec 27, 21:45 to 22:30; /home/claude/work/waves). A mat → named by no entry
+- **N959** [note] Albert, Dec 27, 22:04: "I'm going to bed. You must start the hard builds tonight"; 22:05: "Set hourly or more  → named by no entry
+- **N960** [note] The attack mend watched on the desk in its last form (Claude, Dec 27, 23:45 to Dec 28, 00:40; /home/claude/wor → named by no entry
