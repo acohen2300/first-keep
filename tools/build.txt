@@ -1,12 +1,5 @@
-# Build (v292: a move to ground his men cannot reach is not refused: they go to the nearest ground they can reach and he is told; found in his v290 match, his men inside a closed enemy wall; E3882, N966)
-9866597
-combat.js
-books/words.js
-books/comments.js
-books/citations.js
-tools/check.py
+# Build (v292's record)
+c995193
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
