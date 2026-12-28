@@ -867,3 +867,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N953** [note] Albert, Dec 27, 16:43, with the log of an eleven-minute ghost run on v283 (seed 252180599, Desert, his iPhone, → named by no entry
 - **N954** [note] Albert, Dec 27: 17:40, with a 46-minute log of a v283 match (Desert, seed 4199760036): "I'm playing - seems to → D762
 - **N955** [web] Walling in strategy games, looked up Dec 27 on his word ("try to find better smarter and more advanced math fo → D762
+- **N956** [web] Placing towers by coverage, looked up Dec 27 on his word ("How do those tower defense games work?", "find bett → D762

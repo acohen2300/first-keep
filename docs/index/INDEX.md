@@ -877,6 +877,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N953 |  | Albert, Dec 27, 16:43, with the log of an eleven-minute ghost run on v283 (seed 252180599, Desert, his iPhone, the match begun and nothing t | opened |
 | N954 |  | Albert, Dec 27: 17:40, with a 46-minute log of a v283 match (Desert, seed 4199760036): \I'm playing - seems to be going slow.\; 18:35, with  | opened |
 | N955 |  | Walling in strategy games, looked up Dec 27 on his word (\try to find better smarter and more advanced math formulas for this\). Opened: Roo | opened |
+| N956 |  | Placing towers by coverage, looked up Dec 27 on his word (\How do those tower defense games work?\, \find better smarter and more advanced m | opened |
 
 ## colours
 
@@ -2956,6 +2957,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3866 |  | men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: \if I tap a location for a group to go to, and some overflow to  |  |
 | E3867 |  | a felled tree or an emptied find does not have a side's reach worked out whole again (his v283 logs of Dec 27, N954). Where a side can reach |  |
 | E3868 |  | a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: \They never close boarders\; \Is there no math formula t |  |
+| E3869 |  | a computer's towers stand where they cover the most of its wall (Albert, Dec 27, N954: \why do the computer build stupid walls and stupid to |  |
 
 ## ground
 
@@ -3532,7 +3534,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D760 | the small map's side as a share of the screen's width, about a third, and never more than the small map's own px (D314): on a phone 390 wide a square of 133 (De | 0.34 | N943 |
 | D756 | a boat with her anchor up and nothing to do drifts (Dec 26, E3833, N941; Albert, Dec 24, N868, N869: "Boats need anchors."; "Both - for fishing too."): she is c | {share: 0.03} | N941; N942 |
 | D761 | the ghost, a second copy of the rules on a second thread (E3860, N947): the match tells it how far to run every every rule steps (one second of the match); a ma | {every: 30, bytes: 8, radix: 16, pad: 2, round: 100, errs: 5, err: 300, keep: 3, diffs: 12, cut: 60, hash: SHA-256, type: text/javascript, s | N947 |
-| D762 | a computer's wall as the cheapest closed ring (v286, E3868; Albert, Dec 27, N954: "They never close boarders", "Is there no math formula that covers the optimal | {window: 40, margin: 3, far: 27, yard: 22, tries: 4, again: 90, gates: 2, gateSpan: 3} | N954; N955 |
+| D762 | a computer's wall as the cheapest closed ring (v286, E3868; Albert, Dec 27, N954: "They never close boarders", "Is there no math formula that covers the optimal | {window: 40, margin: 3, far: 27, yard: 22, tries: 4, again: 90, gates: 2, gateSpan: 3, gate: 3, road: 2, back: 2, fade: 0.5, worth: 10, most | N954; N955; N956 |
 
 ## screen
 
