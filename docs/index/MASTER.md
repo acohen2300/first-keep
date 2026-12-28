@@ -192,7 +192,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E685** a frame runs the queue's jobs in turn, a slice each, up to D339's slices (QCR: counted, not timed, s · D339 (N236, N237) · QCR (N237)
 - **E67** a slow beat's turn (D182–D184): the step whose seconds played cross it, its phase in Mid's frames (D · D182 (N122) · D184 (N122) · D98 (N112)
 - **E695** at rest (paused, a full-screen page, the end) the world draws D340's idle frames a second, as SoRen  · D340 (N238, N369, N776, N779)
-- **E3872** the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parkin · N950 · N959 · N954 · N961 · D761 (N947)
+- **E3872** the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parkin · N950 · N959 · N954 · N961 · D761 (N947) · N962
 - **E3860** the ghost: a second copy of the rules on a second thread (Albert, Dec 27, 11:07: "Continue and proce · N947
 - **E3806** the log says which part of the rules was slow. A slow frame's parts gave the rules' whole time; the  · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E715** the loop as Mid's (41-boot frame): the world steps at a fixed rate (D343) however the frames come, c · D343 (N112)
@@ -1147,7 +1147,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E204** the five stores, sound, play, mail (SN5) · SN5 (N137, N241, N426, N427)
 - **E927** the Top Info Ribbon's worked readings (SN5): the hour, the bell (a wonder's count, green if mine, re · SN5 (N137, N241, N426, N427)
 - **E841** the small cards are two columns of the mold wide: the width read from the bar's own width, set once 
-- **E3872** the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parkin · N950 · N959 · N954 · N961 · D761 (N947)
+- **E3872** the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parkin · N950 · N959 · N954 · N961 · D761 (N947) · N962
 - **E693** the arguments the cells point at are made again with each render, so the table holds only what is on
 - **E3378** when the lead of a box-picked group is destroyed, the next still standing becomes the lead, so the g
 - **E825** every menu ends in the help line, always there (Info Help Ribbon 1): the latest message, and a tap o
@@ -1895,6 +1895,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1568** a town's reach is the yard (D.yard) round its seat, where its own soldiers come out to fight, and th
 - **E1561** the group of a tapped foe: every live foe of his side within front.group tiles of him that the band 
 - **E2801** The tie of a set of men, in tiles: the longest link of the shortest tree that joins them (Prim's way · N601
+- **E3877** the picture no longer changes when the rules look a group of foes over (found Dec 28 by the second t · N962 · N798
 - **E2960** (N676: "Only chase till it's not a threat"; "The only way to neutralize an archer is to get to it an · N676
 - **E3645** A detachment lets go when its group is gone, however it went (found Dec 23 by the whole check on v22 · N676
 - **E1562** the band and its group, once a tick: the band is everyone still alive on the order, the group whoeve
@@ -2148,6 +2149,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
 - **E3797** a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when · N927 · D289 (N202, N600, N676, N954, N957)
+- **E3876** a wave that is losing men and hurting nothing is called home (Claude, Dec 28, on what To the Death c · N960 · N962 · N957 · D289 (N202, N600, N676, N954, N957)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600

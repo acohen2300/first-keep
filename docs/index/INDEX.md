@@ -883,6 +883,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N959 |  | Albert, Dec 27, 22:04: \I'm going to bed. You must start the hard builds tonight\; 22:05: \Set hourly or more reminders so you don't stay as | opened |
 | N960 |  | The attack mend watched on the desk in its last form (Claude, Dec 27, 23:45 to Dec 28, 00:40; /home/claude/work/waves, shut.py, shut2.py, pr | opened |
 | N961 |  | The second thread's copy under his real play, measured on the desk (Claude, Dec 28, 02:10 to 04:00; /home/claude/work/ghost: replayg.py, dbg | opened |
+| N962 |  | The second thread's copy under his longest match, and what it found (Claude, Dec 28, 05:30 to 07:10; /home/claude/work/ghost: replayg.py, re | opened |
 
 ## colours
 
@@ -2968,6 +2969,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3872 |  | the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parking the second thread: \No don't park. Bui |  |
 | E3873 |  | a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: \they have to learn\). The odds a wave is sent on count only what |  |
 | E3874 |  | a computer's wave goes under the To the Death order, and a beaten round teaches its side (Albert, Dec 27, 16:01, N950, on waves that get no  |  |
+| E3876 |  | a wave that is losing men and hurting nothing is called home (Claude, Dec 28, on what To the Death cost, N960, N962; his words of Dec 27, N9 |  |
+| E3877 |  | the picture no longer changes when the rules look a group of foes over (found Dec 28 by the second thread's copy, N962: his 148-minute match |  |
 
 ## ground
 
