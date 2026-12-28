@@ -778,14 +778,15 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E818** the bottom bars' height, told by the menu when it changes (the top bar's is read as topOf)
 - **E163** the camera rule: the board never leaves the screen's middle; past its edge the camera may show what  · D315 (N208, N57)
 - **E2974** (v187; Albert, Dec 15, N677: "make it scrollable") the camera may be brought show past the board's e · N677 · D489 (N677) · D315 (N208, N57)
-- **E425** the finger's gesture: where it went down and is, when, and what a module made of it (a line, the cro · D246 (N190, N582, N600)
+- **E425** the finger's gesture: where it went down and is, when, and what a module made of it (a line, the cro · D246 (N190, N582, N600, N968)
 - **E865** a hold is only the box drag to pick many (Albert, Nov 9 item 8.5): nothing else listens for it
 - **E2873** A finger the screen still counts after it has lifted (v152; Albert, Dec 8 20:52: "the screen registe
 - **E2986** hitBox: the box a tap is tried against. A tap finds a building by reading the pixel under the finger
-- **E164** what is under the finger: the tile at the land's height and the nearest unit it may see (yours, or o · D246 (N190, N582, N600)
+- **E164** what is under the finger: the tile at the land's height and the nearest unit it may see (yours, or o · D246 (N190, N582, N600, N968)
 - **E725** the finger's target is lift px a zoom ABOVE the figure's foot, its body; the sign was turned, so the
-- **E1040** what is under the finger while something is picked (E1038): another of your own units counts only if · D246 (N190, N582, N600)
-- **E3734** A tap on a unit's picture picks it (found in Albert's 77-minute log of v238, N886; his rule N796: wh · N886 · N796 · D246 (N190, N582, N600)
+- **E1040** what is under the finger while something is picked (E1038): another of your own units counts only if · D246 (N190, N582, N600, N968)
+- **E3734** A tap on a unit's picture picks it (found in Albert's 77-minute log of v238, N886; his rule N796: wh · N886 · N796 · D246 (N190, N582, N600, N968)
+- **E3884** what the finger is on wins, and a wall has a catch (Dec 28; his words of 17:00 on his v291 match, N9 · N968 · D246 (N190, N582, N600, N968)
 - **E864** a tap anywhere on a building's drawn shape is the building: the front-most whose picture is solid un
 - **E935** with someone picked, a tap near a resource takes it, so the target is bigger than its tile (Albert, 
 - **E426** the hold's ring once the finger plainly holds, and the box being drawn (Mid's drawTouch)
@@ -1029,7 +1030,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2964** (N676: "There is no hold function in the game except the drag box. Why add one?") Hold is for the so · N676
 - **E2671** The War card's switches (Albert, Nov 22 15:07-17:04, redrawn Nov 25 and Nov 26): Hold on or off for 
 - **E2791** Hold ends the pick like every other order (Albert, Dec 2 05:42, N599; before, by E2671, it kept it): · N599
-- **E2797** The War switches with nobody picked (Albert, Dec 2, N600): Hold and Form, like To the death since v1 · N600 · D246 (N190, N582, N600)
+- **E2797** The War switches with nobody picked (Albert, Dec 2, N600): Hold and Form, like To the death since v1 · N600 · D246 (N190, N582, N600, N968)
 - **E2804** The Them card (Albert, Dec 2, N600: 'your card can be replaced by an enemy card ... a toggle one sid · N600
 - **E3602** The War card's Lure / Ambush tile and its row (Albert, Dec 22, N840: "You should make a button like  · N840
 - **E2700** The Steward tab (N569): the first tile turns it Off, to Idle & new, to All workers, and counts the v · N569
@@ -1064,7 +1065,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
 - **E1130** the building card's parts (Design 13, N390): KB its numbers and lists (SN47), KW its words (J60), KP · N390 · SN47 (N390) · J60 (N390)
 - **E201** war mode: Albert's War rows. Left the people's orders, the middle box (map, squads and their dials, 
-- **E731** the Controller's parts (Albert Nov 11, N325): its words J50, its sizes SN41, its thin icons SN42, it · N325 · J50 (N325, N465, N656, N909) · SN41 (N325) · SN42 (N325) · C37 (N325) · N25
+- **E731** the Controller's parts (Albert Nov 11, N325): its words J50, its sizes SN41, its thin icons SN42, it · N325 · J50 (N325, N465, N656, N909, N968) · SN41 (N325) · SN42 (N325) · C37 (N325) · N25
 - **E3525** His men running are marked as his men struck are (Dec 20, P24's open part: a rout was told by its ho · P24 (N150, N176) · N662
 - **E3534** A rival's standing Wonder is one of the alert places: the map's edge points to it while it is off th · N662 · N793
 - **E1104** the two look buttons beside Home on the top row: the alert red while something is under attack, the  · N378 · N397
@@ -1131,6 +1132,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2769** The War card's pad follows Hold (Albert, Nov 28: "I like your fix"): To Death, Defend, Stop, Retreat
 - **E3643** To Death stands under Attack (Albert, Dec 23 21:07, N863: "why can't I go from hold to “to death” I  · N863 · N864 · N676 · N591
 - **E3185** v198, P25, item 90 (Albert, Dec 8, N730: "We need to dismiss a soliders"; Claude's call, his to over · P25 (N150, N176) · N730
+- **E3885** Siege towers sent to a wall are said and logged (Dec 28, N968). WAR.order sends each picked Siege to · N968
 - **E2840** Priests and medics picked together with soldiers go with those soldiers (v139; N611: in Warcraft III · N611
 - **E2792** Broken soldiers and orders (Albert, Dec 2 05:42, N599): an attack order leaves a soldier who has bro · N599
 - **E2754** One way to command soldiers (Albert, Nov 26, the rule sheet, N582). With soldiers picked a tap on th · N582
@@ -1202,6 +1204,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2926** v170, mass garrison (Albert, Dec 8, N656: pick many, tap an own building, "all go in up to its room, · N656
 - **E856** a picked unit takes the next tap as its order, by the tap table (E1038, SN43). While the ice questio · SN43 (N326)
 - **E2831** A tap inside the outline of a group that is waiting (boxed with nobody picked, drawn in gold) lets t
+- **E3886** a primed thing stays primed when it is tapped again (Dec 28, N968; his word: "Build."). With nobody  · N968 · N582
 - **E430** with nobody picked, a tap primes a target (N582): a unit or building that is not yours, War closed o · N582
 - **E794** an order whose way crosses ice asks how to cross, unless a remembered answer stands; they wait at th · N359
 - **E2849** What a bay bears (v142, D471, N616). Every beat, for each finished piece with somebody on it, the ma · D471 (N615, N616, N617) · N616
@@ -1772,7 +1775,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1000** the route of an order: the soldier nearest the middle of the group finds the way once; each other so · D372 (N325) · N447
 - **E3882** a move to ground his men cannot reach is not refused (Dec 28; found in his v290 match, N966: "they w · N966
 - **E3187** v198, P25, the open list's item 139 ("Tap to move and they don't move", never reproduced; found by a · P25 (N150, N176)
-- **E1001** a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it ca · D372 (N325) · J50 (N325, N465, N656, N909)
+- **E1001** a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it ca · D372 (N325) · J50 (N325, N465, N656, N909, N968)
 - **E391** a foe building in the way is struck (Mid's findBlocker)
 - **E1480** a soldier with no way to its foe (N470), its numbers (D400) · N470 · D400 (N470)
 - **E1481** what is in a soldier's way to its foe: the tiles on the straight line from it to the foe, one by one
@@ -1917,6 +1920,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3594** thirst and wounds take health without a blow (Dec 22; found by v207's whole check, the held detachme
 - **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
 - **E3634** Every unit is drawn from eight sides, and turns to its work (Albert, Dec 23, N852, answer 11: "Bring · N852 · N856
+- **E3885** Siege towers sent to a wall are said and logged (Dec 28, N968). WAR.order sends each picked Siege to · N968
 - **E2955** (N675) war boats can be sent at a boxed group: each takes the one of the group nearest to itself as  · N675
 - **E413** the obvious order for what is picked (Mid's order, Albert Nov 2): a foe is fought, a beast hunted, a
 - **E3732** A Move takes broken men, even with the foe still on them (Albert, Dec 24 21:43, N885: "sometimes I g · N885 · N599 · D231 (N188, N76, N16)

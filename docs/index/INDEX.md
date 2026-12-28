@@ -889,6 +889,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N965 |  | Albert, Dec 28, 10:24 to 11:49, as v290 was in its whole check. 10:24: \It would be better to wait for. V290 for the ghost and reg play.\ 10 | opened |
 | N966 |  | Albert, Dec 28, 14:17 to 14:55. 14:17, with the log of a v290 match (Desert, seed 1058455664, 253 minutes, won, Rival on): \Long one\; 14:18 | opened |
 | N967 |  | Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: \They should go to where you tell them. If they c | opened |
+| N968 |  | Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): \How are we doing? Why is it so hard  | opened |
 
 ## colours
 
@@ -2982,6 +2983,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3881 |  | the land's timer rests while nothing lies on it (Dec 28; D363 rest, Claude's call for him to overturn; N965). The land's kept picture was pa |  |
 | E3882 |  | a move to ground his men cannot reach is not refused (Dec 28; found in his v290 match, N966: \they went in for attack or were in the middle  |  |
 | E3883 |  | a computer's wave fights on Hold as his men do (Dec 28; his ruling of 15:29, N967, on Claude's pick: the waves on Hold where they fight, pul |  |
+| E3884 |  | what the finger is on wins, and a wall has a catch (Dec 28; his words of 17:00 on his v291 match, N968: \Why is it so hard to select a wall  |  |
+| E3885 |  | Siege towers sent to a wall are said and logged (Dec 28, N968). WAR.order sends each picked Siege tower to stand against the wall piece (doc |  |
+| E3886 |  | a primed thing stays primed when it is tapped again (Dec 28, N968; his word: \Build.\). With nobody picked a tap on another side's man or bu |  |
 
 ## ground
 
@@ -3329,7 +3333,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D243 | a squad's temper, Hold, Guard, Press: blows on it shake its nerve × nerve, it strikes × dmg, chases × chase (Mid's TEMPER) | [{nerve: 0.8, dmg: 1, chase: 1}, {nerve: 1, dmg: 1, chase: 1}, {nerve: 1.3, dmg: 1.1, chase: 1.3}] | N188 |
 | D244 | Muster: a squad's lack in one order at the War Council, cost times the price, the slowest kind's time shared by its buildings, times time (Mid's musterCost) | {cost: 2, time: 1.25} | N188 |
 | D245 | a missile's flight (QAJ): loosed at A5, stepped dt seconds, its speed found in tries halvings; drawn as its shot's picture (N388), turned along the last tail of | {dt: 0.01, tries: 24, tail: 0.12, dots: [1, 3], spark: 0.3, sparks: 40} | QAJ; N188; N39; N40; N388 |
-| D246 | a second press on a War switch (Hold, To the death) within again ms is the same press and is ignored (tuning, N600: at 49:08 of his v134 match two taps a game-s | {find: 30, hold: 250, show: 190, dbl: 320, ring: 26, move: 10, hit: 22, hitZ: 9, lift: 8, box: 12, ms: 1000, armed: 12, again: 1000} | N190; N582; N600 |
+| D246 | a second press on a War switch (Hold, To the death) within again ms is the same press and is ignored (tuning, N600: at 49:08 of his v134 match two taps a game-s | {find: 30, hold: 250, show: 190, dbl: 320, ring: 26, move: 10, hit: 22, hitZ: 9, lift: 8, box: 12, ms: 1000, armed: 12, again: 1000} | N190; N582; N600; N968 |
 | D247 | orders and missions (Mid's HUD, ARMY_STILL, routeK, ordersTick; distances Mid's px ÷ 10, in tiles): a fight is the hostile soldiers seen within near tiles of a  | {near: 14, lose: 0.4, clear: 0.5, smooth: 0.3, gap: 8, waves: 3, still: 2.5, aim: 56, home: 1.4, route: 3, least: 1, beat: 1, settle: 3, eve | QAF; QBL; QCB; N190 |
 | D248 | (P15) the shield wall is one shape, laid as D530's wall wherever it is called, from the Form tile or the old order; the War Director (Mid's DIRECT; Albert, Nov  | {wall: {shape: square, lay: wall}} | N190; N430 |
 | D249 | the charge (Mid's CHARGE): spd times the pace for secs s; then the pace drops to slow and settles back with time constant tired s (QP); the Charge order, its wa | {secs: 6, spd: 1.5, tired: 10, slow: 0.8} | QBT; QP; N190; N191; N16; N82; N572 |
@@ -4381,7 +4385,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J46 | the Start page's Fog of war row (Albert, Nov 9 item 6, 19:37: it should have been there) | {label: Fog of war, on: On, off: Off} | N287 |
 | J47 | the crossing card when the way runs through woods (Albert, Nov 9 19:59) | {title: Through the woods?, lead: The woods slow the march and break the line: arrows are lost in the trunks, and every man fights his own f | N287 |
 | J48 | the Daily challenge: its row's label, why the dangers can't be tapped while it is on (Albert, Nov 10, #14), and the ordinals for rank in the Top Info Ribbon (#2 | {label: Daily Challenge, set: Today's challenge sets this., ranks: [1st, 2nd, 3rd, 4th], idle: idle, army: army} | N306 |
-| J50 | the Controller's words the War card still says: why a button cannot act, and what it says once it has (Albert, Nov 11; its buttons, pages and Execute went with  | {why: {none: No soldiers picked, spot: Tap a spot on the map, noAttack: No one is under attack, wardTap: Tap one of yours to guard it., busy | N325; N465; N656; N909 |
+| J50 | the Controller's words the War card still says: why a button cannot act, and what it says once it has (Albert, Nov 11; its buttons, pages and Execute went with  | {why: {none: No soldiers picked, spot: Tap a spot on the map, noAttack: No one is under attack, wardTap: Tap one of yours to guard it., busy | N325; N465; N656; N909; N968 |
 | J51 | the Market's Sell and Buy, the Workshop's Make, a camp's Hire, a caravan's route and why it stands idle (Audit D, Albert Nov 11 09:52: show it all; Nov 11 22:48 | {sell: Sell, buy: Buy, short: Needs {n} to sell, gold: Not enough gold, make: Make, hire: Hire, route: Trade route, routed: Caravan set on t | N322; N326 |
 | J52 | Prep's words | {started: Prep: everyone boards up., short: Not enough wood or stone to board every building., off: The boards come off. Back to work., earl | N326 |
 | J53 | the pace meter's second line: the drawing layers, in the order they are drawn (N29) | [land, clouds, things, fog, marks, sky, lights] | N208 |
