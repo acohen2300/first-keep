@@ -1,5 +1,12 @@
-# Build (v290's record)
-3573854
-RULINGS.md
-LIST.md
+# Build (line 3, first part: after a jump or a zoom out of reach the land is painted soft first, then sharp in bands; E3879, D363 soft)
+8bc752d
+index.html
+books/measure.js
+books/comments.js
+books/citations.js
+tools/check.py
 tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md

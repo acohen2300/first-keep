@@ -886,6 +886,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N962 |  | The second thread's copy under his longest match, and what it found (Claude, Dec 28, 05:30 to 07:10; /home/claude/work/ghost: replayg.py, re | opened |
 | N963 |  | The whole check of v289's first form and what it showed (Claude, Dec 28, 07:05 to 08:45; /home/claude/work/ring: when.py, hole.py, hole3.py, | opened |
 | N964 |  | Albert, Dec 28, 09:16, answering Claude's status of 07:45 and its three asks (the points are his numbers). \1. Did it move because the peopl | opened |
+| N965 |  | Albert, Dec 28, 10:24 to 11:49, as v290 was in its whole check. 10:24: \It would be better to wait for. V290 for the ghost and reg play.\ 10 | opened |
 
 ## colours
 
@@ -2974,6 +2975,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3876 |  | a wave that is losing men and hurting nothing is called home (Claude, Dec 28, on what To the Death cost, N960, N962; his words of Dec 27, N9 |  |
 | E3877 |  | the picture no longer changes when the rules look a group of foes over (found Dec 28 by the second thread's copy, N962: his 148-minute match |  |
 | E3878 |  | a computer keeps its ring shut (found Dec 28 when the whole check of v289 failed the ring's rule, N963). A computer laid its ring (E3868) an |  |
+| E3879 |  | the land is painted soft first when there is no old picture to show (Dec 28; line 3 of the list, the land's drawing, first part; N965; D363  |  |
 
 ## ground
 
@@ -3425,7 +3427,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D360 | (fell: a Pioneer fells every tree within lane of itself as it goes, a lane an engine can follow; a felled tree is drawn low times its size, lying where it stood | {foot: {r: 7, a: 0.5, core: 0.45}, enter: {person: 1, horse: 1}, fell: {lane: 30, low: 0.5}, eta: 1.5, walk: 1.7, stems: 0.05, trunk: 0.3, e | N367; N292; N294; N287 |
 | D361 | (in or under woods an eye looks between the trunks: a ray goes on while the chance a line is still clear, e^(-stems x trunk x metres of wood, D360), stays above | {dark: 0.88, seen: 0.5, cell: 4, rays: 2, rim: 16, wall: 0, see: 0.5} | N290; N287 |
 | D362 | fog seen from the camera (Albert, Nov 9 item 4): radiation fog a layer depth m deep (Roach: tens to a couple of hundred m); the camera's height from the zoom: t | {depth: 100, fov: 60, rad: 0.0174533, km: 1000, step: 0.05} | N291; N287 |
-| D363 | (bands 8 from v275, Claude's call for him to overturn: a strip is an eighth of a picture and the new picture is shown eight frames after it is begun; in his v26 | {ms: 10000, margin: 192, settle: 160, slide: [0.5, 0.62, 0.74, 0.86], cell: 256, span: 64, bands: 8} | N287; N334 |
+| D363 | (soft, Dec 28, Claude's call for him to overturn, 1 turns it off: when the land has to be painted with no old picture to show meanwhile, after the camera jumps  | {ms: 10000, margin: 192, settle: 160, slide: [0.5, 0.62, 0.74, 0.86], cell: 256, span: 64, bands: 8, soft: 0.25} | N287; N334 |
 | D365 | the wet sand's top: the band the water darkens at its edge (N11) | 2 | N112 |
 | D366 | (v147: the snow's cover is drawn in 20 steps of depth where it was 6, whose first step whitened every tile with a drift of six tenths or more at once; Albert, D | {season: [0, 0.22, 0.45, 0.68, 0.85, 1], step: 2, year: 7919, light: {slope: 0.6, patch: 0.07, sun: 0.22, shade: 0.3}, shadow: {dx: 0.8, dy: | N301; N305; N304 |
 | D367 | what a villager carries home, drawn on the back while walking to drop off: a bundle rx by ry figure px, dx behind and dy up from the feet, in its store's colour | {dx: 4, dy: 16, rx: 3.2, ry: 2.4} | N306 |

@@ -125,6 +125,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E977** a filled shape needs no closing stroke, a fill closes itself; only a stroked shape that was closed i
 - **E913** the ground's shapes, the grass's one shape (the season's colour and the blades' bed), the water's fi
 - **E2891** Grass with no lines of repeats (v157; Albert, Dec 9 18:49: "ever so slight vertical lines I assume p
+- **E3879** the land is painted soft first when there is no old picture to show (Dec 28; line 3 of the list, the · N965 · D363 (N287, N334)
 - **E914** a blade tile drawn at the screen's own pixels for the zoom in hand, thin triangles in the two blade 
 - **E967** the grass blades' tiles are made at the next step up the √2 ladder of the zoom and stretched to it,  · N17
 - **E915** the blades' marks, made once per map from the seed: where in the tile, how long, how much lean, dark
