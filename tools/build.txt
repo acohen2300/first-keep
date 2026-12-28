@@ -1,19 +1,5 @@
-# Build (v287: the computers learn and press their attacks, on his words of Dec 27 (N954, N957), each part its own commit: Rival learns from the hurt done, his wall and how he strikes; and those that follow)
-7528c76
-index.html
-menu.js
-econ.js
-combat.js
-ai.js
-books/comments.js
-books/citations.js
-books/measure.js
-books/words.js
-tools/check.py
-tools/kept.json
+# Build (v287's record)
+98a28be
 RULINGS.md
 LIST.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
+tools/kept.json
