@@ -1,12 +1,5 @@
-# Build (v293: the computers on Hold, first part: a wave marches and fights on Hold as his men do, its side orders it at its mark, and it is called home when it bleeds for nothing, stalls or its odds are gone, not at a fixed share; his ruling of Dec 28 15:29, N967; E3883)
-853b156
-ai.js
-books/measure.js
-books/comments.js
-books/citations.js
-tools/check.py
+# Build (v293's record)
+60bcff1
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
