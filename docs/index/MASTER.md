@@ -192,6 +192,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E685** a frame runs the queue's jobs in turn, a slice each, up to D339's slices (QCR: counted, not timed, s · D339 (N236, N237) · QCR (N237)
 - **E67** a slow beat's turn (D182–D184): the step whose seconds played cross it, its phase in Mid's frames (D · D182 (N122) · D184 (N122) · D98 (N112)
 - **E695** at rest (paused, a full-screen page, the end) the world draws D340's idle frames a second, as SoRen  · D340 (N238, N369, N776, N779)
+- **E3872** the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parkin · N950 · N959 · N954 · N961 · D761 (N947)
 - **E3860** the ghost: a second copy of the rules on a second thread (Albert, Dec 27, 11:07: "Continue and proce · N947
 - **E3806** the log says which part of the rules was slow. A slow frame's parts gave the rules' whole time; the  · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E715** the loop as Mid's (41-boot frame): the world steps at a fixed rate (D343) however the frames come, c · D343 (N112)
@@ -790,7 +791,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2620** a new game: the clock, the flood and the weather are reset before the map and units are made, so the
 - **E3862** the ghost's mark leaves out the mailbox. His second ghost run (Dec 27, 15:19, v282, eleven minutes w · N949
 - **E3865** the ghost's mark is of the match and not of the menu. His third ghost run (Dec 27, 16:43, v283, elev · N953
-- **E3872** the rules on a second thread, first stage: the copy is given his inputs (Albert, Dec 27, 16:01, N950 · N950 · N959 · N954
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
@@ -1147,6 +1147,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E204** the five stores, sound, play, mail (SN5) · SN5 (N137, N241, N426, N427)
 - **E927** the Top Info Ribbon's worked readings (SN5): the hour, the bell (a wonder's count, green if mine, re · SN5 (N137, N241, N426, N427)
 - **E841** the small cards are two columns of the mold wide: the width read from the bar's own width, set once 
+- **E3872** the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parkin · N950 · N959 · N954 · N961 · D761 (N947)
 - **E693** the arguments the cells point at are made again with each render, so the table holds only what is on
 - **E3378** when the lead of a box-picked group is destroyed, the next still standing becomes the lead, so the g
 - **E825** every menu ends in the help line, always there (Info Help Ribbon 1): the latest message, and a tap o
@@ -1184,7 +1185,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E343** what fits a spot: a drop-off for finds far from theirs, more of what stands round you, a wall in a n
 - **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
 - **E2755** what the thumbs did, for the copied log (Albert, Nov 26, N584): one short row for every tap on the m · N584
-- **E3872** the rules on a second thread, first stage: the copy is given his inputs (Albert, Dec 27, 16:01, N950 · N950 · N959 · N954
 - **E772** every tap on the map sounds once, by what it did: a pick the unit's voice, an order the go, a double
 - **E1252** placing: a still tap on the green ghost builds it; a tap elsewhere moves it (Design 17, 4, 16)
 - **E1234** a tap on a ready book opens that building's card on Learn (Design 15 E): the book wins over what is  · N420

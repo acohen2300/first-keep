@@ -1,5 +1,16 @@
-# Build (v287's record)
-98a28be
+# Build (v288: the rules on a second thread, second stage: the copy is given his orders, not his presses (E3872; his ruling of Dec 27, N950, N959))
+976991f
+index.html
+menu.js
+books/comments.js
+books/citations.js
+books/measure.js
+books/words.js
+tools/check.py
+tools/kept.json
 RULINGS.md
 LIST.md
-tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md

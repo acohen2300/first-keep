@@ -3930,6 +3930,34 @@ async def dec27_ghostin():
         return o, pg.errors[:2]
 
 
+async def dec28_orders():
+    """Dec 28 (E3872, second stage: the copy is given his orders, not his presses; N961). On the kept seed's page the ghost is switched on and a match begun by the Start verb; after twenty seconds, between two rule steps and as the menu does it, the test queues a villager at his Town Center, plans a building on the first free ground by it, plans a second and cancels it (a call that takes the site off the land from inside the rules: given once, not twice), moves a villager to wood, and writes by hand a rally on his side, a rally on his Town Center and the led mark on a villager; the match is then run to its third minute by hand. Returned: what those did in the match (the queue's length, the sites standing, the three writes as they stand), the orders posted, and for each of the three minutes whether the copy's mark is the match's."""
+    async with run.game(SEED, setup=('Normal',), begin=False) as pg:
+        J = pg.evaluate
+        if not await J("typeof fk.ghostOn === 'function'"): return {'old': True}, pg.errors[:2]
+        await J("fk.ghostOn().then(() => 0)")
+        await J("(() => { MENU.S.opt.rival = false; MENU.act('start'); fk.pause(true); return 0; })()")
+        g = {}
+        for _ in range(120):
+            await asyncio.sleep(0.25); g = await J("fk.ghost()")
+            if g['begun'] or g['errors']: break
+        o = {'up': g['up'], 'begun': bool(g['begun']), 'rows': {}}
+        o['did'] = await J("""(() => { const DT = 1 / D.step.hz; for (let i = 0; i < 20 * D.step.hz; i++) sim(DT); const N = fk.N, h = fk.seatOf(0), V = ECON.villagersOf(0), vil = V[0].code, sent = typeof GHOST === 'object' && GHOST.w ? [] : null; if (sent) { const pm = GHOST.w.postMessage.bind(GHOST.w); GHOST.w.postMessage = (m) => { if (m.cmd) sent.push(m.cmd[1] + '.' + m.cmd[2]); pm(m); }; }
+          const sitesNow = () => blds().filter((b) => b.side === 0 && b.done < 1).length, q0 = (h.q || []).length, s0 = sitesNow(); let code = null, spots = [];
+          for (const c of Object.keys(D.cost)) { if (!FK.B[c] || D.cost[c].stone || D.cost[c].gold || D.cost[c].iron || !(FK.B[c][1] <= 2)) continue; const L = []; for (let r = h.n + 2; r < h.n + 14 && L.length < 2; r++) for (let x = -r; x <= r && L.length < 2; x += 3) { const i = h.i + x, j = h.j + r; if (i > 0 && j > 0 && i < N && j < N && ECON.canPlace(c, i, j, 0) && !L.some(([p, q]) => Math.abs(p - i) < 4 && Math.abs(q - j) < 4)) L.push([i, j]); } if (L.length < 2) continue; ECON.plan(0, c, L[0][0], L[0][1]); if (sitesNow() > s0) { code = c; spots = L; break; } }
+          if (!code) return { code: null }; ECON.queue(h, vil); ECON.plan(0, code, spots[1][0], spots[1][1]);
+          const second = blds().find((b) => b.side === 0 && b.done < 1 && b.i === spots[1][0] && b.j === spots[1][1]); if (second) ECON.cancel(second); const jobbed = ECON.assign(0, 'wood', 1); SIDES[0].rally = 'wood'; h.rally = (h.j + h.n + 2) * N + h.i; V[V.length - 1].led = true;
+          for (let i = 0; i < 2 * D.step.hz; i++) sim(DT); return { code, queued: (h.q || []).length - q0, sites: blds().filter((b) => b.side === 0 && b.done < 1).length - s0, cancelled: !!second, jobbed: !!jobbed, writes: [SIDES[0].rally, h.rally === (h.j + h.n + 2) * N + h.i, V[V.length - 1].led === true], sent: sent && [...new Set(sent)].sort() }; })()""")
+        for m in (1, 2, 3):
+            await J("(m) => { const DT = 1 / D.step.hz, hz = D.step.hz; while (Math.round(FK.K.t * hz) < m * D.log.row * hz) sim(DT); return 0; }", m)
+            for _ in range(240):
+                await asyncio.sleep(0.25); g = await J("fk.ghost()"); r = g['rows'].get(str(m))
+                if (r and r.get('here') and r.get('there')) or g['errors']: break
+            o['rows'][m] = r.get('same') if r else None
+        o['errors'] = g['errors'][:2]; o['parted'] = g.get('parted')
+        return o, pg.errors[:2]
+
+
 async def dec27_ghost():
     """Dec 27 (his "Continue and proceed. Don't skip.", 11:07; N947; E3860). On the kept seed's page the ghost is switched on (as ?ghost in the link does), a match is begun by the Start verb with Rival on, and two minutes of rule steps are run by hand with nothing else touched. Returned: whether the copy came up on its thread and began the same seed and land with the same count of units; the two minute rows (the match's mark, the copy's, whether they agree, both step times, inputs, faults); the copy's errors; whether the log carries the ghost's rows and their words."""
     async with run.game(SEED, setup=('Normal',), begin=False) as pg:
@@ -8303,8 +8331,11 @@ async def check_game():
     rule('one probe on foot at a town walled shut, then only with the means (E3871): his wall too strong to fall and the first waves at it removed as if shot from behind it: a first wave did go, each side whose wave ended there noted the beating, in the 8 minutes after it no side so beaten set out at him again without engines or pioneers while the town stood shut (a side not yet beaten there has its own one probe), and once a piece of the wall was down a wave set out again', not pb7.get('old') and bool(pb7.get('made')) and pb7['made'][1] is True and len(pb7.get('first', [])) > 0 and len(pb7.get('hit', [])) > 0 and all(pb7.get('noted', [False])) and pb7.get('shutAll') is True and not any(w[3] == 0 and w[4] == 0 and w[1] in [h[0] for h in pb7.get('hit', [])] for w in pb7.get('shut', [[0, 0, 0, 0, 0]])) and pb7.get('open') is True and pb7.get('after') is not None, f"{pb7}")
     rule('the Dec 27 probe test met no error', not pb7e, f'{pb7e}')
     gi7, gi7e = await dec27_ghostin()
-    rule('the second thread\'s copy is given his inputs and stays the same match (E3872, the first stage of the rules on a second thread; his ruling of Dec 27, N950: "No don\'t park. Build it"; until v286 the copy was given none and parted from the match at his first order): two of his people sent to wood by the Jobs row\'s button twenty seconds in: the button is there, a villager is turned to it at once, the three presses are journaled, and at the second and third minutes the copy\'s mark is the match\'s with the inputs counted', not gi7.get('old') and gi7.get('up') and gi7.get('begun') and bool(gi7.get('press', {}).get('button')) and gi7['press'].get('moved', 0) >= 1 and gi7['press']['ins'] >= 3 and all(gi7['rows'].get(m) and gi7['rows'][m][0] is True and (gi7['rows'][m][1] or 0) >= 2 for m in (2, 3)) and not gi7.get('errors'), f"{gi7}")
+    rule('the second thread\'s copy follows his presses (E3872; his ruling of Dec 27, N950: "No don\'t park. Build it"; until v286 the copy was given nothing and parted from the match at his first order; since v288 it is given the orders his presses make): two of his people sent to wood by the Jobs row\'s button twenty seconds in: the button is there, a villager is turned to it at once, the three presses are journaled, and at the second and third minutes the copy\'s mark is the match\'s with the inputs counted', not gi7.get('old') and gi7.get('up') and gi7.get('begun') and bool(gi7.get('press', {}).get('button')) and gi7['press'].get('moved', 0) >= 1 and gi7['press']['ins'] >= 3 and all(gi7['rows'].get(m) and gi7['rows'][m][0] is True and (gi7['rows'][m][1] or 0) >= 2 for m in (2, 3)) and not gi7.get('errors'), f"{gi7}")
     rule('the Dec 27 ghost input test met no error', not gi7e, f'{gi7e}')
+    od8, od8e = await dec28_orders()
+    rule('the second thread\'s copy is given his orders and stays the same match (E3872, the second stage; his ruling of Dec 27, N950: "No don\'t park. Build it"; watched, N961: given his presses the copy kept his 46-minute match for five minutes, given his orders for all of it): a villager queued, a building planned, a second planned and cancelled, a villager moved to wood and three writes made by hand, all between two rule steps as the menu makes them: each took in the match, the orders were posted, and at the first, second and third minutes the copy\'s mark is the match\'s, with no fault in the copy', not od8.get('old') and od8.get('up') and od8.get('begun') and bool(od8.get('did')) and od8['did'].get('queued') == 1 and od8['did'].get('sites') == 1 and od8['did'].get('cancelled') is True and od8['did'].get('jobbed') is True and od8['did'].get('writes') == ['wood', True, True] and all(n in (od8['did'].get('sent') or []) for n in ('ECON.queue', 'ECON.plan', 'ECON.cancel', 'ECON.assign', 'write.write', 'write.side')) and all(od8['rows'].get(m) is True for m in (1, 2, 3)) and not od8.get('errors'), f"{od8}")
+    rule('the Dec 28 orders test met no error', not od8e, f'{od8e}')
     why7 = sorted(set(re.findall(r'Game: the [A-Z][^."]{0,60} is older than', (ROOT / 'books' / 'words.js').read_text(encoding='utf-8'))))
     rule('no note on a technology says "the X is older" of a plural name (the outside audit, N945: "the Slings is older"; six notes were written from one template): none of the notes carries it', not why7, f'{why7}')
     sn, sne = await dec23_snow()

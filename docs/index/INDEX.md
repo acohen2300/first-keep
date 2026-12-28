@@ -882,6 +882,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N958 |  | The attacks that go home, watched on the desk (Claude, Dec 27, 21:45 to 22:30; /home/claude/work/waves). A match begun from the Start sheet  | opened |
 | N959 |  | Albert, Dec 27, 22:04: \I'm going to bed. You must start the hard builds tonight\; 22:05: \Set hourly or more reminders so you don't stay as | opened |
 | N960 |  | The attack mend watched on the desk in its last form (Claude, Dec 27, 23:45 to Dec 28, 00:40; /home/claude/work/waves, shut.py, shut2.py, pr | opened |
+| N961 |  | The second thread's copy under his real play, measured on the desk (Claude, Dec 28, 02:10 to 04:00; /home/claude/work/ghost: replayg.py, dbg | opened |
 
 ## colours
 
@@ -2964,7 +2965,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3869 |  | a computer's towers stand where they cover the most of its wall (Albert, Dec 27, N954: \why do the computer build stupid walls and stupid to |  |
 | E3870 |  | Rival learns from more than who won (Albert, Dec 27, N954: \Have the rival mode learn from wall placement and success of past enemies' attac |  |
 | E3871 |  | a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: \look at the bug when they come to attack me they run |  |
-| E3872 |  | the rules on a second thread, first stage: the copy is given his inputs (Albert, Dec 27, 16:01, N950, on parking the second thread: \No don' |  |
+| E3872 |  | the rules on a second thread: the copy is given what he does (Albert, Dec 27, 16:01, N950, on parking the second thread: \No don't park. Bui |  |
 | E3873 |  | a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: \they have to learn\). The odds a wave is sent on count only what |  |
 | E3874 |  | a computer's wave goes under the To the Death order, and a beaten round teaches its side (Albert, Dec 27, 16:01, N950, on waves that get no  |  |
 
