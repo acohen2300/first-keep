@@ -1,18 +1,5 @@
-# Build (v289: the second thread's copy, what the menu's reading and writing by hand had left out (E3872; found with his 148-minute match of Dec 27, N962); and a wave that bleeds for nothing is called home (E3876, N962))
-a3a8618
-index.html
-menu.js
-ai.js
-combat.js
-books/comments.js
-books/citations.js
-books/measure.js
-books/words.js
-tools/check.py
-tools/kept.json
+# Build (v289's record)
+9f5b44e
 RULINGS.md
 LIST.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
+tools/kept.json
