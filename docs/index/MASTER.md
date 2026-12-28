@@ -2156,6 +2156,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
 - **E3797** a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when · N927 · D289 (N202, N600, N676, N954, N957)
 - **E3876** a wave that is losing men and hurting nothing is called home (Claude, Dec 28, on what To the Death c · N960 · N962 · N957 · D289 (N202, N600, N676, N954, N957)
+- **E3883** a computer's wave fights on Hold as his men do (Dec 28; his ruling of 15:29, N967, on Claude's pick: · N967 · N966 · D289 (N202, N600, N676, N954, N957)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600
