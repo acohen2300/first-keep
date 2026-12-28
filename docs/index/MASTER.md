@@ -2054,6 +2054,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E245** a spot: the nearest free footprint to a point, searched in rings, kept off the home's own ring so th
 - **E2461** a spot (D390, Albert Nov 21: the enemies do the same thing every game): each ring round the point is · D390 (N460, N202)
 - **E2687** Variety (Albert, Nov 22: every game played the same, towers in the same spots): a computer's site is
+- **E3878** a computer keeps its ring shut (found Dec 28 when the whole check of v289 failed the ring's rule, N9 · N963 · D762 (N954, N955, N956)
 - **E686** a site the computer cannot pay for, or may not build, is not searched for; the search asks each tile · N422 · N84
 - **E3631** A computer takes a posted villager to build last (found Dec 23 when every side was given a seventh v · N852
 - **E331** an arc of wall round the Town Center facing the middle, four-connected; its two squares nearest the 
