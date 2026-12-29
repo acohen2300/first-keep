@@ -907,6 +907,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N983 |  | Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength goes with numbers (the linear | to open |
 | N984 |  | Albert, Dec 29 07:49: \Dying through ice is supposed to happen - just not in the desert… ice follows the weather. Doesn't the desert stay to | opened |
 | N985 |  | Albert, Dec 29 09:39, to Claude's plan of 09:33 (next is line 2, the rules on a second thread, then the computers' sortie at his engines): \ | opened |
+| N986 |  | Albert, Dec 28 20:09: \Right now I've been leaning toward seige units to win.. is there no real counter to that?\ Dec 29 10:37, after Claude | opened |
 
 ## colours
 
@@ -3030,6 +3031,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3912 |  | a Desert does not freeze (N984; D497): on a desert land the air is never colder than one degree, so no snow falls or lies, the ground does n |  |
 | E3913 |  | a flag on every building with people in it or at work at it (N984: 'all buildings that have people in or attending to - should have flags';  |  |
 | E3914 |  | the second thread, third stage: the picture's numbers from the copy (the pipeline's line 2; his 'Build it' of Dec 27, N950; 'Ok go', Dec 29  |  |
+| E3915 |  | a computer sallies at what strikes its town from afar (the pipeline's lines 7 and 8; his ruling of Dec 28 15:29, N967, pick 2, and his words |  |
 
 ## ground
 
@@ -4475,4 +4477,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J181 | the wind's arrow on the top bar, by its strength (Dec 28, N971, E3889) | [→, ⇒, ⇛] | N971 |
 | J182 | the Well's warnings (Dec 28, v301, E3898, N973): none, told once when his Well has no tender and no idle villager to take it; dry, told once when its grace has  | {none: No one is tending your Well. It runs dry in about {m} min: then your houses give no room and your people thirst. Put a villager on it | N973 |
 | J183 | the mark on the orange disc for a town emergency (E3901, N976) | ! | N976 |
+| J184 | a computer's sortie (v309, E3915): told when its men ride out at his men who strike its town from beyond its guards' reach | {out: {side} sally out at your engines: {n} men, at {at}.} | N986 |
 
