@@ -1,7 +1,8 @@
-# Build (v307: Close order, the plain formation renamed, its shooters loosing together at one mark, an engine first, E3910, and its second rank striking past the first, E3911; the pipeline line 31, P15 the formation page, first part; his words of Dec 29 07:49 to 07:58, N982, N983; and a Desert does not freeze, E3912, N984)
+# Build (v307: Close order, the plain formation renamed, its shooters loosing together at one mark, an engine first, E3910, and its second rank striking past the first, E3911; the pipeline line 31, P15 the formation page, first part; his words of Dec 29 07:49 to 07:58, N982, N983; and a Desert does not freeze, E3912, N984; and a flag on every building with people in or at it, E3913)
 78062a8
 combat.js
 index.html
+econ.js
 books/words.js
 books/citations.js
 books/comments.js

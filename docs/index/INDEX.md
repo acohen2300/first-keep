@@ -3025,8 +3025,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3908 |  | the home water is fresh down to the shore (N981; N696): the land dug for a home's pond, lake, spring or creek is remembered, and the sea doe |  |
 | E3909 |  | shut in without water or food (N981): a villager inside a building is spared thirst only while that building is within reach of water or his |  |
 | E3910 |  | Close order's volley (N982, N983; D238 group): every shooter already takes the foe his choice of foe rates best, so a group shoots one mark  |  |
-| E3911 |  | Close order's second rank (N982; D241 gap): a man who fights by hand in the plain formation may strike a foe one rank gap beyond his reach w |  |
+| E3911 |  | Close order's second rank (N982; D241 gap): a man on Hold who fights by hand in the plain formation may strike a foe one rank gap beyond his |  |
 | E3912 |  | a Desert does not freeze (N984; D497): on a desert land the air is never colder than one degree, so no snow falls or lies, the ground does n |  |
+| E3913 |  | a flag on every building with people in it or at work at it (N984: 'all buildings that have people in or attending to - should have flags';  |  |
 
 ## ground
 

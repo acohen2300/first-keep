@@ -730,6 +730,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E615** a building site: the stakes round its footprint, the walls rising with the work between two posts, t
 - **E1076** the finished part of a rising building is cut along the plot's two near edges lifted to the height b
 - **E3596** Prep's boards as real planks (Albert, Dec 22: "the animation for prep the shelters - are terrible lo · N833 · N836 · N837 · D730 (N833, N836, N837) · D375 (N326)
+- **E3913** a flag on every building with people in it or at work at it (N984: 'all buildings that have people i · N984 · D383 (N439)
 - **E3287** P12, item 5 (N745: "with a glow so you can see it"; D601, C63): a farm of his with the Mill's bonus  · P12 (N150) · N745 · D601 (N745) · C63 (N745)
 - **E3629** A shop stopped at its reserve glows soft red (Albert, Dec 23 09:19, N854: "Stop the mint and turn it · N854
 - **E1295** your own workplaces show whether anyone works them (N439): a worked farm, pasture, tree farm, quarry · N439
@@ -1699,6 +1700,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3164** A save made before P14 kept his alarm as one list of his villagers: it becomes his side's. · P14 (N150)
 - **E3573** the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dr · P33 (N150, N176) · N800 · N802 · N824 · QDE (N824, N825, N826, N827, N828, N830)
 - **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
+- **E3913** a flag on every building with people in it or at work at it (N984: 'all buildings that have people i · N984 · D383 (N439)
 - **E3765** The channel's wheel is a ghost like any building's (v259; Albert, Dec 25 21:27 and 21:31, N911: "Why · N911
 - **E3574** what the router may cross: the player's own walls are passed under; his other buildings only on the 
 - **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
@@ -1914,7 +1916,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3556** Reach by real proportions, with the wind (P31 item 154, law QDD): a bow's reach is its flat reach sc · P31 (N150, N176) · QDD (N524, N189, N797, N808)
 - **E3848** a shot's speed is worked out once for each range and height, and the search for it has an end. Every
 - **E983** a bow's reach from a height: the arrow's flight (its drag and gravity, QAJ) at the speed that carrie · QAJ (N39, N40)
-- **E3911** Close order's second rank (N982; D241 gap): a man who fights by hand in the plain formation may stri · N982 · D241 (N188, N369, N600) · N983
+- **E3911** Close order's second rank (N982; D241 gap): a man on Hold who fights by hand in the plain formation  · N982 · D241 (N188, N369, N600) · N983
 - **E3471** P23: a Tower whose look has reached its Gun tower step (D680 towerGun) looses a gun's ball, drawn so · P23 (N150, N176) · D680 (N388, N789, N794, N795)
 - **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
 - **E3563** Stones and hot water from the wall (P31 items 157 and 165; D717). A man on the wall with nothing he  · P31 (N150, N176) · D717 (N799, N815, N812)
