@@ -2656,6 +2656,7 @@ async def dec24_queue():
 async def dec24_cattle():
     """Dec 24 (Albert, 19:34, N883: "Go for cattle."; the five picks of docs/log/Cattle-2026-12-24.md, picks 1 and 3; E3724 to E3729). In the test world a Pasture of his stands with its flock and two Catapults stand by it. Returned, step by step: the Pasture turned over (what it cost, the flock, the pair before and after a spring, what each ox eats, the people's count); one Catapult yoked and one not (their pace before the pair arrives, once it has, and in mud; how far each goes in the same time, where the oxen are); the game saved and read back; an ox killed (the yoke, the pace, the Pasture after the next spring); the pair yoked again and unyoked (where they end); the Pasture turned back; and what the cards show."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await pg.evaluate("(() => { FK.on('tick', () => { for (const u of fk.units().slice()) if (u.side > 0 && FK.tix(u).Fight && !u.gone && u.hp > 0) WAR.die(u, null, 'test'); }); return 1; })()")  # the test world's raiders reached this Pasture and killed the oxen once waves held where they fought (v295): this test is about the yoke, so no raider lives in it (Dec 28 night check)
         await run.step(pg, 2)
         J = pg.evaluate
         o = await J(r"""(() => { const o = { found: !!(ECON.cattle && ECON.yoke) }; if (!o.found) return o; const D = FK.D, N = fk.N, c = Object.keys(FK.B).find((x) => FK.SH[x].look === 'pasture'), h = fk.seatOf(0), s = FK.SIDES[0]; fk.pause(false);
