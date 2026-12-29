@@ -1,15 +1,5 @@
-# Build (v303: less garbage in the rules, N977, E3902; a wave forms up out of reach and comes on in line, not in a column, his words of Dec 28 23:49, N978, E3903; D289 muster, wait)
-f388550
-index.html
-combat.js
-econ.js
-ai.js
-books/measure.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v303's record)
+fd5c6a2
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
