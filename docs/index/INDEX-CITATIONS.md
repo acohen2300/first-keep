@@ -881,3 +881,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N967** [note] Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: "They should go to  → named by no entry
 - **N968** [note] Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): "How ar → D246, J50
 - **N969** [note] Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: "A fault of mine,  → named by no entry
+- **N970** [note] Claude's watches of Dec 28, evening, of a computer's wave at a walled town (work/storm/watch.py: a real match  → named by no entry

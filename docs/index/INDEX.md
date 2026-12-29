@@ -891,6 +891,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N967 |  | Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: \They should go to where you tell them. If they c | opened |
 | N968 |  | Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): \How are we doing? Why is it so hard  | opened |
 | N969 |  | Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: \A fault of mine, found while building the next  | opened |
+| N970 |  | Claude's watches of Dec 28, evening, of a computer's wave at a walled town (work/storm/watch.py: a real match on Plains; at minute 12 his to | opened |
 
 ## colours
 
@@ -2988,6 +2989,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3885 |  | Siege towers sent to a wall are said and logged (Dec 28, N968). WAR.order sends each picked Siege tower to stand against the wall piece (doc |  |
 | E3886 |  | a primed thing stays primed when it is tapped again (Dec 28, N968; his word: \Build.\). With nobody picked a tap on another side's man or bu |  |
 | E3887 |  | a wave is on Hold where it fights, not for the march; its side sends its stragglers on and its idle engines back at the mark (Dec 28; his ru |  |
+| E3888 |  | a wave's engines take his towers first, and its foot wait for them (Dec 28; his ruling of 15:29, N967, pick 3: \a wave shoots his shooters a |  |
 
 ## ground
 
