@@ -1,11 +1,5 @@
-# Build (v296: a wave's engines take his towers that cover its mark first, then the mark, and its foot wait for them; his ruling of Dec 28 15:29, N967, pick 3; watched, N970; E3888)
-29472b3
-ai.js
-books/comments.js
-books/citations.js
-tools/check.py
+# Build (v296's record)
+c305a14
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
