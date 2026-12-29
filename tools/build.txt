@@ -1,12 +1,5 @@
-# Build (v309: a computer sallies at what strikes its town from beyond its guards reach, E3915; the pipeline lines 7 and 8, his ruling of Dec 28 15:29, pick 2; N986)
-0b45736
-ai.js
-books/words.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v309's record)
+5f9c08d
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
