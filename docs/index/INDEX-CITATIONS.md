@@ -893,3 +893,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N979** [note] Albert, Dec 28 20:12: "We might as well make a scenario builder.. / Set how may opponents / Set the units they → D330, D766, J9, J28, J61
 - **N980** [note] Albert, Dec 29 06:22. On the last few of a beaten court: "Also for hunting down the last villager can we make  → D258, J13
 - **N981** [note] Albert, Dec 29 06:32. On the channel he could not make on his desert map (the game said "No river or lake on t → named by no entry
+- **N982** [note] Albert, Dec 29 07:49 to 07:58. "A line is a line.. the formation that is their current line is really like a t → named by no entry
+- **N983** [note, to open] Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength → named by no entry

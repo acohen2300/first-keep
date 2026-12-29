@@ -1895,6 +1895,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3182** the foe a chase found no way to is passed over until the breach's wait is out (E3181), so a soldier 
 - **E1279** a soldier who broke and ran does not walk back into a building on his own: until his next order he p · N432
 - **E2729** Archers in Crescent all loose at one foe: an archer of a group in that shape takes the foe a groupma
+- **E3910** Close order's volley (N982, N983; D238 group): every shooter already takes the foe his choice of foe · N982 · N983 · D238 (N188, N36, N37)
 - **E2669** A held soldier strikes the nearest foe within his reach, since the best foe the scan picks may stand · N565
 - **E2789** A soldier can strike a foe within his reach plus the slack (D461), an archer's reach by the ground b · D461 (N557) · N599
 - **E2800** A front (Albert, Dec 2, N600; it replaces the group a tap made, N490): a box over foes makes a group · N600 · N490
@@ -1912,6 +1913,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3556** Reach by real proportions, with the wind (P31 item 154, law QDD): a bow's reach is its flat reach sc · P31 (N150, N176) · QDD (N524, N189, N797, N808)
 - **E3848** a shot's speed is worked out once for each range and height, and the search for it has an end. Every
 - **E983** a bow's reach from a height: the arrow's flight (its drag and gravity, QAJ) at the speed that carrie · QAJ (N39, N40)
+- **E3911** Close order's second rank (N982; D241 gap): a man who fights by hand in the plain formation may stri · N982 · D241 (N188, N369, N600) · N983
 - **E3471** P23: a Tower whose look has reached its Gun tower step (D680 towerGun) looses a gun's ball, drawn so · P23 (N150, N176) · D680 (N388, N789, N794, N795)
 - **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
 - **E3563** Stones and hot water from the wall (P31 items 157 and 165; D717). A man on the wall with nothing he  · P31 (N150, N176) · D717 (N799, N815, N812)
