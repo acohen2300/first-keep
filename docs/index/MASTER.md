@@ -6,8 +6,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 ## index.html
 
 - **E1** First Keep v100 · the world reads its numbers from the Books (books/*.js), never from here: one home
-- **E2** A Book entry is { key, value, name, cite, law } under its code; the game sees each book as one objec · D53 (N112, N398, N400) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884)
+- **E2** A Book entry is { key, value, name, cite, law } under its code; the game sees each book as one objec · D53 (N112, N398, N400) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019)
 - **E3626** A book that never came is an empty book (E3624): in the page a phone gets the Pictures book is a fil
+- **E3933** a drawing that is another's (v313): a Sprites entry with like stands for the entry it names, so a ne
 - **E3** every code in every book
 - **E4** a slot's pointer, read
 - **E5** S the shells (books/shells.js): a row names its layer, ticks its capabilities (SC) and points each s
@@ -177,17 +178,18 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E66** the hooks: every named moment one part fires (FK.fire) and others answer (FK.on), from tick and draw · HE1 (N97, N662)
 - **E2757** the safety net (Albert, Nov 28, N587): a part that fails is told to fault() (E656) and skipped, and  · N587
 - **E277** QCA, the effects: what each side has learned, and each side's numbers worked out once until its lear · QCA (N154, N155, N156, N176, N185)
+- **E3931** the navy's new kinds (v313; Albert, Dec 24 08:23, N868: "Can we make newer war boats? Archer boats?  · N868 · N950 · N967 · UB4 (N1012, N1013, N1020, N644, N896) · UB5 (N1014, N643, N896) · UB10 (N1019, N643, N896)
 - **E278** a thing's keys, the names an effect may reach it by: every head of its code's letters (B, BR for BR1 · BR1 (N144, N206)
-- **E3022** the numbers the sea's researches move (v194, P03): nav, 1 when the side has the Compass; beam, the t · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
-- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · D123 (N168, N176, N194, N195, N198, N225, N857) · D124 (N169, N176, N194, N195, N198, N225, N385) · D125 (N169, N168, N195, N198, N370, N1008) · SN1 (N133, N283) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
+- **E3022** the numbers the sea's researches move (v194, P03): nav, 1 when the side has the Compass; beam, the t · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019)
+- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019) · D123 (N168, N176, N194, N195, N198, N225, N857, N1012, N967) · D124 (N169, N176, N194, N195, N198, N225, N385, N1012, N967) · D125 (N169, N168, N195, N198, N370, N1008) · SN1 (N133, N283) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
 - **E280** the one window for a kind's number after research (QCA): flat adds first, then the boosts summed and · QCA (N154, N155, N156, N176, N185)
 - **E1590** a stat is looked up by its unit and then its name, two steps, not by a name strung together each tim
 - **E1591** one side's remembered stats, one row a unit: stat keeps each number under its name, statRow keeps th
 - **E2400** fromKnown(make, code, side) remembers anything worked out from what a side has learned, in that side
 - **E2403** the shells never change in a match, so a class's kinds (KINDS, in book order) and the kind each civi
-- **E369** the Unit shell's classes: a class's kinds in book order; what a building trains (D133: a shell, or a · D133 (N114, N176, N194, N195, N198, N385) · D130 (N160)
+- **E369** the Unit shell's classes: a class's kinds in book order; what a building trains (D133: a shell, or a · D133 (N114, N176, N194, N195, N198, N385, N967) · D130 (N160)
 - **E370** a kind's ranks (Mid's tiers): the steps whose rank names it, learned, in book order, give its level 
-- **E3441** The ranks of a line come in the order history gives (P16; N770: "let history decide"). The Spearman' · P16 (N150) · N770 · J7 (N160, N161, N170, N176, N195, N198, N222, N223, N225, N234, N760, N761, N576, N577, N693, N762, N763, N771, N772)
+- **E3441** The ranks of a line come in the order history gives (P16; N770: "let history decide"). The Spearman' · P16 (N150) · N770 · J7 (N160, N161, N170, N176, N195, N198, N222, N223, N225, N234, N760, N761, N576, N577, N693, N762, N763, N771, N772, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019)
 - **E2402** every unit's picture asks its rank and kit every frame: both counts are kept per side and kind (E240
 - **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
 - **E2994** a unit's look from his pictures (v193; N683). lookPic: the look of the unit's kind, then the woman's · N683
@@ -309,7 +311,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E81** The Town Center: Who every corner · What one · Where Z2 on the road at D84, the same in all four (L1 · D84 (N112)
 - **E82** Floor 5, movables (layer 120): U units and M moveables are shells that walk. Each stands at a board  · QBL (N74)
 - **E83** one a corner (C5–C8); the player is 0 · C5 (N103) · C8 (N103, N308)
-- **E84** the units and moveables (layer 120), from their shells: name, look, pace (a D86 key) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884)
+- **E84** the units and moveables (layer 120), from their shells: name, look, pace (a D86 key) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019)
 - **E85** the tool a villager works a find with (WORKTOOL): axe, hands, pick, from the Sprites book (PN1 tool) · PN1 (N152, N164, N170, N195, N205, N683)
 - **E86** walking (L5, top rules): land or a ford is walked; a thing, a closed building or a step past the ang
 - **E2841** The ice in a thaw, and the bowl (v140, D470, N612, N614). soft: once the air has been above freezing · D470 (N612, N613, N614) · N612 · N614
@@ -352,13 +354,13 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2908** A berth (v165; D481 jetty, room). A boat is launched from a Dock and lands its catch there. The bert · D481 (N640, N642, N643, N644)
 - **E88** the pace's books (QCB): its states and Pandolf's coefficients (D224), the friction a step needs (G9) · QCB (N13, N181, N19, N179, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · G9 (N179, N19, N173) · G10 (N174, N179, N173)
 - **E360** the ground under a walker as it steps toward the tile to (QN, QR): its mud (the marsh always), its s · QN (N13) · QR (N179, N178, N174, N18) · D225 (N17, N173) · G9 (N179, N19, N173) · G8 (N107, N18, N178) · G10 (N174, N179, N173)
-- **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · QR (N179, N178, N174, N18)
+- **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · QR (N179, N178, N174, N18)
 - **E3008** what the wind and the waves leave of a boat's pace (v194; QCW, QCX, QCY): the first number is the wi · QCW (N644, N685, N686, N688) · QCX (N686, N689) · QCY (N687)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
-- **E3724** A yoked engine moves at the oxen's pace (Albert, Dec 21, N808: engines move as they do now by defaul · N808 · N883 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · N884 · D741 (N797, N808, N883, N884)
+- **E3724** A yoked engine moves at the oxen's pace (Albert, Dec 21, N808: engines move as they do now by defaul · N808 · N883 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019) · N884 · D741 (N797, N808, N883, N884)
 - **E374** the load, the ground's η (QN, research cuts); wind does not slow a walker (Albert, Nov 25; audit F2) · QN (N13)
 - **E375** aV² + bV + c = 0: a the walking term, b the grade and the wind as a grade (100F ÷ g), c the standing
-- **E3776** The walking law gives a pace for every load (v266, N918). The law (QCB, E361, E375) sets the walker' · N918 · QCB (N13, N181, N19, N179, N185) · D87 (N112, N400, N398) · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · N910 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · QCA (N154, N155, N156, N176, N185)
+- **E3776** The walking law gives a pace for every load (v266, N918). The law (QCB, E361, E375) sets the walker' · N918 · QCB (N13, N181, N19, N179, N185) · D87 (N112, N400, N398) · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · N910 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019) · QCA (N154, N155, N156, N176, N185)
 - **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
 - **E89** QBL A* over the tiles, the eight ways of D198, straight 1 and diagonal √2, the heuristic the octile  · QBL (N74) · D198 (N74) · N74
 - **E91** the tiles one step from a tile, by the eight ways of D198, that a walker may step to (walkable, with · D198 (N74)
@@ -481,6 +483,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3624** A unit's pictures are a file of their own (Albert, Dec 23 08:58, N852: "Bring them all in. Do all th · N852 · D740 (N852, N853, N844) · N853
 - **E3050** His units in frames (v196, P09; the open list, items 19 and 62; his v193 read, Dec 17: "I don't like
 - **E3057** A ramp is let down and taken up by degrees (v196, the independent review of P09): each look with a r
+- **E3932** a boat that shoots fire is drawn shooting it (v313): a look with a strip named lit shows that strip 
 - **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
 - **E2876** The strike shown (v152; Albert, Dec 8 19:55: "more theatrical and dynamic. More aggressive"). Every 
 - **E2991** plain: a look that takes no side keeps its own colours (v191; Albert, Dec 16, N681). A figure's pict · N681
@@ -553,20 +556,21 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3636** Snow on the ground by real rates (Albert, Dec 15, N677: "It should be lifelike. Same rates. Same acc · N677 · N852 · D108 (N677, N852, N859, N860) · D229 (N9, N10, N180, N182, N183, N184, N186, N187, N185, N210, N211, N212, N213, N214, N282) · N859 · N860
 - **E378** QCL rain and snow rates, the wind, its gusts and the visibility (QK: Koschmieder over rain's and sno · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · QK (N10, N210, N245)
 - **E2856** The Market's mood (v144, D474, N621). A Market price is the going price of what is in stock, as befo · D474 (N621, N622) · N621
-- **E3005** the sea's own wind (v194; D491 breeze; N684). The weather's wind blows only in a wet hour; at sea th · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689) · N684 · QCY (N687)
-- **E3006** how much open water the wind has crossed to reach a tile (v194; QCY; D491 waves). One table for each · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689)
+- **E3005** the sea's own wind (v194; D491 breeze; N684). The weather's wind blows only in a wet hour; at sea th · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019) · N684 · QCY (N687)
+- **E3006** how much open water the wind has crossed to reach a tile (v194; QCY; D491 waves). One table for each · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019)
 - **E3007** the waves' height at a tile, in metres, by the wind at sea and the tile's fetch, and no higher than  · QCY (N687)
-- **E3018** a sea takes time to rise (v194, P02; QCY; D491 dur, pow, real): K.fe is the fetch the wind has had t · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689)
+- **E3018** a sea takes time to rise (v194, P02; QCY; D491 dur, pow, real): K.fe is the fetch the wind has had t · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019)
 - **E3009** under sail (QCW): a boat with a rig sails when the wind is over light air, by the wind's strength up · QCW (N644, N685, N686, N688)
-- **E3013** a boat's sides (v194; D492; QDA): what a metre of sinking weighs for her kind; her freeboard now, by · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · QDA (N690, N691)
-- **E3014** water over her side at a tile, in kg a second (QCZ), and through a holed hull (QDA). Both are nothin · QCZ (N687, N690) · QDA (N690, N691) · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3013** a boat's sides (v194; D492; QDA): what a metre of sinking weighs for her kind; her freeboard now, by · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019) · QDA (N690, N691)
+- **E3936** a hull parted into watertight rooms takes less water through a hole (v313; D492 leak tight; N1017):  · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019) · N1017
+- **E3014** water over her side at a tile, in kg a second (QCZ), and through a holed hull (QDA). Both are nothin · QCZ (N687, N690) · QDA (N690, N691) · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019)
 - **E3864** boats that vanish: they foundered (his words of Dec 27, N952). Three things. The sea takes time to r · N952 · N687
-- **E3016** a boat with water aboard is slower, by up to D492's slow when full: the second part of E3008's waves · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3016** a boat with water aboard is slower, by up to D492's slow when full: the second part of E3008's waves · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019)
 - **E3021** feeling her way (v194, P03; QDB): how much of her pace a boat keeps by what she can see, worked once · QDB (N692)
-- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
+- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019) · D310 (N206, N21, N22, N865)
 - **E3010** a boat's own course and place, for E3008: her course is the way she last stepped along the screen's 
 - **E3019** the stream at a tile, in metres a second across and down the screen (v194, P03; QDB; D493): the tide · QDB (N692) · D493 (N684, N692, N776, N778)
-- **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019)
 - **E3243** A boat lying in the lee that starts taking water there (the wind turned) leaves the lee and looks fo
 - **E126** QH the rain: a two-state chain, drawn once a game hour (a day's 24th): P(wet / dry) and P(wet / wet) · QH (N7) · D102 (N7) · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · D103 (N112, N185) · QI (N8)
 - **E127** the season's mean, eased into the next
@@ -831,7 +835,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E170** its numbers live in books/measure.js (D); nothing is typed here
 - **E172** the Screen book: the Build tabs are its; a building shows priced once econ prices it, else Later
 - **E173** the seat, and who it trains first: asked of the books, never named
-- **E174** the classes War's Train box offers (D133), each as the first kind of it open at this age (Mid's kind · D133 (N114, N176, N194, N195, N198, N385)
+- **E174** the classes War's Train box offers (D133), each as the first kind of it open at this age (Mid's kind · D133 (N114, N176, N194, N195, N198, N385, N967)
 - **E175** a page that keeps its own height (SC20)
 - **E176** the new game's choices: the first is the label's row in Albert's template; built ones set the game, 
 - **E3922** the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what y · N979 · D766 (N979, N1004)
@@ -1076,6 +1080,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3524** The Stores sheet's Net column (Albert, Dec 20, 13:19, his screenshot of the Stores sheet on v197: 'A
 - **E1274** the two tables a sheet can hold, Stores and Score: the columns are worked out here, the words come f
 - **E3017** the Weather sheet's eighth cost, Heavy seas (v194): which of his kinds of boat would fill on open wa
+- **E3931** the navy's new kinds (v313; Albert, Dec 24 08:23, N868: "Can we make newer war boats? Archer boats?  · N868 · N950 · N967 · UB4 (N1012, N1013, N1020, N644, N896) · UB5 (N1014, N643, N896) · UB10 (N1019, N643, N896)
 - **E3012** the Weather sheet's row for the sea and its seventh cost (v194): the wind at sea with its arrow and 
 - **E3023** the Weather sheet's sea row names the stream when there is one, with an arrow up or down the screen;
 - **E3582** the outside audit, Dec 21, findings F7 to F10: a trade of the player's counts toward the trade tip b
@@ -1150,6 +1155,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E1254** the building card under the law: Train / Learn / Talk on the line; the crumb row with the queue, Sto
 - **E3375** the group's card: its name (the kind's when all are one kind, else Buildings) with how many, a hint,
+- **E3935** a boat that carries an engine picks buildings only, as the engine does ashore (v313; bonly): left to · N1013
 - **E1236** a picked villager: his name, state and actions in row 2; his job tiles at once, Build's tiles on Bui · N410 · N414
 - **E2724** The villager card: its title names it (Villager Control, as Albert asked, so it is not a second plai
 - **E1288** the War card's thin row reads the pick, however it was made (N582: 'if you select soldiers the card  · N582
@@ -1265,7 +1271,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2948** (N673, his rulings 2 and 3) on the map: a ring on a ferry with people aboard, his or an enemy's in s · N673
 - **E2968** (v185; Albert, Dec 13, N676: "visible lines or markers for ambush - and high ground and low ground - · N676
 - **E3145** One rule for saying a floating word (v185's, unchanged): over the group, once, and not again until i · P63 (N676, N852, N844) · J90 (N722)
-- **E3011** the floating words over his boats (v194; E2968): boats under way on one order are one group, as sold · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689)
+- **E3011** the floating words over his boats (v194; E2968): boats under way on one order are one group, as sold · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019)
 - **E3892** men who fall are counted over the fight (Albert, Dec 28, N971: "like in Soren - maybe there is a way · N971 · P63 (N676, N852, N844) · J66 (N676, N684)
 - **E3146** Event words (P22): a trap or pirates over the one they befell; a villager of his struck by a foe say · P22 (N150, N176)
 - **E3900** no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker who · N975
@@ -1372,7 +1378,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E270** the stores' flow a minute: the last full minute, or before there is one the minute so far scaled up  · D189 (N132)
 - **E2699** The Steward (Albert, Nov 23, N569, D455): a side's Store keeps a mix; every few seconds idle and new · N569 · D455 (N569)
 - **E271** each minute (D188) the minute's in and out become the last minute's · D188 (N132)
-- **E3725** Raising cattle (Albert, N797 to N799, N808: raised at the Pasture, big, costly, a luxury, two oxen t · N797 · N799 · N808 · N883 · D741 (N797, N808, N883, N884) · D211 (N170, N574, N575, N275, N590, N345, N883)
+- **E3725** Raising cattle (Albert, N797 to N799, N808: raised at the Pasture, big, costly, a luxury, two oxen t · N797 · N799 · N808 · N883 · D741 (N797, N808, N883, N884) · D211 (N170, N574, N575, N275, N590, N345, N883, N1015)
 - **E2064** a side's head count of the kinds asked (all by default): its units plus everyone waiting in its buil
 - **E371** the army's ceiling: soldiers (a kind with a class), queued ones counted, against D226 (Mid's ARMYMAX · D226 (N176)
 - **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979, N1004)
@@ -1407,7 +1413,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E318** a wall dragged from corner to corner: a straight run of tiles, four-connected so nothing slips throu
 - **E3669** A dragged line is laid in the shapes the pictures can draw (review P9, N881; his words of Dec 24, N8 · P9 (N150) · N881 · N878 · N699 · N891
 - **E319** the walk starts on the Town Center's own floor; walls being laid count as built; everything is put b
-- **E218** training, research and the age: one queue at the building, as long as the mold's six and what resear · QCA (N154, N155, N156, N176, N185) · D124 (N169, N176, N194, N195, N198, N225, N385) · D129 (N160)
+- **E218** training, research and the age: one queue at the building, as long as the mold's six and what resear · QCA (N154, N155, N156, N176, N185) · D124 (N169, N176, N194, N195, N198, N225, N385, N1012, N967) · D129 (N160)
 - **E3605** The water gates on research as he ruled them on Dec 22 (N842: "I don't love that idea. Especially if · N842
 - **E2908** A berth (v165; D481 jetty, room). A boat is launched from a Dock and lands its catch there. The bert · D481 (N640, N642, N643, N644)
 - **E1521** a train order queues at the line with room (E1520) and pays that line's price; it gives back the bui
@@ -1507,7 +1513,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
 - **E2949** (N673: "It's difficult to load") when a ferry comes to rest, everyone sent to board it is looked at  · N673
 - **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842)
-- **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019)
 - **E981** food in reach is food a side can carry home: a find or prey within the hunger book's reach of one of
 - **E349** everyone eats, every moment: a villager working food eats from its find, not the store (a field and 
 - **E1011** whether food is within reach of a hungry side, asked once a second, and everyone fed in one pass onc
@@ -1669,7 +1675,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E592** fire: the ground's dryness by Rothermel (QT), the t² fire's heat across a gap (QU), and a chance in  · QT (N21) · QU (N22) · QM (N12)
 - **E3652** Fire and the wind (P34, cause B10: 'fire spreads by how wet the day is, not by the wind'; his rule o · P34 (N150, N176) · N798 · QDF (N865) · N865 · D310 (N206, N21, N22, N865)
 - **E593** a wooden building catches fire, and the nearest villagers of its side run with buckets (Mid's ignite
-- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
+- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019) · D310 (N206, N21, N22, N865)
 - **E594** a fire burns its building and, every few seconds, may light a wooden neighbour; a building that burn
 - **E3831** nothing without the Burn tick is set alight (N940; found building the Stone bridge: setAlight, the o · N940
 - **E595** in a summer storm lightning strikes a wooden building now and then, and a forge throws sparks (Mid's
@@ -1722,7 +1728,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
 - **E3576** the water a channel brings: it flows while the noria and every piece stand finished and its end stan
 - **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
-- **E3014** water over her side at a tile, in kg a second (QCZ), and through a holed hull (QDA). Both are nothin · QCZ (N687, N690) · QDA (N690, N691) · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
+- **E3014** water over her side at a tile, in kg a second (QCZ), and through a holed hull (QDA). Both are nothin · QCZ (N687, N690) · QDA (N690, N691) · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019)
 - **E3165** What the menu and the computers read of the alarm: whether a side's alarm or Prep is on, where its r
 - **E1522** lineAt shared with the menu, so a Train tap is refused only when the order itself would be
 
@@ -1746,6 +1752,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3767** A computer's soldiers leave the wild alone as the player's do (v260; his 200-minute v248 match, N909 · N909 · N796 · N695
 - **E228** tiles from a unit to a thing: to a building's footprint, in the grid's frame
 - **E229** gone: pulled down (econ marks it) or dead (die marks it)
+- **E3934** what breaks stone is asked of the shot a unit throws today, its rank's when a rank has one (v313): t · D716 (N797, N798, N814)
 - **E3921** a wall that is only staked out can be pulled down by any soldier (Albert, Dec 29 12:26, N990: 'One y · N990 · P31 (N150, N176)
 - **E3802** a Stone bridge is beyond foot soldiers and arrows as a stone wall is (Dec 26, N931; Albert, Dec 21,  · N931 · N797 · N798 · N930 · D716 (N797, N798, N814)
 - **E3559** Stone walls against foot soldiers (P31 items 159 and 167). Only a shot that breaks stone (D716: the  · P31 (N150, N176) · D716 (N797, N798, N814) · D714 (N797, N798)
@@ -1765,7 +1772,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E230** the blow's strength (Mid's dmgOf): its blow after research, blades worn by frost, rain or snow (D234 · D234 (N188)
 - **E2830** Rain or falling snow counts once past D459's wet, here as everywhere else (Dec 7 audit). The strengt · D459 (N557) · D234 (N188)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
-- **E282** who counters whom (Mid's vsMul): the most of the striker's counters (D138 vs, its ranks' added) over · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · QBO (N69, N188) · QAG (N36, N37, N188) · QAF (N35, N293)
+- **E282** who counters whom (Mid's vsMul): the most of the striker's counters (D138 vs, its ranks' added) over · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019) · QBO (N69, N188) · QAG (N36, N37, N188) · QAF (N35, N293)
 - **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E387** where a blow comes from (Mid's fromWhere): the cosine between the line's facing (its own and its com · D232 (N188)
 - **E355** QBO the blow on a unit: × the counter; a villager's javelin on game × D221; on a soldier, an animal' · QBO (N69, N188) · D221 (N170) · D231 (N188, N76, N16) · D228 (N176) · D141 (N188) · D355 (N278, N279, N280)
@@ -1780,7 +1787,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E231** a blow lands (QBO); it shakes the struck one's nerve by where it comes from (QAI), sends it off by t · QBO (N69, N188) · QAI (N76, N188) · QBT (N81, N82, N83, N18)
 - **E3769** One people (v261; the Natives' engine, stage 1, N914: "One people. The four groups under one owner;  · N914
 - **E518** A blow on a shooter's stake, or on one of a wild group (its regard falls).
-- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693) · D310 (N206, N21, N22, N865)
+- **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019) · D310 (N206, N21, N22, N865)
 - **E3660** One alarm for a drowning, and only when the ice did it (review W2, N880; N874). E1017 is his words a · W2 (N85, N524) · N880 · N874 · D372 (N325)
 - **E1017** ice-shy (Albert, Nov 11: "They see their comrades fall through the ice and they just continue"): whe
 - **E796** one who falls through the ice is lost, as any death, and leaves no body on the ice (under); a crack,
@@ -1901,6 +1908,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3029** pirates (v194, P05; D495; N694): a wild galley, the fifth of the wild's groups, with its own stance  · D495 (N684, N694) · N694
 - **E3026** war boats on their own (v194, P05; D494; his Dec 17 word of v193: "war boats don't attack war boats  · D494 (N683, N684)
 - **E3791** boats as units, stage 2: one shooter (N926; the plan's stage 2 and the sameness paper's family d). W · N926
+- **E3935** a boat that carries an engine picks buildings only, as the engine does ashore (v313; bonly): left to · N1013
 - **E3659** A war boat hunts by the search every walker uses (N874; N878: "the boat path finding should be the s · N874 · N878 · D400 (N470)
 - **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
 - **E2961** (N676: "Held men on a move can fire or kill enemies on their way to the hold point"; "A man who fire · N676
@@ -2199,6 +2207,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3733** The computers and cattle (Albert, Dec 24, N883: "Go for cattle.", pick 5 of docs/log/Cattle-2026-12- · N883 · N796
 - **E2827** A rival's caravan with no route is given one at the head of its side's economy turn, at most once ev · D291 (N202, N370, N385, N796, N852)
 - **E2912** The computers and boats (v165; Albert, Dec 8: the computers use what there is). A computer that is n · D291 (N202, N370, N385, N796, N852)
+- **E3931** the navy's new kinds (v313; Albert, Dec 24 08:23, N868: "Can we make newer war boats? Archer boats?  · N868 · N950 · N967 · UB4 (N1012, N1013, N1020, N644, N896) · UB5 (N1014, N643, N896) · UB10 (N1019, N643, N896)
 - **E3651** A computer's war boats sail while it saves (found Dec 24 by the whole check on v225's line, the rule
 - **E2916** The computers' war boats (v166; D291 econ.warBoats). While a side it is at war with has a boat or a  · D291 (N202, N370, N385, N796, N852)
 - **E1407** the brewer is the personality dealt for this match (D390), not a fixed side · D390 (N460, N202)

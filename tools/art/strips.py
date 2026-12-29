@@ -13,6 +13,11 @@
 #   blue   the look whose blue a new look's cloth is brought to
 #   also   pictures kept beside the look that are no frame of it, by group: their sheet and which figure is which (the two oxen drawn for the Pasture's pen)
 #   rigid  a thing that rolls and does not bend (a tower, a cart): each rolling frame is scaled by itself to cover what the standing frame covers
+#   by     a turnaround sheet that only gives the scale: each row's standing frame, taken from another sheet, is sized to cover what the turnaround's figure of that
+#          row covers at size, so that the five sides are one size though each strip was drawn at its own (the boats of Dec 24, v313)
+#   float  a hull: every frame of a row is laid on its standing frame by its picture (the hull and the mast do not move, the oars do), its flames left out of the
+#          measure of its size (a strip drawn loosing burning arrows covers more than the hull)
+#   strips which frames make which strip, when they are not simply the frames of that name in order
 # What is done to a figure, in order. The white ground is cleared (tools/art/cut.py matte), also where it is closed in by the figure: between spokes, between
 # reins and neck, between a tail and a leg. The sheet is parted into its figures by connected pieces, so two figures whose columns overlap are still two.
 # Each sheet has its own scale: the sheet of a row's standing frame by size; any other sheet so that its figures cover what the standing frame covers (the
@@ -35,6 +40,9 @@ BLUE = (0.6, 1.0)    # how far a raw sheet's cloth may be brought down to the lo
 LAY = 10             # how far, in the game's pixels, a frame is tried up and down when it is laid on its standing frame by shape
 MAIN = 15            # degrees of hue either side of a look's commonest hue that count as its main paint
 FOUR = ['front', 'right', 'backRight', 'back']
+TURN = ['front', 'frontRight', 'right', 'backRight', 'back']   # a turnaround sheet's figures, left to right
+FLAME = (225, 60)    # red at least this, and at least this much more red than blue: flame, never timber, in the boats' sheets of Dec 24 (the lightest deck is 205 red)
+REACH = 60           # how far, in the game's pixels, a boat's frame is tried on its standing frame
 
 def figures(path):
     """The sheet's figures, left to right: [(RGBA picture cropped to the figure, uint8, (x0, y0) of the crop on the sheet)], and what was dropped."""
@@ -64,6 +72,22 @@ def main_paint(frames):
     d = (h - mode + 0.5) % 1 - 0.5; k = np.abs(d) < MAIN / 360
     return float((mode + np.median(d[k])) % 1), float(np.median(s[k])), float(np.median(v[k]))
 solid = lambda a: int((a[..., 3] > 128).sum())
+def hull(a):
+    """A boat's own cover: its solid pixels less its flames."""
+    r, b = a[..., 0].astype(int), a[..., 2].astype(int); return int(((a[..., 3] > 128) & ~((r >= FLAME[0]) & (r - b >= FLAME[1]))).sum())
+def alone(a):
+    """A boat's figure less what the boat before it on the sheet let fly: a piece detached from the hull that begins before the hull's own first column (every boat drawn looks to the right)."""
+    k, lab, st, _ = cv2.connectedComponentsWithStats((a[..., 3] > 40).astype(np.uint8), 8)
+    if k < 3: return a
+    m = 1 + int(st[1:, 4].argmax()); out = a.copy(); ring = np.ones((3, 3), np.uint8); keep = cv2.dilate((lab == m).astype(np.uint8), ring) > 0
+    for i in range(1, k):
+        if i != m and st[i, 0] < st[m, 0]: out[(cv2.dilate((lab == i).astype(np.uint8), ring) > 0) & ~keep] = 0
+    return out
+def onto(st, at, a):
+    """Where a boat's frame stands when its picture lies best on its standing frame's: the shift at which the most of their drawing agrees (their dark lines, by correlation)."""
+    ink = lambda p: ((p[..., 3] > 128) * (255 - p[..., :3].astype(np.float32).mean(2))) / 255
+    S, F = ink(st), ink(a); H, W = max(S.shape[0], F.shape[0]) + 2 * REACH, max(S.shape[1], F.shape[1]) + 2 * REACH; big = np.zeros((H + REACH, W + REACH), np.float32); oy, ox = REACH, REACH
+    big[oy:oy + S.shape[0], ox:ox + S.shape[1]] = S; r = cv2.matchTemplate(big, F.astype(np.float32), cv2.TM_CCORR); _, _, _, (x, y) = cv2.minMaxLoc(r); return [round(ox + at[0] - x, 1), round(oy + at[1] - y, 1)]
 tall = lambda a: int(np.ptp((a[..., 3] > 40).any(axis=1).nonzero()[0])) + 1
 def blue_of(pics):
     """The blue of the lit cloth over these pictures (pack.py's measure: the 75th percentile of blue over the pixels the game would colour), or None where under a twentieth is cloth."""
@@ -122,8 +146,8 @@ def bring(DIR, key, P, dry, cache):
         if name not in cache: cache[name] = figures(DIR / name)
         F, said = cache[name]
         if not 1 <= n <= len(F): raise SystemExit(f'{key}: {name} has {len(F)} figures, figure {n} asked for')
-        return F[n - 1]
-    said, out, n_pics, size = [], {}, 0, 0; own = [level.pic(o['src']) for k, o in was['frontRight'].items() if isinstance(o, dict) and (k == 'stand' or k.startswith('walk'))]; ref_paint = main_paint(own) if own and 'frontRight' not in P['rows'] else None
+        return (alone(F[n - 1][0]), F[n - 1][1]) if P.get('float') else F[n - 1]
+    cov = hull if P.get('float') else solid; said, out, n_pics, size = [], {}, 0, 0; own = [level.pic(o['src']) for k, o in was['frontRight'].items() if isinstance(o, dict) and (k == 'stand' or k.startswith('walk'))]; ref_paint = main_paint(own) if own and 'frontRight' not in P['rows'] else None
     for row in ['frontRight'] + FOUR:
         R = P['rows'].get(row)
         if not R: continue
@@ -143,14 +167,15 @@ def bring(DIR, key, P, dry, cache):
             if P.get('size') == 'today':
                 if not isinstance(was.get(row, {}).get('stand'), dict): return f'{key} {row}: size is today and the game has no standing frame on that row; left out'
                 scale[new_stand[1]] = tall(q_of(was[row]['stand'])) / tall(a)
+            elif P.get('by'): t, _ = fig(P['by'], TURN.index(row) + 1); scale[new_stand[1]] = float(P['size']) * (cov(t) / cov(a)) ** 0.5
             elif isinstance(P.get('size'), (int, float)): scale[new_stand[1]] = float(P['size'])
             else: return f'{key}: the plan gives no size for a new standing frame; left out'
-            cover = solid(a) * scale[new_stand[1]] ** 2
-        else: cover = solid(q_of(kept['stand']))
+            cover = cov(a) * scale[new_stand[1]] ** 2
+        else: cover = cov(q_of(kept['stand']))
         for strip in dict.fromkeys(f[3] for f in frames if f[3] != 'stand'):
             for name in dict.fromkeys(f[1] for f in frames if f[3] == strip):
                 if name in scale: continue
-                A = [solid(fig(f[1], f[2])[0]) for f in frames if f[3] == strip and f[1] == name]; scale[name] = (cover / (sum(A) / len(A) if strip in ('walk', 'carry') else A[0])) ** 0.5
+                A = [cov(fig(f[1], f[2])[0]) for f in frames if f[3] == strip and f[1] == name]; scale[name] = (cover / (sum(A) / len(A) if strip in ('walk', 'carry') else A[0])) ** 0.5
         # the figures at the game's size
         pics = {}
         for fname, name, n, strip in frames:
@@ -176,7 +201,7 @@ def bring(DIR, key, P, dry, cache):
         for fname in pics:
             if fname == 'stand': continue
             src, back, nb, x0, y0 = done[fname]; x = round(pack.body_x(back) - line, 1)
-            O[fname] = {'src': src, 'at': [x, lay(st[0], st[1], back, x) if laid else float(back.shape[0])]}
+            O[fname] = {'src': src, 'at': onto(st[0], st[1], back) if P.get('float') else [x, lay(st[0], st[1], back, x) if laid else float(back.shape[0])]}
         said.append(f'{row}: ' + ', '.join(f'{name} x {s:.3f}' for name, s in scale.items()) + (f' (rolling, each frame by itself: {min(p[2] for k, p in pics.items() if k.startswith("walk")):.3f} to {max(p[2] for k, p in pics.items() if k.startswith("walk")):.3f})' if P.get('rigid') and any(k.startswith('walk') for k in pics) else '') + f'; standing {st[0].shape[1]}x{st[0].shape[0]} at {st[1]}' + (', kept' if not new_stand else '') + '; ' + ', '.join(f'{k} {pack.pic_of(o["src"]).shape[1]}x{pack.pic_of(o["src"]).shape[0]} at {o["at"]}' for k, o in O.items() if k != 'stand'))
     out.pop('__blue', None)
     for group, G in (P.get('also') or {}).items():   # pictures kept beside the look that are no frame of it (an ox for the Pasture's pen): sized to cover what the front-right standing frame covers, their paints brought to the front-right row's
@@ -192,6 +217,7 @@ def bring(DIR, key, P, dry, cache):
     for k in v['poses']:
         g = re.fullmatch(r'([a-z]+)(\d)', k)
         if g and k not in St.setdefault(g.group(1), []): St[g.group(1)] = sorted(St[g.group(1)] + [k])
+    if P.get('strips'): v['strips'] = {**{k: f for k, f in St.items() if k in ('walk',)}, **P['strips']}
     own = [k for k, o in v['poses'].items() if isinstance(o, dict)]; bad = [f'{r} {k}' for r in FOUR for k in own if k not in (v['faces'].get(r) or {})] + [f'{r} {k}' for r in FOUR for k in (v['faces'].get(r) or {}) if k not in own]
     if bad: return f'{key}: frames one row has and another has not: {bad[:8]}; left out'
     note = P.get('note')

@@ -624,8 +624,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N640** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, boats built at the museum): the Gokstad færing, a reconst → W28, D481, D491, D492, UB1, P60
 - **N641** [history] Wikipedia 'Faering': an open boat with two pairs of oars, clinker-built, of western and northern Scandinavia;  → UB1, P60
 - **N642** [chosen] Albert on boats. Dec 8 2026, 00:49: a navy; fishing ships, villagers fishing off the coast, "fish everywhere", → D481, UB1, UB2, UB3
-- **N643** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, boatyard, building projects, 'The Gokstad Boat'): the lar → W29, D481, D491, D492, UB2, P61
-- **N644** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, the boat collection, 'Kraka Fyr'): a reconstruction of Sk → QCW, W29, W30, D481, D491, D492, UB2, UB3, P62
+- **N643** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, boatyard, building projects, 'The Gokstad Boat'): the lar → W29, D481, D491, D492, UB2, UB5, UB6, UB7, UB8, UB9, UB10, P61, P71, P72, P73, P74, P75, P76
+- **N644** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, the boat collection, 'Kraka Fyr'): a reconstruction of Sk → QCW, W29, W30, D481, D491, D492, UB2, UB3, UB4, P62, P70
 - **N645** [chosen] Albert, Dec 8, 2026, on research. 20:19: "Mock the research solution you have"; on the researches that do noth → O76, O146, O221, O241, O262, J65
 - **N646** [source] Statistics Norway (Statistisk sentralbyrå), Historisk statistikk, 'Lofotfiske. Fiskere, oppfisket kvantum og f → D484
 - **N647** [history] Norway: official publication for the Paris exhibition 1900 (Kristiania, 1900), p. 373, on the Lofoten cod fish → D484
@@ -804,7 +804,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N880** [note] The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: "Logic check. Code Grammar. Cohesion → named by no entry
 - **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → X98
 - **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → D742, UV, J163
-- **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → W31, UT6, P68
+- **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → W31, UB4, UB5, UB6, UB7, UB8, UB9, UB10, UT6, P68
 - **N891** [art] Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2)  → X97, X98, X99
 - **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → X98
 - **N900** [chosen] Albert, Dec 24 2026: his building pictures of that day, drawn by his image model (Gemini) from the work list C → X20, X37, X150, X151, X152, X153
@@ -878,7 +878,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N964** [note] Albert, Dec 28, 09:16, answering Claude's status of 07:45 and its three asks (the points are his numbers). "1. → named by no entry
 - **N965** [note] Albert, Dec 28, 10:24 to 11:49, as v290 was in its whole check. 10:24: "It would be better to wait for. V290 f → named by no entry
 - **N966** [note] Albert, Dec 28, 14:17 to 14:55. 14:17, with the log of a v290 match (Desert, seed 1058455664, 253 minutes, won → named by no entry
-- **N967** [note] Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: "They should go to  → D768, J185
+- **N967** [note] Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: "They should go to  → D123, D124, D133, D768, J185
 - **N968** [note] Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): "How ar → D246, J50
 - **N969** [note] Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: "A fault of mine,  → named by no entry
 - **N970** [note] Claude's watches of Dec 28, evening, of a computer's wave at a walled town (work/storm/watch.py: a real match  → named by no entry
@@ -923,3 +923,12 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1009** [history] Shooting together: Wikipedia, Volley fire, and the abstract of a chapter on Qi Jiguang's drill (link.springer. → D238
 - **N1010** [history] Ships in line, at anchor, and backing water. Thucydides 2.90 (429 BC; Smith's translation at cts.perseids.org, → D768
 - **N1011** [history] How much water a warship takes in line. H. T. Wallinga, Xerxes' Greek Adventure (2005), as given in D. Potter' → D768
+- **N1012** [history] Siege engines afloat. Diodorus Siculus 20.85 to 88, the first assaults on the harbor of Rhodes, 305 BC (Loeb t → D123, D124, D138, UB4, J7
+- **N1013** [history] Pots of fire thrown from ships. Cassius Dio 50.34, Actium, 31 BC (E. Cary's translation, lexundria.com, opened → D138, UB4, J7
+- **N1014** [history] The Liburnian. Appian, Illyrian Wars 3 (philipharland.com, 2022, read in a search excerpt Dec 29 2026): the Li → D86, D138, UB5, J7
+- **N1015** [history] The Persian fleet. Herodotus 7.184 (Godley's translation, perseids.org, read in search excerpts Dec 29 2026):  → D138, D211, UB7, J7
+- **N1016** [history] The tower ship. The Tang text Taibai Yinjing in Joseph Needham's translation, as given by Wikipedia, Louchuan  → D86, D138, UB6, J7
+- **N1017** [history] The Mongol fleet of 1281. J. P. Delgado, Relics of the Kamikaze, Archaeology 56(1), 2003 (archive.archaeology. → D138, D492, UB8, J7
+- **N1018** [history] River boats of the Maurya. Kautilya, Arthashastra 2.28, The Superintendent of Ships (Shamasastry's translation → D138, D492, UB9, J7
+- **N1019** [history] The canoes of the Niger. Mungo Park at Sego, 1796, as quoted by afrolegends.com (opened Dec 29 2026, read thro → D86, D138, D491, D492, UB10, J7
+- **N1020** [history] Roman engines on ships of war. Caesar, Gallic War 4.25, the landing in Britain, 55 BC (dcc.dickinson.edu, note → UB4

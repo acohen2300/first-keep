@@ -933,6 +933,15 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1009 |  | Shooting together: Wikipedia, Volley fire, and the abstract of a chapter on Qi Jiguang's drill (link.springer.com/chapter/10.1007/978-981-10 | opened |
 | N1010 |  | Ships in line, at anchor, and backing water. Thucydides 2.90 (429 BC; Smith's translation at cts.perseids.org, read Dec 29 2026): the Pelopo | opened |
 | N1011 |  | How much water a warship takes in line. H. T. Wallinga, Xerxes' Greek Adventure (2005), as given in D. Potter's review, Bryn Mawr Classical  | opened |
+| N1012 |  | Siege engines afloat. Diodorus Siculus 20.85 to 88, the first assaults on the harbor of Rhodes, 305 BC (Loeb translation, penelope.uchicago. | opened |
+| N1013 |  | Pots of fire thrown from ships. Cassius Dio 50.34, Actium, 31 BC (E. Cary's translation, lexundria.com, opened Dec 29 2026, read through a s | opened |
+| N1014 |  | The Liburnian. Appian, Illyrian Wars 3 (philipharland.com, 2022, read in a search excerpt Dec 29 2026): the Liburnians raided the Adriatic i | opened |
+| N1015 |  | The Persian fleet. Herodotus 7.184 (Godley's translation, perseids.org, read in search excerpts Dec 29 2026): two hundred men are reckoned t | opened |
+| N1016 |  | The tower ship. The Tang text Taibai Yinjing in Joseph Needham's translation, as given by Wikipedia, Louchuan (opened Dec 29 2026, read thro | opened |
+| N1017 |  | The Mongol fleet of 1281. J. P. Delgado, Relics of the Kamikaze, Archaeology 56(1), 2003 (archive.archaeology.org, opened Dec 29 2026, read  | opened |
+| N1018 |  | River boats of the Maurya. Kautilya, Arthashastra 2.28, The Superintendent of Ships (Shamasastry's translation, wisdomlib.org, opened Dec 29 | opened |
+| N1019 |  | The canoes of the Niger. Mungo Park at Sego, 1796, as quoted by afrolegends.com (opened Dec 29 2026, read through a summary): each made of t | opened |
+| N1020 |  | Roman engines on ships of war. Caesar, Gallic War 4.25, the landing in Britain, 55 BC (dcc.dickinson.edu, notes to the text, read in a searc | opened |
 
 ## colours
 
@@ -3072,6 +3081,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3928 |  | Retreat takes picked war boats to the nearest Dock of theirs they can reach, by the way a holed boat goes (E3014), each to her own water by  |  |
 | E3929 |  | Advance and Fall back for war boats (N591: a step is five tiles; N1010). They step along the way their last Move went, in line, and anchor t |  |
 | E3930 |  | the Formation tile for war boats: with only boats picked it reads their shape, Abreast or In file, and a tap changes it and has them take it |  |
+| E3931 |  | the navy's new kinds (v313; Albert, Dec 24 08:23, N868: \Can we make newer war boats? Archer boats? Cannon boats? Treb / siege boats? People |  |
+| E3932 |  | a boat that shoots fire is drawn shooting it (v313): a look with a strip named lit shows that strip in place of attack while its side's stat |  |
+| E3933 |  | a drawing that is another's (v313): a Sprites entry with like stands for the entry it names, so a new look has a figure to show before its p |  |
+| E3934 |  | what breaks stone is asked of the shot a unit throws today, its rank's when a rank has one (v313): the Carrack and the Galleon, whose arrows |  |
+| E3935 |  | a boat that carries an engine picks buildings only, as the engine does ashore (v313; bonly): left to herself the Siege boat shoots at the ne |  |
+| E3936 |  | a hull parted into watertight rooms takes less water through a hole (v313; D492 leak tight; N1017): the leak is taken times the kind's own s |  |
 
 ## ground
 
@@ -3283,7 +3298,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D83 | under this many pixels a tile things are dots and the grid is off | 5 | N112 |
 | D84 | the Town Center's spot in the corner's frame, Z2 on the road: Base's 325 from the land's edge (MID − CORNER, decision 5a; Albert, Nov 7 19:35: a bit closer to t | [325, 325] | N112 |
 | D85 | units a metre, read off the Town Center as drawn: its door's point (12 drawing units) is a person's height, 1.8 m, so its wall is 3.3 m, one storey, a hall (Alb | 8 | QBM; N112; N258 |
-| D86 | (v237: ox, 1.0: a trained pair ploughs at 1.02 m/s, N884; a yoked engine moves at it, D741) (v167: sail, the ferry, 2.2: Skuldelev 6 rebuilt averages about 5 kn | {walk: 1.52, row: 1.5, oars: 2, sail: 2.2, ride: 2.28, horse: 1.9, push: 0.76, drag: 0.6333, deer: 1.5, wolf: 2.5, bear: 1.5, boar: 1.9, bis | QBM; N71; N72; N73; N79; N170; N176; N198; N223; N225; N884 |
+| D86 | (v313: liburnian, 2.3, the War boat's 2 and three twentieths more: Appian calls them light and swift, N1014, and gives no figure; towership, 1.7, as much less f | {walk: 1.52, row: 1.5, oars: 2, sail: 2.2, ride: 2.28, horse: 1.9, push: 0.76, drag: 0.6333, deer: 1.5, wolf: 2.5, bear: 1.5, boar: 1.9, bis | QBM; N71; N72; N73; N79; N170; N176; N198; N223; N225; N884; N1014; N1016; N1019 |
 | D87 | a full load: 8, at 2.5 kg a unit (W24) the 20 kg of the British Army's 1920 limit for the march, 18 to 20 kg or a third of the body's weight (N400; Albert, Nov  | 8 | N112; N400; N398 |
 | D88 | gathering a second, the old game's own (meat Mid's, for when it comes); fish, v169 (Albert, Dec 10 2026, N651: real world math for fishing against farming): wha | {bush: 0.9, tree: 0.75, gold: 0.6, stone: 0.55, iron: 0.5, fish: 0.066, meat: 1.2} | QBN; QV; N70; N164; N651; N654; N655 |
 | D90 | (Albert, Nov 10 18:20-18:22, the map twice the area: doubled with the area, the same density) deer herds | [6, 10] | N112 |
@@ -3313,8 +3328,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D117 | sight by real math (QAL, QAM, QAN), looked again every tick s: a person is made out by day at day m; the eye's range falls with the light as the log of E from f | {tick: 0.5, day: 1500, body: 1.7, earth: 12742000, ref: 400, floor: 1.6e-05, albedo: {grass: 0.2, snow: 0.8}, sun: [[-12, 0.008], [-6, 3.4], | QAL; QAM; QAN; N41; N215; N216; N217; N218; N220; N247; N248 |
 | D120 | a shadow at most this many heights | 3 | QAT; N112 |
 | D122 | the sides in play, by corner: you (0) and the three computers, Mid's Raiders (1), Rivals (2) and Fortress (3), the rival across the board listed first (v100's o | [0, 2, 1, 3] | N114; N202; N203 |
-| D123 | (Dec 26: BW10, the Stone bridge, twenty stone a piece and no wood: Claude's call, his to overturn, N940) what a thing costs (Mid's BLD and UNIT cost, by the 10: | {BP11: {stone: 30, wood: 10}, BP12: {stone: 100, wood: 50}, BP13: {wood: 120, stone: 20}, BP14: {stone: 1}, BTC1: {wood: 400, stone: 300, fo | N168; N176; N194; N195; N198; N225; N857 |
-| D124 | seconds to train (Mid's UNIT t for every unit, Albert, Nov 5 10:06); N62 (N385): the Ram has no time here, so no one trains it: cut from the Siege workshop for  | {UV: 8, UB1: 30, UB2: 45, UB3: 40, UM1: 10, UM6: 12, UM2: 10, UM7: 9, UM8: 12, UM9: 14, UM10: 12, UM3: 16, UM11: 14, UM12: 28, UM23: 20, UM1 | N169; N176; N194; N195; N198; N225; N385 |
+| D123 | (v313: the Siege boat, UB4, the Ferry's hull and the Catapult's engine at their own prices added together; a people's own war boat, UB5 to UB10, at the War boat | {BP11: {stone: 30, wood: 10}, BP12: {stone: 100, wood: 50}, BP13: {wood: 120, stone: 20}, BP14: {stone: 1}, BTC1: {wood: 400, stone: 300, fo | N168; N176; N194; N195; N198; N225; N857; N1012; N967 |
+| D124 | (v313: the Siege boat, UB4, the Ferry's time and the Catapult's; a people's own war boat the War boat's) seconds to train (Mid's UNIT t for every unit, Albert,  | {UV: 8, UB1: 30, UB2: 45, UB3: 40, UM1: 10, UM6: 12, UM2: 10, UM7: 9, UM8: 12, UM9: 14, UM10: 12, UM3: 16, UM11: 14, UM12: 28, UM23: 20, UM1 | N169; N176; N194; N195; N198; N225; N385; N1012; N967 |
 | D125 | (Dec 26: BW10, the Stone bridge, twenty seconds a piece, two and a half times the timber piece's: Claude's call, his to overturn, N940) one villager's seconds t | {BP11: 20, BP12: 30, BP13: 40, BP14: 10, BTC1: 60, BR1: 12, BI1: 15, BI2: 15, BI3: 15, BCL1: 10, BM1: 25, BM2: 25, BM3: 25, BM4: 30, BW1: 10 | N169; N168; N195; N198; N370; N1008 |
 | D126 | n villagers raise it at n^this | 0.7 | QAC; N114 |
 | D127 | the people a building houses (Mid's Apartment housed twenty; cut Nov 28) | {BTC1: 10, BR1: 5} | N69; N235; N578 |
@@ -3323,12 +3338,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D130 | the six ages (Mid's names; Albert, Nov 5 10:30) | [Stone, Bronze, Classical, Medieval, Gunpowder, Enlightenment] | N160 |
 | D131 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | 30 | QBP; N170 |
 | D132 | move on when another find pays this much more (Mid's 1.18) | 0.18 | QW; N114; N164 |
-| D133 | who trains whom: a shell, or a class (every kind of it that is trained, each from its age; the rebels fight as Foot and are never trained); the scout at the Tow | {BTC1: [UV, US4], BCT2: [UB1, UB2, UB3], BM1: [Foot], BM2: [Archers], BM3: [Riders, UT4], BM4: [Engines], BP3: [US1], BP6: [US2], BP8: [US3] | N114; N176; N194; N195; N198; N385 |
+| D133 | (v313: the Dock builds the Siege boat; a side whose people have a war boat of their own builds that where it says War boat, as a Barracks trains the Legionary f | {BTC1: [UV, US4], BCT2: [UB1, UB2, UB3, UB4], BM1: [Foot], BM2: [Archers], BM3: [Riders, UT4], BM4: [Engines], BP3: [US1], BP6: [US2], BP8:  | N114; N176; N194; N195; N198; N385; N967 |
 | D134 | the bell | 900 | N114 |
 | D135 | the score's divisors | {unit: 5, bld: 5, tech: 5, wealth: 10} | QBR; N75 |
 | D136 | a farm's food a second (Albert, Nov 11, N24 #16: the old game's 0.4 × 1.25, so 15 farms feed 60 villagers and 120 soldiers at the Medieval age; the climb by res | 0.5 | N69; N322; N324 |
 | D137 | a find no path reached is left alone for | 60 | N114 |
-| D138 | (v237: UT6, the Ox: the bison's health, no blow, a short sight; chosen, to be tuned; N883) (Dec 23: UM24, the Heavy trebuchet, his N852 answer 8: the Trebuchet' | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857 |
+| D138 | (v313, the navy's new kinds; E3931. UB4, the Siege boat: the Ferry's hull (its health and draft) carrying the Catapult (its blow, reach and pace of throws), cho | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019 |
 | D139 | (Dec 26: BW10, the Stone bridge, a Wall piece's 1,800: Claude's call, his to overturn, N940) (v195, P06: BS1, the Throne, 3,600, three quarters of a Castle; tun | {BP11: 400, BP12: 900, BP13: 500, BP14: 300, BTC1: 2400, BR1: 550, BI1: 600, BI2: 600, BI3: 600, BCL1: 480, BM1: 1200, BM2: 1200, BM3: 1200, | N69; N169; N170; N196; N198; N769 |
 | D141 | a blow from behind the line lands this much harder (Mid's FLANK) | 1.3 | QBO; N188 |
 | D142 | a wave breaks under this share of its start (QBQ); a soldier's loss drains each one near 1 ÷ (this × n) (QAI) | 0.3 | QBQ; QAI; N76 |
@@ -3385,7 +3400,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D208 | the computer's wall ring: ring tiles out from its Town Center, an arc of ± steps of step rad facing the middle, its gates the two squares nearest the middle and | {ring: 26, steps: 66, step: 0.019, gates: 2, age: 1, stone: 60, keep: 40, pieces: 3} | N168 |
 | D209 | what fits a tapped spot, in tiles and scores: a drop-off for finds within near × r with none within dropR; more of what stands within r (a home: a home; a field | {r: 14, near: 0.85, dropR: 11, drop: 3, kin: 3.5, keep: 1, area: 4, choke: {lo: 0.35, hi: 0.75}, chokeW: 4, room: 2, short: 1.5} | N168 |
 | D210 | a building that needs another of its side standing first (Mid's: the Apartment an Aqueduct; none since the Apartment was cut, Nov 28) | {} | N168 |
-| D211 | (v237: an ox two, his pick of Dec 24: oxen eat as two mouths each, N883) (v167: a ferry five, its crew of five as a cargo boat, N644) (v166: a war boat ten, its | {person: 1, boat: 2, warboat: 10, ferry: 5, foot: 1.5, mounted: 4.3, cart: 2, elephant: 40, ox: 2} | QBP; N170; N574; N575; N275; N590; N345; N883 |
+| D211 | (v313: the Persian galley 11.5, the War boat's ten and the 30 men over 200 that each Persian ship carried, N1015; the Siege boat ten, five for the hull as the F | {person: 1, boat: 2, warboat: 10, ferry: 5, foot: 1.5, mounted: 4.3, cart: 2, elephant: 40, ox: 2, persiangalley: 11.5} | QBP; N170; N574; N575; N275; N590; N345; N883; N1015 |
 | D212 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {days: 0.5, work: 0.72, fed: 20, reach: 75} | QBP; N170; N171 |
 | D214 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {loss: 0.8, rest: 3.2, floor: 0.6, worked: 2, full: 1} | QAA; N29; N170 |
 | D215 | the year's harvest, rolled each spring: the first row whose upTo passes the roll gives the fields' m; one year in 20 fails (half), one in 6 is poor (30% less),  | [{upTo: 0.05, m: 0.5}, {upTo: 0.21666666666666667, m: 0.7}, {upTo: 1, m: 1}] | QAA; N170 |
@@ -3584,8 +3599,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D488 | snow held on the trees (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; E2934). What a canopy can hold, Hedstrom and Pomeroy 1998 as given in N6 | {load: 6.3, a: 0.27, b: 46, rho: [67.92, 51.25, 2.59], lai: 3, contact: 1, tm: -3, ct: 187000, cv: 156000, vm: 5, looks: [0.1, 0.35, 0.65],  | N665; N666; N667; N668; N669 |
 | D489 | (v187; Albert, Dec 15, N677: "You can't tap them and they can even disappear beyond the edge. You also can't scroll there. So make it scrollable or give them a  | {sail: 250, show: 300} | N677 |
 | D490 | (v188; Albert, Dec 16, N678: "Let's get all these photos in the game.") his pictures, drawn in place of the game's own drawing (the Pictures book). q: a buildin | {q: 4, step: 2, mips: 3, band: [1.2, 0.6], fig: 4, bytes: 4, tint: [1.25, 150], pose: [stand, walk, walk, strike], run: charge, work: [10, s | N678; N679; N680; N682; N683 |
-| D491 | wind and waves at sea (v194, the first of the sea's systems; Albert, Dec 10: "storms, wind, currents, fog, the fluid and buoyancy math of ships and of their sin | {breeze: {most: 15, seed: 4177, k: 3, dim: 1.2, period: 153}, light: 1.5, eye: 60, beat: 0.4, top: 2, fresh: 10.8, rig: {UB3: 0.59}, windage | QCW; QCX; QCY; N640; N643; N644; N684; N685; N686; N687; N688; N689 |
-| D492 | a boat's sides and the water that comes over them (v194, the second of the sea's systems; Albert, Dec 10: "the fluid and buoyancy math of ships and of their sin | {free: {UB1: 0.35, UB2: 0.5, UB3: 0.75, other: 0.5}, beam: {UB1: 1.38, UB2: 1.86, UB3: 2.4, other: 1.86}, plane: 0.65, water: 1025, ride: 0. | QCZ; QDA; N640; N643; N644; N684; N687; N690; N691; N693 |
+| D491 | (v313: the Siege boat as long as the Ferry whose hull she is; the War canoe 11.8 m, two trunks end to end, as his picture draws her beside the War boat, N1019,  | {breeze: {most: 15, seed: 4177, k: 3, dim: 1.2, period: 153}, light: 1.5, eye: 60, beat: 0.4, top: 2, fresh: 10.8, rig: {UB3: 0.59}, windage | QCW; QCX; QCY; N640; N643; N644; N684; N685; N686; N687; N688; N689; N1019 |
+| D492 | (v313: UB4, the Siege boat, the Ferry's sides, breadth and hands; UB9, the Maurya galley, bails 10 for the War boat's 6, her hands' work being to pour out the w | {free: {UB1: 0.35, UB2: 0.5, UB3: 0.75, other: 0.5, UB4: 0.75, UB10: 0.35}, beam: {UB1: 1.38, UB2: 1.86, UB3: 2.4, other: 1.86, UB4: 2.4, UB | QCZ; QDA; N640; N643; N644; N684; N687; N690; N691; N693; N1017; N1018; N1019 |
 | D493 | currents, fog and night at sea (v194, the third of the sea's systems; Albert, Dec 10: "currents, fog", "night at sea"; Dec 19, N684: "Build all"). Sourced: hour | {tide: {most: 0.5, hours: 12.42, least: 0.1, show: 0.05}, nav: {need: 400, grope: 0.4}, say: {tide: 0.15, nav: 0.9}} | QDB; N684; N692; N776; N778 |
 | D494 | war boats on their own (v194, P05; Albert, Dec 17, of v193: "war boats don't attack war boats automatically"; N684). Tuning, mine, his to move: leash, a war boa | {leash: 25, lose: 4, board: 3} | N683; N684 |
 | D495 | pirates (v194, P05; Albert, Dec 10: "pirates and commandeering"; N694). Tuning, mine, his to move, on the robbers' pattern (D307): none before from s (Easy adds | {code: MH9, from: 900, gap: [240, 600], most: 2, secs: 150, off: [26, 40], tries: 60} | N684; N694 |
@@ -3833,6 +3848,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UB1 | Fishing boat | [Walk, Float, Fish, Health] | N640; N641; N642 |
 | UB2 | War boat | [Walk, Float, Volley, Health] | N643; N644; N642 |
 | UB3 | Ferry | [Walk, Float, Carry, Health] | N644; N642 |
+| UB4 | Siege boat | [Walk, Float, Volley, Health] | N1012; N1013; N1020; N644; N896 |
+| UB5 | Liburnian | [Walk, Float, Volley, Health] | N1014; N643; N896 |
+| UB6 | Tower ship | [Walk, Float, Volley, Health] | N1016; N643; N896 |
+| UB7 | Persian galley | [Walk, Float, Volley, Health] | N1015; N643; N896 |
+| UB8 | Mongol warship | [Walk, Float, Volley, Health] | N1017; N643; N896 |
+| UB9 | Maurya galley | [Walk, Float, Volley, Health] | N1018; N643; N896 |
+| UB10 | War canoe | [Walk, Float, Volley, Health] | N1019; N643; N896 |
 | MH9 | Pirates | [Walk, Float, Volley, Health] | N684; N694 |
 | UT6 | Ox | [Walk, Draught, Health] | N797; N883; N884; N896 |
 
@@ -4020,6 +4042,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | P67 | the sea stakes as drawn (Dec 23, E3613; art, by eye on phone-size pictures): n stakes across each piece's tile along its run, each a line wide px wide standing  | {n: 3, tall: 5, wide: 1.3, lean: 0.8, site: 0.4} | N847 |
 | P68 | the ox figure, drawn until its pictures are read (v237, D740): the bison's brush without the hump and the mane, in a dun coat | {brush: quad, o: {col: #a8845c, len: 19, h: 9, legH: 6.4, legW: 1.3, head: 3.2, headY: 0.5, tail: 0.8, horn: {col: #e8dcc4, w: 0.7, pts: [13 | N150; N896 |
 | P69 | the lord's banner over a vassal's Town Center (Dec 28, N971, E3891): a pole pole px tall standing up building-widths over the Town Center's middle, a pennant w  | {up: 0.9, pole: 16, w: 12, h: 8, line: 1} | N971 |
+| P70 | the Siege boat's drawing until her pictures are read (v313, E3933): the Ferry's | {like: ferry} | N644 |
+| P71 | the Liburnian's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
+| P72 | the Tower ship's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
+| P73 | the Persian galley's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
+| P74 | the Mongol warship's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
+| P75 | the Maurya galley's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
+| P76 | the War canoe's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
 
 ## tech
 
@@ -4439,7 +4468,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J4 | a number shortened: 1.2k | k | N132 |
 | J5 | one, two: the first ending that fits, as [pattern, flags, ending] (a man-at-arms, men-at-arms; a spearman; a wolf; an ally; a ditch; the rest take s) | [[^(m)an(-at-arms)$, i, $1en$2], [man$, , men], [(wol)f$, i, $1ves], [([^aeiou])y$, , $1ies], [(s/x/ch/sh)$, , $1es], [$, , s]] | N132 |
 | J6 | the map's lettered squares: a letter across, a number down (A1 to V22 on the board, D190) | ABCDEFGHIJKLMNOPQRSTUVWXYZ | N132 |
-| J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772 |
+| J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019 |
 | J8 | what the town is told when food, the seasons and the flock turn, or its people slip on ice, by the event that tells it (Mid's news; {n}, {m} and {at} filled in) | {hungry: Food stores empty: put villagers on food., fed: Your people are fed again., famine: Famine: no food in reach. Work soon slows, unti | N170; N173 |
 | J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); N71 (Des | {noBerth: No open water deep enough for a boat by this Dock, boatIced: Your {name} is frozen in at {at} until the thaw., boatNoWay: A boat c | N170; N395; N480; N890; N883; N911; N979 |
 | J10 | the army's words: the three squads (Mid's BN, the NATO names), the tempers, the shapes, the intents and the squad dials (Mid's TEMPER, FORM, INTENT) | {squads: [Alpha, Bravo, Charlie], all: Army, setup: Set up, mid: {train: [Train, train], squad: [Squad, squad], direct: [Direct, direct], fi | N188 |
