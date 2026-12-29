@@ -1,15 +1,5 @@
-# Build (v297: visuals, bundle A: the wind shown; the red count disc at the edge of the free map, its count and timer earned by the News line; a vassal's banner and badge; men who fall counted over the fight; his words of Dec 28 evening, N971; E3889 to E3892)
-9d1e05c
-index.html
-menu.js
-books/measure.js
-books/words.js
-books/sprites.js
-books/comments.js
-books/citations.js
-tools/check.py
+# Build (v297's record)
+fe04eb1
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
