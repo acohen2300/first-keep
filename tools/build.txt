@@ -1,16 +1,5 @@
-# Build (v304: the orange disc for a fire and a raid, E3905; the computers' turn finds the nearest find without a list, E3902; the Battle scenario with its five settings, his words of Dec 28 20:12, N979, E3906; D330 battle, D765, D766; J9, J28, J61; SN start page)
-8c865ba
-ai.js
-econ.js
-menu.js
-books/measure.js
-books/words.js
-books/screen.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v304's record)
+741b2c2
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
