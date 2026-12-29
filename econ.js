@@ -281,9 +281,9 @@ const WELLW = fromBook('words').well, WELLSAID = new WeakMap(); let wellT = 0, t
 function wellsTick(dt) { wellT -= dt; if (wellT > 0) return; const WA = D.water, G = FK.span(WA.grace), now = FK.K.t, at = (t) => ({ grp: 'realm', cls: MW2.urgent, at: { bx: t.bx, by: t.by } }); wellT = WA.check;
   for (const t of FK.blds()) { if (!FK.tix(t).Well || t.done < 1 || !up(t) || !SIDES[t.side]) continue; const S = WELLSAID.get(t) || WELLSAID.set(t, { none: false, dry: false }).get(t);
     if (units().some((u) => u.target === t && !u.gone && !u.inside && jobOf(u) === WA.job)) { S.none = S.dry = false; continue; }
-    const v = villagersOf(t.side).filter((u) => FK.isIdle(u) && !u.inside && !u.path && !u.stand && !u.gone).sort((p, q) => dist(p, t) - dist(q, t))[0]; if (v) { gatherAt(v, t); if (v.target === t) { S.none = S.dry = false; continue; } }
+    const rung = villagersOf(t.side).some((u) => u.emg), v = villagersOf(t.side).filter((u) => FK.isIdle(u) && !u.inside && !u.path && !u.stand && !u.gone && !u.emg && !u.scared).sort((p, q) => dist(p, t) - dist(q, t))[0]; if (v) { gatherAt(v, t); if (v.target === t) { S.none = S.dry = false; continue; } }
     if (t.side !== ME) continue; const left = G - (now - (t.tendT ?? now));
-    if (left > 0 && !S.none) { S.none = true; FK.fire('event', 'hungry', t); tell(WELLW.none, { m: Math.max(1, Math.round(left / MINUTE)) }, at(t)); } else if (left <= 0 && !S.dry) { S.none = S.dry = true; FK.fire('event', 'hungry', t); tell(WELLW.dry, {}, at(t)); } }
+    if (left > 0 && !S.none && !rung) { S.none = true; FK.fire('event', 'hungry', t); tell(WELLW.none, { m: Math.max(1, Math.round(left / MINUTE)) }, at(t)); } else if (left <= 0 && !S.dry) { S.none = S.dry = true; FK.fire('event', 'hungry', t); tell(WELLW.dry, {}, at(t)); } }
   const n = villagersOf(ME).filter((u) => u.thirst && !u.gone).length; if (n && now - thirstSaid > WA.warn) { thirstSaid = now; FK.fire('event', 'hungry', null); tell(WELLW.thirst, { n }, { grp: 'realm', cls: MW2.urgent }); } }
 FK.on('tick', (dt) => { if (!result) FK.safe(wellsTick, dt); }); FK.on('start', () => { wellT = 0; thirstSaid = -Infinity; });
 // E3201
