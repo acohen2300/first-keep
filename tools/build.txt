@@ -1,5 +1,11 @@
-# Build (v302's record)
-1875380
-RULINGS.md
-LIST.md
+# Build (v303: less garbage in the rules: the path search's heap swaps without making arrays, its per-tile function made once a search, the match-up sum without arrays; measured Dec 29, N977; E3902)
+f388550
+index.html
+combat.js
+books/citations.js
+books/comments.js
 tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md

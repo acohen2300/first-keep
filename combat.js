@@ -48,7 +48,7 @@ function lack(i) { const gap = { ...SQ.plan[i] }, less = (c, n) => { gap[clsOf(c
 const wear = (u) => (SIDES[u.side] && (K.rain > D.air.wet || K.snowing > D.air.wet || K.temp < 0) ? /* E2830 */ 1 - D.wear * (1 - Math.min(1, FK.stat(u.code, u.side, 'wear'))) : 1);
 const dmgOf = (u) => FK.numOf(u, 'blow') /* E3737 */ * wear(u) * (rider(u) ? shapeOf(u).dmg : 1) * temper(u).dmg * ECON.hungerOf(u.side) * ZE.mul ** (u.zeal > K.t) * D.health.dmg ** (u.sick > K.t) * FK.evKnob('dmg');
 const vsOf = (u) => Object.assign({}, stat(u).vs, ...FK.ranks(u.code, u.side).map((c) => BOOKS.tech[c].value.rank.vs)), tagsOf = (t) => [clsOf(t.code), ...(stat(t).tags || [])];
-const vs = (a, t) => { const v = vsOf(a); return Math.max(...[t.code, ...tagsOf(t)].map((k) => v[k] || 1)); }; // E282
+const vs = (a, t) => { const v = vsOf(a); let m = v[t.code] || 1; for (const k of tagsOf(t)) { const x = v[k] || 1; if (x > m) m = x; } return m; }; // E282 E3902
 function fromWhere(t, a) { // E387
   const free = t.fx == null || !((t.target && t.target !== a) || t.stuck > K.t || routing(t)), [dx, dy] = dir(a.bx - t.bx, a.by - t.by); let [fx, fy] = [t.fx, t.fy], cover = false;
   if (!free) FK.unitsNear(t, FL.line * T, (v) => { if (v.side !== t.side || !armed(v) || !alive(v) || v.fx == null) return; fx += v.fx; fy += v.fy; const [ex, ey, e] = dir(v.bx - t.bx, v.by - t.by); if (e < FL.cover * T && ex * dx + ey * dy > FL.cos) cover = true; });

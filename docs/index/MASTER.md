@@ -371,6 +371,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2716** A way through: the same search, but the tiles of the buildings in thru (a foe's walls, gates, houses
 - **E3526** A long search (it starts long tiles or more from where it aims, D230) weighs the distance still to g · D230 (N112, N446, N447, N792, N721, N925, N972) · N446 · N447 · N792
 - **E3537** A search counts an uphill step at its walker's own time for it, by the game's pace (Pandolf's grade  · D230 (N112, N446, N447, N792, N721, N925, N972) · N721
+- **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E452** the danger map's home on the walking grid (econ draws it) and each side's reach, cached by what chan
 - **E453** the tiles a side's people can walk to: one flood fill over the walking grid (a queue, a typed array)
 - **E3226** A side's reach is walked by one of its villagers on land (or any unit on land): the side's oldest un
@@ -1738,6 +1739,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2830** Rain or falling snow counts once past D459's wet, here as everywhere else (Dec 7 audit). The strengt · D459 (N557) · D234 (N188)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E282** who counters whom (Mid's vsMul): the most of the striker's counters (D138 vs, its ranks' added) over · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · QBO (N69, N188) · QAG (N36, N37, N188) · QAF (N35, N293)
+- **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E387** where a blow comes from (Mid's fromWhere): the cosine between the line's facing (its own and its com · D232 (N188)
 - **E355** QBO the blow on a unit: × the counter; a villager's javelin on game × D221; on a soldier, an animal' · QBO (N69, N188) · D221 (N170) · D231 (N188, N76, N16) · D228 (N176) · D141 (N188) · D355 (N278, N279, N280)
 - **E875** in the woods a missile is stopped by the trunks with chance 1 - e^(-stems x trunk x L), L the metres

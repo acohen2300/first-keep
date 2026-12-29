@@ -898,6 +898,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N974 |  | Albert, Dec 29 00:01, on the Learn all of v299: \Learn all - was meant to be a thing you tap… it basically adds up all the things you can do | opened |
 | N975 |  | Albert, Dec 28 23:49, on his 220-minute desert match (v297): \How am I losing men to ice in the desert\. His log: 35 soldiers drowned with t | opened |
 | N976 |  | Albert, Dec 28 23:49, after his villagers died of thirst unseen: \Like i said many times we need a visual of what is going wrong. So the way | opened |
+| N977 |  | Measured on the desk, Dec 29 01:00 to 01:20 (a match of four computers on Plains, from minute 30, 511 units, the heap sampled over 40 s of p | opened |
 
 ## colours
 
@@ -3009,6 +3010,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3899 |  | Learn all is one tap (N974): the button shows how many researches he can begin now and what they cost together; tapped, it begins each one h |  |
 | E3900 |  | no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker whose next step lies on deep water with no  |  |
 | E3901 |  | the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on the thing it is at, for a time or until |  |
+| E3902 |  | less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building an array; its per-tile function is made  |  |
 
 ## ground
 
