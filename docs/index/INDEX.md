@@ -893,6 +893,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N969 |  | Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: \A fault of mine, found while building the next  | opened |
 | N970 |  | Claude's watches of Dec 28, evening, of a computer's wave at a walled town (work/storm/watch.py: a real match on Plains; at minute 12 his to | opened |
 | N971 |  | Albert, Dec 28, evening, in talk while v295 and v296 went out. 18:00, with a screenshot of his v291 match: \This 40 red circle is not in a g | opened |
+| N972 |  | Albert's 260-minute match of Dec 28 on v291 (his log): 155 of 261 minutes held a frame of 0.1 s or more, 27 of 0.2 s or more, the worst 0.73 | opened |
 
 ## colours
 
@@ -2999,6 +3000,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3894 |  | villagers can be told to hold and to stand firm (Albert, Dec 28, N971: \I have less control over a group of villagers than I do of units\; \ |  |
 | E3895 |  | a held group is turned by the pointer on its blue line (Albert, Dec 28, N971: \we need to make the clock rotation thing for a held group… we |  |
 | E3896 |  | Learn all (Albert, Dec 28, N971; D764). A switch on his Town Center's card, refused with its reason until Tally sticks is researched; while  |  |
+| E3897 |  | a soldier's hard path search is spread over the steps that follow (N972): march tries the way with slice tiles; if that neither arrives nor  |  |
 
 ## ground
 
@@ -3329,7 +3331,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D226 | the most soldiers a side may have, queued ones counted (Mid's ARMYMAX: the phone's ceiling); a fallen side's share adds to it | 120 | N176 |
 | D227 | the most soldiers a squad holds (Mid's BNSIZE), with the squads | 40 | N176 |
 | D229 | weather by one intensity I, 0 to 1, drawn at a wet spell's start (QCL): the drops drawn on the glass, the biggest falling glass px/s across the screen whatever  | {pool: 240, glass: 420, rain: {most: 50, n0: 4.1, exp: -0.21, dMin: 0.5, dMax: 4, beta: 2.24, pow: 0.75, mp: {a: 0.072, b: 0.88}}, snow: {mo | QCL; QJ; QK; N9; N10; N180; N182; N183; N184; N186; N187; N185; N210; N211; N212; N213; N214; N282 |
-| D230 | lane, since Dec 26 (v274, E3786, N925; tuning, Claude's, his to move): a long search that has opened this many tiles and not arrived is begun again in a lane of | {way: 20000, spot: 100, stroll: 500, weight: 1, long: 32, wlong: 2, climb: 1, far: 200000, cell: 16, forget: 5, keep: 4096, lane: 4000} | QBL; N112; N446; N447; N792; N721; N925 |
+| D230 | (slice, Dec 28, v300, E3897, N972; tuning, Claude's, his to move: a soldier's march whose search has opened this many tiles without arriving is kept and gone on | {way: 20000, spot: 100, stroll: 500, weight: 1, long: 32, wlong: 2, climb: 1, far: 200000, cell: 16, forget: 5, keep: 4096, lane: 4000, slic | QBL; N112; N446; N447; N792; N721; N925; N972 |
 | D228 | the share of a blow a soldier takes before its armour research, which keeps the lowest share it reaches (Mid's stats armor) | 1 | QCA; N176 |
 | D231 | a soldier's nerve, 1 when steady (Albert, Nov 10 18:55: soldiers ran like big babies; measured 10 v 10, the first ran at 7.8 s with one dead a side: a blow no l | {full: 1, kill: 0.04, odds: 0.02, crowd: 10, outnumbered: 1.5, tau: 15, shelter: 1.5, shelterR: 6, routHit: 1.5, after: 0.6, wild: 0.5, flee | QAI; QP; QAO; N188; N76; N16 |
 | D232 | where a blow comes from: a comrade within cover tiles on that side covers it; the line's facing sums those within line tiles; a blow is from behind past the beh | {cover: 3, line: 4, cos: 0.5, behind: -0.5, melee: 2} | QBO; N188 |
