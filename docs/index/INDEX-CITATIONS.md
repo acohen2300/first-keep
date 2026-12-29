@@ -887,3 +887,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N973** [note] Albert's 220-minute match of Dec 28 on v297 (his log; a win, fertile desert; his words at 23:30: "I had no vil → D722, J182
 - **N974** [note] Albert, Dec 29 00:01, on the Learn all of v299: "Learn all - was meant to be a thing you tap… it basically add → D764, J36
 - **N975** [note] Albert, Dec 28 23:49, on his 220-minute desert match (v297): "How am I losing men to ice in the desert". His l → J145
+- **N976** [note] Albert, Dec 28 23:49, after his villagers died of thirst unseen: "Like i said many times we need a visual of w → D765, J183

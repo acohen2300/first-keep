@@ -280,16 +280,16 @@ function upkeep(dt) { const needs = {}; for (const u of units()) { if (!SIDES[u.
 const WELLW = fromBook('words').well, WELLSAID = new WeakMap(); let wellT = 0, thirstSaid = -Infinity;
 function wellsTick(dt) { wellT -= dt; if (wellT > 0) return; const WA = D.water, G = FK.span(WA.grace), now = FK.K.t, at = (t) => ({ grp: 'realm', cls: MW2.urgent, at: { bx: t.bx, by: t.by } }); wellT = WA.check;
   for (const t of FK.blds()) { if (!FK.tix(t).Well || t.done < 1 || !up(t) || !SIDES[t.side]) continue; const S = WELLSAID.get(t) || WELLSAID.set(t, { none: false, dry: false }).get(t);
-    if (units().some((u) => u.target === t && !u.gone && !u.inside && jobOf(u) === WA.job)) { S.none = S.dry = false; continue; }
-    const rung = villagersOf(t.side).some((u) => u.emg), v = villagersOf(t.side).filter((u) => FK.isIdle(u) && !u.inside && !u.path && !u.stand && !u.gone && !u.emg && !u.scared).sort((p, q) => dist(p, t) - dist(q, t))[0]; if (v) { gatherAt(v, t); if (v.target === t) { S.none = S.dry = false; continue; } }
-    if (t.side !== ME) continue; const left = G - (now - (t.tendT ?? now));
+    if (units().some((u) => u.target === t && !u.gone && !u.inside && jobOf(u) === WA.job)) { S.none = S.dry = false; if (t.side === ME) FK.alarm(t, null); continue; }
+    const rung = villagersOf(t.side).some((u) => u.emg), v = villagersOf(t.side).filter((u) => FK.isIdle(u) && !u.inside && !u.path && !u.stand && !u.gone && !u.emg && !u.scared).sort((p, q) => dist(p, t) - dist(q, t))[0]; if (v) { gatherAt(v, t); if (v.target === t) { S.none = S.dry = false; if (t.side === ME) FK.alarm(t, null); continue; } }
+    if (t.side !== ME) continue; if (!rung) FK.alarm(t, t); /* E3901 */ const left = G - (now - (t.tendT ?? now));
     if (left > 0 && !S.none && !rung) { S.none = true; FK.fire('event', 'hungry', t); tell(WELLW.none, { m: Math.max(1, Math.round(left / MINUTE)) }, at(t)); } else if (left <= 0 && !S.dry) { S.none = S.dry = true; FK.fire('event', 'hungry', t); tell(WELLW.dry, {}, at(t)); } }
-  const n = villagersOf(ME).filter((u) => u.thirst && !u.gone).length; if (n && now - thirstSaid > WA.warn) { thirstSaid = now; FK.fire('event', 'hungry', null); tell(WELLW.thirst, { n }, { grp: 'realm', cls: MW2.urgent }); } }
+  const n = villagersOf(ME).filter((u) => u.thirst && !u.gone).length; if (n && now - thirstSaid > WA.warn) { thirstSaid = now; FK.fire('event', 'hungry', null); if (FK.seatOf(ME)) FK.alarm('thirst', FK.seatOf(ME), WA.warn + WA.check); /* E3901 */ tell(WELLW.thirst, { n }, { grp: 'realm', cls: MW2.urgent }); } }
 FK.on('tick', (dt) => { if (!result) FK.safe(wellsTick, dt); }); FK.on('start', () => { wellT = 0; thirstSaid = -Infinity; });
 // E3201
 const ST = D.starve, STW = fromBook('words').starve, starved = (u) => !!(SIDES[u.side] || {}).starve && !u.gone && !fromFind(u) && eats(u) > 0;
 function starve(dt) { if (!D.players.some((p) => SIDES[p].starve)) return; for (const u of units().slice()) if (starved(u) && FK.harm(u, (u.hpMax * dt) / (ST.die * MINUTE), STW.why) <= 0) WAR.die(u, null, STW.why); }
-function starveSay(side) { if (side === ME) { FK.fire('event', 'starve', null); return tell(STW.you, { m: ST.die }, { grp: 'realm', cls: MW2.urgent }); } /* E3325 */ tell(STW.log, { side: MENU.colName(side), who: units().filter((u) => u.side === side && starved(u)).map((u) => FK.rankName(u.code, side)).join(fromBook('words').list.and) }, { grp: 'realm', quiet: true }); } // E3205
+function starveSay(side) { if (side === ME) { FK.fire('event', 'starve', null); if (FK.seatOf(ME)) FK.alarm('starve', FK.seatOf(ME), MINUTE); /* E3901 */ return tell(STW.you, { m: ST.die }, { grp: 'realm', cls: MW2.urgent }); } /* E3325 */ tell(STW.log, { side: MENU.colName(side), who: units().filter((u) => u.side === side && starved(u)).map((u) => FK.rankName(u.code, side)).join(fromBook('words').list.and) }, { grp: 'realm', quiet: true }); } // E3205
 // E351
 function nature(dt) {
   for (const t of FK.blds()) if (FK.tix(t).Soil && up(t)) t.fert = Math.min(D.soil.full, Math.max(FK.stat(t.code, t.side, 'soil'), t.fert + (bell - t.workT < D.soil.worked ? -D.soil.loss / D.year : D.soil.rest / D.season) * dt));

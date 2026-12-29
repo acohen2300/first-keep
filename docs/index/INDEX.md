@@ -897,6 +897,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N973 |  | Albert's 220-minute match of Dec 28 on v297 (his log; a win, fertile desert; his words at 23:30: \I had no villagers and wasn't able to make | opened |
 | N974 |  | Albert, Dec 29 00:01, on the Learn all of v299: \Learn all - was meant to be a thing you tap… it basically adds up all the things you can do | opened |
 | N975 |  | Albert, Dec 28 23:49, on his 220-minute desert match (v297): \How am I losing men to ice in the desert\. His log: 35 soldiers drowned with t | opened |
+| N976 |  | Albert, Dec 28 23:49, after his villagers died of thirst unseen: \Like i said many times we need a visual of what is going wrong. So the way | opened |
 
 ## colours
 
@@ -3007,6 +3008,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3898 |  | the Well is not left to fail in silence (N973): every check seconds a Well of a playing side with no one tending it is taken by that side's  |  |
 | E3899 |  | Learn all is one tap (N974): the button shows how many researches he can begin now and what they cost together; tapped, it begins each one h |  |
 | E3900 |  | no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker whose next step lies on deep water with no  |  |
+| E3901 |  | the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on the thing it is at, for a time or until |  |
 
 ## ground
 
@@ -3586,6 +3588,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D762 | a computer's wall as the cheapest closed ring (v286, E3868; Albert, Dec 27, N954: "They never close boarders", "Is there no math formula that covers the optimal | {window: 40, margin: 3, far: 27, yard: 22, tries: 4, again: 90, gates: 2, gateSpan: 3, gate: 3, road: 2, back: 2, fade: 0.5, worth: 10, most | N954; N955; N956 |
 | D763 | the wind shown (Albert, Dec 28, N971: "Right now we need a way to show wind"): n pale streaks drift across the screen along the wind (the board's east-west line | {n: 14, skip: 5, len: 34, px: 90, alpha: 0.5, line: 1.5, calm: 0.08, steps: [0.08, 0.4, 0.7], turn: 180} | N971 |
 | D764 | (Dec 29, v302, E3899, N974, his words: "Learn all - was meant to be a thing you tap… it basically adds up all the things you can do at a specific moment.. shows | {with: tally} | N971; N974 |
+| D765 | the orange disc for a town emergency (Albert, Dec 28 23:49, N976: "the way we have a red disk for enemies we need a yellow one or orange one for town emergencie | {up: 34, apart: 38} | N976 |
 
 ## screen
 
@@ -4449,4 +4452,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J180 | a boat's anchor (E3833, E3834; Albert, Dec 24, N868, N869): weigh and drop, the tile on the card of every boat of his, reading Weigh anchor while it is down and | {weigh: Weigh anchor, drop: Drop anchor, adrift: Your {name} is adrift at {at}: drop her anchor.} | N868; N869; N941 |
 | J181 | the wind's arrow on the top bar, by its strength (Dec 28, N971, E3889) | [→, ⇒, ⇛] | N971 |
 | J182 | the Well's warnings (Dec 28, v301, E3898, N973): none, told once when his Well has no tender and no idle villager to take it; dry, told once when its grace has  | {none: No one is tending your Well. It runs dry in about {m} min: then your houses give no room and your people thirst. Put a villager on it | N973 |
+| J183 | the mark on the orange disc for a town emergency (E3901, N976) | ! | N976 |
 

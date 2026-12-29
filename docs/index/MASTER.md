@@ -681,6 +681,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E457** foes near your Town Center out of view: a marker on the screen's edge points at them, their count in
 - **E3890** the red count disc for foes near and out of view stands at the edge of the free map, and its count a · N971 · D261 (N192, N971)
 - **E3889** the wind is shown (Albert, Dec 28, N971: "Right now we need a way to show wind"; "We still need a vi · N971 · D763 (N971) · J181 (N971)
+- **E3901** the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on · N976
 - **E598** the view's eyes, lights and stage: the light and each eye's range (real math, Albert Nov 6), the cam
 - **E599** the light on the ground (D117): the sun's by its height, the moon's by its phase and height, the sta · D117 (N41, N215, N216, N217, N218, N220, N247, N248)
 - **E717** the eye sees the ground's light, not the sky's: the lux × the albedo of what covers the ground, snow · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · N248
@@ -1491,6 +1492,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1263** a new game owes no upkeep and remembers no reach: the last game's unpaid seconds and its reach are d
 - **E3200** A side starves (Albert, Dec 19 2026 18:14, N735: "nothing to eat, no where to sleep") when, at the b · N735
 - **E3898** the Well is not left to fail in silence (N973): every check seconds a Well of a playing side with no · N973
+- **E3901** the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on · N976
 - **E3201** Starving (D570): each beat, everyone of a starving side who eats from its store (not one fed at his  · D570 (N735)
 - **E3325** his side starting to starve is a warning with a sound (P24; the open list item 105: hunger, famine,  · P24 (N150, N176)
 - **E3205** When a side starts starving: if it is his, he is told once, the loss and its remedy in one line (foo · N735
