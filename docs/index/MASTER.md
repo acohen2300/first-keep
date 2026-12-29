@@ -970,6 +970,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1058** the villager Controller (Design 08 section 8, N333): a called villager (or a group of them) takes th · N333 · N371 · N62 · N385
 - **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842)
 - **E3834** the anchor's tile (Dec 26, N941): on the card of every boat of his (the fishing boat, the Ferry, the · N941
+- **E3896** Learn all (Albert, Dec 28, N971; D764). A switch on his Town Center's card, refused with its reason  · N971 · D764 (N971)
 - **E3894** villagers can be told to hold and to stand firm (Albert, Dec 28, N971: "I have less control over a g · N971
 - **E3027** ship controls on the screen (v194, P05; his Dec 17 words: no trail lines for ships, no hold, "are th · P56 (N600, N604, N781, N782)
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
@@ -1230,6 +1231,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2803** The box (Albert, Dec 2, N600): a drag is a tap on many. It takes his soldiers in it (his villagers i · N600
 - **E2957** (N675) a box round an enemy group with war boats picked sends them at it, as it does soldiers; with  · N675
 - **E3376** a box holding no units of his and no foe picks his buildings inside it: one opens its own card as a 
+- **E3895** a held group is turned by the pointer on its blue line (Albert, Dec 28, N971: "we need to make the c · N971 · P56 (N600, N604, N781, N782) · D246 (N190, N582, N600, N968)
 - **E431** the finger's holds and drags on the map: the crosshair dragged, yours picked to keep picking, a box 
 - **E997** a book over each of your finished, idle buildings with research you can start now, looked for once a
 - **E1106** the research tab: a parchment pill in red ink with a red open book, and the count of what can be sta · N380

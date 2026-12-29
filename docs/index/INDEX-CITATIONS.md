@@ -882,4 +882,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N968** [note] Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): "How ar → D246, J50
 - **N969** [note] Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: "A fault of mine,  → named by no entry
 - **N970** [note] Claude's watches of Dec 28, evening, of a computer's wave at a walled town (work/storm/watch.py: a real match  → named by no entry
-- **N971** [note] Albert, Dec 28, evening, in talk while v295 and v296 went out. 18:00, with a screenshot of his v291 match: "Th → D261, D763, P69, J181
+- **N971** [note] Albert, Dec 28, evening, in talk while v295 and v296 went out. 18:00, with a screenshot of his v291 match: "Th → D261, D763, D764, P69, J181

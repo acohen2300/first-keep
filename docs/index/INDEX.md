@@ -2997,6 +2997,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3892 |  | men who fall are counted over the fight (Albert, Dec 28, N971: \like in Soren - maybe there is a way to show floating adds or subtractions f |  |
 | E3893 |  | a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: \We need a way to cycle through class being held.. so |  |
 | E3894 |  | villagers can be told to hold and to stand firm (Albert, Dec 28, N971: \I have less control over a group of villagers than I do of units\; \ |  |
+| E3895 |  | a held group is turned by the pointer on its blue line (Albert, Dec 28, N971: \we need to make the clock rotation thing for a held group… we |  |
+| E3896 |  | Learn all (Albert, Dec 28, N971; D764). A switch on his Town Center's card, refused with its reason until Tally sticks is researched; while  |  |
 
 ## ground
 
@@ -3575,6 +3577,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D761 | the ghost, a second copy of the rules on a second thread (E3860, N947): the match tells it how far to run every every rule steps (one second of the match); a ma | {every: 30, bytes: 8, radix: 16, pad: 2, round: 100, errs: 5, err: 300, keep: 3, diffs: 12, cut: 60, hash: SHA-256, type: text/javascript, s | N947 |
 | D762 | a computer's wall as the cheapest closed ring (v286, E3868; Albert, Dec 27, N954: "They never close boarders", "Is there no math formula that covers the optimal | {window: 40, margin: 3, far: 27, yard: 22, tries: 4, again: 90, gates: 2, gateSpan: 3, gate: 3, road: 2, back: 2, fade: 0.5, worth: 10, most | N954; N955; N956 |
 | D763 | the wind shown (Albert, Dec 28, N971: "Right now we need a way to show wind"): n pale streaks drift across the screen along the wind (the board's east-west line | {n: 14, skip: 5, len: 34, px: 90, alpha: 0.5, line: 1.5, calm: 0.08, steps: [0.08, 0.4, 0.7], turn: 180} | N971 |
+| D764 | Learn all (Albert, Dec 28, N971: "we need a 'learn all' if you can afford it it does whatever is showing as the next tech avail without you having to click"; "L | {with: tally, every: 2} | N971 |
 
 ## screen
 

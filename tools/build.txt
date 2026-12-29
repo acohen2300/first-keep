@@ -1,5 +1,14 @@
-# Build (v298's record)
-12b1b3b
-RULINGS.md
-LIST.md
+# Build (v299: a held group is turned by the pointer on its blue line; Learn all, earned by Tally sticks; his words of Dec 28 evening, N971; E3895, E3896, D764)
+fa7a032
+menu.js
+books/measure.js
+books/words.js
+books/sprites.js
+books/screen.js
+books/comments.js
+tools/check.py
 tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
