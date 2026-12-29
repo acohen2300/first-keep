@@ -2,6 +2,7 @@
 f388550
 index.html
 combat.js
+econ.js
 ai.js
 books/measure.js
 books/citations.js

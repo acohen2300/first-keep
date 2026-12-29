@@ -3012,7 +3012,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3900 |  | no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker whose next step lies on deep water with no  |  |
 | E3901 |  | the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on the thing it is at, for a time or until |  |
 | E3902 |  | less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building an array; its per-tile function is made  |  |
-| E3903 |  | a wave forms up out of reach and comes on in line (N978; pick 1 of N967): not the bell's wave nor a Wonder's. When its head is within muster |  |
+| E3903 |  | a wave forms up out of reach and comes on in line (N978; pick 1 of N967): not the bell's wave nor a Wonder's, nor one that brings a siege to |  |
 
 ## ground
 

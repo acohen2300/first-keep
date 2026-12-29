@@ -369,7 +369,7 @@ const tell = (w, o = {}, m) => FK.fire('say', w.replace(/\{(\w+)\}/g, (_, x) => 
 const raised = (t) => { t.held = bell + D.wonderHold; tell(EW.built[+(t.side !== ME)], { m: Math.round(D.wonderHold / MINUTE), side: EW.sides[t.side] }, { grp: t.side === ME ? 'realm' : 'war' }); if (t.side !== ME) FK.fire('event', 'wonder', t); }; // E3533
 const threat = (v) => !v.gone && !v.inside && FK.tix(v).Fight && !FK.tix(v).Gather && !FK.tix(v).Prey && !WAR.stat(v).bonly && (!!soldier(v.code) || !SIDES[v.side]), foeOf = (side, v) => threat(v) && WAR.isFoe(side, v); // E437
 const unsafe = (t, side) => t.kind !== 'bld' && (FK.DANGER[side] || [])[FK.tileAt(t.bx, t.by)] >= DG.unsafe, tower = (side, t) => D.tower[t.code] && up(t) && SIDES[t.side] && WAR.atWar(side, t.side);
-function dangerMap(s) { { const M = (FK.DANGER[s] = FK.DANGER[s]?.length === N * N ? FK.DANGER[s].fill(0) : new Uint8Array(N * N)), put = (p, r, lv) => FK.stamp(p.bx, p.by, r * T0, (k) => { if (M[k] < lv) M[k] = lv; }); // E438
+function dangerMap(s) { { const M = (FK.DANGER[s] = FK.DANGER[s]?.length === N * N ? FK.DANGER[s].fill(0) : new Uint8Array(N * N)), put = (p, r, lv) => FK.stamp(p.bx, p.by, r * T0, (k) => { if (M[k] < lv) M[k] = lv; }, true /* E3902 */); // E438
   for (const v of units()) if (foeOf(s, v)) put(v, DG.near, DG.foe); for (const t of things()) if (tower(s, t)) put(t, WAR.reachOf(t) + DG.reach, DG.foe);
   scares[s] = scares[s].filter((q) => q.t > bell); for (const q of scares[s]) put(q, DG.mem, DG.scare); } }
 function dangerWhy(t, side) { const v = units().find((q) => foeOf(side, q) && dist(q, t) <= (DG.near + DG.pad) * T0), b = !v && things().find((q) => tower(side, q) && dist(q, t) <= (WAR.reachOf(q) + DG.reach + DG.pad) * T0); // E439

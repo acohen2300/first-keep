@@ -118,12 +118,13 @@ const segDist = (px, py, ax, ay, bx, by) => { const vx = bx - ax, vy = by - ay, 
 const laneDist = (bx, by) => Math.min(...CORNERS.map(([cx, cy]) => segDist(bx, by, cx, cy, MID, MID))); // E24
 const tileAt = (bx, by) => { const [sx, sy] = fromBoard(bx, by); const i = Math.floor(sx / D.tile), j = Math.floor(sy / D.tile); return i < 0 || j < 0 || i >= N || j >= N ? -1 : j * N + i; };
 const inZ4 = (bx, by, r) => cornerDist(bx, by) >= D.zone[2] + r && depthAt(bx, by)[0] >= D.edge + r && Math.hypot(bx - MID, by - MID) >= D.middle + r && laneDist(bx, by) >= D.lane + r;
-function stamp(bx, by, r, fn) { // E25
-  const box = [[bx - r, by - r], [bx + r, by - r], [bx - r, by + r], [bx + r, by + r]].map(([x, y]) => fromBoard(x, y));
-  const i0 = Math.max(0, Math.floor(Math.min(...box.map((p) => p[0])) / D.tile)), i1 = Math.min(N - 1, Math.ceil(Math.max(...box.map((p) => p[0])) / D.tile));
-  const j0 = Math.max(0, Math.floor(Math.min(...box.map((p) => p[1])) / D.tile)), j1 = Math.min(N - 1, Math.ceil(Math.max(...box.map((p) => p[1])) / D.tile));
-  const h = D.tile * 0.5, [ax, ay] = toBoard(h, h), [ix, iy] = toBoard(h + D.tile, h), [jx, jy] = toBoard(h, h + D.tile); // E768
-  const far = r * r * (1 + Math.sqrt(Number.EPSILON)); /* E3777 */ for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = ax + i * (ix - ax) + j * (jx - ax) - bx, dy = ay + i * (iy - ay) + j * (jy - ay) - by; if (dx * dx + dy * dy > far) continue; const d = Math.hypot(dx, dy); if (d <= r) fn(j * N + i, d, dx, dy); }
+let STAMPB = null; // E3902
+function stamp(bx, by, r, fn, lean) { // E25
+  const [p0, q0] = fromBoard(bx - r, by - r), [p1, q1] = fromBoard(bx + r, by - r), [p2, q2] = fromBoard(bx - r, by + r), [p3, q3] = fromBoard(bx + r, by + r); // E3902
+  const i0 = Math.max(0, Math.floor(Math.min(p0, p1, p2, p3) / D.tile)), i1 = Math.min(N - 1, Math.ceil(Math.max(p0, p1, p2, p3) / D.tile));
+  const j0 = Math.max(0, Math.floor(Math.min(q0, q1, q2, q3) / D.tile)), j1 = Math.min(N - 1, Math.ceil(Math.max(q0, q1, q2, q3) / D.tile));
+  if (!STAMPB) { const h = D.tile * 0.5; STAMPB = [...toBoard(h, h), ...toBoard(h + D.tile, h), ...toBoard(h, h + D.tile)]; } const [ax, ay, ix, iy, jx, jy] = STAMPB; // E768 E3902
+  const far = r * r * (1 + Math.sqrt(Number.EPSILON)); /* E3777 */ if (lean) { const sure = r * r * (1 - Math.sqrt(Number.EPSILON)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = ax + i * (ix - ax) + j * (jx - ax) - bx, dy = ay + i * (iy - ay) + j * (jy - ay) - by, dd = dx * dx + dy * dy; if (dd <= sure || (dd <= far && Math.hypot(dx, dy) <= r)) fn(j * N + i); } return; } /* E3902 */ for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = ax + i * (ix - ax) + j * (jx - ax) - bx, dy = ay + i * (iy - ay) + j * (jy - ay) - by; if (dx * dx + dy * dy > far) continue; const d = Math.hypot(dx, dy); if (d <= r) fn(j * N + i, d, dx, dy); }
 }
 const between = (roll, [lo, hi]) => lo + roll() * (hi - lo), count = (roll, [lo, hi]) => Math.floor(between(roll, [lo, hi + 1]));
 // E27
@@ -1165,7 +1166,8 @@ function pace(u, g = footing(u)) { // E361
     const a = PAN.walk * eta * M, b = PAN.grade * PACE.pct * Math.max(0, eta * M * g.rise), q = PAN.stand * m + PAN.load * M * (L / m) ** 2 - (PAN.stand + PAN.walk * v0 * v0) * m;
     const r = (Math.sqrt(b * b - 4 * a * q) - b) / (2 * a); return r > 0 ? r : (v0 * D.speed.drag) / D.speed.walk; }; // E375 E3776
   const v = yk && g.mud ? vOf(0) - (vOf(0) - vOf(g.mud)) * D.cattle.mud : vOf(g.mud); // E3724
-  return Object.entries(PACE.state).reduce((v, [k, f]) => (u[k] ? v * f : v), (inWoods(u.k) && SH[c].mount ? Math.min(v, D.woods.walk) : v) * (u.pacex ?? D.bases.pace) * evKnob('spd') * (1 - FAM.pace * (1 - (u.fam ?? 1)))) * (1 - (!!u.wary && (g.ice * (g.need - Math.min(g.need, g.on))) / g.need)) * weatherShare(c, s, true); // E2852
+  let vv = (inWoods(u.k) && SH[c].mount ? Math.min(v, D.woods.walk) : v) * (u.pacex ?? D.bases.pace) * evKnob('spd') * (1 - FAM.pace * (1 - (u.fam ?? 1))); for (const k in PACE.state) if (u[k]) vv *= PACE.state[k]; /* E3902 */
+  return vv * (1 - (!!u.wary && (g.ice * (g.need - Math.min(g.need, g.on))) / g.need)) * weatherShare(c, s, true); // E2852
 }
 // E89
 function around(k, f, who) { const i = k % N, j = (k - i) / N, h = hAt(k); for (const [dx, dy] of D.ways) { const x = i + dx, y = j + dy, q = y * N + x; if (x < 0 || y < 0 || x >= N || y >= N || !stepOk(h, q, who)) continue; if (dx && dy && !(walkable(j * N + x, who) && walkable(y * N + i, who))) continue; f(q, dx && dy); } } // E91

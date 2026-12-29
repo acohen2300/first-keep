@@ -44,6 +44,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E650** The corners: the board's four, clockwise a quarter turn apart from the screen's top left; yours, the · A6 (N228)
 - **E23** a spot in a corner's own frame (u along one edge, v along the other), the frame turned with its corn
 - **E24** the four roads: corner to middle
+- **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E25** every tile whose middle lies within r of a board point: fn(k, d, dx, dy)
 - **E768** the board point of each tile's middle stepped across the square, not turned afresh for every tile (a
 - **E3777** Two savings that change no result (v267, N919; his Dec 25 words, N902: "We want to be fully optimize · N919 · N902
@@ -371,7 +372,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2716** A way through: the same search, but the tiles of the buildings in thru (a foe's walls, gates, houses
 - **E3526** A long search (it starts long tiles or more from where it aims, D230) weighs the distance still to g · D230 (N112, N446, N447, N792, N721, N925, N972) · N446 · N447 · N792
 - **E3537** A search counts an uphill step at its walker's own time for it, by the game's pace (Pandolf's grade  · D230 (N112, N446, N447, N792, N721, N925, N972) · N721
-- **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E452** the danger map's home on the walking grid (econ draws it) and each side's reach, cached by what chan
 - **E453** the tiles a side's people can walk to: one flood fill over the walking grid (a queue, a typed array)
 - **E3226** A side's reach is walked by one of its villagers on land (or any unit on land): the side's oldest un
@@ -1541,6 +1541,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E225** a new game: the book's stores (D172); the bell stays as Start set it · D172 (N119, N195)
 - **E436** the Alarm and the end (F23, Mid's 09-nav, 12-sim-core, 13-sim-civil, 16-sim-fight, 40-emergency): th · D253 (N192) · D255 (N192) · J12 (N192, N656) · J13 (N192, N370)
 - **E437** a threat (Mid's isThreat): alive, not inside, one that fights and is neither a villager, game hunted
+- **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E438** the danger map (Mid's dangerMap, stampDanger): each side's, drawn afresh each beat on the walking gr · D253 (N192)
 - **E439** why a spot is dangerous, nearest cause first (Mid's dangerWhy): a threat near (its side named), an e
 - **E1300** idle villagers go home: idle a minute (D382 home), a villager walks to the nearest town center of he · D382 (N441) · N441
