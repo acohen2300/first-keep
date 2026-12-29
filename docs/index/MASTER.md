@@ -733,6 +733,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3913** a flag on every building with people in it or at work at it (N984: 'all buildings that have people i · N984 · D383 (N439)
 - **E3287** P12, item 5 (N745: "with a glow so you can see it"; D601, C63): a farm of his with the Mill's bonus  · P12 (N150) · N745 · D601 (N745) · C63 (N745)
 - **E3629** A shop stopped at its reserve glows soft red (Albert, Dec 23 09:19, N854: "Stop the mint and turn it · N854
+- **E3916** under fog a computer aims at what it has seen, and otherwise at where a town must be (the pipeline's · N950 · N980 · N987 · D291 (N202, N370, N385, N796, N852)
 - **E1295** your own workplaces show whether anyone works them (N439): a worked farm, pasture, tree farm, quarry · N439
 - **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
 - **E616** a building's flags, drawn live over its picture where its art put them, waving more in a strong wind
@@ -808,7 +809,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
-- **E3916** under fog a computer aims at what it has seen, and otherwise at where a town must be (the pipeline's · N950 · N980 · N987 · D291 (N202, N370, N385, N796, N852)
 - **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956) · N955
 - **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
@@ -921,6 +921,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3641** Hold on men who are moving means hold when you get there (Albert, Dec 23 21:29, N864: "The weird thi · N864 · N672
 - **E3644** The log's army section (Albert, Dec 23 21:29, N864: "In the next build make a way to track how I con · N864
 - **E2951** (N674) Release, the one thing that takes hold off: it stands where Stop does in the War card's pad w · N674
+- **E3918** soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). Wh · N950
 - **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
 - **E3702** Train's refusals, each with a remedy that works (the review of Dec 24, finding M13; N890; the world' · N890 · D128 (N176)
 - **E2848** Where a bridge may be laid, and laying a whole one (v142). A piece must be free, on water too deep t
@@ -2108,6 +2109,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956) · N955
 - **E3870** Rival learns from more than who won (Albert, Dec 27, N954: "Have the rival mode learn from wall plac · N954 · N957 · D498 (N697, N684, N954, N957)
 - **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978)
+- **E3917** a computer's ring is laid in steps (the pipeline's lines 7 and 8; Albert, Dec 28 20:08 and 23:49, N9 · N988
 - **E3869** a computer's towers stand where they cover the most of its wall (Albert, Dec 27, N954: "why do the c · N954 · D762 (N954, N955, N956) · N956
 - **E434** the narrowest gap on the road to a foe (Mid's gapOnRoad): from D251 ai.from tiles out to half way, e · D251 (N190)
 - **E435** the computer holds a gap (Mid's chokeClaim): once each D251 ai.every, with enough idle foot, files d · D251 (N190)

@@ -1420,6 +1420,7 @@ async def rivals_way():
     out = {'errors': []}
     SITE = "(() => { const N = fk.N, k0 = Y.at(6, -22), i0 = k0 % N, j0 = Math.floor(k0 / N); let at = null; for (let r = 0; r < 6 && !at; r++) for (let d = -r; d <= r && !at; d++) for (const [i, j] of [[i0 + d, j0 - r], [i0 + d, j0 + r]]) if (!at && ECON.canPlace('BI2', i, j)) { at = ECON.site(0, 'BI2', i, j); at.done = 1; } Q5.at = at; Q5.go = Q5.block('UM6', 2, 6 + XX, -22 - 36, NN); return 1; })()"
     async with run.game(412062127, setup=('Normal',)) as pg:
+        await pg.evaluate("typeof fk.knowAll === 'function' && fk.knowAll(true)")  # E3916: this test asks a computer for its mark among buildings put down by hand; it is not about what the computer has seen
         J = pg.evaluate; await J(NOLORD); await J(ARMY134); await run.step(pg, 2); await J(V135); await J(SITE.replace('XX', '4').replace('NN', '30'))
         out['wall'] = await J("(() => { const N = fk.N, at = Q5.at, R = 4, lead = Q5.go[0], mk = fk.tileAt(at.bx, at.by); let walls = 0, left = 0; for (let d = -R; d < at.n + R; d++) for (const [i, j] of [[at.i + d, at.j - R], [at.i + d, at.j + at.n - 1 + R], [at.i - R, at.j + d], [at.i + at.n - 1 + R, at.j + d]]) { if (fk.blds().some((t) => t.code === 'BW4' && t.i === i && t.j === j)) continue; const t = fk.walkable(j * N + i) && ECON.site(0, 'BW4', i, j); /* Dec 21, P31 item 159: foot soldiers cannot hurt stone, so the ring is a palisade */ if (t) { t.done = 1; walls++; } else left++; } const P = AI.per(2); Object.assign(P, { bold: 0.3, waveMin: 5, strike: 'near' }); const way = WAR.wayTo(lead.k, mk, lead), odds = WAR.odds(Q5.go, 0), same = AI.struck(2, 0) === at; AI.decideWar(2, P); const w = WAR.waves[2]; return [walls, left, way, +odds.toFixed(2), same, w && fk.SH[w.at.code].name, Object.keys(AI.mind[2].cool || {}).length]; })()")
         fell = None
@@ -3051,6 +3052,7 @@ async def dec25_reads():
     out = {}
     for level in ('Normal', 'Hard'):
         async with run.game(SEED, setup=(level,), test=True) as pg:
+            await pg.evaluate("typeof fk.knowAll === 'function' && fk.knowAll(true)")  # E3916: this test asks a computer for its mark among buildings put down by hand; it is not about what the computer has seen
             await run.step(pg, 2); J = pg.evaluate
             out[level] = await J(r"""(() => { const N = fk.N, T = FK.D.tile, p = FK.D.players.find((q) => q !== 0 && FK.SIDES[0].ally !== q && WAR.atWar(q, 0)), h = fk.seatOf(0), g = fk.seatOf(p), d = Math.hypot(g.bx - h.bx, g.by - h.by), ux = (g.bx - h.bx) / d, uy = (g.by - h.by) / d, at = (a, b) => fk.tileAt(h.bx + (ux * a - uy * b) * T, h.by + (uy * a + ux * b) * T); for (const u of fk.units().slice()) if (u.side === 0 && ECON.soldier(u.code)) WAR.die(u, null, 'test');
               const put = (k0, code = 'BI1') => { const i0 = k0 % N, j0 = Math.floor(k0 / N); for (let r = 0; r < 12; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) if (Math.max(Math.abs(di), Math.abs(dj)) === r && ECON.canPlace(code, i0 + di, j0 + dj)) { const t = ECON.site(0, code, i0 + di, j0 + dj); t.done = 1; return t; } return null; };
@@ -3092,6 +3094,7 @@ async def dec25_walls():
     out = {}
     for level in ('Normal', 'Hard'):
         async with run.game(SEED, setup=(level,), test=True) as pg:
+            await pg.evaluate("typeof fk.knowAll === 'function' && fk.knowAll(true)")  # E3916: this test asks a computer for its mark among buildings put down by hand; it is not about what the computer has seen
             await run.step(pg, 2); J = pg.evaluate
             o = await J(r"""(() => { const N = fk.N, T = FK.D.tile, p = FK.D.players.find((q) => q !== 0 && FK.SIDES[0].ally !== q && WAR.atWar(q, 0)), h = fk.seatOf(0), g = fk.seatOf(p), d = Math.hypot(g.bx - h.bx, g.by - h.by), ux = (g.bx - h.bx) / d, uy = (g.by - h.by) / d, at = (a, b) => fk.tileAt(h.bx + (ux * a - uy * b) * T, h.by + (uy * a + ux * b) * T); for (const u of fk.units().slice()) if (u.side === 0 && ECON.soldier(u.code)) WAR.die(u, null, 'test');
               const put = (k0, code = 'BI1') => { const i0 = k0 % N, j0 = Math.floor(k0 / N); for (let r = 0; r < 12; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) if (Math.max(Math.abs(di), Math.abs(dj)) === r && ECON.canPlace(code, i0 + di, j0 + dj)) { const t = ECON.site(0, code, i0 + di, j0 + dj); t.done = 1; return t; } return null; };
@@ -4061,6 +4064,24 @@ async def dec29_sight():
     return out, pg.errors
 
 
+async def dec29_ring():
+    """A computer's ring is laid in steps, as his wall tool lays a slanted run (E3917, N988): in the test match the second computer's ring is planned and its pieces that touch no other piece along the tiles are counted."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        out = await pg.evaluate("""() => { const N = fk.N, g = AI.ringPlan(2); if (!g) return { none: true }; const S = new Set(g.map((x) => x[0])); let lone = 0; for (const k of S) if (![k + 1, k - 1, k + N, k - N].some((x) => S.has(x))) lone++; return { n: g.length, set: S.size, lone, gates: g.filter((x) => x[1] !== g.find((y) => y[1] === 'BW1')[1]).length }; }""")
+    return out, pg.errors
+
+
+async def dec29_idlemen():
+    """Soldiers jump to idle as villagers do (E3918, N950): in the test match two bands of his Swordsmen are set down far apart, idle, and one band is put on Hold; the War card is opened and its Idle box read and tapped."""
+    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+        await pg.evaluate(CALM)
+        out = await pg.evaluate("""() => { const DT = 1 / D.step.hz, N = fk.N, go = (s) => { for (let i = 0; i < s * D.step.hz; i++) sim(DT); }, code = Object.keys(FK.SH).find((c) => FK.SH[c].name === 'Swordsman'), h = fk.seatOf(0), k = fk.tileAt(h.bx, h.by), r = {};
+          for (const u of fk.units()) if (u.side === 0 && FK.tix(u).Fight && !FK.tix(u).Gather) Object.assign(u, { job: 'hold', stand: true }); const A = [], B = []; for (let i = 0; i < 3; i++) { A.push(fk.spawn(code, 0, k - 22 + i + 6 * N, fk.rng)); B.push(fk.spawn(code, 0, k + 8 + i + 20 * N, fk.rng)); } go(1); MENU.render(true); const tap = (v) => { const b = [...document.querySelectorAll('[data-v]')].find((x) => x.dataset.v === v); if (b) b.click(); return !!b; }; r.open = tap('war||'); MENU.render(true);
+          const box = () => { const b = [...document.querySelectorAll('[data-v]')].find((x) => x.dataset.v === 'idle|army|'); return b ? b.textContent.replace(/\\s+/g, ' ').trim() : null; }, picked = () => { const P = FK.picked(); return [P.length, P.every((u) => A.includes(u)), P.every((u) => B.includes(u))]; };
+          r.jobs = [A.map((u) => u.job).join(), B.map((u) => u.job).join()]; r.box = box(); tap('idle|army|'); r.first = picked(); MENU.render(true); tap('idle|army|'); r.second = picked(); for (const u of [...A, ...B]) Object.assign(u, { job: 'hold', stand: true }); MENU.render(true); r.held = box(); return r; }""")
+    return out, pg.errors
+
+
 async def dec28_well():
     """The Well is not left to fail in silence (E3898, N973): in the test match the tender is taken off and an idle villager takes the Well; with every villager told to hold he is told once that no one tends it, told again when it is dry, told how many thirst; freed, one of them takes it again."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -4935,6 +4956,7 @@ async def v185_words():
 async def v184_rivals():
     """v184 (Albert, Dec 13, N676; E2966, E2967; D289 shun, marks, pick, back). On the kept seed's map. (a) A rival four minutes in is left its Town Center, two villagers who are kept waiting, no soldier and 3,000 food, and a villager new from its Town Center is made to find nothing to gather: how many villagers it has three minutes on. (b) His town is given a second lumber camp far from the first. The mark a rival takes; the mark it takes with a note where that one stands; with notes at both; and of the three nearest, whether the one taken climbs least. (c) Ten of the rival's swordsmen are sent as a wave at a mark and eight of them taken away: what the rival remembers a few seconds on."""
     async with run.game(SEED, setup=('Normal',)) as pg:
+        await pg.evaluate("typeof fk.knowAll === 'function' && fk.knowAll(true)")  # E3916: this test asks a computer for its mark among buildings put down by hand; it is not about what the computer has seen
         J = pg.evaluate; await J("ECON.setBell(Infinity)"); await run.step(pg, 240); o = {}
         await J("""(() => { const V = ECON.villagersOf(2); for (const u of V.slice(2)) fk.vanish(u); for (const u of WAR.armyOf(2)) fk.vanish(u); window.W2 = ECON.villagersOf(2); const bf = ECON.bestFind; window.BF = bf; ECON.bestFind = (u, y) => (u.side === 2 && !units.includes(u) ? null : bf(u, y)); Object.assign(SIDES[2].store, { food: 3000, wood: 110, stone: 300, gold: 110 }); [1, 3].forEach((q) => WAR.treaty(2, q, 'peace')); WAR.treaty(0, 2, 'peace'); })()""")
         for _ in range(36):
@@ -8739,6 +8761,10 @@ async def check_game():
     rule('a computer sallies at engines that strike its town from beyond its guards\' reach (E3915; Albert, Dec 28 20:09, N986: "is there no real counter to that?"; his ruling of Dec 28, pick 2): a Trebuchet of his strikes a computer\'s outlying Tower from beyond the foes its guards weigh and outside the yard its soldiers fight in; no sortie before the first blow, one after it, and the Trebuchet is dead within three minutes', not sa9e and not sa9.get('none') and sa9['off'] > sa9['near'] and sa9['far'] > sa9['yard'] and sa9['before'] == 0 and sa9['hit'] is not None and sa9['out'] is not None and sa9['out'] >= sa9['hit'] and sa9['died'] is not None, f'{sa9} {sa9e}')
     sg9, sg9e = await dec29_sight()
     rule('under fog a computer aims at what it has seen, and otherwise at where a town must be (E3916; Albert, Dec 27, N950: "If I don\'t, they don\'t."; Dec 29, N987: "approximate where I am anyway through logic and common sense"): a House of his forty tiles from his Town Center is not known to a computer that has not seen it, whose mark is his Town Center, where a town must be; once a man of its stands by the House it knows it and the House is its mark; its own buildings it always knows; with the fog off it knows a House just put up', not sg9e and not sg9.get('old') and ((not sg9.get('none') and sg9['knew'] is False and sg9['mark0'] == 'seat' and sg9['sees'] and sg9['mark1'] == 'House' and sg9['markKnown'] and sg9['own'] and sg9['off'] is True)), f'{sg9} {sg9e}')
+    rg9, rg9e = await dec29_ring()
+    rule('a computer\'s ring is laid in steps, as his wall tool lays a slanted run, so no piece stands alone as a post (E3917; Albert, Dec 28 20:08, N988: "they lay them more efficiently bc of code but it doesn\'t look right"): in the test match every piece of the second computer\'s planned ring touches another along the tiles, and no tile is named twice', not rg9e and not rg9.get('none') and rg9['lone'] == 0 and rg9['set'] == rg9['n'] and rg9['n'] > 0, f'{rg9} {rg9e}')
+    im9, im9e = await dec29_idlemen()
+    rule('soldiers jump to idle as villagers do (E3918; Albert, Dec 27, N950: "villagers jump to idle so should units. All units should have the same features whether villager or army or boat"): with two idle bands of three far apart the War card shows an Idle box counting six; a tap picks one band whole and a second tap the other; with every soldier on Hold the box is gone', not im9e and im9['box'] is not None and '6' in im9['box'] and im9['first'][0] == 3 and im9['second'][0] == 3 and (im9['first'][1] != im9['second'][1]) and (im9['first'][1] or im9['first'][2]) and (im9['second'][1] or im9['second'][2]) and im9['held'] is None, f'{im9} {im9e}')
     wl8, wl8e = await dec28_well()
     rule('a Well with no one tending it is taken by an idle villager, and he is told when it has no one, when it is dry and when his people thirst (E3898; J182; Albert, Dec 28 23:30, N973: "I had no villagers and wasn\'t able to make any."; his log: the tender left, 18 stood idle, the Well ran dry, the cap read 0 and 74 villagers died of thirst in a minute with nothing said): in the test match, with his Steward on, the Well has its tender; taken off it, an idle villager takes it within the next look; with every villager told to hold no one takes it and he is told once, not twice; its grace run out, he is told it is dry; his villagers thirsting, he is told how many; freed, one takes the Well again', not wl8.get('old') and not wl8.get('none') is True and wl8.get('t0') == 1 and wl8.get('took') == 1 and wl8.get('t1') == 0 and wl8.get('none') == 1 and wl8.get('none2') == 1 and wl8.get('dry') == 1 and (wl8.get('th') or 0) >= 1 and wl8.get('back') == 1, f'{wl8}')
     rule('the Dec 28 Well test met no error', not wl8e, f'{wl8e}')

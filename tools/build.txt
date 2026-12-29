@@ -1,7 +1,8 @@
-# Build (v310: under fog a computer aims at what it has seen and otherwise at where a town must be, E3916; the pipeline line 8; his rulings of Dec 27 and Dec 29 06:22, N950, N987)
+# Build (v310: under fog a computer aims at what it has seen and otherwise at where a town must be, E3916, the pipeline line 8; a computer ring is laid in steps as his wall tool lays one, E3917, lines 7 and 8; soldiers jump to idle as villagers do, E3918, line 14; N950, N987, N988)
 1b3946d
 ai.js
 index.html
+menu.js
 books/citations.js
 books/comments.js
 tools/check.py
