@@ -1494,6 +1494,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3200** A side starves (Albert, Dec 19 2026 18:14, N735: "nothing to eat, no where to sleep") when, at the b · N735
 - **E3898** the Well is not left to fail in silence (N973): every check seconds a Well of a playing side with no · N973
 - **E3901** the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on · N976
+- **E3905** more raises of the orange disc (N976): a building of his set alight, for fire seconds and again whil · N976
 - **E3201** Starving (D570): each beat, everyone of a starving side who eats from its store (not one fed at his  · D570 (N735)
 - **E3325** his side starting to starve is a warning with a sound (P24; the open list item 105: hunger, famine,  · P24 (N150, N176)
 - **E3205** When a side starts starving: if it is his, he is told once, the loss and its remedy in one line (foo · N735
@@ -2122,6 +2123,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3789** a computer's site sweep sends builders to its channel only up to the channel's crew (N925; E3584, D. · N925
 - **E530** shelter before it is needed: a Home (the Apartment is cut, Nov 28) when the people come within D152  · D152 (N202)
 - **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
+- **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E531** a drop-off where D291's crew work a yield whose nearest find stands far from one · D291 (N202, N370, N385, N796, N852)
 - **E532** the shift to plots: one at a time, never more than the hands on its yield, when it beats the wild fi
 - **E533** the age: once the town is big enough (D176) it saves for the next; a save once begun holds until the · D176 (N202) · D290 (N202)

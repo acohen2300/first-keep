@@ -3013,6 +3013,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3901 |  | the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on the thing it is at, for a time or until |  |
 | E3902 |  | less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building an array; its per-tile function is made  |  |
 | E3903 |  | a wave forms up out of reach and comes on in line (N978; pick 1 of N967): not the bell's wave nor a Wonder's, nor one that brings a siege to |  |
+| E3905 |  | more raises of the orange disc (N976): a building of his set alight, for fire seconds and again while it burns; a building or villager of hi |  |
 
 ## ground
 
@@ -3592,7 +3593,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D762 | a computer's wall as the cheapest closed ring (v286, E3868; Albert, Dec 27, N954: "They never close boarders", "Is there no math formula that covers the optimal | {window: 40, margin: 3, far: 27, yard: 22, tries: 4, again: 90, gates: 2, gateSpan: 3, gate: 3, road: 2, back: 2, fade: 0.5, worth: 10, most | N954; N955; N956 |
 | D763 | the wind shown (Albert, Dec 28, N971: "Right now we need a way to show wind"): n pale streaks drift across the screen along the wind (the board's east-west line | {n: 14, skip: 5, len: 34, px: 90, alpha: 0.5, line: 1.5, calm: 0.08, steps: [0.08, 0.4, 0.7], turn: 180} | N971 |
 | D764 | (Dec 29, v302, E3899, N974, his words: "Learn all - was meant to be a thing you tap… it basically adds up all the things you can do at a specific moment.. shows | {with: tally} | N971; N974 |
-| D765 | the orange disc for a town emergency (Albert, Dec 28 23:49, N976: "the way we have a red disk for enemies we need a yellow one or orange one for town emergencie | {up: 34, apart: 38} | N976 |
+| D765 | the orange disc for a town emergency (Albert, Dec 28 23:49, N976: "the way we have a red disk for enemies we need a yellow one or orange one for town emergencie | {up: 34, apart: 38, raid: 20, fire: 20} | N976 |
 
 ## screen
 
