@@ -32,6 +32,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2919** The Islands land (v167; D483). On an Islands map the depth of a place from the coast is also its dep · D483 (N637)
 - **E17** The ground: one height a tile. Depth is the way in from the coast (negative at sea). Land stands at  · D13 (N112) · D16 (N112) · D17 (N112)
 - **E18** height, depth from the coast, the four drawn corner heights, the forest floor
+- **E3908** the home water is fresh down to the shore (N981; N696): the land dug for a home's pond, lake, spring · N981 · N696
 - **E19** marsh (TW1): always wet (KI1)
 - **E20** the way in from the coast at a board point, and the coast's cliffness there
 - **E3036** a Desert (v195, P06; D497; N637, his "no water desert"): on a dry kind of land the ground that would · D497 (N637, N684, N696) · N637 · D480 (N637)
@@ -1551,6 +1552,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1300** idle villagers go home: idle a minute (D382 home), a villager walks to the nearest town center of he · D382 (N441) · N441
 - **E440** a worker leaves a find that turns unsafe (Mid's vilTick): it drops the find and looks again, off the · N437
 - **E441** going inside (Mid's vilTick, stepOut): a unit sent to a building with room walks to it and goes in,  · N437
+- **E3909** shut in without water or food (N981): a villager inside a building is spared thirst only while that  · N981
 - **E3174** A villager inside a building comes out when no foe is near it, whether or not her side still has a T
 - **E442** a villager's fright (Mid's vilTick, D254): soldiers near scare it, beasts or robbers when a pack com · D254 (N192) · N437
 - **E2500** a villager the Alarm or Prep sends her own way (Split's spot, Lure's or Seek's building, Prep's wait
@@ -1944,6 +1946,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
 - **E3568** Wall upkeep (P31 item 166; D721): at each turn of the year every side pays its rate of each finished · P31 (N150, N176) · D721 (N808, N820)
 - **E3594** thirst and wounds take health without a blow (Dec 22; found by v207's whole check, the held detachme
+- **E3909** shut in without water or food (N981): a villager inside a building is spared thirst only while that  · N981
 - **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E3634** Every unit is drawn from eight sides, and turns to its work (Albert, Dec 23, N852, answer 11: "Bring · N852 · N856
 - **E3885** Siege towers sent to a wall are said and logged (Dec 28, N968). WAR.order sends each picked Siege to · N968

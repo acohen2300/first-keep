@@ -902,6 +902,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N978 |  | Albert, Dec 28 23:49, with a picture of red's men strung out in single file from the woods to his wall: \They attack in a column.. that does | opened |
 | N979 |  | Albert, Dec 28 20:12: \We might as well make a scenario builder.. / Set how may opponents / Set the units they have / Set everyone's money / | opened |
 | N980 |  | Albert, Dec 29 06:22. On the last few of a beaten court: \Also for hunting down the last villager can we make them come to their old town if | opened |
+| N981 |  | Albert, Dec 29 06:32. On the channel he could not make on his desert map (the game said \No river or lake on this map\): \Is a river not a s | opened |
 
 ## colours
 
@@ -3018,6 +3019,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3905 |  | more raises of the orange disc (N976): a building of his set alight, for fire seconds and again while it burns; a building or villager of hi |  |
 | E3906 |  | the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Rivals) is taken off the board and counted  |  |
 | E3907 |  | the last few come home, and the Well waits for the Steward (N980): while a court has a Town Center its place is kept; once it has none, each |  |
+| E3908 |  | the home water is fresh down to the shore (N981; N696): the land dug for a home's pond, lake, spring or creek is remembered, and the sea doe |  |
+| E3909 |  | shut in without water or food (N981): a villager inside a building is spared thirst only while that building is within reach of water or his |  |
 
 ## ground
 

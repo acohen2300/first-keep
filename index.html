@@ -81,7 +81,7 @@ function makeStraits(sd) { const r = dice(sd ^ D.straits.seed); coast.strait = [
 
 // ── The ground (E17)
 const H = new Float32Array(N * N), DEP = new Float32Array(N * N), CH = new Float32Array(N * N * 4), FOR = new Uint8Array(N * N); // E18
-let coast, seed, lakes = [], RIV = [], GLADES = [], ROADS = [], MAPK = Object.keys(D.maps)[0]; const MARSH = new Uint8Array(N * N), ROAD = new Uint8Array(N * N), STRIP = new Uint8Array(N * N), LAKER = new Float32Array(N * N), RUN = new Uint8Array(N * N), RELIEF = new Float32Array(N * N), FLOW = new Float32Array(N * N); // E19
+let coast, seed, lakes = [], RIV = [], GLADES = [], ROADS = [], MAPK = Object.keys(D.maps)[0]; const MARSH = new Uint8Array(N * N), ROAD = new Uint8Array(N * N), STRIP = new Uint8Array(N * N), LAKER = new Float32Array(N * N), HOMEW = new Uint8Array(N * N), /* E3908 */ RUN = new Uint8Array(N * N), RELIEF = new Float32Array(N * N), FLOW = new Float32Array(N * N); // E19
 function depthAt(bx, by) { // E20
   const dl = bx - B0, dr = B1 - bx, dt = by - B0, db = B1 - by, dx = Math.min(dl, dr), dy = Math.min(dt, db);
   const side = dx < dy ? (dl < dr ? 0 : 1) : dt < db ? 2 : 3, pos = clamp(dx < dy ? by - B0 : bx - B0, 0, D.board);
@@ -91,7 +91,7 @@ function depthAt(bx, by) { // E20
 }
 const DRY = () => D.desert.kinds.includes(MAPK); // E3036
 function makeGround(sd, saved = false) {
-  seed = sd; const roll = dice(sd); TOP[GR] = DRY() ? C.sand : PC.grass; /* E3036 */ coast = makeCoast(roll); makeStraits(sd); ROAD.fill(0); STRIP.fill(0); LAKER.fill(0);
+  seed = sd; const roll = dice(sd); TOP[GR] = DRY() ? C.sand : PC.grass; /* E3036 */ coast = makeCoast(roll); makeStraits(sd); ROAD.fill(0); STRIP.fill(0); LAKER.fill(0); HOMEW.fill(0);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const [bx, by] = toBoard((i + 0.5) * D.tile, (j + 0.5) * D.tile), [depth, e] = depthAt(bx, by), run = D.beach + (D.cliff - D.beach) * e;
     DEP[j * N + i] = depth;
@@ -144,12 +144,13 @@ function makeTerrain(roll) {
   const NA = { ...D.nature, ...Object.fromEntries(Object.entries(D.maps[MAPK]).map(([k, x]) => [k, D.nature[k] * x])) }, /* E2901 */ CV = NA.cove, [pu, pv] = D.pond, half = 1 / 2, FORD = D.wade * half * D.mapgen.ford.deep, /* E2906 */ wadeTo = (x, y, r, d) => stamp(x, y, r, (k) => { H[k] = Math.max(H[k], -d); });
   const HW = D.homeWater, hw = dice(seed ^ HW.seed), kind = HW.kinds[Math.floor(hw() * HW.kinds.length)], [tu, tv] = D.tc, R = Math.hypot(pu - tu, pv - tv); // E2738
   const phi = between(hw, HW.at) * RAD, P = [tu + R * Math.cos(phi), tv + R * Math.sin(phi)], toV = P[1] < P[0], L = toV ? P[1] - CV.to : P[0] - CV.to, ph = hw() * A.round * RAD, blobs = Array.from({ length: HW.lake.n }, () => [hw() * A.round * RAD, hw() * D.pondR * HW.lake.spread, between(hw, HW.lake.r)]);
+  const dig = (pts, w, deep) => { for (const [x, y] of pts) stamp(x, y, w, (k) => { if (H[k] > 0) HOMEW[k] = 1; }); channel(pts, w, deep); }; // E3908
   for (let c = 0; c < 4; c++) {
-    const along = (t) => { const w = HW.wave.a * Math.sin((t / HW.wave.len) * A.round * RAD + ph); return toV ? [P[0] + w, P[1] - t] : [P[0] - t, P[1] + w]; }, stream = (most) => { for (let t = 0; t <= most; t += CV.step) channel([corner(c, ...along(t))], CV.w, D.riverDeep); };
-    if (kind === 'creek') { stream(L); channel([corner(c, ...P)], D.pondR, D.lakeDeep); wadeTo(...corner(c, ...along(L * half)), CV.w + D.ford * half, FORD); }
-    else if (kind === 'spring') { stream(L * HW.spring.len); channel([corner(c, ...P)], D.pondR * HW.spring.r, D.lakeDeep); }
-    else if (kind === 'lake') { for (const [a, d, r] of blobs) channel([corner(c, P[0] + d * Math.cos(a), P[1] + d * Math.sin(a))], D.pondR * r, D.lakeDeep); }
-    else channel([corner(c, ...P)], D.pondR, D.lakeDeep); }
+    const along = (t) => { const w = HW.wave.a * Math.sin((t / HW.wave.len) * A.round * RAD + ph); return toV ? [P[0] + w, P[1] - t] : [P[0] - t, P[1] + w]; }, stream = (most) => { for (let t = 0; t <= most; t += CV.step) dig([corner(c, ...along(t))], CV.w, D.riverDeep); };
+    if (kind === 'creek') { stream(L); dig([corner(c, ...P)], D.pondR, D.lakeDeep); wadeTo(...corner(c, ...along(L * half)), CV.w + D.ford * half, FORD); }
+    else if (kind === 'spring') { stream(L * HW.spring.len); dig([corner(c, ...P)], D.pondR * HW.spring.r, D.lakeDeep); }
+    else if (kind === 'lake') { for (const [a, d, r] of blobs) dig([corner(c, P[0] + d * Math.cos(a), P[1] + d * Math.sin(a))], D.pondR * r, D.lakeDeep); }
+    else dig([corner(c, ...P)], D.pondR, D.lakeDeep); }
   // E31
   const n = N * N, T = D.tile, at = (k) => toBoard(((k % N) + half) * T, (Math.floor(k / N) + half) * T), own = fractal2(roll, NA.waves, NA.dim, NA.wave), wild = fractal2(roll, NA.waves, NA.dim, NA.wave), homes = RING.map((_, c) => corner(c, ...D.tc)), flat = new Uint8Array(n);
   MARSH.fill(0); RUN.fill(0); MTWI.fill(0); FLOW.fill(0); lakes = []; RIV = [];
@@ -171,7 +172,7 @@ function makeTerrain(roll) {
   // E31
   for (let k = 0; k < n; k++) if (LK[k] && !LAKER[k]) { const all = [k]; let deep = k; LAKER[k] = 1; for (const q of all) { if (inner[q] > inner[deep]) deep = q; nbr(q, (r) => { if (LK[r] && !LAKER[r]) { LAKER[r] = 1; all.push(r); } }); }
     const a = Math.sqrt((all.length * T * T) / Math.PI); for (const q of all) LAKER[q] = a / D.upm; if (all.length >= NA.least) { const [x, y] = at(deep); lakes.push({ x, y, r: inner[deep], a }); } }
-  { const sea = new Uint8Array(n), Q = [], wet = (k) => H[k] <= 0 && !RUN[k] && !LAKER[k]; for (let i = 0; i < N; i++) for (const k of [i, (N - 1) * N + i, i * N, i * N + N - 1]) if (wet(k) && !sea[k]) { sea[k] = 1; Q.push(k); } for (let p = 0; p < Q.length; p++) nbr(Q[p], (r) => { if (wet(r) && !sea[r]) { sea[r] = 1; Q.push(r); } });
+  { const sea = new Uint8Array(n), Q = [], wet = (k) => H[k] <= 0 && !RUN[k] && !LAKER[k], salt = (k) => wet(k) && !HOMEW[k]; /* E3908 */ for (let i = 0; i < N; i++) for (const k of [i, (N - 1) * N + i, i * N, i * N + N - 1]) if (salt(k) && !sea[k]) { sea[k] = 1; Q.push(k); } for (let p = 0; p < Q.length; p++) nbr(Q[p], (r) => { if (salt(r) && !sea[r]) { sea[r] = 1; Q.push(r); } });
     for (let k = 0; k < n; k++) if (wet(k) && !sea[k]) { const all = [k]; LAKER[k] = 1; for (const q of all) nbr(q, (r) => { if (wet(r) && !sea[r]) { LAKER[r] = 1; all.push(r); } }); const a = Math.sqrt((all.length * T * T) / Math.PI); for (const q of all) LAKER[q] = a / D.upm; } } // E3863
   for (let k = 0; k < n; k++) if (CL[k] && !up[k]) { const pts = []; let w = 0; for (let q = k; CL[q]; q = to[q]) { pts.push(at(q)); w += CL[q]; if (up[q] > 1) break; up[q] = 2; } if (pts.length > 1) RIV.push({ pts, w: w / pts.length }); }
   // E33

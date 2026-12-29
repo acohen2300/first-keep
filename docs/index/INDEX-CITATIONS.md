@@ -892,3 +892,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N978** [note] Albert, Dec 28 23:49, with a picture of red's men strung out in single file from the woods to his wall: "They  → D289
 - **N979** [note] Albert, Dec 28 20:12: "We might as well make a scenario builder.. / Set how may opponents / Set the units they → D330, D766, J9, J28, J61
 - **N980** [note] Albert, Dec 29 06:22. On the last few of a beaten court: "Also for hunting down the last villager can we make  → D258, J13
+- **N981** [note] Albert, Dec 29 06:32. On the channel he could not make on his desert map (the game said "No river or lake on t → named by no entry

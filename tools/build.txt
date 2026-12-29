@@ -1,5 +1,13 @@
-# Build (v305's record)
-f21754c
-RULINGS.md
-LIST.md
+# Build (v306: the home water is fresh down to the shore, E3908, and a villager shut in a building with neither water nor food thirsts and comes out, E3909; his words of Dec 29 06:32, N981)
+2d5501b
+index.html
+combat.js
+econ.js
+books/citations.js
+books/comments.js
+tools/check.py
 tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
