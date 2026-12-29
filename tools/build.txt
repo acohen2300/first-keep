@@ -1,13 +1,5 @@
-# Build (v300: a soldier's hard path search is spread over the steps that follow instead of stopping the game for one; his 260-minute log of Dec 28, N972; E3897; D230 slice)
-d341da4
-index.html
-combat.js
-books/measure.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v300's record)
+f1370f3
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
