@@ -895,6 +895,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N971 |  | Albert, Dec 28, evening, in talk while v295 and v296 went out. 18:00, with a screenshot of his v291 match: \This 40 red circle is not in a g | opened |
 | N972 |  | Albert's 260-minute match of Dec 28 on v291 (his log): 155 of 261 minutes held a frame of 0.1 s or more, 27 of 0.2 s or more, the worst 0.73 | opened |
 | N973 |  | Albert's 220-minute match of Dec 28 on v297 (his log; a win, fertile desert; his words at 23:30: \I had no villagers and wasn't able to make | opened |
+| N974 |  | Albert, Dec 29 00:01, on the Learn all of v299: \Learn all - was meant to be a thing you tap… it basically adds up all the things you can do | opened |
+| N975 |  | Albert, Dec 28 23:49, on his 220-minute desert match (v297): \How am I losing men to ice in the desert\. His log: 35 soldiers drowned with t | opened |
 
 ## colours
 
@@ -3003,6 +3005,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3896 |  | Learn all (Albert, Dec 28, N971; D764). A switch on his Town Center's card, refused with its reason until Tally sticks is researched; while  |  |
 | E3897 |  | a soldier's hard path search is spread over the steps that follow (N972): march tries the way with slice tiles; if that neither arrives nor  |  |
 | E3898 |  | the Well is not left to fail in silence (N973): every check seconds a Well of a playing side with no one tending it is taken by that side's  |  |
+| E3899 |  | Learn all is one tap (N974): the button shows how many researches he can begin now and what they cost together; tapped, it begins each one h |  |
+| E3900 |  | no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker whose next step lies on deep water with no  |  |
 
 ## ground
 
@@ -3581,7 +3585,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D761 | the ghost, a second copy of the rules on a second thread (E3860, N947): the match tells it how far to run every every rule steps (one second of the match); a ma | {every: 30, bytes: 8, radix: 16, pad: 2, round: 100, errs: 5, err: 300, keep: 3, diffs: 12, cut: 60, hash: SHA-256, type: text/javascript, s | N947 |
 | D762 | a computer's wall as the cheapest closed ring (v286, E3868; Albert, Dec 27, N954: "They never close boarders", "Is there no math formula that covers the optimal | {window: 40, margin: 3, far: 27, yard: 22, tries: 4, again: 90, gates: 2, gateSpan: 3, gate: 3, road: 2, back: 2, fade: 0.5, worth: 10, most | N954; N955; N956 |
 | D763 | the wind shown (Albert, Dec 28, N971: "Right now we need a way to show wind"): n pale streaks drift across the screen along the wind (the board's east-west line | {n: 14, skip: 5, len: 34, px: 90, alpha: 0.5, line: 1.5, calm: 0.08, steps: [0.08, 0.4, 0.7], turn: 180} | N971 |
-| D764 | Learn all (Albert, Dec 28, N971: "we need a 'learn all' if you can afford it it does whatever is showing as the next tech avail without you having to click"; "L | {with: tally, every: 2} | N971 |
+| D764 | (Dec 29, v302, E3899, N974, his words: "Learn all - was meant to be a thing you tap… it basically adds up all the things you can do at a specific moment.. shows | {with: tally} | N971; N974 |
 
 ## screen
 
@@ -4391,7 +4395,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234; N161 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
 | J31 | a Build cell's second line when the store cannot pay: the sign before each shortfall, the amount you are short of each store (Albert, Nov 10, #24: what you are  | − | N132 |
-| J36 | why a research cannot start now (B8, as Base's research buttons); shown on the button in place of its price, every lock but the purse (Albert, Nov 10, N17 #18); | {age: Needs the {age} age, need: Needs {name} first, busy: Being researched, at: Needs its building standing, full: That line is full: wait  | N251; N307; N385; N890 |
+| J36 | why a research cannot start now (B8, as Base's research buttons); shown on the button in place of its price, every lock but the purse (Albert, Nov 10, N17 #18); | {age: Needs the {age} age, need: Needs {name} first, busy: Being researched, at: Needs its building standing, full: That line is full: wait  | N251; N307; N385; N890; N974 |
 | J35 | the Welcome back card (Base's: the saved game opens paused, Resume or New game) and the pause's line (Base's pauseT) | {title: Welcome back, resume: Resume, paused: Paused · tap to carry on} | N241 |
 | J34 | the place bar's words, Base's (26-input placeT; Albert's screenshot Nov 7 20:38) | {start: Press where the {name} goes · drag empty ground to look around, lineStart: Tap where the {line} starts, ok: drag to move · Build to  | N241 |
 | J49 | the Stores and Score cards (Base's, Albert's screenshots Nov 11); (N30) key ledger renamed stores: two entries shared the key ledger and this one silently hid J | {stores: Stores, last: the last minute, cols: [Have, In, Out, Net, On it], storesSay: In: gathered and brought home in the last minute. Out: | N322 |
@@ -4435,7 +4439,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J120 | what he is told when a computer rings its alarm or boards up its town (P24; the P14 helper's open point: the computers did not tell him; E3323, E3324): told as  | {rang: {side} rings its alarm bell: its villagers near the raid go inside., board: {side} boards up its town against an army at its gates.} | N662; N725 |
 | J160 | what he sees and is told when a computer makes him its vassal (P17, the open list items 83 and 122; Albert, Dec 15, N677: a computer may make him a vassal, "Sur | {sets: [dues, asked, levied, rise], labels: {dues: Dues, asked: Demands, levied: Levied, rise: Rise}, yours: your lord · unrest {u}%, risen: | N677 |
 | J135 | the card for several of his buildings picked together by a box (his ruling, Dec 19 2026 20:55: "If I group 10 wall segments and tap demolish it should do all";  | {title: Buildings, hint: All picked, gone: {n} taken down: {cost} back} | N730 |
-| J145 | his men drowned (P25; the open list item 25: his men drown and he does not see why; Albert, Dec 19 20:55: "Needs a visual warning"): the red floating word at th | {ice: ice, crack: cracking, log: {n} drowned at {at}: {word}: {fix}.} | N661; N676 |
+| J145 | his men drowned (P25; the open list item 25: his men drown and he does not see why; Albert, Dec 19 20:55: "Needs a visual warning"): the red floating word at th | {ice: ice, crack: cracking, log: {n} drowned at {at}: {word}: {fix}., ashore: {name} was on open water at {at} ({job}): put ashore} | N661; N676; N975 |
 | J161 | the trade routes' board (P11, the open list item 80; Albert, Dec 15, N677: "I'm still not using the trade routes because I don't have a good interface"; Dec 23, | {title: Trade routes, open: Routes, noMarket: Build a Market first (Build, Work): it trains caravans and is where they load., none: No carav | N677; N195 |
 | J162 | cattle (v237, P32; Albert, N883: "Go for cattle."): the Pasture's tile (toOxen with its price, toSheep), why it is greyed (site, yoked; the price by the cost li | {toOxen: Oxen, toSheep: Sheep, site: Not built yet., yoked: Its pair is yoked: unyoke them first., ask: Oxen: the flock is sold off and it c | N883 |
 | J163 | the villagers' six characters (Albert, Dec 24 2026, N879 and N882; D742, in the same order): labels, the word that stands beside Villager on the card when one v | {labels: [Steady, Sturdy, Quick, Bold, Wary, Deft], lines: [Steady: the measure. Every number as given: no gift, no cost., Sturdy: carries { | N879; N882 |

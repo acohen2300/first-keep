@@ -322,6 +322,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2842** The weighing since v140 (Albert, Dec 7 23:27: the ice by movement and the mass of the army and what  · D470 (N612, N613, N614)
 - **E2844** The card's verdict a mode (v140; Albert, Dec 7: 'every thing we have that impacts play should be abl
 - **E789** clear off: everyone of yours on the ice goes to the nearest land
+- **E3900** no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker who · N975
 - **E790** each beat the ice under every loaded tile of deep water is weighed (a thaw leaves them on ice too th
 - **E2849** What a bay bears (v142, D471, N616). Every beat, for each finished piece with somebody on it, the ma · D471 (N615, N616, N617) · N616
 - **E3810** What stands on a bridge is weighed in one place (Dec 26, N935; his 225-minute Islands match, N926: 4 · N935 · N926 · D471 (N615, N616, N617)
@@ -971,7 +972,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1058** the villager Controller (Design 08 section 8, N333): a called villager (or a group of them) takes th · N333 · N371 · N62 · N385
 - **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842)
 - **E3834** the anchor's tile (Dec 26, N941): on the card of every boat of his (the fishing boat, the Ferry, the · N941
-- **E3896** Learn all (Albert, Dec 28, N971; D764). A switch on his Town Center's card, refused with its reason  · N971 · D764 (N971)
+- **E3896** Learn all (Albert, Dec 28, N971; D764). A switch on his Town Center's card, refused with its reason  · N971 · D764 (N971, N974)
+- **E3899** Learn all is one tap (N974): the button shows how many researches he can begin now and what they cos · N974
 - **E3894** villagers can be told to hold and to stand firm (Albert, Dec 28, N971: "I have less control over a g · N971
 - **E3027** ship controls on the screen (v194, P05; his Dec 17 words: no trail lines for ships, no hold, "are th · P56 (N600, N604, N781, N782)
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
@@ -1248,7 +1250,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3011** the floating words over his boats (v194; E2968): boats under way on one order are one group, as sold · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689)
 - **E3892** men who fall are counted over the fight (Albert, Dec 28, N971: "like in Soren - maybe there is a way · N971 · P63 (N676, N852, N844) · J66 (N676, N684)
 - **E3146** Event words (P22): a trap or pirates over the one they befell; a villager of his struck by a foe say · P22 (N150, N176)
-- **E3402** P25 (Albert, Dec 19 20:55: "Needs a visual warning"): a man of his drowned puts the red floating wor · P25 (N150, N176) · J66 (N676, N684) · J90 (N722) · P22 (N150, N176) · J145 (N661, N676)
+- **E3900** no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker who · N975
+- **E3402** P25 (Albert, Dec 19 20:55: "Needs a visual warning"): a man of his drowned puts the red floating wor · P25 (N150, N176) · J66 (N676, N684) · J90 (N722) · P22 (N150, N176) · J145 (N661, N676, N975)
 - **E3630** Floating words are one line under the men (Albert, Dec 22, N844: "It reads like spam when we have a  · N844 · N852 · P63 (N676, N852, N844)
 - **E3147** The remedy is drawn after the word in white, the two centred together; a word without one is drawn a
 - **E432** the rings on the map (Albert, Nov 26, N582; Nov 28, N588): no second ring round his picked soldiers  · N582 · N588

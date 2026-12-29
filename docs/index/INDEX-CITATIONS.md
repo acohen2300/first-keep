@@ -885,3 +885,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N971** [note] Albert, Dec 28, evening, in talk while v295 and v296 went out. 18:00, with a screenshot of his v291 match: "Th → D261, D763, D764, P69, J181
 - **N972** [note] Albert's 260-minute match of Dec 28 on v291 (his log): 155 of 261 minutes held a frame of 0.1 s or more, 27 of → D230
 - **N973** [note] Albert's 220-minute match of Dec 28 on v297 (his log; a win, fertile desert; his words at 23:30: "I had no vil → D722, J182
+- **N974** [note] Albert, Dec 29 00:01, on the Learn all of v299: "Learn all - was meant to be a thing you tap… it basically add → D764, J36
+- **N975** [note] Albert, Dec 28 23:49, on his 220-minute desert match (v297): "How am I losing men to ice in the desert". His l → J145
