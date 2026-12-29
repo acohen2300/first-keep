@@ -1,13 +1,5 @@
-# Build (v308: the second thread, third stage: the copy sends the picture numbers after every rule step and the match holds them against its own, E3914; the pipeline line 2; his word of Dec 29 09:39, N985)
-710ef93
-index.html
-books/measure.js
-books/words.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v308's record)
+e86819c
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
