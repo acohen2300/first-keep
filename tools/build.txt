@@ -1,5 +1,3 @@
-# Build (v303's record)
-fd5c6a2
-RULINGS.md
+# Build (v303's record, its Live line mended)
+ad43de9
 LIST.md
-tools/kept.json
