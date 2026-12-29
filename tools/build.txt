@@ -1,18 +1,5 @@
-# Build (v312: the navy, first step: the War card's orders reach his war boats, E3926 to E3930, N967 pick 5, N950 item 7; the pipeline line 16)
-1034ef9
-index.html
-menu.js
-combat.js
-econ.js
-ai.js
-books/measure.js
-books/words.js
-books/screen.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v312's record)
+0f11194
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
