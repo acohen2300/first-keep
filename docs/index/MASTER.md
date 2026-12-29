@@ -676,7 +676,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E153** the box's shadow: its top thrown, joined to its foot along every edge, one fill so the overlaps stay
 - **E623** the shadows of the trees, bushes and rocks in sight, not the deep woods, cast like everything else ( · QAT (N53)
 - **E2896** A cast shadow as wide as its thing (v159; Albert, Dec 9 21:58: "Note the thin shadows.. I don't thin
-- **E454** the fallen, the hit glow and the marker (Mid's fallen, drawHitGlow, drawRadar; D258, D262, D261) · D258 (N192) · D262 (N192) · D261 (N192, N971)
+- **E454** the fallen, the hit glow and the marker (Mid's fallen, drawHitGlow, drawRadar; D258, D262, D261) · D258 (N192, N980) · D262 (N192) · D261 (N192, N971)
 - **E455** a figure that dies in sight topples back, away from the way it faced, and fades
 - **E456** something of yours hit: the screen's edge glows, red for a rival, the flame's for the wild, fading
 - **E457** foes near your Town Center out of view: a marker on the screen's edge points at them, their count in
@@ -1435,6 +1435,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3795** boats as units, stage 6, first slice (N926; the plan's stage 6): one carry and one drop for all who  · N926
 - **E3229** A load is carried to the next drop when the nearest cannot be reached (the open list, item 24: villa
 - **E1057** a unit's record for its card (Design 08): spans of what it gathered (merged while the kind stays the
+- **E3907** the last few come home, and the Well waits for the Steward (N980): while a court has a Town Center i · N980
 - **E320** a builder remembers the work it left (its find and yield, and whether it was pulled off it) so it ca
 - **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
 - **E321** a new site gets the nearest free villager; with none free, your nearest worker is pulled off and goe
@@ -1542,7 +1543,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2733** A side is beaten when it has no Town Center, no villager, no soldier and no finished building that c · N710
 - **E3160** The alarm's state, for every side (P14): HITS, where a foe last struck one of the side's villagers o · P14 (N150)
 - **E225** a new game: the book's stores (D172); the bell stays as Start set it · D172 (N119, N195)
-- **E436** the Alarm and the end (F23, Mid's 09-nav, 12-sim-core, 13-sim-civil, 16-sim-fight, 40-emergency): th · D253 (N192) · D255 (N192) · J12 (N192, N656) · J13 (N192, N370)
+- **E436** the Alarm and the end (F23, Mid's 09-nav, 12-sim-core, 13-sim-civil, 16-sim-fight, 40-emergency): th · D253 (N192) · D255 (N192) · J12 (N192, N656) · J13 (N192, N370, N980)
 - **E437** a threat (Mid's isThreat): alive, not inside, one that fights and is neither a villager, game hunted
 - **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E438** the danger map (Mid's dangerMap, stampDanger): each side's, drawn afresh each beat on the walking gr · D253 (N192)
@@ -1579,7 +1580,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1255** every villager inside or sheltering comes out to its work
 - **E445** the warnings (Mid's incomingTick, watchHome, drawRadar): the nearest foe's soldier you see near your · D255 (N192)
 - **E446** a site nobody builds (F23, Albert's play test): one no villager of its side can reach says why once; · D203 (N168)
-- **E447** a side falls (Mid's fall): its killer takes its stores and D233 of what its buildings cost; its peop · D233 (N188) · D258 (N192)
+- **E447** a side falls (Mid's fall): its killer takes its stores and D233 of what its buildings cost; its peop · D233 (N188) · D258 (N192, N980)
 - **E1071** the standing wonder nearest its win (N351): one home for the judge and for the countdown under the c · N351
 - **E448** who wins (Mid's judge): your fall loses; every rival fallen wins; a Wonder standing D257 s wins for  · D257 (N192, N370) · D259 (N192)
 - **E3807** a Wonder of his team's wins for him. The judge knew his Turtle team for the rivals' fall and asked o
@@ -2228,6 +2229,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3042** the Playbook sheet and the Rival rule (v195, P07): the Score sheet's tile opens the Playbook: what t
 - **E712** the computers' first buildings (D342), standing and free when the match begins: Mid's handicap for a · D342 (N244)
 - **E683** the computers' clocks start spread over one turn (react ÷ how many), so no two think on the same fra
+- **E3907** the last few come home, and the Well waits for the Steward (N980): while a court has a Town Center i · N980
 - **E668** the computers' part of the save: their clocks, plans and minds
 - **E2674** The computers' dealt plans are saved with the game and taken back on load, so an old save keeps each
 

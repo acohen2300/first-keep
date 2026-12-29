@@ -901,6 +901,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N977 |  | Measured on the desk, Dec 29 01:00 to 01:20 (a match of four computers on Plains, from minute 30, 511 units, the heap sampled over 40 s of p | opened |
 | N978 |  | Albert, Dec 28 23:49, with a picture of red's men strung out in single file from the woods to his wall: \They attack in a column.. that does | opened |
 | N979 |  | Albert, Dec 28 20:12: \We might as well make a scenario builder.. / Set how may opponents / Set the units they have / Set everyone's money / | opened |
+| N980 |  | Albert, Dec 29 06:22. On the last few of a beaten court: \Also for hunting down the last villager can we make them come to their old town if | opened |
 
 ## colours
 
@@ -3016,6 +3017,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3903 |  | a wave forms up out of reach and comes on in line (N978; pick 1 of N967): not the bell's wave nor a Wonder's, nor one that brings a siege to |  |
 | E3905 |  | more raises of the orange disc (N976): a building of his set alight, for fire seconds and again while it burns; a building or villager of hi |  |
 | E3906 |  | the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Rivals) is taken off the board and counted  |  |
+| E3907 |  | the last few come home, and the Well waits for the Steward (N980): while a court has a Town Center its place is kept; once it has none, each |  |
 
 ## ground
 
@@ -3375,7 +3377,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D255 | the Alarm (Mid's EMG, incomingTick, watchHome, drawRadar; tiles): Garrison's spare soldiers hold a line line tiles toward the danger, rows row apart, perRow a r | {line: 11, row: 1.2, perRow: 12, behind: 6, square: 2, away: 3, dir: 70, far: 52, group: 14, home: 34, again: 20, radar: 15, one: 1, split:  | N192 |
 | D256 | (Dec 22, P18 item 172: the Hospital holds 18, his number, N805: "the medical building should be able to do 18 people at a time"; the Medical tent 8, Claude's ca | {BTC1: 8, BW3: 5, BTC2: 10, BTC8: 3, BCT1: 2, BTC5: 8, BP6: 18} | N192; N798 |
 | D257 | a finished Wonder that stands this many seconds wins for its side: 16:40, Age of Empires II's default of 200 years (Albert, Nov 14, N370: "They always win with  | 1000 | N192; N370 |
-| D258 | the fallen (Mid's SHARE_FALLEN, FALL, drawFallen): a side's army room × share is split among those left; a figure that dies in sight topples over drop s, a turn | {share: 0.5, secs: 1.4, drop: 0.35, fade: 0.7, turn: 0.5, most: 80, not: [Engines]} | N192 |
+| D258 | the fallen (Mid's SHARE_FALLEN, FALL, drawFallen): a side's army room × share is split among those left; a figure that dies in sight topples over drop s, a turn | {share: 0.5, secs: 1.4, drop: 0.35, fade: 0.7, turn: 0.5, most: 80, not: [Engines], by: 8, home: 300, last: 5} | N192; N980 |
 | D259 | a timed game warns when this many seconds are left, if it is no more than late s past (Mid's judge) | {at: [300, 60], late: 5} | N192 |
 | D260 | each villager's first job at the start, in order, the rest on rest (Mid's layMovers: the second on wood) | {jobs: [food, wood], rest: food} | N192 |
 | D261 | the marker for foes near your Town Center out of view (Mid's drawRadar, screen px): shown when the nearest is past edge of the screen's sides; kept m in, side f | {edge: 40, m: 30, side: 84, top: 80, foot: 40, r: 15, pulse: 2, beat: 6, tip: 24, back: 16, wing: 6, line: 1.5, under: 26, half: 0.5, least: | N192; N971 |
@@ -4387,7 +4389,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J10 | the army's words: the three squads (Mid's BN, the NATO names), the tempers, the shapes, the intents and the squad dials (Mid's TEMPER, FORM, INTENT) | {squads: [Alpha, Bravo, Charlie], all: Army, setup: Set up, mid: {train: [Train, train], squad: [Squad, squad], direct: [Direct, direct], fi | N188 |
 | J11 | orders you can follow, the quick action, the choke, the ambush and the War Director: what each says (Mid's 11-orders, 28-army-quick, 39-huddle words); a move is | {noLadder: A ladder goes against a wall: pick Pioneers, tap Ladder, then tap a wall piece., ladder: {n} Pioneers to make a ladder: {at}., no | N190; N600; N876 |
 | J12 | the Alarm's four orders (each a name and its icon), what it says, the danger's causes and the warnings (Mid's EMERGENCY, emgStart, emgStop, dangerWhy, watchHome | {cells: {square: {name: Gather, icon: gather}, hands: {name: Garrison, icon: garrison}, shelter: {name: Shelter, icon: shelter}, split: {nam | N192; N656 |
-| J13 | the end: the sides' names, a side's fall, the wonder, the bell and the score (Mid's judge, fall, finish, built); (Nov 12, N29, list C1) a rival's fall reads "Th | {sides: [You, Raiders, Rivals, Fortress], byPers: {aggr: Raiders, bal: Rivals, fort: Fortress}, colours: [Blue, Green, Red, White], fell: Yo | N192; N370 |
+| J13 | the end: the sides' names, a side's fall, the wonder, the bell and the score (Mid's judge, fall, finish, built); (Nov 12, N29, list C1) a rival's fall reads "Th | {sides: [You, Raiders, Rivals, Fortress], byPers: {aggr: Raiders, bal: Rivals, fort: Fortress}, colours: [Blue, Green, Red, White], fell: Yo | N192; N370; N980 |
 | J14 | what Teach, prisoners, priests, Zeal and spies say (Mid's teachWhy, graduate, takePrisoner, payRansom, prisonersTick, priestTick, zealWhy, zeal, sabotage, intel | {teach: {label: Teach, none: Nothing newer to learn., busy: Already learning., vets: Research Veterans at the Barracks., age: Needs the {age | N194 |
 | J15 | what trade says: the goods' names, a caravan's sale, its spice, an ally's pay, a venture sent, home or lost, the coin debased, a caravan robbed, and why a trade | {goods: {wool: Wool, cloth: Cloth, beer: Beer, spice: Spice}, sold: A caravan sold {what} for {n} gold., reached: A caravan reached the stop | N195 |
 | J16 | what the war camp and the traps say (Mid's 38-camps and 38-natives words) | {why: {edge: Too near the edge of the map., water: A camp cannot stand in water., bld: A building stands there., find: A resource lies there | N198 |

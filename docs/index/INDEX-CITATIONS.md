@@ -891,3 +891,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N977** [note] Measured on the desk, Dec 29 01:00 to 01:20 (a match of four computers on Plains, from minute 30, 511 units, t → named by no entry
 - **N978** [note] Albert, Dec 28 23:49, with a picture of red's men strung out in single file from the woods to his wall: "They  → D289
 - **N979** [note] Albert, Dec 28 20:12: "We might as well make a scenario builder.. / Set how may opponents / Set the units they → D330, D766, J9, J28, J61
+- **N980** [note] Albert, Dec 29 06:22. On the last few of a beaten court: "Also for hunting down the last villager can we make  → D258, J13

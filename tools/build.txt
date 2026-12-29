@@ -1,5 +1,14 @@
-# Build (v304's record)
-741b2c2
-RULINGS.md
-LIST.md
+# Build (v305: the last few of a court with no Town Center come back to their old town when none of them has died for five minutes, his words of Dec 29 06:22, N980, E3907; an idle villager takes an untended Well only when the Steward is on, his ruling of the same hour; D258 home, last; J13)
+5bc7842
+econ.js
+ai.js
+books/measure.js
+books/words.js
+books/citations.js
+books/comments.js
+tools/check.py
 tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
