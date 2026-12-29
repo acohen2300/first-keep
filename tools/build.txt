@@ -1,8 +1,12 @@
-# Build (v304: the orange disc also for a building on fire and for his building or villager struck by an enemy, N976; the computers' turn finds the nearest find without a list, E3902; E3905; D765 raid, fire)
+# Build (v304: the orange disc for a fire and a raid, E3905; the computers' turn finds the nearest find without a list, E3902; the Battle scenario with its five settings, his words of Dec 28 20:12, N979, E3906; D330 battle, D765, D766; J9, J28, J61; SN start page)
 8c865ba
 ai.js
 econ.js
+menu.js
 books/measure.js
+books/words.js
+books/screen.js
+books/citations.js
 books/comments.js
 tools/check.py
 tools/kept.json

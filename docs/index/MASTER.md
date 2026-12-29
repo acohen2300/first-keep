@@ -398,7 +398,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1042** the health door: every loss of health (a blow, fire, sabotage, a charge's trample, a flood, a sinkho · P3 (N150, N176)
 - **E3764** A unit set back on the board is told (v258; N910): place() records it at the one door for errors (E6 · N910
 - **E3762** A unit cannot stand off the board, and the camera cannot be sent nowhere (v257; Albert, Dec 25 20:32 · N910
-- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911)
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
 - **E93** a path of one tile (already there) walks to its middle: no step past the end
@@ -826,6 +826,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E174** the classes War's Train box offers (D133), each as the first kind of it open at this age (Mid's kind · D133 (N114, N176, N194, N195, N198, N385)
 - **E175** a page that keeps its own height (SC20)
 - **E176** the new game's choices: the first is the label's row in Albert's template; built ones set the game, 
+- **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979)
 - **E177** which choices are floors yet
 - **E3757** Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: "the concept i · N907 · D744 (N907) · SN51 (N395)
 - **E178** the base's columns, Albert's template: the five stores in the top bar's order, read from SN5's top ( · SN5 (N137, N241, N426, N427) · N560
@@ -1357,6 +1358,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3725** Raising cattle (Albert, N797 to N799, N808: raised at the Pasture, big, costly, a luxury, two oxen t · N797 · N799 · N808 · N883 · D741 (N797, N808, N883, N884) · D211 (N170, N574, N575, N275, N590, N345, N883)
 - **E2064** a side's head count of the kinds asked (all by default): its units plus everyone waiting in its buil
 - **E371** the army's ceiling: soldiers (a kind with a class), queued ones counted, against D226 (Mid's ARMYMAX · D226 (N176)
+- **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979)
 - **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E217** a site: a building paid for and placed at done 0; villagers raise it. canPlace mirrors build's rule 
 - **E734** a yield's first age is the earliest age of anything that costs it (units, buildings, research, the a
@@ -1483,7 +1485,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2946** (N673: "it's difficult to get off") where the land the ferry was sent at is farther than people can  · N673
 - **E3655** A boat the tide leaves on the sand is told so (his question, Dec 23, N864: "do boats run ashore?"; f · N864
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
-- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911)
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
 - **E2949** (N673: "It's difficult to load") when a ferry comes to rest, everyone sent to board it is looked at  · N673
 - **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842)
 - **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
@@ -1684,7 +1686,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E634** a raid on yours: an enemy strikes or fells one of your things; told by the mail, by sight, by ear or · QCH (N223)
 - **E2744** An attack on yours is heard and felt as well as written (Albert: 'I haven't looked at the news feed 
 - **E663** New game (Mid's applyScenario and testField): the scenario's buildings and people placed by the plac
-- **E664** A scenario (D330): the age, the store and the research for you (or every court), the relations, the  · D330 (N229)
+- **E664** A scenario (D330): the age, the store and the research for you (or every court), the relations, the  · D330 (N229, N979)
 - **E3843** on the Silk Road every court starts with what he starts with. The scenario's all gave every court th
 - **E3615** The art trial (his N849: "Knights take forever. Can you make a small simulation to get to see the ne · N849 · D737 (N849, N844, N229)
 - **E665** The test field (D333): you and one rival at war, the other two gone, every store full, both armies d · D333 (N229)
@@ -1877,7 +1879,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3659** A war boat hunts by the search every walker uses (N874; N878: "the boat path finding should be the s · N874 · N878 · D400 (N470)
 - **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
 - **E2961** (N676: "Held men on a move can fire or kill enemies on their way to the hold point"; "A man who fire · N676
-- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911)
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
 - **E396** a soldier's day (Mid's solTick): nerve, healing by a shelter (QP), its drill; it keeps its foe while · QP (N16) · D238 (N188, N36, N37) · D132 (N114, N164)
 - **E408** a charge spent: the pace drops to D249 slow and settles back to the walker's own (QP, N16); while it · D249 (N190, N191, N16, N82, N572) · QP (N16) · N16
@@ -2087,6 +2089,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2461** a spot (D390, Albert Nov 21: the enemies do the same thing every game): each ring round the point is · D390 (N460, N202)
 - **E2687** Variety (Albert, Nov 22: every game played the same, towers in the same spots): a computer's site is
 - **E3878** a computer keeps its ring shut (found Dec 28 when the whole check of v289 failed the ring's rule, N9 · N963 · D762 (N954, N955, N956)
+- **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979)
 - **E686** a site the computer cannot pay for, or may not build, is not searched for; the search asks each tile · N422 · N84
 - **E3631** A computer takes a posted villager to build last (found Dec 23 when every side was given a seventh v · N852
 - **E331** an arc of wall round the Town Center facing the middle, four-connected; its two squares nearest the 
