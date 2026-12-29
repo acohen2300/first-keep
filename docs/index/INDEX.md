@@ -3042,6 +3042,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3919 |  | the Cool switch (the pipeline's line 6; his ruling of Dec 27 16:01, N950: 'I don't see how that could hurt'; his ruling of Nov 25 stands: no |  |
 | E3920 |  | the ghost's rows are kept through the page being opened again (the pipeline's line 2; found in his v308 log of Dec 29, N989: 58 minutes on t |  |
 | E3921 |  | a wall that is only staked out can be pulled down by any soldier (Albert, Dec 29 12:26, N990: 'One you decide you want to build a wall, and  |  |
+| E3922 |  | the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what you have'; his 'Yes specialty page' of De |  |
+| E3923 |  | the seed is shown (the pipeline's line 34, its first small thing; the gaps paper's table stakes): the Pause page's Log line reads the page,  |  |
 
 ## ground
 

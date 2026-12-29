@@ -832,6 +832,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E174** the classes War's Train box offers (D133), each as the first kind of it open at this age (Mid's kind · D133 (N114, N176, N194, N195, N198, N385)
 - **E175** a page that keeps its own height (SC20)
 - **E176** the new game's choices: the first is the label's row in Albert's template; built ones set the game, 
+- **E3922** the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what y · N979 · D766 (N979)
 - **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979)
 - **E177** which choices are floors yet
 - **E3757** Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: "the concept i · N907 · D744 (N907) · SN51 (N395)
@@ -1329,6 +1330,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E3860** the ghost: a second copy of the rules on a second thread (Albert, Dec 27, 11:07: "Continue and proce · N947
 - **E2779** The log's block, one for the pause card and the end card (Albert, Nov 29, N592): its label says the  · N592
+- **E3923** the seed is shown (the pipeline's line 34, its first small thing; the gaps paper's table stakes): th
 - **E3766** The reader applies a row's camera before anything else, and the replay draws after it (v259). A row 
 - **E672** copied to the clipboard, or through a hidden box where the clipboard is refused
 - **E2781** The log's wider record (Albert, Nov 29, N592: "more broad in the scope that it records"), each a gap · N592
@@ -1697,6 +1699,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E634** a raid on yours: an enemy strikes or fells one of your things; told by the mail, by sight, by ear or · QCH (N223)
 - **E2744** An attack on yours is heard and felt as well as written (Albert: 'I haven't looked at the news feed 
 - **E663** New game (Mid's applyScenario and testField): the scenario's buildings and people placed by the plac
+- **E3922** the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what y · N979 · D766 (N979)
 - **E664** A scenario (D330): the age, the store and the research for you (or every court), the relations, the  · D330 (N229, N979)
 - **E3843** on the Silk Road every court starts with what he starts with. The scenario's all gave every court th
 - **E3615** The art trial (his N849: "Knights take forever. Can you make a small simulation to get to see the ne · N849 · D737 (N849, N844, N229)

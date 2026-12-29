@@ -1,5 +1,14 @@
-# Build (v310's record)
-cb0d7f4
-RULINGS.md
-LIST.md
+# Build (v311: the Battle armies by kind, Their men and Your men, E3922, N979; the seed shown on the Pause page, E3923, the pipeline line 34, first part)
+22cf937
+menu.js
+econ.js
+books/measure.js
+books/words.js
+books/screen.js
+books/comments.js
+tools/check.py
 tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
