@@ -37,7 +37,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3036** a Desert (v195, P06; D497; N637, his "no water desert"): on a dry kind of land the ground that would · D497 (N637, N684, N696) · N637 · D480 (N637)
 - **E21** the drawn corners (QBE): at every grid corner the tiles round it are sorted by height and split wher · QBE (N64)
 - **E2661** the drawn corners (E21): each corner's up to 4 tile heights are sorted by a small insertion sort int
-- **E3570** Fresh water within reach (P33 item 181; D722): once the land is made, every tile's distance to the n · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E3570** Fresh water within reach (P33 item 181; D722): once the land is made, every tile's distance to the n · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E976** loading a save makes the ground's shape from its seed but does not draw it: load draws it once, with
 - **E22** Floor 2, terrain (layer 90): every piece is a Cut or a Raise on the one height field (L2, L3); the l · QBE (N64)
 - **E3030** the homes moved in (v195, P06; D478 inset; N677: "Do you have a better way."): each corner's frame s · D478 (N632, N677, N684) · N677
@@ -296,7 +296,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1069** a Shore building (the dock) is laid on the beach or in the shallows: the board spares it the flat-gr · N348
 - **E3549** The land's regions learn that a wall has closed: (since v272, E3784: a building placed names its til
 - **E710** a new building slides into the things list at its depth instead of re-sorting ten thousand things, w
-- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
+- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E3576** the water a channel brings: it flows while the noria and every piece stand finished and its end stan
 - **E3632** The first Well stands where it is seen (Dec 23, looked at with his new picture of the Well, N854: th · N854
 - **E3580** the outside audit, Dec 21, finding F1: the day's new harms (stones and hot water from the wall, a ti
@@ -1092,7 +1092,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1206** a card's sides are its ticks' rows in the screen book's order; a side that plants or builds from the
 - **E2929** v172, the ice worked: sounding and flooding (N661; N657 to N660; D486). Villagers picked and frozen  · N661 · N657 · N660 · D486 (N657, N658, N659, N660, N661)
 - **E2924** v169 (N651, N649). The more that fish one water, the less each lands: Schaefer's surplus-production  · N651 · N649
-- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
+- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E1207** the reading on the line: health when hurt, a site's percent, what is left of a find, sheep, and for 
 - **E1208** ice by Gold's formula: a load of P kg on h cm of ice is safe under A_safe·h², maybe under A_fail·h², · D350 (N17, N173, N262, N263, N633, N634)
 - **E2844** The card's verdict a mode (v140; Albert, Dec 7: 'every thing we have that impacts play should be abl
@@ -1127,7 +1127,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1242** Jobs (Design 16, in the frame since Nov 26, E2750): Idle with its count, then a minus and plus over 
 - **E1243** Build (Design 16, in the frame since Nov 26, E2750): the five groups as boxes on the thin row, the o
 - **E1253** a site of one's own: a tap only picks it and opens its card; a second tap does nothing more; Delete  · N434
-- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E1254** the building card under the law: Train / Learn / Talk on the line; the crumb row with the queue, Sto
 - **E3375** the group's card: its name (the kind's when all are one kind, else Buildings) with how many, a hint,
 - **E1236** a picked villager: his name, state and actions in row 2; his job tiles at once, Build's tiles on Bui · N410 · N414
@@ -1352,7 +1352,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3725** Raising cattle (Albert, N797 to N799, N808: raised at the Pasture, big, costly, a luxury, two oxen t · N797 · N799 · N808 · N883 · D741 (N797, N808, N883, N884) · D211 (N170, N574, N575, N275, N590, N345, N883)
 - **E2064** a side's head count of the kinds asked (all by default): its units plus everyone waiting in its buil
 - **E371** the army's ceiling: soldiers (a kind with a class), queued ones counted, against D226 (Mid's ARMYMAX · D226 (N176)
-- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E217** a site: a building paid for and placed at done 0; villagers raise it. canPlace mirrors build's rule 
 - **E734** a yield's first age is the earliest age of anything that costs it (units, buildings, research, the a
 - **E2061** a kind's limit for a side: its limit stat, one number an age, read at the side's age (the last when 
@@ -1404,7 +1404,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3585** P33 items 186 and 188: the Mill's Water wheel is researched only with a Mill by flowing water, a riv · P33 (N150, N176)
 - **E3701** A research is refused when the line it would join is full (the review of Dec 24, finding M11; N890). · N890
 - **E220** the jobs (SM Gather): a villager's job is the yield it works; counts are read, not kept
-- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
+- **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
 - **E3894** villagers can be told to hold and to stand firm (Albert, Dec 28, N971: "I have less control over a g · N971
 - **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
@@ -1487,6 +1487,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1011** whether food is within reach of a hungry side, asked once a second, and everyone fed in one pass onc
 - **E1263** a new game owes no upkeep and remembers no reach: the last game's unpaid seconds and its reach are d
 - **E3200** A side starves (Albert, Dec 19 2026 18:14, N735: "nothing to eat, no where to sleep") when, at the b · N735
+- **E3898** the Well is not left to fail in silence (N973): every check seconds a Well of a playing side with no · N973
 - **E3201** Starving (D570): each beat, everyone of a starving side who eats from its store (not one fed at his  · D570 (N735)
 - **E3325** his side starting to starve is a warning with a sound (P24; the open list item 105: hunger, famine,  · P24 (N150, N176)
 - **E3205** When a side starts starving: if it is his, he is told once, the loss and its remedy in one line (foo · N735
@@ -1512,7 +1513,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3851** men leave a siege tower where the tower is. A ferry carries its passengers' places along with it eac
 - **E2504** coming out: one whose building fell while the Alarm holds her (her alarm mark) stays marked and scar
 - **E3628** The Well's tender is seen hauling water (Albert, Dec 23, N854: "I had Gemini make a well and someone · N854 · X140 (N852, N854, N684)
-- **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E347** the gather beat: the field is worked now (its soil wears); a flock's food goes straight to the store
 - **E2828** A worker at a quarry or any plot that pays straight into the store earns whatever his hands carry, a
 - **E1251** at the drop a villager sent to a find of another kind takes that kind (Design 17, 3: sent to wood fr
@@ -1931,7 +1932,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
 - **E3568** Wall upkeep (P31 item 166; D721): at each turn of the year every side pays its rate of each finished · P31 (N150, N176) · D721 (N808, N820)
 - **E3594** thirst and wounds take health without a blow (Dec 22; found by v207's whole check, the held detachme
-- **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E3571** Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at ( · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E3634** Every unit is drawn from eight sides, and turns to its work (Albert, Dec 23, N852, answer 11: "Bring · N852 · N856
 - **E3885** Siege towers sent to a wall are said and logged (Dec 28, N968). WAR.order sends each picked Siege to · N968
 - **E2955** (N675) war boats can be sent at a boxed group: each takes the one of the group nearest to itself as  · N675
@@ -2112,7 +2113,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3787** a computer's site sweep (every D291 site seconds: a builder for each unfinished building that is not · D291 (N202, N370, N385, N796, N852) · N924 · W13 (N524)
 - **E3789** a computer's site sweep sends builders to its channel only up to the channel's crew (N925; E3584, D. · N925
 - **E530** shelter before it is needed: a Home (the Apartment is cut, Nov 28) when the people come within D152  · D152 (N202)
-- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842)
+- **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E531** a drop-off where D291's crew work a yield whose nearest find stands far from one · D291 (N202, N370, N385, N796, N852)
 - **E532** the shift to plots: one at a time, never more than the hands on its yield, when it beats the wild fi
 - **E533** the age: once the town is big enough (D176) it saves for the next; a save once begun holds until the · D176 (N202) · D290 (N202)

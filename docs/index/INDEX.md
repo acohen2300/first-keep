@@ -894,6 +894,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N970 |  | Claude's watches of Dec 28, evening, of a computer's wave at a walled town (work/storm/watch.py: a real match on Plains; at minute 12 his to | opened |
 | N971 |  | Albert, Dec 28, evening, in talk while v295 and v296 went out. 18:00, with a screenshot of his v291 match: \This 40 red circle is not in a g | opened |
 | N972 |  | Albert's 260-minute match of Dec 28 on v291 (his log): 155 of 261 minutes held a frame of 0.1 s or more, 27 of 0.2 s or more, the worst 0.73 | opened |
+| N973 |  | Albert's 220-minute match of Dec 28 on v297 (his log; a win, fertile desert; his words at 23:30: \I had no villagers and wasn't able to make | opened |
 
 ## colours
 
@@ -3001,6 +3002,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3895 |  | a held group is turned by the pointer on its blue line (Albert, Dec 28, N971: \we need to make the clock rotation thing for a held group… we |  |
 | E3896 |  | Learn all (Albert, Dec 28, N971; D764). A switch on his Town Center's card, refused with its reason until Tally sticks is researched; while  |  |
 | E3897 |  | a soldier's hard path search is spread over the steps that follow (N972): march tries the way with slice tiles; if that neither arrives nor  |  |
+| E3898 |  | the Well is not left to fail in silence (N973): every check seconds a Well of a playing side with no one tending it is taken by that side's  |  |
 
 ## ground
 
@@ -3551,7 +3553,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D719 | a mine dug by Pioneers (P31 item 160; Albert, Dec 21, N799: Pioneers dig and fire mines; Claude's calls): Pioneers sent at a foe's building dig at its foot, wit | {hours: 336, at: 1.5} | QDC; N799; N818; N819 |
 | D720 | the citadel round the Throne (P06 item 78, his Dec 15 words N677: the Throne and citadel in the middle; with P31, Dec 21, N809; Claude's calls): a ring of the N | {wall: BW1, corner: BW6, in: 1} | N677; N809 |
 | D721 | wall upkeep (P31 item 166; Albert, Dec 21, N808: a yearly cost, "Use a source for the rate"; walls left unpaid lose health): at each turn of the year (D.year, 9 | {rate: 0.02} | N808; N820 |
-| D722 | water (P33 item 181; Albert, Dec 21, N800 to N802: the Well is the first building, homes need water within reach, thirst; Claude's calls with sources): a man is | {reach: 160, thirsty: 24, dies: 72, work: 0.5, wells: BP11, beside: 3, check: 2, tender: 1, grace: 24, job: tend, wellTech: [horsecollar, he | QDC; N800; N801; N802; N821; N822; N842 |
+| D722 | (warn, Dec 28, v301, E3898, N973: he is told his people thirst at most once in warn s) water (P33 item 181; Albert, Dec 21, N800 to N802: the Well is the first  | {reach: 160, thirsty: 24, dies: 72, work: 0.5, wells: BP11, beside: 3, check: 2, tender: 1, grace: 24, job: tend, wellTech: [horsecollar, he | QDC; N800; N801; N802; N821; N822; N842; N973 |
 | D723 | the Well drawn (P33 item 181; Claude's, drawing): a stone ring ring wide and tall high, the water inside inner of it, two posts post high and postW thick under  | {ring: 4.5, tall: 3, inner: 0.72, post: 11, postW: 1.2, roof: 4.5, over: 1.5, bar: 2.5, rope: 5, pail: 1.4, line: 0.5, shade: -0.3, cord: #5 | N802 |
 | D724 | the channel and its noria (P33 items 183 to 185 and 187; Albert, Dec 21, N800 to N802: the aqueduct's intake on inland water, a channel laid by taps with the wa | {lift: 21, near: 6, arch: 1.5, cut: 1.5, run: 1, archStone: 0.625, archWork: 0.125, tunnel: 9, crew: 6, most: 20, intake: BP13, pipe: BP14,  | QDE; N842; N800; N801; N802; N824; N825; N826; N827; N828; N829; N830 |
 | D725 | the channel drawn (P33 item 183; Albert, Dec 21: drawn as a line of blue, water as coloured grass; Claude's, drawing): a trench piece is a strip of water strip  | {strip: 0.5, lip: 0.12, line: 0.5, pier: 0.22, arch: 0.62, shade: -0.3, dash: 2.5, gap: 2.5, tunnel: 0.35, step: 4, half: 0.5, dark: #14100c | N802; N824 |
@@ -4442,4 +4444,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J175 | (Boats, not War boats: the box is one of seven and the longer word ran past it with a count like 3/12; Claude's call at the merge, his to overturn) the War card | Boats | N868; N937 |
 | J180 | a boat's anchor (E3833, E3834; Albert, Dec 24, N868, N869): weigh and drop, the tile on the card of every boat of his, reading Weigh anchor while it is down and | {weigh: Weigh anchor, drop: Drop anchor, adrift: Your {name} is adrift at {at}: drop her anchor.} | N868; N869; N941 |
 | J181 | the wind's arrow on the top bar, by its strength (Dec 28, N971, E3889) | [→, ⇒, ⇛] | N971 |
+| J182 | the Well's warnings (Dec 28, v301, E3898, N973): none, told once when his Well has no tender and no idle villager to take it; dry, told once when its grace has  | {none: No one is tending your Well. It runs dry in about {m} min: then your houses give no room and your people thirst. Put a villager on it | N973 |
 
