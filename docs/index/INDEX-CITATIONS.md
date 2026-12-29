@@ -894,7 +894,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N980** [note] Albert, Dec 29 06:22. On the last few of a beaten court: "Also for hunting down the last villager can we make  → D258, J13
 - **N981** [note] Albert, Dec 29 06:32. On the channel he could not make on his desert map (the game said "No river or lake on t → named by no entry
 - **N982** [note] Albert, Dec 29 07:49 to 07:58. "A line is a line.. the formation that is their current line is really like a t → named by no entry
-- **N983** [note, to open] Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength → D238
+- **N983** [note] Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength → D238
 - **N984** [note] Albert, Dec 29 07:49: "Dying through ice is supposed to happen - just not in the desert… ice follows the weath → named by no entry
 - **N985** [note] Albert, Dec 29 09:39, to Claude's plan of 09:33 (next is line 2, the rules on a second thread, then the comput → named by no entry
 - **N986** [note] Albert, Dec 28 20:09: "Right now I've been leaning toward seige units to win.. is there no real counter to tha → J184
@@ -932,3 +932,10 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1018** [history] River boats of the Maurya. Kautilya, Arthashastra 2.28, The Superintendent of Ships (Shamasastry's translation → D138, D492, UB9, J7
 - **N1019** [history] The canoes of the Niger. Mungo Park at Sego, 1796, as quoted by afrolegends.com (opened Dec 29 2026, read thro → D86, D138, D491, D492, UB10, J7
 - **N1020** [history] Roman engines on ships of war. Caesar, Gallic War 4.25, the landing in Britain, 55 BC (dcc.dickinson.edu, note → UB4
+- **N1021** [science] Spring tides and neap tides, their sizes. NOAA (noaa.gov/jetstream/ocean/tides and the oceanservice.noaa.gov t → D734
+- **N1022** [history] The Liburnian's size and speed, and the trireme's (read Dec 29 2026 in the search's extracts). Wikipedia, Libu → D86, D138
+- **N1023** [history] A hull parted into rooms (read Dec 29 2026 in the search's extracts). Wikipedia, Quanzhou ship: a seagoing jun → D492
+- **N1024** [science] When a force gives up, by its losses. The Dupuy Institute (dupuyinstitute.org: Breakpoints in U.S. Army Doctri → D289
+- **N1025** [history] Who kills in a pursuit. An answer on Greek warfare at r/AskHistorians, June 28 2024 (read Dec 29 2026 in the s → D729
+- **N1026** [history] West Africa's canoes. R. Smith, 'The Canoe in West African History', Journal of African History 11(4), 1970 (d → D491
+- **N1027** [design] Albert, Dec 29 2026, 17:06, while v313 was at the gate: "Can you resolve the sources isssues please and let's  → D138, D767

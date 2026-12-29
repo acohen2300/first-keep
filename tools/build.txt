@@ -1,5 +1,12 @@
-# Build (v313's record)
-f6b3584
-RULINGS.md
-LIST.md
+# Build (v314: the sources pass, his order of Dec 29 17:06, "resolve the sources isssues"; the pipeline's line 37; a War elephant's own height of wall, N1005; the Tower ship's reach the Crossbowman's; six sources added and six mended, N1021 to N1026; the ledger docs/log/Sources-2026-12-29.md)
+94e12cf
+books/measure.js
+books/words.js
+books/citations.js
+tools/check.py
 tools/kept.json
+docs/log/Sources-2026-12-29.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
