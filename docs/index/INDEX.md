@@ -906,6 +906,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N982 |  | Albert, Dec 29 07:49 to 07:58. \A line is a line.. the formation that is their current line is really like a tight box or just 'tight' but t | opened |
 | N983 |  | Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength goes with numbers (the linear | to open |
 | N984 |  | Albert, Dec 29 07:49: \Dying through ice is supposed to happen - just not in the desert… ice follows the weather. Doesn't the desert stay to | opened |
+| N985 |  | Albert, Dec 29 09:39, to Claude's plan of 09:33 (next is line 2, the rules on a second thread, then the computers' sortie at his engines): \ | opened |
 
 ## colours
 
@@ -3028,6 +3029,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3911 |  | Close order's second rank (N982; D241 gap): a man on Hold who fights by hand in the plain formation may strike a foe one rank gap beyond his |  |
 | E3912 |  | a Desert does not freeze (N984; D497): on a desert land the air is never colder than one degree, so no snow falls or lies, the ground does n |  |
 | E3913 |  | a flag on every building with people in it or at work at it (N984: 'all buildings that have people in or attending to - should have flags';  |  |
+| E3914 |  | the second thread, third stage: the picture's numbers from the copy (the pipeline's line 2; his 'Build it' of Dec 27, N950; 'Ok go', Dec 29  |  |
 
 ## ground
 

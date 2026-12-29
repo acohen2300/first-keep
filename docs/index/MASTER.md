@@ -804,6 +804,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2620** a new game: the clock, the flood and the weather are reset before the map and units are made, so the
 - **E3862** the ghost's mark leaves out the mailbox. His second ghost run (Dec 27, 15:19, v282, eleven minutes w · N949
 - **E3865** the ghost's mark is of the match and not of the menu. His third ghost run (Dec 27, 16:43, v283, elev · N953
+- **E3914** the second thread, third stage: the picture's numbers from the copy (the pipeline's line 2; his 'Bui · N950 · N985 · D761 (N947)
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
