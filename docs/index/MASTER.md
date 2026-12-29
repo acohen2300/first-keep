@@ -970,6 +970,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1058** the villager Controller (Design 08 section 8, N333): a called villager (or a group of them) takes th · N333 · N371 · N62 · N385
 - **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842)
 - **E3834** the anchor's tile (Dec 26, N941): on the card of every boat of his (the fishing boat, the Ferry, the · N941
+- **E3894** villagers can be told to hold and to stand firm (Albert, Dec 28, N971: "I have less control over a g · N971
 - **E3027** ship controls on the screen (v194, P05; his Dec 17 words: no trail lines for ships, no hold, "are th · P56 (N600, N604, N781, N782)
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
@@ -1022,6 +1023,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
 - **E3821** (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick fro
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
+- **E3893** a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: "We need a wa · N971 · D465 (N591)
 - **E3820** the War card's box for his war boats (Albert, Dec 24, N868: war boats "need their own slot" on the a · N868 · N937 · J175 (N868, N937)
 - **E3249** The host is gathered once per question: asked again for every soldier, it cost about 3.5 ms a render
 - **E1284** the minus and plus at the end of the troop row: they act on the type last tapped while any of it is  · N433
@@ -1401,6 +1403,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E220** the jobs (SM Gather): a villager's job is the yield it works; counts are read, not kept
 - **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842)
 - **E3622** A find that holds its number glows green, and its card says so (Albert, Dec 23, N852, answer 5: "Can · N852 · N849 · D739 (N849, N852) · C82 (N852) · D195 (N364, N322, N164, N166)
+- **E3894** villagers can be told to hold and to stand firm (Albert, Dec 28, N971: "I have less control over a g · N971
 - **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
 - **E306** the forager (QV, QX): a find takes D195's cap (a tree one feller, a field one worker) or as many as  · QV (N23, N24) · QX (N25, N26) · D195 (N364, N322, N164, N166)
 - **E3780** the way memory (E307, QV's d): a find's walked way to a drop-off is kept for that find and that drop · QV (N23, N24) · N921

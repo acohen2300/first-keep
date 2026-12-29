@@ -2995,6 +2995,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3890 |  | the red count disc for foes near and out of view stands at the edge of the free map, and its count and timer are earned (Albert, Dec 28, N97 |  |
 | E3891 |  | a vassal sees that he is one (Albert, Dec 28, N971: \If there was a visual on screen I would have known I was a vassal\). When a side kneels |  |
 | E3892 |  | men who fall are counted over the fight (Albert, Dec 28, N971: \like in Soren - maybe there is a way to show floating adds or subtractions f |  |
+| E3893 |  | a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: \We need a way to cycle through class being held.. so |  |
+| E3894 |  | villagers can be told to hold and to stand firm (Albert, Dec 28, N971: \I have less control over a group of villagers than I do of units\; \ |  |
 
 ## ground
 
