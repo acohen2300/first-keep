@@ -2269,7 +2269,7 @@ async def dec24_pioneers():
         rows = []
         for n in range(60):
             await run.step(pg, 5)
-            rows.append(await J("""(() => { const { q, W, P, at } = PT, w = WAR.waves[q], lad = fk.blds().find((b) => b.side === q && fk.has(b, 'Ladder')), live = (u) => u.hp > 0 && !u.gone; return [Math.round(fk.K.t), !!(w && w.S), lad ? +lad.done.toFixed(2) : null, P.filter((u) => live(u) && lad && u.target === lad).length, P.filter((u) => live(u) && u.mine === at).length, W.filter((u) => live(u) && u.atop == null && (u.climb || (u.path && u.stand))).length + W.filter((u) => live(u) && u.atop != null && u.climb).length, W.filter((u) => live(u) && u.atop != null && !u.climb).length, !at.gone && at.hp > 0, P.filter(live).length, W.filter(live).length]; })()"""))
+            rows.append(await J("""(() => { const { q, W, P, at } = PT, w = WAR.waves[q], lad = fk.blds().find((b) => b.side === q && fk.has(b, 'Ladder')), live = (u) => u.hp > 0 && !u.gone; return [Math.round(fk.K.t), !!(w && w.S), lad ? +lad.done.toFixed(2) : null, P.filter((u) => live(u) && lad && u.target === lad).length, P.filter((u) => live(u) && u.mine === at).length, W.filter((u) => live(u) && u.atop == null && (u.climb || (u.path && u.stand && WAR.atopNet().has(u.goal)))).length + W.filter((u) => live(u) && u.atop != null && u.climb).length, W.filter((u) => live(u) && u.atop != null && !u.climb).length, !at.gone && at.hp > 0, P.filter(live).length, W.filter(live).length]; })()"""))
             if not rows[-1][7]: break
         await run.step(pg, 5)
         end = await J("PT.P.filter((u) => u.hp > 0 && !u.gone).map((u) => [u.job, u.mine == null, !!u.path])")
