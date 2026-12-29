@@ -1,29 +1,5 @@
-# Build (v313: the navy's new kinds, the Siege boat and each people's own war boat, with his pictures of Dec 24, E3931 to E3936, N967 pick 5, N950 item 7, N868; the pipeline line 16)
-1aeb21c
-index.html
-menu.js
-combat.js
-econ.js
-ai.js
-books/measure.js
-books/words.js
-books/shells.js
-books/sprites.js
-books/screen.js
-books/citations.js
-books/comments.js
-books/looks/siegeboat.js
-books/looks/liburnian.js
-books/looks/towership.js
-books/looks/persiangalley.js
-books/looks/mongolship.js
-books/looks/mauryagalley.js
-books/looks/warcanoe.js
-tools/art/strips.py
-tools/art/strips.json
-tools/check.py
+# Build (v313's record)
+f6b3584
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
