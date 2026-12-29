@@ -3036,7 +3036,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3915 |  | a computer sallies at what strikes its town from afar (the pipeline's lines 7 and 8; his ruling of Dec 28 15:29, N967, pick 2, and his words |  |
 | E3916 |  | under fog a computer aims at what it has seen, and otherwise at where a town must be (the pipeline's line 8; his rulings of Dec 27, N950: 'F |  |
 | E3917 |  | a computer's ring is laid in steps (the pipeline's lines 7 and 8; Albert, Dec 28 20:08 and 23:49, N988). The ring (E3868) is the cheapest cl |  |
-| E3918 |  | soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). While any soldier or war boat of his is id |  |
+| E3918 |  | soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). The War card's first box counted his new m |  |
+| E3919 |  | the Cool switch (the pipeline's line 6; his ruling of Dec 27 16:01, N950: 'I don't see how that could hurt'; his ruling of Nov 25 stands: no |  |
 
 ## ground
 

@@ -158,6 +158,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E905** each paper sheet casts a thin shadow on the sheet below, along its edge
 - **E749** the cache budgets for what is drawn once and kept
 - **E751** the ground: nothing before the land is made, then its shapes replayed under the camera at every zoom
+- **E3919** the Cool switch (the pipeline's line 6; his ruling of Dec 27 16:01, N950: 'I don't see how that coul · N950 · D321 (N208, N238, N282, N283)
 - **E910** the blades fade in with the zoom, as v80's did: none from far away, full close up
 - **E547** the ground remembers (Mid's scarCv): marks painted once into a layer under everything, so they cost 
 - **E3664** A scar under the ice waits for the land's next painting (review P1, N881; N874). E2540 lays a new sc · P1 (N150) · N881 · N874 · D363 (N287, N334)
@@ -921,7 +922,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3641** Hold on men who are moving means hold when you get there (Albert, Dec 23 21:29, N864: "The weird thi · N864 · N672
 - **E3644** The log's army section (Albert, Dec 23 21:29, N864: "In the next build make a way to track how I con · N864
 - **E2951** (N674) Release, the one thing that takes hold off: it stands where Stop does in the War card's pad w · N674
-- **E3918** soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). Wh · N950
+- **E3918** soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). Th · N950
 - **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
 - **E3702** Train's refusals, each with a remedy that works (the review of Dec 24, finding M13; N890; the world' · N890 · D128 (N176)
 - **E2848** Where a bridge may be laid, and laying a whole one (v142). A piece must be free, on water too deep t
@@ -945,6 +946,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2931** v174, vassals and tribute return (N663). The first game's vassal code was whole in the economy and n · N663
 - **E3518** P17: a tile of his lord's card is run by its own entry. · P17 (N150)
 - **E845** the book: Welcome back mid-match (Resume, New game), paused
+- **E3919** the Cool switch (the pipeline's line 6; his ruling of Dec 27 16:01, N950: 'I don't see how that coul · N950 · D321 (N208, N238, N282, N283)
 - **E187** a channel's volume, a step a tap (HX10) · HX10 (N149)
 - **E3170** During his alarm the Jobs card's first box is All clear in place of Idle (Albert, Nov 28: Work durin
 - **E1256** War: Shelter, Work and Out (Design 17, 5, 6)
