@@ -1,17 +1,5 @@
-# Build (v310: under fog a computer aims at what it has seen and otherwise at where a town must be, E3916, the pipeline line 8; a computer ring is laid in steps as his wall tool lays one, E3917, lines 7 and 8; soldiers jump to idle as villagers do, E3918, line 14; the Cool switch, E3919, line 6; the ghost rows kept through a reload, E3920, line 2; a staked-out wall can be struck, E3921; N950, N987, N988, N989, N990)
-1b3946d
-ai.js
-index.html
-combat.js
-menu.js
-books/measure.js
-books/words.js
-books/screen.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v310's record)
+cb0d7f4
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
