@@ -908,3 +908,12 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N994** [science] How high horses are asked to jump: FEI, 2025 World Challenge Category A cross-country course guidelines (insid → D767
 - **N995** [science] How high a wall men climb without a ladder: US Army Field Manual 21-20, Physical Fitness Training, chapter 8,  → D767
 - **N996** [history] Caesar, Gallic War vii.69 to 72 (Perseus, fgh.perseids.org) read Dec 29 2026, and vii.85 (livius.org) read in  → D767
+- **N997** [history] How far a beaten foe is chased. On foot, not far: Thucydides 5.73.4 (Mantinea, 418 BC; Dale's and Smith's tran → D729
+- **N998** [history] The feigned flight and the hidden force. Carrhae, 53 BC (historynet.com, What we learned from the Battle of Ca → D731
+- **N999** [history] Who mends an army's engines: Vegetius, Epitoma rei militaris 2.11, as given by the University of Pisa's record → D732
+- **N1000** [history] The sortie at the engines: Caesar, Gallic War 7.22 and 7.24 (the siege of Avaricum, 52 BC; livius.org and Pers → D487
+- **N1001** [history] The second rank's reach: Asclepiodotus, Tactics 5 (penelope.uchicago.edu) and Polybius 18.29 to 30 (sourcebook → D241
+- **N1002** [history] Forming up before the fight and coming on in step: Thucydides 5.66 and 5.70 (Mantinea, 418 BC; livius.org and  → D289
+- **N1003** [science] Cold in a hot desert: livescience.com, Why do deserts get so cold at night, and Ice covers the Sahara Desert f → D497
+- **N1004** [history] What armies were made of. Alexander at Gaugamela, 331 BC: 40,000 foot and 7,000 horse, about 15 in 100 mounted → D766
+- **N1005** [science] An elephant and a low wall: Save the Elephants, Human-Elephant Coexistence Toolbox, Trenches (issuu.com), read → D767
