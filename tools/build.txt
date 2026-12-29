@@ -1,16 +1,5 @@
-# Build (v302: Learn all is one tap that shows its price and begins everything he can learn now, his words of Dec 29 00:01, N974; no one walks into open water, his words of Dec 28 23:49, N975; the orange disc for a town emergency, N976; E3899, E3900, E3901; D764, D765; J36, J145, J183; SN52)
-6df53ee
-index.html
-menu.js
-econ.js
-books/measure.js
-books/words.js
-books/screen.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v302's record)
+1875380
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
