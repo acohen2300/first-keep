@@ -899,6 +899,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N975 |  | Albert, Dec 28 23:49, on his 220-minute desert match (v297): \How am I losing men to ice in the desert\. His log: 35 soldiers drowned with t | opened |
 | N976 |  | Albert, Dec 28 23:49, after his villagers died of thirst unseen: \Like i said many times we need a visual of what is going wrong. So the way | opened |
 | N977 |  | Measured on the desk, Dec 29 01:00 to 01:20 (a match of four computers on Plains, from minute 30, 511 units, the heap sampled over 40 s of p | opened |
+| N978 |  | Albert, Dec 28 23:49, with a picture of red's men strung out in single file from the woods to his wall: \They attack in a column.. that does | opened |
 
 ## colours
 
@@ -3011,6 +3012,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3900 |  | no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker whose next step lies on deep water with no  |  |
 | E3901 |  | the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on the thing it is at, for a time or until |  |
 | E3902 |  | less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building an array; its per-tile function is made  |  |
+| E3903 |  | a wave forms up out of reach and comes on in line (N978; pick 1 of N967): not the bell's wave nor a Wonder's. When its head is within muster |  |
 
 ## ground
 
@@ -3401,7 +3403,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D284 | Dynamic Diplomacy (Mid's LEAGUE): with least sides standing, when the leader's score is lead × the next best's the others (not the player, not its vassals) ally | {lead: 1.4, release: 1.15, least: 3, floor: 1} | N198; N199 |
 | D285 | the computer's relations (Mid's aiDiplomacy, allyDuty and peaceAll): losing at war (odds under peace, fewer than its personality's waveMin soldiers) it asks pea | {lift: 0.15, peace: 0.3, stand: 0.5, allyAt: 600, envoy: 180, help: {gap: 30, near: 32, stay: 20}} | QAF; N198; N199; N202 |
 | D286 | a building or a unit that needs research before it is placed or trained (Mid's BLD tech); the Pioneer needs Pioneer corps (Albert, Nov 14, N367: "Not just age,  | {UM23: pioneers, UM24: counterweight} | N198; N199; N367; N857 |
-| D289 | (quit and beat, Dec 28, E3883, his ruling of 15:29, N967: a wave fights on Hold as his men do and is called home when its odds are gone, not at a fixed share of | {broke: 0.35, stall: 45, step: 3, fight: 30, cool: 180, threat: 0.75, settle: 0.4, full: 2, wonder: 4, riders: Riders, lost: 10, losing: 0.5 | QAF; N202; N600; N676; N954; N957 |
+| D289 | (muster and wait, Dec 29, v303, E3903, N978; tuning, Claude's, his to move: a wave whose head comes within muster tiles of its mark halts there and forms up fac | {broke: 0.35, stall: 45, step: 3, fight: 30, cool: 180, threat: 0.75, settle: 0.4, full: 2, wonder: 4, riders: Riders, lost: 10, losing: 0.5 | QAF; N202; N600; N676; N954; N957; N978 |
 | D290 | a computer saving for an age (Mid's SAVE): progress counts in steps of the age's price; stall s without one and it spends freely for spend s | {step: 0.02, stall: 90, spend: 45} | N202 |
 | D291 | (Dec 24, E3649, the audit's fairness A4 and A5: wallMen, the most shooters a computer posts on its own wall walk when foes stronger than its men come near its s | {site: 3, drop: {crew: 2, near: 11}, mill: 3, threat: 40, scout: {at: 60, food: 200}, line: 2, spare: 50, extra: 250, tower: {stone: 120, ou | QCM; QCN; N202; N370; N385; N796; N852 |
 | D292 | (N26: the night's wash and the weather's veil together never hide more than stops photographic stops of the picture, a quarter of the light left: film's day for | {month: 29.53, twilight: 12, dark: 1.1, cast: 0.07, stops: 2} | QB; QC; QCO; N2; N203; N327 |

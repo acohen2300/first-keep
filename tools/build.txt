@@ -1,9 +1,12 @@
-# Build (v303: less garbage in the rules: the path search's heap swaps without making arrays, its per-tile function made once a search, the match-up sum without arrays; measured Dec 29, N977; E3902)
+# Build (v303: less garbage in the rules, N977, E3902; a wave forms up out of reach and comes on in line, not in a column, his words of Dec 28 23:49, N978, E3903; D289 muster, wait)
 f388550
 index.html
 combat.js
+ai.js
+books/measure.js
 books/citations.js
 books/comments.js
+tools/check.py
 tools/kept.json
 docs/index/INDEX.md
 docs/index/MASTER.md

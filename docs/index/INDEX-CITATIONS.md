@@ -889,3 +889,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N975** [note] Albert, Dec 28 23:49, on his 220-minute desert match (v297): "How am I losing men to ice in the desert". His l → J145
 - **N976** [note] Albert, Dec 28 23:49, after his villagers died of thirst unseen: "Like i said many times we need a visual of w → D765, J183
 - **N977** [note] Measured on the desk, Dec 29 01:00 to 01:20 (a match of four computers on Plains, from minute 30, 511 units, t → named by no entry
+- **N978** [note] Albert, Dec 28 23:49, with a picture of red's men strung out in single file from the woods to his wall: "They  → D289
