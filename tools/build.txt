@@ -1,13 +1,5 @@
-# Build (v298: bundle B, first part: villagers can be told to hold and to stand firm; a class box tapped again steps through his groups of that class; his words of Dec 28 evening, N971; E3893, E3894)
-66738fd
-menu.js
-econ.js
-books/screen.js
-books/words.js
-books/comments.js
-tools/check.py
+# Build (v298's record)
+12b1b3b
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
