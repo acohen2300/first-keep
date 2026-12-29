@@ -1769,12 +1769,13 @@ on('draw', (c, s) => { FALL = FALL.filter((f) => K.t - f.t <= FD.secs); for (con
   blit(lying(u, s * FIG()), null, null, s * FIG(), c); c.restore(); } }); /* E2988 */
 on('over', (c) => { const h = RD.half, cx = cw * h, cy = ch * h; if (glow && K.t - glow.t < GL.secs) { const [s0, s1] = GL.stops, g = c.createRadialGradient(cx, cy, Math.min(cw, ch) * GL.inner, cx, cy, Math.max(cw, ch) * GL.outer); // E456
     g.addColorStop(s0, 'transparent'); g.addColorStop(s1, glow.col); c.save(); c.globalAlpha = GL.alpha * (s1 - (K.t - glow.t) / GL.secs); c.fillStyle = g; c.fillRect(s0, s0, cw, ch); c.restore(); }
-  RADAR = null; const q = FK.near; if (!q || q.u.gone || q.u.inside) return; const [px, py] = toScreen(q.u.vx, q.u.vy), E = RD.edge; if (px > E && px < cw - E && py > E && py < ch - E) return; // E457
-  const dx = px - cx, dy = py - cy, k = Math.min((pos(dx) ? cw - RD.side - cx : cx - RD.m) / (Math.abs(dx) || RD.least), (pos(dy) ? ch - RD.m - RD.foot - cy : cy - RD.m - (pos(dx) && RD.top)) / (Math.abs(dy) || RD.least));
-  const rx = cx + dx * k, ry = cy + dy * k, a = Math.atan2(dy, dx), p = Math.sin(K.t * RD.beat) * RD.pulse, ux = Math.cos(a), uy = Math.sin(a), at = (f, w) => [rx + ux * f - uy * w, ry + uy * f + ux * w]; RADAR = { sx: rx, sy: ry, u: q.u };
+  RADAR = null; const q = FK.near; if (!q || q.u.gone || q.u.inside) return; const [px, py] = toScreen(q.u.vx, q.u.vy), E = RD.edge, lo = ch - Math.max(BOT, RD.foot); if (px > E && px < cw - E && py > TOPBAR_Y + E && py < lo - E) return; // E457 E3890
+  const my = (TOPBAR_Y + lo) * h, dx = px - cx, dy = py - my, lim = (R) => Math.min((pos(dx) ? cw - R - cx : cx - RD.m) / (Math.abs(dx) || RD.least), (pos(dy) ? lo - RD.m - my : my - TOPBAR_Y - RD.m) / (Math.abs(dy) || RD.least)), k0 = lim(RD.m), k = cx + dx * k0 > cw - RD.side && (my + dy * k0 < TOPBAR_Y + RD.top || my + dy * k0 > lo - RD.side) ? lim(RD.side) : k0, nl = FK.stat('', ME, 'news'); /* E3890 */
+  const rx = cx + dx * k, ry = my + dy * k, a = Math.atan2(dy, dx), p = Math.sin(K.t * RD.beat) * RD.pulse, ux = Math.cos(a), uy = Math.sin(a), at = (f, w) => [rx + ux * f - uy * w, ry + uy * f + ux * w]; RADAR = { sx: rx, sy: ry, u: q.u };
   c.save(); c.fillStyle = C.red; c.strokeStyle = C.shaft; c.lineWidth = RD.line; c.beginPath(); c.arc(rx, ry, RD.r + p, -Math.PI, Math.PI); c.fill(); c.stroke();
   c.fillStyle = C.shaft; c.beginPath(); c.moveTo(rx + ux * (RD.tip + p), ry + uy * (RD.tip + p)); c.lineTo(...at(RD.back, -RD.wing)); c.lineTo(...at(RD.back, RD.wing)); c.closePath(); c.fill();
-  c.fillStyle = C.white; c.font = RD.font; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(q.n), rx, ry); if (q.eta) c.fillText(ETA.replace('{s}', q.eta), rx, ry + RD.under); c.restore(); });
+  c.fillStyle = C.white; c.font = RD.font; c.textAlign = 'center'; c.textBaseline = 'middle'; if (nl >= RD.count) c.fillText(String(q.n), rx, ry); if (q.eta && nl >= RD.eta) c.fillText(ETA.replace('{s}', q.eta), rx, ry + RD.under); /* E3890 */ c.restore(); });
+on('over', (c) => { const WS = D.windShow, w = K.wind / WX.wind.most, a = Math.abs(w); if (!(a > WS.calm) || lessMotion) return; const [x0, y0] = toScreen(...toView(MID, MID, D.land)), [x1, y1] = toScreen(...toView(MID + D.tile, MID, D.land)), L = Math.hypot(x1 - x0, y1 - y0) || 1, ux = ((x1 - x0) / L) * Math.sign(w), uy = ((y1 - y0) / L) * Math.sign(w), len = WS.len * a, go = K.t * WS.px * a, wrap = (v, m) => ((v % m) + m) % m; c.save(); c.strokeStyle = C.white; c.lineWidth = WS.line; c.lineCap = 'round'; c.globalAlpha = WS.alpha * a; c.beginPath(); for (let i = 0; i < WS.n; i++) { const sx = wrap(((i + RD.half) / WS.n) * cw + ux * go, cw), sy = wrap((((i * WS.skip) % WS.n) / WS.n) * ch + uy * go, ch); c.moveTo(sx, sy); c.lineTo(sx + ux * len, sy + uy * len); } c.stroke(); c.restore(); }); // E3889
 on('press', (p) => { if (RADAR && Math.hypot(p.x0 - RADAR.sx, p.y0 - RADAR.sy) < RD.r + RD.m) { p.eat = true; p.mode = 'done'; cam.x = RADAR.u.vx; cam.y = RADAR.u.vy; keepOn(); dirty(); } });
 // ── The view's eyes, lights and stage (E598)
 const LKO = D.lookout, LGT = D.light, FLM = D.flames, KLV = D.kelvin, STG = D.stage, DRS = D.dress, PDR = SPRITE.dress, MNI = D.mini, LBL = fromBook('screen').label, CLT = C.light, CDR = C.dress, CMN = C.mini, DRW = D.draw;
@@ -2058,7 +2059,7 @@ function drawThings() {
 // ── Touch (E162)
 const ptrs = new Map();
 function zoomAt(px, py, f) { const vx = cam.x + (px - cw / 2) / cam.z, vy = cam.y + (py - ch / 2) / cam.z; cam.z = clamp(cam.z * f, zmin, zmax); cam.x = vx - (px - cw / 2) / cam.z; cam.y = vy - (py - ch / 2) / cam.z; }
-let BOT = 0; const bars = (px) => { BOT = px; keepOn(); dirty(); }; // E818
+let BOT = 0, TOPBAR_Y = 0; const bars = (px, top = TOPBAR_Y) => { BOT = px; TOPBAR_Y = top; /* E3890 */ keepOn(); dirty(); }; // E818
 function keepOn() { // E163
   const R = D.sea.show, [l0, t0] = toView(B0 - R, B0 - R, D.land), [r0, b0] = toView(B1 + R, B1 + R, 0), E = D.cam, l = l0 - E.sea / cam.z, r = r0 + E.sea / cam.z, t = t0 - (topOf() + E.sky) / cam.z, b = b0 + (BOT + E.sea) / cam.z, hw = cw / 2 / cam.z, hh = ch / 2 / cam.z; // E2974
   cam.x = r - l < 2 * hw ? (l + r) / 2 : clamp(cam.x, l + hw, r - hw); cam.y = b - t < 2 * hh ? (t + b) / 2 : clamp(cam.y, t + hh, b - hh); }

@@ -892,6 +892,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N968 |  | Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): \How are we doing? Why is it so hard  | opened |
 | N969 |  | Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: \A fault of mine, found while building the next  | opened |
 | N970 |  | Claude's watches of Dec 28, evening, of a computer's wave at a walled town (work/storm/watch.py: a real match on Plains; at minute 12 his to | opened |
+| N971 |  | Albert, Dec 28, evening, in talk while v295 and v296 went out. 18:00, with a screenshot of his v291 match: \This 40 red circle is not in a g | opened |
 
 ## colours
 
@@ -2990,6 +2991,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3886 |  | a primed thing stays primed when it is tapped again (Dec 28, N968; his word: \Build.\). With nobody picked a tap on another side's man or bu |  |
 | E3887 |  | a wave is on Hold where it fights, not for the march; its side sends its stragglers on and its idle engines back at the mark (Dec 28; his ru |  |
 | E3888 |  | a wave's engines take his towers first, and its foot wait for them (Dec 28; his ruling of 15:29, N967, pick 3: \a wave shoots his shooters a |  |
+| E3889 |  | the wind is shown (Albert, Dec 28, N971: \Right now we need a way to show wind\; \We still need a visual for everything that happens\). The  |  |
+| E3890 |  | the red count disc for foes near and out of view stands at the edge of the free map, and its count and timer are earned (Albert, Dec 28, N97 |  |
+| E3891 |  | a vassal sees that he is one (Albert, Dec 28, N971: \If there was a visual on screen I would have known I was a vassal\). When a side kneels |  |
+| E3892 |  | men who fall are counted over the fight (Albert, Dec 28, N971: \like in Soren - maybe there is a way to show floating adds or subtractions f |  |
 
 ## ground
 
@@ -3352,7 +3357,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D258 | the fallen (Mid's SHARE_FALLEN, FALL, drawFallen): a side's army room × share is split among those left; a figure that dies in sight topples over drop s, a turn | {share: 0.5, secs: 1.4, drop: 0.35, fade: 0.7, turn: 0.5, most: 80, not: [Engines]} | N192 |
 | D259 | a timed game warns when this many seconds are left, if it is no more than late s past (Mid's judge) | {at: [300, 60], late: 5} | N192 |
 | D260 | each villager's first job at the start, in order, the rest on rest (Mid's layMovers: the second on wood) | {jobs: [food, wood], rest: food} | N192 |
-| D261 | the marker for foes near your Town Center out of view (Mid's drawRadar, screen px): shown when the nearest is past edge of the screen's sides; kept m in, side f | {edge: 40, m: 30, side: 84, top: 80, foot: 40, r: 15, pulse: 2, beat: 6, tip: 24, back: 16, wing: 6, line: 1.5, under: 26, half: 0.5, least: | N192 |
+| D261 | the marker for foes near your Town Center out of view (Mid's drawRadar, screen px): shown when the nearest is past edge of the screen's sides; kept m in, side f | {edge: 40, m: 30, side: 84, top: 80, foot: 40, r: 15, pulse: 2, beat: 6, tip: 24, back: 16, wing: 6, line: 1.5, under: 26, half: 0.5, least: | N192; N971 |
 | D262 | something of yours is hit: a glow round the screen's edge for secs s, from inner to outer of the screen's sides, at most alpha (Mid's drawHitGlow); red for a ri | {secs: 1.6, inner: 0.3, outer: 0.72, alpha: 0.55, stops: [0, 1]} | N192 |
 | D263 | Teach (Mid's TEACH): a soldier learns the newer kind its shell's teach slot names (Mid's TEACH_TO) at the School, seats a School at once; it stands for the newe | {seats: 4, mul: 1.5, tuition: 40} | N194 |
 | D264 | prisoners (Mid's PRISON, MORALE capAfter and capR, takePrisoner): a runner caught within r tiles after after s of its run is taken; its ransom is its price × ra | {secs: 180, ransom: 1, least: 40, after: 2, r: 1} | N194 |
@@ -3567,6 +3572,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D756 | a boat with her anchor up and nothing to do drifts (Dec 26, E3833, N941; Albert, Dec 24, N868, N869: "Boats need anchors."; "Both - for fishing too."): she is c | {share: 0.03} | N941; N942 |
 | D761 | the ghost, a second copy of the rules on a second thread (E3860, N947): the match tells it how far to run every every rule steps (one second of the match); a ma | {every: 30, bytes: 8, radix: 16, pad: 2, round: 100, errs: 5, err: 300, keep: 3, diffs: 12, cut: 60, hash: SHA-256, type: text/javascript, s | N947 |
 | D762 | a computer's wall as the cheapest closed ring (v286, E3868; Albert, Dec 27, N954: "They never close boarders", "Is there no math formula that covers the optimal | {window: 40, margin: 3, far: 27, yard: 22, tries: 4, again: 90, gates: 2, gateSpan: 3, gate: 3, road: 2, back: 2, fade: 0.5, worth: 10, most | N954; N955; N956 |
+| D763 | the wind shown (Albert, Dec 28, N971: "Right now we need a way to show wind"): n pale streaks drift across the screen along the wind (the board's east-west line | {n: 14, skip: 5, len: 34, px: 90, alpha: 0.5, line: 1.5, calm: 0.08, steps: [0.08, 0.4, 0.7], turn: 180} | N971 |
 
 ## screen
 
@@ -3925,12 +3931,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | P60 | the fishing boat figure (v165): the færing, a 6.5 m open boat seen from the side (54 px at 8 px a metre, N640), two crew, a small square sail on a yard, a side  | {brush: draw, parts: [[P, [[-27, -3], [27, -3], [22, 3.5], [-22, 3.5]], [LG, 0, -3, 0, 3.5, [#8a6a44, #5a4028]], #141210, 0.6], [L, -27, -3, | N640; N641 |
 | P61 | the war boat figure (v166): the large Gokstad boat seen from the side, 9.77 m (78 px at 8 px a metre, N643), five oars a side, shields along the gunwale in the  | {brush: draw, parts: [[P, [[-37, -3], [37, -3], [31, 4], [-31, 4]], [LG, 0, -3, 0, 4, [#7a5a3a, #4a3422]], #141210, 0.6], [L, -37, -3, -42,  | N643 |
 | P62 | the ferry figure (v167): Skuldelev 6 seen from the side, 11.2 m (90 px at 8 px a metre, N644), a square sail on a yard, four of its crew, a side rudder; the str | {brush: draw, parts: [[P, [[-43, -4], [43, -4], [36, 5], [-36, 5]], [LG, 0, -4, 0, 5, [#86663f, #523a24]], #141210, 0.6], [L, -43, -4, -47,  | N644 |
-| P63 | a floating word (Albert, Dec 13, N676: "we need a way to show visible lines or markers for ambush - and high ground and low ground - mud - wind rain etc. all go | {secs: 2.4, fs: 11, line: 2, again: 30, every: 1, down: 20, sink: 8, near: 90, alpha: 0.9, wide: 250, lead: 1.25} | N676; N852; N844 |
+| P63 | a floating word (Albert, Dec 13, N676: "we need a way to show visible lines or markers for ambush - and high ground and low ground - mud - wind rain etc. all go | {secs: 2.4, fs: 11, line: 2, again: 30, every: 1, down: 20, sink: 8, near: 90, alpha: 0.9, wide: 250, lead: 1.25, tally: 8} | N676; N852; N844 |
 | P64 | the ferry's flag (Albert, Dec 13, N676: "I asked for 3 markers - empty - some - full and a weight marker that shows how much is left open from the capacity"; De | {pole: 14, flag: [10, 7], up: 10, fs: 11, line: 1.5, gap: 3} | N673; N676 |
 | PB21 | the wall tower's picture (P31 item 155): one look, set into the run, so the pieces beside it meet it edge to edge | {top: 60, level: {join: true}} | N151; N626; N813 |
 | P66 | the chain as drawn (Dec 23, E3611; art, by eye on phone-size pictures): its links a dashed line link px wide, dash px on and off, in the chain colour, from each | {link: 1.8, dash: [3, 1.5], log: [2.4, 1.2], line: 0.6, site: 0.4} | N845 |
 | P67 | the sea stakes as drawn (Dec 23, E3613; art, by eye on phone-size pictures): n stakes across each piece's tile along its run, each a line wide px wide standing  | {n: 3, tall: 5, wide: 1.3, lean: 0.8, site: 0.4} | N847 |
 | P68 | the ox figure, drawn until its pictures are read (v237, D740): the bison's brush without the hump and the mane, in a dun coat | {brush: quad, o: {col: #a8845c, len: 19, h: 9, legH: 6.4, legW: 1.3, head: 3.2, headY: 0.5, tail: 0.8, horn: {col: #e8dcc4, w: 0.7, pts: [13 | N150; N896 |
+| P69 | the lord's banner over a vassal's Town Center (Dec 28, N971, E3891): a pole pole px tall standing up building-widths over the Town Center's middle, a pennant w  | {up: 0.9, pole: 16, w: 12, h: 8, line: 1} | N971 |
 
 ## tech
 
@@ -4427,4 +4434,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J165 | Turtle mode's words (E3757): the news at its start and at its bell, the chronicle's line, and the word before the truce's clock in the top bar | {begins: Turtle: peace until the bell. Build up., bell: The bell: the truce is over. War., chron: The truce ended at the bell, short: Truce  | N907 |
 | J175 | (Boats, not War boats: the box is one of seven and the longer word ran past it with a count like 3/12; Claude's call at the merge, his to overturn) the War card | Boats | N868; N937 |
 | J180 | a boat's anchor (E3833, E3834; Albert, Dec 24, N868, N869): weigh and drop, the tile on the card of every boat of his, reading Weigh anchor while it is down and | {weigh: Weigh anchor, drop: Drop anchor, adrift: Your {name} is adrift at {at}: drop her anchor.} | N868; N869; N941 |
+| J181 | the wind's arrow on the top bar, by its strength (Dec 28, N971, E3889) | [→, ⇒, ⇛] | N971 |
 

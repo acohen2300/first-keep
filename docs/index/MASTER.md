@@ -673,10 +673,12 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E153** the box's shadow: its top thrown, joined to its foot along every edge, one fill so the overlaps stay
 - **E623** the shadows of the trees, bushes and rocks in sight, not the deep woods, cast like everything else ( · QAT (N53)
 - **E2896** A cast shadow as wide as its thing (v159; Albert, Dec 9 21:58: "Note the thin shadows.. I don't thin
-- **E454** the fallen, the hit glow and the marker (Mid's fallen, drawHitGlow, drawRadar; D258, D262, D261) · D258 (N192) · D262 (N192) · D261 (N192)
+- **E454** the fallen, the hit glow and the marker (Mid's fallen, drawHitGlow, drawRadar; D258, D262, D261) · D258 (N192) · D262 (N192) · D261 (N192, N971)
 - **E455** a figure that dies in sight topples back, away from the way it faced, and fades
 - **E456** something of yours hit: the screen's edge glows, red for a rival, the flame's for the wild, fading
 - **E457** foes near your Town Center out of view: a marker on the screen's edge points at them, their count in
+- **E3890** the red count disc for foes near and out of view stands at the edge of the free map, and its count a · N971 · D261 (N192, N971)
+- **E3889** the wind is shown (Albert, Dec 28, N971: "Right now we need a way to show wind"; "We still need a vi · N971 · D763 (N971) · J181 (N971)
 - **E598** the view's eyes, lights and stage: the light and each eye's range (real math, Albert Nov 6), the cam
 - **E599** the light on the ground (D117): the sun's by its height, the moon's by its phase and height, the sta · D117 (N41, N215, N216, N217, N218, N220, N247, N248)
 - **E717** the eye sees the ground's light, not the sky's: the lux × the albedo of what covers the ground, snow · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · N248
@@ -878,6 +880,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3523** The fit law reaches the control row (Albert, Dec 20, 13:10, his screenshots of v197: 'Add to list th · SN44 (N385, N683) · N385
 - **E3081** One ring's dash by its share done: lit from the share done round to the start, so the empty part gro
 - **E834** every frame the running rings recede, pinned at 12, clockwise, gone when the work is done
+- **E3891** a vassal sees that he is one (Albert, Dec 28, N971: "If there was a visual on screen I would have kn · N971 · P69 (N971) · J17 (N198, N202)
 - **E2832** The cost on a tile fades with how much of it the store holds (Build 80's costCol, put back; Albert,  · SN64 (N606)
 - **E3082** The cost's colour in ticks (P29, the open list item 3; SN64): short of the price, red mixed with whi · P29 (N150, N176) · SN64 (N606)
 - **E926** a price is one line in one colour, by the store you are shortest of: red when short, white at exactl
@@ -1146,6 +1149,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2201** the Relations card's wild rows are the Sides book's group names (I5), in its order; whoOf reads each · I5 (N198)
 - **E971** the top row holds what two rows held (Albert, Nov 10 18:27): a cell named two keys joined by / shows
 - **E2860** The ribbon's food warning (v145, D475; Albert, Dec 8 2026: no starvation, and every penalty seen com · D475 (N623)
+- **E3889** the wind is shown (Albert, Dec 28, N971: "Right now we need a way to show wind"; "We still need a vi · N971 · D763 (N971) · J181 (N971)
 - **E2904** The sun mark by the clock (v164; SN65): drawn each time the top bar is, from the sun's height (K.alt · SN65 (N638)
 - **E701** the top bar's cells by the Screen book: pause and the small map are live controls; a cell that does 
 - **E1272** the top corners carry two round controls under the bar at the right, pause then Mail, clear with onl
@@ -1158,6 +1162,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E825** every menu ends in the help line, always there (Info Help Ribbon 1): the latest message, and a tap o
 - **E955** the base and the rank row are drawn once a render and that one drawing is both compared and shown (A · N17
 - **E205** a page or a card is a bottom sheet: it opens from the bottom edge over the base's rows and hides the
+- **E3890** the red count disc for foes near and out of view stands at the edge of the free map, and its count a · N971 · D261 (N192, N971)
 - **E843** after a card is drawn: the mold's line and base put in and fitted, the dark patches laid (E1306), th
 - **E941** the pop-up over the map holds one thing, the ice's Clear button. The quick action (a tap on open gro · N369
 - **E3753** Replays, the review side (Albert, Dec 25 by voice, N905: "Okay, so you build that."; N902). The matc · N905 · N902 · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
@@ -1236,6 +1241,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2968** (v185; Albert, Dec 13, N676: "visible lines or markers for ambush - and high ground and low ground - · N676
 - **E3145** One rule for saying a floating word (v185's, unchanged): over the group, once, and not again until i · P63 (N676, N852, N844) · J90 (N722)
 - **E3011** the floating words over his boats (v194; E2968): boats under way on one order are one group, as sold · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689)
+- **E3892** men who fall are counted over the fight (Albert, Dec 28, N971: "like in Soren - maybe there is a way · N971 · P63 (N676, N852, N844) · J66 (N676, N684)
 - **E3146** Event words (P22): a trap or pirates over the one they befell; a villager of his struck by a foe say · P22 (N150, N176)
 - **E3402** P25 (Albert, Dec 19 20:55: "Needs a visual warning"): a man of his drowned puts the red floating wor · P25 (N150, N176) · J66 (N676, N684) · J90 (N722) · P22 (N150, N176) · J145 (N661, N676)
 - **E3630** Floating words are one line under the men (Albert, Dec 22, N844: "It reads like spam when we have a  · N844 · N852 · P63 (N676, N852, N844)
