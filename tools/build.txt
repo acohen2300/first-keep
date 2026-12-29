@@ -1,5 +1,11 @@
-# Build (v294's record)
-6346319
-RULINGS.md
-LIST.md
+# Build (v295: a wave is on Hold where it fights, not for the march; its side sends its stragglers on and its idle engines back at the mark, so a wave waiting for its engines is not called home as lost when the wall piece falls; Claude's fault in v293 and v294, N969; his ruling of Dec 28 15:29, N967; E3887, E3883 amended)
+6474b8a
+ai.js
+books/comments.js
+books/citations.js
+tools/check.py
 tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md

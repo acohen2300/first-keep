@@ -880,3 +880,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N966** [note] Albert, Dec 28, 14:17 to 14:55. 14:17, with the log of a v290 match (Desert, seed 1058455664, 253 minutes, won → named by no entry
 - **N967** [note] Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: "They should go to  → named by no entry
 - **N968** [note] Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): "How ar → D246, J50
+- **N969** [note] Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: "A fault of mine,  → named by no entry

@@ -890,6 +890,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N966 |  | Albert, Dec 28, 14:17 to 14:55. 14:17, with the log of a v290 match (Desert, seed 1058455664, 253 minutes, won, Rival on): \Long one\; 14:18 | opened |
 | N967 |  | Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: \They should go to where you tell them. If they c | opened |
 | N968 |  | Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): \How are we doing? Why is it so hard  | opened |
+| N969 |  | Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: \A fault of mine, found while building the next  | opened |
 
 ## colours
 
@@ -2986,6 +2987,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3884 |  | what the finger is on wins, and a wall has a catch (Dec 28; his words of 17:00 on his v291 match, N968: \Why is it so hard to select a wall  |  |
 | E3885 |  | Siege towers sent to a wall are said and logged (Dec 28, N968). WAR.order sends each picked Siege tower to stand against the wall piece (doc |  |
 | E3886 |  | a primed thing stays primed when it is tapped again (Dec 28, N968; his word: \Build.\). With nobody picked a tap on another side's man or bu |  |
+| E3887 |  | a wave is on Hold where it fights, not for the march; its side sends its stragglers on and its idle engines back at the mark (Dec 28; his ru |  |
 
 ## ground
 
