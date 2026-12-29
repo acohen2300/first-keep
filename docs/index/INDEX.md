@@ -908,6 +908,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N984 |  | Albert, Dec 29 07:49: \Dying through ice is supposed to happen - just not in the desert… ice follows the weather. Doesn't the desert stay to | opened |
 | N985 |  | Albert, Dec 29 09:39, to Claude's plan of 09:33 (next is line 2, the rules on a second thread, then the computers' sortie at his engines): \ | opened |
 | N986 |  | Albert, Dec 28 20:09: \Right now I've been leaning toward seige units to win.. is there no real counter to that?\ Dec 29 10:37, after Claude | opened |
+| N987 |  | Albert, Dec 29 06:22, on whether a computer under fog should aim only at what it has seen: \1. They can aim for what they see but they can s | opened |
 
 ## colours
 
@@ -3032,6 +3033,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3913 |  | a flag on every building with people in it or at work at it (N984: 'all buildings that have people in or attending to - should have flags';  |  |
 | E3914 |  | the second thread, third stage: the picture's numbers from the copy (the pipeline's line 2; his 'Build it' of Dec 27, N950; 'Ok go', Dec 29  |  |
 | E3915 |  | a computer sallies at what strikes its town from afar (the pipeline's lines 7 and 8; his ruling of Dec 28 15:29, N967, pick 2, and his words |  |
+| E3916 |  | under fog a computer aims at what it has seen, and otherwise at where a town must be (the pipeline's line 8; his rulings of Dec 27, N950: 'F |  |
 
 ## ground
 

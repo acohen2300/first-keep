@@ -1,5 +1,12 @@
-# Build (v309's record)
-5f9c08d
-RULINGS.md
-LIST.md
+# Build (v310: under fog a computer aims at what it has seen and otherwise at where a town must be, E3916; the pipeline line 8; his rulings of Dec 27 and Dec 29 06:22, N950, N987)
+1b3946d
+ai.js
+index.html
+books/citations.js
+books/comments.js
+tools/check.py
 tools/kept.json
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
