@@ -905,6 +905,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N981 |  | Albert, Dec 29 06:32. On the channel he could not make on his desert map (the game said \No river or lake on this map\): \Is a river not a s | opened |
 | N982 |  | Albert, Dec 29 07:49 to 07:58. \A line is a line.. the formation that is their current line is really like a tight box or just 'tight' but t | opened |
 | N983 |  | Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength goes with numbers (the linear | to open |
+| N984 |  | Albert, Dec 29 07:49: \Dying through ice is supposed to happen - just not in the desert… ice follows the weather. Doesn't the desert stay to | opened |
 
 ## colours
 
@@ -3025,6 +3026,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3909 |  | shut in without water or food (N981): a villager inside a building is spared thirst only while that building is within reach of water or his |  |
 | E3910 |  | Close order's volley (N982, N983; D238 group): every shooter already takes the foe his choice of foe rates best, so a group shoots one mark  |  |
 | E3911 |  | Close order's second rank (N982; D241 gap): a man who fights by hand in the plain formation may strike a foe one rank gap beyond his reach w |  |
+| E3912 |  | a Desert does not freeze (N984; D497): on a desert land the air is never colder than one degree, so no snow falls or lies, the ground does n |  |
 
 ## ground
 

@@ -1562,7 +1562,7 @@ function drawSands() { if (!(EBBA > TDS.show) || !SANDB) return; const T = D.til
   ctx.save(); ctx.globalAlpha = EBBA; ctx.fillStyle = ctx.strokeStyle = C.sand; ctx.lineJoin = 'round'; ctx.lineWidth = T * cam.z * TDS.soft; ctx.fill(P); ctx.stroke(P); ctx.restore(); }
 function climate(dt) {
   K.t0 = K.t; K.t += dt; const sn = season(), TN = D.temps.length, mid = yt() / D.season - HALF, at = ((Math.floor(mid) % TN) + TN) % TN, f = mid - Math.floor(mid), mean = D.temps[at] + (D.temps[(at + 1) % TN] - D.temps[at]) * (HALF - HALF * Math.cos(f * Math.PI)); // E127 E2863
-  K.alt = sunAlt(); K.light = lightAt(K.alt); K.temp = mean + D.swing * (K.light - D.air.mid);
+  K.alt = sunAlt(); K.light = lightAt(K.alt); K.temp = mean + D.swing * (K.light - D.air.mid); if (DRY()) K.temp = Math.max(K.temp, 1); /* E3912 */
   const hour = Math.floor(K.t / HOUR), was = K.wetHour, fresh = hour !== K.hour; if (fresh) { K.hour = hour; ahead(was); if (K.wetHour !== was) { const r = K.wetHour ? rnd(-1, 1) : 0; K.I = Math.abs(r); K.dir = Math.sign(r); } K.storm = K.I >= D.stormAt; }
   const falling = K.wetHour ? (K.temp <= 1 ? 'snow' : 'rain') : null; if (fresh) turned(was, falling); // E128
   const ease = Math.min(1, dt / D.air.ease); K.rain += ((falling === 'rain') * K.I - K.rain) * ease; K.snowing += ((falling === 'snow') * K.I - K.snowing) * ease; // E129

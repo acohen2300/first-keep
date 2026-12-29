@@ -895,3 +895,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N981** [note] Albert, Dec 29 06:32. On the channel he could not make on his desert map (the game said "No river or lake on t → named by no entry
 - **N982** [note] Albert, Dec 29 07:49 to 07:58. "A line is a line.. the formation that is their current line is really like a t → named by no entry
 - **N983** [note, to open] Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength → named by no entry
+- **N984** [note] Albert, Dec 29 07:49: "Dying through ice is supposed to happen - just not in the desert… ice follows the weath → named by no entry

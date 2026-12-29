@@ -568,6 +568,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E126** QH the rain: a two-state chain, drawn once a game hour (a day's 24th): P(wet / dry) and P(wet / wet) · QH (N7) · D102 (N7) · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · D103 (N112, N185) · QI (N8)
 - **E127** the season's mean, eased into the next
 - **E2863** A season's temperature is its middle's (v147, D100; Albert, Dec 8 2026: move the cold to mid-winter) · D100 (N112, N624)
+- **E3912** a Desert does not freeze (N984; D497): on a desert land the air is never colder than one degree, so  · N984 · D497 (N637, N684, N696)
 - **E128** what falls in a wet hour: snow at or under 1 °C, else rain; nothing in a dry hour; on each new hour 
 - **E129** rain and snow come and go over tens of seconds (SoRen), toward the spell's intensity
 - **E133** fog by the atmosphere (QK, QCL): the air keeps its dew point (D229 fog); falling rain or snow satura · QK (N10, N210, N245) · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · D229 (N9, N10, N180, N182, N183, N184, N186, N187, N185, N210, N211, N212, N213, N214, N282)
