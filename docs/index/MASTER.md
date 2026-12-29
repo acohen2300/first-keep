@@ -1298,6 +1298,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E212** the version, said once (D171) · D171 (N118)
 - **E670** The test tools (Mid's matchLog, copyLog, tapCount): the match log for Claude to read, tap counts kep
 - **E3880** the log says what was painted around each minute's slowest frame (Dec 28, N965). His phone's logs ga · N965
+- **E3920** the ghost's rows are kept through the page being opened again (the pipeline's line 2; found in his v · N989
 - **E3710** The tap counts are stored when the page is left, not at every tap (the review of Dec 24, finding M29 · N890
 - **E671** a row a minute (D335): each side's age, villagers, soldiers and stores, or none once it fell; and yo · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E1277** the log's extra rows, for Claude to read a match Albert played: each side's soldiers by kind, its pe
@@ -1735,6 +1736,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3767** A computer's soldiers leave the wild alone as the player's do (v260; his 200-minute v248 match, N909 · N909 · N796 · N695
 - **E228** tiles from a unit to a thing: to a building's footprint, in the grid's frame
 - **E229** gone: pulled down (econ marks it) or dead (die marks it)
+- **E3921** a wall that is only staked out can be pulled down by any soldier (Albert, Dec 29 12:26, N990: 'One y · N990 · P31 (N150, N176)
 - **E3802** a Stone bridge is beyond foot soldiers and arrows as a stone wall is (Dec 26, N931; Albert, Dec 21,  · N931 · N797 · N798 · N930 · D716 (N797, N798, N814)
 - **E3559** Stone walls against foot soldiers (P31 items 159 and 167). Only a shot that breaks stone (D716: the  · P31 (N150, N176) · D716 (N797, N798, N814) · D714 (N797, N798)
 - **E382** a side knows a step of research by its key

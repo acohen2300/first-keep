@@ -900,3 +900,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N986** [note] Albert, Dec 28 20:09: "Right now I've been leaning toward seige units to win.. is there no real counter to tha → J184
 - **N987** [note] Albert, Dec 29 06:22, on whether a computer under fog should aim only at what it has seen: "1. They can aim fo → named by no entry
 - **N988** [note] Albert, Dec 28 20:08: "There is also a glitch in how they build walls. I understand why - bc they lay them mor → named by no entry
+- **N989** [note] Albert, Dec 29 11:57, with his log of 58 minutes on v308's ?ghost link (Plains, seed 1512579327, still playing → named by no entry
+- **N990** [note] Albert, Dec 29 12:26, on his question of 11:57 ("why do computers go around my wall with no people building th → named by no entry

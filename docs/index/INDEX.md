@@ -910,6 +910,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N986 |  | Albert, Dec 28 20:09: \Right now I've been leaning toward seige units to win.. is there no real counter to that?\ Dec 29 10:37, after Claude | opened |
 | N987 |  | Albert, Dec 29 06:22, on whether a computer under fog should aim only at what it has seen: \1. They can aim for what they see but they can s | opened |
 | N988 |  | Albert, Dec 28 20:08: \There is also a glitch in how they build walls. I understand why - bc they lay them more efficiently bc of code but i | opened |
+| N989 |  | Albert, Dec 29 11:57, with his log of 58 minutes on v308's ?ghost link (Plains, seed 1512579327, still playing): \Here's what I was able to  | opened |
+| N990 |  | Albert, Dec 29 12:26, on his question of 11:57 (\why do computers go around my wall with no people building there?\): \One you decide you wa | opened |
 
 ## colours
 
@@ -3036,8 +3038,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3915 |  | a computer sallies at what strikes its town from afar (the pipeline's lines 7 and 8; his ruling of Dec 28 15:29, N967, pick 2, and his words |  |
 | E3916 |  | under fog a computer aims at what it has seen, and otherwise at where a town must be (the pipeline's line 8; his rulings of Dec 27, N950: 'F |  |
 | E3917 |  | a computer's ring is laid in steps (the pipeline's lines 7 and 8; Albert, Dec 28 20:08 and 23:49, N988). The ring (E3868) is the cheapest cl |  |
-| E3918 |  | soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). The War card's first box counted his new m |  |
+| E3918 |  | soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). The Jobs card's Idle counted and stepped t |  |
 | E3919 |  | the Cool switch (the pipeline's line 6; his ruling of Dec 27 16:01, N950: 'I don't see how that could hurt'; his ruling of Nov 25 stands: no |  |
+| E3920 |  | the ghost's rows are kept through the page being opened again (the pipeline's line 2; found in his v308 log of Dec 29, N989: 58 minutes on t |  |
+| E3921 |  | a wall that is only staked out can be pulled down by any soldier (Albert, Dec 29 12:26, N990: 'One you decide you want to build a wall, and  |  |
 
 ## ground
 
