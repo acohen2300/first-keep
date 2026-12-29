@@ -861,7 +861,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N947** [design] The save measured, and the second thread weighed. Albert, Dec 27, 10:50: "Go on to the next one. Proceed." (th → D761
 - **N948** [design] His two logs of Dec 27 afternoon. 13:44, a 159-minute match on v278 (Desert, Normal, won; 198 wall pieces at m → named by no entry
 - **N949** [design] His second ghost run. Albert, Dec 27, 15:19, a log of 11 minutes on v282 with ?ghost, nothing touched (one inp → named by no entry
-- **N950** [design] His rulings of Dec 27, 16:01, on the twelve calls Claude put to him at 15:40 with a pick on each, and three as → named by no entry
+- **N950** [design] His rulings of Dec 27, 16:01, on the twelve calls Claude put to him at 15:40 with a pick on each, and three as → D768
 - **N951** [design] Albert, Dec 27, 16:32, answering Claude's five points and giving the word: "1. Shouldn't they be able to do th → named by no entry
 - **N952** [note] Albert, Dec 27, 16:01, on boats: "The problem with boats is that I make them and they just vanish."; 16:32: "5 → E3864
 - **N953** [note] Albert, Dec 27, 16:43, with the log of an eleven-minute ghost run on v283 (seed 252180599, Desert, his iPhone, → named by no entry
@@ -878,7 +878,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N964** [note] Albert, Dec 28, 09:16, answering Claude's status of 07:45 and its three asks (the points are his numbers). "1. → named by no entry
 - **N965** [note] Albert, Dec 28, 10:24 to 11:49, as v290 was in its whole check. 10:24: "It would be better to wait for. V290 f → named by no entry
 - **N966** [note] Albert, Dec 28, 14:17 to 14:55. 14:17, with the log of a v290 match (Desert, seed 1058455664, 253 minutes, won → named by no entry
-- **N967** [note] Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: "They should go to  → named by no entry
+- **N967** [note] Albert, Dec 28, 15:28 and 15:29, answering Claude's seven picks of 15:07 and 15:18. 15:28: "They should go to  → D768, J185
 - **N968** [note] Albert, Dec 28, 17:00, with the log of his v291 match (Rivers, 124 minutes, played on the ghost link): "How ar → D246, J50
 - **N969** [note] Claude, Dec 28, evening, on its own fault, told to Albert at 18:35 before the fix went out: "A fault of mine,  → named by no entry
 - **N970** [note] Claude's watches of Dec 28, evening, of a computer's wave at a walled town (work/storm/watch.py: a real match  → named by no entry
@@ -921,3 +921,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1007** [history] The hospital tent of the American Civil War: Charles Johnson, who served in a hospital in the West, written ye → D256
 - **N1008** [history] How long a bridge took, in timber and in stone. Caesar, Gallic War 4.18 (livius.org and atlas.perseus.tufts.ed → D125
 - **N1009** [history] Shooting together: Wikipedia, Volley fire, and the abstract of a chapter on Qi Jiguang's drill (link.springer. → D238
+- **N1010** [history] Ships in line, at anchor, and backing water. Thucydides 2.90 (429 BC; Smith's translation at cts.perseids.org, → D768
+- **N1011** [history] How much water a warship takes in line. H. T. Wallinga, Xerxes' Greek Adventure (2005), as given in D. Potter' → D768

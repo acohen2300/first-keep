@@ -1308,7 +1308,7 @@ function stride(u, [tx, ty], dt, near = 0) { // E100
   const v0 = pace(u, g) * D.upm * dt, v = d && floats(u) ? madeGood(u, dx / d, dy / d, v0, dt) : v0; // E3020
   const P = d <= v ? [tx, ty] : [u.bx + (dx / d) * v, u.by + (dy / d) * v]; if (SPAN.size && !deck(u, P)) return false; // E3811 E3812
   u.walked = (u.walked || 0) + Math.min(d, v) / D.upm; u.mps = v / D.upm / dt; // E101
-  [u.bx, u.by] = P; if (d > v) { u.face = dx < 0 ? -1 : 1; faceTo(u, dx, dy); /* E3608 */ }
+  [u.bx, u.by] = P; if (d > v) { const b = u.astern && u.job === 'march' ? -1 : 1; /* E3929 */ u.face = dx * b < 0 ? -1 : 1; faceTo(u, dx * b, dy * b); /* E3608 */ }
   place(u); return d <= Math.max(v, near);
 }
 const SQZ = D.squeezePast, squeeze = (u, w) => { const [x, y] = w.length ? w : tileMid(w), d = Math.hypot(x - u.bx, y - u.by); if (u.pinAt !== u.at || !(d >= u.pinD - SQZ.gain * D.tile)) { u.pinAt = u.at; u.pinD = d; u.pinT = K.t; return; } if (K.t - u.pinT >= SQZ.stall && u.blk && K.t - u.blkT <= SQZ.stall && !(u.ghostT > K.t) && SQZ.jobs.includes(u.job) && u.side === ME) { u.ghost = u.blk; u.ghostT = K.t + SQZ.pass; u.pinT = K.t; } }; // E3541

@@ -434,6 +434,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E362** QR each second on ice: the step lands on the ice with the chance of its cover, else on the ground; i · QR (N179, N178, N174, N18)
 - **E3020** what a boat makes good (QDB): the distance she rows this step, less what holding her course across t · QDB (N692)
 - **E101** metres walked, which turn the stride (QBU); its speed now, which a blow carries (QBT) · QBU (N79) · QBT (N81, N82, N83, N18)
+- **E3929** Advance and Fall back for war boats (N591: a step is five tiles; N1010). They step along the way the · N591 · N1010
 - **E3608** Two units face eight ways (Albert, Dec 22, N844; a trial on the Hoplite and the Knight before all 51 · N844 · D735 (N844)
 - **E3541** A walker that has come no nearer his next step for a while, while one of his own side at work presse · D706 (N339, N447)
 - **E99** one tick for every unit
@@ -937,6 +938,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3672** The Clear tile (N876, E3671): the third tile of the pause screen's Log row, after Share and the Copy · N876
 - **E1112** Back, the circle beside Close: on a card with a people chosen it steps back to the peoples; with uni · N385
 - **E1445** the War tab: opening the War card keeps the soldiers already picked and drops any primed target; clo
+- **E3928** Retreat takes picked war boats to the nearest Dock of theirs they can reach, by the way a holed boat
 - **E1436** the War card's orders that act at once on the picked group: Defend (says how many defend and where, 
 - **E2928** v171, the Defend ring (Albert, N656: Nov 21 "tap Defend, then the unit or building; the defended one · N656 · N325
 - **E1022** the Market sells and buys by the lot at the going price (D270, D271), the Workshop is set to cloth o · D270 (N195, N350, N385) · D271 (N34, N195)
@@ -988,6 +990,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3896** Learn all (Albert, Dec 28, N971; D764). A switch on his Town Center's card, refused with its reason  · N971 · D764 (N971, N974)
 - **E3899** Learn all is one tap (N974): the button shows how many researches he can begin now and what they cos · N974
 - **E3894** villagers can be told to hold and to stand firm (Albert, Dec 28, N971: "I have less control over a g · N971
+- **E3926** the War card's orders reach his war boats (Albert, Dec 28 15:29, N967 pick 5: "war boats on the War  · N967 · N950
 - **E3027** ship controls on the screen (v194, P05; his Dec 17 words: no trail lines for ships, no hold, "are th · P56 (N600, N604, N781, N782)
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
@@ -1047,6 +1050,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2668** The War card's Mode controller (N565): three formations (Line, Specialty, Wide; all but Line need Fo · N565
 - **E2748** What Nov 25's War card left in the code after Nov 26 redrew the card (E2751): the formation and To D
 - **E2790** To the death (Albert, Dec 2 05:42, N599): the switch sets courage and nothing else, so it no longer  · N599
+- **E3930** the Formation tile for war boats: with only boats picked it reads their shape, Abreast or In file, a · D768 (N950, N967, N1010, N1011) · N1010
 - **E2768** Form on the War card (Albert, Nov 28): one full tile in the gap beside Hold; each tap steps the pick
 - **E2770** Advance and Fall back on the pad: a step of the holding group along its last Move's forward, or back · N591
 - **E2964** (N676: "There is no hold function in the game except the drag box. Why add one?") Hold is for the so · N676
@@ -1892,12 +1896,16 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2899** A queue is not a jam (v161, N636; D454). Each time a marcher comes further along his road he stamps  · N636 · D454 (N566, N589, N636) · N566
 - **E2703** struck: a foe's blow landed on him within the last scan (D.scan) and that foe still stands
 - **E3028** taking a boat (v194, P05; D494 board; his Dec 10 "pirates and commandeering"; N694). An unarmed boat · D494 (N683, N684) · N694
+- **E3926** the War card's orders reach his war boats (Albert, Dec 28 15:29, N967 pick 5: "war boats on the War  · N967 · N950
+- **E3929** Advance and Fall back for war boats (N591: a step is five tiles; N1010). They step along the way the · N591 · N1010
 - **E3029** pirates (v194, P05; D495; N694): a wild galley, the fifth of the wild's groups, with its own stance  · D495 (N684, N694) · N694
 - **E3026** war boats on their own (v194, P05; D494; his Dec 17 word of v193: "war boats don't attack war boats  · D494 (N683, N684)
 - **E3791** boats as units, stage 2: one shooter (N926; the plan's stage 2 and the sameness paper's family d). W · N926
 - **E3659** A war boat hunts by the search every walker uses (N874; N878: "the boat path finding should be the s · N874 · N878 · D400 (N470)
 - **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
 - **E2961** (N676: "Held men on a move can fire or kill enemies on their way to the hold point"; "A man who fire · N676
+- **E3927** war boats sent together lie in line (D768; N1010, N1011). Until v312 each took the free water tile n · D768 (N950, N967, N1010, N1011) · N1010 · N1011
+- **E3928** Retreat takes picked war boats to the nearest Dock of theirs they can reach, by the way a holed boat
 - **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
 - **E396** a soldier's day (Mid's solTick): nerve, healing by a shelter (QP), its drill; it keeps its foe while · QP (N16) · D238 (N188, N36, N37, N983, N1009) · D132 (N114, N164)

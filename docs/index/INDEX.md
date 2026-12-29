@@ -931,6 +931,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1007 |  | The hospital tent of the American Civil War: Charles Johnson, who served in a hospital in the West, written years after (The Regimental Hosp | opened |
 | N1008 |  | How long a bridge took, in timber and in stone. Caesar, Gallic War 4.18 (livius.org and atlas.perseus.tufts.edu, read in a search result Dec | opened |
 | N1009 |  | Shooting together: Wikipedia, Volley fire, and the abstract of a chapter on Qi Jiguang's drill (link.springer.com/chapter/10.1007/978-981-10 | opened |
+| N1010 |  | Ships in line, at anchor, and backing water. Thucydides 2.90 (429 BC; Smith's translation at cts.perseids.org, read Dec 29 2026): the Pelopo | opened |
+| N1011 |  | How much water a warship takes in line. H. T. Wallinga, Xerxes' Greek Adventure (2005), as given in D. Potter's review, Bryn Mawr Classical  | opened |
 
 ## colours
 
@@ -3065,6 +3067,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3923 |  | the seed is shown (the pipeline's line 34, its first small thing; the gaps paper's table stakes): the Pause page's Log line reads the page,  |  |
 | E3924 |  | a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it takes the place of a piece that stopped eve |  |
 | E3925 |  | a gate no tower reaches gets one (E3869's promise: every gate a tower can be placed within bowshot of lies under a tower). A computer raises |  |
+| E3926 |  | the War card's orders reach his war boats (Albert, Dec 28 15:29, N967 pick 5: \war boats on the War card with Hold and Advance like soldiers |  |
+| E3927 |  | war boats sent together lie in line (D768; N1010, N1011). Until v312 each took the free water tile nearest the spot, and six boats, each nea |  |
+| E3928 |  | Retreat takes picked war boats to the nearest Dock of theirs they can reach, by the way a holed boat goes (E3014), each to her own water by  |  |
+| E3929 |  | Advance and Fall back for war boats (N591: a step is five tiles; N1010). They step along the way their last Move went, in line, and anchor t |  |
+| E3930 |  | the Formation tile for war boats: with only boats picked it reads their shape, Abreast or In file, and a tap changes it and has them take it |  |
 
 ## ground
 
@@ -3647,6 +3654,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D765 | the orange disc for a town emergency (Albert, Dec 28 23:49, N976: "the way we have a red disk for enemies we need a yellow one or orange one for town emergencie | {up: 34, apart: 38, raid: 20, fire: 20} | N976 |
 | D766 | the set battle's settings (Albert, Dec 28 20:12, N979: "We might as well make a scenario builder.. Set how may opponents / Set the units they have / Set everyon | {mix: {Foot: 0.4, Archers: 0.3, Riders: 0.2, Engines: 0.1}, codes: {Foot: [UM6, UM1], Archers: [UM2, UM8], Riders: [UM3, UM11], Engines: [UM | N979; N1004 |
 | D767 | how high an unfinished wall, gate, palisade or wall tower stands before it stops each kind (Albert, Dec 29 13:54, N991: "I would only have it stop people if it  | {stops: {wheels: 0.9, hooves: 1.2, foot: 2.4}, wheels: [engine, wagon, caravan], codes: {UM10: wheels, UM23: foot, UT6: hooves, MW8: hooves, | N991; N992; N993; N994; N995; N996; N1005; N1006 |
+| D768 | how war boats lie together (v312, E3927; Albert, Dec 27, N950: boats are "the same as units now but just different sprites"; Dec 28 15:29, N967 pick 5: war boat | {abreast: 0.486, file: 1.43, least: 0.314, most: 8, forms: [abreast, file]} | N950; N967; N1010; N1011 |
 
 ## screen
 
@@ -4507,9 +4515,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J164 | the words on an ambush's pennant on the map (E3751; Albert, Dec 23, N852: "the Ambush flow on screen"): while its men are still going to ground, how many lie hi | {going: {n} of {m} in, set: {n} hidden} | N852; N902 |
 | J165 | Turtle mode's words (E3757): the news at its start and at its bell, the chronicle's line, and the word before the truce's clock in the top bar | {begins: Turtle: peace until the bell. Build up., bell: The bell: the truce is over. War., chron: The truce ended at the bell, short: Truce  | N907 |
 | J175 | (Boats, not War boats: the box is one of seven and the longer word ran past it with a count like 3/12; Claude's call at the merge, his to overturn) the War card | Boats | N868; N937 |
-| J180 | a boat's anchor (E3833, E3834; Albert, Dec 24, N868, N869): weigh and drop, the tile on the card of every boat of his, reading Weigh anchor while it is down and | {weigh: Weigh anchor, drop: Drop anchor, adrift: Your {name} is adrift at {at}: drop her anchor.} | N868; N869; N941 |
+| J180 | a boat's anchor (E3833, E3834; Albert, Dec 24, N868, N869): weigh and drop, the tile on the card of every boat of his, reading Weigh anchor while it is down and | {hold: Anchor, free: Release, weigh: Let drift, drop: Stop drift, adrift: Your {name} is adrift at {at}: tap Anchor.} | N868; N869; N941 |
 | J181 | the wind's arrow on the top bar, by its strength (Dec 28, N971, E3889) | [→, ⇒, ⇛] | N971 |
 | J182 | the Well's warnings (Dec 28, v301, E3898, N973): none, told once when his Well has no tender and no idle villager to take it; dry, told once when its grace has  | {none: No one is tending your Well. It runs dry in about {m} min: then your houses give no room and your people thirst. Put a villager on it | N973 |
 | J183 | the mark on the orange disc for a town emergency (E3901, N976) | ! | N976 |
 | J184 | a computer's sortie (v309, E3915): told when its men ride out at his men who strike its town from beyond its guards' reach | {out: {side} sally out at your engines: {n} men, at {at}.} | N986 |
+| J185 | the War card's words for war boats (v312, E3926 to E3930): form, the Formation tile's two shapes when only war boats are picked; land, said for the tiles that s | {form: {abreast: Abreast, file: In file}, land: That is for soldiers: war boats have Attack, Move, Anchor, Advance, Fall back, Stop and Retr | N967 |
 
