@@ -1,13 +1,5 @@
-# Build (v301: a Well with no one tending it is taken by an idle villager, and he is told when it has no one, when it runs dry and when his people thirst; his 220-minute match of Dec 28, N973; E3898; D722 warn; J182)
-b52d280
-econ.js
-books/measure.js
-books/words.js
-books/citations.js
-books/comments.js
-tools/check.py
+# Build (v301's record)
+4e7c880
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
