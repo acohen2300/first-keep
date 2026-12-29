@@ -894,7 +894,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N980** [note] Albert, Dec 29 06:22. On the last few of a beaten court: "Also for hunting down the last villager can we make  → D258, J13
 - **N981** [note] Albert, Dec 29 06:32. On the channel he could not make on his desert map (the game said "No river or lake on t → named by no entry
 - **N982** [note] Albert, Dec 29 07:49 to 07:58. "A line is a line.. the formation that is their current line is really like a t → named by no entry
-- **N983** [note, to open] Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength → named by no entry
+- **N983** [note, to open] Concentration, by sources. F. W. Lanchester, Aircraft in Warfare (1916): where men pair off and duel, strength → D238
 - **N984** [note] Albert, Dec 29 07:49: "Dying through ice is supposed to happen - just not in the desert… ice follows the weath → named by no entry
 - **N985** [note] Albert, Dec 29 09:39, to Claude's plan of 09:33 (next is line 2, the rules on a second thread, then the comput → named by no entry
 - **N986** [note] Albert, Dec 28 20:09: "Right now I've been leaning toward seige units to win.. is there no real counter to tha → J184
@@ -903,17 +903,21 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N989** [note] Albert, Dec 29 11:57, with his log of 58 minutes on v308's ?ghost link (Plains, seed 1512579327, still playing → named by no entry
 - **N990** [note] Albert, Dec 29 12:26, on his question of 11:57 ("why do computers go around my wall with no people building th → named by no entry
 - **N991** [note] Albert, Dec 29 13:54, after Claude proposed that a wall stop nobody until it is finished: "I would only have i → D767
-- **N992** [history] Vegetius, De re militari i.24, in the Glasgow Archaeological Society's The Antonine Wall Report (1899), digi.u → D767
+- **N992** [history] Vegetius, De re militari i, the chapter on entrenched camps (i.24), in the old English translation at archive. → D767
 - **N993** [science] The wheel and the step (standard statics): a wheel of radius R pushed at its axle turns over a step of height  → D767
-- **N994** [science] How high horses are asked to jump: FEI, 2025 World Challenge Category A cross-country course guidelines (insid → D767
+- **N994** [science] How high horses are asked to jump, and what holds them. FEI, 2025 World Challenge Category A cross-country cou → D767
 - **N995** [science] How high a wall men climb without a ladder: US Army Field Manual 21-20, Physical Fitness Training, chapter 8,  → D767
 - **N996** [history] Caesar, Gallic War vii.69 to 72 (Perseus, fgh.perseids.org) read Dec 29 2026, and vii.85 (livius.org) read in  → D767
-- **N997** [history] How far a beaten foe is chased. On foot, not far: Thucydides 5.73.4 (Mantinea, 418 BC; Dale's and Smith's tran → D729
+- **N997** [history] How far a beaten foe is chased. On foot, not far: Thucydides 5.73.4 (Mantinea, 418 BC; Dale's translation at c → D729
 - **N998** [history] The feigned flight and the hidden force. Carrhae, 53 BC (historynet.com, What we learned from the Battle of Ca → D731
 - **N999** [history] Who mends an army's engines: Vegetius, Epitoma rei militaris 2.11, as given by the University of Pisa's record → D732
-- **N1000** [history] The sortie at the engines: Caesar, Gallic War 7.22 and 7.24 (the siege of Avaricum, 52 BC; livius.org and Pers → D487
-- **N1001** [history] The second rank's reach: Asclepiodotus, Tactics 5 (penelope.uchicago.edu) and Polybius 18.29 to 30 (sourcebook → D241
-- **N1002** [history] Forming up before the fight and coming on in step: Thucydides 5.66 and 5.70 (Mantinea, 418 BC; livius.org and  → D289
+- **N1000** [history] The sortie at the engines: Caesar, Gallic War 7.22 (the siege of Avaricum, 52 BC; livius.org, read Dec 29 2026 → D487
+- **N1001** [history] What the second rank can do. With a spear or a pike: Polybius 18.29 to 30 (sourcebooks.web.fordham.edu, read D → D241
+- **N1002** [history] Forming up before the fight and coming on in step: Thucydides 5.66 (Mantinea, 418 BC; livius.org, read Dec 29  → D289
 - **N1003** [science] Cold in a hot desert: livescience.com, Why do deserts get so cold at night, and Ice covers the Sahara Desert f → D497
 - **N1004** [history] What armies were made of. Alexander at Gaugamela, 331 BC: 40,000 foot and 7,000 horse, about 15 in 100 mounted → D766
 - **N1005** [science] An elephant and a low wall: Save the Elephants, Human-Elephant Coexistence Toolbox, Trenches (issuu.com), read → D767
+- **N1006** [science] What height holds cattle: Bekaert, Cattle and bison fence requirements (fencing.bekaert.com), read Dec 29 2026 → D767
+- **N1007** [history] The hospital tent of the American Civil War: Charles Johnson, who served in a hospital in the West, written ye → D256
+- **N1008** [history] How long a bridge took, in timber and in stone. Caesar, Gallic War 4.18 (livius.org and atlas.perseus.tufts.ed → D125
+- **N1009** [history] Shooting together: Wikipedia, Volley fire, and the abstract of a chapter on Qi Jiguang's drill (link.springer. → D238

@@ -913,20 +913,24 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N989 |  | Albert, Dec 29 11:57, with his log of 58 minutes on v308's ?ghost link (Plains, seed 1512579327, still playing): \Here's what I was able to  | opened |
 | N990 |  | Albert, Dec 29 12:26, on his question of 11:57 (\why do computers go around my wall with no people building there?\): \One you decide you wa | opened |
 | N991 |  | Albert, Dec 29 13:54, after Claude proposed that a wall stop nobody until it is finished: \I would only have it stop people if it gets past  | opened |
-| N992 |  | Vegetius, De re militari i.24, in the Glasgow Archaeological Society's The Antonine Wall Report (1899), digi.ub.uni-heidelberg.de/diglit/ant | opened |
+| N992 |  | Vegetius, De re militari i, the chapter on entrenched camps (i.24), in the old English translation at archive.org (The Military Institutions | opened |
 | N993 |  | The wheel and the step (standard statics): a wheel of radius R pushed at its axle turns over a step of height h only while h is less than R; | opened |
-| N994 |  | How high horses are asked to jump: FEI, 2025 World Challenge Category A cross-country course guidelines (inside.fei.org), read Dec 29 2026:  | opened |
+| N994 |  | How high horses are asked to jump, and what holds them. FEI, 2025 World Challenge Category A cross-country course guidelines (inside.fei.org | opened |
 | N995 |  | How high a wall men climb without a ladder: US Army Field Manual 21-20, Physical Fitness Training, chapter 8, conditioning obstacle courses, | opened |
 | N996 |  | Caesar, Gallic War vii.69 to 72 (Perseus, fgh.perseids.org) read Dec 29 2026, and vii.85 (livius.org) read in a search result: the Gauls' st | opened |
-| N997 |  | How far a beaten foe is chased. On foot, not far: Thucydides 5.73.4 (Mantinea, 418 BC; Dale's and Smith's translations at cts.perseids.org a | opened |
-| N998 |  | The feigned flight and the hidden force. Carrhae, 53 BC (historynet.com, What we learned from the Battle of Carrhae; worldhistory.org, Battl | opened |
+| N997 |  | How far a beaten foe is chased. On foot, not far: Thucydides 5.73.4 (Mantinea, 418 BC; Dale's translation at cts.perseids.org, read Dec 29 2 | opened |
+| N998 |  | The feigned flight and the hidden force. Carrhae, 53 BC (historynet.com, What we learned from the Battle of Carrhae, read Dec 29 2026): the  | opened |
 | N999 |  | Who mends an army's engines: Vegetius, Epitoma rei militaris 2.11, as given by the University of Pisa's record of a paper on the praefectus  | opened |
-| N1000 |  | The sortie at the engines: Caesar, Gallic War 7.22 and 7.24 (the siege of Avaricum, 52 BC; livius.org and Perseus, read in a search result D | opened |
-| N1001 |  | The second rank's reach: Asclepiodotus, Tactics 5 (penelope.uchicago.edu) and Polybius 18.29 to 30 (sourcebooks.fordham.edu), read in a sear | opened |
-| N1002 |  | Forming up before the fight and coming on in step: Thucydides 5.66 and 5.70 (Mantinea, 418 BC; livius.org and cts.perseids.org, read in a se | opened |
+| N1000 |  | The sortie at the engines: Caesar, Gallic War 7.22 (the siege of Avaricum, 52 BC; livius.org, read Dec 29 2026): the Gauls made constant sor | opened |
+| N1001 |  | What the second rank can do. With a spear or a pike: Polybius 18.29 to 30 (sourcebooks.web.fordham.edu, read Dec 29 2026): in the Macedonian | opened |
+| N1002 |  | Forming up before the fight and coming on in step: Thucydides 5.66 (Mantinea, 418 BC; livius.org, read Dec 29 2026): the Argives formed in t | opened |
 | N1003 |  | Cold in a hot desert: livescience.com, Why do deserts get so cold at night, and Ice covers the Sahara Desert for just 4th time in 50 years ( | opened |
 | N1004 |  | What armies were made of. Alexander at Gaugamela, 331 BC: 40,000 foot and 7,000 horse, about 15 in 100 mounted (Arrian 3.12, as given at wor | opened |
 | N1005 |  | An elephant and a low wall: Save the Elephants, Human-Elephant Coexistence Toolbox, Trenches (issuu.com), read in a search result Dec 29 202 | opened |
+| N1006 |  | What height holds cattle: Bekaert, Cattle and bison fence requirements (fencing.bekaert.com), read Dec 29 2026: a cattle fence at least 48 i | opened |
+| N1007 |  | The hospital tent of the American Civil War: Charles Johnson, who served in a hospital in the West, written years after (The Regimental Hosp | opened |
+| N1008 |  | How long a bridge took, in timber and in stone. Caesar, Gallic War 4.18 (livius.org and atlas.perseus.tufts.edu, read in a search result Dec | opened |
+| N1009 |  | Shooting together: Wikipedia, Volley fire, and the abstract of a chapter on Qi Jiguang's drill (link.springer.com/chapter/10.1007/978-981-10 | opened |
 
 ## colours
 
@@ -3060,6 +3064,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3922 |  | the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what you have'; his 'Yes specialty page' of De |  |
 | E3923 |  | the seed is shown (the pipeline's line 34, its first small thing; the gaps paper's table stakes): the Pause page's Log line reads the page,  |  |
 | E3924 |  | a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it takes the place of a piece that stopped eve |  |
+| E3925 |  | a gate no tower reaches gets one (E3869's promise: every gate a tower can be placed within bowshot of lies under a tower). A computer raises |  |
 
 ## ground
 
@@ -3303,7 +3308,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D122 | the sides in play, by corner: you (0) and the three computers, Mid's Raiders (1), Rivals (2) and Fortress (3), the rival across the board listed first (v100's o | [0, 2, 1, 3] | N114; N202; N203 |
 | D123 | (Dec 26: BW10, the Stone bridge, twenty stone a piece and no wood: Claude's call, his to overturn, N940) what a thing costs (Mid's BLD and UNIT cost, by the 10: | {BP11: {stone: 30, wood: 10}, BP12: {stone: 100, wood: 50}, BP13: {wood: 120, stone: 20}, BP14: {stone: 1}, BTC1: {wood: 400, stone: 300, fo | N168; N176; N194; N195; N198; N225; N857 |
 | D124 | seconds to train (Mid's UNIT t for every unit, Albert, Nov 5 10:06); N62 (N385): the Ram has no time here, so no one trains it: cut from the Siege workshop for  | {UV: 8, UB1: 30, UB2: 45, UB3: 40, UM1: 10, UM6: 12, UM2: 10, UM7: 9, UM8: 12, UM9: 14, UM10: 12, UM3: 16, UM11: 14, UM12: 28, UM23: 20, UM1 | N169; N176; N194; N195; N198; N225; N385 |
-| D125 | (Dec 26: BW10, the Stone bridge, twenty seconds a piece, two and a half times the timber piece's: Claude's call, his to overturn, N940) one villager's seconds t | {BP11: 20, BP12: 30, BP13: 40, BP14: 10, BTC1: 60, BR1: 12, BI1: 15, BI2: 15, BI3: 15, BCL1: 10, BM1: 25, BM2: 25, BM3: 25, BM4: 30, BW1: 10 | N169; N168; N195; N198; N370 |
+| D125 | (Dec 26: BW10, the Stone bridge, twenty seconds a piece, two and a half times the timber piece's: Claude's call, his to overturn, N940) one villager's seconds t | {BP11: 20, BP12: 30, BP13: 40, BP14: 10, BTC1: 60, BR1: 12, BI1: 15, BI2: 15, BI3: 15, BCL1: 10, BM1: 25, BM2: 25, BM3: 25, BM4: 30, BW1: 10 | N169; N168; N195; N198; N370; N1008 |
 | D126 | n villagers raise it at n^this | 0.7 | QAC; N114 |
 | D127 | the people a building houses (Mid's Apartment housed twenty; cut Nov 28) | {BTC1: 10, BR1: 5} | N69; N235; N578 |
 | D128 | the most people, soldiers among them (Mid's POPMAX, by the 10:31 rule) | 180 | N176 |
@@ -3399,7 +3404,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D235 | a soldier at home fights within this many tiles of its post or its Town Center (Mid's YARD) | 32 | N188 |
 | D236 | a shooter reloading steps back back tiles from a blade within near, for hold seconds (Mid's KITE) | {near: 4.5, back: 2.8, hold: 0.5} | N188 |
 | D237 | (Dec 22, P18 item 172; his N804: "The town center isn't a place for healing": no longer read by the game; a man at rest mends anywhere above the wounds line, D7 | {r: 7} | QP; N188; N16 |
-| D238 | a soldier's choice of foe: its side within group tiles add their power (Lanchester); a foe that cannot hurt still counts least; it keeps a foe within leash × it | {group: 6, least: 0.1, leash: 1.4, temper: {hold: 0, guard: 1, press: 2}, intent: {engage: 0, loose: 1, bld: 2}, step: 1, steps: [10, 1, 5], | QAG; QAF; N188; N36; N37 |
+| D238 | a soldier's choice of foe: its side within group tiles add their power (Lanchester); a foe that cannot hurt still counts least; it keeps a foe within leash × it | {group: 6, least: 0.1, leash: 1.4, temper: {hold: 0, guard: 1, press: 2}, intent: {engage: 0, loose: 1, bld: 2}, step: 1, steps: [10, 1, 5], | QAG; QAF; N188; N36; N37; N983; N1009 |
 | D239 | the bases of shares that research moves and no shell holds (warm, push and twin since Nov 25, when the four dead research were wired: Chimney, Law code and Magi | {rest: 1, shelter: 1, garrison: 0.6, rout: 8, wear: 0, bld: 1, charge: 1, pace: 1, hold: 0, teach: 0, lesson: 1, zealsecs: 0, zealcost: 1, z | QCA; N188; N194; N195; N198; N223; N225 |
 | D240 | a squad's shape, each a trade (P15, his Dec 17 five: the Diamond trades nothing yet, his to set; the Shield wall wears the wall's trade, D248) (Loose, the War c | {line: {dmg: 1, hit: 1, spd: 1, vsRiders: 1, vsShot: 1}, wedge: {dmg: 1.15, hit: 1.1, spd: 1, vsRiders: 1, vsShot: 1}, square: {dmg: 1, hit: | N188; N565; N591 |
 | D241 | (Dec 2, N600) a man whose place cannot be stood on, or is taken, stands on the nearest free tile within shift tiles of it (tuning: a file and a bit, so he stays | {gap: 1.5, rows: 2, most: 14, yard: 2.4, block: 2.5, cols: 10, column: 3, choke: 3, ring: 6, face: [0, 1], shift: 2} | N188; N369; N600; N1001 |
@@ -3417,7 +3422,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D253 | the danger map, one a side on the walking grid (Mid's DANGER_R and dangerMap, distances ÷ 10 in tiles), drawn each beat [s, frame]: foe level within near tiles  | {near: 11, reach: 3, mem: 8, secs: 45, far: 20, keep: 8, pad: 1, foe: 3, scare: 1, unsafe: 2, cost: 3, beat: [2, 1], look: [0.67, 2]} | N192 |
 | D254 | villagers run for shelter (Mid's SHELTER, tiles): when a foe's soldier comes within flee (wide × flee once running), raid or more beasts or robbers do, or one h | {flee: 7, clear: 15, raid: 3, hurt: 6, wide: 1.6, tower: 22, look: [0.17, 0]} | QAO; N192 |
 | D255 | the Alarm (Mid's EMG, incomingTick, watchHome, drawRadar; tiles): Garrison's spare soldiers hold a line line tiles toward the danger, rows row apart, perRow a r | {line: 11, row: 1.2, perRow: 12, behind: 6, square: 2, away: 3, dir: 70, far: 52, group: 14, home: 34, again: 20, radar: 15, one: 1, split:  | N192 |
-| D256 | (Dec 22, P18 item 172: the Hospital holds 18, his number, N805: "the medical building should be able to do 18 people at a time"; the Medical tent 8, Claude's ca | {BTC1: 8, BW3: 5, BTC2: 10, BTC8: 3, BCT1: 2, BTC5: 8, BP6: 18} | N192; N798 |
+| D256 | (Dec 22, P18 item 172: the Hospital holds 18, his number, N805: "the medical building should be able to do 18 people at a time"; the Medical tent 8, Claude's ca | {BTC1: 8, BW3: 5, BTC2: 10, BTC8: 3, BCT1: 2, BTC5: 8, BP6: 18} | N192; N798; N1007 |
 | D257 | a finished Wonder that stands this many seconds wins for its side: 16:40, Age of Empires II's default of 200 years (Albert, Nov 14, N370: "They always win with  | 1000 | N192; N370 |
 | D258 | the fallen (Mid's SHARE_FALLEN, FALL, drawFallen): a side's army room × share is split among those left; a figure that dies in sight topples over drop s, a turn | {share: 0.5, secs: 1.4, drop: 0.35, fade: 0.7, turn: 0.5, most: 80, not: [Engines], by: 8, home: 300, last: 5} | N192; N980 |
 | D259 | a timed game warns when this many seconds are left, if it is no more than late s past (Mid's judge) | {at: [300, 60], late: 5} | N192 |
@@ -3641,7 +3646,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D764 | (Dec 29, v302, E3899, N974, his words: "Learn all - was meant to be a thing you tap… it basically adds up all the things you can do at a specific moment.. shows | {with: tally} | N971; N974 |
 | D765 | the orange disc for a town emergency (Albert, Dec 28 23:49, N976: "the way we have a red disk for enemies we need a yellow one or orange one for town emergencie | {up: 34, apart: 38, raid: 20, fire: 20} | N976 |
 | D766 | the set battle's settings (Albert, Dec 28 20:12, N979: "We might as well make a scenario builder.. Set how may opponents / Set the units they have / Set everyon | {mix: {Foot: 0.4, Archers: 0.3, Riders: 0.2, Engines: 0.1}, codes: {Foot: [UM6, UM1], Archers: [UM2, UM8], Riders: [UM3, UM11], Engines: [UM | N979; N1004 |
-| D767 | how high an unfinished wall, gate, palisade or wall tower stands before it stops each kind (Albert, Dec 29 13:54, N991: "I would only have it stop people if it  | {stops: {wheels: 0.9, hooves: 1.2, foot: 2.4}, wheels: [engine, wagon, caravan], codes: {UM10: wheels, UM23: foot}} | N991; N992; N993; N994; N995; N996; N1005 |
+| D767 | how high an unfinished wall, gate, palisade or wall tower stands before it stops each kind (Albert, Dec 29 13:54, N991: "I would only have it stop people if it  | {stops: {wheels: 0.9, hooves: 1.2, foot: 2.4}, wheels: [engine, wagon, caravan], codes: {UM10: wheels, UM23: foot, UT6: hooves, MW8: hooves, | N991; N992; N993; N994; N995; N996; N1005; N1006 |
 
 ## screen
 

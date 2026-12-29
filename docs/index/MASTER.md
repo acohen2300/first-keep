@@ -179,7 +179,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E277** QCA, the effects: what each side has learned, and each side's numbers worked out once until its lear · QCA (N154, N155, N156, N176, N185)
 - **E278** a thing's keys, the names an effect may reach it by: every head of its code's letters (B, BR for BR1 · BR1 (N144, N206)
 - **E3022** the numbers the sea's researches move (v194, P03): nav, 1 when the side has the Compass; beam, the t · D492 (N640, N643, N644, N684, N687, N690, N691, N693)
-- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · D123 (N168, N176, N194, N195, N198, N225, N857) · D124 (N169, N176, N194, N195, N198, N225, N385) · D125 (N169, N168, N195, N198, N370) · SN1 (N133, N283) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
+- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857) · D123 (N168, N176, N194, N195, N198, N225, N857) · D124 (N169, N176, N194, N195, N198, N225, N385) · D125 (N169, N168, N195, N198, N370, N1008) · SN1 (N133, N283) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
 - **E280** the one window for a kind's number after research (QCA): flat adds first, then the boosts summed and · QCA (N154, N155, N156, N176, N185)
 - **E1590** a stat is looked up by its unit and then its name, two steps, not by a name strung together each tim
 - **E1591** one side's remembered stats, one row a unit: stat keeps each number under its name, statRow keeps th
@@ -228,7 +228,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2783** Every save tells its size, and a failed one its reason, for the log (his v120 log: two failed saves,
 - **E3738** A save made before the characters (D742): its villagers hold no row, so each is given the first, the · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E661** the game opened from a save: the fresh map from its seed, then the lists, the clock (before the job 
-- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005)
+- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005, N1006)
 - **E2846** Bridge pieces on the map (v142; Albert, Dec 7 23:33: 'Build bridge'; 23:27: 'a way to build a bride 
 - **E3237** A match opened from a save paints its fog at once; until the first tick the whole map showed (the co
 - **E696** the screen stays awake while a match runs; let go when paused, at rest or hidden; a browser without 
@@ -390,7 +390,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2913** Waters (v165): the map's water a boat can use, labelled by which tiles join which, as the land is fo
 - **E3742** The waters are labelled by the land's own labelling (the paper "Boats as units", stage 0: one labell
 - **E2583** (until v271; since v272 the labels are mended in place at the tiles named, E3784, and labOpen only n
-- **E2582** apart(): true only when no tile that meets the goal shares a region with the start or a tile next to · D238 (N188, N36, N37)
+- **E2582** apart(): true only when no tile that meets the goal shares a region with the start or a tile next to · D238 (N188, N36, N37, N983, N1009)
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
 - **E1041** the job door: every unit's job is one property with one setter, so all of the code's writes (75 in N · N29 · P2 (N150, N176)
@@ -1141,7 +1141,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1209** the six cards the mold draws: Jobs, Build, a building, a crew, a find, ice and the Controller
 - **E1242** Jobs (Design 16, in the frame since Nov 26, E2750): Idle with its count, then a minus and plus over 
 - **E1243** Build (Design 16, in the frame since Nov 26, E2750): the five groups as boxes on the thin row, the o
-- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005)
+- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005, N1006)
 - **E1253** a site of one's own: a tap only picks it and opens its card; a second tap does nothing more; Delete  · N434
 - **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E1254** the building card under the law: Train / Learn / Talk on the line; the crumb row with the queue, Sto
@@ -1396,7 +1396,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E816** where the finger leaves the ghost: Mid's snap first; if nothing caught it and it stands on no guide,
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
 - **E852** a building raised into another where it stands (the Gate's way over a wall): taken down, the new one
-- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005)
+- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005, N1006)
 - **E1090** the mine shaft (N366): once a side has Blasting, its Mining camps are worked in place for gold, one  · N366
 - **E2793** A quarry holds no stock and never runs out (Albert, Dec 2 05:42, N599; its own note D336 and Mid's q · N599 · D336 (N235) · N235 · D222 (N170, N235, N599)
 - **E317** taking a building down pays back half its price, all of it early in the build; its line is paid back
@@ -1900,7 +1900,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2961** (N676: "Held men on a move can fire or kill enemies on their way to the hold point"; "A man who fire · N676
 - **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
-- **E396** a soldier's day (Mid's solTick): nerve, healing by a shelter (QP), its drill; it keeps its foe while · QP (N16) · D238 (N188, N36, N37) · D132 (N114, N164)
+- **E396** a soldier's day (Mid's solTick): nerve, healing by a shelter (QP), its drill; it keeps its foe while · QP (N16) · D238 (N188, N36, N37, N983, N1009) · D132 (N114, N164)
 - **E408** a charge spent: the pace drops to D249 slow and settles back to the walker's own (QP, N16); while it · D249 (N190, N191, N16, N82, N572) · QP (N16) · N16
 - **E2807** Struck on a march (Albert, Dec 2, N600; his N423: if they are attacked they should kill the thing an · N600 · N423
 - **E2820** Struck while on an attack order at one man or one building, the party that struck becomes the order'
@@ -1911,7 +1911,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3182** the foe a chase found no way to is passed over until the breach's wait is out (E3181), so a soldier 
 - **E1279** a soldier who broke and ran does not walk back into a building on his own: until his next order he p · N432
 - **E2729** Archers in Crescent all loose at one foe: an archer of a group in that shape takes the foe a groupma
-- **E3910** Close order's volley (N982, N983; D238 group): every shooter already takes the foe his choice of foe · N982 · N983 · D238 (N188, N36, N37)
+- **E3910** Close order's volley (N982, N983; D238 group): every shooter already takes the foe his choice of foe · N982 · N983 · D238 (N188, N36, N37, N983, N1009)
 - **E2669** A held soldier strikes the nearest foe within his reach, since the best foe the scan picks may stand · N565
 - **E2789** A soldier can strike a foe within his reach plus the slack (D461), an archer's reach by the ground b · D461 (N557) · N599
 - **E2800** A front (Albert, Dec 2, N600; it replaces the group a tap made, N490): a box over foes makes a group · N600 · N490
@@ -2117,11 +2117,12 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E331** an arc of wall round the Town Center facing the middle, four-connected; its two squares nearest the 
 - **E3553** A gate is three tiles wide (P31 item 156; ruled triple, N808). It lies along the wall: the axis is t · P31 (N150, N176) · N808
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956) · N955
-- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005)
+- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005, N1006)
 - **E3870** Rival learns from more than who won (Albert, Dec 27, N954: "Have the rival mode learn from wall plac · N954 · N957 · D498 (N697, N684, N954, N957)
 - **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978, N1002)
 - **E3917** a computer's ring is laid in steps (the pipeline's lines 7 and 8; Albert, Dec 28 20:08 and 23:49, N9 · N988
 - **E3869** a computer's towers stand where they cover the most of its wall (Albert, Dec 27, N954: "why do the c · N954 · D762 (N954, N955, N956) · N956
+- **E3925** a gate no tower reaches gets one (E3869's promise: every gate a tower can be placed within bowshot o · D762 (N954, N955, N956)
 - **E434** the narrowest gap on the road to a foe (Mid's gapOnRoad): from D251 ai.from tiles out to half way, e · D251 (N190)
 - **E435** the computer holds a gap (Mid's chokeClaim): once each D251 ai.every, with enough idle foot, files d · D251 (N190)
 - **E525** what a side stands, raises, trains and has queued, asked of the things themselves
