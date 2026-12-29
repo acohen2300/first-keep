@@ -228,6 +228,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2783** Every save tells its size, and a failed one its reason, for the log (his v120 log: two failed saves,
 - **E3738** A save made before the characters (D742): its villagers hold no row, so each is given the first, the · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E661** the game opened from a save: the fresh map from its seed, then the lists, the clock (before the job 
+- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996)
 - **E2846** Bridge pieces on the map (v142; Albert, Dec 7 23:33: 'Build bridge'; 23:27: 'a way to build a bride 
 - **E3237** A match opened from a save paints its fog at once; until the first tick the whole map showed (the co
 - **E696** the screen stays awake while a match runs; let go when paused, at rest or hidden; a browser without 
@@ -1140,6 +1141,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1209** the six cards the mold draws: Jobs, Build, a building, a crew, a find, ice and the Controller
 - **E1242** Jobs (Design 16, in the frame since Nov 26, E2750): Idle with its count, then a minus and plus over 
 - **E1243** Build (Design 16, in the frame since Nov 26, E2750): the five groups as boxes on the thin row, the o
+- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996)
 - **E1253** a site of one's own: a tap only picks it and opens its card; a second tap does nothing more; Delete  · N434
 - **E3572** Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card sa · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E1254** the building card under the law: Train / Learn / Talk on the line; the crumb row with the queue, Sto
@@ -1394,6 +1396,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E816** where the finger leaves the ghost: Mid's snap first; if nothing caught it and it stands on no guide,
 - **E3558** Ladders (P31 items 158 and 160). Pioneers make a Ladder on the ground against a wall piece of any si · P31 (N150, N176)
 - **E852** a building raised into another where it stands (the Gate's way over a wall): taken down, the new one
+- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996)
 - **E1090** the mine shaft (N366): once a side has Blasting, its Mining camps are worked in place for gold, one  · N366
 - **E2793** A quarry holds no stock and never runs out (Albert, Dec 2 05:42, N599; its own note D336 and Mid's q · N599 · D336 (N235) · N235 · D222 (N170, N235, N599)
 - **E317** taking a building down pays back half its price, all of it early in the build; its line is paid back
@@ -2114,6 +2117,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E331** an arc of wall round the Town Center facing the middle, four-connected; its two squares nearest the 
 - **E3553** A gate is three tiles wide (P31 item 156; ruled triple, N808). It lies along the wall: the axis is t · P31 (N150, N176) · N808
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956) · N955
+- **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996)
 - **E3870** Rival learns from more than who won (Albert, Dec 27, N954: "Have the rival mode learn from wall plac · N954 · N957 · D498 (N697, N684, N954, N957)
 - **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978)
 - **E3917** a computer's ring is laid in steps (the pipeline's lines 7 and 8; Albert, Dec 28 20:08 and 23:49, N9 · N988

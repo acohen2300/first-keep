@@ -1,5 +1,8 @@
-# Build (v311: the Battle armies by kind, Their men and Your men, E3922, N979; the seed shown on the Pause page, E3923, the pipeline line 34, first part)
+# Build (v311: a rising wall stops each kind only once it is high enough, E3924, N991; the Battle armies by kind, Their men and Your men, E3922, N979; the seed shown on the Pause page, E3923, the pipeline line 34, first part)
 22cf937
+index.html
+ai.js
+books/citations.js
 menu.js
 econ.js
 books/measure.js

@@ -902,3 +902,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N988** [note] Albert, Dec 28 20:08: "There is also a glitch in how they build walls. I understand why - bc they lay them mor → named by no entry
 - **N989** [note] Albert, Dec 29 11:57, with his log of 58 minutes on v308's ?ghost link (Plains, seed 1512579327, still playing → named by no entry
 - **N990** [note] Albert, Dec 29 12:26, on his question of 11:57 ("why do computers go around my wall with no people building th → named by no entry
+- **N991** [note] Albert, Dec 29 13:54, after Claude proposed that a wall stop nobody until it is finished: "I would only have i → D767
+- **N992** [history] Vegetius, De re militari i.24, in the Glasgow Archaeological Society's The Antonine Wall Report (1899), digi.u → D767
+- **N993** [science] The wheel and the step (standard statics): a wheel of radius R pushed at its axle turns over a step of height  → D767
+- **N994** [science] How high horses are asked to jump: FEI, 2025 World Challenge Category A cross-country course guidelines (insid → D767
+- **N995** [science] How high a wall men climb without a ladder: US Army Field Manual 21-20, Physical Fitness Training, chapter 8,  → D767
+- **N996** [history] Caesar, Gallic War vii.69 to 72 (Perseus, fgh.perseids.org) read Dec 29 2026, and vii.85 (livius.org) read in  → D767

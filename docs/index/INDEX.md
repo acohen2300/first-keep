@@ -912,6 +912,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N988 |  | Albert, Dec 28 20:08: \There is also a glitch in how they build walls. I understand why - bc they lay them more efficiently bc of code but i | opened |
 | N989 |  | Albert, Dec 29 11:57, with his log of 58 minutes on v308's ?ghost link (Plains, seed 1512579327, still playing): \Here's what I was able to  | opened |
 | N990 |  | Albert, Dec 29 12:26, on his question of 11:57 (\why do computers go around my wall with no people building there?\): \One you decide you wa | opened |
+| N991 |  | Albert, Dec 29 13:54, after Claude proposed that a wall stop nobody until it is finished: \I would only have it stop people if it gets past  | opened |
+| N992 |  | Vegetius, De re militari i.24, in the Glasgow Archaeological Society's The Antonine Wall Report (1899), digi.ub.uni-heidelberg.de/diglit/ant | opened |
+| N993 |  | The wheel and the step (standard statics): a wheel of radius R pushed at its axle turns over a step of height h only while h is less than R; | opened |
+| N994 |  | How high horses are asked to jump: FEI, 2025 World Challenge Category A cross-country course guidelines (inside.fei.org), read Dec 29 2026:  | opened |
+| N995 |  | How high a wall men climb without a ladder: US Army Field Manual 21-20, Physical Fitness Training, chapter 8, conditioning obstacle courses, | opened |
+| N996 |  | Caesar, Gallic War vii.69 to 72 (Perseus, fgh.perseids.org) read Dec 29 2026, and vii.85 (livius.org) read in a search result: the Gauls' st | opened |
 
 ## colours
 
@@ -3044,6 +3050,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3921 |  | a wall that is only staked out can be pulled down by any soldier (Albert, Dec 29 12:26, N990: 'One you decide you want to build a wall, and  |  |
 | E3922 |  | the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what you have'; his 'Yes specialty page' of De |  |
 | E3923 |  | the seed is shown (the pipeline's line 34, its first small thing; the gaps paper's table stakes): the Pause page's Log line reads the page,  |  |
+| E3924 |  | a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it takes the place of a piece that stopped eve |  |
 
 ## ground
 
@@ -3625,6 +3632,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D764 | (Dec 29, v302, E3899, N974, his words: "Learn all - was meant to be a thing you tap… it basically adds up all the things you can do at a specific moment.. shows | {with: tally} | N971; N974 |
 | D765 | the orange disc for a town emergency (Albert, Dec 28 23:49, N976: "the way we have a red disk for enemies we need a yellow one or orange one for town emergencie | {up: 34, apart: 38, raid: 20, fire: 20} | N976 |
 | D766 | the set battle's settings (Albert, Dec 28 20:12, N979: "We might as well make a scenario builder.. Set how may opponents / Set the units they have / Set everyon | {mix: {Foot: 0.4, Archers: 0.3, Riders: 0.2, Engines: 0.1}, codes: {Foot: [UM6, UM1], Archers: [UM2, UM8], Riders: [UM3, UM11], Engines: [UM | N979 |
+| D767 | how high an unfinished wall, gate, palisade or wall tower stands before it stops each kind (Albert, Dec 29 13:54, N991: "I would only have it stop people if it  | {stops: {wheels: 0.9, hooves: 1.2, foot: 2.4}, wheels: [engine, wagon, caravan], codes: {UM10: wheels, UM23: foot}} | N991; N992; N993; N994; N995; N996 |
 
 ## screen
 
