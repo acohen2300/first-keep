@@ -693,13 +693,14 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E153** the box's shadow: its top thrown, joined to its foot along every edge, one fill so the overlaps stay
 - **E623** the shadows of the trees, bushes and rocks in sight, not the deep woods, cast like everything else ( · QAT (N53)
 - **E2896** A cast shadow as wide as its thing (v159; Albert, Dec 9 21:58: "Note the thin shadows.. I don't thin
-- **E454** the fallen, the hit glow and the marker (Mid's fallen, drawHitGlow, drawRadar; D258, D262, D261) · D258 (N192, N980) · D262 (N192) · D261 (N192, N971)
+- **E454** the fallen, the hit glow and the marker (Mid's fallen, drawHitGlow, drawRadar; D258, D262, D261) · D258 (N192, N980, N1405, N1406) · D262 (N192) · D261 (N192, N971)
 - **E455** a figure that dies in sight topples back, away from the way it faced, and fades
 - **E456** something of yours hit: the screen's edge glows, red for a rival, the flame's for the wild, fading
 - **E457** foes near your Town Center out of view: a marker on the screen's edge points at them, their count in
 - **E3890** the red count disc for foes near and out of view stands at the edge of the free map, and its count a · N971 · D261 (N192, N971)
 - **E3889** the wind is shown (Albert, Dec 28, N971: "Right now we need a way to show wind"; "We still need a vi · N971 · D763 (N971) · J181 (N971)
 - **E3901** the orange disc for a town emergency (N976): a rule that sees trouble in his town raises an alarm on · N976
+- **E3986** the last people of a rival are given away (Albert, N1405; N1406): once he has no Town Center and las · N1405 · N1406 · D258 (N192, N980, N1405, N1406)
 - **E598** the view's eyes, lights and stage: the light and each eye's range (real math, Albert Nov 6), the cam
 - **E599** the light on the ground (D117): the sun's by its height, the moon's by its phase and height, the sta · D117 (N41, N215, N216, N217, N218, N220, N247, N248)
 - **E717** the eye sees the ground's light, not the sky's: the lux × the albedo of what covers the ground, snow · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · N248
@@ -940,6 +941,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3644** The log's army section (Albert, Dec 23 21:29, N864: "In the next build make a way to track how I con · N864
 - **E2951** (N674) Release, the one thing that takes hold off: it stands where Stop does in the War card's pad w · N674
 - **E3918** soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). Th · N950
+- **E3987** boats jump to idle as men do (Albert, Dec 27, N950: "All units should have the same features whether · N950
 - **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
 - **E3702** Train's refusals, each with a remedy that works (the review of Dec 24, finding M13; N890; the world' · N890 · D128 (N176)
 - **E3948** a route laid with the wall tool (Albert, Dec 29, N1028: "Can we repurpose the wall building as a too · N1028 · N1031
@@ -1039,6 +1041,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1227** the Normal / Daily toggle on the new-game sheet
 - **E1228** a scenario is optional: a tap lights one, a second tap clears it (a normal game)
 - **E3042** the Playbook sheet and the Rival rule (v195, P07): the Score sheet's tile opens the Playbook: what t
+- **E3986** the last people of a rival are given away (Albert, N1405; N1406): once he has no Town Center and las · N1405 · N1406 · D258 (N192, N980, N1405, N1406)
 - **E1229** the Rules pads: War Fog, Allies (today's Diplomacy) and Random (hazards rolled at random) each tap o
 - **E1214** a Jobs tile: People or a resource. People trains a villager at the hall (its tile shows the head cou · N12
 - **E1216** the Jobs / Build toggle; with a card open it closes the card and opens the page; Jobs lets the picke · N396 · N414
@@ -1282,6 +1285,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2803** The box (Albert, Dec 2, N600): a drag is a tap on many. It takes his soldiers in it (his villagers i · N600
 - **E2957** (N675) a box round an enemy group with war boats picked sends them at it, as it does soldiers; with  · N675
 - **E3376** a box holding no units of his and no foe picks his buildings inside it: one opens its own card as a 
+- **E3984** a held group turned by its ring wheels about one point (Albert, N1405: "the units move back each tim · N1405
 - **E3895** a held group is turned by the pointer on its blue line (Albert, Dec 28, N971: "we need to make the c · N971 · P56 (N600, N604, N781, N782) · D246 (N190, N582, N600, N968, N532, N1245)
 - **E431** the finger's holds and drags on the map: the crosshair dragged, yours picked to keep picking, a box 
 - **E997** a book over each of your finished, idle buildings with research you can start now, looked for once a
@@ -1385,6 +1389,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E213** First Keep v100 · econ.js (floor 9): the economy. Lives alone; touches the world only through FK. Co
 - **E170** its numbers live in books/measure.js (D); nothing is typed here
 - **E290** the Research book (O) by code and by key
+- **E3985** a side is beaten when it has no villager, no soldier and no way to raise one (Albert, N1405; it take · N1405 · N710 · D258 (N192, N980, N1405, N1406)
+- **E3986** the last people of a rival are given away (Albert, N1405; N1406): once he has no Town Center and las · N1405 · N1406 · D258 (N192, N980, N1405, N1406)
 - **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
 - **E267** a side's economy, fresh: its age, the steps it knows, its gathered total, the rally, and the stores'
 - **E3231** A side's hunger, famine and stew start fresh with a new match.
@@ -1593,7 +1599,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2733** A side is beaten when it has no Town Center, no villager, no soldier and no finished building that c · N710
 - **E3160** The alarm's state, for every side (P14): HITS, where a foe last struck one of the side's villagers o · P14 (N150)
 - **E225** a new game: the book's stores (D172); the bell stays as Start set it · D172 (N119, N195)
-- **E436** the Alarm and the end (F23, Mid's 09-nav, 12-sim-core, 13-sim-civil, 16-sim-fight, 40-emergency): th · D253 (N192) · D255 (N192) · J12 (N192, N656) · J13 (N192, N370, N980)
+- **E436** the Alarm and the end (F23, Mid's 09-nav, 12-sim-core, 13-sim-civil, 16-sim-fight, 40-emergency): th · D253 (N192) · D255 (N192) · J12 (N192, N656) · J13 (N192, N370, N980, N1405)
 - **E3965** a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in · N1389 · SN113 (N1389, N1390) · D771 (N1389)
 - **E437** a threat (Mid's isThreat): alive, not inside, one that fights and is neither a villager, game hunted
 - **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
@@ -1632,7 +1638,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1255** every villager inside or sheltering comes out to its work
 - **E445** the warnings (Mid's incomingTick, watchHome, drawRadar): the nearest foe's soldier you see near your · D255 (N192)
 - **E446** a site nobody builds (F23, Albert's play test): one no villager of its side can reach says why once; · D203 (N168)
-- **E447** a side falls (Mid's fall): its killer takes its stores and D233 of what its buildings cost; its peop · D233 (N188) · D258 (N192, N980)
+- **E447** a side falls (Mid's fall): its killer takes its stores and D233 of what its buildings cost; its peop · D233 (N188) · D258 (N192, N980, N1405, N1406)
 - **E1071** the standing wonder nearest its win (N351): one home for the judge and for the countdown under the c · N351
 - **E448** who wins (Mid's judge): your fall loses; every rival fallen wins; a Wonder standing D257 s wins for  · D257 (N192, N370) · D259 (N192)
 - **E3807** a Wonder of his team's wins for him. The judge knew his Turtle team for the rivals' fall and asked o
@@ -1912,6 +1918,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3592** a standing group told a new shape keeps its middle where it was (Dec 22; found by v206's whole check
 - **E2667** Re-forms a group where it stands, facing the way it faces, after its Mode changes on the War card (N · N565
 - **E2796** Re-forming a group on the march forms it at the place it was sent to, not where it stands, and it ma
+- **E3984** a held group turned by its ring wheels about one point (Albert, N1405: "the units move back each tim · N1405
 - **E806** an order leaves its soldiers tired as a charge does (D247 slow, settling back with tired): give many · D247 (N190)
 - **E393** time to contact: a soldier in a drill fights where it stands when the nearest foe would reach it bef · D242 (N188, N273)
 - **E2824** A party sent to hold a narrow place stops short when a foe would reach it first; each side weighs it

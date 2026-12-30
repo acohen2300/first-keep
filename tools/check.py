@@ -2236,6 +2236,55 @@ async def dec30_muster():
             if await J("Object.keys(LOGM.inn).length >= 3"): break
         o['log'] = await J('LOGM'); return o, pg.errors[:2]
 
+async def dec30_idlesea():
+    """Dec 30 (E3987; N950): in the test match, with every soldier of his on Hold, two War boats and a Fishing boat are set on open sea, far apart, idle; the Jobs card's Idle is read with the War boats never yet led and once they have been, tapped past the villagers, and read again with all three at anchor."""
+    async with run.game(SEED, setup=('Normal',), test=True, shore=True) as pg:
+        await pg.evaluate(CALM)
+        out = await pg.evaluate("""() => { const DT = 1 / D.step.hz, N = fk.N, r = {}; for (const u of fk.units()) if (u.side === 0 && !u.gone && (FK.tix(u).Float || (FK.tix(u).Fight && !FK.tix(u).Gather))) Object.assign(u, { job: 'hold', stand: true, led: true }); const L = []; for (let k = 0; k < N * N; k += 7) { const i = k % N; if (i > 8 && i < N - 8 && [0, 4, -4, 4 * N, -4 * N].every((d) => FK.afloat(k + d, { code: 'UB2' })) && FK.regions) L.push(k); } if (L.length < 9) return { none: true }; const [a, b] = [L[0], L[L.length - 1]], W = [fk.spawn('UB2', 0, a, fk.rng), fk.spawn('UB2', 0, a + 2, fk.rng)], F = fk.spawn('UB1', 0, b, fk.rng); for (const u of [...W, F]) Object.assign(u, { job: 'idle', path: null, target: null, stand: false });
+          const vil = ECON.idlers(0).length, tap = (v) => { const q = [...document.querySelectorAll('[data-v]')].find((x) => x.dataset.v === v); if (q) q.click(); return !!q; }, open = () => { MENU.render(true); if (![...document.querySelectorAll('[data-v]')].some((x) => x.dataset.v === 'idle||')) { tap('mtab|Jobs|') || tap('mhome||'); MENU.render(true); } }, box = () => { open(); const q = [...document.querySelectorAll('[data-v]')].find((x) => x.dataset.v === 'idle||'); return q ? q.textContent.replace(/\\s+/g, ' ').trim() : null; };
+          MENU.S.tab = null; r.vil = vil; r.fresh = box(); for (const u of W) u.led = true; r.box = box(); r.taps = []; for (let n = 0; n < vil + 2; n++) { open(); tap('idle||'); r.taps.push(FK.picked().map((u) => (W.includes(u) ? 'W' : u === F ? 'F' : 'x')).join('')); } r.taps = r.taps.slice(vil).sort(); for (const u of [...W, F]) u.stand = true; fk.select(null); r.held = box(); return r; }""")
+        return out, pg.errors[:2]
+
+
+async def dec30_wheel():
+    """Dec 30 (Albert, N1405: "when we change directions on the range sight thing, the units move back each time it's moved / rotated"; E3984). Thirty of his Archers are stood in a block and held, facing east. The ring's pointer is slid eight times, a ninth of a half turn to the side and back again, once with the men given twelve seconds to take their places between turns and once with only one second: how far, in tiles, the middle of the group then lies from where it began; and how many still hold."""
+    async with run.game(SEED, setup=('Normal', 'Conquest')) as pg:
+        J = pg.evaluate; await J("FK.fog(false)"); await run.step(pg, 2)
+        out = {}
+        for key, wait in (('slow', 12), ('quick', 1)):
+            await J("""(() => { const h = fk.seatOf(0), N = fk.N, ok = (i, j) => { for (let y = j - 8; y <= j + 8; y++) for (let x = i - 8; x <= i + 8; x++) if (x < 1 || y < 1 || x >= N - 1 || y >= N - 1 || !fk.walkable(y * N + x) || fk.inWoods(y * N + x)) return false; return true; }; let at = null; for (let d = 10; !at && d < 120; d++) for (const [x, y] of [[d, 0], [0, d], [-d, 0], [0, -d], [d, d], [-d, d], [d, -d], [-d, -d]]) if (!at && ok(h.i + x, h.j + y)) at = [h.i + x, h.j + y]; window.WHEEL = []; for (let n = 0; n < 30; n++) { const u = fk.spawn('UM2', 0, (at[1] + Math.floor(n / 6)) * N + at[0] + (n % 6), fk.rng); WHEEL.push(u); } WAR.hold(WHEEL); for (const u of WHEEL) { u.fwd = [1, 0]; u.fwdK = u.stepAt = null; } if (!MENU.S.war) MENU.act('war'); fk.select(WHEEL); MENU.render(true); window.HUB0 = WAR.centreOf(WHEEL); return 0; })()""")
+            await run.step(pg, 1)
+            took = 0
+            for i in range(8):
+                took += await J("""(i) => { const c = WAR.hubOf ? WAR.hubOf(WHEEL) : WAR.centreOf(WHEEL), r = Math.max(...WHEEL.map((u) => WAR.stat(u).rng)) * D.tile, at = (bx, by) => { const k = fk.tileAt(bx, by); return fk.toScreen(...fk.toView(bx, by, Math.max(D.land, k >= 0 ? fk.H[k] : D.land))); }; fk.cam.x = WHEEL[0].vx; fk.cam.y = WHEEL[0].vy; const f = WHEEL[0].fwd, a = i % 2 ? 0 : Math.PI / 9, h = at(c.bx + f[0] * r, c.by + f[1] * r), to = at(c.bx + Math.cos(a) * r, c.by + Math.sin(a) * r), p = { x0: h[0], y0: h[1], x: h[0], y: h[1], t: 0, mode: null }; fk.fire('press', p); if (p.mode !== 'turn') return 0; p.x = to[0]; p.y = to[1]; fk.fire('drag', p); fk.fire('drop', p, false); return 1; }""", i)
+                await run.step(pg, wait)
+            await run.step(pg, 15)
+            out[key] = await J("""(took) => { const c = WAR.centreOf(WHEEL.filter((u) => !u.gone)), r = { took, off: Math.round((Math.hypot(c.bx - HUB0.bx, c.by - HUB0.by) / D.tile) * 100) / 100, held: WHEEL.filter((u) => u.stand).length }; for (const u of WHEEL) if (!u.gone) WAR.die(u, null, 'test'); return r; }""", took)
+        return out, pg.errors[:2]
+
+
+async def dec30_last():
+    """Dec 30 (Albert, N1405: a side is out with "No people and no army and no way to train new people or army people"; "a plan so that we aren't looking around the map for an hour to find the last player (unless the player toggles search mode on at the start)"; E3985, E3986). In a Conquest match with three rivals, one by one: (a) a rival with a Barracks and a House standing, no people and an empty store; (b) the same with a full store; (c) a rival with no Town Center and three people scattered: whether he is told, how many eyes are up, whether each is on its man, where a tap on one at the edge takes the camera. Then the same three with Search mode on."""
+    async with run.game(SEED, setup=('Normal', 'Conquest')) as pg:
+        J = pg.evaluate; await J("FK.fog(false)"); await run.step(pg, 2)
+        r = await J("""(() => { const DT = 1 / D.step.hz, go = (s) => { for (let i = 0; i < s * D.step.hz; i++) sim(DT); }; window.GOL = go; const ppl = (q) => fk.units().filter((u) => u.side === q && !u.gone), code = (n) => Object.keys(FK.SH).find((c) => FK.SH[c].name === n), r = {}, strip = (q, keep) => { const tc = fk.seatOf(q), at = { bx: tc.bx, by: tc.by }; WAR.die(tc, null, 'test'); const L = ppl(q).filter((u) => FK.tix(u).Gather).slice(0, keep); for (const u of ppl(q)) if (!L.includes(u)) WAR.die(u, null, 'test'); return { at, L }; }, put = (n, q, at) => { const N = fk.N, k0 = fk.tileAt(at.bx, at.by); for (let d = 6; d < 40; d++) for (const [x, y] of [[d, 0], [0, d], [-d, 0], [0, -d]]) { const k = k0 + y * N + x; if (k > 0 && fk.walkable(k) && !fk.inWoods(k)) { const b = fk.build(code(n), k % N, Math.floor(k / N), fk.SIDES[q].col); if (b) { b.done = 1; return b; } } } return null; };
+          for (const [q, full] of [[1, false], [2, true]]) { const { at } = strip(q, 0); const b = put('Barracks', q, at), h = put('House', q, at), s = SIDES[q].store; for (const y in s) s[y] = full ? 5000 : 0; r[full ? 'rich' : 'poor'] = { built: [!!b, !!h], way: ECON.canRaise ? ECON.canRaise(q) : null }; }
+          go(D.beats.slow[0] + 40); r.poor.fell = ECON.fell(1); r.rich.fell = ECON.fell(2);
+          const { at, L } = strip(3, 3); L.forEach((u, i) => { [u.bx, u.by] = FK.tileMid(FK.freeBy(FK.tileAt(at.bx + (i - 1) * 30 * D.tile, at.by - i * 12 * D.tile), u) ?? u.k); FK.place(u); ECON.idle(u); }); window.LASTL = L; go(D.beats.slow[0] + 2); return r; })()""")
+        r['told'] = await J("MENU.mail.some((m) => m.text.includes('have no town and 3 left'))")
+        await pg.evaluate("() => FK.cueHits().length"); await pg.wait_for_timeout(300)  # the eye's picture is read
+        await J("(() => { cam.follow = false; cam.x = fk.seatOf(0).vx; cam.y = fk.seatOf(0).vy; cam.z = 1; draw(); return 0; })()")
+        r['eyes'] = await J("""(() => { const C = FK.cueHits().filter((a) => a.look.find), on = C.filter((a) => LASTL.includes(a.t)).length, [a] = C.filter((q) => !q.seen); let went = null; if (a) { const p = { x0: a.sx, y0: a.sy, x: a.sx, y: a.sy, t: 0, mode: null }; fk.fire('press', p); went = Math.round(Math.hypot(fk.cam.x - a.t.vx, fk.cam.y - a.t.vy)); } return [C.length, on, went]; })()""")
+        r['rich2'] = await J("(() => { for (const u of fk.units()) if (u.side === 2 && !u.gone) WAR.die(u, null, 'test'); SIDES[2].store.food = SIDES[2].store.food; return [ECON.fell(2), fk.units().filter((u) => u.side === 2 && !u.gone).length]; })()")
+        errs = pg.errors[:2]
+    async with run.game(SEED, setup=('Normal', 'Conquest', 'Search')) as pg:
+        J = pg.evaluate; await J("FK.fog(false)"); await run.step(pg, 2)
+        await J("""(() => { const DT = 1 / D.step.hz, tc = fk.seatOf(3); WAR.die(tc, null, 'test'); const U = fk.units().filter((u) => u.side === 3 && !u.gone), L = U.filter((u) => FK.tix(u).Gather).slice(0, 3); for (const u of U) if (!L.includes(u)) WAR.die(u, null, 'test'); SIDES[3].lastT = -9999; window.LASTL = L; for (let i = 0; i < (D.beats.slow[0] + 2) * D.step.hz; i++) sim(DT); return 0; })()""")
+        await J("draw(); 0")
+        r['search'] = await J("[!!FK.K.search, FK.cueHits().filter((a) => a.look.find).length, MENU.mail.some((m) => m.text.includes('have no town')), LASTL.filter((u) => u.goHome).length]")
+        return r, errs + pg.errors[:2]
+
+
 async def dec30_ground():
     """Dec 30 (N1399 to N1404; E3980 to E3983). In a Normal match with no fog. (a) What full mud adds to the cost of walking for a villager, a Swordsman, a War elephant, a Cataphract, a Catapult and the small camp wagon; and the share of its dry pace a Swordsman and a Cataphract keep in it. (b) A Swordsman's pace over 10, 25 and 50 cm of snow. (c) Forty Swordsmen walked by their own rule over a slope of 0.3 in deep snow and over the flat: how many slip once, whether any slips twice, and the pace of one who has slipped, on the slope against before. (d) A villager sent twelve tiles over snow: the prints kept, how many are drawn, and after as much new snow as they are deep; then in mud, and after the rain that washes them."""
     async with run.game(SEED, setup=('Normal', 'Conquest')) as pg:
@@ -8434,6 +8483,17 @@ async def check_game():
     sd = sd if isinstance(sd, dict) and sd.get('found') else {'err': sd}
     rule('a computer with no Town Center lets its men out of its buildings (Albert\'s 123-minute match on v221, Dec 23, N861: White\'s last man, a Javelineer, sat inside a building from 94:03 to the end at 123:14, where he could be neither seen nor picked; E3638): a Javelineer of Red\'s sent into one of its buildings is inside eight seconds on; with Red\'s villagers gone and its Town Center destroyed, ten seconds on he is outside and alive, and Red, with a man left, has not fallen', bool(sd.get('before')) and sd['before'][0] is True and sd.get('after') == [False, True, False, False, 0], f"[inside before, the building] {sd.get('before')}; ten seconds after the Town Center fell [inside, alive, Red fallen, a Town Center, villagers] {sd.get('after')} {sd.get('err') or ''}")
     rule('the stranded-men test met no error', not sde, '; '.join(sde))
+    ib0, ib0e = await dec30_idlesea()
+    rule('boats jump to idle as men do (Albert, Dec 27, N950; the pipeline\'s line 14; E3987): an idle Fishing boat counts in the Jobs card\'s Idle and two War boats once they have been led; its taps go to the two together and to the one; at anchor none counts', not ib0.get('none') and ib0['fresh'] == f"Idle {ib0['vil'] + 1}" and ib0['box'] == f"Idle {ib0['vil'] + 3}" and ib0['taps'] == ['F', 'WW'] and ib0['held'] == f"Idle {ib0['vil']}", f'{ib0}')
+    rule('the Dec 30 idle boats test met no error', not ib0e, f'{ib0e}')
+    wh0, wh0e = await dec30_wheel()
+    rule('a held group turned by its ring stays where it stands (Albert, Dec 30, N1405: "the units move back each time it\'s moved / rotated"; E3984): after eight small turns to and fro, with the men given time to take their places and without, its middle is within a tile and a half of where it began, and all thirty still hold', all(wh0[k]['took'] == 8 and wh0[k]['off'] <= 1.5 and wh0[k]['held'] == 30 for k in ('slow', 'quick')), f'{wh0}')
+    rule('the Dec 30 wheel test met no error', not wh0e, f'{wh0e}')
+    la0, la0e = await dec30_last()
+    rule('a side with no people, no soldiers and no way to raise any is out (Albert, Dec 30, N1405; E3985): with a Barracks and a House standing and nothing in the store it has fallen within the minute; with the price in the store it has not', la0['poor']['built'] == [True, True] and la0['poor']['way'] is False and la0['poor']['fell'] and la0['rich']['way'] is True and not la0['rich']['fell'], f'{la0}')
+    rule('the last people of a beaten rival are shown to him (Albert, Dec 30, N1405; E3986): he is told, each of the three wears the eye, and a tap on one at the edge of the screen takes him there', la0['told'] and la0['eyes'][0] == 3 and la0['eyes'][1] == 3 and la0['eyes'][2] is not None and la0['eyes'][2] < 20, f'{la0}')
+    rule('Search mode, picked at the start, leaves them for him to find (Albert, Dec 30, N1405; E3986): no eye, no word, and they do not walk home', la0['search'] == [True, 0, False, 0], f'{la0["search"]}')
+    rule('the Dec 30 last-people test met no error', not la0e, f'{la0e}')
     gd0, gd0e = await dec30_ground()
     rule('mud costs by weight (Albert, Dec 30 07:22, N1399; G13, N1401, N1402; E3980): full mud adds under one to a walker\'s cost, a little more to a man in armour, more again to a War elephant, and twice as much as to a man, or more, to a horse, a Catapult and the camp wagon; a Swordsman keeps about seven tenths of his pace in it, a Cataphract under six', gd0['mud']['UV'] < gd0['mud']['UM6'] < gd0['mud']['UM12'] < 1.5 and min(gd0['mud'][c] for c in ('UM3', 'UM5', 'UT2')) >= 2 and 0.65 <= gd0['keep'][0] <= 0.75 and gd0['keep'][1] < 0.6, f'{gd0}')
     rule('snow costs more the deeper it lies (N1400; E3981): a Swordsman is slower in 25 cm than in 10, and slower again in 50, at under half his dry pace', gd0['snow'][0] > gd0['snow'][1] > gd0['snow'][2] > gd0['snow'][3] and gd0['snow'][3] < gd0['snow'][0] / 2, f'{gd0["snow"]}')

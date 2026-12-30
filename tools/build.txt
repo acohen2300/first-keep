@@ -1,5 +1,17 @@
-# Build (v324's record)
-27bc8a0
-RULINGS.md
+# Build (v325: a held group turns where it stands; a side is out with no people, no soldiers and no way to raise any; the last people of a rival are shown unless Search is picked at the start; boats jump to idle; his answers of Dec 30, N1405; the pipeline's line 14)
+75267a1
 LIST.md
-tools/kept.json
+books/citations.js
+books/comments.js
+books/measure.js
+books/words.js
+combat.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+econ.js
+index.html
+menu.js
+tools/check.py
+tools/build.txt
