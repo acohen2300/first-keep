@@ -357,7 +357,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N181, N185, N198, N281, N328, N345) · QR (N179, N178, N174, N18)
 - **E3008** what the wind and the waves leave of a boat's pace (v194; QCW, QCX, QCY): the first number is the wi · QCW (N644, N685, N686, N688) · QCX (N686, N689) · QCY (N687)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
-- **E3724** A yoked engine moves at the oxen's pace (Albert, Dec 21, N808: engines move as they do now by defaul · N808 · N883 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022) · N884 · D741 (N797, N808, N883, N884)
+- **E3724** A yoked engine moves at the oxen's pace (Albert, Dec 21, N808: engines move as they do now by defaul · N808 · N883 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022) · N884 · D741 (N797, N808, N883, N884, N1030, N1028)
 - **E374** the load, the ground's η (QN, research cuts); wind does not slow a walker (Albert, Nov 25; audit F2) · QN (N13)
 - **E375** aV² + bV + c = 0: a the walking term, b the grade and the wind as a grade (100F ÷ g), c the standing
 - **E3776** The walking law gives a pace for every load (v266, N918). The law (QCB, E361, E375) sets the walker' · N918 · QCB (N13, N181, N19, N179, N185) · D87 (N112, N400, N398) · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · N910 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022) · QCA (N154, N155, N156, N176, N185)
@@ -1039,7 +1039,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1220** Gather on a find: the nearest idle villager goes
 - **E1221** remember the ice answer this winter or this game
 - **E3600** P18, the standing order to send the wounded back (Claude's call in the record of Dec 21, his to over · P18 (N150)
-- **E3728** The Pasture's card (N883, pick 3: chosen on its card). Its row carries Oxen, or Sheep once it keeps  · N883 · D741 (N797, N808, N883, N884)
+- **E3728** The Pasture's card (N883, pick 3: chosen on its card). Its row carries Oxen, or Sheep once it keeps  · N883 · D741 (N797, N808, N883, N884, N1030, N1028)
 - **E3731** The Farm's card (N883, pick 2). Its row carries Plough, or Unyoke once a pair is yoked to it (the sc · N883
 - **E3739** The character on the card (D742, J163; the paper's section 4): with one villager picked his label st · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · J163 (N879, N882)
 - **E3729** The engines' yoke line on the War card (N883, pick 1: "Yoke oxen", greyed with the reason when no pa · N883
@@ -1114,6 +1114,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2895** The stats strip is out (v158; Albert, Dec 9 21:57: "I don't like how the row shifts up for the attac
 - **E2764** Train and Learn at once on a building card (Albert, Nov 28: "Both at once"): its units, a hairline, 
 - **E1206** a card's sides are its ticks' rows in the screen book's order; a side that plants or builds from the
+- **E3946** a Pasture's first pair of oxen is ready after its training (D741 train), not at the next spring (Alb · D741 (N797, N808, N883, N884, N1030, N1028) · N1028
 - **E2929** v172, the ice worked: sounding and flooding (N661; N657 to N660; D486). Villagers picked and frozen  · N661 · N657 · N660 · D486 (N657, N658, N659, N660, N661)
 - **E2924** v169 (N651, N649). The more that fish one water, the less each lands: Schaefer's surplus-production  · N651 · N649
 - **E3604** The Well's tender (Albert, Dec 22, N842: "The free well needs some sort of cost or maintenance. A vi · N842 · D722 (N800, N801, N802, N821, N822, N842, N973)
@@ -1169,6 +1170,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2840** Priests and medics picked together with soldiers go with those soldiers (v139; N611: in Warcraft III · N611
 - **E2792** Broken soldiers and orders (Albert, Dec 2 05:42, N599): an attack order leaves a soldier who has bro · N599
 - **E2754** One way to command soldiers (Albert, Nov 26, the rule sheet, N582). With soldiers picked a tap on th · N582
+- **E3943** soldiers and war boats stay picked after an order (Albert, Dec 29, N1028: "Why does holding a group, · N1028 · N329 · N435
 - **E3374** with two or more of his buildings picked by a box, the card is the group's, not the lead's.
 - **E1211** which card shows: ice, war, a crew, my building, any other subject, then Build or Jobs
 - **E1441** the mold's top line: the hint over it (not in War), the ice reading on the ice card, the tab row Hom
@@ -1378,7 +1380,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E270** the stores' flow a minute: the last full minute, or before there is one the minute so far scaled up  · D189 (N132)
 - **E2699** The Steward (Albert, Nov 23, N569, D455): a side's Store keeps a mix; every few seconds idle and new · N569 · D455 (N569)
 - **E271** each minute (D188) the minute's in and out become the last minute's · D188 (N132)
-- **E3725** Raising cattle (Albert, N797 to N799, N808: raised at the Pasture, big, costly, a luxury, two oxen t · N797 · N799 · N808 · N883 · D741 (N797, N808, N883, N884) · D211 (N170, N574, N575, N275, N590, N345, N883, N1015)
+- **E3725** Raising cattle (Albert, N797 to N799, N808: raised at the Pasture, big, costly, a luxury, two oxen t · N797 · N799 · N808 · N883 · D741 (N797, N808, N883, N884, N1030, N1028) · D211 (N170, N574, N575, N275, N590, N345, N883, N1015)
 - **E2064** a side's head count of the kinds asked (all by default): its units plus everyone waiting in its buil
 - **E371** the army's ceiling: soldiers (a kind with a class), queued ones counted, against D226 (Mid's ARMYMAX · D226 (N176)
 - **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979, N1004)
@@ -1529,10 +1531,11 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E352** each season's turn: food in store spoils (QAD); in spring fish regrow (QY), lambs come (QY) and a te · QAD (N32, N33) · QY (N27) · QZ (N28)
 - **E1072** what grows back (the Regrow tick, D378, N353): the law is written once for the tick, not for fish by · D378 (N365, N353, N776, N780) · N353
 - **E353** a cut-out plot is replanted at D222's share of its price and is full again; from a drop-off, every c · D222 (N170, N235, N599)
-- **E3726** Yoking (N883, pick 1: a pair is yoked to one engine from the engine's own row; the oxen walk with it · N883 · D741 (N797, N808, N883, N884) · D376 (N326)
-- **E3727** The team stands in front of its engine. While the yoke is on the two oxen are set D741.ahead tiles a · D741 (N797, N808, N883, N884)
+- **E3946** a Pasture's first pair of oxen is ready after its training (D741 train), not at the next spring (Alb · D741 (N797, N808, N883, N884, N1030, N1028) · N1028
+- **E3726** Yoking (N883, pick 1: a pair is yoked to one engine from the engine's own row; the oxen walk with it · N883 · D741 (N797, N808, N883, N884, N1030, N1028) · D376 (N326)
+- **E3727** The team stands in front of its engine. While the yoke is on the two oxen are set D741.ahead tiles a · D741 (N797, N808, N883, N884, N1030, N1028)
 - **E3811** No walker steps onto a bridge that is full (Dec 26, N935; whatever one can do all can do: every side · N935
-- **E3730** Ploughing (Albert, Dec 24, N883: "Go for cattle.", pick 2 of docs/log/Cattle-2026-12-24.md: a pair y · N883 · D741 (N797, N808, N883, N884)
+- **E3730** Ploughing (Albert, Dec 24, N883: "Go for cattle.", pick 2 of docs/log/Cattle-2026-12-24.md: a pair y · N883 · D741 (N797, N808, N883, N884, N1030, N1028)
 - **E3283** P12, item 4 (N745, N746): a field worked until it is worn out is sown again by its worker at once wh · P12 (N150) · N745 · N746 · D222 (N170, N235, N599)
 - **E3284** P12, item 4: each beat a villager idle beside the worn-out field he worked (it is still his told pos · P12 (N150)
 - **E354** send a hunter: the given villager, or the nearest idle one, else the nearest from other work (not a 
@@ -1827,7 +1830,13 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3897** a soldier's hard path search is spread over the steps that follow (N972): march tries the way with s · N972
 - **E999** one route for a whole order (Albert Nov 11, N325: 'clean up how army is controlled wholly'): a soldi · N325 · D372 (N325) · N25
 - **E3663** A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for ord · N874 · D372 (N325)
+- **E3944** nobody walks back to join the road (Albert, Dec 29, N1028: "sometimes they go back to meet their fri · N1028 · D372 (N325)
 - **E1000** the route of an order: the soldier nearest the middle of the group finds the way once; each other so · D372 (N325) · N447
+- **E3937** marching in ranks (Albert, Dec 29, N1028: "they come at me single file"; "Neither they, nor I, can m · N1028 · N1029
+- **E3938** the files' own lines beside the road: every D769 step tiles, how far open ground of the road's own k · D769 (N1028, N1029)
+- **E3939** a Move over a road longer than D769 far tiles, by its least men or more: the formation he chose is l · D769 (N1028, N1029)
+- **E3947** a band falls in again (N1028). Men who stop on the march to fight, a wild beast on their road as wel · N1028 · D769 (N1028, N1029)
+- **E3940** the ranks kept: every beat each man's way still to go, less how far his rank stands back, is set aga · D454 (N566, N589, N636)
 - **E3882** a move to ground his men cannot reach is not refused (Dec 28; found in his v290 match, N966: "they w · N966
 - **E3187** v198, P25, the open list's item 139 ("Tap to move and they don't move", never reproduced; found by a · P25 (N150, N176)
 - **E1001** a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it ca · D372 (N325) · J50 (N325, N465, N656, N909, N968)
@@ -1997,6 +2006,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
 - **E2909** The fishing boat's round (v165; Albert, Dec 8, N642: fish as "flat berries"; D481). The boat is not  · N642 · D481 (N640, N642, N643, N644) · N365
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644)
+- **E3941** an attack on a mark over a road longer than D769 far tiles marches in ranks too, at the pace of the  · D769 (N1028, N1029)
 - **E3759** A Move sends the men who have a way (v257; Albert's log of his 200-minute v248 match, N909; his Dec  · N909 · N885
 - **E2766** A Move notes its forward, the way from the group's middle to the place (Albert, Nov 28: "toward the 
 - **E1567** the order is marked; an order at a foe is marked foe (E1291) and, when the foe is a unit in a group,
@@ -2058,7 +2068,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3001** an army's standard from his picture, in the army's side colour, in place of the drawn pole and flag;
 - **E329** a gate is shut to a foe of its owner, and to an unknown walker (the seal's foe)
 - **E238** QAF a group's power: each one's health × its blow (Mid's dmgOf), the blow at least D194, over D193 p · QAF (N35, N293) · D194 (N157) · D193 (N157, N188)
-- **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E283** QAF the odds an army gives itself against a side, the one home the computers read, counting only the · QAF (N35, N293) · D193 (N157, N188)
 - **E284** against theirs: its soldiers, its towers (not its seat) at D177 each, its people at D192 (Mid's powe · D177 (N157) · D192 (N157)
 - **E465** priests, medics and spies (Mid's 14-sim-troops, spyTick): the support troops' own work, the heal of 
@@ -2107,7 +2117,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E667** the war's part of the save: the waves, the orders, the relations, the squads
 - **E3232** The pirates' clock is saved and loaded with the war: after a reopen a galley came within seconds eve
 - **E691** a captive is taken alive: gone from the field with no corpse, no killer and no blow to anyone's nerv
-- **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3475** P23: the shots in the air and the guns' puffs, for the tests. · P23 (N150, N176)
 
 ## ai.js
@@ -2135,7 +2145,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956) · N955
 - **E3924** a rising wall stops each kind only once it stands high enough to (Albert, Dec 29, N991; D767; it tak · N991 · D767 (N991, N992, N993, N994, N995, N996, N1005, N1006, N1027)
 - **E3870** Rival learns from more than who won (Albert, Dec 27, N954: "Have the rival mode learn from wall plac · N954 · N957 · D498 (N697, N684, N954, N957)
-- **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3917** a computer's ring is laid in steps (the pipeline's lines 7 and 8; Albert, Dec 28 20:08 and 23:49, N9 · N988
 - **E3869** a computer's towers stand where they cover the most of its wall (Albert, Dec 27, N954: "why do the c · N954 · D762 (N954, N955, N956) · N956
 - **E3925** a gate no tower reaches gets one (E3869's promise: every gate a tower can be placed within bowshot o · D762 (N954, N955, N956)
@@ -2180,7 +2190,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2777** No walls or towers while a computer saves for its next age (v128, on his "Build" to fix the slow sta
 - **E330** the computer's wall ring: from its age, with stone, a few pieces a round, gates first, while it keep
 - **E536** faith and care: priests with an army, Zeal on the soldiers fighting, medics (Mid's think)
-- **E3656** A computer shut out by a wall gets its means at once (found Dec 24 by the siege soak: his side idle  · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3656** A computer shut out by a wall gets its means at once (found Dec 24 by the siege soak: his side idle  · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3648** A computer's Pioneers (the audit of fairness, A1 and A2, Dec 23; Albert, Dec 21, N796: "whatever one · A1 (N90, N625, N626) · A2 (N91, N625, N626) · N796 · N861 · D291 (N202, N370, N385, N796, N852)
 - **E537** engines to break what soldiers cannot, by D291's cycle and the age's late engine · D291 (N202, N370, N385, N796, N852)
 - **E3637** The computers and the Heavy trebuchet (Dec 23; his rule of Dec 21, N796: "whatever one can do all ca · N796 · A3 (N64) · D291 (N202, N370, N385, N796, N852) · D286 (N198, N199, N367, N857)
@@ -2211,7 +2221,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3651** A computer's war boats sail while it saves (found Dec 24 by the whole check on v225's line, the rule
 - **E2916** The computers' war boats (v166; D291 econ.warBoats). While a side it is at war with has a boat or a  · D291 (N202, N370, N385, N796, N852)
 - **E1407** the brewer is the personality dealt for this match (D390), not a fixed side · D390 (N460, N202)
-- **E544** the war (Mid's decideWar, QAF): a wave out is judged by its progress (D289): a blow or a step nearer · QAF (N35, N293) · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E544** the war (Mid's decideWar, QAF): a wave out is judged by its progress (D289): a blow or a step nearer · QAF (N35, N293) · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3850** a computer's allies are every side it stands allied with, not the one in its ally slot. A side's rec
 - **E3915** a computer sallies at what strikes its town from afar (the pipeline's lines 7 and 8; his ruling of D · N967 · N986 · D303 (N202, N203, N222) · D487 (N664, N1000)
 - **E3778** A computer boards up to prepare, not once a raid is under way (v267, N919). E3168 has it board up "o · N919
@@ -2221,37 +2231,38 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2918** A computer's wave by sea (v167; D291 econ.ferries, boardWait, ferryMax, landR). When a wave has a ma · D291 (N202, N370, N385, N796, N852)
 - **E3045** a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepp · D499 (N698, N684) · N698
 - **E3801** a computer bridges with what it can pay (Dec 26, N931; whatever one can do all can do, N796). Until  · N931 · N796 · D499 (N698, N684)
-- **E3662** A bridge given up stays given up for a while, and is across only when it is (review W3, N880; N874). · W3 (N85, N524) · N880 · N874 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3662** A bridge given up stays given up for a while, and is across only when it is (review W3, N880; N874). · W3 (N85, N524) · N880 · N874 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3046** the bridge is laid and built (v195, P07; D499): every piece paid for at once and laid from its own s · D499 (N698, N684)
 - **E3711** Ferries are in hand only when they are there or one could be ordered (the review of Dec 24, finding  · W7 (N524) · N890
 - **E3796** a computer's wave takes the men who have a way (his v269 match on Islands, N927; N796 "whatever one  · N927 · N796 · D142 (N76)
+- **E3942** a wave is judged as it was sent, with its allies (N1028; a fault of Claude's since v293). A wave set · N1028 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3758** Walls and the road on the strength map (v256, Hard alone; Albert, Dec 25 19:53 and 19:55, N908: "For · N908 · D743 (N902, N906, N908)
-- **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
-- **E3797** a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when · N927 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
-- **E3876** a wave that is losing men and hurting nothing is called home (Claude, Dec 28, on what To the Death c · N960 · N962 · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3797** a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when · N927 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
+- **E3876** a wave that is losing men and hurting nothing is called home (Claude, Dec 28, on what To the Death c · N960 · N962 · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3903** a wave forms up out of reach and comes on in line (N978; pick 1 of N967): not the bell's wave nor a  · N978 · N967
-- **E3883** a computer's wave fights on Hold as his men do (Dec 28; his ruling of 15:29, N967, on Claude's pick: · N967 · N966 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3883** a computer's wave fights on Hold as his men do (Dec 28; his ruling of 15:29, N967, on Claude's pick: · N967 · N966 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
-- **E3887** a wave is on Hold where it fights, not for the march; its side sends its stragglers on and its idle  · N967 · N969 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E3887** a wave is on Hold where it fights, not for the march; its side sends its stragglers on and its idle  · N967 · N969 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3888** a wave's engines take his towers first, and its foot wait for them (Dec 28; his ruling of 15:29, N96 · N967 · N957 · N970 · D465 (N591)
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600
 - **E2772** The whole army goes (Albert, Nov 28: "All four", rule 1): a wave takes every free soldier, keeping i
 - **E1406** the side it bears a grudge against this match (D390): its odds on that side read grudge times higher · D390 (N460, N202)
-- **E3709** A computer whose people are at their ceiling is as full as one whose army is at its ceiling (the rev · W4 (N85, N524) · N890 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024) · D226 (N176) · D128 (N176)
-- **E3803** a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: af · N932 · N926 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024) · D304 (N202)
+- **E3709** A computer whose people are at their ceiling is as full as one whose army is at its ceiling (the rev · W4 (N85, N524) · N890 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028) · D226 (N176) · D128 (N176)
+- **E3803** a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: af · N932 · N926 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028) · D304 (N202)
 - **E3233** A computer with no free men for a wave does not send one: the wall step asked for the first of none 
 - **E545** the wave sets out, its guard kept home; a few riders go for the foe's nearest drop-off to draw the d
 - **E2711** A rival no route reaches now is left alone cool s, so the next turn weighs another (Nov 24: red sent
-- **E3874** To the Death is used his way by the computers, not as a default, and a beaten round teaches its side · N964 · N950 · N960 · N962 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024) · D498 (N697, N684, N954, N957) · N954
+- **E3874** To the Death is used his way by the computers, not as a default, and a beaten round teaches its side · N964 · N950 · N960 · N962 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028) · D498 (N697, N684, N954, N957) · N954
 - **E3049** a crossing counted (v195, P07): a computer has crossed the water to a foe when a ferry wave of its l
 - **E3805** an ally's wave strikes from its own side (Dec 26, N932; Albert, Dec 24, N867: "The other sides could · N932 · N867
 - **E2773** Allies go together (rule 2): a computer weighs a rival on its own free soldiers and its computer all
 - **E3654** A wave waits at a wall only for Pioneers who are at work (found Dec 24 rereading E3648 before his ev
 - **E3755** The strength map, read on Hard alone (Albert, Dec 25, N902: "a hard only"; "Yes build."; his Dec 24  · N902 · N867 · D743 (N902, N906, N908) · N906 · D304 (N202)
 - **E3916** under fog a computer aims at what it has seen, and otherwise at where a town must be (the pipeline's · N950 · N980 · N987 · D291 (N202, N370, N385, N796, N852)
-- **E2967** (v184; N676: "they try different routes ... like a smart real player. If they are getting crushed go · N676 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024)
+- **E2967** (v184; N676: "they try different routes ... like a smart real player. If they are getting crushed go · N676 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E2462** what a wave marches at, as dealt (D390): seat, the foe's Town Center; near, the foe's standing build · D390 (N460, N202)
 - **E522** The computer's relations (Mid's aiDiplomacy, allyDuty, peaceAll): its personality's bold and the dif · D304 (N202) · D285 (N198, N199, N202)
 - **E3510** P17, item 83 (Albert, Dec 15, N677: a computer may make him its vassal, "Sure why not."): a computer · P17 (N150) · N677
@@ -2273,6 +2284,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E712** the computers' first buildings (D342), standing and free when the match begins: Mid's handicap for a · D342 (N244)
 - **E683** the computers' clocks start spread over one turn (react ÷ how many), so no two think on the same fra
 - **E3907** the last few come home, and the Well waits for the Steward (N980): while a court has a Town Center i · N980
+- **E3945** a beaten wave remembers the mark it was sent at as well as where its men stood (N1028; in his v310 m · N1028
 - **E668** the computers' part of the save: their clocks, plans and minds
 - **E2674** The computers' dealt plans are saved with the game and taken back on load, so an old save keeps each
 

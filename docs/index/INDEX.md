@@ -949,6 +949,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1025 |  | Who kills in a pursuit. An answer on Greek warfare at r/AskHistorians, June 28 2024 (read Dec 29 2026 in the search's extract), with its sou | opened |
 | N1026 |  | West Africa's canoes. R. Smith, 'The Canoe in West African History', Journal of African History 11(4), 1970 (doi 10.1017/S0021853700010434;  | opened |
 | N1027 |  | Albert, Dec 29 2026, 17:06, while v313 was at the gate: \Can you resolve the sources isssues please and let's get things straight and sorted | opened |
+| N1028 |  | Albert, Dec 29 2026. At 21:51, after his v310 match: \Yes they don't fight right… they come at me single file. They get to me. They get scar | opened |
+| N1029 |  | Marching in ranks. Josephus, Jewish War 3.124 (Whiston; studylight.org, read Dec 29 2026 in the search's extract): Vespasian's main body mar | opened |
+| N1030 |  | Training oxen. The Sierra Leone Work Oxen Programme (fao.org/4/x5483b/x5483b10.htm, read Dec 29 2026 in the search's extract): training norm | opened |
 
 ## colours
 
@@ -3094,6 +3097,17 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3934 |  | what breaks stone is asked of the shot a unit throws today, its rank's when a rank has one (v313): the Carrack and the Galleon, whose arrows |  |
 | E3935 |  | a boat that carries an engine picks buildings only, as the engine does ashore (v313; bonly): left to herself the Siege boat shoots at the ne |  |
 | E3936 |  | a hull parted into watertight rooms takes less water through a hole (v313; D492 leak tight; N1017): the leak is taken times the kind's own s |  |
+| E3937 |  | marching in ranks (Albert, Dec 29, N1028: \they come at me single file\; \Neither they, nor I, can match in formation\; the source, N1029).  |  |
+| E3938 |  | the files' own lines beside the road: every D769 step tiles, how far open ground of the road's own kind runs to the left and to the right, t |  |
+| E3939 |  | a Move over a road longer than D769 far tiles, by its least men or more: the formation he chose is laid along the road's first heading, each |  |
+| E3940 |  | the ranks kept: every beat each man's way still to go, less how far his rank stands back, is set against the band's; one ahead shortens his  |  |
+| E3941 |  | an attack on a mark over a road longer than D769 far tiles marches in ranks too, at the pace of the slowest who is not an engine, the shoote |  |
+| E3942 |  | a wave is judged as it was sent, with its allies (N1028; a fault of Claude's since v293). A wave set out on the odds of its own men and its  |  |
+| E3943 |  | soldiers and war boats stay picked after an order (Albert, Dec 29, N1028: \Why does holding a group, then tapping an enemy - end with that g |  |
+| E3944 |  | nobody walks back to join the road (Albert, Dec 29, N1028: \sometimes they go back to meet their friends\). A man walked first to the neares |  |
+| E3945 |  | a beaten wave remembers the mark it was sent at as well as where its men stood (N1028; in his v310 match 50 of 70 waves went to the same two |  |
+| E3946 |  | a Pasture's first pair of oxen is ready after its training (D741 train), not at the next spring (Albert, Dec 29, N1028: \And oxen. I can't f |  |
+| E3947 |  | a band falls in again (N1028). Men who stop on the march to fight, a wild beast on their road as well as a foe, went on one by one, each by  |  |
 
 ## ground
 
@@ -3484,7 +3498,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D284 | Dynamic Diplomacy (Mid's LEAGUE): with least sides standing, when the leader's score is lead × the next best's the others (not the player, not its vassals) ally | {lead: 1.4, release: 1.15, least: 3, floor: 1} | N198; N199 |
 | D285 | the computer's relations (Mid's aiDiplomacy, allyDuty and peaceAll): losing at war (odds under peace, fewer than its personality's waveMin soldiers) it asks pea | {lift: 0.15, peace: 0.3, stand: 0.5, allyAt: 600, envoy: 180, help: {gap: 30, near: 32, stay: 20}} | QAF; N198; N199; N202 |
 | D286 | a building or a unit that needs research before it is placed or trained (Mid's BLD tech); the Pioneer needs Pioneer corps (Albert, Nov 14, N367: "Not just age,  | {UM23: pioneers, UM24: counterweight} | N198; N199; N367; N857 |
-| D289 | (Dec 29, the sources sweep: bleed, 0.3, lies inside the band armies have used for when a force gives up, 20 percent for an attacker and 40 for a defender in FM  | {broke: 0.35, stall: 45, step: 3, fight: 30, cool: 180, threat: 0.75, settle: 0.4, full: 2, wonder: 4, riders: Riders, lost: 10, losing: 0.5 | QAF; N202; N600; N676; N954; N957; N978; N1002; N1024 |
+| D289 | (v315, E3942: quit is read on the living men of every ally's wave at the same foe together, as the wave was sent on their joint odds, and never above fade of th | {broke: 0.35, stall: 45, step: 3, fight: 30, cool: 180, threat: 0.75, settle: 0.4, full: 2, wonder: 4, riders: Riders, lost: 10, losing: 0.5 | QAF; N202; N600; N676; N954; N957; N978; N1002; N1024; N1028 |
 | D290 | a computer saving for an age (Mid's SAVE): progress counts in steps of the age's price; stall s without one and it spends freely for spend s | {step: 0.02, stall: 90, spend: 45} | N202 |
 | D291 | (Dec 24, E3649, the audit's fairness A4 and A5: wallMen, the most shooters a computer posts on its own wall walk when foes stronger than its men come near its s | {site: 3, drop: {crew: 2, near: 11}, mill: 3, threat: 40, scout: {at: 60, food: 200}, line: 2, spare: 50, extra: 250, tower: {stone: 120, ou | QCM; QCN; N202; N370; N385; N796; N852 |
 | D292 | (N26: the night's wash and the weather's veil together never hide more than stops photographic stops of the picture, a quarter of the light left: film's day for | {month: 29.53, twilight: 12, dark: 1.1, cast: 0.07, stops: 2} | QB; QC; QCO; N2; N203; N327 |
@@ -3662,7 +3676,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D740 | a unit's pictures in a file of their own (Albert, Dec 23, N852: "Bring them all in. Do all the new art. All the photos. Everything."; "You'll have to raise it m | {of: [archer, arquebus, ballista, bandit, bear, bison, boar, bombard, caravan, carrack, cata, catapult, chariot, crossbow, deer, elephant, e | N852; N853; N844 |
 | D739 | a crowded find (Albert, Dec 23 2026, his Siege match on v218, N849: "Why next to bush but not working"; twenty villagers sent at one bush of a patch of fifteen  | {spread: 4, reach: 3, check: 1, glow: 2.2} | QX; N849; N852 |
 | D738 | what a shop leaves in the store (P11, the open list item 131: "Your Mints may turn stone into gold you don't need"; his match of Nov 23, the list's note: his tw | {of: [stone, wood, food], steps: [0, 500, 1000, 2500, 5000], start: 500} | N851 |
-| D741 | cattle (P32; Albert, Dec 21, N797 to N799, N808: raised at the Pasture, big and a luxury, two oxen to a Pasture, hauling on top of how engines move now; Dec 24, | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough} | N797; N808; N883; N884 |
+| D741 | (v315, E3946: train, how long a Pasture's first pair takes to be ready: bought grown and broken to the yoke, not born and raised, as Varro's farmer bought his;  | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough, train: 21} | N797; N808; N883; N884; N1030; N1028 |
 | D742 | the villagers' six characters (Albert, Dec 24 2026, N882: "Villagers - that's fine for now. Per the Ecs system it wouldn't be a word, it would be adjusting the  | {rows: [{load: 1, pace: 1, flee: 0, clear: 0, blow: 1, work: 1, eats: 1}, {load: 1.125, pace: 0.92, flee: 0, clear: 0, blow: 1, work: 1, eat | N879; N882; N887; N893; N894; N895; N897; N400 |
 | D743 | the strength map a computer reads on Hard (E3755; Albert, Dec 25, N902: "Yeah, sure. But it should live on a harder mode, not on an easy mode.", "a hard only";  | {cell: 6, reach: 12, road: 30, shun: 2} | N902; N906; N908 |
 | D744 | Turtle mode (E3757; Albert, Dec 25, N907): hold, seconds after the bell that a defending computer sends no wave, so the battle is the attackers' to bring (tunin | {hold: 600} | N907 |
@@ -3677,6 +3691,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D766 | the set battle's settings (Albert, Dec 28 20:12, N979: "We might as well make a scenario builder.. Set how may opponents / Set the units they have / Set everyon | {mix: {Foot: 0.4, Archers: 0.3, Riders: 0.2, Engines: 0.1}, codes: {Foot: [UM6, UM1], Archers: [UM2, UM8], Riders: [UM3, UM11], Engines: [UM | N979; N1004 |
 | D767 | how high an unfinished wall, gate, palisade or wall tower stands before it stops each kind (Albert, Dec 29 13:54, N991: "I would only have it stop people if it  | {stops: {wheels: 0.9, hooves: 1.2, elephant: 2.0, foot: 2.4}, wheels: [engine, wagon, caravan], codes: {UM10: wheels, UM23: foot, UT6: hoove | N991; N992; N993; N994; N995; N996; N1005; N1006; N1027 |
 | D768 | how war boats lie together (v312, E3927; Albert, Dec 27, N950: boats are "the same as units now but just different sprites"; Dec 28 15:29, N967 pick 5: war boat | {abreast: 0.486, file: 1.43, least: 0.314, most: 8, forms: [abreast, file]} | N950; N967; N1010; N1011 |
+| D769 | marching in ranks (v315, E3937 to E3941, E3947; N1028: "they come at me single file"; "Neither they, nor I, can match in formation which I hate"; the source, N1 | {least: 6, far: 12, step: 4, look: 3, beat: [0.5, 0.3], again: [10, 0.7], sure: 0.95, slack: 1.5, soft: 6, low: 0.5} | N1028; N1029 |
 
 ## screen
 
@@ -4546,7 +4561,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J135 | the card for several of his buildings picked together by a box (his ruling, Dec 19 2026 20:55: "If I group 10 wall segments and tap demolish it should do all";  | {title: Buildings, hint: All picked, gone: {n} taken down: {cost} back} | N730 |
 | J145 | his men drowned (P25; the open list item 25: his men drown and he does not see why; Albert, Dec 19 20:55: "Needs a visual warning"): the red floating word at th | {ice: ice, crack: cracking, log: {n} drowned at {at}: {word}: {fix}., ashore: {name} was on open water at {at} ({job}): put ashore} | N661; N676; N975 |
 | J161 | the trade routes' board (P11, the open list item 80; Albert, Dec 15, N677: "I'm still not using the trade routes because I don't have a good interface"; Dec 23, | {title: Trade routes, open: Routes, noMarket: Build a Market first (Build, Work): it trains caravans and is where they load., none: No carav | N677; N195 |
-| J162 | cattle (v237, P32; Albert, N883: "Go for cattle."): the Pasture's tile (toOxen with its price, toSheep), why it is greyed (site, yoked; the price by the cost li | {toOxen: Oxen, toSheep: Sheep, site: Not built yet., yoked: Its pair is yoked: unyoke them first., ask: Oxen: the flock is sold off and it c | N883 |
+| J162 | cattle (v237, P32; Albert, N883: "Go for cattle."): the Pasture's tile (toOxen with its price, toSheep), why it is greyed (site, yoked; the price by the cost li | {toOxen: Oxen, toSheep: Sheep, site: Not built yet., yoked: Its pair is yoked: unyoke them first., ask: Oxen: the flock is sold off and it c | N883; N1028 |
 | J163 | the villagers' six characters (Albert, Dec 24 2026, N879 and N882; D742, in the same order): labels, the word that stands beside Villager on the card when one v | {labels: [Steady, Sturdy, Quick, Bold, Wary, Deft], lines: [Steady: the measure. Every number as given: no gift, no cost., Sturdy: carries { | N879; N882 |
 | J164 | the words on an ambush's pennant on the map (E3751; Albert, Dec 23, N852: "the Ambush flow on screen"): while its men are still going to ground, how many lie hi | {going: {n} of {m} in, set: {n} hidden} | N852; N902 |
 | J165 | Turtle mode's words (E3757): the news at its start and at its bell, the chronicle's line, and the word before the truce's clock in the top bar | {begins: Turtle: peace until the bell. Build up., bell: The bell: the truce is over. War., chron: The truce ended at the bell, short: Truce  | N907 |

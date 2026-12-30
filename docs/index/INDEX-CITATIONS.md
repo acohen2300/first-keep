@@ -939,3 +939,6 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1025** [history] Who kills in a pursuit. An answer on Greek warfare at r/AskHistorians, June 28 2024 (read Dec 29 2026 in the s → D729
 - **N1026** [history] West Africa's canoes. R. Smith, 'The Canoe in West African History', Journal of African History 11(4), 1970 (d → D491
 - **N1027** [design] Albert, Dec 29 2026, 17:06, while v313 was at the gate: "Can you resolve the sources isssues please and let's  → D138, D767
+- **N1028** [design] Albert, Dec 29 2026. At 21:51, after his v310 match: "Yes they don't fight right… they come at me single file. → D289, D741, D769, J162
+- **N1029** [web] Marching in ranks. Josephus, Jewish War 3.124 (Whiston; studylight.org, read Dec 29 2026 in the search's extra → D769
+- **N1030** [web] Training oxen. The Sierra Leone Work Oxen Programme (fao.org/4/x5483b/x5483b10.htm, read Dec 29 2026 in the se → D741
