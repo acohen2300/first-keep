@@ -1389,7 +1389,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E213** First Keep v100 · econ.js (floor 9): the economy. Lives alone; touches the world only through FK. Co
 - **E170** its numbers live in books/measure.js (D); nothing is typed here
 - **E290** the Research book (O) by code and by key
-- **E3985** a side is beaten when it has no villager, no soldier and no way to raise one (Albert, N1405; it take · N1405 · N710 · D258 (N192, N980, N1405, N1406)
+- **E3985** a side is beaten when it has no villager, no soldier and no way to raise one (Albert, N1405; it take · N1405 · N710
 - **E3986** the last people of a rival are given away (Albert, N1405; N1406): once he has no Town Center and las · N1405 · N1406 · D258 (N192, N980, N1405, N1406)
 - **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
 - **E267** a side's economy, fresh: its age, the steps it knows, its gathered total, the rally, and the stores'
