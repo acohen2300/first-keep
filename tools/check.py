@@ -6458,7 +6458,7 @@ async def dec21_through(fault=None):
     The cards: one of every building on the Build menus by his town and one of every unit they train; each picked alone, and every button its card shows clicked through the menu's own
     handler (but the ones that leave the match or copy the log), the thing picked again before each click; the page's text read after each click for undefined, NaN, Infinity or [object.
     The match: a fresh one; each round of ninety seconds the Age button is tapped when it can be, every research his cards would show that can be begun is begun, and one of each unit a
-    building trains is trained, any building of his lost since the last round stood again first (Dec 22: a raid took his Barracks mid-test and three researches could not be begun) (Dec 21, P33: a channel from the nearest river to his Aqueduct and one to his Town Center are stood first, before the town is, as his buildings are, since the Mill's Water wheel with the five researches behind it, and the Aqueduct's three, need flowing water); until nothing is left or seventy rounds. What is left is told with why. `fault` puts a fault in first, to show the rules can fail: 'card' makes one
+    building trains is trained, any building of his lost since the last round stood again first (Dec 22: a raid took his Barracks mid-test and three researches could not be begun) (Dec 21, P33: a channel from the nearest river to his Aqueduct and one to his Town Center are stood first, before the town is, as his buildings are, since the Mill's Water wheel with the five researches behind it, and the Aqueduct's three, need flowing water); until nothing is left or seventy rounds, in a match with no bell (Dec 30: the bell at fifteen minutes ended it with one research to go). What is left is told with why. `fault` puts a fault in first, to show the rules can fail: 'card' makes one
     building's name undefined, 'tech' makes one research refuse every tap."""
     SET = """(() => { const S = fromBook('screen'), n = fk.N, h = fk.seatOf(0), i0 = h.i, j0 = h.j; ECON.setCiv(0, 'roman'); window.PT = { bad: [], taps: 0, skip: ['newgame', 'bookreset', 'sharelog', 'copylog', 'speed', 'pause', 'resume', 'savenow', 'start', 'new', 'mdaily', 'mscen', 'mland', 'mrule', 'opt', 'scrap', 'scrapAll', 'close'] };
       PT.rich = () => { for (const y in SIDES[0].store) SIDES[0].store[y] = 99999; }; PT.codes = [...new Set([...Object.values(S.tabs).flat(), ...Object.values(S.fromCard).flat()])];
@@ -6489,7 +6489,7 @@ async def dec21_through(fault=None):
             try: await J(f"PT.card({k})"); await run.step(pg, 0.5)
             except Exception as e: pg.errors.append(f'card {k}: ' + str(e)[:200])
         out['taps'], out['bad'], out['faults'] = await J("PT.taps"), await J("PT.bad.slice(0, 6)"), await J("fk.faults().map((f) => f.line).slice(0, 4)"); e1 = pg.errors[:3]
-    async with run.game(SEED, setup=('Normal',), test=True) as pg:
+    async with run.game(SEED, setup=('Normal', 'Conquest'), test=True) as pg:
         pg.meant = True; J = pg.evaluate; await run.step(pg, 2); await J(SET); out['water'] = await J("PT.water()"); await J("PT.raise()"); await J("PT.put('BR1', 14, 40)")
         if fault == 'tech': await J("(() => { const T = BOOKS.tech, c = Object.keys(T).find((x) => !T[x].value.given && !T[x].value.civ && !T[x].value.need && PT.codes.includes(T[x].value.at)), was = MENU.VERBS.research.whyNot; MENU.VERBS.research.whyNot = (a, b) => (a === c ? 'No' : was(a, b)); })()")
         r = None
