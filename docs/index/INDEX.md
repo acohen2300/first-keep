@@ -1310,6 +1310,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1396 |  | The chevauchee. Wikipedia, Chevauchee (read Dec 30 2026 in the search's extract): in the Hundred Years War the English sent small bodies of  | opened |
 | N1397 |  | War of the League of Cambrai (Wikipedia, read Dec 30 2026 in the search's extract). 1508: the Pope, France, the Empire, Spain and Ferrara ag | opened |
 | N1398 |  | Albert, Dec 30 2026, 12:01: \You know they are allowed to fight each other. They can form a 2 way alliance. Or 3 way. Or one can ally with m | opened |
+| N1399 |  | Albert, Dec 30 2026, 07:22: \Don't forget the footprints in snow and next we have to tackle mud and rain and footprints and wagon tracks.. m | opened |
+| N1400 |  | Snow underfoot. Richmond, Potter, Looney and Santee, Terrain coefficients for predicting energy costs of walking over snow, Applied Ergonomi | opened |
+| N1401 |  | Bekker's law of pressure and sinkage, p = (kc/b + kphi) z^n, with n about 0.6 for clay and 1.2 for sand (as used in Hybrid Terrain-Aware Pat | opened |
+| N1402 |  | Baker's table of draught, given in a farm manual of the University of Wisconsin's library (read Dec 30 2026 in the search's extract): a hors | opened |
+| N1403 |  | Wheel ruts measured: 1.40 m at two places and 1.20 at one in the Cardo of Zippori (JSME 2006), 1.44 at Perge (JSME 2008), both read Dec 30 2 | opened |
+| N1404 |  | Slipping on a slope. A slip comes when the friction a step uses is more than the ground gives (Leamon and Li 1991; Redfern and others 2001,  | opened |
 
 ## colours
 
@@ -1358,6 +1364,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | C81 | the bar of a sick man in danger (Albert, Dec 23, N854; E3627): yellow, the idle ring's (C24), which no side wears; it pulses | #ffd21f | N854 |
 | C82 | the glow under a find that holds its number of hands (Albert, Dec 23, N852, answer 5: "Can we make the bush glow green when full?"; E3622): a leaf green, yellow | #7be06a | N852 |
 | C83 | the glow under a shop stopped at its reserve (Albert, Dec 23, N854: "Stop the mint and turn it soft red glow"; E3629): a soft red light on the ground, drawn as  | #ff5a4a | N854 |
+| C84 | prints and wheel ruts (E3983): the blue shade in a hollow of the snow and the bright lip of it that the light catches; wet earth pressed dark | {snow: rgba(104,124,158,.55), lip: rgba(255,255,255,.8), mud: rgba(52,36,22,.45)} | N1399 |
 
 ## comments
 
@@ -3498,6 +3505,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3977 |  | a band of the pact at its muster is not drawn in by one man who has seen a soldier of his: it leaves its place early only when more than D77 |  |
 | E3978 |  | who stands with whom in Rival mode (Albert, N1398; the four camps of the League of Cambrai's war, N1397). A match opens with all three compu |  |
 | E3979 |  | while a band of the pact stands before his town, every D773 more it sends home for whoever is free there and can reach it, soldiers to the m |  |
+| E3980 |  | what mud costs goes by weight and what it stands on (Albert, N1399; G13, N1401, N1402): a man little, a horse and an ox twice and more, an e |  |
+| E3981 |  | what snow costs goes on rising with its depth (G13, N1400); until v323 it stopped at ten centimetres |  |
+| E3982 |  | on a wet or snowy slope the pull of the slope is added to the friction a step needs (N1404): where that is more than the ground gives, a wal |  |
+| E3983 |  | prints (Albert, N1399): a foot, a hoof or a pair of wheels leaves its mark at each step in snow or mud where he can see it, the size of the  |  |
 
 ## ground
 
@@ -3511,6 +3522,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | G10 | (Dec 29, the sources' check: studs 0.3, the most any step in G9 needs, so that iron holds a careful walker: crampons did on smooth ice where no sole did, N1246; | {studs: 0.3, secs: 1.5, every: 1, tell: 20} | QR; QCB; N174; N179; N173; N1246 |
 | G11 | (Dec 29, the sources' check: a horse's print 0.017 m², the middle of seven measured, and an elephant's 0.12 is right, N1171; an ox's 0.009, N1242; a man's and t | {person: {area: 0.026, feet: 1}, horse: {area: 0.017, feet: 2}, engine: {area: 0.008, feet: 4}, elephant: {area: 0.12, feet: 2}, deer: {area | N271; N1171; N1242 |
 | G12 | a meadow's topsoil: it gives way past its precompression stress, pa pascals dry, less by soft at full wetness; past it a step wears the grass by the log of the  | {pa: 10000, soft: 0.5} | N271; N272; N1250 |
+| G13 | how deep whoever walks sinks, and what it costs (Albert, Dec 30, N1399; E3980, E3981). Mud: a man sinks man cm in full mud, the depth whose cost is the swampy b | {man: 10, soil: 20, n: 0.6, wheel: 3, wheels: [UT2, UT4, UM10], flat: 0.3, cm: 0.08, fresh: 0.1, trod: 1.186, mm: 0.1} | QN; N1399; N1400; N1401; N1402; N401 |
 
 ## laws
 
@@ -3826,7 +3838,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D221 | a villager's javelin strikes game at blow times its blow (Mid's huntTick) | {blow: 5} | QBO; N170; N1072; N654; N655 |
 | D222 | a plot (a field or a tree farm, the Field tick) holds lasts seconds of its yield at its rate when it is raised (a tree farm's rate here, a field's D136), then i | {lasts: 2160, rate: 0.55, replant: 0.5, endless: [BCL4]} | N170; N235; N599; N1066 |
 | D223 | the boar of each corner and its spot in the corner's frame, about 300 from the Town Center and clear of the home pond (Mid's boar, 280 to 380 from the keep) | {code: MW7, at: [470, 660]} | N170 |
-| D224 | the pace (QCB): each state that slows a walker, by the field that holds it (sickness 0.8; quicksand 0.3, D308; Mid's; a scout stalking unseen at half its pace,  | {state: {sick: 0.8, sand: 0.3, sneak: 0.5, convoy: 0}, bare: 0, sink: {foot: 1, UT2: 2, UT4: 2}, pandolf: {stand: 1.5, load: 2, walk: 1.5, g | QCB; QN; N13; N173; N185; N198; N281; N328; N345; N279; N20 |
+| D224 | the pace (QCB): each state that slows a walker, by the field that holds it (sickness 0.8; quicksand 0.3, D308; Mid's; a scout stalking unseen at half its pace,  | {state: {sick: 0.8, sand: 0.3, sneak: 0.5, convoy: 0}, bare: 0, pandolf: {stand: 1.5, load: 2, walk: 1.5, grade: 0.35}, pct: 100, marchDay:  | QCB; QN; N13; N173; N185; N198; N281; N328; N345; N279; N20 |
 | D225 | ice on the ground: it grows while the ground is wetter than wet and the air below freezing, full at fdd freezing °C·s (thickness ∝ √), and thaws melt a °C·s abo | {wet: 0.225, fdd: 500, melt: 0.0064} | QQ; N17; N173; N14 |
 | D226 | the most soldiers a side may have, queued ones counted (Mid's ARMYMAX: the phone's ceiling); a fallen side's share adds to it | 120 | N176 |
 | D227 | the most soldiers a squad holds (Mid's BNSIZE), with the squads | 40 | N176 |
@@ -4089,6 +4101,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D771 | the marks of events on the map (E3965; N1389), drawn as the town's orange disc is (D765, D261): how long a good one stands and a bad one, seconds (a bad one as  | {good: 8, bad: 20, icon: 18, under: 25} | N1389 |
 | D772 | the engine the Shore engines step sets on every building that shoots (O266, E3968): a Catapult's stone, by that unit's own reach, blow and pace (D138), thrown f | {as: UM5} | N1393 |
 | D773 | Rival mode's pact against him (v323, N1394; the plan, N1395; E3969 to E3972). odds, what the three armies' joint odds against him must reach before they march;  | {odds: 0.6, full: 600, wait: 480, ready: 0.75, bleed: 0.5, per: 6, from: 2, guns: 2, off: 24, siege: 300, raid: {from: 600, every: 240, shar | N1394; N1395; N1397; N1398 |
+| D774 | the prints that feet, hooves and wheels leave (E3983; Albert, Dec 30, N1399). most, how many are kept, the oldest going first; snow, the depth from which it tak | {most: 2400, snow: 1, mud: 0.35, gauge: 1.4, rim: 0.08, apart: 0.06, zoom: 0.8, wash: 8, shades: 4, least: 0.7, lip: 0.6, lift: 0.6} | N1399; N1403 |
 
 ## screen
 
@@ -4879,6 +4892,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UN132 | freezing degree-days: degrees below freezing summed over the days | °C·days |  |
 | UN133 | wood | wood |  |
 | UN134 | metres of reach gained for each metre a second of wind, real | metres per m/s |  |
+| UN135 | a hundredth of a real metre | centimetres |  |
+| UN136 | a thousandth of a real metre; of rain or of the water in snow, the depth it would stand | millimetres |  |
 
 ## words
 

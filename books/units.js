@@ -132,5 +132,7 @@ BOOK("units", {
  "UN131": {"word": "m³", "one": "m³", "name": "cubic metres, real: what a kilogram of fresh snow fills"},
  "UN132": {"word": "°C·days", "one": "°C·day", "name": "freezing degree-days: degrees below freezing summed over the days"},
  "UN133": {"word": "wood", "name": "wood"},
- "UN134": {"word": "metres per m/s", "name": "metres of reach gained for each metre a second of wind, real"}
+ "UN134": {"word": "metres per m/s", "name": "metres of reach gained for each metre a second of wind, real"},
+ "UN135": {"word": "centimetres", "one": "centimetre", "name": "a hundredth of a real metre"},
+ "UN136": {"word": "millimetres", "one": "millimetre", "name": "a thousandth of a real metre; of rain or of the water in snow, the depth it would stand"}
 });

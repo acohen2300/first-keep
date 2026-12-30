@@ -15,7 +15,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **QK** (Climate) Visibility: V = −ln(0.02) ÷ β = 3.912 ÷ β, β (km⁻¹) the sum over what is in the air, each as NOAA's CALVIS giv → N10, N210, N245 · used by D229
 - **QL** (Climate) Lightning: flashes ≥ 0.34 s apart, no more than three in a second (N11); thunder delay = distance / 340 m/s (N → N11, N89 · used by D112
 - **QM** (Climate) Random events: wait = −mean · ln U; chance a step = 1 − e^(−rate · dt) → N12 · used by D181, D308, D309, D310, D311, HX4
-- **QN** (Ground and impacts) Walking cost: the terrain factor η = (1 + a·mud + b·snow) × the woods' η where trees stand (D360) (Pandolf's η → N13 · used by D106, D224
+- **QN** (Ground and impacts) Walking cost: the terrain factor η = (1 + a·mud + b·snow) × the woods' η where trees stand (D360) (Pandolf's η → N13 · used by G13, D106, D224
 - **QO** (Ground and impacts) Melt: degree-day, melt = k (T − 0); rain on snow faster → N14, N15 · used by D108
 - **QP** (Ground and impacts) Settle: x(t) = L + (x0 − L) e^(−t/τ) (wetness, healing, decay, nerve, loyalty) → N16 · used by D104, D231, D237, D249, D268, D271, D279, D283, D294
 - **QQ** (Ground and impacts) Ice growth: thickness ∝ √(freezing degree-seconds) → N17 · used by D350, D225
@@ -482,7 +482,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N398** [design] Albert, Nov 19, 2026 (Drafts 2 and 6; the land audit). 11:15 and 11:51: the road strip by the Statute of Winch → W24, D53, D87, D345, D379
 - **N399** [science] Australian National University, Fenner School, Forest Mensuration (fennerschool-associated.anu.edu.au/mensurat → D345, R1
 - **N400** [science] Knapik, J. et al., Soldier Load Carriage: Historical, Physiological, Biomechanical and Medical Aspects (US Arm → QBN, W24, D53, D87, D742
-- **N401** [science] Soule, R. G. and Goldman, R. F. (1972), Terrain coefficients for energy cost prediction, Journal of Applied Ph → D106
+- **N401** [science] Soule, R. G. and Goldman, R. F. (1972), Terrain coefficients for energy cost prediction, Journal of Applied Ph → G13, D106
 - **N402** [science] Barnes, Lehman & Mulla (2014), Priority-Flood: an optimal depression-filling and watershed-labeling algorithm, → D380
 - **N403** [science] Jefferson & McGee (2013), channel heads in the forested North Carolina Piedmont: A·S^1.27 >= 380 m² (100 heads → D380
 - **N404** [science] Qiu, Lyon & Creveling (2020): the wetness index ln(a / tan b) > 10.5 matched the FEMA floodplain, New Jersey → D380
@@ -1300,3 +1300,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1396** [history] The chevauchee. Wikipedia, Chevauchee (read Dec 30 2026 in the search's extract): in the Hundred Years War the → named by no entry
 - **N1397** [history] War of the League of Cambrai (Wikipedia, read Dec 30 2026 in the search's extract). 1508: the Pope, France, th → D773
 - **N1398** [design] Albert, Dec 30 2026, 12:01: "You know they are allowed to fight each other. They can form a 2 way alliance. Or → D773
+- **N1399** [design] Albert, Dec 30 2026, 07:22: "Don't forget the footprints in snow and next we have to tackle mud and rain and f → C84, G13, D774
+- **N1400** [science] Snow underfoot. Richmond, Potter, Looney and Santee, Terrain coefficients for predicting energy costs of walki → G13
+- **N1401** [science] Bekker's law of pressure and sinkage, p = (kc/b + kphi) z^n, with n about 0.6 for clay and 1.2 for sand (as us → G13
+- **N1402** [source] Baker's table of draught, given in a farm manual of the University of Wisconsin's library (read Dec 30 2026 in → G13
+- **N1403** [science] Wheel ruts measured: 1.40 m at two places and 1.20 at one in the Cardo of Zippori (JSME 2006), 1.44 at Perge ( → D774
+- **N1404** [science] Slipping on a slope. A slip comes when the friction a step uses is more than the ground gives (Leamon and Li 1 → named by no entry

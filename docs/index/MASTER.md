@@ -183,6 +183,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E277** QCA, the effects: what each side has learned, and each side's numbers worked out once until its lear · QCA (N154, N155, N156, N176, N185)
 - **E3931** the navy's new kinds (v313; Albert, Dec 24 08:23, N868: "Can we make newer war boats? Archer boats?  · N868 · N950 · N967 · UB4 (N1012, N1013, N1020, N644, N896, N685) · UB5 (N1014, N643, N896) · UB10 (N1019, N643, N896, N1237, N1026)
 - **E278** a thing's keys, the names an effect may reach it by: every head of its code's letters (B, BR for BR1 · BR1 (N144, N206, N578)
+- **E3980** what mud costs goes by weight and what it stands on (Albert, N1399; G13, N1401, N1402): a man little · N1399 · G13 (N1399, N1400, N1401, N1402, N401) · N1401 · N1402
 - **E3022** the numbers the sea's researches move (v194, P03): nav, 1 when the side has the Compass; beam, the t · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019, N1023, N1101)
 - **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022, N893, N1056, N1057, N1059, N640, N644, N686, N1375, N1376, N1237) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1027, N1022, N1048, N1058, N1052, N858, N1059, N1011, N1023, N1377, N1028) · D123 (N168, N176, N194, N195, N198, N225, N857, N1012, N967, N1045, N897, N845, N847) · D124 (N169, N176, N194, N195, N198, N225, N385, N1012, N967, N1052) · D125 (N169, N168, N195, N198, N370, N1008) · SN1 (N133, N283, N1245) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
 - **E280** the one window for a kind's number after research (QCA): flat adds first, then the boosts summed and · QCA (N154, N155, N156, N176, N185)
@@ -253,6 +254,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1061** the ground picture repaints when what is on it changes (Albert's freeze fix, Nov 13, N334): the seas · N334
 - **E3881** the land's timer rests while nothing lies on it (Dec 28; D363 rest, Claude's call for him to overtur · D363 (N287, N334) · N965
 - **E880** the land kept while the camera holds still: one copy drawn back instead of the ground, the meadow, t
+- **E3983** prints (Albert, N1399): a foot, a hoof or a pair of wheels leaves its mark at each step in snow or m · N1399 · G11 (N271, N1171, N1242) · D774 (N1399, N1403)
 - **E3238** The frame's draw and over events and the match's start event are each run guarded (each), so one han
 - **E975** the mist and the fog of war share one sheet, the mist painted under the fog, so the screen takes one
 - **E71** The brushes (preview 49, 18-figures.js): a polygon, an ellipse, a line, two gradients; g is the canv
@@ -358,6 +360,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2908** A berth (v165; D481 jetty, room). A boat is launched from a Dock and lands its catch there. The bert · D481 (N640, N642, N643, N644, N263, N1122)
 - **E88** the pace's books (QCB): its states and Pandolf's coefficients (D224), the friction a step needs (G9) · QCB (N13, N181, N19, N179, N185) · D224 (N13, N173, N185, N198, N281, N328, N345, N279, N20) · G9 (N179, N19, N173, N1243) · G10 (N174, N179, N173, N1246)
 - **E360** the ground under a walker as it steps toward the tile to (QN, QR): its mud (the marsh always), its s · QN (N13) · QR (N179, N178, N174, N18) · D225 (N17, N173, N14) · G9 (N179, N19, N173, N1243) · G8 (N18, N178, N1247) · G10 (N174, N179, N173, N1246)
+- **E3981** what snow costs goes on rising with its depth (G13, N1400); until v323 it stopped at ten centimetres · G13 (N1399, N1400, N1401, N1402, N401) · N1400
 - **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022, N893, N1056, N1057, N1059, N640, N644, N686, N1375, N1376, N1237) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N185, N198, N281, N328, N345, N279, N20) · QR (N179, N178, N174, N18)
 - **E3008** what the wind and the waves leave of a boat's pace (v194; QCW, QCX, QCY): the first number is the wi · QCW (N644, N685, N686, N688) · QCX (N686, N689) · QCY (N687)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
@@ -365,6 +368,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E374** the load, the ground's η (QN, research cuts); wind does not slow a walker (Albert, Nov 25; audit F2) · QN (N13)
 - **E375** aV² + bV + c = 0: a the walking term, b the grade and the wind as a grade (100F ÷ g), c the standing
 - **E3776** The walking law gives a pace for every load (v266, N918). The law (QCB, E361, E375) sets the walker' · N918 · QCB (N13, N181, N19, N179, N185) · D87 (N112, N400, N398) · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · N910 · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022, N893, N1056, N1057, N1059, N640, N644, N686, N1375, N1376, N1237) · QCA (N154, N155, N156, N176, N185)
+- **E3982** on a wet or snowy slope the pull of the slope is added to the friction a step needs (N1404): where t · N1404
 - **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
 - **E89** QBL A* over the tiles, the eight ways of D198, straight 1 and diagonal √2, the heuristic the octile  · QBL (N74) · D198 (N74) · N74
 - **E91** the tiles one step from a tile, by the eight ways of D198, that a walker may step to (walkable, with · D198 (N74)
