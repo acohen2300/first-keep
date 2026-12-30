@@ -1,5 +1,21 @@
-# Build (v320's record)
-0f22470
-RULINGS.md
-LIST.md
+# Build (v321: the council board: the town's pulse, trade, the powers and the Tavern on one sheet that slides up over the map, and the signals above the bar; his word of Dec 30 06:12, N1385; the pipeline's line 11. With it the snow's soft edge, N1384, and the sources' list by hand)
+4a15348
+ai.js
+combat.js
+econ.js
+menu.js
+index.html
+books/citations.js
+books/comments.js
+books/measure.js
+books/screen.js
+books/tech.js
+books/words.js
+tools/build.txt
+tools/check.py
 tools/kept.json
+LIST.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md

@@ -116,7 +116,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E54** the forest floor: the grass, shaded; the marsh: the grass, toward the water (build n11: the paper sh
 - **E52** 0 water, 1 sand, 2 dirt, 3 grass; bare dirt again high over the land (D23) · D23 (N112)
 - **E1096** one ground law: a tile's top layer is its stratum, except that worn road shows dirt where grass woul
-- **E53** three sheets of water by distance from the shore (D366 water; the paper ground, N301); they do not s · D366 (N301, N305, N304, N299, N264, N300) · N301
+- **E53** three sheets of water by distance from the shore (D366 water; the paper ground, N301); they do not s · D366 (N301, N305, N304, N299, N264, N300, N1384) · N301
 - **E909** how far each water tile lies from its shore, in tiles (a chamfer distance in two passes); the water'
 - **E923** the water's distance from shore starts at the waterline itself: a water tile beside land takes the f
 - **E55** what a face shows between two heights (L1): the grass is the land's top skin; anything raised above 
@@ -154,7 +154,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1105** the trade roads drawn into the ground once: one smooth round stroke per road, a sand verge under a d · N379 · N383
 - **E919** the minimap's picture: the shapes replayed once, small
 - **E918** the water fills every cut up to one level just under the grass (the mock's 'high'): the banks below 
-- **E924** the marsh: each marsh tile draws a number from the seed; where it is over D366's tussock the tile is · D366 (N301, N305, N304, N299, N264, N300)
+- **E924** the marsh: each marsh tile draws a number from the seed; where it is over D366's tussock the tile is · D366 (N301, N305, N304, N299, N264, N300, N1384)
 - **E759** the shore and the strata as contours: between four tiles' middles the lowest band is laid, then each
 - **E782** each water cell adds its shallow part to every step's ice path and its land part to the land path; o
 - **E776** water cells traced like the land: each depth band of the water drawn along its contour, so the shall
@@ -248,7 +248,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3051** A frame makes at most D490 strips.make new pictures for the frames of strips (the open list, items 6 · D490 (N678, N679, N680, N682, N683)
 - **E3242** The screen shakes only while time runs: paused, every redraw (a pan, a zoom) shifted the picture and
 - **E68** the screen jolts with a heavy impact (QBT) · QBT (N81, N82, N83, N18)
-- **E3858** the snow's outline is drawn up a few rows a frame. Each time the snow deepened by one of its twenty  · N946 · D366 (N301, N305, N304, N299, N264, N300)
+- **E3858** the snow's outline is drawn up a few rows a frame. Each time the snow deepened by one of its twenty  · N946 · D366 (N301, N305, N304, N299, N264, N300, N1384)
 - **E1061** the ground picture repaints when what is on it changes (Albert's freeze fix, Nov 13, N334): the seas · N334
 - **E3881** the land's timer rests while nothing lies on it (Dec 28; D363 rest, Claude's call for him to overtur · D363 (N287, N334) · N965
 - **E880** the land kept while the camera holds still: one copy drawn back instead of the ground, the meadow, t
@@ -317,6 +317,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E85** the tool a villager works a find with (WORKTOOL): axe, hands, pick, from the Sprites book (PN1 tool) · PN1 (N152, N164, N170, N195, N205, N683)
 - **E86** walking (L5, top rules): land or a ford is walked; a thing, a closed building or a step past the ang
 - **E2841** The ice in a thaw, and the bowl (v140, D470, N612, N614). soft: once the air has been above freezing · D470 (N612, N613, N614) · N612 · N614
+- **E3954** snow lying on ice slows its growth and never thins what is there: a day's frost under snow counts fo · D350 (N17, N173, N262, N263, N633, N634)
 - **E784** the ice's thickness on a tile by Stefan's law from the degree-days past that tile's onset (or past t
 - **E2929** v172, the ice worked: sounding and flooding (N661; N657 to N660; D486). Villagers picked and frozen  · N661 · N657 · N660 · D486 (N657, N658, N659, N660, N661, N1099)
 - **E3548** With no frost banked (no freezing degree-days) no water is iced, so the question is answered before 
@@ -772,6 +773,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E906** the flowers come up in new places each year; the pebbles stay where they lie
 - **E907** snow is one more paper sheet, in six steps: it lies where play's drift would cover the ground, hollo
 - **E2865** No seams in the snow (v147). The sheet of snow is one path filled twice, once dark and shifted as it
+- **E3953** the snow's edge a touch softer in some places (Albert, Dec 30, N1384; D366 snow soft): two thinner s · N1384 · D366 (N301, N305, N304, N299, N264, N300, N1384)
 - **E908** glints on the water: a few short strokes that come and go
 - **E803** the flowers and pebbles close up: each cluster's offspring from its own seed, as many open as its se
 - **E154** The woods cache: the deep trees (eight tree neighbours) are painted once per chunk of the board and 
@@ -866,6 +868,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2833** A tile picked on a card is edged green, not red (Albert, Dec 7: 'I don't like the red rings when res
 - **E2750** Jobs and Build in the frame (N581). Jobs: the thin row is Idle, then a minus and plus pair sharing o · N581
 - **E2751** The War card in the frame (N581). Thin row: New, Foot, Archers, Cavalry, Siege, each with its count, · N581
+- **E3957** the council board (v321; Albert, Dec 30, N1385). One sheet, four pages: the Town (its pulse, what it · N1385 · SN112 (N1385, N1107)
 - **E718** the Start sheet as Base's: the Start button one slot tall, the people's blurb two lines (the unit an
 - **E1442** what floats over the map gets a dark patch: the rank and the card's words, the War hint; the clear i
 - **E1305** floaters: every floating word and clear icon now on screen, keyed by its button's code and its text 
@@ -910,7 +913,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E819** the villager's square (Albert, Nov 8 21:35-21:46): a tap on your villager opens four boxes above its
 - **E2956** (N675: "Boats need the same control as units"; "Box around boats grab the boats. Same as units."; "i · N675
 - **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
-- **E3836** Hold is on every boat's card (Dec 26, N944). The tile that was the war boat's alone (SN52: when warb · N944 · SN52 (N425, N430, N725)
+- **E3836** Hold is on every boat's card (Dec 26, N944). The tile that was the war boat's alone (SN52: when warb · N944 · SN52 (N425, N430, N725, N1385)
 - **E2915** The war boat (v166; Albert, Dec 8, N642: a 10 m oared war boat with archers, "like an archer shaped  · N642
 - **E2925** v169 (N651). A tap on open water with villagers picked sends them to fish from the nearest shore to  · N651
 - **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
@@ -976,6 +979,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3653** A line that cannot be built says why (found Dec 24 in his log of v221, 26:26 to 26:37: he picked Sea
 - **E1248** Build placed: the crumb reads Building, then the Build page stays open for the next building (N418); · N418 · N409
 - **E2666** Hold is die in place (N565, Albert 09:35): a held soldier is never pulled off his spot by a nearby f · N565 · A6 (N228)
+- **E3955** why a thing of the wild happened, said under its line in the log (J19 why, the weather's own reasons · J19 (N205, N914, N1083) · J18 (N202, N203, N1055, N1197)
 - **E702** pause stops the clock and opens the Pause menu right under the top bar, by the pause button (N419);  · N419
 - **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
 - **E2839** Priests convert by themselves (v139; Albert, Dec 7, asked for priests to be worked out from the olde · N611 · D265 (N194, N611)
@@ -1013,6 +1017,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3779** Each building's line is its own (v269; Albert, Dec 26 2026, 07:03, N920: "Tap a range, tap spawn 10  · N920 · N480
 - **E1113** a card's tab: choosing one shows its cells from the first page and lets go of a chosen people (N385) · N385
 - **E1125** the button on a unit at work: it takes the last one of that kind out of the line and says so (E1112'
+- **E3958** what each page asks for: a list, worst first, each with how bad it is (2 needs him now, 1 is not wel · D770 (N1385, N1386)
 - **E3617** The trade routes' board (P11, item 80; his N677: "I'm still not using the trade routes because I don · P11 (N150) · N677
 - **E2877** Debase asks twice (v152; Albert, Dec 8 20:19: "Add the are you sure to debase"). Debasing the coin i
 - **E1123** Help's verb (N387): with no word it opens Help on its first tab, from the pause drop, the game left  · N387
@@ -1090,7 +1095,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3023** the Weather sheet's sea row names the stream when there is one, with an arrow up or down the screen;
 - **E3582** the outside audit, Dec 21, findings F7 to F10: a trade of the player's counts toward the trade tip b
 - **E2862** Who last dealt (v146): each trade told to the screen is kept by ware with its side and the time. Whi
-- **E1273** the sheets as shells: each sheet is a list of parts in the Screen book (SN56), and SHEET holds one m · SN56 (N428)
+- **E3959** the food left in minutes: what is in store over what runs out more than comes in; none while more co
+- **E3960** the best soldier he can train now against the enemies in his sight: the same reckoning a computer us
+- **E3961** the signals: a low row above the bar, only while nothing is picked and no menu is open, one part for
+- **E1273** the sheets as shells: each sheet is a list of parts in the Screen book (SN56), and SHEET holds one m · SN56 (N428, N1385)
 - **E1121** what to build, told on the cell (N386): top, the trained kind of your side that scores highest over  · N386 · SN45 (N386, N627, N638)
 - **E1116** the card's helpers: up, your building and finished; info, a cell that only tells; docked, the thing  · N385
 - **E3517** P17: his lord tapped on the Relations tab shows the lord's card: the name tile reads that it is his  · P17 (N150)
@@ -1136,12 +1144,14 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3305** P19, zeal on the Priest's card: the same zeal as the Temple's tile, at his nearest finished Temple,  · P19 (N150)
 - **E3306** P19: Heal, the medic's rate and reach and how many of his hurt are in it; Hidden, the distances a fo · P19 (N150)
 - **E3307** P19: one tile for each way a spy may damage a building, from the sabotage book (burn, steal, stall): · P19 (N150)
+- **E3963** the building that a page belongs to opens it: the Town Center the Town, the Market Trade, the Tavern
 - **E3171** A villager's Garrison is lit green while a foe stands within her running reach (D254 flee times wide · D254 (N192)
 - **E3308** P19: the tile row's facts and lists for the card: whether a skill is at work, and the skills of the  · P19 (N150) · SN110 (N675)
 - **E3311** P19, item 84: the ice work's card: picked, it is named Ice work, its control row reads what has been · P19 (N150) · SN111 (N677)
 - **E1264** the facts a row of the book may ask for, each about the mold's subject (the thing or the unit the mo
 - **E1265** where a row's arg comes from: the thing's key, the unit's key, whichever of the two the subject is, 
 - **E1266** the control row's actions for a state of the mold, read from the Screen book's acts list: the rows w
+- **E3962** the bands and the ransoms move to the Tavern once he has one (Albert, Dec 25, N1385: "As much moves  · N1385 · N1387
 - **E2976** (v187; Albert, Dec 15, N677: "21. Yes" to Random as its own tile on the Map pad; his Dec 8 "a Random · N677
 - **E1267** the lists the game gives a row of tiles: the six jobs, the jobs a villager can be sent to, the build
 - **E1270** the one part of a card kept as code: the people a seat can talk to (the three rivals and the four gr
@@ -2168,8 +2178,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2788** The computers' ramp (Albert, Dec 1 2026, N598; D468): while a computer has fewer than the ramp's vil · N598 · D468 (N598)
 - **E1402** an aim put aside (D391) is passed over for its time: the age, the army, the place that trains the ar · D391 (N460, N202)
 - **E2673** A computer's build goal asks its gatherers for what the build loop waits for: the larger of the pric
-- **E528** the counter (QCN, Mid's bestCounter): among the soldiers it can train now, the best answer to what i · QCN (N202)
 - **E1405** the class it likes this match (D390): with no foe in sight every other soldier is of it, the turns b · D390 (N460, N202)
+- **E3960** the best soldier he can train now against the enemies in his sight: the same reckoning a computer us
+- **E528** the counter (QCN, Mid's bestCounter): among the soldiers it can train now, the best answer to what i · QCN (N202)
 - **E529** a computer's turn, every D304 react s (Mid's think), in Mid's order: a site nobody raises, homes, dr · D304 (N202)
 - **E649** a computer chases its crown (Mid's chaseCrown): the wellbeing chaser builds each place of care it la
 - **E1021** a computer thinks in slices across steps (E684): its hall can fall between two slices, and the next 

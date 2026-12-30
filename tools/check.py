@@ -4270,6 +4270,43 @@ async def dec30_sea():
             if o['got']: break
         return o, pg.errors[:2]
 
+async def dec30_hand():
+    """Dec 30 (the sources' list, by hand 1, 4 and 5; E3954, O132, E3955). On the kept seed: ten degree-days of frost on bare ice, then the ground turned white with no time passing (the ice over one lake tile before and after), then the same frost again under snow and, from the same start, on bare ice; the share of a mine's work a Pioneer does in one second without Petards and with it; and a herd's stampede told by the wild, what the log's own row says."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        await run.step(pg, 2)
+        r = await pg.evaluate("""(() => { const o = {}; let k = -1; for (let q = 0; q < N * N && k < 0; q++) if (H[q] < 0 && H[q] > -8 && DEP[q] >= D.edge && LAKER[q] > 0 && FLOW[q] === 0) k = q; o.found = k >= 0; K.snow = 0; K.fds = 20 * D.day; o.bare = +thick(k).toFixed(2); K.snow = G.snow.full; o.white = +thick(k).toFixed(2);
+          const grow = (snow) => { K.fds = 20 * D.day; const f0 = K.fds, a = K.temp; let n = 0; const S0 = K.t; for (let i = 0; i < 2000 && n < 200; i++) { K.snow = snow; const f = K.fds; climate(0.5); if (K.temp < 0) { n += -K.temp * 0.5; } else K.fds = f; } return +(((K.fds - f0) / n)).toFixed(2); };
+          K.t += D.year * 0.6; o.ratio = [grow(0), grow(G.snow.full)]; o.law = +((ICE.alpha.snow / ICE.alpha.bare) ** 2).toFixed(2);
+          const p = fk.TK.petards; o.mine = [FK.stat('UM23', ME, 'mine')]; SIDES[ME].techs.add(p); fk.learn(ME, p); o.mine.push(FK.stat('UM23', ME, 'mine')); fire('say', 'A test of the log.', 'the reason of it'); return o; })()""")
+        r['tech'] = await pg.evaluate("fromBook('tech').petards ? fromBook('tech').petards.fx : BOOKS.tech[fk.TK.petards].fx || BOOKS.tech[fk.TK.petards].value.fx")
+        r['row'] = await pg.evaluate("(() => { MENU.S.tab = 'Mail'; MENU.render(true); const t = document.querySelector('#panel').innerText; MENU.S.tab = null; MENU.render(true); return [t.includes('A test of the log.'), t.includes('the reason of it')]; })()")
+        return r, pg.errors[:2]
+
+async def dec30_edge():
+    """Dec 30 (N1384; E3953). On the kept seed, his ground cleared of mist, half a millimetre of snow lying, the clock held: the outlines made for that step; the share of the land the snow's own outline covers and each skirt's; how many of the land's pixels are neither the bare picture's nor the full snow's. Then no snow."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        await run.step(pg, 2)
+        r = await pg.evaluate("""(() => { if (typeof softOf === 'undefined') return { old: true }; K.temp = -4; K.snow = 0.5; let n = 0; do { snowShown(); snowWork(); n++; } while ((SNOWJ.job || SNOWP.size < 1 + PL.snow.soft.length) && n < 6000); const s = snowStep(), at = (t) => { let c = 0, L = 0; for (let k = 0; k < N * N; k++) if (H[k] > 0) { L++; if (MDRIFT[k] >= t) c++; } return +(c / L).toFixed(3); }, t = (G.snow.covers * PL.snow.steps) / (s * G.snow.full); return { made: [...SNOWP.keys()].map(String), whole: at(t), skirts: softOf(s).map((q) => [at(t * q.k), q.a]), solid: snowPath(s) instanceof Path2D, n }; })()""")
+        return r, pg.errors[:2]
+
+async def dec30_board():
+    """Dec 30 (N1385; SN112, E3957 to E3963): the council board. On the kept seed, given stores and the Medieval age. Before the Census: what the row of signals shows, what the Town page says it needs; with a Market built, the Trade page alone. Then the Census, a Tavern, three of red's Spearmen beside the Town Center and a vassal near rising: the signals' levels, a tap on Town, the board's height and the map left in view above it, what the town asks and the soldier it would train; wood sold from the Trade page by a tap; the Powers' deal with the vassal; the Tavern's bands, and what the Town Center's Talk still holds; the Board button on each of the three buildings; the board shut."""
+    async with run.game(SEED, setup=('Normal',)) as pg:
+        J = pg.evaluate; await run.step(pg, 2)
+        await J("""(() => { const S = SIDES[0]; for (const k of ['food','wood','stone','gold','iron']) S.store[k] = 3200; S.age = 3; const tc = fk.seatOf(0); window.BSITE = (c) => { for (let r = 6; r < 60; r++) for (let d = -r; d <= r; d++) for (const [i, j] of [[tc.i + d, tc.j + r], [tc.i + d, tc.j - r], [tc.i + r, tc.j + d], [tc.i - r, tc.j + d]]) if (!ECON.placeWhy(0, c, i, j)) { const b = ECON.site(0, c, i, j); if (b) { b.done = 1; b.hp = b.hpMax; return b; } } }; window.BTAP = (v) => { const b = [...document.querySelectorAll('[data-v]')].find((x) => x.dataset.v.startsWith(v)); if (b) b.click(); return !!b; }; window.BSIG = () => { fk.pause(false); Object.assign(MENU.S, { tab: null, subject: null }); fk.select([]); MENU.render(true); const r = [...document.querySelectorAll('#sig button')].map((b) => [b.dataset.v.split('|')[1], +(b.className.match(/l(\\d)/) || [0, -1])[1]]); return r; }; return 1; })()""".replace('\\\\','\\'))
+        o = {'before': await J("BSIG()")}
+        o['shut'] = await J("(() => { MENU.S.tab = 'Board'; MENU.render(true); const t = document.querySelector('#panel').innerText; MENU.S.tab = null; MENU.render(true); return t; })()")
+        await J("(() => { BSITE('BCR1'); })()"); o['market'] = await J("BSIG()")
+        await J("(() => { for (const k of ['writing', 'census']) SIDES[0].techs.add(fk.TK[k]); BSITE('BCR2'); BSITE('BM1'); const h = fk.seatOf(0); for (let i = 0; i < 3; i++) { const q = ECON.spawnBy(h, 'UM1'); q.side = 1; q.col = SIDES[1].col; } WAR.treaty(0, 1, 'war'); Object.assign(SIDES[2], { lord: 0, loyal: 40, unrest: 75 }); FK.fog(false); })()")
+        await run.step(pg, 2); o['sig'] = await J("BSIG()")
+        o['open'] = await J("(() => { const t = BTAP('board|town'); MENU.render(true); const p = document.querySelector('#panel'), r = p.getBoundingClientRect(); return [t, MENU.S.tab, +(r.height / innerHeight).toFixed(2), Math.round(r.top) > innerHeight * 0.3, p.innerText.includes('foes at the town'), !!p.querySelector('[data-v^=\"train|\"]')]; })()")
+        o['sell'] = await J("(() => { BTAP('board|trade'); MENU.render(true); const g = SIDES[0].store.gold, w = SIDES[0].store.wood; const t = BTAP('sell|wood'); return [t, SIDES[0].store.gold > g, SIDES[0].store.wood < w]; })()")
+        o['deal'] = await J("(() => { BTAP('board|powers'); MENU.render(true); BTAP('bdwho|2'); MENU.render(true); return [...document.querySelectorAll('#panel [data-v^=\"stance|\"]')].map((b) => b.dataset.v.split('|')[1]); })()")
+        o['bands'] = await J("(() => { BTAP('board|tavern'); MENU.render(true); const n = document.querySelectorAll('#panel .bdm').length; BTAP('board|shut'); return [n, MENU.S.tab]; })()")
+        o['btn'] = await J("(() => ['BTC1', 'BCR1', 'BCR2'].map((c) => { const b = fk.blds().find((x) => x.side === 0 && x.code === c); MENU.S.tab = null; MENU.S.subject = b; MENU.render(true); const v = [...document.querySelectorAll('#base [data-v^=\"board|\"], #rank [data-v^=\"board|\"]')].map((x) => x.dataset.v.split('|')[1]); return v.join(); }))()")
+        o['talk'] = await J("(() => { const b = fk.seatOf(0); MENU.S.subject = b; MENU.render(true); BTAP('ctab|Talk'); MENU.render(true); return [...document.querySelectorAll('[data-v^=\"who|\"]')].map((x) => x.dataset.v.split('|')[1]); })()")
+        return o, pg.errors[:2]
+
 async def dec30_coast():
     """Dec 30 (N1028: "The coast should be redone"; E3951, E3952; D478). The shore read by the coast's own function on four seeds: ranges, for each of the four sides, how far apart in tiles its deepest bay and its longest headland stand between the homes; and homes, the furthest the shore stands from its old place beside a home, in tiles."""
     out = []
@@ -8969,6 +9006,18 @@ async def check_game():
     se0, se0e = await dec30_sea()
     rule('a computer builds and sends a war boat only at a foe its own water leads to (E3956; N1383): with his fishing boat on another sea red lays down none in seventy-five seconds; with it on red\'s own water it lays one down within two minutes', se0['one'] is False and se0['apart'] == 0 and se0['got'] >= 1, f'{se0}')
     rule('the Dec 30 sea test met no error', not se0e, f'{se0e}')
+    bo0, bo0e = await dec30_board()
+    rule('the council board (Albert, Dec 30, N1385; E3957, E3961): nothing shows before the Census or a Market; a Market opens Trade alone; with the Census and a Tavern all four pages are there, Town and Powers red with foes at the town and a vassal near rising; a tap on Town slides the board up, no taller than two thirds of the screen, with what the town asks and a soldier to train against what he sees', bo0['before'] == [] and 'Census' in bo0['shut'] and [x[0] for x in bo0['market']] == ['trade'] and [x[0] for x in bo0['sig']] == ['town', 'trade', 'powers', 'tavern'] and bo0['sig'][0][1] == 2 and bo0['sig'][2][1] == 2 and bo0['open'][:2] == [True, 'Board'] and bo0['open'][2] <= 0.67 and all(bo0['open'][3:]), f'{bo0}')
+    rule('the board does things (E3957, E3962, E3963): wood sold with one tap, the vassal\'s four dealings laid open, five bands in the Tavern and none left on the Town Center\'s Talk, a Board button on the Town Center, the Market and the Tavern, and the board shut by its handle', all(bo0['sell']) and set(bo0['deal']) >= {'demand', 'tribute', 'levy', 'free'} and bo0['bands'] == [5, None] and bo0['btn'] == ['town', 'trade', 'tavern'] and sorted(bo0['talk']) == ['1', '2', '3'], f'{bo0}')
+    rule('the Dec 30 board test met no error', not bo0e, f'{bo0e}')
+    hd0, hd0e = await dec30_hand()
+    rule('snow slows the ice and never thins it (E3954; D350, Stefan\'s law; the sources\' list): on a lake tile after twenty degree-days of frost the ice is as thick with the ground white as it was with the ground bare (a quarter was gone at once until v320), and the same frost afterwards counts for the square of the two alphas\' share under snow and whole without', hd0['found'] and hd0['bare'] > 5 and hd0['white'] == hd0['bare'] and hd0['ratio'][0] == 1 and abs(hd0['ratio'][1] - hd0['law']) <= 0.02, f'{hd0}')
+    rule('Petards halves a Pioneer\'s mine and sets nothing alight (O132; N1193, N1381): his share of the work\'s time is one before the step and a half after it, and the step holds that effect alone', hd0['mine'] == [1, 0.5] and hd0['tech'] == [{'s': 'mine', 'k': ['UM23'], 'c': 0.5}], f"{hd0['mine']} {hd0['tech']}")
+    rule('the log says why (E3955; J19): a thing of the wild told with its reason stands in the log with the reason under it', hd0['row'] == [True, True], f"{hd0['row']}")
+    rule('the Dec 30 hand test met no error', not hd0e, f'{hd0e}')
+    ed0, ed0e = await dec30_edge()
+    rule('the snow is as it was and its edge a touch softer (E3953; Albert, Dec 30 05:45, N1384: "just a touch soft in some places"): at a dusting the snow\'s own outline is made first, as before, then two thinner skirts, each wider than the last and each thinner white the farther out, and the two together add no more than a third of the land, at half white and less', not ed0.get('old') and ed0['made'][0] == '1' and len(ed0['made']) == 3 and ed0['whole'] < ed0['skirts'][1][0] < ed0['skirts'][0][0] <= ed0['whole'] + 0.35 and ed0['skirts'][0][1] < ed0['skirts'][1][1] < 1, f'{ed0}')
+    rule('the Dec 30 edge test met no error', not ed0e, f'{ed0e}')
     co0, co0e = await dec30_coast()
     _r0 = sorted(x for o in co0 for x in o['r']); _h0 = max(x for o in co0 for x in o['h'])
     rule('the coast has bays and headlands, and no home\'s shore moves (E3951; D478; N1378; Albert, Dec 29 21:51, N1028: "The coast should be redone"): on four seeds, sixteen sides, the deepest bay and the longest headland of a side stand twenty tiles apart and more on at least twelve of them (never fourteen on v319), and beside the homes the shore is within three tiles of the straight line, as before', len(_r0) == 16 and _r0[4] >= 20 and _h0 <= 3.1, f'{_r0}; beside the homes {_h0}')

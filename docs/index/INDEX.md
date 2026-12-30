@@ -1295,6 +1295,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1379 |  | An estuary's shape. G. Davies, Width convergence in tide-dominated estuaries (serc.carleton.edu/36186, read Dec 30 2026 in the search's extr | opened |
 | N1383 |  | Albert, Dec 30 2026, on the coast. 05:45: \when we build the game initially, the coast was supposed to be randomized\. 06:01: \The coast lin | opened |
 | N1388 |  | T. C. Bjornn and D. W. Reiser, Habitat Requirements of Salmonids in Streams (American Fisheries Society Special Publication 19, 1991), Table | opened |
+| N1381 |  | Claude's call for him to look at (Dec 30 2026; the sources' list, by hand 4): the Petards step halves the time Pioneers take to bring a buil | opened |
+| N1384 |  | Albert, Dec 30 2026, on the snow. 04:34: \snow has really soft lines it’s not like dotted. It’s a softer boundary accumulation bc snow flake | opened |
+| N1385 |  | Albert, Dec 30 2026 06:12: \What are we doing about the slide up menus for the market and the vassals and other stuff we spoke over chat abo | opened |
+| N1386 |  | The National Archives, research guide: Domesday Book (nationalarchives.gov.uk, read Dec 30 2026 in the search's extract). The questions put  | opened |
+| N1387 |  | Inns and taverns in the defence systems of Germany, from the sixteenth century to the war of 1618 to 1648, chiefly at Augsburg (a chapter's  | opened |
 
 ## colours
 
@@ -3458,6 +3463,16 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3952 |  | a river's mouth opens to the sea as an estuary does (D478 mouth, N1379); before, the short streams met the sea in square notches of one widt |  |
 | E3956 |  | a computer sends a war boat, and builds one, only at a foe's boat or Dock its own water leads to (v320): since a headland may stop the way r |  |
 | E3964 |  | a catch is shared over all the water a fish can reach, not only what floats a boat (Dec 30; found by the check on the new coast). The water  |  |
+| E3953 |  | the snow's edge a touch softer in some places (Albert, Dec 30, N1384; D366 snow soft): two thinner skirts beyond it, where the drift thins o |  |
+| E3954 |  | snow lying on ice slows its growth and never thins what is there: a day's frost under snow counts for less, by the square of the two alphas  |  |
+| E3955 |  | why a thing of the wild happened, said under its line in the log (J19 why, the weather's own reasons J18): eleven reasons were written and n |  |
+| E3957 |  | the council board (v321; Albert, Dec 30, N1385). One sheet, four pages: the Town (its pulse, what it asks, what beats the enemy he can see), |  |
+| E3958 |  | what each page asks for: a list, worst first, each with how bad it is (2 needs him now, 1 is not well), its words and one button that does s |  |
+| E3959 |  | the food left in minutes: what is in store over what runs out more than comes in; none while more comes in |  |
+| E3960 |  | the best soldier he can train now against the enemies in his sight: the same reckoning a computer uses for its own side (E1405), with no lik |  |
+| E3961 |  | the signals: a low row above the bar, only while nothing is picked and no menu is open, one part for each page of the board that is open to  |  |
+| E3962 |  | the bands and the ransoms move to the Tavern once he has one (Albert, Dec 25, N1385: \As much moves into the tavern as possible\; the histor |  |
+| E3963 |  | the building that a page belongs to opens it: the Town Center the Town, the Market Trade, the Tavern the Tavern |  |
 
 ## ground
 
@@ -3684,7 +3699,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D96 | the poses of one stride (two steps): stand, left foot, stand, right foot; pose 3 is the strike and never shows while walking (Albert, Nov 10, #34: people carry  | [0, 1, 0, 2] | QBU; N113 |
 | D97 | a work beat | 0.4 | N112 |
 | D349 | the pace meter (Albert, Nov 8 13:38: measure on the phone itself): its line centred across the screen, top px from the top, just under the message line (Albert, | {top: 92, font: 600 13px system-ui, tau: 0.5, blur: 3, lap: 0.1, small: 600 10px system-ui, step: 14} | N208; N321 |
-| D350 | (Dec 29, the sources' check: alpha.snow 2, the middle of the 1.7 to 2.4 given for a lake with snow on it, N262; 1.4 before is the top of a small sheltered river | {steps: 6, span: 12, a: 0.9, alpha: {bare: 2.7, snow: 2}, onset: {metre: 3, fetch: 0.5, per: 100}, load: {safe: 3.5, fail: 10.5}, flow: 0.6, | QQ; N17; N173; N262; N263; N633; N634 |
+| D350 | (v321, E3954: snow slows the ice's growth and no longer thins the ice that is there) (Dec 29, the sources' check: alpha.snow 2, the middle of the 1.7 to 2.4 giv | {steps: 6, span: 12, a: 0.9, alpha: {bare: 2.7, snow: 2}, onset: {metre: 3, fetch: 0.5, per: 100}, load: {safe: 3.5, fail: 10.5}, flow: 0.6, | QQ; N17; N173; N262; N263; N633; N634 |
 | D351 | (span, v276, E3800: what the card offers for a timber bridge: Remember this game alone, a bridge standing winter and summer; and three ways of the six: Normal s | {modes: [normal, file, thin, one, edge, around], rules: {normal: {}, file: {gap: 1}, thin: {gap: 3, fit: true}, one: {most: 1, fit: true}, e | N263 |
 | D98 | frames a second, the screen's own rate on most phones (Albert, Nov 8 13:38: snappy; was 30); the draw budget (D321) drops to its fps when a phone cannot keep up | 60 | N112 |
 | D99 | the latitude | 45 | QA; N112; N1054 |
@@ -3914,7 +3929,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D362 | fog seen from the camera (Albert, Nov 9 item 4): radiation fog a layer depth m deep (Roach: tens to a couple of hundred m); the camera's height from the zoom: t | {depth: 100, fov: 60, rad: 0.0174533, km: 1000, step: 0.05} | N291; N287; N212 |
 | D363 | (rest, Dec 28, Claude's call for him to overturn: the land's timer while no ice, flood or sandstorm lies on it; ms, ten seconds, stays the timer while one does, | {ms: 10000, margin: 192, settle: 160, slide: [0.5, 0.62, 0.74, 0.86], cell: 256, span: 64, bands: 8, soft: 0.25, rest: 30000} | N287; N334 |
 | D365 | the wet sand's top: the band the water darkens at its edge (build n11) | 2 | N1087; N269 |
-| D366 | (v147: the snow's cover is drawn in 20 steps of depth where it was 6, whose first step whitened every tile with a drift of six tenths or more at once; Albert, D | {season: [0, 0.22, 0.45, 0.68, 0.85, 1], step: 2, year: 7919, light: {slope: 0.6, patch: 0.07, sun: 0.22, shade: 0.3}, shadow: {dx: 0.8, dy: | N301; N305; N304; N299; N264; N300 |
+| D366 | (v321, E3953; Albert, Dec 30 05:45, N1384: the snow stays as it is, "just a touch soft in some places": beyond the snow's edge lie two thinner skirts, each to t | {season: [0, 0.22, 0.45, 0.68, 0.85, 1], step: 2, year: 7919, light: {slope: 0.6, patch: 0.07, sun: 0.22, shade: 0.3}, shadow: {dx: 0.8, dy: | N301; N305; N304; N299; N264; N300; N1384 |
 | D367 | what a villager carries home, drawn on the back while walking to drop off: a bundle rx by ry figure px, dx behind and dy up from the feet, in its store's colour | {dx: 4, dy: 16, rx: 3.2, ry: 2.4} | N306 |
 | D369 | the day's light by the sun's height in degrees: the twilights at −6, −12, −18 (SoRen's ramp, QD), read through a monotone cubic with flat ends so the light neve | [[-18, 0.18], [-12, 0.3], [-6, 0.45], [0, 0.62], [6, 0.85], [20, 1]] | QD; N322; N323 |
 | D370 | the zoom past which a figure is not drawn sharper, only bigger: zoomed in to 3x the sprite cache filled and redrew itself every frame (1,183 new canvases in 3 s | 2 | N322 |
@@ -4045,6 +4060,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D767 | (Dec 29, the sources' check: the elephant 2.5 m, what the zoo guidelines ask to hold a bull, N1005, so he is the last to be stopped; 2.0 before, a trench's dept | {stops: {wheels: 0.9, hooves: 1.2, foot: 2.4, elephant: 2.5}, wheels: [engine, wagon], codes: {UM10: wheels, UT6: hooves, MW8: bison, MW7: b | N991; N992; N993; N994; N995; N996; N1005; N1006; N1027; N1132 |
 | D768 | how war boats lie together (v312, E3927; Albert, Dec 27, N950: boats are "the same as units now but just different sprites"; Dec 28 15:29, N967 pick 5: war boat | {abreast: 0.486, file: 1.43, least: 0.314, most: 8, forms: [abreast, file]} | N950; N967; N1010; N1011 |
 | D769 | marching in ranks (v315, E3937 to E3941, E3947; N1028: "they come at me single file"; "Neither they, nor I, can match in formation which I hate"; the source, N1 | {least: 6, far: 12, step: 4, look: 3, beat: [0.5, 0.3], again: [10, 0.7], sure: 0.95, slack: 1.5, soft: 6, low: 0.5} | N1028; N1029 |
+| D770 | the council board (v321, N1385; what is counted, N1386: people, food, homes, yearly yield, as Domesday's men asked each manor). every, how often its asks are lo | {every: 1, food: [2, 6], room: 2, near: 10, hurt: 0.5, idle: 1} | N1385; N1386 |
 
 ## screen
 
@@ -4079,11 +4095,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN49 | (build n70, his Nov 18 14:14 to 14:15: lift .12, left .10 of the width, the building drawn at an angle) a picked building's halo (build n68, Design 15 F; his 18 | {glow: 0.3, hold: 0.5, rx: 1.2, ry: 0.9, lift: 0.12, dx: 0.1} | N392 |
 | SN48 | the mold (Design 14; build n68, Design 15: every tapped button drawn big, small 26 → 40, his 18:02 "Some of the buttons are too small" with Claude's 40, Apple 4 | {gap: 2, line: 44, ctl: 44, tile: 44, big: 44, small: 44, jobs: [people, food, wood, stone, gold, iron], settle: 1.2, pm: 22, pct: 100, flas | N391; N392; N410; N415; N433; N465; N532; N560; N683; N1245 |
 | SN51 | (v254, E3757: the mode, Turtle's truce in seconds, the player's side at the bell and the teams) the new game's options, what each choice sets (its word is the W | {len: [0, 900, 1800], scen: [open, siege, road, last, battle], map: [null, coast, rivers, plains, islands, desert], daily: [false, true], ha | N395 |
-| SN52 | (pipeline 14, N725: on a Town Center, Shelter, which reads All clear and is lit gold while the alarm or Prep is on, and Prep beside it, lit gold while a buildin | {build: [{verb: build, word: mold.build, cls: grn, when: [ghost]}], site: [{verb: scrap, arg: key, word: mold.demolish, wordIf: [scrapArmed, | N425; N430; N725 |
+| SN52 | (v321, E3963: Board, on a Town Center, a Market and a Tavern, the page of the council board that belongs to it) (pipeline 14, N725: on a Town Center, Shelter, w | {build: [{verb: build, word: mold.build, cls: grn, when: [ghost]}], site: [{verb: scrap, arg: key, word: mold.demolish, wordIf: [scrapArmed, | N425; N430; N725; N1385 |
 | SN53 | (pipeline 19, item 86: a Priest, Medic or Spy picked, a tile for each of his skills, SN110, green while he is at it) the tile row, a list for each state of the  | {jobs: [{each: jobs, verb: jsel, cls: ic, clsIf: [[rally, sel]]}], build: [{each: groupBuildings, verb: pick, cls: two, clsIf: [[picked, sel | N425; N876 |
 | SN54 | (Dec 23, Albert 21:07, N863: the channel's Build belongs on the left, "like where the people / learning things would be in other buildings": the Channel is the  | {Steward: [{verb: stew}, {each: yields, verb: stewMix, on: stewShort}], Train: [{verb: exchange, when: [trader]}, {verb: routes, when: [trad | N425; N863 |
 | SN55 | (map, v277, E3840, N943: the small map's control, the leftmost, always there, lit while the small map is open; follow, Albert, Dec 7: 'Add follow': a third roun | [map, follow, pause, mail] | N427 |
-| SN56 | the sheets, a list of parts for each, top to bottom. A part is one of: welcome (two words), toggle (a word list, the option it picks, its verb), pair (two pads  | {Start: [{pair: [{rows: [{welcome: [mold.setup.welcome, mold.setup.title]}, {toggle: mold.setup.modes, pick: daily, verb: mdaily}, {cells: s | N428 |
+| SN56 | (v321, E3957: Board) the sheets, a list of parts for each, top to bottom. A part is one of: welcome (two words), toggle (a word list, the option it picks, its v | {Start: [{pair: [{rows: [{welcome: [mold.setup.welcome, mold.setup.title]}, {toggle: mold.setup.modes, pick: daily, verb: mdaily}, {cells: s | N428; N1385 |
 | SN57 | the dark patch behind a word or clear icon that floats over the map (Albert, Nov 21, N443): the red ring's box, filled with the dark of the cards (b1), always o | {most: 0.4} | N443 |
 | SN58 | a tapped button's press (Albert, Nov 21, N445), like an iPhone's: the moment the finger lands it grows to grow times its size and lifts its light to lift times, | {grow: 1.06, lift: 1.25, down: 0.08, up: 0.35, hold: 0.12, spring: [0.34, 1.56, 0.64, 1]} | N445 |
 | SN61 | how near the room (people or the army's ceiling) a count turns gold on the bar and the War card, so the cap is seen coming (Albert, Nov 24: 'we need to get caps | 5 |  |
@@ -4095,6 +4111,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN66 | the Playbook page (v195, pipeline 7; N697): a tall sheet opened from the Score sheet | {ticks: [Tall], rows: what the rivals have read of him; the lessons, each with its tallies; the history, a line a match; the reset tile} | N697 |
 | SN110 | the card of a Priest, Medic or Spy (pipeline 19, item 86): the tick a unit carries and the skills its tile row shows, in order left to right; the words of each  | {Convert: [convert, zeal], Heal: [heal], Spy: [hide, burn, steal, stall]} | N675 |
 | SN111 | the ice work's card (pipeline 19, item 84; Albert, Dec 15, N677, to "one tap for both, as built, or a card to choose": "Card"): its two tiles, left to right: So | [sound, flood] | N677 |
+| SN112 | the council board (v321, N1385): the sheet that slides up over the lower part of the screen with the map in view above it. pages, left to right, each with what  | {sheet: Board, pages: {town: census, trade: BCR1, powers: census, tavern: BCR2}, home: BR1, ward: BP6, tall: 62, strip: 26, slots: 2, tile:  | N1385; N1107 |
 
 ## shells
 
@@ -4565,7 +4582,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O129 | Counterweight | {at: BM4, line: Siege, age: 3, cost: {wood: 320, gold: 210}, time: 60, fx: [{s: atk, k: UM16, a: 10}], when: 1100s, w: 7} | QCA; N160; N176; N771; N1105; N857 |
 | O130 | Corned powder | {at: BM4, line: Siege, age: 4, cost: {wood: 510, gold: 340}, time: 82, fx: [{s: atk, k: UM14, a: 20}], when: 1420s, w: 8} | QCA; N160; N176; N771; N1140; N1105 |
 | O131 | Gun carriages | {at: BM4, line: Siege, age: 4, cost: {wood: 430, gold: 290}, time: 71, fx: [{s: spd, k: Engines, p: 0.25}, {s: setup, k: UM14, min: 3}], nee | QCA; QCB; N160; N176; N771; N817; N1140 |
-| O132 | Petards | {at: BM4, line: Siege, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: blast, k: [UM9, UM14], a: 1}], need: [corned], when: 1570s,  | QCA; N160; N176; N771; N1193 |
+| O132 | Petards | {at: BM4, line: Siege, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: mine, k: [UM23], c: 0.5}], need: [corned], when: 1570s, w: 5 | QCA; N160; N176; N771; N1193; N1381 |
 | O133 | Arrow slits | {at: BI9, line: Walls, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: atk, k: [BTC1, BTC2, BTC8, BCT1, BP8, BW3], a: 2}], when: 20 | QCA; N160; N188; N1314 |
 | O134 | Curtain walls | {at: BI9, line: Walls, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: hp, k: [Line, Gate], p: 0.6}, {s: hp, k: BW3, p: 0.4}], need | QCA; N160; N188; N1315; N1141; N1142 |
 | O135 | Machicolations | {at: BI9, line: Walls, age: 3, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: atk, k: BW3, a: 5}], need: [fortify], when: 1200s, w: 4} | QCA; N160; N188; N1315 |
@@ -4927,4 +4944,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J183 | the mark on the orange disc for a town emergency (E3901, N976) | ! | N976 |
 | J184 | a computer's sortie (v309, E3915): told when its men ride out at his men who strike its town from beyond its guards' reach | {out: {side} sally out at your engines: {n} men, at {at}.} | N986 |
 | J185 | the War card's words for war boats (v312, E3926 to E3930): form, the Formation tile's two shapes when only war boats are picked; land, said for the tiles that s | {form: {abreast: Abreast, file: In file}, land: That is for soldiers: war boats have Attack, Move, Anchor, Advance, Fall back, Stop and Retr | N967 |
+| J186 | the council board (v321, N1385): its pages, what opens each, the signals above the bar, the pulse's six readings, what the town asks (a line, then what to do),  | {pages: {town: Town, trade: Trade, powers: Powers, tavern: Tavern}, needs: {tech: Learn the {name} at the Town Center to open this., bld: Bu | N1385 |
 

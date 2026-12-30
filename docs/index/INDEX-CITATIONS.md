@@ -1010,7 +1010,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1104** [web] Two pages read Dec 29 2026 by other helpers, through summaries. Wikipedia, Insula (building): Augustus held Ro → O32, O221, J7
 - **N1105** [history] Wikipedia, Medieval technology (en.wikipedia.org; opened Dec 29 2026, read through a summary). Compass: first  → O19, O20, O25, O39, O47, O67, O78, O109, O110, O113, O129, O130, J7
 - **N1106** [history] Wikipedia, Treadwheel crane (read Dec 29 2026 through a summary): a Roman crane with pulleys, worked by four m → O39, J7
-- **N1107** [history] Harper's Dictionary of Classical Antiquities, Census (the page at daedalus.umkc.edu, read through a summary, D → O43, J7
+- **N1107** [history] Harper's Dictionary of Classical Antiquities, Census (the page at daedalus.umkc.edu, read through a summary, D → SN112, O43, J7
 - **N1108** [web] Evan Andrews, 10 Innovations That Built Ancient Rome, History.com (Nov 20 2012, updated May 28 2025; read thro → O48, J7
 - **N1109** [web] Wikipedia, Street light (a copy of Nov 16 2026, read through a summary, Dec 29 2026): Greeks and Romans lit la → O51, J7
 - **N1110** [history] World history in outline, two pages, both read Dec 29 2026 through a summary. Wikipedia, Human history (a copy → O62, J7, J23
@@ -1285,3 +1285,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1379** [science] An estuary's shape. G. Davies, Width convergence in tide-dominated estuaries (serc.carleton.edu/36186, read De → D478
 - **N1383** [design] Albert, Dec 30 2026, on the coast. 05:45: "when we build the game initially, the coast was supposed to be rand → D478
 - **N1388** [science] T. C. Bjornn and D. W. Reiser, Habitat Requirements of Salmonids in Streams (American Fisheries Society Specia → D484
+- **N1381** [design] Claude's call for him to look at (Dec 30 2026; the sources' list, by hand 4): the Petards step halves the time → O132
+- **N1384** [design] Albert, Dec 30 2026, on the snow. 04:34: "snow has really soft lines it’s not like dotted. It’s a softer bound → D366
+- **N1385** [design] Albert, Dec 30 2026 06:12: "What are we doing about the slide up menus for the market and the vassals and othe → D770, SN52, SN56, SN112, J186
+- **N1386** [history] The National Archives, research guide: Domesday Book (nationalarchives.gov.uk, read Dec 30 2026 in the search' → D770
+- **N1387** [history] Inns and taverns in the defence systems of Germany, from the sixteenth century to the war of 1618 to 1648, chi → named by no entry
