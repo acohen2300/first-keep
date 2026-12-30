@@ -1300,6 +1300,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1385 |  | Albert, Dec 30 2026 06:12: \What are we doing about the slide up menus for the market and the vassals and other stuff we spoke over chat abo | opened |
 | N1386 |  | The National Archives, research guide: Domesday Book (nationalarchives.gov.uk, read Dec 30 2026 in the search's extract). The questions put  | opened |
 | N1387 |  | Inns and taverns in the defence systems of Germany, from the sixteenth century to the war of 1618 to 1648, chiefly at Augsburg (a chapter's  | opened |
+| N1389 |  | Albert, Dec 30 2026 06:12: \Loads of things need visuals cues on the game interface\; and Dec 28, of a match in which he had not noticed wha | opened |
+| N1390 |  | Aurora Harley, Visibility of System Status, Nielsen Norman Group (nngroup.com, read Dec 30 2026 in the search's extract): the first of Jakob | opened |
+| N1391 |  | Albert, Dec 30 2026 08:11: \How do Rivals know if they can reach me? They should make boats anyway when they think there is a benefit. If th | opened |
+| N1392 |  | Albert, Dec 30 2026 08:24: \Also if a boat can kill things ashore - it needs a counter measure\. | opened |
+| N1393 |  | The siege of Syracuse, 213 BC. Polybius 8.5 (math.nyu.edu/Archimedes/Siege/Polybius.html, read Dec 30 2026 in the search's extract): Archime | opened |
 
 ## colours
 
@@ -3463,6 +3468,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3952 |  | a river's mouth opens to the sea as an estuary does (D478 mouth, N1379); before, the short streams met the sea in square notches of one widt |  |
 | E3956 |  | a computer sends a war boat, and builds one, only at a foe's boat or Dock its own water leads to (v320): since a headland may stop the way r |  |
 | E3964 |  | a catch is shared over all the water a fish can reach, not only what floats a boat (Dec 30; found by the check on the new coast). The water  |  |
+| E3965 |  | a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in the log alone: a caravan paid, a vassal |  |
+| E3966 |  | a computer's war boats against the shore (Albert, Dec 30, N1391). Until v321 it built and sent them only at a foe's boats and Docks. Now eve |  |
+| E3967 |  | the class box steps inside the picked group (Albert, Dec 30, N1391). With people picked who hold some of that class, a tap picks the group's |  |
+| E3968 |  | stone engines against ships (Albert, Dec 30, N1392; Archimedes at Syracuse, N1393; O266). A Siege boat throws as far as a Catapult, 17 tiles |  |
 | E3953 |  | the snow's edge a touch softer in some places (Albert, Dec 30, N1384; D366 snow soft): two thinner skirts beyond it, where the drift thins o |  |
 | E3954 |  | snow lying on ice slows its growth and never thins what is there: a day's frost under snow counts for less, by the square of the two alphas  |  |
 | E3955 |  | why a thing of the wild happened, said under its line in the log (J19 why, the weather's own reasons J18): eleven reasons were written and n |  |
@@ -3868,7 +3877,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D286 | a building or a unit that needs research before it is placed or trained (Mid's BLD tech); the Pioneer needs Pioneer corps (Albert, Nov 14, N367: "Not just age,  | {UM23: pioneers, UM24: counterweight} | N198; N199; N367; N857 |
 | D289 | (v315, E3942: quit is read on the living men of every ally's wave at the same foe together, as the wave was sent on their joint odds, and never above fade of th | {broke: 0.35, stall: 45, step: 3, fight: 30, cool: 180, threat: 0.75, settle: 0.4, full: 2, wonder: 4, riders: Riders, lost: 10, losing: 0.5 | QAF; N202; N600; N676; N954; N957; N978; N1002; N1024; N1028 |
 | D290 | a computer saving for an age (Mid's SAVE): progress counts in steps of the age's price; stall s without one and it spends freely for spend s | {step: 0.02, stall: 90, spend: 45} | N202 |
-| D291 | (Dec 24, E3649, the audit's fairness A4 and A5: wallMen, the most shooters a computer posts on its own wall walk when foes stronger than its men come near its s | {site: 3, drop: {crew: 2, near: 11}, mill: 3, threat: 40, scout: {at: 60, food: 200}, line: 2, spare: 50, extra: 250, tower: {stone: 120, ou | QCM; QCN; N202; N370; N385; N796; N852 |
+| D291 | (v322, econ: raidBoats, the war boats of any kind a computer keeps over its warBoats while something of a foe's on land stands in reach of its water, E3966; tun | {site: 3, drop: {crew: 2, near: 11}, mill: 3, threat: 40, scout: {at: 60, food: 200}, line: 2, spare: 50, extra: 250, tower: {stone: 120, ou | QCM; QCN; N202; N370; N385; N796; N852; N1391 |
 | D292 | (build n26: the night's wash and the weather's veil together never hide more than stops photographic stops of the picture, a quarter of the light left: film's d | {month: 29.53, twilight: 12, dark: 1.1, cast: 0.07, stops: 2} | QB; QC; QCO; N2; N203; N327 |
 | D293 | the sky told ahead (Weather signs): a forecast step is step s (Mid's minute, WX_EVERY), the chain rolled that far ahead in game hours; the chain's odds told in  | {step: 60, tenths: 10} | QH; N7; N203 |
 | D294 | the ground remembers (KI15, KI3): every unit-second walked on a square of cell tiles (a tile, so a path is as wide as the feet that make it, B24) deepens its ru | {cell: 1, n0: 300, deep: 1, tau: 600, heal: [10, 7], pow: 0.5} | QS; QP; N20; N203; N267 |
@@ -4061,6 +4070,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D768 | how war boats lie together (v312, E3927; Albert, Dec 27, N950: boats are "the same as units now but just different sprites"; Dec 28 15:29, N967 pick 5: war boat | {abreast: 0.486, file: 1.43, least: 0.314, most: 8, forms: [abreast, file]} | N950; N967; N1010; N1011 |
 | D769 | marching in ranks (v315, E3937 to E3941, E3947; N1028: "they come at me single file"; "Neither they, nor I, can match in formation which I hate"; the source, N1 | {least: 6, far: 12, step: 4, look: 3, beat: [0.5, 0.3], again: [10, 0.7], sure: 0.95, slack: 1.5, soft: 6, low: 0.5} | N1028; N1029 |
 | D770 | the council board (v321, N1385; what is counted, N1386: people, food, homes, yearly yield, as Domesday's men asked each manor). every, how often its asks are lo | {every: 1, food: [2, 6], room: 2, near: 10, hurt: 0.5, idle: 1} | N1385; N1386 |
+| D771 | the marks of events on the map (E3965; N1389), drawn as the town's orange disc is (D765, D261): how long a good one stands and a bad one, seconds (a bad one as  | {good: 8, bad: 20, icon: 18, under: 25} | N1389 |
+| D772 | the engine the Shore engines step sets on every building that shoots (O266, E3968): a Catapult's stone, by that unit's own reach, blow and pace (D138), thrown f | {as: UM5} | N1393 |
 
 ## screen
 
@@ -4112,6 +4123,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN110 | the card of a Priest, Medic or Spy (pipeline 19, item 86): the tick a unit carries and the skills its tile row shows, in order left to right; the words of each  | {Convert: [convert, zeal], Heal: [heal], Spy: [hide, burn, steal, stall]} | N675 |
 | SN111 | the ice work's card (pipeline 19, item 84; Albert, Dec 15, N677, to "one tap for both, as built, or a card to choose": "Card"): its two tiles, left to right: So | [sound, flood] | N677 |
 | SN112 | the council board (v321, N1385): the sheet that slides up over the lower part of the screen with the map in view above it. pages, left to right, each with what  | {sheet: Board, pages: {town: census, trade: BCR1, powers: census, tavern: BCR2}, home: BR1, ward: BP6, tall: 62, strip: 26, slots: 2, tile:  | N1385; N1107 |
+| SN113 | a mark on the map for each event (N1389; the rule of thumb behind it, N1390; E3965): the Words book's line, by its place there, that tells the event in the log, | {trade.sold: {icon: gold, good: true, at: BCR1, page: trade, n: 1}, trade.ally: {icon: gold, good: true, at: BCR1, page: trade, n: 1}, trade | N1389; N1390 |
 
 ## shells
 
@@ -4711,6 +4723,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O263 | Elephant armor | {at: BM3, line: Elephant, age: 2, cost: {gold: 420, iron: 300}, time: 60, fx: [{s: armor, k: [UM12, UM21], min: 0.65}], when: 100 AD, w: 6} | QCA; N576; N577; N1307 |
 | O264 | Ship's guns | {at: BCT2, line: Warships, age: 4, cost: {wood: 560, gold: 380}, time: 88, fx: [{s: hp, k: UB2, p: 0.6}, {s: atk, k: UB2, a: 30}, {s: rng, k | QCA; N684; N693; N1140 |
 | O265 | Broadside | {at: BCT2, line: Warships, age: 5, cost: {wood: 700, gold: 480}, time: 100, fx: [{s: hp, k: UB2, p: 0.5}, {s: atk, k: UB2, a: 40}, {s: rng,  | QCA; N684; N693; N1140; N1348 |
+| O266 | Shore engines | {at: BW3, line: Towers, age: 2, cost: {wood: 200, gold: 100}, time: 41, fx: [{s: shore, a: 1}], when: 213 BC, w: 5} | QCA; N1393; N1392 |
 
 ## units
 

@@ -370,7 +370,7 @@ FK.on('start', () => { wellSet = false; /* E3604 */ result = FK.near = null; emg
   for (const side of D.players) villagersOf(side).forEach((u, i) => { const f = bestFind(u, D.first.jobs[i] || D.first.rest); if (f) gatherAt(u, f); }); });
 // E436
 const DG = D.danger, FL = D.flee, AL = D.alarm, AW = fromBook('words').alarm, EW = fromBook('words').end, T0 = D.tile, scares = {}, fell = new Set(), rang = new Set(), BEST = 'fk.best', RC = D.alarmReach, SW = fromBook('words').shelter, HITS = {}, RING = {}; let emg = {}, warnT; // E3160
-const tell = (w, o = {}, m) => FK.fire('say', w.replace(/\{(\w+)\}/g, (_, x) => o[x] ?? ''), m);
+const tell = (w, o = {}, m) => FK.fire('say', w.replace(/\{(\w+)\}/g, (_, x) => o[x] ?? ''), { ...m, w, o } /* E3965 */);
 const raised = (t) => { t.held = bell + D.wonderHold; tell(EW.built[+(t.side !== ME)], { m: Math.round(D.wonderHold / MINUTE), side: EW.sides[t.side] }, { grp: t.side === ME ? 'realm' : 'war' }); if (t.side !== ME) FK.fire('event', 'wonder', t); }; // E3533
 const threat = (v) => !v.gone && !v.inside && FK.tix(v).Fight && !FK.tix(v).Gather && !FK.tix(v).Prey && !WAR.stat(v).bonly && (!!soldier(v.code) || !SIDES[v.side]), foeOf = (side, v) => threat(v) && WAR.isFoe(side, v); // E437
 const unsafe = (t, side) => t.kind !== 'bld' && (FK.DANGER[side] || [])[FK.tileAt(t.bx, t.by)] >= DG.unsafe, tower = (side, t) => D.tower[t.code] && up(t) && SIDES[t.side] && WAR.atWar(side, t.side);
