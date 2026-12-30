@@ -932,6 +932,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3918** soldiers jump to idle as villagers do (the pipeline's line 14; his ruling of Dec 27 16:01, N950). Th · N950
 - **E1249** the idle villagers (idle or waiting, not inside); Idle n over People: a tap jumps the camera to the 
 - **E3702** Train's refusals, each with a remedy that works (the review of Dec 24, finding M13; N890; the world' · N890 · D128 (N176)
+- **E3948** a route laid with the wall tool (Albert, Dec 29, N1028: "Can we repurpose the wall building as a too · N1028 · N1031
 - **E2848** Where a bridge may be laid, and laying a whole one (v142). A piece must be free, on water too deep t
 - **E332** who trains a kind: the building with the shortest line; walls are laid as lines; walls and gates sho
 - **E2902** The Map pad on the Start sheet (v163; N637; v164, Albert, Dec 10 15:29: "I'd put them top right wher · N637
@@ -1047,6 +1048,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
 - **E3943** soldiers and war boats stay picked after an order (Albert, Dec 29, N1028: "Why does holding a group, · N1028 · N329 · N435
 - **E3821** (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick fro
+- **E3950** the class box goes through what is on the screen, and the picture does not move (Albert, Dec 29, N10 · N1028
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
 - **E3893** a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: "We need a wa · N971 · D465 (N591)
 - **E3820** the War card's box for his war boats (Albert, Dec 24, N868: war boats "need their own slot" on the a · N868 · N937 · J175 (N868, N937)
@@ -1832,6 +1834,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3663** A band sent home, or sent to help, goes a man at a time (N874; the same fault as E999 mended for ord · N874 · D372 (N325)
 - **E3944** nobody walks back to join the road (Albert, Dec 29, N1028: "sometimes they go back to meet their fri · N1028 · D372 (N325)
 - **E1000** the route of an order: the soldier nearest the middle of the group finds the way once; each other so · D372 (N325) · N447
+- **E3949** the road of a route: the group's one road (E1000) is found from pin to pin and joined, and the band 
 - **E3937** marching in ranks (Albert, Dec 29, N1028: "they come at me single file"; "Neither they, nor I, can m · N1028 · N1029
 - **E3938** the files' own lines beside the road: every D769 step tiles, how far open ground of the road's own k · D769 (N1028, N1029)
 - **E3939** a Move over a road longer than D769 far tiles, by its least men or more: the formation he chose is l · D769 (N1028, N1029)

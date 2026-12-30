@@ -952,6 +952,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1028 |  | Albert, Dec 29 2026. At 21:51, after his v310 match: \Yes they don't fight right… they come at me single file. They get to me. They get scar | opened |
 | N1029 |  | Marching in ranks. Josephus, Jewish War 3.124 (Whiston; studylight.org, read Dec 29 2026 in the search's extract): Vespasian's main body mar | opened |
 | N1030 |  | Training oxen. The Sierra Leone Work Oxen Programme (fao.org/4/x5483b/x5483b10.htm, read Dec 29 2026 in the search's extract): training norm | opened |
+| N1031 |  | The general's route. Vegetius 3.6 (classicsforall.org.uk, CfA Bellaria 105, read Dec 29 2026 in the search's extract): a general is first to | opened |
 
 ## colours
 
@@ -3108,6 +3109,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3945 |  | a beaten wave remembers the mark it was sent at as well as where its men stood (N1028; in his v310 match 50 of 70 waves went to the same two |  |
 | E3946 |  | a Pasture's first pair of oxen is ready after its training (D741 train), not at the next spring (Albert, Dec 29, N1028: \And oxen. I can't f |  |
 | E3947 |  | a band falls in again (N1028). Men who stop on the march to fight, a wild beast on their road as well as a foe, went on one by one, each by  |  |
+| E3948 |  | a route laid with the wall tool (Albert, Dec 29, N1028: \Can we repurpose the wall building as a tool to plot routes for units?\; line 15 of |  |
+| E3949 |  | the road of a route: the group's one road (E1000) is found from pin to pin and joined, and the band walks it in its ranks however short or f |  |
+| E3950 |  | the class box goes through what is on the screen, and the picture does not move (Albert, Dec 29, N1028: \When I said cycle through members o |  |
 
 ## ground
 
@@ -4540,7 +4544,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J58 | short names for a cell of the dock: a name too wide for a cell even drawn narrower (SN44) is shown by its short form here; the full name stays in its own book,  | {Charcoal burning: Charcoal, Threshing sledge: Threshing, Rollers and sledges: Rollers, Treadwheel crane: Treadwheel, Chimney and fireplace: | N385; N683 |
 | J59 | the Help card's words (N64, N387; mock 7): its title and the door's word; its six tabs, in order; a short name for a cell for each tip (J25, by its key) and eac | {title: Help, tabs: [Tips, Units, Buildings, Research, Ages, Peoples], tips: {full: Houses, more: Villagers, wood: Wood, idle: Idle, barrack | N387 |
 | J60 | the building card's words (Design 13, N390): say, the button's word for the chosen cell's verb (go for any other); cancel, the button on a cell at work; noIdle  | {say: {train: Train, research: Learn, ageUp: Learn, pick: Place, sell: Sell, sellK: Sell, buy: Buy, zeal: Call, muster: Muster, fromCard: Bu | N390 |
-| J61 | the mold's words (Design 14, N391): the Jobs / Build toggle, the left word of a card that plants (all fields) or builds, the villager card's buttons (Dismiss ta | {modes: [Jobs, Build], warTab: War, build: Build, go: Go, cancel: Exit, dismiss: Dismiss, ladder: Ladder, mine: Mine, alight: Fire ship, sto | N391; N410; N414; N433; N465; N556; N565; N600; N979 |
+| J61 | the mold's words (Design 14, N391): the Jobs / Build toggle, the left word of a card that plants (all fields) or builds, the villager card's buttons (Dismiss ta | {modes: [Jobs, Build], warTab: War, build: Build, go: Go, cancel: Exit, dismiss: Dismiss, ladder: Ladder, mine: Mine, alight: Fire ship, sto | N391; N410; N414; N433; N465; N556; N565; N600; N979; N1028 |
 | J62 | the clock's season names, in the order of the year from spring (index.html's seasonName, for the ribbon; they were typed in the code, N557) | [Spring, Summer, Autumn, Winter] | N557 |
 | J63 | the Weather sheet (Albert, Dec 8 2026 00:27: "We will need a time / season / weather / precipitation/ wind vane and weather legend"; 00:31 and 00:36: every pena | {title: Weather, day: {season}, day {d} of {n} · {clock}, rows: {air: Air, sky: Sky, wind: Wind, sea: At sea, snow: Snow lying, ice: Ice, ah | N620; N684; N771 |
 | J64 | the exchange sheet (Albert, Dec 7 2026: "Make it exciting - stock market like ... Rowdy. Fun. Engaging. Dynamic. Playful."): the board's marks (a ware's price a | {title: The exchange, open: Prices, at: {pct}%, arrow: [▼, •, ▲], line: {name} stands at {pct}% of its usual price{why}., because: : , and:  | N622 |
