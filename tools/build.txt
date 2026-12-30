@@ -1,16 +1,5 @@
-# Build (v315: armies, on his "go build" of Dec 29 22:01, N1028: both sides march in ranks, a rival's wave judged with its allies, soldiers stay picked, nobody walks back to join the road, beaten marks shunned, oxen ready after training; the pipeline's lines 7 and 19 in part)
-dd78c6f
-ai.js
-combat.js
-econ.js
-menu.js
-books/measure.js
-books/words.js
-books/comments.js
-books/citations.js
-tools/check.py
+# Build (v315's record)
+d1470a0
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
