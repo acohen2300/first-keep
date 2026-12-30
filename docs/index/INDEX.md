@@ -1658,7 +1658,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E227 |  | First Keep v100 · combat.js (floor 10): health, the blow (QBO, QBT), the foe (QAG, QAF), nerve and the rout (QAI, QAO, QBQ), a soldier's day |  |
 | E228 |  | tiles from a unit to a thing: to a building's footprint, in the grid's frame |  |
 | E229 |  | gone: pulled down (econ marks it) or dead (die marks it) |  |
-| E230 |  | the blow's strength (Mid's dmgOf): its blow after research, blades worn by frost, rain or snow (D234, its research a share), a mounted shape |  |
+| E230 |  | the blow's strength (Mid's dmgOf): its blow after research, bowstrings slack in rain or snow (D234, its research a share), a mounted shape's |  |
 | E231 |  | a blow lands (QBO); it shakes the struck one's nerve by where it comes from (QAI), sends it off by the impact (QBT), throws sparks and, from |  |
 | E232 |  | QAF and QAG the foe (Mid's unitPower, groupPower, canBeat, foeValue): one its group can beat first (Lanchester: its side near summed against |  |
 | E233 |  | the best foe in reach (Mid's bestFoe), the nearest one (nearestFoe, round any point), the nearest foe building (nearestFoeBld; the widest on |  |
@@ -3788,7 +3788,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D231 | a soldier's nerve, 1 when steady (Albert, Nov 10 18:55: soldiers ran like big babies; measured 10 v 10, the first ran at 7.8 s with one dead a side: a blow no l | {full: 1, kill: 0.04, odds: 0.02, crowd: 10, outnumbered: 1.5, tau: 15, shelter: 1.5, shelterR: 6, routHit: 1.5, after: 0.6, wild: 0.5, flee | QAI; QP; QAO; N188; N76; N16; N1025 |
 | D232 | where a blow comes from: a comrade within cover tiles on that side covers it; the line's facing sums those within line tiles; a blow is from behind past the beh | {cover: 3, line: 4, cos: 0.5, behind: -0.5, melee: 2} | QBO; N188 |
 | D233 | a building that falls pays its destroyer this share of its price (Mid's PLUNDER) | 0.25 | N188 |
-| D234 | blades brittle in frost and rusted in rain or snow strike this much less, less each research's share (Mid's CLIMATE.wear; Tempering, Oiled steel) | 0.15 | QCA; N188; N1060 |
+| D234 | bows and crossbows in rain or falling snow strike this much less, less each research's share: at Crécy a shower slackened the crossbows' strings and their bolts | 0.15 | QCA; N188; N1060 |
 | D235 | a soldier at home fights within this many tiles of its post or its Town Center (Mid's YARD) | 32 | N188 |
 | D236 | a shooter reloading steps back back tiles from a blade within near, for hold seconds (Mid's KITE) | {near: 4.5, back: 2.8, hold: 0.5} | N188 |
 | D237 | (Dec 22, P18 item 172; his N804: "The town center isn't a place for healing": no longer read by the game; a man at rest mends anywhere above the wounds line, D7 | {r: 7} | QP; N188; N16 |
@@ -4431,11 +4431,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O6 | Sawmill | {at: BI2, line: Felling, age: 4, cost: {food: 470, wood: 310}, time: 77, fx: [{s: rate, k: BCL2, p: 0.3}], need: [windmill], when: 1500s, w: | QCA; N160; N1268 |
 | O7 | Coppicing | {at: BI2, line: Woodland, age: 0, cost: {food: 50, wood: 30}, time: 17, fx: [{s: rate, k: BCL2, p: 0.25}], when: 4000 BC, w: 4} | QCA; N160; N1066 |
 | O8 | Pollarding | {at: BI2, line: Woodland, age: 1, cost: {food: 70, wood: 50}, time: 21, fx: [{s: rate, k: BCL2, p: 0.1}], when: Bronze age, w: 2} | QCA; N160 |
-| O9 | Forest law | {at: BI2, line: Woodland, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: limit, k: BCL2, a: 2}], when: 1100s, w: 4} | QCA; N160; N1270; N1271 |
+| O9 | Sown woods | {at: BI2, line: Woodland, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: limit, k: BCL2, a: 2}], when: 1368, w: 4} | QCA; N160; N1270; N1271 |
 | O10 | Plantations | {at: BI2, line: Woodland, age: 4, cost: {food: 350, wood: 230}, time: 61, fx: [{s: rate, k: BCL2, p: 0.2}], when: 1600s, w: 4} | QCA; N160; N1271 |
+| O13 | Wagons | {at: BI2, line: Carpentry, age: 1, cost: {food: 120, wood: 80}, time: 32, fx: [{s: carry, k: UV, a: 3}], when: 3500 BC, w: 5} | QCA; N160; N1272; N1254 |
 | O11 | Timber framing | {at: BI2, line: Carpentry, age: 1, cost: {food: 100, wood: 70}, time: 28, fx: [{s: room, k: BR1, a: 1}], when: 2000 BC, w: 5} | QCA; N160; N1218 |
-| O12 | Charcoal burning | {at: BI2, line: Carpentry, age: 3, cost: {food: 260, wood: 180}, time: 52, fx: [{s: make, k: iron, p: 0.15}], when: 1000 BC, w: 5} | QCA; N160; N1112; N1066 |
-| O13 | Wagons | {at: BI2, line: Carpentry, age: 3, cost: {food: 260, wood: 180}, time: 52, fx: [{s: carry, k: UV, a: 3}], when: 1000s, w: 5} | QCA; N160; N1272; N1254 |
+| O12 | Charcoal burning | {at: BI2, line: Carpentry, age: 2, cost: {food: 170, wood: 110}, time: 38, fx: [{s: make, k: iron, p: 0.15}], when: 1000 BC, w: 5} | QCA; N160; N1112; N1066 |
 | O14 | Log driving | {at: BI2, line: Carpentry, age: 4, cost: {food: 310, wood: 210}, time: 55, fx: [{s: rate, k: BCL2, p: 0.15}], when: 1500s, w: 3} | QCA; N160; N1066 |
 | O15 | Sickles | {at: BI1, line: Harvest, age: 0, cost: {food: 50, wood: 40}, time: 18, fx: [{s: rate, k: BCL1, p: 0.1}], when: 9000 BC, w: 5} | QCA; N160; N1273 |
 | O16 | Threshing sledge | {at: BI1, line: Harvest, age: 0, cost: {food: 80, wood: 50}, time: 24, fx: [{s: rate, k: BCL1, p: 0.1}], when: 6000 BC, w: 3} | QCA; N160 |
@@ -4445,7 +4445,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O20 | Heavy plow | {at: BI1, line: Harvest, age: 3, cost: {food: 340, wood: 230}, time: 64, fx: [{s: rate, k: BCL1, p: 0.15}], when: 1000s, w: 8} | QCA; N160; N1275; N1105 |
 | O21 | Windmill | {at: BI1, line: Harvest, age: 3, cost: {food: 430, wood: 290}, time: 71, fx: [{s: rate, k: BCL1, p: 0.1}], when: 1185, w: 6} | QCA; N160; N161; N776; N777 |
 | O22 | Seed drill | {at: BI1, line: Harvest, age: 4, cost: {food: 430, wood: 290}, time: 71, fx: [{s: rate, k: BCL1, p: 0.15}], when: 1701, w: 6} | QCA; N160; N1276; N1135 |
-| O23 | Bread ovens | {at: BI1, line: Stores, age: 1, cost: {food: 90, wood: 60}, time: 26, fx: [{s: rate, k: BCL1, p: 0.1}], when: 3000 BC, w: 4} | QCA; N160; N1135; N1356 |
+| O23 | Bread ovens | {at: BI1, line: Stores, age: 1, cost: {food: 90, wood: 60}, time: 26, fx: [{s: spoil, c: 0.1}], when: 3000 BC, w: 4} | QCA; N160; N1135; N1356 |
 | O24 | Stone granary | {at: BI1, line: Stores, age: 1, cost: {food: 110, wood: 70}, time: 30, fx: [{s: plague, c: 0.5}], need: [masonry], when: 2500 BC, w: 6} | QCA; N160; N1276 |
 | O25 | Wheelbarrow | {at: BI1, line: Stores, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: carry, k: UV, a: 5}], when: 1100s, w: 4} | QCA; N160; N1105; N1135 |
 | O26 | Antler picks | {at: BI3, line: Digging, age: 0, cost: {food: 50, stone: 30}, time: 17, fx: [{s: rate, k: R3, p: 0.2}, {s: rate, k: R2, p: 0.2}], when: 4000 | QCA; N160; N1279 |
@@ -4458,8 +4458,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O33 | Masonry | {at: BI3, line: Building, age: 1, cost: {food: 120, stone: 80}, time: 32, fx: [{s: hp, k: B, p: 0.3}], when: 2600 BC, w: 7} | QCA; N160; N1218; N1282 |
 | O34 | Ventilation | {at: BI3, line: Building, age: 4, cost: {food: 310, stone: 210}, time: 55, fx: [{s: rate, k: R4, p: 0.2}], when: 1500s, w: 3} | QCA; N160; N1281 |
 | O35 | Iron wedges | {at: BCL4, line: Cutting, age: 2, cost: {wood: 150, iron: 100}, time: 35, fx: [{s: rate, k: BCL4, p: 0.2}], need: [iron], when: 500 BC, w: 4 | QCA; N160; N1282 |
+| O37 | Stone saws | {at: BCL4, line: Cutting, age: 2, cost: {wood: 180, iron: 120}, time: 41, fx: [{s: rate, k: BCL4, p: 0.2}], need: [noria], when: late 200s,  | QCA; N160; N1268 |
 | O36 | Steel chisels | {at: BCL4, line: Cutting, age: 3, cost: {wood: 210, iron: 140}, time: 44, fx: [{s: rate, k: BCL4, p: 0.15}], when: 1200s, w: 3} | QCA; N160; N1218 |
-| O37 | Stone saws | {at: BCL4, line: Cutting, age: 4, cost: {wood: 350, iron: 230}, time: 61, fx: [{s: rate, k: BCL4, p: 0.2}], need: [sawmill], when: 1500s, w: | QCA; N160; N1268 |
 | O38 | Rollers and sledges | {at: BCL4, line: Hauling, age: 2, cost: {wood: 130, iron: 90}, time: 32, fx: [{s: carry, k: UV, a: 2}], when: 2500 BC, w: 3} | QCA; N160; N1282 |
 | O39 | Treadwheel crane | {at: BCL4, line: Hauling, age: 3, cost: {wood: 290, iron: 190}, time: 56, fx: [{s: rate, k: BCL4, p: 0.2}], when: 1200s, w: 6} | QCA; N160; N1105; N1106 |
 | O40 | Tally sticks | {at: BTC1, line: Household, age: 0, cost: {food: 40, gold: 30}, time: 15, fx: [{s: time, k: O, c: 0.05}], when: 20,000 BC, w: 3} | QCA; N160; N1135 |
@@ -4471,7 +4471,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O46 | Ice house | {at: BR1, line: Dwelling, age: 2, cost: {wood: 80, stone: 120}, time: 32, fx: [{s: rate, k: MW1, p: 0.15}, {s: rate, k: R6, p: 0.15}, {s: sp | QCA; N160; N170; N1286 |
 | O47 | Chimney and fireplace | {at: BR1, line: Dwelling, age: 3, cost: {wood: 120, stone: 180}, time: 40, fx: [{s: warm, a: 0.05}, {s: chill, c: 0.5}], when: 1100s, w: 5} | QCA; N160; N1105 |
 | O48 | Calendar | {at: BTC1, line: Watch, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: rate, k: BCL1, p: 0.05}, {s: time, k: O, c: 0.05}], need: [ | QCA; N160; N1108 |
-| O49 | Town watch | {at: BTC1, line: Watch, age: 3, cost: {food: 90, gold: 60}, time: 26, fx: [{s: rng, k: BTC1, a: 1.5}], when: 1200s, w: 4} | QCA; N160; N1287 |
+| O49 | Town watch | {at: BTC1, line: Watch, age: 3, cost: {food: 90, gold: 60}, time: 26, fx: [{s: sight, k: BTC1, a: 1.5}], when: 1200s, w: 4} | QCA; N160; N1287 |
 | O50 | Civic pride | {at: BTC1, line: Watch, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: shelter, p: 1}], when: 1300s, w: 4} | QCA; N160 |
 | O51 | Lanterns | {at: BTC1, line: Watch, age: 3, cost: {wood: 200, gold: 120}, time: 40, fx: [{s: lamp, k: B, a: 0.6}], when: 1417, w: 4} | QCA; N160; N1109 |
 | O52 | Writing | {at: BP1, line: Letters, age: 1, cost: {wood: 150, gold: 100}, time: 39, fx: [{s: time, k: O, c: 0.15}], when: 3200 BC, w: 10} | QCA; N160; N1274 |
@@ -4489,86 +4489,86 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O62 | Printing press | {at: BP2, line: Learning, age: 4, cost: {stone: 360, gold: 550}, time: 87, fx: [{s: time, k: O, c: 0.32}], when: 1450s, w: 9} | QCA; N160; N1290; N1110; N1111 |
 | O63 | Optics | {at: BP2, line: Learning, age: 4, cost: {stone: 290, gold: 430}, time: 71, fx: [{s: sight, k: *, a: 2.0}], need: [press], when: 1608, w: 6} | QCA; N160; N1274; N762 |
 | O64 | Seed selection | {at: BI1, line: Soil, age: 0, cost: {food: 60, wood: 40}, time: 19, fx: [{s: soil, a: 0.1}], when: 8000 BC, w: 6} | QCA; N160; N170; N1276 |
-| O65 | Irrigation | {at: BI1, line: Soil, age: 1, cost: {food: 200, wood: 130}, time: 44, fx: [{s: soil, a: 0.15}], when: 3000 BC, w: 7} | QCA; N160; N170; N1277; N1135 |
-| O66 | Manuring | {at: BI1, line: Soil, age: 1, cost: {food: 90, wood: 60}, time: 26, fx: [{s: soil, a: 0.1}], when: 2000 BC, w: 4} | QCA; N160; N170; N1278; N1359 |
+| O66 | Manuring | {at: BI1, line: Soil, age: 0, cost: {food: 80, wood: 50}, time: 24, fx: [{s: soil, a: 0.1}], when: about 6000 BC, w: 4} | QCA; N160; N170; N1278; N1359 |
+| O65 | Irrigation | {at: BI1, line: Soil, age: 1, cost: {food: 200, wood: 130}, time: 44, fx: [{s: rate, k: BCL1, p: 0.15}], when: 3000 BC, w: 7} | QCA; N160; N170; N1277; N1135 |
 | O67 | Crop rotation | {at: BI1, line: Soil, age: 3, cost: {food: 340, wood: 230}, time: 64, fx: [{s: rate, k: BCL1, p: 0.2}, {s: limit, k: BCL1, a: 3}], when: 800 | QCA; N160; N170; N29; N1105 |
 | O68 | Enclosure | {at: BI1, line: Soil, age: 4, cost: {food: 390, wood: 260}, time: 66, fx: [{s: limit, k: BCL1, a: 3}], when: 1500s, w: 5} | QCA; N160; N170; N1276 |
 | O69 | New World crops | {at: BI1, line: Soil, age: 4, cost: {food: 510, wood: 340}, time: 82, fx: [{s: rate, k: BCL1, p: 0.2}], need: [deepboats], when: 1570s, w: 8 | QCA; N160; N170; N1276; N1360 |
 | O70 | Fish traps | {at: BCT2, line: Fishing, age: 0, cost: {food: 30, wood: 40}, time: 15, fx: [{s: rate, k: MW1, p: 0.15}], when: 8000 BC, w: 3} | QCA; N160; N170; N1295 |
-| O71 | Nets | {at: BCT2, line: Fishing, age: 0, cost: {food: 70, wood: 100}, time: 28, fx: [{s: rate, k: MW1, p: 0.3}], when: 6000 BC, w: 5} | QCA; N160; N170; N1296 |
+| O71 | Nets | {at: BCT2, line: Fishing, age: 0, cost: {food: 70, wood: 100}, time: 28, fx: [{s: rate, k: MW1, p: 0.3}], when: 8300 BC, w: 5} | QCA; N160; N170; N1296 |
 | O72 | Salting | {at: BCT2, line: Fishing, age: 2, cost: {food: 110, wood: 170}, time: 38, fx: [{s: rate, k: MW1, p: 0.2}, {s: spoil, c: 0.5}], when: 300 BC, | QCA; N160; N170; N1295 |
+| O74 | Trawl nets | {at: BCT2, line: Fishing, age: 3, cost: {food: 190, wood: 290}, time: 56, fx: [{s: rate, k: MW1, p: 0.2}], when: 1376, w: 4} | QCA; N160; N170; N1297 |
 | O73 | Decked boats | {at: BCT2, line: Fishing, age: 3, cost: {food: 190, wood: 290}, time: 56, fx: [{s: rate, k: MW1, p: 0.3}, {s: ship, k: Float, c: 0.5}], when | QCA; N160; N170; N684; N1295 |
-| O74 | Trawl nets | {at: BCT2, line: Fishing, age: 4, cost: {food: 230, wood: 350}, time: 61, fx: [{s: rate, k: MW1, p: 0.2}], when: 1376, w: 4} | QCA; N160; N170; N1297 |
-| O75 | Dugout canoes | {at: BCT2, line: Harbour, age: 0, cost: {food: 30, wood: 50}, time: 17, fx: [{s: rate, k: MW1, p: 0.1}], when: 8000 BC, w: 4} | QCA; N160; N170; N1135 |
-| O76 | Sails | {at: BCT2, line: Harbour, age: 1, cost: {food: 80, wood: 120}, time: 32, fx: [{s: rate, k: MW1, p: 0.15}, {s: spd, k: Float, p: 0.15}], when | QCA; N160; N170; N645; N1135 |
-| O77 | Harbor works | {at: BCT2, line: Harbour, age: 2, cost: {food: 110, wood: 170}, time: 38, fx: [{s: hp, k: BCT2, p: 0.5}, {s: mend, k: Float, p: 1}], need: [ | QCA; N160; N170; N684; N1135 |
-| O78 | Compass | {at: BCT2, line: Harbour, age: 3, cost: {food: 210, wood: 320}, time: 60, fx: [{s: sight, k: [UV, US4, UT1], a: 3}, {s: nav, k: Float, a: 1} | QCA; N160; N170; N684; N1105 |
-| O79 | Lighthouse | {at: BCT2, line: Harbour, age: 4, cost: {food: 210, wood: 310}, time: 55, fx: [{s: sight, k: BCT2, a: 6}, {s: beam, k: BCT2, a: 60}], when:  | QCA; N160; N170; N684; N1298; N1135 |
+| O75 | Dugout canoes | {at: BCT2, line: Harbor, age: 0, cost: {food: 30, wood: 50}, time: 17, fx: [{s: rate, k: MW1, p: 0.1}], when: 8000 BC, w: 4} | QCA; N160; N170; N1135 |
+| O76 | Sails | {at: BCT2, line: Harbor, age: 1, cost: {food: 80, wood: 120}, time: 32, fx: [{s: rate, k: MW1, p: 0.15}, {s: spd, k: Float, p: 0.15}], when: | QCA; N160; N170; N645; N1135 |
+| O77 | Harbor works | {at: BCT2, line: Harbor, age: 2, cost: {food: 110, wood: 170}, time: 38, fx: [{s: hp, k: BCT2, p: 0.5}, {s: mend, k: Float, p: 1}], need: [m | QCA; N160; N170; N684; N1135 |
+| O79 | Lighthouse | {at: BCT2, line: Harbor, age: 2, cost: {food: 120, wood: 180}, time: 41, fx: [{s: sight, k: BCT2, a: 6}, {s: beam, k: BCT2, a: 60}], when: a | QCA; N160; N170; N684; N1298; N1135 |
+| O78 | Compass | {at: BCT2, line: Harbor, age: 3, cost: {food: 210, wood: 320}, time: 60, fx: [{s: nav, k: Float, a: 1}], when: 1100s, w: 7} | QCA; N160; N170; N684; N1105 |
 | O80 | Fieldcraft | {at: BM1, line: March, age: 0, cost: {food: 40, gold: 30}, time: 15, fx: [{s: sight, k: [Foot, Archers], a: 1}], when: Stone age, w: 3} | QCA; N160; N173; N1266 |
 | O200 | Marching camps | {at: BM1, line: March, age: 2, cost: {food: 100, gold: 70}, time: 28, fx: [{s: rest, p: 0.3}], when: 400 BC, w: 5} | QCA; N160; N198; N1236; N992; N200; N1362 |
 | O81 | Forced marches | {at: BM1, line: March, age: 2, cost: {food: 170, gold: 110}, time: 38, fx: [{s: spd, k: [Foot, Archers], p: 0.08}], when: 200 BC, w: 5} | QCA; QCB; N160; N173; N1299; N1352 |
-| O82 | Wool cloaks | {at: BM1, line: March, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: cold, c: 0.5}], need: [spinwheel], when: 1000s, w: 4} | QCA; N160; N173; N1300 |
+| O82 | Wool cloaks | {at: BM1, line: March, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: cold, c: 0.5}], need: [looms], when: 58 BC, w: 4} | QCA; N160; N173; N1300 |
 | O83 | Oiled cloaks | {at: BM1, line: March, age: 4, cost: {food: 310, gold: 210}, time: 55, fx: [{s: wet, c: 0.5}], need: [warmclothes], when: 1500s, w: 3} | QCA; N160; N173 |
 | O84 | Roads | {at: BP2, line: Weather, age: 2, cost: {stone: 130, gold: 200}, time: 44, fx: [{s: mud, c: 0.5}, {s: trade, p: 0.15}], when: 300 BC, w: 7} | QCA; QCB; N160; N173; N1127; N1134 |
 | O85 | Field drains | {at: BP2, line: Weather, age: 2, cost: {stone: 110, gold: 170}, time: 38, fx: [{s: mud, c: 0.3}], when: 100 BC, w: 5} | QCA; QCB; N160; N173 |
+| O87 | Crampons | {at: BP2, line: Weather, age: 2, cost: {stone: 120, gold: 180}, time: 41, fx: [{s: studs, k: [UV, Foot, Archers, Engines, US1, US2, US3], a: | QCA; QCB; N160; N173; N1302 |
 | O86 | Snow clearing | {at: BP2, line: Weather, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: snow, c: 0.5}], when: 1200s, w: 4} | QCA; QCB; N160; N173; N1301 |
-| O87 | Crampons | {at: BP2, line: Weather, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: studs, k: [UV, Foot, Archers, Engines, US1, US2, US3], a: | QCA; QCB; N160; N173; N1302 |
 | O88 | Shields | {at: BM1, line: Ranks, age: 1, cost: {food: 50, gold: 40}, time: 18, fx: [{s: armor, k: [Foot, Archers], min: 0.92}], when: 3000 BC, w: 5} | QCA; N160; N176; N1236; N1146; N1147 |
 | O89 | Spear wall | {at: BM1, line: Ranks, age: 1, cost: {food: 100, gold: 70}, time: 28, fx: [{s: hp, k: UM1, p: 0.1}], when: 2500 BC, w: 5} | QCA; N160; N176; N1146; N1147; N1225 |
-| O90 | Drill | {at: BM1, line: Ranks, age: 1, cost: {food: 110, gold: 70}, time: 30, fx: [{s: hp, k: UM, p: 0.15}], when: 700 BC, w: 6} | QCA; N160; N176; N1299; N1002 |
+| O90 | Drill | {at: BM1, line: Ranks, age: 1, cost: {food: 110, gold: 70}, time: 30, fx: [{s: hp, k: [Foot, Archers, Horse, UM23], p: 0.15}], when: 700 BC, | QCA; N160; N176; N1299; N1002 |
 | O91 | Phalanx | {at: BM1, line: Ranks, age: 2, cost: {food: 200, gold: 130}, time: 44, fx: [{s: hp, k: UM1, p: 0.25}, {s: atk, k: UM1, a: 2}], rank: {k: UM1 | QCA; N160; N176; N602; N1001 |
 | O92 | Legion | {at: BM1, line: Ranks, age: 2, cost: {food: 220, gold: 150}, time: 47, fx: [{s: hp, k: [Foot, Archers], p: 0.1}, {s: atk, k: [Foot, Archers] | QCA; N160; N176; N1304; N1353 |
 | O93 | Halberd | {at: BM1, line: Ranks, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: hp, k: UM1, p: 0.15}, {s: atk, k: UM1, a: 1}], rank: {k: UM1 | QCA; N160; N176; N1305 |
 | O94 | Men-at-arms | {at: BM1, line: Swords, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: hp, k: UM6, p: 0.3}, {s: atk, k: UM6, a: 3}], rank: {k: UM6 | QCA; N160; N176; N1306 |
 | O95 | Pike square | {at: BM1, line: Ranks, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: hp, k: UM1, p: 0.1}, {s: atk, k: UM1, a: 2}], rank: {k: UM1, | QCA; N160; N176; N1152; N1141 |
-| O96 | Tercio | {at: BM1, line: Ranks, age: 4, cost: {food: 470, gold: 310}, time: 77, fx: [{s: hp, k: [Foot, Archers], p: 0.15}], need: [volley], when: 153 | QCA; N160; N176; N1152; N1009; N1354 |
+| O96 | Tercio | {at: BM1, line: Ranks, age: 4, cost: {food: 470, gold: 310}, time: 77, fx: [{s: hp, k: [Foot, Archers], p: 0.15}], need: [musket], when: 153 | QCA; N160; N176; N1152; N1009; N1354 |
 | O97 | Bayonet | {at: BM1, line: Ranks, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: atk, k: UM9, a: 3}], need: [musket], when: 1670s, w: 6} | QCA; N160; N176; N1140; N1354 |
-| O98 | Slings | {at: BM2, line: Shot, age: 1, cost: {wood: 80, gold: 50}, time: 24, fx: [{s: atk, k: UM7, a: 1}], when: 7000 BC, w: 3} | QCA; N160; N176; N1135; N1345; N1346 |
 | O99 | Composite bow | {at: BM2, line: Shot, age: 1, cost: {wood: 120, gold: 80}, time: 32, fx: [{s: rng, k: [UM2, UM8, UM11, UM18, UM20], a: 1.5}], when: 2000 BC, | QCA; N160; N176; N1305 |
-| O100 | Fire arrows | {at: BM2, line: Shot, age: 3, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: fire, k: [UM2, UM8, UM11, UM18, UM20, UB2], a: 1}], need: [co | QCA; N160; N176; N1015; N1012; N1140 |
+| O98 | Throwing strap | {at: BM2, line: Shot, age: 1, cost: {wood: 130, gold: 80}, time: 32, fx: [{s: rng, k: UM7, p: 0.58}], when: about 640 BC, w: 3} | QCA; N160; N176; N1135; N1345; N1346 |
+| O100 | Fire arrows | {at: BM2, line: Shot, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: fire, k: [UM2, UM8, UM11, UM18, UM20, UB2], a: 1}], need: [co | QCA; N160; N176; N1015; N1012; N1140 |
 | O101 | Bodkin points | {at: BM2, line: Shot, age: 3, cost: {wood: 150, gold: 100}, time: 35, fx: [{s: atk, k: [UM2, UM8, UM11, UM18, UM20], a: 1}], need: [iron], w | QCA; N160; N176 |
 | O102 | Crossbow drill | {at: BM2, line: Shot, age: 3, cost: {wood: 240, gold: 160}, time: 48, fx: [{s: atk, k: [UM8, UM18], a: 2}], when: 1200s, w: 4} | QCA; N160; N176; N1052; N1009 |
 | O103 | Longbow | {at: BM2, line: Shot, age: 3, cost: {wood: 290, gold: 190}, time: 56, fx: [{s: atk, k: UM2, a: 1}, {s: rng, k: UM2, a: 2.0}], rank: {k: UM2, | QCA; N160; N176; N1052 |
+| O125 | Dry strings | {at: BM2, line: Shot, age: 3, cost: {wood: 290, gold: 190}, time: 56, fx: [{s: wear, a: 1}], need: [longbow], when: 1346, w: 3} | QCA; N160; N176; N1060 |
 | O104 | Musket | {at: BM2, line: Shot, age: 4, cost: {wood: 510, gold: 340}, time: 82, fx: [{s: hp, k: UM9, p: 0.1}, {s: atk, k: UM9, a: 4}, {s: rng, k: UM9, | QCA; N160; N176; N1140 |
-| O105 | Volley fire | {at: BM2, line: Shot, age: 4, cost: {wood: 470, gold: 310}, time: 77, fx: [{s: atk, k: [UM9, UM14], a: 4}], need: [musket], when: 1590s, w:  | QCA; N160; N176; N1140; N1009; N1358 |
-| O106 | Horse breeding | {at: BM3, line: Horse, age: 1, cost: {food: 130, gold: 90}, time: 35, fx: [{s: spd, k: Riders, p: 0.12}, {s: spd, k: US4, p: 0.35}, {s: sigh | QCA; QCB; N160; N176; N1113; N1135 |
-| O107 | Bits and bridles | {at: BM3, line: Horse, age: 1, cost: {food: 80, gold: 50}, time: 24, fx: [{s: spd, k: Riders, p: 0.05}], when: 2000 BC, w: 3} | QCA; QCB; N160; N176; N1113 |
-| O108 | Saddles | {at: BM3, line: Horse, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: hp, k: Riders, p: 0.1}], when: 200 BC, w: 4} | QCA; N160; N176; N1113 |
-| O109 | Stirrups | {at: BM3, line: Horse, age: 2, cost: {food: 220, gold: 150}, time: 47, fx: [{s: atk, k: Riders, a: 1}], need: [saddles], when: 300s, w: 8} | QCA; N160; N176; N1113; N1105 |
-| O110 | Horseshoes | {at: BM3, line: Horse, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: studs, k: Riders, a: 1}, {s: mud, k: Riders, c: 0.2}], when: | QCA; QCB; N160; N176; N1105; N1308 |
-| O111 | Stud farms | {at: BM3, line: Horse, age: 4, cost: {food: 350, gold: 230}, time: 61, fx: [{s: train, k: Riders, c: 0.2}], when: 1500s, w: 4} | QCA; N160; N176; N1113 |
+| O105 | Volley fire | {at: BM2, line: Shot, age: 4, cost: {wood: 470, gold: 310}, time: 77, fx: [{s: rof, k: UM9, c: 0.2}], need: [musket], when: 1590s, w: 7} | QCA; N160; N176; N1140; N1009; N1358 |
+| O106 | Horse breeding | {at: BM3, line: Horse, age: 1, cost: {food: 130, gold: 90}, time: 35, fx: [{s: spd, k: Horse, p: 0.12}, {s: spd, k: US4, p: 0.35}, {s: sight | QCA; QCB; N160; N176; N1113; N1135 |
+| O107 | Bits and bridles | {at: BM3, line: Horse, age: 1, cost: {food: 80, gold: 50}, time: 24, fx: [{s: spd, k: Horse, p: 0.05}], when: 2000 BC, w: 3} | QCA; QCB; N160; N176; N1113 |
+| O108 | Saddles | {at: BM3, line: Horse, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: hp, k: Horse, p: 0.1}], when: 100s, w: 4} | QCA; N160; N176; N1113 |
+| O109 | Stirrups | {at: BM3, line: Horse, age: 2, cost: {food: 220, gold: 150}, time: 47, fx: [{s: atk, k: Horse, a: 1}], need: [saddles], when: 300s, w: 8} | QCA; N160; N176; N1113; N1105 |
+| O110 | Horseshoes | {at: BM3, line: Horse, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: studs, k: Horse, a: 1}, {s: mud, k: Horse, c: 0.2}], when: 9 | QCA; QCB; N160; N176; N1105; N1308 |
+| O111 | Stud farms | {at: BM3, line: Horse, age: 4, cost: {food: 350, gold: 230}, time: 61, fx: [{s: train, k: Horse, c: 0.2}], when: 1500s, w: 4} | QCA; N160; N176; N1113 |
 | O112 | Cavalry | {at: BM3, line: Cavalry, age: 2, cost: {food: 200, gold: 130}, time: 44, fx: [{s: hp, k: UM10, p: 0.15}, {s: spd, k: UM10, p: 0.12}], rank:  | QCA; QCB; N160; N176; N771; N1113 |
 | O113 | Knighthood | {at: BM3, line: Cavalry, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: hp, k: UM3, p: 0.2}, {s: atk, k: UM3, a: 2}, {s: spd, k: U | QCA; QCB; N160; N176; N771; N1105; N1141 |
-| O114 | Dragoons | {at: BM3, line: Cavalry, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: spd, k: Riders, p: 0.1}], need: [musket], when: 1600s, w:  | QCA; QCB; N160; N176; N771; N1113 |
-| O115 | Bronze | {at: BI9, line: Blades, age: 1, cost: {gold: 100}, time: 37, fx: [{s: atk, k: UM, a: 1}, {s: atk, k: [BTC1, BW3, BTC8], a: 1}], when: 3300 B | QCA; N160; N176; N1135; N1103 |
+| O114 | Dragoons | {at: BM3, line: Cavalry, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: spd, k: Horse, p: 0.1}], need: [musket], when: 1600s, w: 5 | QCA; QCB; N160; N176; N771; N1113 |
+| O115 | Bronze | {at: BI9, line: Blades, age: 1, cost: {gold: 100}, time: 37, fx: [{s: atk, k: [Foot, Archers, Horse, UM23], a: 1}, {s: atk, k: [BTC1, BW3, B | QCA; N160; N176; N1135; N1103 |
 | O116 | Socketed heads | {at: BI9, line: Blades, age: 1, cost: {gold: 60}, time: 26, fx: [{s: atk, k: UM1, a: 1}], when: 2000 BC, w: 4} | QCA; N160; N176; N1309 |
-| O117 | Iron working | {at: BI9, line: Blades, age: 1, cost: {gold: 240, iron: 160}, time: 50, fx: [{s: atk, k: UM, a: 2}, {s: atk, k: [BTC1, BW3, BTC8], a: 2}], w | QCA; N160; N176; N1112; N1309 |
-| O118 | Tempering | {at: BI9, line: Blades, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: wear, a: 0.5}], when: 1200s, w: 6} | QCA; N160; N176; N1310 |
-| O119 | Case hardening | {at: BI9, line: Blades, age: 4, cost: {gold: 350, iron: 230}, time: 61, fx: [{s: atk, k: UM, a: 1}], when: 1500s, w: 4} | QCA; N160; N176; N1311; N1355 |
-| O120 | Helmets | {at: BI9, line: Armour, age: 1, cost: {gold: 60}, time: 26, fx: [{s: armor, k: [Foot, Archers], min: 0.9}], when: 2500 BC, w: 4} | QCA; N160; N176; N1299 |
-| O121 | Leather armor | {at: BI9, line: Armour, age: 1, cost: {gold: 60}, time: 26, fx: [{s: armor, k: UM, min: 0.85}], kit: true, when: 2000 BC, w: 4} | QCA; N160; N176; N1311 |
-| O122 | Scale armor | {at: BI9, line: Armour, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: armor, k: Riders, min: 0.8}], when: 900 BC, w: 4} | QCA; N160; N176; N1212 |
-| O123 | Chain mail | {at: BI9, line: Armour, age: 2, cost: {gold: 180, iron: 120}, time: 41, fx: [{s: armor, k: UM, min: 0.7}], kit: true, need: [iron], when: 30 | QCA; N160; N176; N1312 |
-| O124 | Plate armor | {at: BI9, line: Armour, age: 3, cost: {gold: 320, iron: 210}, time: 60, fx: [{s: armor, k: UM, min: 0.6}], kit: true, need: [chain, bellows] | QCA; N160; N176; N1311 |
-| O125 | Oiled steel | {at: BI9, line: Armour, age: 4, cost: {gold: 310, iron: 210}, time: 55, fx: [{s: wear, a: 0.5}], need: [tempering], when: 1500s, w: 3} | QCA; N160; N176; N1060 |
+| O117 | Iron working | {at: BI9, line: Blades, age: 1, cost: {gold: 240, iron: 160}, time: 50, fx: [{s: atk, k: [Foot, Archers, Horse, UM23], a: 2}, {s: atk, k: [B | QCA; N160; N176; N1112; N1309 |
+| O118 | Tempering | {at: BI9, line: Blades, age: 1, cost: {gold: 250, iron: 160}, time: 48, fx: [{s: atk, k: [Foot, Archers, Horse, UM23], a: 1}], when: about 1 | QCA; N160; N176; N1310 |
+| O119 | Case hardening | {at: BI9, line: Blades, age: 4, cost: {gold: 350, iron: 230}, time: 61, fx: [{s: atk, k: [Foot, Archers, Horse, UM23], a: 1}], when: 1500s,  | QCA; N160; N176; N1311; N1355 |
+| O120 | Helmets | {at: BI9, line: Armor, age: 1, cost: {gold: 60}, time: 26, fx: [{s: armor, k: [Foot, Archers], min: 0.9}], when: 2500 BC, w: 4} | QCA; N160; N176; N1299 |
+| O121 | Leather armor | {at: BI9, line: Armor, age: 1, cost: {gold: 60}, time: 26, fx: [{s: armor, k: [Foot, Archers, Horse, UM23], min: 0.85}], kit: true, when: 20 | QCA; N160; N176; N1311 |
+| O122 | Scale armor | {at: BI9, line: Armor, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: armor, k: Horse, min: 0.8}], when: 900 BC, w: 4} | QCA; N160; N176; N1212 |
+| O123 | Chain mail | {at: BI9, line: Armor, age: 2, cost: {gold: 180, iron: 120}, time: 41, fx: [{s: armor, k: [Foot, Archers, Horse, UM23], min: 0.7}], kit: tru | QCA; N160; N176; N1312 |
+| O124 | Plate armor | {at: BI9, line: Armor, age: 3, cost: {gold: 320, iron: 210}, time: 60, fx: [{s: armor, k: [Foot, Archers, Horse, UM23], min: 0.6}], kit: tru | QCA; N160; N176; N1311 |
 | O126 | Torsion springs | {at: BM4, line: Siege, age: 2, cost: {wood: 180, gold: 120}, time: 41, fx: [{s: rng, k: UM5, a: 1.5}, {s: rng, k: UM15, a: 1.5}], when: 332  | QCA; N160; N176; N771; N1012; N1136 |
 | O127 | Siege engineers | {at: BM4, line: Siege, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: train, k: Engines, c: 0.25}], when: 300 BC, w: 5} | QCA; N160; N176; N771; N1299; N1012; N999 |
-| O128 | Burning shot | {at: BM4, line: Siege, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: fire, k: Engines, a: 1}], need: [firearrows], when: 600s, w: | QCA; N160; N176; N771; N1313 |
+| O128 | Greek fire | {at: BM4, line: Siege, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: fire, k: Engines, a: 1}], need: [firearrows], when: about 67 | QCA; N160; N176; N771; N1313 |
 | O129 | Counterweight | {at: BM4, line: Siege, age: 3, cost: {wood: 320, gold: 210}, time: 60, fx: [{s: atk, k: UM16, a: 10}], when: 1100s, w: 7} | QCA; N160; N176; N771; N1105; N857 |
 | O130 | Corned powder | {at: BM4, line: Siege, age: 4, cost: {wood: 510, gold: 340}, time: 82, fx: [{s: atk, k: UM14, a: 20}], when: 1420s, w: 8} | QCA; N160; N176; N771; N1140; N1105 |
 | O131 | Gun carriages | {at: BM4, line: Siege, age: 4, cost: {wood: 430, gold: 290}, time: 71, fx: [{s: spd, k: Engines, p: 0.25}, {s: setup, k: UM14, min: 3}], nee | QCA; QCB; N160; N176; N771; N817; N1140 |
 | O132 | Petards | {at: BM4, line: Siege, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: blast, k: [UM9, UM14], a: 1}], need: [corned], when: 1570s,  | QCA; N160; N176; N771; N1193 |
-| O133 | Arrow slits | {at: BI9, line: Walls, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: rng, k: [BTC1, BTC2, BTC8, BCT1, BP8, BW3], a: 2.0}], when:  | QCA; N160; N188; N1314 |
+| O133 | Arrow slits | {at: BI9, line: Walls, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: atk, k: [BTC1, BTC2, BTC8, BCT1, BP8, BW3], a: 2}], when: 20 | QCA; N160; N188; N1314 |
 | O134 | Curtain walls | {at: BI9, line: Walls, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: hp, k: [Line, Gate], p: 0.6}, {s: hp, k: BW3, p: 0.4}], need | QCA; N160; N188; N1315; N1141; N1142 |
 | O135 | Machicolations | {at: BI9, line: Walls, age: 3, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: atk, k: BW3, a: 5}], need: [fortify], when: 1200s, w: 4} | QCA; N160; N188; N1315 |
-| O136 | Gun founding | {at: BI9, line: Walls, age: 4, cost: {gold: 470, iron: 310}, time: 77, fx: [{s: atk, k: [UM9, UM14], a: 10}], need: [blast], when: 1400s, w: | QCA; N160; N188; N1140 |
+| O136 | Gun founding | {at: BI9, line: Walls, age: 4, cost: {gold: 470, iron: 310}, time: 77, fx: [{s: atk, k: [UM9, UM14], a: 10}], need: [bronze], when: 1400s, w | QCA; N160; N188; N1140 |
 | O137 | Star fort | {at: BI9, line: Walls, age: 4, cost: {gold: 510, iron: 340}, time: 82, fx: [{s: hp, k: [Line, Gate], p: 0.5}, {s: hp, k: [BTC1, BTC2, BTC8,  | QCA; N160; N188; N1140; N1358 |
 | O138 | Beacons | {at: BW3, line: Towers, age: 2, cost: {wood: 150, gold: 80}, time: 35, fx: [{s: sight, k: [BTC1, BTC2, BTC8, BCT1, BP8, BW3], a: 6.0}], when | QCA; N160; N188; N1138 |
 | O139 | Great towers | {at: BW3, line: Towers, age: 3, cost: {stone: 300, gold: 150}, time: 50, fx: [{s: hp, k: BW3, p: 0.4}, {s: atk, k: BW3, a: 4}, {s: rng, k: B | QCA; N160; N188; N1089; N1148 |
 | O140 | Gun towers | {at: BW3, line: Towers, age: 4, cost: {stone: 400, gold: 200, iron: 200}, time: 70, fx: [{s: hp, k: BW3, p: 0.4}, {s: atk, k: BW3, a: 10}, { | QCA; N160; N188; N1140 |
 | O141 | Drawbridge | {at: BTC2, line: Garrison, age: 3, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: hp, k: BTC2, p: 0.2}], when: 1200s, w: 4} | QCA; N160; N188; N1316 |
 | O142 | Standing army | {at: BTC2, line: Garrison, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: rest, p: 0.3}, {s: train, c: 0.1}], when: 1445, w: 6} | QCA; N160; N188; N1317 |
-| O143 | Garrison wards | {at: BTC2, line: Garrison, age: 4, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: garrison, p: 1}], need: [hospitals], when: 1500s, w: 5} | QCA; N160; N188; N1318 |
+| O143 | Garrison wards | {at: BTC2, line: Garrison, age: 4, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: garrison, p: 1}], need: [hospitals], when: about 100 BC, | QCA; N160; N188; N1318 |
 | O144 | Bastions | {at: BTC2, line: Garrison, age: 4, cost: {gold: 430, iron: 290}, time: 71, fx: [{s: atk, k: BTC2, a: 8}], need: [starfort], when: 1530s, w:  | QCA; N160; N188; N1315 |
 | O145 | Engagement | {at: BP10, line: Command, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: rout, c: 0.5}], when: 500 BC, w: 6} | QCA; N160; N188 |
 | O146 | Battalions | {at: BP10, line: Command, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [], need: [engage], when: 300 BC, w: 6} | QCA; N160; N188; N645; N1299; N602 |
@@ -4577,10 +4577,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O149 | Supply trains | {at: BP10, line: Command, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: rest, p: 0.2}], when: 1200s, w: 5} | QCA; N160; N188; N1299 |
 | O150 | Muster | {at: BP10, line: Command, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [], when: 1600s, w: 6} | N160; N188 |
 | O151 | General staff | {at: BP10, line: Command, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: charge, p: 0.2}], need: [muster], when: 1630s, w: 6} | QCA; N160; N188 |
-| O260 | Local guides | {at: BM1, line: Ground, age: 1, cost: {food: 90, gold: 60}, time: 26, fx: [{s: guides, c: 0.5}], when: 401 BC, w: 4} | QCA; N160; N280 |
-| O261 | Guerrilla warfare | {at: BM1, line: Ground, age: 3, cost: {food: 220, gold: 150}, time: 44, fx: [{s: spring, p: 0.5}], when: 1808, w: 5} | QCA; N160; N280; N1320 |
+| O260 | Local guides | {at: BM1, line: Ground, age: 2, cost: {food: 130, gold: 90}, time: 32, fx: [{s: guides, c: 0.5}], when: 401 BC, w: 4} | QCA; N160; N280 |
+| O261 | Guerrilla warfare | {at: BM1, line: Ground, age: 3, cost: {food: 220, gold: 150}, time: 44, fx: [{s: spring, p: 0.5}], when: about 970, w: 5} | QCA; N160; N280; N1320 |
 | O152 | Drill yard | {at: BM1, line: Levy, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: train, c: 0.1}], when: 300 BC, w: 4} | QCA; N160; N1299 |
-| O153 | Veterans | {at: BM1, line: Levy, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: teach, a: 1}], need: [writing], when: 100 BC, w: 6} | QCA; N160; N1319 |
+| O153 | Veterans | {at: BM1, line: Levy, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: teach, a: 1}], need: [writing], when: 107 BC, w: 6} | QCA; N160; N1319 |
 | O154 | Feudal levy | {at: BM1, line: Levy, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: cost, k: [Foot, Archers], c: 0.1}], when: 900s, w: 4} | QCA; N160; N1285; N1141 |
 | O155 | Apprenticeship | {at: BP1, line: Teaching, age: 1, cost: {wood: 90, gold: 60}, time: 26, fx: [{s: train, c: 0.1}], when: 1700 BC, w: 4} | QCA; N160; N1116 |
 | O156 | Academy | {at: BP1, line: Teaching, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: lesson, c: 0.3}], need: [veterans], when: 387 BC, w: 5} | QCA; N160; N1291 |
@@ -4608,23 +4608,23 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O178 | Engraved dies | {at: BI6, line: Coin, age: 2, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: make, k: gold, p: 0.2}], when: 500 BC, w: 4} | QCA; N160; N195; N1241; N1367 |
 | O179 | Assaying | {at: BI6, line: Coin, age: 3, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: make, k: gold, p: 0.5}], when: 1200s, w: 5} | QCA; N160; N195; N1328 |
 | O180 | Milled coin | {at: BI6, line: Coin, age: 4, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: sell, a: 0.05}], need: [assay], when: 1550s, w: 5} | QCA; N160; N195; N1329 |
-| O181 | Learning by doing | {at: BI4, line: Scale, age: 2, cost: {wood: 220, gold: 140}, time: 40, fx: [{s: scale, a: 1}], when: 100s BC, w: 6} | QCA; N160; N195; N30 |
+| O181 | Learning by doing | {at: BI4, line: Scale, age: 2, cost: {wood: 220, gold: 140}, time: 40, fx: [{s: scale, a: 1}], w: 6} | QCA; N160; N195; N30 |
 | O182 | Division of labor | {at: BI4, line: Scale, age: 4, cost: {wood: 360, gold: 260}, time: 55, fx: [{s: make, k: gold, p: 0.2}, {s: make, k: [cloth, beer], p: 0.1}] | QCA; N160; N195; N1347; N1373 |
 | O183 | Warp-weighted loom | {at: BI8, line: Cloth, age: 1, cost: {wood: 100, gold: 70}, time: 28, fx: [{s: make, k: cloth, p: 0.15}], when: 5000 BC, w: 5} | QCA; N160; N195; N1335 |
 | O184 | Spinning wheel | {at: BI8, line: Cloth, age: 3, cost: {wood: 180, gold: 120}, time: 41, fx: [{s: make, k: cloth, p: 0.3}], when: 1000s, w: 6} | QCA; N160; N195; N1335 |
 | O185 | Fulling mill | {at: BI8, line: Cloth, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: make, k: cloth, p: 0.3}], need: [noria], when: 1000s, w: 5} | QCA; N160; N195; N1336 |
 | O186 | Stocking frame | {at: BI8, line: Cloth, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: make, k: cloth, p: 0.3}], when: 1589, w: 5} | QCA; N160; N195; N1337 |
-| O187 | Hops | {at: BI8, line: Drink, age: 3, cost: {wood: 150, gold: 100}, time: 35, fx: [{s: make, k: beer, p: 0.3}], when: 1100s, w: 4} | QCA; N160; N195; N1338 |
+| O187 | Hops | {at: BI8, line: Drink, age: 3, cost: {wood: 150, gold: 100}, time: 35, fx: [{s: make, k: beer, p: 0.3}], when: 822, w: 4} | QCA; N160; N195; N1338 |
 | O188 | Common brewhouse | {at: BI8, line: Drink, age: 3, cost: {wood: 210, gold: 140}, time: 44, fx: [{s: make, k: beer, p: 0.2}], when: 1300s, w: 3} | QCA; N160; N195; N1338 |
 | O189 | Cold brewing | {at: BI8, line: Drink, age: 4, cost: {wood: 310, gold: 210}, time: 55, fx: [{s: make, k: beer, p: 0.2}], when: 1500s, w: 3} | QCA; N160; N195; N1338 |
-| O190 | Cast iron | {at: BI7, line: Furnace, age: 3, cost: {wood: 290, stone: 190}, time: 56, fx: [{s: make, k: iron, p: 0.15}], when: 500 BC, w: 6} | QCA; N160; N195; N1112 |
-| O191 | Water bellows | {at: BI7, line: Furnace, age: 3, cost: {wood: 290, stone: 190}, time: 56, fx: [{s: make, k: iron, p: 0.2}], when: 31 AD, w: 6} | QCA; N160; N195; N1112 |
-| O192 | Blast furnace | {at: BI7, line: Furnace, age: 4, cost: {wood: 510, stone: 340}, time: 82, fx: [{s: make, k: iron, p: 0.5}], need: [castiron], when: 1300s, w | QCA; N160; N195; N1112 |
+| O190 | Cast iron | {at: BI7, line: Furnace, age: 2, cost: {wood: 180, stone: 120}, time: 41, fx: [{s: make, k: iron, p: 0.15}], when: 500 BC, w: 6} | QCA; N160; N195; N1112 |
+| O191 | Water bellows | {at: BI7, line: Furnace, age: 2, cost: {wood: 200, stone: 130}, time: 44, fx: [{s: make, k: iron, p: 0.2}], when: 31 AD, w: 6} | QCA; N160; N195; N1112 |
+| O192 | Blast furnace | {at: BI7, line: Furnace, age: 3, cost: {wood: 430, stone: 290}, time: 71, fx: [{s: make, k: iron, p: 0.5}], need: [castiron], when: about 12 | QCA; N160; N195; N1112 |
 | O193 | Finery forge | {at: BI7, line: Furnace, age: 4, cost: {wood: 390, stone: 260}, time: 66, fx: [{s: make, k: iron, p: 0.15}], need: [blast], when: 1400s, w:  | QCA; N160; N195; N1112 |
 | O194 | Caravanserai | {at: BCT1, line: Roads, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: hp, k: UT1, p: 0.5}], when: 500 BC, w: 5} | QCA; N160; N195; N1330 |
 | O195 | Milestones | {at: BCT1, line: Roads, age: 2, cost: {wood: 130, gold: 90}, time: 32, fx: [{s: trade, p: 0.05}], when: 250 BC, w: 3} | QCA; N160; N195; N1331 |
 | O196 | Fortified posts | {at: BCT1, line: Roads, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: hp, k: BCT1, p: 0.5}, {s: atk, k: BCT1, a: 5}], need: [fort | QCA; N160; N195; N1332 |
-| O197 | Customs | {at: BCT1, line: Roads, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: cut, a: 0.1}], when: 1300s, w: 5} | QCA; N160; N195; N1333 |
+| O197 | Customs | {at: BCT1, line: Roads, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: cut, a: 0.1}], when: 1429, w: 5} | QCA; N160; N195; N1333 |
 | O198 | Post roads | {at: BCT1, line: Roads, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: trade, p: 0.1}], need: [roads], when: 1500s, w: 5} | QCA; N160; N195; N1334 |
 | O223 | Scientific method | {at: BP2, line: Enlightenment, age: 5, cost: {stone: 300, gold: 600}, time: 90, fx: [{s: time, k: O, c: 0.25}], when: 1660, w: 1} | QCA; N160; N222; N1181 |
 | O224 | Four-course rotation | {at: BP2, line: Enlightenment, age: 5, cost: {wood: 400, gold: 600}, time: 90, fx: [{s: rate, k: BCL1, p: 0.25}], when: 1730s, w: 3} | QCA; N160; N222; N1293; N324 |
@@ -4642,7 +4642,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O213 | Hospitals | {at: BP6, line: Wards, age: 3, cost: {food: 290, gold: 190}, time: 56, fx: [{s: death, c: 0.30000000000000004}], when: 800s, w: 6} | QCA; QAQ; N160; N206; N1318 |
 | O214 | Pharmacy | {at: BP6, line: Wards, age: 3, cost: {food: 290, gold: 190}, time: 56, fx: [{s: cure, p: 0.5}], need: [herbs], when: 1025, w: 6} | QCA; QAQ; N160; N206; N1177 |
 | O215 | Quarantine | {at: BP6, line: Wards, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: spread, c: 0.4}], when: 1377, w: 7} | QCA; QAQ; N160; N206; N48; N1178 |
-| O216 | Inoculation | {at: BP6, line: Wards, age: 4, cost: {food: 510, gold: 340}, time: 82, fx: [{s: plague, c: 0.7}], need: [quarantine], when: 1500s, w: 8} | QCA; QAQ; N160; N206; N1179; N1339 |
+| O216 | Inoculation | {at: BP6, line: Wards, age: 4, cost: {food: 510, gold: 340}, time: 82, fx: [{s: death, c: 0.7}], need: [quarantine], when: 1500s, w: 8} | QCA; QAQ; N160; N206; N1179; N1339 |
 | O217 | Anatomy | {at: BP6, line: Wards, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: heal, p: 0.2}], when: 1543, w: 6} | QCA; N160; N206; N1339 |
 | O218 | Surgeons | {at: BP6, line: Wards, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: heal, p: 0.5}], when: 1545, w: 6} | QCA; N160; N206; N1339 |
 | O219 | Sewers | {at: BP7, line: Water, age: 2, cost: {stone: 320, gold: 210}, time: 60, fx: [{s: spread, c: 0.1157363374391791}], when: 600 BC, w: 7} | QCA; QAQ; N160; N206; N207; N1135 |
@@ -4655,16 +4655,16 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O230 | Post riders | {at: BTC1, line: Post, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: news, a: 1}, {s: diplo, a: 0.1}], when: 1490, w: 5} | QCA; N160; N223; N1334 |
 | O231 | News sheets | {at: BTC1, line: Post, age: 4, cost: {wood: 150, gold: 300}, time: 50, fx: [{s: news, a: 1}], when: 1605, w: 4} | QCA; N160; N223; N1340 |
 | O232 | Via militaris | {at: BP9, line: Rome, age: 2, cost: {wood: 200, stone: 150}, time: 40, fx: [{s: spd, k: [Foot, Archers], p: 0.2}], when: 312 BC, w: 6, civ:  | QCA; N225; N1299; N1154 |
-| O233 | Horrea | {at: BP9, line: Rome, age: 2, cost: {wood: 220, stone: 200}, time: 42, fx: [{s: spoil, c: 0.5}], need: [viamil], when: 100s, w: 5, civ: roma | QCA; N225; N1118 |
+| O233 | Horrea | {at: BP9, line: Rome, age: 2, cost: {wood: 220, stone: 200}, time: 42, fx: [{s: spoil, c: 0.5}], need: [viamil], when: 123 BC, w: 5, civ: ro | QCA; N225; N1118 |
 | O234 | Castra | {at: BP9, line: Rome, age: 2, cost: {wood: 260, gold: 140}, time: 45, fx: [{s: campbuild, p: 0.5}, {s: hp, k: [BW4, BTC8, BF5], p: 0.5}], ne | QCA; N225; N992; N200 |
 | O235 | Bronze trigger | {at: BP9, line: Han, age: 2, cost: {wood: 200, iron: 120}, time: 40, fx: [{s: rng, k: [UM8, UM18], a: 2}], when: 200s BC, w: 6, civ: han} | QCA; N225; N1144 |
-| O236 | Ever-normal granary | {at: BP9, line: Han, age: 2, cost: {wood: 220, gold: 140}, time: 42, fx: [{s: band, c: 0.5}], need: [trigger], when: 54 BC, w: 5, civ: han} | QCA; N225; N1117 |
-| O237 | Taixue | {at: BP9, line: Han, age: 2, cost: {wood: 260, gold: 180}, time: 45, fx: [{s: time, k: O, c: 0.1}], need: [changping], when: 124 BC, w: 6, c | QCA; N225; N1116 |
+| O237 | Taixue | {at: BP9, line: Han, age: 2, cost: {wood: 220, gold: 140}, time: 42, fx: [{s: time, k: O, c: 0.1}], need: [trigger], when: 124 BC, w: 6, civ | QCA; N225; N1116 |
+| O236 | Ever-normal granary | {at: BP9, line: Han, age: 2, cost: {wood: 260, gold: 180}, time: 45, fx: [{s: band, c: 0.5}], need: [taixue], when: 54 BC, w: 5, civ: han} | QCA; N225; N1117 |
 | O238 | Royal Road (Persia) | {at: BP9, line: Persia, age: 2, cost: {wood: 200, gold: 150}, time: 40, fx: [{s: spd, k: [UT1, UT2, UT4], p: 0.2}], when: 500 BC, w: 6, civ: | QCA; N225; N1330; N1205 |
 | O239 | The Immortals | {at: BP9, line: Persia, age: 2, cost: {wood: 260, gold: 200}, time: 45, fx: [{s: train, k: UM19, c: 0.25}], when: 480 BC, w: 6, civ: persian | QCA; N225; N1212 |
-| O240 | Yam | {at: BP9, line: Mongol, age: 3, cost: {food: 150, wood: 200}, time: 40, fx: [{s: sight, k: Riders, p: 0.2}], when: 1234, w: 6, civ: mongol} | QCA; N225; N1341; N1214 |
-| O241 | Remounts (Mongol) | {at: BP9, line: Mongol, age: 3, cost: {food: 240, gold: 140}, time: 42, fx: [{s: spd, k: Riders, p: 0.1}], need: [mongolyam], when: 1241, w: | QCA; N225; N645; N1206; N1210 |
-| O242 | Tumen | {at: BP9, line: Mongol, age: 3, cost: {wood: 260, gold: 180}, time: 45, fx: [{s: rng, k: [UM11, UM20], a: 1.5}], need: [mongolremounts], whe | QCA; N225; N1341; N1349; N1210 |
+| O242 | Mongol bow | {at: BP9, line: Mongol, age: 3, cost: {wood: 210, gold: 140}, time: 40, fx: [{s: rng, k: [UM11, UM20], a: 1.5}], when: 1206, w: 6, civ: mong | QCA; N225; N1341; N1349; N1210 |
+| O240 | Yam | {at: BP9, line: Mongol, age: 3, cost: {food: 160, wood: 220}, time: 42, fx: [{s: sight, k: Horse, p: 0.2}], when: 1234, w: 6, civ: mongol, n | QCA; N225; N1341; N1214 |
+| O241 | Remounts (Mongol) | {at: BP9, line: Mongol, age: 3, cost: {food: 280, gold: 160}, time: 45, fx: [{s: spd, k: Horse, p: 0.1}], need: [mongolyam], when: 1241, w:  | QCA; N225; N645; N1206; N1210 |
 | O243 | Hastin | {at: BP9, line: Maurya, age: 2, cost: {food: 260, gold: 160}, time: 42, fx: [{s: bld, k: [UM12, UM21], p: 0.2}], when: 305 BC, w: 5, civ: ma | QCA; N225; N1307; N1149 |
 | O244 | Pataliputra | {at: BP9, line: Maurya, age: 2, cost: {wood: 280, stone: 200}, time: 45, fx: [{s: hp, k: [BW3, BW1, BW2, BW6], p: 0.25}], need: [hastin], wh | QCA; N225; N1342 |
 | O245 | Bambuk gold | {at: BP9, line: Mali, age: 3, cost: {wood: 200, gold: 100}, time: 40, fx: [{s: rate, k: R2, p: 0.12}, {s: make, k: gold, p: 0.12}], when: 13 | QCA; N225; N1343 |
@@ -4679,11 +4679,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O254 | Roman bonus | {civ: roman, given: true, fx: [{s: build, c: 0.15}]} | QCA; N225; N226; N1218 |
 | O255 | Han bonus | {civ: han, given: true, fx: [{s: rate, k: BCL1, p: 0.1}]} | QCA; N225; N226; N1344 |
 | O256 | Persian bonus | {civ: persian, given: true, fx: [{s: trade, p: 0.2}]} | QCA; N225; N226; N1330 |
-| O257 | Mongol bonus | {civ: mongol, given: true, fx: [{s: spd, k: Riders, p: 0.1}]} | QCA; N225; N226; N1341 |
+| O257 | Mongol bonus | {civ: mongol, given: true, fx: [{s: spd, k: Horse, p: 0.1}]} | QCA; N225; N226; N1341 |
 | O258 | Maurya bonus | {civ: maurya, given: true, fx: [{s: train, k: Riders, c: 0.25}]} | QCA; N225; N226; N1307 |
 | O259 | Mali bonus | {civ: mali, given: true, fx: [{s: rate, k: R2, p: 0.15}, {s: make, k: gold, p: 0.15}]} | QCA; N225; N226; N1343 |
 | O262 | Pioneer corps | {at: BM4, line: Pioneers, age: 2, cost: {wood: 180, gold: 120}, time: 41, fx: [{s: build, k: Span, c: 0.3}, {s: hp, k: Span, p: 0.5}], when: | QCA; N367; N645; N740 |
-| O263 | Elephant armor | {at: BM3, line: Elephant, age: 2, cost: {gold: 420, iron: 300}, time: 60, fx: [{s: armor, k: [UM12, UM21], min: 0.65}], when: c. 300 BC, w:  | QCA; N576; N577; N1307 |
+| O263 | Elephant armor | {at: BM3, line: Elephant, age: 2, cost: {gold: 420, iron: 300}, time: 60, fx: [{s: armor, k: [UM12, UM21], min: 0.65}], when: 100 AD, w: 6} | QCA; N576; N577; N1307 |
 | O264 | Ship's guns | {at: BCT2, line: Warships, age: 4, cost: {wood: 560, gold: 380}, time: 88, fx: [{s: hp, k: UB2, p: 0.6}, {s: atk, k: UB2, a: 30}, {s: rng, k | QCA; N684; N693; N1140 |
 | O265 | Broadside | {at: BCT2, line: Warships, age: 5, cost: {wood: 700, gold: 480}, time: 100, fx: [{s: hp, k: UB2, p: 0.5}, {s: atk, k: UB2, a: 40}, {s: rng,  | QCA; N684; N693; N1140; N1348 |
 
@@ -4892,7 +4892,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J63 | the Weather sheet (Albert, Dec 8 2026 00:27: "We will need a time / season / weather / precipitation/ wind vane and weather legend"; 00:31 and 00:36: every pena | {title: Weather, day: {season}, day {d} of {n} · {clock}, rows: {air: Air, sky: Sky, wind: Wind, sea: At sea, snow: Snow lying, ice: Ice, ah | N620; N684; N771; N1197; N1222; N1055 |
 | J64 | the exchange sheet (Albert, Dec 7 2026: "Make it exciting - stock market like ... Rowdy. Fun. Engaging. Dynamic. Playful."): the board's marks (a ware's price a | {title: The exchange, open: Prices, at: {pct}%, arrow: [▼, •, ▲], line: {name} stands at {pct}% of its usual price{why}., because: : , and:  | N622 |
 | J65 | (Albert, Dec 8 2026, N645: a sentence for each research, "Looks pretty good") what each research does, in one sentence, by its key: said when it is bought, when | {hafting: Wood comes in {1} faster., axes: Wood comes in {1} faster., ironaxe: Wood comes in {1} faster., sawpits: Wood comes in {1} faster. | N645; N160; N771; N1192; N1193; N1194 |
-| J66 | the floating words (v185; Albert, Dec 13, N676; P63): one for each thing on the ground or in the air that changes what a group of his soldiers can do, said over | {mud: Mud, snow: Deep snow, woods: Woods, strange: Strange ground, high: High ground, low: Low ground, rain: Rain, snowing: Snowfall, frost: | N676; N684 |
+| J66 | the floating words (v185; Albert, Dec 13, N676; P63): one for each thing on the ground or in the air that changes what a group of his soldiers can do, said over | {mud: Mud, snow: Deep snow, woods: Woods, strange: Strange ground, high: High ground, low: Low ground, rain: Rain, snowing: Snowfall, hidden | N676; N684 |
 | J67 | the sea's words to him (v194, P02; N684): a boat of his lost to the waves, alone or with people aboard; the first warning that one under his order is filling; t | {aground: Your {name} lies on the sand at {at} until the tide comes back., founder: Your {name} foundered in heavy seas at {at}., tide: The  | N684 |
 | J68 | Rival mode's words (v195, P07; N697): the sheet's title, the tile that opens it, the three parts' names, the briefing's lines, what they have read of him, the t | {title: Playbook, open: Playbook, names: {champion: Champion, mirror: Mirror, counter: Counter}, few: Rival mode: {n} of {need} matches on r | N697; N771 |
 | J69 | a computer's bridge (v195, P07; E3046): told when one is begun toward him and when it is across; card (E3800, N930): the crossing card's title when his order's  | {begun: {side} are laying a bridge toward you, {n} pieces, at {at}., across: {side}'s bridge is across, at {at}. Their soldiers can walk to  | N684 |

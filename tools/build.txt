@@ -1,5 +1,16 @@
-# Build (v318's record)
-cf6353b
-RULINGS.md
-LIST.md
+# Build (v319: the sources pass, its third build: the research book, 62 steps put right; his orders of Dec 29, N1028, N1032, N1033; the pipeline's line 37)
+6f87616
+books/comments.js
+books/measure.js
+books/sprites.js
+books/tech.js
+books/words.js
+combat.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+menu.js
+tools/build.txt
+tools/check.py
 tools/kept.json

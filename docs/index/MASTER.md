@@ -1774,7 +1774,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E384** who is in which squad (Mid's rebattalion): each keeps its squad while its class has room in the plan
 - **E385** a squad's plan by class (Mid's sqPlan): a step of one under ten, five above, the whole squad at most · D227 (N176)
 - **E386** what a squad lacks, by kind to train (Mid's musterGap): its plan less its soldiers and those musteri
-- **E230** the blow's strength (Mid's dmgOf): its blow after research, blades worn by frost, rain or snow (D234 · D234 (N188, N1060)
+- **E230** the blow's strength (Mid's dmgOf): its blow after research, bowstrings slack in rain or snow (D234,  · D234 (N188, N1060)
 - **E2830** Rain or falling snow counts once past D459's wet, here as everywhere else (Dec 7 audit). The strengt · D459 (N557, N631) · D234 (N188, N1060)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E282** who counters whom (Mid's vsMul): the most of the striker's counters (D138 vs, its ranks' added) over · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1027, N1022, N1048, N1058, N1052, N858, N1059, N1011, N1023, N1377, N1028) · QBO (N69, N188) · QAG (N36, N37, N188) · QAF (N35, N293, N1040, N983)
