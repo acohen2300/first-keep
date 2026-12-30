@@ -1056,7 +1056,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
 - **E3943** soldiers and war boats stay picked after an order (Albert, Dec 29, N1028: "Why does holding a group, · N1028 · N329 · N435
 - **E3821** (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick fro
-- **E3967** the class box steps inside the picked group (Albert, Dec 30, N1391). With people picked who hold som · N1391
+- **E3967** the class box steps inside a boxed group (Albert, Dec 30, N1391: "I can then drag a box, highlight a · N1391
 - **E3950** the class box steps through what is on the screen, and the picture does not move (Albert, Dec 29, N1 · N1028 · N656
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
 - **E3893** a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: "We need a wa · N971 · D465 (N591)

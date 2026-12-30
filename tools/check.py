@@ -4320,11 +4320,11 @@ async def dec30_cues():
         J = pg.evaluate; await run.step(pg, 2)
         o = {'book': await J("(() => { const W = fromBook('words'), S = fromBook('screen'), at = (p) => p.split('.').reduce((a, k) => a && a[k], W); return Object.entries(S.cues).filter(([p, v]) => typeof at(p) !== 'string' || !S.icons[v.icon] || (v.page && !(v.page in S.board.pages))).map(([p]) => p); })()")}
         await J("""(() => { const S = SIDES[0], tc = fk.seatOf(0), W = fromBook('words'); S.age = 3; for (let r = 6, b = null; r < 60 && !b; r++) for (let d = -r; d <= r && !b; d++) for (const [i, j] of [[tc.i + d, tc.j + r], [tc.i + d, tc.j - r]]) if (!b && !ECON.placeWhy(0, 'BCR1', i, j)) { b = ECON.site(0, 'BCR1', i, j); if (b) { b.done = 1; b.hp = b.hpMax; window.MKT = b; } }
-          fk.pause(false); window.CSHOW = (x, y) => { cam.follow = false; cam.x = x; cam.y = y; cam.z = 1; draw(); return fk.alarmHits().filter((a) => a.look).map((a) => [!!a.look.good, a.seen, fk.alarms().length && a.t.code]).sort(); };
+          fk.pause(false); window.CSHOW = (x, y) => { cam.follow = false; cam.x = x; cam.y = y; cam.z = 1; draw(); return fk.cueHits().map((a) => [!!a.look.good, a.seen, a.t.code]).sort(); };
           ECON.tell(W.trade.sold, { n: 38, what: 'wool' }); ECON.tell(W.trade.sold, { n: 41, what: 'wool' }); ECON.tell(W.troops.prison.lost, { side: 'Red', name: 'Archer', n: 60 }); ECON.tell(W.liege.kneel, { lord: 'Red', p: 25, n: 100 }); })()""")
         o['near'] = await J("CSHOW((fk.seatOf(0).vx + MKT.vx) / 2, (fk.seatOf(0).vy + MKT.vy) / 2)")
         o['far'] = await J("CSHOW(fk.seatOf(1).vx, fk.seatOf(1).vy)")
-        o['tap'] = await J("(() => { const go = (g) => { CSHOW((fk.seatOf(0).vx + MKT.vx) / 2, (fk.seatOf(0).vy + MKT.vy) / 2); const a = fk.alarmHits().find((q) => q.look && q.look.good === g && (g || q.look.page === 'tavern')); fk.fire('press', { x0: a.sx, y0: a.sy }); const t = [MENU.S.tab, MENU.S.bd]; MENU.S.tab = null; MENU.render(true); return t; }; return [go(false)[0], go(true)]; })()")
+        o['tap'] = await J("(() => { const go = (g) => { CSHOW((fk.seatOf(0).vx + MKT.vx) / 2, (fk.seatOf(0).vy + MKT.vy) / 2); const a = fk.cueHits().find((q) => !!q.look.good === g && (g || q.look.page === 'tavern')); fk.fire('press', { x0: a.sx, y0: a.sy }); const t = [MENU.S.tab, MENU.S.bd]; MENU.S.tab = null; MENU.render(true); return t; }; return [go(false)[0], go(true)]; })()")
         await run.step(pg, 9); o['later'] = await J("CSHOW((fk.seatOf(0).vx + MKT.vx) / 2, (fk.seatOf(0).vy + MKT.vy) / 2)")
         await run.step(pg, 12); o['last'] = await J("CSHOW((fk.seatOf(0).vx + MKT.vx) / 2, (fk.seatOf(0).vy + MKT.vy) / 2)")
         return o, pg.errors[:2]

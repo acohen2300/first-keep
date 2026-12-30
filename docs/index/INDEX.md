@@ -3470,7 +3470,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3964 |  | a catch is shared over all the water a fish can reach, not only what floats a boat (Dec 30; found by the check on the new coast). The water  |  |
 | E3965 |  | a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in the log alone: a caravan paid, a vassal |  |
 | E3966 |  | a computer's war boats against the shore (Albert, Dec 30, N1391). Until v321 it built and sent them only at a foe's boats and Docks. Now eve |  |
-| E3967 |  | the class box steps inside the picked group (Albert, Dec 30, N1391). With people picked who hold some of that class, a tap picks the group's |  |
+| E3967 |  | the class box steps inside a boxed group (Albert, Dec 30, N1391: \I can then drag a box, highlight all, cycle to select longbows only and ha |  |
 | E3968 |  | stone engines against ships (Albert, Dec 30, N1392; Archimedes at Syracuse, N1393; O266). A Siege boat throws as far as a Catapult, 17 tiles |  |
 | E3953 |  | the snow's edge a touch softer in some places (Albert, Dec 30, N1384; D366 snow soft): two thinner skirts beyond it, where the drift thins o |  |
 | E3954 |  | snow lying on ice slows its growth and never thins what is there: a day's frost under snow counts for less, by the square of the two alphas  |  |
@@ -4723,7 +4723,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | O263 | Elephant armor | {at: BM3, line: Elephant, age: 2, cost: {gold: 420, iron: 300}, time: 60, fx: [{s: armor, k: [UM12, UM21], min: 0.65}], when: 100 AD, w: 6} | QCA; N576; N577; N1307 |
 | O264 | Ship's guns | {at: BCT2, line: Warships, age: 4, cost: {wood: 560, gold: 380}, time: 88, fx: [{s: hp, k: UB2, p: 0.6}, {s: atk, k: UB2, a: 30}, {s: rng, k | QCA; N684; N693; N1140 |
 | O265 | Broadside | {at: BCT2, line: Warships, age: 5, cost: {wood: 700, gold: 480}, time: 100, fx: [{s: hp, k: UB2, p: 0.5}, {s: atk, k: UB2, a: 40}, {s: rng,  | QCA; N684; N693; N1140; N1348 |
-| O266 | Shore engines | {at: BW3, line: Towers, age: 2, cost: {wood: 200, gold: 100}, time: 41, fx: [{s: shore, a: 1}], when: 213 BC, w: 5} | QCA; N1393; N1392 |
+| O266 | Shore engines | {at: BW3, line: Shore, age: 2, cost: {wood: 200, gold: 100}, time: 41, fx: [{s: shore, a: 1}], when: 213 BC, w: 5} | QCA; N1393; N1392 |
 
 ## units
 
