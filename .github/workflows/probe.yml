@@ -1,0 +1,16 @@
+# A probe, not part of the game: it asks each of GitHub's machine pools for one machine and says hello.
+# It tells us which pools still hand this project a machine while the site's jobs sit waiting (Dec 30 2026).
+name: runner probe
+on:
+  push:
+    branches: [runner-probe]
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-22.04, ubuntu-24.04-arm, ubuntu-slim, windows-latest, macos-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 4
+    steps:
+      - run: echo ok
