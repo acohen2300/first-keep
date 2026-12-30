@@ -1,16 +1,5 @@
-# Build (v323: Rival mode: the computers band together against him, besiege with engines, raid what is unguarded, and change sides; his words of Dec 30, N1394, N1398; the pipeline's line 44)
-1a750bc
-ai.js
-combat.js
-books/citations.js
-books/comments.js
-books/measure.js
-books/words.js
-tools/build.txt
-tools/check.py
-tools/kept.json
+# Build (v323's record)
+83565f7
+RULINGS.md
 LIST.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
+tools/kept.json
