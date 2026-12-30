@@ -1306,5 +1306,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1402** [source] Baker's table of draught, given in a farm manual of the University of Wisconsin's library (read Dec 30 2026 in → G13
 - **N1403** [science] Wheel ruts measured: 1.40 m at two places and 1.20 at one in the Cardo of Zippori (JSME 2006), 1.44 at Perge ( → D774
 - **N1404** [science] Slipping on a slope. A slip comes when the friction a step uses is more than the ground gives (Leamon and Li 1 → named by no entry
-- **N1405** [design] Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the → D258, J13, J61
+- **N1405** [design] Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the → D258, D775, J13, J61, J68
 - **N1406** [history] The hue and cry. The Statute of Winchester, 1285 (13 Edw. 1; statutes.org.uk, read Dec 30 2026 in the search's → D258
+- **N1407** [history] Polybius 6.25.11 (Paton's translation, quoted in Brusa, Change and Evolution in the Roman Army, classicsmalta. → D775
+- **N1408** [history] Caesar, The Gallic War 3.4 and 7.85 (McDevitte and Bohn's translation, Perseus; read Dec 30 2026 in the search → D773, J17

@@ -909,7 +909,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3523** The fit law reaches the control row (Albert, Dec 20, 13:10, his screenshots of v197: 'Add to list th · SN44 (N385, N683) · N385
 - **E3081** One ring's dash by its share done: lit from the share done round to the start, so the empty part gro
 - **E834** every frame the running rings recede, pinned at 12, clockwise, gone when the work is done
-- **E3891** a vassal sees that he is one (Albert, Dec 28, N971: "If there was a visual on screen I would have kn · N971 · P69 (N971) · J17 (N198, N202)
+- **E3891** a vassal sees that he is one (Albert, Dec 28, N971: "If there was a visual on screen I would have kn · N971 · P69 (N971) · J17 (N198, N202, N1408)
 - **E2832** The cost on a tile fades with how much of it the store holds (Build 80's costCol, put back; Albert,  · SN64 (N606)
 - **E3082** The cost's colour in ticks (P29, the open list item 3; SN64): short of the price, red mixed with whi · P29 (N150, N176) · SN64 (N606)
 - **E926** a price is one line in one colour, by the store you are shortest of: red when short, white at exactl
@@ -1827,6 +1827,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1280** a band told to bring a building down keeps its nerve while it is winning: a loss beside him shakes a · N432
 - **E3033** the Throne changes hands (v195, P06; N695): broken down by a side it does not fall; it is that side' · N695 · D496 (N677, N684, N695)
 - **E2694** Who felled a building is kept as killer, as for a unit (Albert, Nov 22: the fallen alert named the w · I1 (N158, N159, N198)
+- **E3988** a computer learns from its dead within the match (Albert, N1405; D775, N1407). Until v325 it trained · N1405 · D775 (N1405, N1407) · N1407
 - **E3401** P25: a man of his drowned is told the moment he dies (MENU.drowned): his cause and the spot, before  · P25 (N150, N176)
 - **E3746** A site that is felled pays its destroyer by how far it was built (the war review of Dec 24, finding  · W17 (N170, N1165) · N890 · D233 (N188) · D204 (N168)
 - **E356** a building that falls pays its destroyer D233 of its price (Mid's plunderBld); game falls as a carca · D233 (N188) · N440
@@ -2152,7 +2153,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E667** the war's part of the save: the waves, the orders, the relations, the squads
 - **E3232** The pirates' clock is saved and loaded with the war: after a reopen a galley came within seconds eve
 - **E691** a captive is taken alive: gone from the field with no corpse, no killer and no blow to anyone's nerv
-- **E3979** while a band of the pact stands before his town, every D773 more it sends home for whoever is free t · D773 (N1394, N1395, N1397, N1398)
+- **E3979** while a band of the pact stands before his town, every D773 more it sends home for whoever is free t · D773 (N1394, N1395, N1397, N1398, N1408)
 - **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3475** P23: the shots in the air and the guns' puffs, for the tests. · P23 (N150, N176)
 
@@ -2196,9 +2197,11 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2775** Every character fills its army by the middle of a match (rule 3): from fill s of match time the army
 - **E2788** The computers' ramp (Albert, Dec 1 2026, N598; D468): while a computer has fewer than the ramp's vil · N598 · D468 (N598)
 - **E537** engines to break what soldiers cannot, by D291's cycle and the age's late engine · D291 (N202, N370, N385, N796, N852, N1391)
-- **E3973** the pact's siege train (N1394): one place in D773 per of each army is kept for a siege engine, so th · N1394 · D773 (N1394, N1395, N1397, N1398)
+- **E3973** the pact's siege train (N1394): one place in D773 per of each army is kept for a siege engine, so th · N1394 · D773 (N1394, N1395, N1397, N1398, N1408)
 - **E1402** an aim put aside (D391) is passed over for its time: the age, the army, the place that trains the ar · D391 (N460, N202)
 - **E2673** A computer's build goal asks its gatherers for what the build loop waits for: the larger of the pric
+- **E3988** a computer learns from its dead within the match (Albert, N1405; D775, N1407). Until v325 it trained · N1405 · D775 (N1405, N1407) · N1407
+- **E3989** he is told what a rival has learned, when what kills it most has changed since it last came at him
 - **E1405** the class it likes this match (D390): with no foe in sight every other soldier is of it, the turns b · D390 (N460, N202)
 - **E3960** the best soldier he can train now against the enemies in his sight: the same reckoning a computer us
 - **E528** the counter (QCN, Mid's bestCounter): among the soldiers it can train now, the best answer to what i · QCN (N202)
@@ -2281,15 +2284,17 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3561** A computer's wave at a walled target uses its siege towers (P31 item 161): as the wave sets out at t · P31 (N150, N176)
 - **E3797** a wave is getting nearer its mark while its front is (N927). decideWar counted a wave as moving when · N927 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
-- **E3972** the pact is called off together: what is lost, killed and broken is reckoned over all its bands (D77 · D773 (N1394, N1395, N1397, N1398)
+- **E3991** a band that has lost half its men at his town is relieved by the men free at home (Albert, N1405, "v · N1405 · N1408
+- **E3972** the pact is called off together: what is lost, killed and broken is reckoned over all its bands (D77 · D773 (N1394, N1395, N1397, N1398, N1408)
 - **E3876** a wave that is losing men and hurting nothing is called home (Claude, Dec 28, on what To the Death c · N960 · N962 · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3903** a wave forms up out of reach and comes on in line (N978; pick 1 of N967): not the bell's wave nor a  · N978 · N967
 - **E3883** a computer's wave fights on Hold as his men do (Dec 28; his ruling of 15:29, N967, on Claude's pick: · N967 · N966 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
-- **E3977** a band of the pact at its muster is not drawn in by one man who has seen a soldier of his: it leaves · D773 (N1394, N1395, N1397, N1398)
-- **E3979** while a band of the pact stands before his town, every D773 more it sends home for whoever is free t · D773 (N1394, N1395, N1397, N1398)
-- **E3975** how the pact takes a town (N1394; watched on the desk, Dec 30: a band of forty-one mustered in good  · N1394 · D773 (N1394, N1395, N1397, N1398)
-- **E3971** the pact arrives together: a band that has come up to its mustering place before his town (E3903) st · D773 (N1394, N1395, N1397, N1398)
+- **E3977** a band of the pact at its muster is not drawn in by one man who has seen a soldier of his: it leaves · D773 (N1394, N1395, N1397, N1398, N1408)
+- **E3979** while a band of the pact stands before his town, every D773 more it sends home for whoever is free t · D773 (N1394, N1395, N1397, N1398, N1408)
+- **E3975** how the pact takes a town (N1394; watched on the desk, Dec 30: a band of forty-one mustered in good  · N1394 · D773 (N1394, N1395, N1397, N1398, N1408)
+- **E3990** the bands of the camp come at him from different sides (Albert, Dec 30 06:12, "truly hard"; N1395):  · N1395 · D773 (N1394, N1395, N1397, N1398, N1408)
+- **E3971** the pact arrives together: a band that has come up to its mustering place before his town (E3903) st · D773 (N1394, N1395, N1397, N1398, N1408)
 - **E3887** a wave is on Hold where it fights, not for the march; its side sends its stragglers on and its idle  · N967 · N969 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3888** a wave's engines take his towers first, and its foot wait for them (Dec 28; his ruling of 15:29, N96 · N967 · N957 · N970 · D465 (N591)
 - **E3976** between the great marches the pact raids him (N1396): each side sends a fifth of its free men, the f · N1396
@@ -2299,7 +2304,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1406** the side it bears a grudge against this match (D390): its odds on that side read grudge times higher · D390 (N460, N202)
 - **E3709** A computer whose people are at their ceiling is as full as one whose army is at its ceiling (the rev · W4 (N85, N524) · N890 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028) · D226 (N176) · D128 (N176)
 - **E3803** a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: af · N932 · N926 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028) · D304 (N202)
-- **E3970** when the pact marches: not each when it feels strong enough, but all together, when their joint odds · D773 (N1394, N1395, N1397, N1398)
+- **E3970** when the pact marches: not each when it feels strong enough, but all together, when their joint odds · D773 (N1394, N1395, N1397, N1398, N1408)
 - **E3233** A computer with no free men for a wave does not send one: the wall step asked for the first of none 
 - **E545** the wave sets out, its guard kept home; a few riders go for the foe's nearest drop-off to draw the d
 - **E2711** A rival no route reaches now is left alone cool s, so the next turn weighs another (Nov 24: red sent
@@ -2315,7 +2320,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2462** what a wave marches at, as dealt (D390): seat, the foe's Town Center; near, the foe's standing build · D390 (N460, N202)
 - **E522** The computer's relations (Mid's aiDiplomacy, allyDuty, peaceAll): its personality's bold and the dif · D304 (N202) · D285 (N198, N199, N202)
 - **E3510** P17, item 83 (Albert, Dec 15, N677: a computer may make him its vassal, "Sure why not."): a computer · P17 (N150) · N677
-- **E3978** who stands with whom in Rival mode (Albert, N1398; the four camps of the League of Cambrai's war, N1 · N1398 · N1397 · D773 (N1394, N1395, N1397, N1398)
+- **E3978** who stands with whom in Rival mode (Albert, N1398; the four camps of the League of Cambrai's war, N1 · N1398 · N1397 · D773 (N1394, N1395, N1397, N1398, N1408)
 - **E523** Dynamic Diplomacy (Mid's LEAGUE, leagueTick): when one side runs far ahead, the others (not the play
 - **E3037** Rival mode's play log (v195, P07; D498; N697): a record of the match in hand, one entry a side: its  · D498 (N697, N684, N954, N957) · N697
 - **E3844** an error in the Rival's memory no longer empties it. The safety net caught any error in reading or f

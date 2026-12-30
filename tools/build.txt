@@ -1,5 +1,15 @@
-# Build (v325's record)
-17fe3a8
-RULINGS.md
+# Build (v326: rivals learn within the match, come from different sides, send fresh men)
+af19e39
 LIST.md
-tools/kept.json
+ai.js
+combat.js
+books/citations.js
+books/comments.js
+books/measure.js
+books/words.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+tools/check.py
+tools/build.txt

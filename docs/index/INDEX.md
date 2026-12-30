@@ -1318,6 +1318,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1404 |  | Slipping on a slope. A slip comes when the friction a step uses is more than the ground gives (Leamon and Li 1991; Redfern and others 2001,  | opened |
 | N1405 |  | Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the side that is out: \No people  | opened |
 | N1406 |  | The hue and cry. The Statute of Winchester, 1285 (13 Edw. 1; statutes.org.uk, read Dec 30 2026 in the search's extract): when a robbery or f | opened |
+| N1407 |  | Polybius 6.25.11 (Paton's translation, quoted in Brusa, Change and Evolution in the Roman Army, classicsmalta.org, read Dec 30 2026 in the s | opened |
+| N1408 |  | Caesar, The Gallic War 3.4 and 7.85 (McDevitte and Bohn's translation, Perseus; read Dec 30 2026 in the search's extract). 3.4, the storm of | opened |
 
 ## colours
 
@@ -3515,6 +3517,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3985 |  | a side is beaten when it has no villager, no soldier and no way to raise one (Albert, N1405; it takes the place of N710's building that can  |  |
 | E3986 |  | the last people of a rival are given away (Albert, N1405; N1406): once he has no Town Center and last people or fewer (D258), each, or the b |  |
 | E3987 |  | boats jump to idle as men do (Albert, Dec 27, N950: \All units should have the same features whether villager or army or boat\): a Fishing b |  |
+| E3988 |  | a computer learns from its dead within the match (Albert, N1405; D775, N1407). Until v325 it trained against the soldiers it could see at th |  |
+| E3989 |  | he is told what a rival has learned, when what kills it most has changed since it last came at him |  |
+| E3990 |  | the bands of the camp come at him from different sides (Albert, Dec 30 06:12, \truly hard\; N1395): a band about to muster beside another go |  |
+| E3991 |  | a band that has lost half its men at his town is relieved by the men free at home (Albert, N1405, \very hard on hard mode\; N1408): the matc |  |
 
 ## ground
 
@@ -4106,8 +4112,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D770 | the council board (v321, N1385; what is counted, N1386: people, food, homes, yearly yield, as Domesday's men asked each manor). every, how often its asks are lo | {every: 1, food: [2, 6], room: 2, near: 10, hurt: 0.5, idle: 1} | N1385; N1386 |
 | D771 | the marks of events on the map (E3965; N1389), drawn as the town's orange disc is (D765, D261): how long a good one stands and a bad one, seconds (a bad one as  | {good: 8, bad: 20, icon: 18, under: 25} | N1389 |
 | D772 | the engine the Shore engines step sets on every building that shoots (O266, E3968): a Catapult's stone, by that unit's own reach, blow and pace (D138), thrown f | {as: UM5} | N1393 |
-| D773 | Rival mode's pact against him (v323, N1394; the plan, N1395; E3969 to E3972). odds, what the three armies' joint odds against him must reach before they march;  | {odds: 0.6, full: 600, wait: 480, ready: 0.75, bleed: 0.5, per: 6, from: 2, guns: 2, off: 24, siege: 300, raid: {from: 600, every: 240, shar | N1394; N1395; N1397; N1398 |
+| D773 | Rival mode's pact against him (v323, N1394; the plan, N1395; E3969 to E3972). odds, what the three armies' joint odds against him must reach before they march;  | {odds: 0.6, full: 600, wait: 480, ready: 0.75, bleed: 0.5, per: 6, from: 2, guns: 2, off: 24, siege: 300, raid: {from: 600, every: 240, shar | N1394; N1395; N1397; N1398; N1408 |
 | D774 | the prints that feet, hooves and wheels leave (E3983; Albert, Dec 30, N1399). most, how many are kept, the oldest going first; snow, the depth from which it tak | {most: 2400, snow: 1, mud: 0.35, gauge: 1.4, rim: 0.08, apart: 0.06, zoom: 0.8, wash: 8, shades: 4, least: 0.7, lip: 0.6, lift: 0.6} | N1399; N1403 |
+| D775 | what a computer learns within a match (v326, E3988; Albert, N1405: "they have to truly be learning", "counter me properly"; the source, N1407). What killed each | {least: 8, half: 0.5, weigh: 2, stone: 0.35, guns: 0.25} | N1405; N1407 |
 
 ## screen
 
@@ -4923,7 +4930,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J14 | what Teach, prisoners, priests, Zeal and spies say (Mid's teachWhy, graduate, takePrisoner, payRansom, prisonersTick, priestTick, zealWhy, zeal, sabotage, intel | {teach: {label: Teach, none: Nothing newer to learn., busy: Already learning., vets: Research Veterans at the Barracks., age: Needs the {age | N194 |
 | J15 | what trade says: the goods' names, a caravan's sale, its spice, an ally's pay, a venture sent, home or lost, the coin debased, a caravan robbed, and why a trade | {goods: {wool: Wool, cloth: Cloth, beer: Beer, spice: Spice}, sold: A caravan sold {what} for {n} gold., reached: A caravan reached the stop | N195 |
 | J16 | what the war camp and the traps say (Mid's 38-camps and 38-natives words) | {why: {edge: Too near the edge of the map., water: A camp cannot stand in water., bld: A building stands there., find: A resource lies there | N198 |
-| J17 | what relations, envoys, regard, vassals and the league say (Mid's 11-orders, 36-economy, 38-natives and 17-ai words) | {why: {now: Not now., truce: The truce holds until the bell., teams: The teams are set for this match., already: Already., vassal: Your vass | N198; N202 |
+| J17 | what relations, envoys, regard, vassals and the league say (Mid's 11-orders, 36-economy, 38-natives and 17-ai words) | {why: {now: Not now., truce: The truce holds until the bell., teams: The teams are set for this match., already: Already., vassal: Your vass | N198; N202; N1408 |
 | J18 | the sky's news (Mid's WEATHER texts, wxWhy and skyTurn's signs, in v100's hourly chain; what v100's weather does not do is left out of the line) and the flood's | {turn: {rain: Rain: the ground softens., snow: Snow: the ground deepens and sight shortens., blizzard: Blizzard: a whiteout. Marches crawl a | N202; N203; N1055; N1197 |
 | J19 | what the wild says (Mid's news for finds, wayfarers, hiring, raids and the horde; EV_TEXT, each event's warning and start; EV_WHY, its why, kept for the chronic | {took: {name}: {got}{extra}., scroll:  and a scroll: {name}, wayfarer: {come: A wayfarer: reach him first to gain him., one: A wayfarer join | N205; N914; N1083 |
 | J20 | what fire and sickness say (Mid's news for ignite, fireTick, repairTick's smoke, outbreak and the plague year) | {fire: {at: Fire at the {b} ({why}). {who}, who: [Nobody is near it., A neighbor runs with a bucket., Two neighbors run with buckets.], out: | N206 |
@@ -4970,7 +4977,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J65 | (Albert, Dec 8 2026, N645: a sentence for each research, "Looks pretty good") what each research does, in one sentence, by its key: said when it is bought, when | {hafting: Wood comes in {1} faster., axes: Wood comes in {1} faster., ironaxe: Wood comes in {1} faster., sawpits: Wood comes in {1} faster. | N645; N160; N771; N1192; N1193; N1194 |
 | J66 | the floating words (v185; Albert, Dec 13, N676; P63): one for each thing on the ground or in the air that changes what a group of his soldiers can do, said over | {mud: Mud, snow: Deep snow, woods: Woods, strange: Strange ground, high: High ground, low: Low ground, rain: Rain, snowing: Snowfall, hidden | N676; N684 |
 | J67 | the sea's words to him (v194, P02; N684): a boat of his lost to the waves, alone or with people aboard; the first warning that one under his order is filling; t | {aground: Your {name} lies on the sand at {at} until the tide comes back., founder: Your {name} foundered in heavy seas at {at}., tide: The  | N684 |
-| J68 | Rival mode's words (v195, P07; N697): the sheet's title, the tile that opens it, the three parts' names, the briefing's lines, what they have read of him, the t | {title: Playbook, open: Playbook, names: {champion: Champion, mirror: Mirror, counter: Counter}, few: Rival mode: {n} of {need} matches on r | N697; N771; N1394 |
+| J68 | Rival mode's words (v195, P07; N697): the sheet's title, the tile that opens it, the three parts' names, the briefing's lines, what they have read of him, the t | {title: Playbook, open: Playbook, names: {champion: Champion, mirror: Mirror, counter: Counter}, few: Rival mode: {n} of {need} matches on r | N697; N771; N1394; N1405 |
 | J69 | a computer's bridge (v195, P07; E3046): told when one is begun toward him and when it is across; card (E3800, N930): the crossing card's title when his order's  | {begun: {side} are laying a bridge toward you, {n} pieces, at {at}., across: {side}'s bridge is across, at {at}. Their soldiers can walk to  | N684 |
 | J95 | the alarm's switch and what it says (P14, N725): All clear, the switch's word while the alarm or Prep is on, on the Town Center card and on Jobs; rang, said whe | {allClear: All clear, rang: Shelter: {n} near the raid go inside, {m} keep working.} | N725 |
 | J100 | what a Dismiss says once it is done (v198, P25, item 8; E3180): how many went | {said: {n} dismissed} | N730 |
