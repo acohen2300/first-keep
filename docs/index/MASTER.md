@@ -1455,7 +1455,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E221** QV: the find of a yield whose rate of return R is best (the walk out, the walk home and the crowd co · QV (N23, N24) · D195 (N364, N322, N164) · D137 (N114) · D197 (N164)
 - **E1013** wood is searched for near the worker, not across the map: within his search circle, doubled until a 
 - **E2979** (v187; Albert, Dec 15, N677: "I wonder if the woodcutters left bc of an enemy or if they left becaus · N677 · D253 (N192) · D137 (N114)
-- **E2923** v169 (N651: real world math for fishing against farming, D484). A villager fishes at a cast like at  · N651 · D484 (N651, N646, N647, N648, N649, N650, N652, N653, N324, N1122) · D88 (N70, N164, N651, N654, N655, N1046) · D481 (N640, N642, N643, N644, N263, N1122)
+- **E2923** v169 (N651: real world math for fishing against farming, D484). A villager fishes at a cast like at  · N651 · D484 (N651, N646, N647, N648, N649, N650, N652, N653, N324, N1122, N1388) · D88 (N70, N164, N651, N654, N655, N1046) · D481 (N640, N642, N643, N644, N263, N1122)
 - **E3621** Hands spread over a patch (his N849; D739; the crowding law QX): a villager given a find that alread · N849 · D739 (N849, N852) · QX (N25, N26, N364, N608)
 - **E1054** the load rule (Albert, Nov 13, N335): a villager sent to another kind of work while carrying takes t · N335
 - **E2737** A villager sent to fish where no Dock of hers reaches the fish lays one at the nearest spot on the w
@@ -1498,6 +1498,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2909** The fishing boat's round (v165; Albert, Dec 8, N642: fish as "flat berries"; D481). The boat is not  · N642 · D481 (N640, N642, N643, N644, N263, N1122) · N365
 - **E3792** boats as units, stage 3, the parts that change no play (N926; the plan's stage 3). One maker of a ca · N926
 - **E2922** v169 (Albert, Dec 10 2026, N651: fish in all water, no spots, never running out; "Fish can be drawn  · N651
+- **E3964** a catch is shared over all the water a fish can reach, not only what floats a boat (Dec 30; found by · D484 (N651, N646, N647, N648, N649, N650, N652, N653, N324, N1122, N1388) · N1388
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
 - **E3246** A thing placed during a match (a meteor, the mercenaries' camp, a shoal) takes its place in the dept
 - **E2929** v172, the ice worked: sounding and flooding (N661; N657 to N660; D486). Villagers picked and frozen  · N661 · N657 · N660 · D486 (N657, N658, N659, N660, N661, N1099)

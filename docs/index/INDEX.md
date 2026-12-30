@@ -1294,6 +1294,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1378 |  | How rough a coast is. B. Mandelbrot, How Long Is the Coast of Britain?, Science 156 (1967), 636-638, reading L. F. Richardson's measurements | opened |
 | N1379 |  | An estuary's shape. G. Davies, Width convergence in tide-dominated estuaries (serc.carleton.edu/36186, read Dec 30 2026 in the search's extr | opened |
 | N1383 |  | Albert, Dec 30 2026, on the coast. 05:45: \when we build the game initially, the coast was supposed to be randomized\. 06:01: \The coast lin | opened |
+| N1388 |  | T. C. Bjornn and D. W. Reiser, Habitat Requirements of Salmonids in Streams (American Fisheries Society Special Publication 19, 1991), Table | opened |
 
 ## colours
 
@@ -3456,6 +3457,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3951 |  | the coast redone (Albert, Dec 29, N1028; Dec 30, N1383; D478, N1378): bays, headlands, hooks, coves and islets between the homes, by a coast |  |
 | E3952 |  | a river's mouth opens to the sea as an estuary does (D478 mouth, N1379); before, the short streams met the sea in square notches of one widt |  |
 | E3956 |  | a computer sends a war boat, and builds one, only at a foe's boat or Dock its own water leads to (v320): since a headland may stop the way r |  |
+| E3964 |  | a catch is shared over all the water a fish can reach, not only what floats a boat (Dec 30; found by the check on the new coast). The water  |  |
 
 ## ground
 
@@ -3964,7 +3966,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D480 | (v195, pipeline 6: desert, no channel starts, no hollow holds a lake, no ground is marsh: each a thousandfold or tenfold out of reach; its trees and sand are D4 | {coast: {}, rivers: {head: 0.4, wide: 1.3}, plains: {relief: 0.4, head: 2.5, wide: 0.7}, islands: {}, desert: {head: 1000, lake: 1000, wet:  | N637 |
 | D481 | (Dec 29, the sources' check: net 4.37: the boat's 0.4450 over the shore's 0.1018, D484; 3.36 before) (v179, N673; tuning, mine, his to move: come, how many tile | {draft: 0.2, ice: 2, jetty: 6, room: 200, crew: 2, net: 4.37, cast: 4, seek: 60, tries: 3, wait: 5, plank: 8, come: 12, near: 300} | N640; N642; N643; N644; N263; N1122 |
 | D483 | the Islands land (v167; Albert, Dec 8 2026, N637: Islands "once a boat carries people"; "Archipelago.. coastlines.. no water desert.. plains.. do what you want. | {kinds: [islands], half: 150, wander: 70, seed: 60013} | N637 |
-| D484 | (Dec 29, the sources' check: hours 2,309, a medieval worker's year, N1122; 3,000 before is a year of the 1840s) (v169; Albert, Dec 10 2026, N651: "There has to  | {farm: {bushels: 153, seed: 0.25, kgBushel: 27.216, kcalKg: 3340, acre: 8.71, haAcre: 0.4047, plot: BCL1}, boat: {fish: 892, kg: 4.536, kcal | QY; N651; N646; N647; N648; N649; N650; N652; N653; N324; N1122 |
+| D484 | (v320: swim, the depth of water fish still pass through, N1388's 0.18 m of a large trout at the game's quarter depth, D24: the water a catch is shared over is a | {farm: {bushels: 153, seed: 0.25, kgBushel: 27.216, kcalKg: 3340, acre: 8.71, haAcre: 0.4047, plot: BCL1}, boat: {fish: 892, kg: 4.536, kcal | QY; N651; N646; N647; N648; N649; N650; N652; N653; N324; N1122; N1388 |
 | D485 | the count of guards under a guarded thing's ring (v171; Albert, Nov 26, N656: the Defend ring "with its count of guards"): the number is drawn fs px high, under | {fs: 12, under: 9} | N656 |
 | D486 | work on the ice (v172; Albert, Dec 8, N661: every negative a true remedy, both visible; ice remedies "tactile and visible"). Flooding: water is put on the ice a | {lift: 5, half: 2, reach: 60, bore: 2.4, pour: 2.1, every: 3, fs: 11, white: rgba(255,255,255,0.3), wet: rgba(140,200,255,0.5), bear: [[UM16 | N657; N658; N659; N660; N661; N1099 |
 | D487 | a computer answering a raid and manning its towers (v175; Albert, Dec 8, N664: "the computers use everything"; E2932). A raid: when a foe's man strikes one of i | {near: 12, edge: 1.25, fresh: 20, secs: 60} | N664; N1000 |
