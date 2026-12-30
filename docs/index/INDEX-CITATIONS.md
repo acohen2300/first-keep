@@ -1283,3 +1283,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1377** [web] The chariot was a bowman's. Penn Museum, Canaan and Ancient Israel, Warfare (penn.museum/sites/canaan/Warfare. → D138, UM10
 - **N1378** [science] How rough a coast is. B. Mandelbrot, How Long Is the Coast of Britain?, Science 156 (1967), 636-638, reading L → D478
 - **N1379** [science] An estuary's shape. G. Davies, Width convergence in tide-dominated estuaries (serc.carleton.edu/36186, read De → D478
+- **N1383** [design] Albert, Dec 30 2026, on the coast. 05:45: "when we build the game initially, the coast was supposed to be rand → D478

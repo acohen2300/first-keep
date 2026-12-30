@@ -11,3 +11,7 @@ docs/index/INDEX.md
 docs/index/MASTER.md
 docs/index/CITATIONS.md
 docs/index/INDEX-CITATIONS.md
+menu.js
+ai.js
+tools/run.py
+combat.js

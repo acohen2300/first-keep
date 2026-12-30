@@ -1,3 +1,4 @@
+import os
 # The runner: opens the game in a phone-sized browser, starts a match from a fixed seed, and steps it by hand.
 # Everything that plays the game (check.py, the function map, the picture count) goes through here.
 import inspect
@@ -36,11 +37,12 @@ def served(root=ROOT):
     finally: s.shutdown()
 
 @contextlib.asynccontextmanager
-async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True, looks=True, rival=False):
+async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True, looks=True, rival=False, shore=False):
     """A page with a match begun from `seed` and held still: nothing moves until step() is called.
     setup: labels to tap on the new-game screen first. begin=False stops on that screen. test: the game's own test mode (full stores); a word instead of True opens the page with that word (?trial, the art trial). cover: record which functions run.
     rival: False (the tests' matches) sets the Start sheet's Rival rule off before any label is tapped, as it stood before the sheet opened with it on (E3639, Dec 23); True leaves the sheet as the game opens it.
-    looks: every unit's look is read before the match begins (E3624: the page reads a look only when a unit wears it; the tests written before that expect every picture there); False leaves the page to ask for them itself."""
+    looks: every unit's look is read before the match begins (E3624: the page reads a look only when a unit wears it; the tests written before that expect every picture there); False leaves the page to ask for them itself.
+    shore: False (the tests' matches) lays the land with the straight sides it had before v320 (E3951, E3952), the ground every older test was set down on; True lays it as the game does, for the tests of the coast, the sea and what stands by it."""
     with served(root) as url:
         async with async_playwright() as p:
             b = await p.chromium.launch(channel='chrome', args=['--no-sandbox', '--enable-unsafe-swiftshader'])
@@ -59,6 +61,7 @@ async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True,
             for label in setup:
                 try: await tap(pg, label)
                 except RuntimeError as e: pg.errors.append(str(e))
+            if not (shore or os.environ.get('FK_SHORE') == 'new'): await pg.evaluate('D.coast.bay = D.coast.head = D.coast.mouth.k = D.coast.rough.bend = D.coast.rough.crag = 0; 0')
             if begin:
                 await pg.locator('button:has-text("Start")').first.tap()
                 await pg.evaluate(f'fk.reset({int(seed)}); fk.pause(true);')

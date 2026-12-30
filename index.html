@@ -69,15 +69,16 @@ function fractal2(roll, K, Dim, scale) { const H = 2 - Dim, w = Array.from({ len
 
 // ── The coast (E13)
 // E14
-const shoreline = (sd) => { const C = D.coast, r = dice(sd ^ C.seed); return RING.map(() => { const f = fractal(r, C.terms, D.mapgen.home.dim, C.law), n = C.terms * C.terms; let top = 0; for (let i = 0; i <= n; i++) { const q = i / n, s = Math.min(q, 1 - q) * D.board; if (s > C.from) top = Math.max(top, ease(C.from, C.to, s) * Math.abs(f(q * A.round * RAD))); } return (t) => f(t) / top; }); }; // E3951
+const shoreline = (sd) => { const C = D.coast, r = dice(sd ^ C.seed); return RING.map(() => { const f = fractal(r, C.terms, D.mapgen.home.dim, C.law), n = C.terms * C.terms, deep = C.bay * (1 - r() * C.less); let hi = 0, lo = 0; for (let i = 0; i <= n; i++) { const q = i / n, s = Math.min(q, 1 - q) * D.board; if (s > C.from) { const v = ease(C.from, C.to, s) * f(q * A.round * RAD); hi = Math.max(hi, v); lo = Math.min(lo, v); } } return (t) => { const v = f(t); return v > 0 ? hi && (v / hi) * deep : lo && (v / -lo) * C.head; }; }); }; // E3951
 function makeCoast(roll) { const C = D.coast, big = shoreline(seed);
   const home = fractal(roll, D.mapgen.home.terms, D.mapgen.home.dim), free = [0, 1, 2, 3].map(() => fractal(roll, D.mapgen.home.terms, D.mapgen.home.dim)), Z3 = D.zone[2], BLEND = D.edge;
   return (side, pos) => { // E15
     const s = Math.min(pos, D.board - pos), w = clamp((s - Z3) / BLEND, 0, 1);
     const out = (1 - w) * home((s / Z3) * Math.PI) + w * free[side]((pos / D.board) * 2 * Math.PI); // E16
-    const v = big[side]((pos / D.board) * A.round * RAD); return [(D.wander + w * (C.free - D.wander)) * out + ease(C.from, C.to, s) * v * (v > 0 ? C.bay : C.head) /* E3951 */, clamp((out - D.mapgen.wander.from) / D.mapgen.wander.span, 0, 1)]; // E2892
+    const v = big[side]((pos / D.board) * A.round * RAD); return [(D.wander + w * (C.free - D.wander)) * out + ease(C.from, C.to, s) * v /* E3951 */, clamp((out - D.mapgen.wander.from) / D.mapgen.wander.span, 0, 1)]; // E2892
   };
 }
+function makeCrags(sd) { const C = D.coast.rough, r = dice(sd ^ C.seed), f = () => fractal2(r, C.waves, D.mapgen.home.dim, C.scale); coast.bend = f(); coast.crag = f(); } // E3951
 function makeStraits(sd) { const r = dice(sd ^ D.straits.seed); coast.strait = [0, 1].map(() => fractal(r, D.mapgen.home.terms, D.mapgen.home.dim)); } // E2919
 
 // ── The ground (E17)
@@ -86,13 +87,13 @@ let coast, seed, lakes = [], RIV = [], GLADES = [], ROADS = [], MAPK = Object.ke
 function depthAt(bx, by) { // E20
   const dl = bx - B0, dr = B1 - bx, dt = by - B0, db = B1 - by, dx = Math.min(dl, dr), dy = Math.min(dt, db);
   const side = dx < dy ? (dl < dr ? 0 : 1) : dt < db ? 2 : 3, pos = clamp(dx < dy ? by - B0 : bx - B0, 0, D.board);
-  const [wander, e] = coast(side, pos);
-  const R = D.coast.round, d = (dx < R && dy < R ? R - Math.hypot(R - dx, R - dy) : Math.min(dx, dy)) - wander, IS = D.straits; if (!IS.kinds.includes(MAPK)) return [d, e]; // E2892
+  const free = ease(D.coast.from, D.coast.to, Math.min(pos, D.board - pos)), [wander, e] = coast(side, free > 0 ? clamp(pos + free * D.coast.rough.bend * coast.bend(bx, by), 0, D.board) : pos), crag = free > 0 ? free * D.coast.rough.crag * coast.crag(bx, by) : 0; // E3951
+  const R = D.coast.round, d = (dx < R && dy < R ? R - Math.hypot(R - dx, R - dy) : Math.min(dx, dy)) - wander + crag, IS = D.straits; if (!IS.kinds.includes(MAPK)) return [d, e]; // E2892
   const turn = (p) => ((p - B0) / D.board) * A.round * RAD; return [Math.min(d, Math.abs(bx - MID) - IS.half - IS.wander * coast.strait[0](turn(by)), Math.abs(by - MID) - IS.half - IS.wander * coast.strait[1](turn(bx))), e]; // E2919
 }
 const DRY = () => D.desert.kinds.includes(MAPK); // E3036
 function makeGround(sd, saved = false) {
-  seed = sd; const roll = dice(sd); TOP[GR] = DRY() ? C.sand : PC.grass; /* E3036 */ coast = makeCoast(roll); makeStraits(sd); ROAD.fill(0); STRIP.fill(0); LAKER.fill(0); HOMEW.fill(0);
+  seed = sd; const roll = dice(sd); TOP[GR] = DRY() ? C.sand : PC.grass; /* E3036 */ coast = makeCoast(roll); makeCrags(sd); makeStraits(sd); ROAD.fill(0); STRIP.fill(0); LAKER.fill(0); HOMEW.fill(0);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const [bx, by] = toBoard((i + 0.5) * D.tile, (j + 0.5) * D.tile), [depth, e] = depthAt(bx, by), run = D.beach + (D.cliff - D.beach) * e;
     DEP[j * N + i] = depth;
@@ -166,7 +167,7 @@ function makeTerrain(roll) {
   const LK = Uint8Array.from(W, (w, k) => H[k] > 0 && w - RELIEF[k] > NA.lake);
   for (let k = 0; k < n; k++) if (H[k] > 0 && !flat[k] && acc[k] * cell * Math.max(S[k], NA.flat) ** NA.slope >= NA.head) for (let q = k; H[q] > 0 && !CL[q]; q = to[q]) CL[q] = 1;
   const SEAD = spread((k) => H[k] <= 0 && !HOMEW[k], D.coast.mouth.reach); /* E3952 */
-  for (let k = 0; k < n; k++) { CL[k] = CL[k] && !LK[k] && !flat[k] ? NA.wide * Math.sqrt(acc[k] * cell) : 0; if (CL[k] < T) CL[k] = 0; else { const r = CL[k] * (1 + D.coast.mouth.k * Math.exp(-SEAD[k] / D.coast.mouth.len)) /* E3952 */, dm = D.riverDeep * (r / RV.r0) ** RV.deep, vm = RV.v0 * (r / RV.r0) ** RV.fast; stamp(...at(k), r, (q, d) => { if (!(H[q] > 0 && !flat[q] && !LK[q])) return; RUN[q] = 1; const h = RV.full * dm * (1 - (d / r) * (d / r)); if (h > bed[q]) { bed[q] = h; FLOW[q] = vm * (h / dm) ** RV.shear; } }); } } // E2897
+  for (let k = 0; k < n; k++) { CL[k] = CL[k] && !LK[k] && !flat[k] ? NA.wide * Math.sqrt(acc[k] * cell) : 0; if (CL[k] < T) CL[k] = 0; else { const r = CL[k] * (1 + D.coast.mouth.k * Math.exp(-SEAD[k] / D.coast.mouth.len)) /* E3952 */, dm = D.riverDeep * (CL[k] / RV.r0) ** RV.deep, vm = RV.v0 * (CL[k] / RV.r0) ** RV.fast /* E3952 */; stamp(...at(k), r, (q, d) => { if (!(H[q] > 0 && !flat[q] && !LK[q])) return; RUN[q] = 1; const h = RV.full * dm * (1 - (d / r) * (d / r)); if (h > bed[q]) { bed[q] = h; FLOW[q] = vm * (h / dm) ** RV.shear; } }); } } // E2897
   for (let k = 0; k < n; k++) { if (LK[k]) H[k] = RELIEF[k] - W[k]; else if (RUN[k]) H[k] = -Math.max(bed[k], RV.least); else if (H[k] > 0) { MTWI[k] = Math.log((acc[k] * cell * D.upm) / T / Math.max(S[k], NA.flat)); MARSH[k] = !flat[k] && MTWI[k] > NA.wet; } if (CL[k] && CL[to[k]]) up[to[k]] = 1; }
   const wet = Uint8Array.from(MARSH); for (let k = 0; k < n; k++) if (wet[k]) { let m = 0; nbr(k, (q) => { m += wet[q]; }); MARSH[k] = m >= NA.patch; }
   const bank = spread((k) => H[k] <= 0 && RELIEF[k] > 0, D.bank), inner = spread((k) => !LK[k], Infinity);
