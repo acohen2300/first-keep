@@ -1,13 +1,5 @@
-# Build (v316: the class box steps through what is on the screen, and routes laid with the wall tool, on his "go build" of Dec 29 22:01, N1028; the pipeline's line 15 in part)
-1cfa52d
-menu.js
-combat.js
-books/words.js
-books/comments.js
-books/citations.js
-tools/check.py
+# Build (v316's record)
+f19ce2b
+RULINGS.md
+LIST.md
 tools/kept.json
-docs/index/INDEX.md
-docs/index/MASTER.md
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
