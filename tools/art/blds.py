@@ -34,15 +34,22 @@ SHEETS = [   # (the look it is for, the people it is for, the file in docs/art/b
     ('wonder', 'mongol', 'wonder-karakorum.jpg', 'Wonder - Karakorum and the Silver Tree.jpg', '17TwtLf2BmI2ajp_VMYPpO1IsKtix7TeZ'),
     ('wonder', 'maurya', 'wonder-great-stupa.jpg', 'Wonder - Great Stupa at Sanchi.jpg', '1H2dF6gNd-JAaqLzzbT8_WOPyXDRkEM84'),
     ('wonder', 'mali', 'wonder-djinguereber.jpg', 'Wonder - Djinguereber Mosque.jpg', '10bVleiqo2O4mdSh_eKA-EDRBNaIunKFU'),
+    ('wonder', 'frankish', 'wonder-aachen.jpg', 'Wonder - Palatine Chapel at Aachen.jpg', '1k5Tqhb-BB5x5VUEh9NUUcu8Aw0cI1ulX'),
+    ('wonder', 'english', 'wonder-westminster.jpg', 'Wonder - Westminster Abbey.jpg', '1VzAWcMp0aQ6kQ6EIRgo3g6kRBG8jXs4o'),   # its one clock face, not of its time, painted over with the round window drawn beside it (v327)
+    ('wonder', 'spartan', 'wonder-amyclae.jpg', 'Wonder - Throne of Apollo at Amyclae.jpg', '15DrIVQTt4QUBTRtXKGtjVa2orVCOY55X'),
     ('hall', 'roman', 'hall-rome.jpg', 'Hall - Rome.jpg', '1zX2Aq_-RvTwUcCFFJqxaubNZ2spETcW5'),
     ('hall', 'han', 'hall-han.jpg', 'Hall - Han.jpg', '1J7UJy7NYXYhHQviIs6hBYOQGdEfIouZ-'),
     ('hall', 'persian', 'hall-persia.jpg', 'Hall - Persia.jpg', '1DXuUzN-7iaEOTgwc9Xh1ieqKklRz45cl'),
     ('hall', 'mongol', 'hall-mongol.jpg', 'Hall - Mongol.jpg', '1_myr9S57FPnY0lOu5-jHFP3xniFhlOKy'),
     ('hall', 'maurya', 'hall-maurya.jpg', 'Hall - Maurya.jpg', '1Z0G-BUw8sVszQxJENjzpiGKeSG9SMQKH'),
     ('hall', 'mali', 'hall-mali.jpg', 'Hall - Mali.jpg', '1B_Pl64fbDDvkFOMFquZs5kDF7KzpaP92'),
+    ('hall', 'frankish', 'hall-franks.jpg', 'Hall - Franks.jpg', '1fp9oaZ0nC0wAtR521PZDvojYCtQhZp3z'),
+    ('hall', 'english', 'hall-england.jpg', 'Hall - England.jpg', '1v4FRKm1I9bdGWpQMcyL0cJifW296urgL'),
+    ('hall', 'spartan', 'hall-sparta.jpg', 'Hall - Sparta.jpg', '14ScckciWo3XxUWyHgmyEiPLlAw9aDTTR'),
     ('waterhouse', None, 'water-house.jpg', 'Water house.jpg', '1O9BoT1WxFvBP3VPLCjAeU87FzyAti9Id'),
     ('noria', None, 'noria.jpg', 'Noria.jpg', '1WG61UbDFdGUSyF4G7BDC13gMkKifDbnK'),
 ]
+RINGS = {'wonder-aachen.jpg'}   # feet read as a ring's though a square front stands before them: the chapel is sixteen-sided behind its two stair towers, so neither of a square's two front edges is there to be found (Dec 30 2026)
 STAKES = ('seastakes', 'sea-stakes.jpg', 'Sea stakes.jpg', '1zINLPWgusijOQCDg2jpTQ6wInFepDGJo')
 ANCHOR = ('anchor', 'anchor.jpg', 'Anchor.jpg', '1Zqy23hldIwrH7Vdh2RQV9GlA4u_Prq7I')
 TITLE = {'waterhouse': ('Water house', 'a stone house under a shingled roof, its spout pouring into a stone basin at its front'), 'noria': ('Noria', 'a wooden wheel of buckets in a timber frame, standing in a square stone basin; no water on the wheel, as it was asked for, since the game takes blue for the side\'s colour')}
@@ -60,12 +67,12 @@ def data(arr): return 'data:image/webp;base64,' + base64.b64encode(cut.webp(arr,
 def pic(src): return np.array(Image.open(io.BytesIO(base64.b64decode(src.split(',', 1)[1]))).convert('RGBA'))
 def cloth(a): R, G, B = [a[..., i].astype(np.float32) for i in range(3)]; return (B > R * K) & (B > G * K) & (a[..., 3] > 200)   # the game's own test of cloth (index.html sideOf, D490 tint)
 
-def foot(alpha):
+def foot(alpha, round=False):
     """A picture's foot, by rule, from its lowest paint in each column (the front outline of what stands on the ground).
     Its two front edges: of the slopes in STRAIGHT, the one at which the most of the outline lies on two lines (within LOOSE of its width), one falling to the right and one
     rising; each line is then laid again through the columns that lie on it, and s, the slope the sheet draws a tile's edge at, is the mean of the two. They are the lines
     the body stands on: a stair standing out of a side, or a wall whose feet are scalloped, does not move them.
-    A foot with less than SHARE of its width on each line, and whose ends lie off them (further than OFF of its width), is round: a ring. Its middle M is half way between
+    A foot with less than SHARE of its width on each line, and whose ends lie off them (further than OFF of its width), or one named in RINGS (round), is a ring. Its middle M is half way between
     its ends, and its edges are those of the square of tiles that just holds a ring that wide.
     Any other foot (a square, an oblong, an eight-sided deck): M is where the line from the middle of the left edge's stretch, drawn at the right edge's slope, meets the
     line from the middle of the right edge's stretch drawn at the left's; a and b are the lengths of the body's left and right front edges, in pixels across: from M down
@@ -81,7 +88,7 @@ def foot(alpha):
     s = float((np.polyfit(x[onL], low[onL], 1)[0] - np.polyfit(x[onR], low[onR], 1)[0]) / 2); cl, cr = float(np.median((low - s * x)[onL])), float(np.median((low + s * x)[onR]))
     onL, onR = np.abs(low - s * x - cl) <= t, np.abs(low + s * x - cr) <= t; xf = (cr - cl) / (2 * s)
     l0, l1, r0, r1 = float(x[onL].min()), min(float(x[onL].max()), xf), max(float(x[onR].min()), xf), float(x[onR].max())
-    ring = bool(max(onL.sum(), onR.sum()) < SHARE * W and l0 - x0 > OFF * W and x1 - r1 > OFF * W)
+    ring = round or bool(max(onL.sum(), onR.sum()) < SHARE * W and l0 - x0 > OFF * W and x1 - r1 > OFF * W)
     i = int(l0) - x0; j = int(r1) - x0   # each edge runs on outward, past its last column on the line, as far as the outline keeps near it (a corner of rounded stones)
     while i > 0 and abs(low[i - 1] - s * x[i - 1] - cl) <= OFF * W: i -= 1
     while j < W - 1 and abs(low[j + 1] + s * x[j + 1] - cr) <= OFF * W: j += 1
@@ -115,7 +122,7 @@ def cropped(im, pts):
 
 def building(look, civ, file):
     """One building sheet as a look: {src, at, band}, with what was measured."""
-    n = tiles(look); sheet = cut.matte(str(ART / file), PATCH); ft = foot(sheet[..., 3]); f = n * HALF[0] / max(ft['a'], ft['b'])
+    n = tiles(look); sheet = cut.matte(str(ART / file), PATCH); ft = foot(sheet[..., 3], file in RINGS); f = n * HALF[0] / max(ft['a'], ft['b'])
     plain = cut.small(sheet, f, 0, None); blue = level(plain); small = cut.small(sheet, f, blue, None) if blue < 1 else plain
     band = ft['band'] and [[p[0] * f, p[1] * f] for p in ft['band']]
     im, (at, b0, b1) = cropped(small, [[ft['M'][0] * f, ft['M'][1] * f]] + (band or [None, None]))

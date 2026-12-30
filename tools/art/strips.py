@@ -18,6 +18,9 @@
 #   float  a hull: every frame of a row is laid on its standing frame by its picture (the hull and the mast do not move, the oars do), its flames left out of the
 #          measure of its size (a strip drawn loosing burning arrows covers more than the hull)
 #   strips which frames make which strip, when they are not simply the frames of that name in order
+#   heads  the sheets were drawn at one size by the same hand (v327): each at size, but for the sheets named here, which drew their figures this many times as large,
+#          measured by laying the standing figure's head on theirs. A cloak that flies out covers more and is no measure of a man's size
+#   asdrawn the sheets keep their own paints: a figure whose commonest paint is one thing before and another behind (bronze, then leather) has no one main paint
 # What is done to a figure, in order. The white ground is cleared (tools/art/cut.py matte), also where it is closed in by the figure: between spokes, between
 # reins and neck, between a tail and a leg. The sheet is parted into its figures by connected pieces, so two figures whose columns overlap are still two.
 # Each sheet has its own scale: the sheet of a row's standing frame by size; any other sheet so that its figures cover what the standing frame covers (the
@@ -164,7 +167,8 @@ def bring(DIR, key, P, dry, cache):
         scale = {}
         if new_stand:
             a, _ = fig(new_stand[1], new_stand[2])
-            if P.get('size') == 'today':
+            if P.get('heads') is not None: scale[new_stand[1]] = float(P['size']) / P['heads'].get(new_stand[1], 1)
+            elif P.get('size') == 'today':
                 if not isinstance(was.get(row, {}).get('stand'), dict): return f'{key} {row}: size is today and the game has no standing frame on that row; left out'
                 scale[new_stand[1]] = tall(q_of(was[row]['stand'])) / tall(a)
             elif P.get('by'): t, _ = fig(P['by'], TURN.index(row) + 1); scale[new_stand[1]] = float(P['size']) * (cov(t) / cov(a)) ** 0.5
@@ -175,6 +179,7 @@ def bring(DIR, key, P, dry, cache):
         for strip in dict.fromkeys(f[3] for f in frames if f[3] != 'stand'):
             for name in dict.fromkeys(f[1] for f in frames if f[3] == strip):
                 if name in scale: continue
+                if P.get('heads') is not None: scale[name] = float(P['size']) / P['heads'].get(name, 1); continue
                 A = [cov(fig(f[1], f[2])[0]) for f in frames if f[3] == strip and f[1] == name]; scale[name] = (cover / (sum(A) / len(A) if strip in ('walk', 'carry') else A[0])) ** 0.5
         # the figures at the game's size
         pics = {}
@@ -182,7 +187,7 @@ def bring(DIR, key, P, dry, cache):
             a, off = fig(name, n); f = (cover / solid(a)) ** 0.5 if P.get('rigid') and strip in ('walk', 'carry') else scale[name]   # a rigid thing rolling: each frame covers what the standing frame covers
             small, sx = pack.cut(a, f, 1.0); pics[fname] = [small, off, f, name]
         # its main paint brought to the look's own (to the frames this row keeps, or else to the front-right row's) and its cloth to the look's blue, as stored
-        ref = main_paint([level.pic(o['src']) for k, o in kept.items() if k == 'stand' or k.startswith('walk')]) if any(k == 'stand' or k.startswith('walk') for k in kept) else ref_paint; base = None
+        ref = None if P.get('asdrawn') else main_paint([level.pic(o['src']) for k, o in kept.items() if k == 'stand' or k.startswith('walk')]) if any(k == 'stand' or k.startswith('walk') for k in kept) else ref_paint; base = None
         if not v.get('plain'):
             base = blue_of([q_of(o) for o in kept.values()]) or out.get('__blue')
             if base is None and row != 'frontRight' and any(isinstance(o, dict) for o in was.get('frontRight', {}).values()): base = blue_of([q_of(o) for o in was['frontRight'].values() if isinstance(o, dict)])
