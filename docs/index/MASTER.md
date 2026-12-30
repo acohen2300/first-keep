@@ -27,6 +27,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E12** QAZ as a surface: K plane waves in rolled directions, the same amplitudes; scale is the longest wave · QAZ (N60, N1035, N1039)
 - **E13** The coast (L2 Cut at the board's edge; L4 Edge). Where it stands out it is a headland and a cliff, w · QBG (N67)
 - **E14** The roll: Who the map · What how far the coast wanders in and out · Where the coast only; within D3' · D3 (N112) · D7 (N112) · QAZ (N60, N1035, N1039)
+- **E3951** the coast redone (Albert, Dec 29, N1028; D478, N1378): bays and headlands between the homes, by a co · N1028 · D478 (N632, N677, N684, N1028, N1378, N1379) · N1378
 - **E15** pos: the way along the side from its start; returns [wander, cliffness]
 - **E16** −1 bay to 1 headland
 - **E2892** The coast rounded (v160; Albert, Dec 8 19:55, N632). The land was a square whose edge wandered 24 pi · N632
@@ -42,7 +43,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3570** Fresh water within reach (P33 item 181; D722): once the land is made, every tile's distance to the n · P33 (N150, N176) · D722 (N800, N801, N802, N821, N822, N842, N973)
 - **E976** loading a save makes the ground's shape from its seed but does not draw it: load draws it once, with
 - **E22** Floor 2, terrain (layer 90): every piece is a Cut or a Raise on the one height field (L2, L3); the l · QBE (N64)
-- **E3030** the homes moved in (v195, P06; D478 inset; N677: "Do you have a better way."): each corner's frame s · D478 (N632, N677, N684) · N677
+- **E3030** the homes moved in (v195, P06; D478 inset; N677: "Do you have a better way."): each corner's frame s · D478 (N632, N677, N684, N1028, N1378, N1379) · N677
 - **E650** The corners: the board's four, clockwise a quarter turn apart from the screen's top left; yours, the · A6 (N228)
 - **E23** a spot in a corner's own frame (u along one edge, v along the other), the frame turned with its corn
 - **E24** the four roads: corner to middle
@@ -60,6 +61,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2738** The home water differs each game (Albert, Nov 24: the straight cut with a pond at its end was the sa
 - **E31** The land's shape: the seed's relief; the same plain at every home (Z3); the pocket and the middle gr · D380 (N407, N402, N403, N404, N405, N62, N265, N60)
 - **E32** Water from the shape, once: Priority-Flood from the sea (N402), flow to the lowest neighbour, rivers · N402 · N403 · N404 · D32 (N112, N303, N304)
+- **E3952** a river's mouth opens to the sea as an estuary does (D478 mouth, N1379); before, the short streams m · D478 (N632, N677, N684, N1028, N1378, N1379) · N1379
 - **E2897** A river's bed and current (v161; Albert, Dec 8, N633; D479). Each channel tile stamps its disc of ha · N633 · D479 (N633, N62, N635, N1188) · D29 (N112, N62, N635)
 - **E3863** the home water is fresh. Every home has its water (the pond, the lake of rounds, the spring or the c · N951
 - **E33** Fords (TC4): where a river crosses a lane from a home to the middle, and once along each river

@@ -4257,6 +4257,15 @@ async def dec30_chariot():
         await run.step(pg, 6)
         return await J("({ hurt: +(CH0.hp - Math.max(0, CH0.e.hp)).toFixed(1), near: +CH0.near.toFixed(1), shot: CH0.shot })"), pg.errors[:2]
 
+async def dec30_coast():
+    """Dec 30 (N1028: "The coast should be redone"; E3951, E3952; D478). The shore read by the coast's own function on four seeds: ranges, for each of the four sides, how far apart in tiles its deepest bay and its longest headland stand between the homes; and homes, the furthest the shore stands from its old place beside a home, in tiles."""
+    out = []
+    for sd in (7, 1234, 415832262, 412062127):
+        async with run.game(sd, setup=('Normal',)) as pg:
+            out.append(await pg.evaluate("(() => { const T = D.tile, r = [], h = []; for (let side = 0; side < 4; side++) { const L = [], E = []; for (let p = 0; p <= D.board; p += 10) { const s = Math.min(p, D.board - p), [w] = coast(side, p); if (s >= D.coast.to) L.push(w / T); if (s <= D.coast.from) E.push(Math.abs(w) / T); } r.push(+(Math.max(...L) - Math.min(...L)).toFixed(1)); h.push(+Math.max(...E).toFixed(1)); } return { r, h }; })()")); err = pg.errors[:2]
+            if err: return out, err
+    return out, []
+
 async def dec29_joint():
     """Dec 29 (N1028; E3942, E3945). The kept seed, three rivals allied against him, his 130 Archers held 34 tiles from red's town, each ally's forty Archers by its own. Returned: odds, a side's own men's against him and the three together's; ended, the waves called home in two minutes with every man who set out alive, as [how, the odds then of the three together]; out, how many of the three sides have sent a wave in that time. And mark: a wave of green's told beaten 60 tiles short of the building it was sent at, whether the next mark it would pick is another."""
     async with run.game(415832262, setup=('Normal',)) as pg:
@@ -8944,6 +8953,10 @@ async def check_game():
     ch0, ch0e = await dec30_chariot()
     rule('the Chariot shoots (v318; N1028: "Chariot bow but fights by hand?"): sent at a Swordsman seven tiles off, he has hurt him with arrows in six seconds and never came within four tiles of him', ch0['hurt'] > 0 and ch0['near'] > 4 and ch0['shot'] is True, f'{ch0}')
     rule('the Dec 30 chariot test met no error', not ch0e, f'{ch0e}')
+    co0, co0e = await dec30_coast()
+    _r0 = sorted(x for o in co0 for x in o['r']); _h0 = max(x for o in co0 for x in o['h'])
+    rule('the coast has bays and headlands, and no home\'s shore moves (E3951; D478; N1378; Albert, Dec 29 21:51, N1028: "The coast should be redone"): on four seeds, sixteen sides, the deepest bay and the longest headland of a side stand twenty tiles apart and more on at least twelve of them (never fourteen on v319), and beside the homes the shore is within three tiles of the straight line, as before', len(_r0) == 16 and _r0[4] >= 20 and _h0 <= 3.1, f'{_r0}; beside the homes {_h0}')
+    rule('the Dec 30 coast test met no error', not co0e, f'{co0e}')
     jt9, jt9e = await dec29_joint()
     rule('a wave is judged as it was sent, with its allies (E3942; Albert, Dec 29 21:51, N1028: "I know they\'d win, but they just run"): three allies of forty against 130 of his, whose own odds are under those that call a wave home and whose joint odds are over twice those, send their waves, and in two minutes none is called home as broken with every man alive while the three together still have those odds', jt9.get('odds') and jt9['odds'][0] < 0.2 and jt9['odds'][1] > 2 * 0.2 and jt9.get('out', 0) >= 2 and not [e for e in jt9.get('ended') or [] if e[1] == 'broke' and e[2] >= 0.2], f'{jt9}')
     rule('a beaten wave remembers the mark it was sent at (E3945; N1028): a wave broken sixty tiles short of its mark leaves the mark itself among the places its side keeps away from', jt9.get('mark') is True, f"{jt9.get('mark')}")

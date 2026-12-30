@@ -1291,6 +1291,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1375 |  | Oars on the great junks. Wikipedia, Chinese treasure ship (read Dec 29 2026 in the search's extract): unlike the Ming treasure ships, the gr | opened |
 | N1376 |  | How fast a canoe goes in West Africa. The supplement to an article in the Journal of Economic History, 2022 (static.cambridge.org, S00220507 | opened |
 | N1377 |  | The chariot was a bowman's. Penn Museum, Canaan and Ancient Israel, Warfare (penn.museum/sites/canaan/Warfare.html, read Dec 30 2026 in the  | opened |
+| N1378 |  | How rough a coast is. B. Mandelbrot, How Long Is the Coast of Britain?, Science 156 (1967), 636-638, reading L. F. Richardson's measurements | opened |
+| N1379 |  | An estuary's shape. G. Davies, Width convergence in tide-dominated estuaries (serc.carleton.edu/36186, read Dec 30 2026 in the search's extr | opened |
 
 ## colours
 
@@ -3450,6 +3452,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3948 |  | a route laid with the wall tool (Albert, Dec 29, N1028: \Can we repurpose the wall building as a tool to plot routes for units?\; line 15 of |  |
 | E3949 |  | the road of a route: the group's one road (E1000) is found from pin to pin and joined, and the band walks it in its ranks however short or f |  |
 | E3950 |  | the class box steps through what is on the screen, and the picture does not move (Albert, Dec 29, N1028: \When I said cycle through members  |  |
+| E3951 |  | the coast redone (Albert, Dec 29, N1028; D478, N1378): bays and headlands between the homes, by a coast's own law of roughness, where the la |  |
+| E3952 |  | a river's mouth opens to the sea as an estuary does (D478 mouth, N1379); before, the short streams met the sea in square notches of one widt |  |
 
 ## ground
 
@@ -3953,7 +3957,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D475 | the ribbon's food warning (Albert, Dec 8 2026 07:07: "We don't want starvation"; his rule that every penalty be seen coming): the food on the ribbon turns gold  | {cover: 2} | N623 |
 | D476 | (Dec 23 2026, pipeline 11 item 130, E3619: it also buys a lot of the wood, stone or iron its saving lacks most while it keeps the gold that saving needs and its | {short: 100, purse: 100, keep: 800, rich: 400} | N623 |
 | D477 | the pose a figure is drawn in while its lunge lasts after a blow of its own has landed (unitSprite): pose 3 of the painters, the strike (weapon arm thrown forwa | 3 | N628 |
-| D478 | (v195, pipeline 6: inset, how far in from both of its corner's shores a home's frame starts. Tried at 200, with the rounding at 1,000 and the free ground at 150 | {round: 300, free: 110, inset: 0} | N632; N677; N684 |
+| D478 | (v320, E3951, E3952; Albert, Dec 29, N1028: "The coast should be redone"; until then each side of the land was nearly a straight line, its wander at most free e | {round: 300, free: 110, inset: 0, seed: 577215664, terms: 12, law: 0.5, from: 800, to: 1250, bay: 420, head: 320, mouth: {k: 1.6, len: 40, r | N632; N677; N684; N1028; N1378; N1379 |
 | D479 | a river's bed and current (v161; Albert, Dec 8 2026: "wider rivers", "Rivers freeze sure by size bigger no smaller yes", from the banks inward, N633). Downstrea | {r0: 80, deep: 0.8, fast: 0.2, v0: 0.55, full: 1.5, shear: 0.667, least: 1} | QBB; N633; N62; N635; N1188 |
 | D480 | (v195, pipeline 6: desert, no channel starts, no hollow holds a lake, no ground is marsh: each a thousandfold or tenfold out of reach; its trees and sand are D4 | {coast: {}, rivers: {head: 0.4, wide: 1.3}, plains: {relief: 0.4, head: 2.5, wide: 0.7}, islands: {}, desert: {head: 1000, lake: 1000, wet:  | N637 |
 | D481 | (Dec 29, the sources' check: net 4.37: the boat's 0.4450 over the shore's 0.1018, D484; 3.36 before) (v179, N673; tuning, mine, his to move: come, how many tile | {draft: 0.2, ice: 2, jetty: 6, room: 200, crew: 2, net: 4.37, cast: 4, seek: 60, tries: 3, wait: 5, plank: 8, come: 12, near: 300} | N640; N642; N643; N644; N263; N1122 |

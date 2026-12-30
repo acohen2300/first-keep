@@ -931,7 +931,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1025** [history] Who kills in a pursuit. Plutarch, Life of Pelopidas 32 (the Perseus translation, fgh.perseids.org, read Dec 29 → D231, D729, UM7, J7
 - **N1026** [history] West Africa's canoes. R. Smith, 'The Canoe in West African History', Journal of African History 11(4), 1970 (d → D491, UB1, UB10, P76
 - **N1027** [design] Albert, Dec 29 2026, 17:06, while v313 was at the gate: "Can you resolve the sources isssues please and let's  → D138, D767
-- **N1028** [design] Albert, Dec 29 2026. At 21:51, after his v310 match: "Yes they don't fight right… they come at me single file. → D138, D289, D741, D769, J61, J162
+- **N1028** [design] Albert, Dec 29 2026. At 21:51, after his v310 match: "Yes they don't fight right… they come at me single file. → D138, D289, D478, D741, D769, J61, J162
 - **N1029** [web] Marching in ranks. Josephus, Jewish War 3.124 (Whiston; studylight.org, read Dec 29 2026 in the search's extra → D769
 - **N1030** [web] Training oxen. The Sierra Leone Work Oxen Programme (fao.org/4/x5483b/x5483b10.htm, read Dec 29 2026 in the se → D741
 - **N1031** [web] The general's route. Vegetius 3.6 (classicsforall.org.uk, CfA Bellaria 105, read Dec 29 2026 in the search's e → named by no entry
@@ -1281,3 +1281,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1375** [history] Oars on the great junks. Wikipedia, Chinese treasure ship (read Dec 29 2026 in the search's extract): unlike t → D86
 - **N1376** [history] How fast a canoe goes in West Africa. The supplement to an article in the Journal of Economic History, 2022 (s → D86
 - **N1377** [web] The chariot was a bowman's. Penn Museum, Canaan and Ancient Israel, Warfare (penn.museum/sites/canaan/Warfare. → D138, UM10
+- **N1378** [science] How rough a coast is. B. Mandelbrot, How Long Is the Coast of Britain?, Science 156 (1967), 636-638, reading L → D478
+- **N1379** [science] An estuary's shape. G. Davies, Width convergence in tide-dominated estuaries (serc.carleton.edu/36186, read De → D478
