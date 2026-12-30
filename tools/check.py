@@ -2200,6 +2200,42 @@ async def dec23_rivalon():
         out['check'] = await pg.evaluate('!!MENU.S.opt.rival')
         return out, e1 + pg.errors[:2]
 
+async def dec30_pact():
+    """Dec 30 (N1394, N1395, N1397, N1398; E3969, E3978). Three pages on Hard with Rival on. The first with the odds of all three set to certain: who is in the camp a few seconds in and how they stand to one another and to him; then, the scores set by hand and the council called, a computer far above everyone, then his own far above, then red at peace with him; then the match packed and started again. The second with those odds at none: the size of the camp, and how the one left out stands to the two and to him. The third as the first, with Allies off."""
+    out, errs = {}, []
+    ST = "(() => { const P = [1, 2, 3], C = AI.camp(); return { camp: C.slice().sort(), ally: P.flatMap((a) => P.filter((b) => a < b && WAR.stance(a, b) === 'ally').map((b) => a + '' + b)), foes: P.flatMap((a) => P.filter((b) => a < b && WAR.atWar(a, b)).map((b) => a + '' + b)), me: P.filter((a) => WAR.atWar(a, 0)) }; })()"
+    for key, all_, allies in (('three', 1, True), ('two', 0, True), ('off', 1, False)):
+        async with run.game(SEED, setup=('Hard', 'Conquest'), rival=True) as pg:
+            J = pg.evaluate; await J("([a, y]) => { D.pact.all = a; if (!y) FK.K.allies = false; }", [all_, allies]); await run.step(pg, 1); await J("fk.K.t += D.pact.council; AI.leagueTick();"); out[key] = await J(ST)
+            if key == 'three':
+                CALL = "(M) => { const sc = ECON.score; ECON.score = (q) => ({ total: M[q] }); fk.K.t += D.pact.council; AI.leagueTick(); ECON.score = sc; }"
+                await J(CALL, [1000, 1000, 1000, 3000]); out['big'] = await J(ST); await J(CALL, [3000, 1000, 1000, 1000]); out['him'] = await J(ST)
+                await J("ECON.makePeace ? ECON.makePeace(1, 0) : WAR.treaty(1, 0, 'peace'); AI.leagueTick();"); out['peace'] = await J(ST)
+                await J("start(null, JSON.parse(pack()))"); out['loaded'] = await J(ST)
+            errs += pg.errors[:2]
+    return out, errs
+
+async def dec30_raid():
+    """Dec 30 (N1396; E3976). Rival on, the pact's march kept from coming (its odds set out of reach) and the raids let from the start. His side knows no fog, and nobody kneels. Red is given forty Cataphracts at home; he has a Tower by his town and a Lumber camp twenty tiles and more from it with nothing near. For six minutes: whether red's party is sent at the far one, how many men, whether it falls, whether the Tower stands whole, and how many of the men come home."""
+    async with run.game(SEED, setup=('Hard', 'Conquest'), rival=True) as pg:
+        J = pg.evaluate; await J("D.vassal.surrender.men = 1e9; D.pact.all = 1; D.pact.odds = 9; D.pact.full = 1e9; D.pact.raid.from = 0; D.pact.raid.every = 60; FK.fog(false);"); await run.step(pg, 12)
+        o = await J("""(() => { const S = SIDES[0], tc = fk.seatOf(0), h1 = fk.seatOf(1), put = (c, r0) => { for (let r = r0; r < r0 + 14; r++) for (let a = 0; a < 48; a++) { const i = Math.round(tc.i + r * Math.cos(a * 0.13)), j = Math.round(tc.j + r * Math.sin(a * 0.13)); if (ECON.canPlace(c, i, j, 0) && !ECON.placeWhy(0, c, i, j)) { const b = ECON.site(0, c, i, j); if (b) { b.done = D.rising.done; FK.wear(b); b.hp = b.hpMax; return b; } } } return null; }; for (const y of ['food', 'wood', 'stone', 'gold', 'iron']) S.store[y] = 6000; S.age = 3;
+          window.TOWB = put('BW3', 7); window.FARB = put('BI2', 22); let n = 0; for (const p of [2, 3]) for (const u of WAR.armyOf(p)) fk.vanish(u); for (; n < 40; n++) ECON.spawnBy(h1, 'UM3'); window.CAMEB = []; FK.on('wave', (sd, w, how) => { if (sd === 1) CAMEB.push([how || 'end', w.n0, (w.S || []).filter((u) => !u.gone && u.hp > 0).length]); }); window.SENT = null; FK.on('tick', () => { const w = WAR.waves[1]; if (w && w.raid && !SENT) SENT = [w.at === FARB, w.n0]; }); return { made: [!!TOWB, !!FARB], n: WAR.armyOf(1).length }; })()""")
+        await run.step(pg, 360); o['first'] = await J("({ sent: SENT, far: !!FARB.gone || !(FARB.hp > 0), tower: !TOWB.gone && TOWB.hp >= TOWB.hpMax, home: CAMEB.slice(0, 2) })")
+        return o, pg.errors[:2]
+
+async def dec30_muster():
+    """Dec 30 (N1394; E3970, E3971, E3975, E3977). Rival on, all three in the camp, each given thirty Swordsmen at home and let march at any odds with no engines. He has two Towers and forty Javelineers on Hold at his Town Center, and nobody kneels. Until every band has gone in: when each came to its muster and when each went in, how near to a building of his any of its men had come before the first band went in, and how far apart in time the first and the last went in."""
+    async with run.game(SEED, setup=('Hard', 'Conquest'), rival=True) as pg:
+        J = pg.evaluate; await J("D.vassal.surrender.men = 1e9; D.pact.all = 1; D.pact.odds = 0; D.pact.guns = 0; D.pact.raid.from = 1e9; FK.fog(false);"); await run.step(pg, 12)
+        o = await J("""(() => { const tc = fk.seatOf(0), S = SIDES[0]; S.age = 3; for (const y of ['food', 'wood', 'stone', 'gold', 'iron']) S.store[y] = 6000; let tw = 0; for (let r = 7; r < 20 && tw < 2; r++) for (let a = 0; a < 48 && tw < 2; a++) { const i = Math.round(tc.i + r * Math.cos(a * 0.13)), j = Math.round(tc.j + r * Math.sin(a * 0.13)); if (ECON.canPlace('BW3', i, j, 0) && !ECON.placeWhy(0, 'BW3', i, j)) { const b = ECON.site(0, 'BW3', i, j); if (b) { b.done = 1; b.hp = b.hpMax; tw++; } } }
+          for (let n = 0; n < 40; n++) { const u = ECON.spawnBy(tc, 'UM7'); if (u) u.stand = true; } for (const p of [1, 2, 3]) for (let n = 0; n < 30; n++) ECON.spawnBy(fk.seatOf(p), 'UM6'); window.LOGM = { gath: {}, inn: {}, near: 99, n0: {} }; const B = () => FK.blds().filter((b) => b.side === 0 && !b.gone);
+          FK.on('tick', () => { if (!FK.every([1, 0])) return; for (const p of [1, 2, 3]) { const w = WAR.waves[p]; if (!w || w.to !== 0 || !w.pact) continue; LOGM.n0[p] = w.n0; if (w.gath) LOGM.gath[p] ??= Math.round(FK.K.t); if (w.formed) LOGM.inn[p] ??= Math.round(FK.K.t); if (!Object.keys(LOGM.inn).length) for (const u of w.S) if (!u.gone && u.hp > 0) for (const b of B()) LOGM.near = Math.min(LOGM.near, Math.round(Math.hypot(u.bx - b.bx, u.by - b.by) / D.tile)); } }); return { tw, at: Math.round(FK.K.t) }; })()""")
+        for _ in range(16):
+            await run.step(pg, 30)
+            if await J("Object.keys(LOGM.inn).length >= 3"): break
+        o['log'] = await J('LOGM'); return o, pg.errors[:2]
+
 async def dec23_reload():
     """Dec 23 (his 123-minute match on v221, N861, N863: woods the game knew and he could not see, after the page was opened again; E3640). A Normal match on the check's map, two seconds in: the trees, how many are in the woods' cached picture, how many are marked as in it and are not, and how many stand under their full amount. The match is then packed as a save is and started again from that, as opening the page again does: the same four counts."""
     async with run.game(SEED, setup=('Normal',)) as pg:
@@ -8389,6 +8425,15 @@ async def check_game():
     sd = sd if isinstance(sd, dict) and sd.get('found') else {'err': sd}
     rule('a computer with no Town Center lets its men out of its buildings (Albert\'s 123-minute match on v221, Dec 23, N861: White\'s last man, a Javelineer, sat inside a building from 94:03 to the end at 123:14, where he could be neither seen nor picked; E3638): a Javelineer of Red\'s sent into one of its buildings is inside eight seconds on; with Red\'s villagers gone and its Town Center destroyed, ten seconds on he is outside and alive, and Red, with a man left, has not fallen', bool(sd.get('before')) and sd['before'][0] is True and sd.get('after') == [False, True, False, False, 0], f"[inside before, the building] {sd.get('before')}; ten seconds after the Town Center fell [inside, alive, Red fallen, a Town Center, villagers] {sd.get('after')} {sd.get('err') or ''}")
     rule('the stranded-men test met no error', not sde, '; '.join(sde))
+    pa0, pa0e = await dec30_pact()
+    rule('who stands with whom in Rival mode (Albert, Dec 30, N1394, N1398: "They can form a 2 way alliance. Or 3 way."; the League of Cambrai, N1397; E3969, E3978): with the odds at certain all three are allies and at war with him; at none two are, and the third is at war with them and with him; a computer far above everyone is turned on by its friends; his own score far above brings all of them together; one at peace with him is out, and its friendship with the others over; a loaded match keeps the camp; with Allies off there is none', pa0['three']['camp'] == [1, 2, 3] and pa0['three']['ally'] == ['12', '13', '23'] and pa0['three']['me'] == [1, 2, 3] and len(pa0['two']['camp']) == 2 and len(pa0['two']['ally']) == 1 and len(pa0['two']['foes']) == 2 and pa0['big']['camp'] == [1, 2] and pa0['big']['foes'] == ['13', '23'] and pa0['him']['camp'] == [1, 2, 3] and pa0['peace']['camp'] == [2, 3] and pa0['peace']['ally'] == ['23'] and pa0['loaded'] == pa0['peace'] and pa0['off']['camp'] == [] and pa0['off']['ally'] == [], f'{pa0}')
+    rule('the Dec 30 pact test met no error', not pa0e, f'{pa0e}')
+    ra0, ra0e = await dec30_raid()
+    rule('the pact raids what he leaves unguarded (N1396, the chevauchee; E3976): red sends a small party at the Lumber camp that stands alone, not at the Tower; it falls, and the party goes home', all(ra0['made']) and bool(ra0['first']['sent']) and ra0['first']['sent'][0] is True and 5 <= ra0['first']['sent'][1] <= 10 and ra0['first']['far'] and ra0['first']['tower'] and bool(ra0['first']['home']) and ra0['first']['home'][0][2] >= ra0['first']['home'][0][1] * 0.8, f'{ra0}')
+    rule('the Dec 30 raid test met no error', not ra0e, f'{ra0e}')
+    mu0, mu0e = await dec30_muster()
+    rule('the pact attacks as one (N1395, Leipzig; E3970, E3971, E3975, E3977): each of the three bands halts out of the reach of his Towers, no man of theirs comes within twenty tiles of a building of his before, and the three go in within half a minute of one another, after the last has come up', len(mu0['log']['gath']) == 3 and len(mu0['log']['inn']) == 3 and mu0['log']['near'] >= 20 and max(mu0['log']['inn'].values()) - min(mu0['log']['inn'].values()) <= 30 and min(mu0['log']['inn'].values()) >= max(mu0['log']['gath'].values()), f'{mu0}')
+    rule('the Dec 30 muster test met no error', not mu0e, f'{mu0e}')
     ro, roe = await dec23_rivalon()
     lit = lambda T: dict((t[0], t[1]) for t in (T or [])).get('Rival')
     rule('the Start sheet opens with Rival on (Albert, Dec 23, N862: "Since we are testing can you default to rivals on."; E3639): opened as the game opens it, the Rival tile is lit and the setting is on; tapped, it goes off; a page opened the way the check opens its matches has it off, so every other test plays as before', bool(ro.get('open')) and lit(ro['open'][0]) is True and ro['open'][1] is True and lit(ro['tapped'][0]) is False and ro['tapped'][1] is False and ro.get('check') is False, f"opened [tiles, the setting] {ro.get('open')}; tapped {ro.get('tapped')}; the check's own page {ro.get('check')}")

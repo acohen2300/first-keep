@@ -1295,3 +1295,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1391** [design] Albert, Dec 30 2026 08:11: "How do Rivals know if they can reach me? They should make boats anyway when they t → D291
 - **N1392** [design] Albert, Dec 30 2026 08:24: "Also if a boat can kill things ashore - it needs a counter measure". → O266
 - **N1393** [history] The siege of Syracuse, 213 BC. Polybius 8.5 (math.nyu.edu/Archimedes/Siege/Polybius.html, read Dec 30 2026 in  → D772, O266
+- **N1394** [design] Albert, Dec 30 2026 06:12: "We still have to make rival mode truly hard , as of now it is not." Dec 24, N867:  → D773, J68
+- **N1395** [history] The Trachenberg plan and Leipzig, 1813 (warfarehistorynetwork.com, Victor Kamenir; encyclopedia.com, Leipzig;  → D773
+- **N1396** [history] The chevauchee. Wikipedia, Chevauchee (read Dec 30 2026 in the search's extract): in the Hundred Years War the → named by no entry
+- **N1397** [history] War of the League of Cambrai (Wikipedia, read Dec 30 2026 in the search's extract). 1508: the Pope, France, th → D773
+- **N1398** [design] Albert, Dec 30 2026, 12:01: "You know they are allowed to fight each other. They can form a 2 way alliance. Or → D773

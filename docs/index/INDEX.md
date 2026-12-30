@@ -1305,6 +1305,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1391 |  | Albert, Dec 30 2026 08:11: \How do Rivals know if they can reach me? They should make boats anyway when they think there is a benefit. If th | opened |
 | N1392 |  | Albert, Dec 30 2026 08:24: \Also if a boat can kill things ashore - it needs a counter measure\. | opened |
 | N1393 |  | The siege of Syracuse, 213 BC. Polybius 8.5 (math.nyu.edu/Archimedes/Siege/Polybius.html, read Dec 30 2026 in the search's extract): Archime | opened |
+| N1394 |  | Albert, Dec 30 2026 06:12: \We still have to make rival mode truly hard , as of now it is not.\ Dec 24, N867: \The other sides could have te | opened |
+| N1395 |  | The Trachenberg plan and Leipzig, 1813 (warfarehistorynetwork.com, Victor Kamenir; encyclopedia.com, Leipzig; historynet.com, Bonaparte at B | opened |
+| N1396 |  | The chevauchee. Wikipedia, Chevauchee (read Dec 30 2026 in the search's extract): in the Hundred Years War the English sent small bodies of  | opened |
+| N1397 |  | War of the League of Cambrai (Wikipedia, read Dec 30 2026 in the search's extract). 1508: the Pope, France, the Empire, Spain and Ferrara ag | opened |
+| N1398 |  | Albert, Dec 30 2026, 12:01: \You know they are allowed to fight each other. They can form a 2 way alliance. Or 3 way. Or one can ally with m | opened |
 
 ## colours
 
@@ -3482,6 +3487,17 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3961 |  | the signals: a low row above the bar, only while nothing is picked and no menu is open, one part for each page of the board that is open to  |  |
 | E3962 |  | the bands and the ransoms move to the Tavern once he has one (Albert, Dec 25, N1385: \As much moves into the tavern as possible\; the histor |  |
 | E3963 |  | the building that a page belongs to opens it: the Town Center the Town, the Market Trade, the Tavern the Tavern |  |
+| E3969 |  | Rival mode's pact against him (Albert, Dec 30, N1394; the three powers against Napoleon, N1395). With the Rival rule on and Allies on, the c |  |
+| E3970 |  | when the pact marches: not each when it feels strong enough, but all together, when their joint odds against him reach D773 odds, or when th |  |
+| E3971 |  | the pact arrives together: a band that has come up to its mustering place before his town (E3903) stands there until every other band of the |  |
+| E3972 |  | the pact is called off together: what is lost, killed and broken is reckoned over all its bands (D773 bleed), so the first army's losses no  |  |
+| E3973 |  | the pact's siege train (N1394): one place in D773 per of each army is kept for a siege engine, so that soldiers no longer fill the army befo |  |
+| E3974 |  | once a side of the pact has half its army it chooses its soldiers by what each is worth against his, not by what each is worth for its price |  |
+| E3975 |  | how the pact takes a town (N1394; watched on the desk, Dec 30: a band of forty-one mustered in good order inside the reach of his outer Towe |  |
+| E3976 |  | between the great marches the pact raids him (N1396): each side sends a fifth of its free men, the fastest, at a building of his that it has |  |
+| E3977 |  | a band of the pact at its muster is not drawn in by one man who has seen a soldier of his: it leaves its place early only when more than D77 |  |
+| E3978 |  | who stands with whom in Rival mode (Albert, N1398; the four camps of the League of Cambrai's war, N1397). A match opens with all three compu |  |
+| E3979 |  | while a band of the pact stands before his town, every D773 more it sends home for whoever is free there and can reach it, soldiers to the m |  |
 
 ## ground
 
@@ -4072,6 +4088,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D770 | the council board (v321, N1385; what is counted, N1386: people, food, homes, yearly yield, as Domesday's men asked each manor). every, how often its asks are lo | {every: 1, food: [2, 6], room: 2, near: 10, hurt: 0.5, idle: 1} | N1385; N1386 |
 | D771 | the marks of events on the map (E3965; N1389), drawn as the town's orange disc is (D765, D261): how long a good one stands and a bad one, seconds (a bad one as  | {good: 8, bad: 20, icon: 18, under: 25} | N1389 |
 | D772 | the engine the Shore engines step sets on every building that shoots (O266, E3968): a Catapult's stone, by that unit's own reach, blow and pace (D138), thrown f | {as: UM5} | N1393 |
+| D773 | Rival mode's pact against him (v323, N1394; the plan, N1395; E3969 to E3972). odds, what the three armies' joint odds against him must reach before they march;  | {odds: 0.6, full: 600, wait: 480, ready: 0.75, bleed: 0.5, per: 6, from: 2, guns: 2, off: 24, siege: 300, raid: {from: 600, every: 240, shar | N1394; N1395; N1397; N1398 |
 
 ## screen
 
@@ -4932,7 +4949,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J65 | (Albert, Dec 8 2026, N645: a sentence for each research, "Looks pretty good") what each research does, in one sentence, by its key: said when it is bought, when | {hafting: Wood comes in {1} faster., axes: Wood comes in {1} faster., ironaxe: Wood comes in {1} faster., sawpits: Wood comes in {1} faster. | N645; N160; N771; N1192; N1193; N1194 |
 | J66 | the floating words (v185; Albert, Dec 13, N676; P63): one for each thing on the ground or in the air that changes what a group of his soldiers can do, said over | {mud: Mud, snow: Deep snow, woods: Woods, strange: Strange ground, high: High ground, low: Low ground, rain: Rain, snowing: Snowfall, hidden | N676; N684 |
 | J67 | the sea's words to him (v194, P02; N684): a boat of his lost to the waves, alone or with people aboard; the first warning that one under his order is filling; t | {aground: Your {name} lies on the sand at {at} until the tide comes back., founder: Your {name} foundered in heavy seas at {at}., tide: The  | N684 |
-| J68 | Rival mode's words (v195, P07; N697): the sheet's title, the tile that opens it, the three parts' names, the briefing's lines, what they have read of him, the t | {title: Playbook, open: Playbook, names: {champion: Champion, mirror: Mirror, counter: Counter}, few: Rival mode: {n} of {need} matches on r | N697; N771 |
+| J68 | Rival mode's words (v195, P07; N697): the sheet's title, the tile that opens it, the three parts' names, the briefing's lines, what they have read of him, the t | {title: Playbook, open: Playbook, names: {champion: Champion, mirror: Mirror, counter: Counter}, few: Rival mode: {n} of {need} matches on r | N697; N771; N1394 |
 | J69 | a computer's bridge (v195, P07; E3046): told when one is begun toward him and when it is across; card (E3800, N930): the crossing card's title when his order's  | {begun: {side} are laying a bridge toward you, {n} pieces, at {at}., across: {side}'s bridge is across, at {at}. Their soldiers can walk to  | N684 |
 | J95 | the alarm's switch and what it says (P14, N725): All clear, the switch's word while the alarm or Prep is on, on the Town Center card and on Jobs; rang, said whe | {allClear: All clear, rang: Shelter: {n} near the raid go inside, {m} keep working.} | N725 |
 | J100 | what a Dismiss says once it is done (v198, P25, item 8; E3180): how many went | {said: {n} dismissed} | N730 |
