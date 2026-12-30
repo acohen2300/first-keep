@@ -3111,7 +3111,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3947 |  | a band falls in again (N1028). Men who stop on the march to fight, a wild beast on their road as well as a foe, went on one by one, each by  |  |
 | E3948 |  | a route laid with the wall tool (Albert, Dec 29, N1028: \Can we repurpose the wall building as a tool to plot routes for units?\; line 15 of |  |
 | E3949 |  | the road of a route: the group's one road (E1000) is found from pin to pin and joined, and the band walks it in its ranks however short or f |  |
-| E3950 |  | the class box goes through what is on the screen, and the picture does not move (Albert, Dec 29, N1028: \When I said cycle through members o |  |
+| E3950 |  | the class box steps through what is on the screen, and the picture does not move (Albert, Dec 29, N1028: \When I said cycle through members  |  |
 
 ## ground
 
