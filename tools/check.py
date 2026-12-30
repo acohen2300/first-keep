@@ -7473,7 +7473,7 @@ async def check_game():
     foot, bow = await defends()
     rule('Defend sends the picked soldiers at whoever is attacking the town, and nobody else', foot > 0 and bow == 0, f'{foot} foot on the raiders five seconds on, {bow} archers')
     pe = await picks_end()
-    rule('an order keeps the soldiers picked and lets the villagers go (E3943; Albert, Dec 29, N1028; until v314 every order ended the pick, N435): a War move keeps the Archers, Foot adds its own, Retreat keeps them; villagers sent to a bush are let go', pe[:5] == [0, 8, 8, 18, 18] and pe[5][0] == 3 and pe[5][1] == 0 and pe[5][2] > 0, f'picked after each tap (War, Archers, a move, Foot, Retreat), villagers [before, after, went]: {pe}')
+    rule('an order keeps the soldiers picked and lets the villagers go (E3943; Albert, Dec 29, N1028; until v314 every order ended the pick, N435): a War move keeps the Archers, Foot tapped after it is Foot alone, the Archers being spent, Retreat keeps it; villagers sent to a bush are let go', pe[:5] == [0, 8, 8, 10, 10] and pe[5][0] == 3 and pe[5][1] == 0 and pe[5][2] > 0, f'picked after each tap (War, Archers, a move, Foot, Retreat), villagers [before, after, went]: {pe}')
     rg = await rings()
     rule('an order at a foe draws no ring where the foe stood; a move keeps its ring', rg == [False, True], f'live orders, marked foe: {rg}')
     tk, tp = await told()
