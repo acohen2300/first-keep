@@ -23,13 +23,13 @@ function env(gn, t0, vol, dur) { gn.gain.setValueAtTime(SY.floor, t0); gn.gain.e
 function tone(at, to, f, dur, wave, vol, f2, start = 0, p2 = 0) { const t0 = at + start, o = AC.createOscillator(), gn = AC.createGain(); o.type = wave; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur); env(gn, t0, vol, dur); o.connect(gn); gn.connect(p2 ? out(p2) : to); o.start(t0); o.stop(t0 + dur + SY.tail); voices++; o.onended = ended(); }
 function hiss(at, to, dur, vol, fq, q, f2, start = 0) { const t0 = at + start, s = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); s.buffer = NOISE; s.loop = true; f.type = 'bandpass'; f.Q.value = q || 1; f.frequency.setValueAtTime(fq, t0); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t0 + dur); env(gn, t0, vol, dur); s.connect(f); f.connect(gn); gn.connect(to); s.start(t0); s.stop(t0 + dur + SY.tail); voices++; s.onended = ended(); }
 function knock(at, to, mat, f, vol, start = 0, snap = 1) { const M = HB[mat]; if (snap) hiss(at, to, SY.snap.secs, SY.snap.vol * vol * snap, Math.min(SY.snap.most, f * SY.snap.over), 2, 0, start); // E256
-  for (const [k, a] of M.modes) tone(at, to, f * k, Math.max(SY.ring.least, Math.min(SY.ring.most, (SY.ring.k * M.tau) / (f * k))), mat === 'metal' ? 'sine' : 'triangle', vol * a * SY.mode, 0, start); }
+  for (const [k, a] of M.modes) tone(at, to, f * k, Math.max(SY.ring.least, Math.min(M.most ?? SY.ring.most, (SY.ring.k * M.tau) / (f * k))), M.tau === HB.metal.tau ? 'sine' : 'triangle', vol * a * SY.mode, 0, start); }
 const PART = { tone, hiss, knock };
 // E257
 // E258
 const camH = (z) => FK.size()[0] / z / 2 / Math.tan((HB.ear.fov * Math.PI) / 360) / D.upm; // E259
 function hearing(w, name) { const dx = w.vx - cam.x, dy = (w.vy - cam.y) / FK.TILT, d = Math.hypot(dx, dy) / D.upm, s = Math.hypot(d, camH(cam.z)), d0 = HB.reach[name] ? HB.ear.floor * HB.reach[name] : camH(FK.zmax()); // E260
-  return { v: Math.min(1, d0 / Math.max(SY.near, s)) * 10 ** ((-HB.ear.alphaKm * s) / 1000 / 20), s, pan: Math.max(-1, Math.min(1, dx / (FK.size()[0] / 2 / cam.z))) * SY.pan }; }
+  return { v: Math.min(1, d0 / Math.max(SY.near, s)) * (HB.reach[name] ? 1 : 10 ** ((-HB.ear.alphaKm * s) / 1000 / 20)), s, pan: Math.max(-1, Math.min(1, dx / (FK.size()[0] / 2 / cam.z))) * SY.pan }; }
 function play(name, where, delay = 0) {
   const r = HB[name]; if (!on || !AC || AC.state !== 'running' || document.hidden || !r) return;
   const c = chan(name); if (c !== 'alert' && voices > HB.voices.max - HB.voices.keep[c]) return; // E261

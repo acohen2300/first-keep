@@ -747,7 +747,7 @@ function guide() { // E678
   const finds = Object.keys(D.finds.rows).map((c) => ({ id: c, name: SN(c), why: whyOf(c) }));
   return { buildings, units, techs, ages, civs, finds, rules: Object.entries(WD.guide).map(([when, [then, why]]) => ({ when: fill(when), then: fill(then), why: fill(why) })) };
 }
-const yearOf = (w) => { const s = String(w || ''), [, bc] = s.match(/([\d,]+)\s*BC/) || [], [, ad] = s.match(/(\d+)/) || []; return !w ? Infinity : bc ? -parseInt(bc.replace(/,/g, '')) : ad ? parseInt(ad) : GW.eras[s] || Infinity; }; // E679
+const yearOf = (w) => { const s = String(w || ''), [, bc] = s.match(/([\d,]+)s?\s*BC/) || [], [, ad] = s.match(/(\d+)/) || []; return !w ? Infinity : bc ? -parseInt(bc.replace(/,/g, '')) : ad ? parseInt(ad) : GW.eras[s] || Infinity; }; // E679
 const hist = () => guide().techs.filter((t) => t.when).map((t) => ({ ...t, y: yearOf(t.when) })).sort((a, b) => a.y - b.y), histText = (t) => `${[t.name, t.when, t.line].join(WD.list.dot)}, ${t.at}. ${t.why || ''}`;
 function guideMd() { // E680
   const g = guide(), M = GW.md, L = WD.list, cell = (s) => String(s || '-').replace(/\|/g, '/'), then = (a, t) => [a, t].filter(Boolean).join(L.and), opens = (o) => [o.buildings, o.units, o.research].map((x) => x.join(L.and)).filter(Boolean).join('; ');

@@ -1496,7 +1496,7 @@ function trapArt(x, y, s, t) { const A = TRAPS[t.done < D.camp.built ? 'site' : 
   ctx.beginPath(); for (const [px, py] of at) for (const [a, b, c, d] of A.lines || []) { ctx.moveTo(x + (~~px + a) * s, y + (~~py + b) * s); ctx.lineTo(x + (~~px + c) * s, y + (~~py + d) * s); } ctx.stroke(); ctx.restore(); }
 const DOT = Object.fromEntries(Object.entries(SPRITE.nodes.dot).map(([k, v]) => [k, { gold: C.gold, rock: ROCK, ruin: RUIN, rocklit: ROCKLIT }[v] || v])); // E121
 // ── Floor 6, climate (E122)
-const K = { ev: {}, t: 0, alt: 0, light: 1, temp: D.air.start, wet: 0, rain: 0, snowing: 0, snow: 0, fds: 0, ice: null, iceOn: null, fog: 0, dew: null, storm: 0, flash: 0, flashT: -9, strikeT: 0, bolts: [], hour: 0, wetHour: false };
+const K = { ev: {}, t: 0, alt: 0, light: 1, temp: D.air.start, wet: 0, rain: 0, snowing: 0, snow: 0, fds: 0, ice: null, iceOn: null, fog: 0, dew: null, storm: 0, flash: 0, strikeT: 0, bolts: [], hour: 0, wetHour: false };
 const SEASONS = fromBook('words').seasons; // E2280
 const yt = () => K.t + D.startIn * D.season; // E862
 const season = () => Math.floor(yt() / D.season) % 4, dayPhase = () => { const x = (K.t % D.day) / D.day, h = D.place.half, d = D.nightPace / (1 + D.nightPace), u = x - d * h; return (D.noon + (u <= d * h ? (u * h) / d : h * h + ((u - d * h) * h) / (1 - d))) % 1; }; // E2850
@@ -1577,12 +1577,12 @@ function climate(dt) {
   K.bolts = K.bolts.filter((b) => wallT() - b.w < (b.n - 1) * STK.gap + STK.life); K.flash *= Math.exp(-dt / D.strike.flash.decay); if (K.flood > K.t && every(FLD.beat)) flooding(); if (every(EV.beat)) events(); if (evOn('stampede') && every(ER.stampede.beat)) trample(); if (every(RU.heal)) RUTS.forEach((n, i) => { RUTS[i] = Math.floor(n * HEAL); });
 }
 // E136
-const wallT = () => performance.now() / DRW.ms, STK = D.strike.stroke, boltEnv = (b, age) => { let e = 0; for (let i = 0; i < b.n; i++) if (age >= i * STK.gap) e += Math.exp(-(age - i * STK.gap) / STK.fade); return Math.min(1, e); }; // E951
-const bolt = (vx, vy) => { const SF = D.strike.flash; K.bolts.push({ vx, vy, w: wallT(), n: STK.n[0] + Math.floor(glance() * (STK.n[1] - STK.n[0] + 1)), f: SF.bolt[0] + SF.bolt[1] * (1 - Math.min(1, Math.hypot(vx - cam.x, vy - cam.y) / D.upm / SF.near)), seed: glance() }); if (scarX) blot(vx + ox, vy + oy, ...SC.strike, SCAR.strike); fire('event', 'strike', { vx, vy }); }; // E576
+let flashT = -Infinity; const wallT = () => performance.now() / DRW.ms, STK = D.strike.stroke, boltEnv = (b, age) => { let e = 0; for (let i = 0; i < b.n; i++) if (age >= i * STK.gap) e += Math.exp(-(age - i * STK.gap) / STK.fade); return Math.min(1, e); }; // E951
+const bolt = (vx, vy) => { const SF = D.strike.flash, lit = wallT() - flashT >= D.flashGap; if (lit) flashT = wallT(); K.bolts.push({ vx, vy, w: wallT(), n: STK.n[0] + Math.floor(glance() * (STK.n[1] - STK.n[0] + 1)), f: !lit ? 0 : SF.bolt[0] + SF.bolt[1] * (1 - Math.min(1, Math.hypot(vx - cam.x, vy - cam.y) / D.upm / SF.near)), seed: glance() }); if (scarX) blot(vx + ox, vy + oy, ...SC.strike, SCAR.strike); fire('event', 'strike', { vx, vy }); }; // E576
 on('load', () => { K.bolts = []; }); // E2623
-function strike() { if (K.t - K.flashT < D.flashGap) return; const close = glance(); K.flashT = K.t;
+function strike() { if (wallT() - flashT < D.flashGap) return; const close = glance();
   const SF = D.strike.flash; if (close > SF.close) { const vx = cam.x + (glance() - DRW.half) * (cw / cam.z), vy = cam.y + (glance() - DRW.half) * (ch / cam.z); bolt(vx, vy); jolt = { t: D.strike.shake, px: D.jolt.max }; } // E728
-  else { K.flash = Math.max(K.flash, SF.sheet[0] + SF.sheet[1] * close); fire('event', 'strike', { vx: cam.x + (glance() - DRW.half) * SF.far * (cw / cam.z), vy: cam.y - ch / cam.z }); } } // E137
+  else { flashT = wallT(); K.flash = Math.max(K.flash, SF.sheet[0] + SF.sheet[1] * close); fire('event', 'strike', { vx: cam.x + (glance() - DRW.half) * SF.far * (cw / cam.z), vy: cam.y - ch / cam.z }); } } // E137
 // E138
 const fallV = (Dd) => WX.fall.a - WX.fall.b * Math.exp(-WX.fall.c * Dd), active = (strength) => Math.round(WX.pool * strength);
 const SNOWICE = { key: null, cv: document.createElement('canvas') }; // E797
@@ -1613,14 +1613,14 @@ function drawSky(dt) { // E140
     ctx.restore(); }
   if (evOn('meteor')) { const e = K.ev.cur, [dx, dy, tail, lw, r] = ER.meteor.streak, f = Math.min(1, (K.t - e.t0) / (e.until - e.t0)), [x1, y1] = toScreen(...toView(...e.at, null)), x = x1 - dx * (1 - f), y = y1 - dy * (1 - f); // E579
     ctx.strokeStyle = ctx.fillStyle = C.wild.streak; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x - dx * tail, y - dy * tail); ctx.lineTo(x, y); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, r, 0, A.round * RAD); ctx.fill(); }
-  wash(SKYC.flash, Math.min(STK.cap, Math.max(K.flash, ...K.bolts.map((b) => b.f * boltEnv(b, wallT() - b.w)))));
+  if (!lessMotion) wash(SKYC.flash, Math.min(STK.cap, Math.max(K.flash, ...K.bolts.map((b) => b.f * Math.exp((b.w - wallT()) / D.strike.flash.decay)))));
   const night0 = MO.dark * (1 - clamp(Math.log(lux() / EYE.floor) / Math.log(EYE.ref / EYE.floor), 0, 1)), dusk = Math.max(clamp(1 - Math.abs(K.alt) / D.air.dusk.alt, 0, 1) * D.air.dusk.glow, goldOf() * D.air.gold.glow); // E143 E2889
   const veil0 = WX.veil * (1 - Math.exp((-WX.k * cw) / px / K.vis)), most = 1 - Math.pow(2, -MO.stops), both = 1 - (1 - Math.min(1, night0)) * (1 - Math.min(1, veil0)), keep = both > most ? most / both : 1, veil = veil0 * keep, night = night0 * keep; wash(SKYC.veil, veil); // E381
   wash(SKYC.glow, dusk); wash(SKYC.blue, night);  if (K.sky === 'frost') wash(SKYC.rime, BD.frost); flushWash(); skyBand(); // E144
 }
 // E552
 const FC = D.forecast, SKYW = fromBook('words').sky, FLD = D.flood, RU = D.ruts, RC = Math.ceil(N / RU.cell), RUTS = new Float32Array(RC * RC), BANK = new Uint8Array(N * N), HEAL = Math.exp(-RU.heal[0] / RU.tau);
-on('start', () => { RUTS.fill(0); Object.assign(K, { ahead: [], flood: -Infinity, sky: 'clear', ev: {}, horde: null, sand: null, burn: new Set(), wayT: J.every, wayI: null, mirage: null, flashT: -Infinity }); sunAlt(); }); // E2622
+on('start', () => { RUTS.fill(0); Object.assign(K, { ahead: [], flood: -Infinity, sky: 'clear', ev: {}, horde: null, sand: null, burn: new Set(), wayT: J.every, wayI: null, mirage: null }); sunAlt(); }); // E2622
 on('gone', (t) => { if (t.kind === 'unit' && t.why !== 'stood down') fallen(t); }); /* E2679 */ on('event', (e, t) => { if (e === 'fell' && t) burnt(t); });
 function ahead(was) { const A = K.ahead, lead = Math.round((stat('', ME, 'forecast') * FC.step) / HOUR), wet = (w, h) => h * HOUR >= D.dry * D.day && rng() < D.chain[+w]; K.wetHour = A.length ? A.shift() : wet(was, K.hour); // E553
   do A.push(wet([K.wetHour, ...A].at(-1), K.hour + A.length + 1)); while (A.length < lead); const [last, prev] = [K.wetHour, ...A].reverse(), n = Math.round((lead * HOUR) / FC.step), S = SKYW.signs; if (!lead || last === prev) return;

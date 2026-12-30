@@ -9,12 +9,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | A1 | the grid's turn on the screen (v149, Albert, Dec 8 08:11 "Switch angle": half a quarter turn, so a wall along either run of the tiles lies at the same slant, on | 45 | QBD; N90; N625; N626 |
 | A2 | the camera's rise over the ground (v149: its sine is one half, so with the grid turned 45 a tile is drawn a diamond twice as wide as it is high and its edges ri | 30 | QBD; N91; N625; N626 |
 | A3 | the angle of repose, dry sand: steeper is a face, not a slope | 34 | QBE; N64 |
-| A4 | a full turn: anything that goes round (a lake's fish spots, a ring of guards, the board's corners) | 360 | N170 |
+| A4 | a full turn, 360 degrees by definition and no tuning: anything that goes round (a lake's fish spots, a ring of guards, the board's corners) | 360 |  |
 | A5 | a missile is loosed at this rise (combat.js fly); the farthest reach only without drag and from the ground (Mid's rangeFrom): with QAJ's drag and the shooter's  | 45 | QAJ; N39; N188 |
 | A6 | your corner: the board's corners go clockwise a quarter turn apart from the top left of the screen; yours, the first, is this far round, the bottom left, whatev | 270 | N228 |
 | A7 | the earth's axis leans this far from upright: the sun's height at noon swings this far either side of the equinox over the year | 23.44 | QA; N2 |
-| A8 | the sun's height over which its shadows fade in: from the horizon up to this they darken to full (tuning) | 10 | QAT; N500 |
-| A9 | the lowest sun or moon a shadow is cast from: lower, the shadow is cast as from this height, so it stays finite and points away (tuning) | 2 | QAT; N500 |
+| A8 | the sun's height over which its shadows fade in: from the horizon up to this they darken to full (tuning) | 10 | QAT; N500; N1251 |
+| A9 | the lowest sun or moon a shadow is cast from: lower, the shadow is cast as from this height, so it stays finite and points away (tuning) | 2 | QAT; N500; N1251 |
 | A10 | how much of a height shows as rise on the screen: none (v155; Albert, Dec 8 20:19: "depth can just manifest as darker blue and not actual slopes"; 21:07: "Why c | 0 | N629 |
 
 ## art
@@ -116,9 +116,6 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 |---|---|---|---|
 | N1 |  | Spherical astronomy, the altitude formula (standard) | opened |
 | N2 |  | Meeus, Astronomical Algorithms, 2nd ed. (1998) | opened |
-| N3 |  | JPL, Approximate Positions of the Planets (1800–2050) | opened |
-| N4 |  | Mallama & Hilton (2018), colour indices | opened |
-| N5 |  | Ballesteros (2012), colour index to temperature | opened |
 | N7 |  | Gabriel & Neumann (1962), QJRMS 88 Checked Dec 24 2026 (the audit, N868): the paper's chain is by the day (its abstract read, doi:10.1002/qj | opened |
 | N8 |  | Jennings, Winchell, Livneh & Molotch (2018), Nature Communications 9:1148 | opened |
 | N9 |  | Atlas, Srivastava & Sekhon (1973); Gunn & Kinzer (1949) | opened |
@@ -141,7 +138,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N26 |  | Sutherland (1983) | opened |
 | N27 |  | Verhulst (1838) | opened |
 | N28 |  | Schaefer (1954) | opened |
-| N29 |  | White, L. (1962) Medieval Technology and Social Change, Oxford UP; Rothamsted Research (2017) Broadbalk mean long-term winter wheat yields 1 | to open |
+| N29 |  | White, L., 'Technology in the Middle Ages', in Kranzberg and Pursell (eds.), Technology in Western Civilization, vol. 1 (Oxford UP, 1967), p | opened |
 | N30 |  | Wright (1936), learning curve | opened |
 | N31 |  | Thomas & Smith (1990), overmanning | opened |
 | N32 |  | Labuza, first-order food loss | opened |
@@ -173,7 +170,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N64 |  | Beakawi Al-Hashemi, H. M. & Baghabra Al-Amoudi, O. S. (2018) A review on the angle of repose of granular materials, Powder Technology 330:39 | opened |
 | N65 |  | Ettinger (2017), Mulberry32, a 32-bit generator; the seed of the day is the game's own rule | opened |
 | N66 |  | openage reverse-engineering docs, terrain media (AoE2 terrain tile 97x49 px): AoE2 tile 97x49 px, ~2:1. A 2:1 tile = camera elevation 30 deg | opened |
-| N67 |  | Webb, P. Introduction to Oceanography, 13.3 Landforms of Coastal Erosion, LibreTexts (CC BY); Bird (2008) Coastal Geomorphology: An Introduc | to open |
+| N67 |  | Webb, P., Introduction to Oceanography, 13.3 Landforms of Coastal Erosion (rwu.pressbooks.pub, CC BY 4.0, adapted from S. Earle, Physical Ge | opened |
 | N68 |  | Wikipedia 'River ford' (Oxford, Frankfurt); Wiktionary 'Bedford' (OE Bedanford, Bede's/Bieda's ford): Oxford: ford where oxen crossed; Frank | opened |
 | N69 |  | Age of Empires II: Definitive Edition data, SiegeEngineers aoe2techtree data/data.json (Oct 2026); AoE2 fandom Farm and Berry Bush pages; ag | opened |
 | N70 |  | First Keep Build 42 (Oct 28), the old game's own gathering rates a second: berries 0.9, trees 0.75, gold 0.6, stone 0.55, iron 0.5 (its time | opened |
@@ -185,8 +182,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N76 |  | US Army ADRP 1-02 (via Dupuy Institute, 'Breakpoints in U.S. Army Doctrine', 2018): destroyed at 30% losses; Dupuy Institute 'The 40% Rule'  | opened |
 | N77 |  | Ranger Medic Handbook (2025), p. 45, the classes of haemorrhagic shock: I up to 15% blood lost, slightly anxious; II 15–30%, mildly anxious; | opened |
 | N78 |  | FBI Academy, Handgun Wounding Factors and Effectiveness (Patrick, 1989): short of a hit to the brain or upper spinal cord, a wounded man is  | opened |
-| N79 |  | NAVMC 2691, Marine Corps Drill and Ceremonies Manual: quick time is 120 steps a minute at 30 inches a step (3.4 mph, 1.52 m/s); summary open | to open |
-| N80 |  | Winter, Patla, Prince, Ishac & Gielo-Perczak (1998) Stiffness control of balance in quiet standing, J. Neurophysiol. 80(3):1211-1221 (invert | to open |
+| N79 |  | Quick time. The Marine Corps recruit depots' own drill teach-backs (mcrdsd.marines.mil; read Dec 29 2026 in the search's extract): 120 steps | opened |
+| N80 |  | Borg, F. G., 'An Inverted Pendulum with a Springy Control as a Model of Human Standing', arXiv physics/0512122 (paper opened Dec 29 2026, re | opened |
 | N81 |  | Engineering ToolBox, Friction coefficients for common materials: rubber on dry concrete 0.6–0.85, on wet 0.45–0.75; car tyre on dry grass 0. | opened |
 | N82 |  | Conservation of momentum; the perfectly inelastic collision v = m₁v₁ / (m₁ + m₂) (standard mechanics) | opened |
 | N83 |  | Sliding to rest under Coulomb friction: d = v² / (2 μ g) (standard mechanics) | opened |
@@ -272,12 +269,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N760 |  | Weiyang Palace, Wikipedia (en.wikipedia.org/wiki/Weiyang_Palace; opened Dec 19 2026 by a helper): the palace compound \was rectangular, with | opened |
 | N761 |  | Bret Devereaux, A Collection of Unmitigated Pedantry, \Iron, How Did They Make It? Part II, Trees for Blooms\ (acoup.blog, Sep 25 2020; open | opened |
 | N762 |  | Galileo's letter to the Doge of Venice, August 1609, offering his telescope: at sea an enemy's hulls and sails are seen far sooner than with | opened |
-| N763 |  | Chariots after the first cavalry: Darius III fielded scythed chariots against Alexander at Gaugamela, 331 BC (Arrian, Anabasis 3.11-13); the | to open |
+| N763 |  | Chariots after the first cavalry. Caesar, Gallic War 4.33-34 (tr. McDevitte and Bohn; fgh.perseids.org, page opened Dec 29 2026, read throug | opened |
 | N162 |  | Design: Albert, Nov 5 13:30: one build carries a whole module (or a few small ones), never split; the cap of ten lifted for the refresh; the | opened |
 | N163 |  | Reynolds, C. W. (1987) Flocks, herds, and schools: a distributed behavioral model, Computer Graphics 21(4):25-34 (SIGGRAPH '87): First rule  | opened |
 | N164 |  | Design: Mid's gathering and standing spots (12-sim-core.js recount, FORAGE, forage, forageNow; 13-sim-civil.js findCap, LATTICE, spotAt, tak | opened |
 | N165 |  | Hall, E. T. (1966) The Hidden Dimension, Doubleday/Anchor; hex packing density pi/(2 sqrt 3) (Lagrange 1773, lattice; Thue 1890/1910; Fejes  | opened |
-| N166 |  | 29 CFR 1910.266(d)(6)(ii); 29 CFR 1910.142(b)(3): Adjacent occupied work areas at least two tree lengths apart; beds not closer than 36 in l | opened |
 | N167 |  | Moussaid, Helbing, Garnier, Johansson, Combe & Theraulaz (2009) Proc. R. Soc. B 276:2755-2762 (arXiv:0908.3131): Slight right-hand preferenc | opened |
 | N168 |  | Design: Mid's builders, repair, limits, taking down, placing and walls (11-orders.js autoBuilder, sendBuilder, repairCost, shellBack, refund | opened |
 | N169 |  | Design: Albert, Nov 5 10:06–10:28: build and train times Mid's; every building's health v100's | opened |
@@ -299,7 +295,6 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N186 |  | Rain classes per MANOBS via Barani Design; Beaufort scale (Wikipedia): Violent rain >50 mm/h (MANOBS, not shown as Met Office); Beaufort 8 g | opened |
 | N187 |  | Locatelli, J. D. & Hobbs, P. V. (1974) Fall speeds and masses of solid precipitation particles, J. Geophys. Res. 79(15):2185-2197: Unrimed d | opened |
 | N188 |  | Design: Mid's blow, nerve, a soldier's day, squads, formations and muster (16-sim-fight.js fromWhere, hurt, plunder, plunderBld; 14-sim-troo | opened |
-| N189 |  | Park, J. L. (2011) Arrow behaviour in free flight, Proc. IMechE Part P: J. Sports Eng. Tech. 225(4):241-252, doi:10.1177/1754337111398542: C | to open |
 | N190 |  | Design: Mid's finger, orders, missions and the War Director (26-input.js hitAt, tapAt, picked, setPick, pickToggle, order, boxPick, ordAt, H | opened |
 | N191 |  | Design: Albert, Nov 5 (Frankenstein F21+F22, decisions.json): Mid's gameplay and controls come over (one tap picks, a second opens the card; | opened |
 | N192 |  | Design: Mid's alarm, danger map and the end (09-nav.js DANGER, discRows, stampDanger, dangerMap, dangerWhy; 12-sim-core.js isThreat, recount | opened |
@@ -336,7 +331,6 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N224 |  | Design: Mid's milestones and tips (32-frame.js MS_TEST, msFill, milestoneTick, goldTight, NEEDS, advise; 26-input.js L, learn, learnAct; 07- | opened |
 | N225 |  | Design: Mid's civilisations (04-rules-tech.js CIVS, CIVK, the six unique units, the Hall rows and the six elite ranks; 08-core.js civOf, civ | opened |
 | N226 |  | Design: Albert, Nov 6 17:23: the civilisations as Mid had them, if they come clean and within our rules; the Games wait with the Throne; tre | opened |
-| N227 |  | Age of Empires forums, 'Creating custom OP civs with Advanced Genie Editor' (guide to the game's .dat file): Most civ bonuses are technologi | opened |
 | N228 |  | Design: Albert, Nov 6 16:01–16:07: you start in the corner drawn at the bottom left of the screen, whatever the view's turn; the pocket (Z1) | opened |
 | N229 |  | Design: Mid's map character, new game and scenarios (06-rules-tuning.js LAND, SCENARIOS, UI_BUDGET; 07-text.js SCEN_TEXT; 10-world.js newGam | opened |
 | N230 |  | Design: Mid's save and safety net (34-save.js saveGame, readSave, keepAside, clearSave, loadGame; 01-rules-basics.js SAVE_EVERY; 41-boot.js  | opened |
@@ -355,9 +349,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N245 |  | Marshall, J. S. and W. McK. Palmer (1948), The distribution of raindrops with size, J. Meteor. 5 (opened Nov 21; Table 1, the revised fit M  | opened |
 | N246 |  | The inverse-square law of illuminance, E = I ÷ d² (Lambert, Photometria, 1760; any optics text), with the finite-source form E = I ÷ (d² + s | opened |
 | N238 |  | Design: SoRen's phone care (soren-archive/index.html: tick() idle and dark frame rates, sound.off() closing the engine when hidden, requestW | opened |
-| N261 |  | Human proportion: an adult stands about 7.5 to 8 heads tall, the legs (floor to hip) about half the height (Vitruvius, De architectura III.1 | to open |
+| N261 |  | Human proportion. Drillis, R., Contini, R. and Bluestein, M., 'Body Segment Parameters: A Survey of Measurement Techniques', pp. 44-66 (the. | opened |
 | N260 |  | Design: Albert, Nov 8 11:30-11:41 (B16): the land not blocky (coast, beach, cliff); from Gemini's art patch, sun warm and shade cool, stone  | opened |
-| N259 |  | Heights in nature: European high forest stands about 20–25 m, woodland edge and coppice 10–15 m; bramble, hawthorn and elder 1–3 m; from mem | to open |
+| N259 |  | Heights in nature. The Conservation Volunteers, 'Native tree heights' (conservationhandbooks.com, page opened Dec 29 2026, read through a su | opened |
 | N258 |  | Design: Albert, Nov 8 08:57 and 10:04 (B13): the real scale, set by the buildings (a house 6 m), people, bushes and rocks drawn at their rea | opened |
 | N256 |  | Design: Albert, Nov 8 08:52-08:57 (B12): the tap ring slow; axes swung while walking; more trees, closer to the Town Center, 10-15% more eve | opened |
 | N257 |  | Response times: 0.1 s is about the limit for a response to feel instant, 1 s for the flow of thought, 10 s for attention (Nielsen, Usability | opened |
@@ -381,24 +375,24 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N270 |  | Mandelbrot, B. B. (1982), The Fractal Geometry of Nature (Freeman): natural surfaces as sums of octaves whose amplitude halves as their freq | opened |
 | N271 |  | Weaver, T. and Dale, D. (1978), Trampling effects of hikers, motorcycles and horses in meadows and forests, Journal of Applied Ecology 15: 4 | opened |
 | N272 |  | Horn, R. and Fleige, H. (2003), A method for assessing the impact of load on mechanical stability and on physical properties of soils, Soil  | opened |
-| N273 |  | Muir, R. (1998), Tactics and the Experience of Battle in the Age of Napoleon (Yale): infantry caught by cavalry before it had formed square  | to open |
-| N274 |  | Farrell, G. and Pease, K. (1993), Once Bitten, Twice Bitten: repeat victimisation and its implications for crime prevention, Home Office Cri | to open |
+| N273 |  | Foot caught before it has formed. Wikipedia, 'Infantry square' (page opened Dec 29 2026, read through a summary): when cavalry reached a bod | opened |
+| N274 |  | Farrell, G. and Pease, K. (1993), Once Bitten, Twice Bitten: Repeat Victimisation and its Implications for Crime Prevention, Home Office Cri | opened |
 | N275 |  | US Army Regulation 40-25 (Military Recommended Dietary Allowances, 1985; revised 2017 as Nutrition and Menu Standards for Human Performance  | opened |
-| N276 |  | Mourtzoukou, E. G. and Falagas, M. E. (2007), Exposure to cold and respiratory tract infections, International Journal of Tuberculosis and L | to open |
-| N277 |  | US Army FM 31-70, Basic Cold Weather Manual (1968): cold weather degrades morale and the will to fight, and leaders must counter it with she | to open |
+| N276 |  | Cold and sickness. An open-access review of 2018 on cold and the airways (doi:10.1186/s13601-018-0208-9, link.springer.com; page opened Dec  | opened |
+| N277 |  | US War Department, FM 31-15, Operations in Snow and Extreme Cold (September 18 1941; the National Library of Medicine's scan, collections.nl | opened |
 | N278 |  | Ebbinghaus, H. (1885), Über das Gedächtnis (Memory: a contribution to experimental psychology, tr. Ruger & Bussenius 1913, ch. 7, opened Nov | opened |
-| N279 |  | US Army FM 21-18, Foot Marches (1990): 4 km/h on roads against about 2.4 km/h cross-country, 60%; The Dupuy Institute (2018), The Combat Val | to open |
-| N280 |  | Xenophon, Anabasis (c. 370 BC): the Ten Thousand took guides to cross Kurdistan and Armenia (Books III-IV); the Peninsular War (1808-1814):  | to open |
-| N281 |  | US Army FM 21-75, Combat Skills of the Soldier (1984), chapter 3, individual movement: the low crawl and the high crawl, slow and deliberate | to open |
+| N279 |  | US Army FM 21-18, Foot Marches (June 1 1990; elon.edu's copy; Appendix A's rates read Dec 29 2026): on roads 4.0 km/h by day and 3.2 by nigh | opened |
+| N280 |  | Xenophon, Anabasis, Book 4 (tr. H. G. Dakyns; iranchamber.com, page opened Dec 29 2026, read through a summary): on the way home after Cunax | opened |
+| N281 |  | How slowly a man goes when he keeps low. Cao, L., Davis, G. A., Gallagher, S., Schall, M. C. and Sesek, R. F. (2018), 'Characterizing postur | opened |
 | N282 |  | Design: Albert, Nov 9 2026 08:28-09:08 (talk mode; docs/4 Now/Next build list.md items 4, 5 and 8): rain and snow are never switched off, a  | opened |
 | N283 |  | Design: Albert, Nov 9 2026 07:20-12:23 (docs/4 Now/Next build list.md items 1, 2, 3, 9, 11): the type rule, menus as bottom sheets over the  | opened |
-| N284 |  | Design: Albert, Nov 9 2026 12:03-12:19 (Next build list item 12): the progress ring and the colour map; Brysbaert, M. (2019), How many words | to open |
+| N284 |  | Design: Albert, Nov 9 2026 12:03-12:19 (Next build list item 12): the progress ring and the colour map. | opened |
 | N285 |  | Design: Albert, Nov 9 2026 12:57-13:27 (Next build list item 13): menus all solid, no glass; one card, the seams filled; the title always ba | opened |
 | N286 |  | Design: Albert, Nov 9 2026 12:57-13:27 (Next build list item 13, N5): New game one line each, the World row gone, the side's words to the he | opened |
 | N287 |  | Design: Albert, Nov 9 2026 18:09-19:37 (Next build list item 14 and the OPEN list, N6): his play notes; the v80 card he called sharp (first  | opened |
 | N288 |  | Design: First Keep v80, Build 40 and 44 (the root index.html, showStrip and sendPick): a tap on open ground opens a small strip at the finge | opened |
-| N290 |  | Bergström, B., FOV using recursive shadowcasting (RogueBasin, 2001) and StarCraft II's fog of war (Blizzard, 2010): a map of tiles per side, | to open |
-| N291 |  | Roach, W. T., Back to basics: Fog (Weather, 1994-95): radiation fog is a shallow layer over the ground, commonly tens of metres to a couple  | to open |
+| N290 |  | The fog of war Albert asked for on Nov 9 2026 (item 6), in StarCraft's three states: never seen, seen before (dimmed, buildings as last seen | opened |
+| N291 |  | Radiation fog. Australian Bureau of Meteorology, 'Hazardous phenomena: Fog' (bom.gov.au, updated July 15 2025; page opened Dec 29 2026, read | opened |
 | N292 |  | Soule, R. G. and Goldman, R. F., Terrain coefficients for energy cost prediction (J. Appl. Physiol. 32, 1972): the terrain factor eta in the | opened |
 | N293 |  | Atkinson, M. P. (Naval Postgraduate School), on Lanchester's laws (opened Nov 9 2026): Lanchester's ancient model, a series of one-on-one du | opened |
 | N294 |  | A line through a random stand of trunks is blocked with chance 1 - e^(-n d L) (the mean free path; Beer-Lambert for obstacles): n stems a sq | opened |
@@ -408,14 +402,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N302 |  | Albert, Nov 10, 2026, 09:45 and 10:16 (#38, a match lost when Safari's back swipe loaded the previous seed): saves as top games do them, rol | opened |
 | N303 |  | USDA NRCS Conservation Practice Standard, Pond (Code 378), 2022: embankment side slopes two horizontal to one vertical or flatter; excavated | opened |
 | N304 |  | Albert, Nov 10, 2026, 10:00 (N13 notebook answers, yes yes 10:16): #1 the grass pattern, #2 and #3 lakes' slopes and pixelated water, #4 the | opened |
-| N305 |  | A. Hurwitz (1891), Ueber die angenäherte Darstellung der Irrationalzahlen durch rationale Brüche, Mathematische Annalen 39(2): 279–284: ever | to open |
+| N305 |  | A. Hurwitz (1891), Ueber die angenäherte Darstellung der Irrationalzahlen durch rationale Brüche, Mathematische Annalen 39(2): 279–284: ever | opened |
 | N306 |  | Albert, Nov 10, 2026, 10:00 and 10:12 (N13 notebook answers) and 11:32 ('Just do it all'): builds 2 to 4. Menus: title on the card with no b | opened |
 | N307 |  | Albert, Nov 10, 2026, 12:26 (N17: his N15 notes answered on the N15 Answer Sheet) and 12:38 (\Build N17 yes yes\; minus frees a villager): t | opened |
 | N308 |  | Base (preview 49) and Mid, the cost line: costCol(fr) = grad(fr >= 1 ? 0.55 : fr - 1), red at nothing, white near enough, light green (0.55  | opened |
 | N309 |  | Xia, X. and Zhang, P., Flickering of buoyant diffusion flames: a vortex dynamics revisit, arXiv:1803.10400 (2018): the flicker of a buoyant  | opened |
 | N310 |  | CIGRÉ Technical Bulletin 549, Lightning Parameters for Engineering Applications (2013, project team headed by V. A. Rakov; slides by M. Mayt | opened |
 | N311 |  | The 24-hour clock: the day runs midnight to midnight in 24 hours, the minutes 00 to 59 past each hour, as ISO 8601 writes the time of day (W | opened |
-| N312 |  | Proxemics (Psychology Wiki, Fandom), after Edward T. Hall (1963; The Hidden Dimension, 1966): intimate 15-45 cm, personal 45-120 cm, social  | opened |
 | N313 |  | Albert, Nov 10, 2026, 14:47-15:07 (notebook page N17, his N18 list) and 15:32 \Go\: build 1 of N18, the menus: #1 pills keep their curves, # | opened |
 | N314 |  | Albert, Nov 10, 2026, 14:47-15:30 (his N17 notebook page and the fire talk: a big bright campfire by a drop-off where villagers work, the ar | opened |
 | N315 |  | Albert, Nov 10, 2026, 16:54 \Sure\ on build 3 of N18 and 16:55 \A is fine for now\ (the aimer mock): #15 a plain aimer, #22 zoom weird and s | opened |
@@ -423,7 +416,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N317 |  | Albert, Nov 10, 2026, 18:23 (a lot more trees), 18:27 (the two top rows in the footprint of one), 18:55 (\Go for all\: nerve, the rallied, m | opened |
 | N318 |  | Albert, Nov 10, 2026, 18:56-18:59 (the game too slow on his phone; the most expensive things on a frame) and 19:22: \I would do 2-5 and let' | opened |
 | N322 |  | Albert, Nov 11, 2026, 09:28-09:52 (N24): \The fix is go to where I tap. Period.\; selection kept; the clock to the sun; dusk and dawn as lon | opened |
-| N323 |  | Fritsch, F. N. and Carlson, R. E. (1980), Monotone piecewise cubic interpolation, SIAM Journal on Numerical Analysis 17(2): 238-246, doi:10. | to open |
+| N323 |  | Fritsch, F. N. and Carlson, R. E. (1980), Monotone piecewise cubic interpolation, SIAM Journal on Numerical Analysis 17(2): 238-246, doi:10. | opened |
 | N324 |  | British Agricultural Revolution, Wikipedia, table: crop yield net of seed, bushels/acre: wheat 8.71 (1250-1299), 8.24 (1300-49), 11.36 (1650 | opened |
 | N321 |  | Albert, Nov 11, 2026, 05:50: the pace meter showed off screen on his phone: \Center it\ | opened |
 | N320 |  | Albert, Nov 11, 2026, 05:05 \Build n23 as we are planned\: Gemini audit 2's fixes (the sprite cache kept by last use, sight from finished bu | opened |
@@ -467,7 +460,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N366 |  | Albert, Nov 14, 2026, 09:52: \to solve late game gold… when we hit gun powder age how about gold mining? ... you go 'into the ground' ...\;  | opened |
 | N367 |  | Albert, Nov 14, 2026, 10:16: \figure out a way to build a unit, maybe in the siege workshop that cuts down trees faster in order to make a p | opened |
 | N368 |  | Albert, Nov 11, 2026 (N24): an order means go where he taps, period. Nov 14, 2026, 16:09, after a 121-minute game: \They need heavy microman | opened |
-| N369 |  | Albert, Nov 14, 2026, 16:45 to 17:56 (talk mode, his fix list, then \Go build\): the new game's option rings are clipped on one side and mus | to open |
+| N369 |  | Albert, Nov 14, 2026, 16:45 to 17:56 (talk mode, his fix list, then \Go build\): the new game's option rings are clipped on one side and mus | opened |
 | N370 |  | Albert, Nov 14, 2026, 21:49 to 21:52, after a 144-minute game: \They always win with the wonder.\ Claude put four changes; he said \Agree to | opened |
 | N371 |  | Albert, Nov 14, 2026, 22:05: \I meant my villagers wouldn't die. I needed them gone. But killing them with the controllers button makes them | opened |
 | N372 |  | Albert, Nov 15, 2026, 05:46: \Can you do 9?\ (his list of Nov 14 22:05, item 9: \The trade routes need to comeback.\) Mid drew a worn dirt t | opened |
@@ -487,7 +480,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N386 |  | Albert, Nov 15, 2026, 18:29 to 19:15, talk mode and his answers on paper (Design 12 C8 and E; The List 22), built on his word of Nov 16 03:5 | opened |
 | N387 |  | Albert, Nov 16, 2026, 05:20 to 06:50 (Design 12 section J; The List 22), built on his word of Nov 16 06:55, \build Design 12 F4\: \Ok go for | opened |
 | N388 |  | Albert, Nov 15, 2026, 18:29 and 18:38 (Design 12 C9, F5 and section L; The List 22), built on his word of Nov 16 08:23, \build Design 12 F5\ | opened |
-| N389 |  | For N65 (N388), from memory, to open: a javelin 1.15 m (Polybius 6.22, the velites' javelin: a shaft of two cubits and a span of head); a gu | to open |
+| N389 |  | A javelin of 1.15 m: Polybius, Histories 6.22 (the Perseus page opened Dec 29 2026, read through a summary): the velites' javelin has a wood | opened |
 | N390 |  | Albert, Nov 16 22:45 to Nov 17 07:46 (Design 13: the building card as a bar and a box; his words in order are its section B): \If I wanted t | opened |
 | N394 |  | Albert, Nov 18 12:36 to 14:51 (Design 17; The List 32; mocks 200 to 221). 12:36 his n69 notes, two pages. 13:25 to 14:51 one by one: 13:28 \ | opened |
 | N393 |  | Albert, Nov 18 08:12 to 10:31 (Design 16; The List 30; mocks 175 to 197). 08:40 \Top row is Home / Jobs/Build War. Always.\ 08:44 \Tap one t | opened |
@@ -503,7 +496,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N402 |  | Barnes, Lehman & Mulla (2014), Priority-Flood: an optimal depression-filling and watershed-labeling algorithm, Computers & Geosciences 62:11 | opened |
 | N403 |  | Jefferson & McGee (2013), channel heads in the forested North Carolina Piedmont: A·S^1.27 >= 380 m² (100 heads mapped) | opened |
 | N404 |  | Qiu, Lyon & Creveling (2020): the wetness index ln(a / tan b) > 10.5 matched the FEMA floodplain, New Jersey | opened |
-| N405 |  | Huang & Turcotte (1989), fractal mapping of digitized images: topography's surface fractal dimension about 2.1 to 2.3 (a profile's 1.1 to 1. | to open |
+| N405 |  | Roy, A. G., Gravel, G. and Gauthier, C., 'Measuring the Dimension of Surfaces: A Review and Appraisal of Different Methods' (Auto-Carto 8, p | opened |
 | N407 |  | Albert, Nov 19 14:59: the nature-made land, go (\I like it. I would continue to proceed\); bridges at the cove; streams under 2 tiles not dr | opened |
 | N408 |  | Albert, Nov 19 16:20 and 16:32: a touch on the empty space between the menu's words cannot scroll the map; \Let's try 1 and I'll play test i | opened |
 | N409 |  | Albert, Nov 19 16:34 and 16:45: the ghost steps to the next spot, then vanishes; repeatable builds are House, Farm, Quarry, Lumber (tree) fa | opened |
@@ -552,7 +545,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N465 |  | Albert, Nov 21, War card calls: six missions Attack, Move, Hold, Defend, Fall back, Retreat; Fall back = out of reach plus four ranks, re-fo | opened |
 | N460 |  | Albert, Nov 21 20:29: 'Biggest issue is the enemies do the same thing every game.' His log of the seed-3382234986 match showed the computers | opened |
 | N470 |  | Albert, Nov 21, through the lead: in his last match his army at a walled rival town got 'no way' seven orders in a row and lost 110 soldiers | opened |
-| N524 |  | The Mass book's figures no opened source gives (book hunt, Nov 21): the arms and armour, W7 tool 2 kg at 8 m/s, W8 spear 2.5 kg at 6 m/s, W9 | to open |
+| N524 |  | The Mass book's figures with no opened source of their own. The arrow is now sourced: Wikipedia, English longbow (opened Dec 29 2026, read t | opened |
 | N532 |  | The design audit of Nov 21 20:48 (item 4, 33 screenshots at 390x844): rows and buttons drawn 40 px (Home / Jobs / Build, the control row, th | opened |
 | N564 |  | Design pass (helper I), Nov 21 (peek/design/REPORT.md item 2, 20-help.png at 390x844): Welcome back sat in the two-column small card, its he | opened |
 | N560 |  | Design: Albert, Nov 21 21:00, design pass (the design audit peek/design/REPORT.md items 6, 7 and 10, relayed to this helper): one order of t | opened |
@@ -596,7 +589,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N602 |  | Polybius, Histories 18.29-30, tr. E. S. Shuckburgh (Fordham Ancient History Sourcebook, The Roman Maniple vs. The Macedonian Phalanx, read D | opened |
 | N603 |  | Hastings, 14 October 1066: English Heritage, What happened at the Battle of Hastings (read Dec 2 2026): at least twice the Normans pretended | opened |
 | N604 |  | Andrew, A. M. (1979), Another efficient algorithm for convex hulls in two dimensions, Information Processing Letters 9(5): 216-219, doi:10.1 | opened |
-| N605 |  | Kuhn, H. W. (1955), The Hungarian method for the assignment problem, Naval Research Logistics Quarterly 2(1-2): 83-97, doi:10.1002/nav.38000 | to open |
+| N605 |  | Kuhn, H. W. (1955), The Hungarian method for the assignment problem, Naval Research Logistics Quarterly 2(1-2): 83-97, doi:10.1002/nav.38000 | opened |
 | N606 |  | The three builds of the night of Dec 7 2026 (v136 to v138), after Claude's audit of v135 (twelve faults proven by running the game; https:// | opened |
 | N607 |  | Lanchester, F. W. (1916), Aircraft in Warfare: The Dawn of the Fourth Arm, London: Constable; read through Wikipedia, Lanchester's laws (ope | opened |
 | N608 |  | Federal Highway Administration (1998), Capacity Analysis of Pedestrian and Bicycle Facilities, FHWA-RD-98-107, section 2: the standing body  | opened |
@@ -610,7 +603,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N616 |  | The strength of a timber beam. USDA Forest Products Laboratory, Wood Handbook (General Technical Report FPL-GTR-190, 2010; chapter 5, Mechan | opened |
 | N617 |  | Soldiers in step on a bridge. Wikipedia, Broughton Suspension Bridge (opened Dec 8 2026): 12 April 1831, 74 men of the 60th Rifles crossing  | opened |
 | N618 |  | Wind chill. US National Weather Service, Wind Chill Chart (weather.gov/safety/cold-wind-chill-chart, found in search Dec 8 2026): the wind c | opened |
-| N619 |  | Cold and outdoor labour. Koehn, E. and Brown, G. (1985), Climatic effects on construction, Journal of Construction Engineering and Managemen | to open |
+| N619 |  | Cold and outdoor labour. Koehn, E. and Brown, G. (1985), Climatic effects on construction, Journal of Construction Engineering and Managemen | opened |
 | N620 |  | Albert, Dec 8 2026. 00:27: \the diminished output and other logisitcs - war and economic function should scale down to 40% in relation and p | opened |
 | N621 |  | Grain prices follow the harvest. Wikipedia, Great Famine of 1315-1317 (found in search Dec 8 2026): after the rains of spring and summer 131 | opened |
 | N622 |  | Albert, Dec 7 2026. 21:01: \the market used to be exciting. Now it's not. I don't know why.\ 21:11: the market \can be fun if you build it f | opened |
@@ -621,12 +614,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N627 |  | Albert, Dec 8 2026 07:54: \How come range - hit points - etc isn't listed on unit spawn cards?\ | opened |
 | N628 |  | Albert, Dec 8 2026 19:55: \For the units I just want them to be a little more theatrical and dynamic. More aggressive and cinematic. Stylize | opened |
 | N629 |  | Albert, Dec 8 2026 20:19: \Can we redo all water this way and depth can just manifest as darker blue and not actual slopes.. it feels right. | opened |
-| N630 |  | The cartographer's hillshade (Burrough and McDonnell, Principles of Geographical Information Systems, 1998; the form every mapping program u | to open |
-| N631 |  | Low sun is warm light: sunlight crossing more air near the horizon loses its blue (Rayleigh scattering), so its colour runs from about 2,000 | to open |
+| N630 |  | The cartographer's hillshade. Esri, How Hillshade works (pro.arcgis.com, opened Dec 29 2026, read through a summary), which rests on Burroug | opened |
+| N631 |  | Low sun is warm light. Wikipedia, Color temperature (opened Dec 29 2026, read through a summary): sunlight is about 1,850 K at sunrise and s | opened |
 | N632 |  | Albert, Dec 8 2026 19:55: \Yes water map and water round the edges and not such squared off edges.\ Dec 9 20:25: \Build\ | opened |
 | N633 |  | Albert, Dec 8 2026 08:16, for boats: the coastline must change, with wider rivers cutting through the land, kept random. 20:52: \Rivers free | opened |
 | N634 |  | Ice in rivers. Encyclopaedia Britannica, \Ice in rivers\ (britannica.com/science/lake-ice/Ice-in-rivers, opened Dec 10 2026): in some rivers | opened |
-| N635 |  | Hydraulic geometry and the current across a channel. Leopold and Maddock (1953, N62; the USGS abstract opened Dec 10 2026): depth, width and | to open |
+| N635 |  | Hydraulic geometry and the current across a channel. Leopold and Maddock (1953), USGS Professional Paper 252 (N62; pubs.usgs.gov/pp/0252/rep | opened |
 | N636 |  | Found Dec 10 2026 while examining a test that failed on the river map (seed 412062127, the map of Albert's 306-minute match; twelve swordsme | opened |
 | N637 |  | Albert, Dec 8 2026, evening, on the water map: maps to choose, Coast, Rivers, Plains, Random, and Islands once a boat carries people. 20:52: | opened |
 | N638 |  | Albert, Dec 10 2026 15:29, his calls on five things put to him, then \Go and build.\ The Map tiles on the Start page: \I'd put them top righ | opened |
@@ -658,7 +651,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N664 |  | Albert, Dec 8, 2026, evening, as recorded in RULINGS that night: \the computers use everything, each ability in the same build as the player | opened |
 | N665 |  | Lundquist, J. D., and others, 2021, Snow interception modelling: isolated observations have led to land surface models lacking appropriate t | opened |
 | N666 |  | Lumbrazo, C., and others, 2022, Evaluating multiple canopy-snow unloading parameterizations in SUMMA with time-lapse photography characteriz | opened |
-| N667 |  | Chen, J. M., and others, 1997, Leaf area index of boreal forests: theory, techniques, and measurements, Journal of Geophysical Research 102  | to open |
+| N667 |  | Chen, J. M., Rich, P. M., Gower, S. T., Norman, J. M. and Plummer, S. (1997), Leaf area index of boreal forests: theory, techniques, and mea | opened |
 | N668 |  | Albert, Dec 8, 2026, evening, as written into RULINGS that night in Claude's words, not his own: trees whiten by a real snow formula. On his | opened |
 | N669 |  | Pomeroy, J., Hedstrom, N., and Parviainen, J., 1999, The snow mass balance of Wolf Creek, Yukon: effects of snow sublimation and redistribut | opened |
 | N670 |  | Albert, Dec 12, 2026: he had an outside auditor read v176's code with nothing beside it (his conditions that morning: all the code, and \no  | opened |
@@ -677,39 +670,38 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N683 |  | Albert, Dec 16 night to Dec 17 2026 (the same chat; his words). With v192 out he asked for the tree prompt, sent trees and season sheets, as | opened |
 | N684 |  | Albert, Dec 19 2026 (the same chat; his words). Of the two gunships Gemini drew: \Maybe use both cannon ships. A first and an upgrade.\ Of a | opened |
 | N685 |  | Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves not opened). 'Trial voyages and  | opened |
-| N686 |  | Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk; read as the search returned them, the pages themselves not opened). 'Standardised saili | to open |
-| N687 |  | U.S. Army Corps of Engineers, Coastal Engineering Research Center, Shore Protection Manual, 4th edition, 1984, volume I, chapter 3 (deep-wat | to open |
-| N688 |  | The Beaufort wind scale (World Meteorological Organization): force 1, light air, 0.3 to 1.5 m/s; force 4, moderate breeze, 5.5 to 7.9 m/s; f | to open |
-| N689 |  | Drag, F = ½ ρ C A v²: air at sea level 1.225 kg/m³ (the standard atmosphere), sea water about 1025 kg/m³; a bluff body's drag coefficient is | to open |
-| N690 |  | Seakeeping and hydraulics, textbook results. The probability that a wave's rise against a ship's side exceeds her freeboard f is exp(−f² ÷ 2 | to open |
-| N691 |  | Open Norse boats, sizes of their sides and waterplanes: a double-ended clinker boat's waterplane is about 0.65 of length × beam; an open boa | to open |
-| N692 |  | Tides and tidal streams: the principal lunar semidiurnal tide, M2, has a period of 12 hours 25.2 minutes (12.42 h), half the lunar day; tida | to open |
-| N693 |  | Guns at sea: ships carried guns from the 14th century and the carrack, the large ship of the 15th, mounted them in her castles; the gunport  | to open |
-| N694 |  | Seamen's journals, as he asked for (Dec 10: journals of seamen \famous and infamous\): A. O. Exquemelin, De Americaensche Zee-Roovers (1678; | to open |
+| N686 |  | Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk). Opened Dec 29 2026, read through a summary: 'Standardised sailing and rowing trials',  | opened |
+| N687 |  | U.S. Army Corps of Engineers, Shore Protection Manual, 4th edition, 1984, volume I, chapter 3 (deep water, metric): adjusted wind U_A = 0.71 | opened |
+| N688 |  | The Beaufort wind scale (World Meteorological Organization): force 1, light air, 0.3 to 1.5 m/s; force 4, moderate breeze, 5.5 to 7.9 m/s; f | opened |
+| N689 |  | Drag, F = ½ ρ C A v². The water on a hull: International Towing Tank Conference, Recommended Procedure 7.5-02-02-01, Resistance Tests (ittc. | opened |
+| N690 |  | Seakeeping and hydraulics. Bosboom and Stive, Coastal Dynamics, 3.4.4 (geo.libretexts.org, opened Dec 29 2026, read through a summary): in d | opened |
+| N691 |  | Open Norse boats. The Norse merchants' law let a ship be loaded until three fifths of her side amidships was under water, two fifths dry (M. | opened |
+| N692 |  | Tides and tidal streams. The principal lunar tide, M2, has a period of 12.42 hours, half the lunar day: US Geological Survey, Principal Tida | opened |
+| N693 |  | Guns at sea. Three Wikipedia pages opened Dec 29 2026, read through summaries. Naval artillery: Europe's first recorded sea fight with guns  | opened |
+| N694 |  | Seamen's journals, as he asked for (Dec 10: journals of seamen \famous and infamous\). Wikipedia, Buccaneer (opened Dec 29 2026, read throug | opened |
 | N695 |  | The first game (the main branch of this repository, src/10-world-citadel.js, src/38-natives.js, src/05-rules-wild.js; read Dec 19 2026): the | opened |
 | N696 |  | Oasis towns (search results read Dec 19 2026: Wikipedia, Oasis and Siwa Oasis; NASA Earth Observatory on Siwa; Livius on Palmyra; R. Bagnall | opened |
 | N697 |  | Albert, Dec 17 and 18 2026 (the same chat; his words). On the computers, after his 250-minute match: \I actually was thinking about the ai.  | opened |
-| N698 |  | Armies bridged water to reach a foe, in days: Caesar's army built a timber bridge across the Rhine, some 140 to 400 m, in ten days (55 BC; C | to open |
 | N699 |  | Albert, Dec 19 2026: his new kit for walls and bridges (the wall section, the corner tower, the gate, the palisade and a small stone bridge, | opened |
 | N725 |  | Albert, Dec 17 2026, after a 95-minute match (the open list of Dec 19, item 10): \I still can't find a proper way to garrison villagers when | opened |
 | N730 |  | Albert, of dismissing (his words, as kept in the notes and the open list of Dec 19 2026, items 8 and 90). Dec 8 2026: \We need to dismiss a  | opened |
 | N731 |  | The army control list kept from Albert's Nov 20 21:25 (\Most important. Army control. Terrible\), open since Nov 23 and carried to the open  | opened |
 | N715 |  | Albert, Dec 17 and 18 2026, from playing v193 (his open list of Dec 19, items 11, 12, 93 to 95; his words as the helper's task carried them) | opened |
-| N716 |  | Close-order shapes in the ancient and medieval sources: Asclepiodotus, Tactics 7 (1st century BC), on cavalry in the rhombus, which the Thes | to open |
+| N716 |  | Close-order shapes. The wedge (embolon): by Arrian and Asclepiodotus the Scythians rode in it first, then the Thracians, and Philip II of Ma | opened |
 | N710 |  | Albert, Dec 19 2026 17:39 (his report with his v193 log of 270 minutes; his words): \From the v193 Rivers match (seed 1868153917, logs at 21 | opened |
 | N740 |  | Tacitus, Annals 1.61 (AD 15): before Germanicus led the army to the field of Varus's defeat, Caecina was sent ahead to search the hidden for | opened |
 | N735 |  | Albert, Dec 19 2026 18:14 to 18:15 (his words, after his v193 Rivers match, N710): \We should have a rule like real life.. nothing to eat, n | opened |
 | N736 |  | Operation Lena, German agents landed in Kent in September 1940 (two pages read Dec 19 2026; neither names the operation, which is from memor | opened |
 | N720 |  | Albert, Dec 17 2026, about 21:58, his list from playing v193 (dictated in the order of play): he wants the walking line \to trail behind the | opened |
-| N721 |  | Walking pace and slope, from memory, not opened this session: Pandolf, Givoni and Goldman (1977), the metabolic cost of walking with loads,  | to open |
-| N722 |  | Remedies of the period, from memory, not opened this session: Vegetius (Epitoma rei militaris, book 3) on sending scouts ahead of a marching | to open |
+| N721 |  | Walking pace and slope. Tobler's hiking function (1993): I. Herzog, Internet Archaeology 36, section 5.1.4 (intarch.ac.uk, opened Dec 29 202 | opened |
+| N722 |  | Remedies of the period. Vegetius, Epitoma rei militaris (the old English translation at archive.org, two parts opened Dec 29 2026, read thro | opened |
 | N745 |  | Albert, Dec 17 2026, about 21:58, his list from playing v193 (the open list of Dec 19, items 4 and 5): \Workers stay on the farms you build  | opened |
-| N746 |  | Sowing again from seed kept back, from memory, not opened this session: a medieval field was sown each year from grain held back from the la | to open |
-| N755 |  | Bells and horns as warnings, from memory, not opened this session (to open): the tocsin, an alarm rung on a church or town bell to call peop | to open |
+| N746 |  | Sowing again from seed kept back. Wikipedia, Crop yield (opened Dec 29 2026, read through a summary): a yield was counted in grains harveste | opened |
+| N755 |  | Bells and horns as warnings. Vegetius, Epitoma rei militaris, Book 2, Legionary Music (the old English translation at archive.org, opened De | opened |
 | N769 |  | Albert, Dec 19 2026 19:30 (his answers to three questions from the code audit; his words): \1. So long as new things don't end up making som | opened |
 | N770 |  | Albert, Dec 19 2026 20:47 (his answer on the age-up that turns one unit into another; his words): \I think everyone should be on their own l | opened |
 | N789 |  | Albert, Dec 17 2026, his list from playing v193 (the open list of Dec 19): item 13, \Bigger fire on arrow volleys, and fire from trebuchets, | opened |
-| N790 |  | Black powder burns to roughly 55% solid products (potassium carbonate, sulphate and sulphide), thrown out as a thick white smoke, and 45% ga | to open |
+| N790 |  | Black powder burns to about 55% solids (potassium carbonate, sulphate and sulphide), thrown out as white smoke and fouling, and 45% gas: Sho | opened |
 | N773 |  | Albert, Dec 19 2026 20:55 (his answer to Claude's question 8, \a spy harder to see at night?\; his words): \Harder.\ | opened |
 | N774 |  | ARMOR Magazine, March-April 1983, p. 14, as tabled by generalstaff.org (BBOW, Plans, Visual_Aural_Distances.htm; opened Dec 19 2026 by a hel | opened |
 | N781 |  | Albert, Dec 19 2026 20:55 (his answer 2 of the twelve decisions, on the big dashed white ring round what two or more picked archers or war b | opened |
@@ -775,7 +767,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N842 |  | Albert, Dec 22 2026 17:59 to 18:31, the open items gone over in talk and the night's build ordered (his words). 17:59: \Ok so pause when you | opened |
 | N843 |  | Albert, Dec 22 2026, during and after his match on v211 (his log, 37 minutes). 19:47: \How come the soldiers have those blue rings\ 19:52: \ | opened |
 | N844 |  | Albert, Dec 22 2026. 20:18, his brief for the 8-sided art (written in another chat, \meant to be its instructions for you\): \Gemini has red | opened |
-| N845 |  | Harbour chains (read Dec 23 2026 through search excerpts, not the whole pages). Wikipedia, Boom (navigational barrier): a chain or boom is s | opened |
+| N845 |  | The chain of the Golden Horn. Wikipedia, Walls of Constantinople (the first 100,000 of 168,693 characters, read Dec 29 2026 through a summar | opened |
 | N846 |  | Fire ships (read Dec 23 2026 through search excerpts, not the whole pages). Royal Museums Greenwich, The Spanish Armada: history, causes and | opened |
 | N847 |  | Stakes in the water (read Dec 23 2026 through search excerpts, not the whole pages). Wikipedia, Battle of Bach Dang (938): Ngo Quyen set mas | opened |
 | N848 |  | Albert, Dec 23 2026, 06:16, with the log of his 184-minute match on v211 (Desert, won, 92,709): \Here is the finished log from last night -  | opened |
@@ -914,45 +906,390 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N990 |  | Albert, Dec 29 12:26, on his question of 11:57 (\why do computers go around my wall with no people building there?\): \One you decide you wa | opened |
 | N991 |  | Albert, Dec 29 13:54, after Claude proposed that a wall stop nobody until it is finished: \I would only have it stop people if it gets past  | opened |
 | N992 |  | Vegetius, De re militari i, the chapter on entrenched camps (i.24), in the old English translation at archive.org (The Military Institutions | opened |
-| N993 |  | The wheel and the step (standard statics): a wheel of radius R pushed at its axle turns over a step of height h only while h is less than R; | opened |
+| N993 |  | The wheel and the step, by the balance of turning forces about the step's edge (standard statics). A wheel of radius R under a load W, pushe | opened |
 | N994 |  | How high horses are asked to jump, and what holds them. FEI, 2025 World Challenge Category A cross-country course guidelines (inside.fei.org | opened |
 | N995 |  | How high a wall men climb without a ladder: US Army Field Manual 21-20, Physical Fitness Training, chapter 8, conditioning obstacle courses, | opened |
 | N996 |  | Caesar, Gallic War vii.69 to 72 (Perseus, fgh.perseids.org) read Dec 29 2026, and vii.85 (livius.org) read in a search result: the Gauls' st | opened |
 | N997 |  | How far a beaten foe is chased. On foot, not far: Thucydides 5.73.4 (Mantinea, 418 BC; Dale's translation at cts.perseids.org, read Dec 29 2 | opened |
-| N998 |  | The feigned flight and the hidden force. Carrhae, 53 BC (historynet.com, What we learned from the Battle of Carrhae, read Dec 29 2026): the  | opened |
-| N999 |  | Who mends an army's engines: Vegetius, Epitoma rei militaris 2.11, as given by the University of Pisa's record of a paper on the praefectus  | opened |
+| N998 |  | The feigned flight and the hidden force. The Trebia, December 218 BC: Polybius 3.71 to 72 (penelope.uchicago.edu, read Dec 29 2026 through a | opened |
+| N999 |  | Who mends an army's engines. Vegetius, De re militari 2.10 and 2.11 (Clarke's translation, The Military Institutions of the Romans, archive. | opened |
 | N1000 |  | The sortie at the engines: Caesar, Gallic War 7.22 (the siege of Avaricum, 52 BC; livius.org, read Dec 29 2026): the Gauls made constant sor | opened |
 | N1001 |  | What the second rank can do. With a spear or a pike: Polybius 18.29 to 30 (sourcebooks.web.fordham.edu, read Dec 29 2026): in the Macedonian | opened |
 | N1002 |  | Forming up before the fight and coming on in step: Thucydides 5.66 (Mantinea, 418 BC; livius.org, read Dec 29 2026): the Argives formed in t | opened |
 | N1003 |  | Cold in a hot desert: livescience.com, Why do deserts get so cold at night, and Ice covers the Sahara Desert for just 4th time in 50 years ( | opened |
 | N1004 |  | What armies were made of. Alexander at Gaugamela, 331 BC: 40,000 foot and 7,000 horse, about 15 in 100 mounted (Arrian 3.12, as given at wor | opened |
-| N1005 |  | An elephant and a low wall: Save the Elephants, Human-Elephant Coexistence Toolbox, Trenches (issuu.com), read in a search result Dec 29 202 | opened |
+| N1005 |  | How high a barrier holds an elephant. British and Irish Association of Zoos and Aquariums (BIAZA), management guidelines on elephants, 2010, | opened |
 | N1006 |  | What height holds cattle: Bekaert, Cattle and bison fence requirements (fencing.bekaert.com), read Dec 29 2026: a cattle fence at least 48 i | opened |
 | N1007 |  | The hospital tent of the American Civil War: Charles Johnson, who served in a hospital in the West, written years after (The Regimental Hosp | opened |
 | N1008 |  | How long a bridge took, in timber and in stone. Caesar, Gallic War 4.18 (livius.org and atlas.perseus.tufts.edu, read in a search result Dec | opened |
 | N1009 |  | Shooting together: Wikipedia, Volley fire, and the abstract of a chapter on Qi Jiguang's drill (link.springer.com/chapter/10.1007/978-981-10 | opened |
-| N1010 |  | Ships in line, at anchor, and backing water. Thucydides 2.90 (429 BC; Smith's translation at cts.perseids.org, read Dec 29 2026): the Pelopo | opened |
+| N1010 |  | Ships in line, at anchor, and backing water. Thucydides 2.90 (429 BC; Smith's translation, cts.perseids.org, read Dec 29 2026): the Peloponn | opened |
 | N1011 |  | How much water a warship takes in line. H. T. Wallinga, Xerxes' Greek Adventure (2005), as given in D. Potter's review, Bryn Mawr Classical  | opened |
 | N1012 |  | Siege engines afloat. Diodorus Siculus 20.85 to 88, the first assaults on the harbor of Rhodes, 305 BC (Loeb translation, penelope.uchicago. | opened |
 | N1013 |  | Pots of fire thrown from ships. Cassius Dio 50.34, Actium, 31 BC (E. Cary's translation, lexundria.com, opened Dec 29 2026, read through a s | opened |
 | N1014 |  | The Liburnian. Appian, Illyrian Wars 3 (philipharland.com, 2022, read in a search excerpt Dec 29 2026): the Liburnians raided the Adriatic i | opened |
 | N1015 |  | The Persian fleet. Herodotus 7.184 (Godley's translation, perseids.org, read in search excerpts Dec 29 2026): two hundred men are reckoned t | opened |
-| N1016 |  | The tower ship. The Tang text Taibai Yinjing in Joseph Needham's translation, as given by Wikipedia, Louchuan (opened Dec 29 2026, read thro | opened |
+| N1016 |  | The tower ship. Of the Han's: Wikipedia, Military of the Han dynasty (read Dec 29 2026 through a summary, its first 100,000 characters): the | opened |
 | N1017 |  | The Mongol fleet of 1281. J. P. Delgado, Relics of the Kamikaze, Archaeology 56(1), 2003 (archive.archaeology.org, opened Dec 29 2026, read  | opened |
 | N1018 |  | River boats of the Maurya. Kautilya, Arthashastra 2.28, The Superintendent of Ships (Shamasastry's translation, wisdomlib.org, opened Dec 29 | opened |
 | N1019 |  | The canoes of the Niger. Mungo Park at Sego, 1796, as quoted by afrolegends.com (opened Dec 29 2026, read through a summary): each made of t | opened |
 | N1020 |  | Roman engines on ships of war. Caesar, Gallic War 4.25, the landing in Britain, 55 BC (dcc.dickinson.edu, notes to the text, read in a searc | opened |
 | N1021 |  | Spring tides and neap tides, their sizes. NOAA (noaa.gov/jetstream/ocean/tides and the oceanservice.noaa.gov tides tutorial, read Dec 29 202 | opened |
-| N1022 |  | The Liburnian's size and speed, and the trireme's (read Dec 29 2026 in the search's extracts). Wikipedia, Liburna (after R. A. Gabriel, 'The | opened |
+| N1022 |  | The Liburnian's speed, and the trireme's. Wikipedia, Liburna (opened Dec 29 2026, read through a summary), crediting R. A. Gabriel, The Roma | opened |
 | N1023 |  | A hull parted into rooms (read Dec 29 2026 in the search's extracts). Wikipedia, Quanzhou ship: a seagoing junk that sank about 1275 near Qu | opened |
-| N1024 |  | When a force gives up, by its losses. The Dupuy Institute (dupuyinstitute.org: Breakpoints in U.S. Army Doctrine, April 2018; C-WAM 4 (Break | opened |
-| N1025 |  | Who kills in a pursuit. An answer on Greek warfare at r/AskHistorians, June 28 2024 (read Dec 29 2026 in the search's extract), with its sou | opened |
+| N1024 |  | When a force gives up, by its losses. The Dupuy Institute, The 40% Rule, March 26 2024 (dupuyinstitute.org, read Dec 29 2026 through a summa | opened |
+| N1025 |  | Who kills in a pursuit. Plutarch, Life of Pelopidas 32 (the Perseus translation, fgh.perseids.org, read Dec 29 2026 through a summary): at C | opened |
 | N1026 |  | West Africa's canoes. R. Smith, 'The Canoe in West African History', Journal of African History 11(4), 1970 (doi 10.1017/S0021853700010434;  | opened |
 | N1027 |  | Albert, Dec 29 2026, 17:06, while v313 was at the gate: \Can you resolve the sources isssues please and let's get things straight and sorted | opened |
 | N1028 |  | Albert, Dec 29 2026. At 21:51, after his v310 match: \Yes they don't fight right… they come at me single file. They get to me. They get scar | opened |
 | N1029 |  | Marching in ranks. Josephus, Jewish War 3.124 (Whiston; studylight.org, read Dec 29 2026 in the search's extract): Vespasian's main body mar | opened |
 | N1030 |  | Training oxen. The Sierra Leone Work Oxen Programme (fao.org/4/x5483b/x5483b10.htm, read Dec 29 2026 in the search's extract): training norm | opened |
 | N1031 |  | The general's route. Vegetius 3.6 (classicsforall.org.uk, CfA Bellaria 105, read Dec 29 2026 in the search's extract): a general is first to | opened |
+| N1032 |  | Albert, Dec 29 2026, 17:54, on the sources pass (N1027): \1. I don't know what you mean. Ever number should have a source, reasonably. 2. Us | opened |
+| N1033 |  | Albert, Dec 29 2026, 17:59: \Take some time and check the whole thing and make sure the sources make sense. You can employ up to 18 helpers. | opened |
+| N1034 |  | NOAA, National Centers for Environmental Information, Coldest Day of the Year (2015, redone Jan 2022 on the 1991 to 2020 averages; read thro | opened |
+| N1035 |  | O. Lomax, M. L. Bates and A. P. Whitworth, Modelling the structure of star clusters with fractional Brownian motion, arXiv:1804.06844 (2018) | opened |
+| N1036 |  | US Army engineer course EN 5621, Conduct Reconnaissance, part I, lesson 1, Table 1-3, Trafficability of Fords (armyengineer.tpub.com, read D | opened |
+| N1037 |  | University of Cambridge, the stilt-house dwellers of Must Farm, 20 March 2024 (read through a summary Dec 29 2026). Late in the Bronze Age,  | opened |
+| N1038 |  | C. Ardant du Picq, Battle Studies: Ancient and Modern Battle, English translation by J. N. Greely and R. C. Cotton, 1921, from the eighth Fr | opened |
+| N1039 |  | Krakovská, H. and Krakovská, A. (2016), Fractal Dimension of Self-Affine Signals: Four Methods of Estimation, arXiv:1611.06190 (opened Dec 2 | opened |
+| N1040 |  | Jia, H. and Skaperdas, S. (2011), Technologies of Conflict, written for The Oxford Handbook of the Economics of Peace and Conflict (opened D | opened |
+| N1041 |  | Sennacherib's Prism, the campaign of 701 BC, in O. J. Thatcher, The Library of Original Sources (1907), at Fordham's Ancient History Sourceb | opened |
+| N1042 |  | Demosthenes 35, Against Lacritus, 10 to 13, a loan contract for a voyage (A. T. Murray's translation at cts.perseids.org, opened Dec 29 2026 | opened |
+| N1043 |  | Pliny the Elder, Natural History 12.63 to 65 (H. Rackham's translation, at attalus.org; opened Dec 29 2026): frankincense goes by camel 1,48 | opened |
+| N1044 |  | Herodotus 8.98 (A. D. Godley's translation, Loeb, at Perseids; opened Dec 29 2026): the Persian riding post, the angareion. As many men and  | opened |
+| N1045 |  | Diocletian's Edict on Maximum Prices, AD 301, in Antony Kropff's English translation, version 2.1, April 27 2016 (a copy at skidmore.edu, re | opened |
+| N1046 |  | Thunder Said Energy (a research consultancy), Energy history: how much wood can be cut in a day? (thundersaidenergy.com, page last changed M | opened |
+| N1047 |  | Shawn Woodford, Dupuy's Verities: Seek the Flanks, The Dupuy Institute, Aug 30 2018 (dupuyinstitute.org, read Dec 29 2026 through a summary  | opened |
+| N1048 |  | Wikipedia, Greek and Roman artillery (en.wikipedia.org, read Dec 29 2026 through a summary of the page): of the machines Schramm and Rehm re | opened |
+| N1049 |  | Caitlin Hayes, What is a pond? Study provides first data-driven definition, Cornell Chronicle, July 5 2022 (news.cornell.edu, read Dec 29 20 | opened |
+| N1050 |  | Brian Haughton, The Roman Hoxne Hoard, World History Encyclopedia, Aug 23 2016 (worldhistory.org, read Dec 29 2026 through a summary of the  | opened |
+| N1051 |  | Third General Conference on Weights and Measures (CGPM), 1901, Declaration 2, on the unit of mass, the definition of weight and the conventi | opened |
+| N1052 |  | Tristan Hughes, What Was the Difference Between the Crossbow and Longbow in Medieval Warfare?, History Hit, Aug 29 2018 (historyhit.com, rea | opened |
+| N1053 |  | US National Park Service, Yellowstone Wolf Facts (nps.gov/articles/yellowstone-wolf-facts.htm, last updated April 25 2019, read Dec 29 2026  | opened |
+| N1054 |  | NOAA, National Climatic Data Center, Normals, Means and Extremes, Minneapolis (KMSP), 44° 52' N, normals of 1981 to 2010 (copy at files.dnr. | opened |
+| N1055 |  | J. I. Davison, Cold Weather Masonry Construction, Canadian Building Digest 123, National Research Council Canada, March 1970 (copy at web.mi | opened |
+| N1056 |  | San Diego Zoo Wildlife Alliance Library, American Bison (Bison bison) Fact Sheet, Behavior and Ecology (ielc.libguides.com, read Dec 29 2026 | opened |
+| N1057 |  | John Lees, James Gardiner, James Usherwood and Robert Nudds, Locomotor preferences in terrestrial vertebrates: An online crowdsourcing appro | opened |
+| N1058 |  | Mark Cartwright, Artillery in Medieval Europe, World History Encyclopedia, May 28 2018 (worldhistory.org/article/1231, read Dec 29 2026 thro | opened |
+| N1059 |  | How far a great bombard and a great trebuchet threw. Historic Environment Scotland, Mons Meg (edinburghcastle.scot, opened Dec 29 2026, read | opened |
+| N1060 |  | British Battles, Battle of Crécy (britishbattles.com, no author named; opened Dec 29 2026, read through a summary): as the French came on, 2 | opened |
+| N1061 |  | B. M. S. Campbell and C. Ó Gráda, Harvest Shortfalls, Grain Prices, and Famines in Preindustrial England, Journal of Economic History 71(4), | opened |
+| N1062 |  | Herodotus, Histories 5.77 (A. D. Godley's translation, Loeb, at cts.perseids.org, opened Dec 29 2026, read through a summary): the Athenians | opened |
+| N1063 |  | English Heritage, Cawfields Roman Wall, its history page (english-heritage.org.uk, opened Dec 29 2026, read through a summary): each milecas | opened |
+| N1064 |  | Philip Slavin, Mites and merchants: the crisis of English wool and textile trade revisited, c. 1275-1330, Economic History Review 73(4), 202 | opened |
+| N1065 |  | Cato, On Agriculture 54, 56 and 60 (the Loeb text of 1934 at penelope.uchicago.edu, opened Dec 29 2026, read through a summary): a yoke of o | opened |
+| N1066 |  | Wikipedia, History of Central European forests (en.wikipedia.org; opened Dec 29 2026, read through a summary): timber of the Black Forest wa | opened |
+| N1067 |  | Kautilya, Arthashastra, Book 12, Concerning a Powerful Enemy (R. Shamasastry's translation, 1915, at franpritchett.com, opened Dec 29 2026,  | opened |
+| N1068 |  | Kautilya, Arthashastra, Book 10, on war (R. Shamasastry's translation, franpritchett.com, opened Dec 29 2026, read through a summary). The c | opened |
+| N1069 |  | Plutarch, Philopoemen 9 (Bernadotte Perrin's translation, Loeb, vol. X, 1921, at fgh.perseids.org, opened Dec 29 2026, read through a summar | opened |
+| N1070 |  | P. R. Poulton, A. E. Johnston, M. J. Glendining and others, The Broadbalk Wheat Experiment, Rothamsted, UK: Crop yields and soil changes dur | opened |
+| N1071 |  | Kautilya, Arthashastra 2.3 to 2.5, a fort and the town inside it (R. Shamasastry's translation, franpritchett.com, opened Dec 29 2026, read  | opened |
+| N1072 |  | A. Milks, D. Parker and M. Pope, External ballistics of Pleistocene hand-thrown spears, Scientific Reports 9, 820 (2019), doi 10.1038/s41598 | opened |
+| N1073 |  | Diodorus Siculus, Library of History 3.12 to 3.14, the gold mines on Egypt's border with Ethiopia (Loeb translation, vol. II, 1935, at penel | opened |
+| N1074 |  | Discover Lewis & Clark, Harvesting the Hunt (J. A. Mussulman; lewis-clark.org, opened Dec 29 2026, read through a summary): usable meat abou | opened |
+| N1075 |  | Lex Hieronica, Wikipedia, after Cicero, In Verrem (opened Dec 29 2026, read through a summary): Sicily's farmers paid Rome a tenth of the cr | opened |
+| N1076 |  | D. Castanotto, Follow the Money: The Coinage of Later Imperial Rome, World History Encyclopedia, 18 Feb 2019 (worldhistory.org, opened Dec 2 | opened |
+| N1077 |  | Taxation in ancient Rome, Wikipedia (opened Dec 29 2026, read through a summary): in some editions of the land surveyor Hyginus certain prov | opened |
+| N1078 |  | Pay of hired soldiers, 401 BC. Xenophon, Anabasis 1.3 and 1.4, in H. G. Dakyns's translation (Project Gutenberg no. 1170, read Dec 29 2026 t | opened |
+| N1079 |  | Bison herds set running. Wikipedia, Buffalo jump (read Dec 29 2026 through a summary): hunters on the plains of North America drove bison be | opened |
+| N1080 |  | Quicksand. Nicholas Bakalar, Quicksand Science: Why It Traps, How to Escape, National Geographic, Sept 28 2005, on a study in Nature by Dani | opened |
+| N1081 |  | Mirages. Wikipedia, Mirage (read Dec 29 2026 through a summary): layers of warmer and cooler air bend light, so that a far thing, or the sky | opened |
+| N1082 |  | Northern lights in antiquity. Eos (American Geophysical Union), 2019, Ancient Assyrian Aurorae Help Astronomers Understand Solar Activity, o | opened |
+| N1083 |  | Iron from a fallen star. Eos (American Geophysical Union), 2016, on the iron dagger from Tutankhamun's tomb (eos.org, read Dec 29 2026 throu | opened |
+| N1084 |  | Newcomers with a wagon. Livy, History of Rome 1.34, in Canon Roberts's translation of 1912 (cts.perseids.org, read Dec 29 2026 through a sum | opened |
+| N1085 |  | A robbed tomb. Papyrus Leopold II, the upper half of a roll whose lower half was Lord Amherst's (Wikipedia, read Dec 29 2026 through a summa | opened |
+| N1086 |  | A buried hoard. The Hoxne Hoard, Suffolk (Wikipedia, read Dec 29 2026 through a summary): an oak chest hidden after AD 407, as Roman rule in | opened |
+| N1087 |  | How high water climbs in sand. Raul Valle-Rodas, Capillarity in Sands, Highway Research Board, Proceedings, volume 24, about 1945 (onlinepub | opened |
+| N1088 |  | How far guns are heard. Wikipedia, Acoustic shadow (read Dec 29 2026 through a summary): in the Four Days' Battle at sea, June 1666, John Ev | opened |
+| N1089 |  | Rochester Castle, Kent, for how far a keep stands above its walls. Mark Cartwright, Rochester Castle, World History Encyclopedia, Nov 21 201 | opened |
+| N1090 |  | Grünewald, T., Bühler, Y. and Lehning, M. (2014), Elevation dependency of mountain snow depth, The Cryosphere 8: 2381-2394, doi 10.5194/tc-8 | opened |
+| N1091 |  | Cassius Dio, Roman History 39.61, in Earnest Cary's translation (lexundria.com, read Dec 29 2026 through a summary of the page): rain upstre | opened |
+| N1092 |  | World Health Organization, fact sheet Plague (who.int, read Dec 29 2026 through a summary of the page): of every hundred people with the bub | opened |
+| N1093 |  | Foster, J., Smallcombe, J. W., Hodder, S., Jay, O., Flouris, A. D., Nybo, L. and Havenith, G. (2022), Quantifying the impact of heat on huma | opened |
+| N1094 |  | Oswald, A., Proto, E. and Sgroi, D., Happiness and Productivity, University of Warwick (the authors' slides, warwick.ac.uk, read Dec 29 2026 | opened |
+| N1095 |  | Medina-Alcaide, M. Á. and others (2021), The conquest of the dark spaces: an experimental approach to lighting systems in Paleolithic caves, | opened |
+| N1096 |  | Pakkanen, J. (2023), Building Accounts, Monumental Construction Projects and Labour Rates in the Classical and Hellenistic Periods, in From  | opened |
+| N1097 |  | How deep a river can be forded. Francis Galton, The Art of Travel, page 108 or near it (galton.org, the scanned page read through a summary, | opened |
+| N1098 |  | What share of its strength old engineers let timber carry. Peder Lobben, Machinists' and Draftsmen's Handbook (1910), page 250 (runeberg.org | opened |
+| N1099 |  | How long a hole in the ice takes by hand. H. Ueda, P. Sellmann and G. Abele, USA CRREL Snow and Ice Testing Equipment, Special Report 146, S | opened |
+| N1100 |  | Wind on a ship's side. US Department of Defense, Unified Facilities Criteria 4-159-03, Design: Moorings, 3 October 2005, chapter 4, printed  | opened |
+| N1101 |  | Bailing by hand beside a pump. Colin Angus, Bailers, pumps and other systems for getting water out of a small boat (angusrowboats.com, no da | opened |
+| N1102 |  | Wikipedia, Neolithic in the Near East (its copy at wikiwand.com, the first 100,000 of 121,453 characters read through a summary, Dec 29 2026 | opened |
+| N1103 |  | History.com, Bronze Age (Jan 2 2018, updated Aug 27 2025; read through a summary, Dec 29 2026): in the Middle East it runs from about 3300 t | opened |
+| N1104 |  | Two pages read Dec 29 2026 by other helpers, through summaries. Wikipedia, Insula (building): Augustus held Rome's apartment blocks to 70 Ro | opened |
+| N1105 |  | Wikipedia, Medieval technology (en.wikipedia.org; opened Dec 29 2026, read through a summary). Compass: first written of in Europe by Alexan | opened |
+| N1106 |  | Wikipedia, Treadwheel crane (read Dec 29 2026 through a summary): a Roman crane with pulleys, worked by four men at a winch, lifted 3,000 kg | opened |
+| N1107 |  | Harper's Dictionary of Classical Antiquities, Census (the page at daedalus.umkc.edu, read through a summary, Dec 29 2026): at Rome the censu | opened |
+| N1108 |  | Evan Andrews, 10 Innovations That Built Ancient Rome, History.com (Nov 20 2012, updated May 28 2025; read through a summary, Dec 29 2026): J | opened |
+| N1109 |  | Wikipedia, Street light (a copy of Nov 16 2026, read through a summary, Dec 29 2026): Greeks and Romans lit lamps against thieves and stumbl | opened |
+| N1110 |  | World history in outline, two pages, both read Dec 29 2026 through a summary. Wikipedia, Human history (a copy of Sep 17 2022 at the Wayback | opened |
+| N1111 |  | Wikipedia, Printing press (read Dec 29 2026 through a summary): presses in western Europe had turned out over 20 million copies by 1500, and | opened |
+| N1112 |  | Wikipedia, Ferrous metallurgy (opened Dec 29 2026, its first 100,000 of 110,000 characters read through a summary): wrought iron was rare un | opened |
+| N1113 |  | Wikipedia, Horses in warfare (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 192,071 characters read through a summary): bit | opened |
+| N1114 |  | National Geographic, Aqueducts: Quenching Rome's Thirst (read through a summary, Dec 29 2026): the Aqua Appia, by the censor Appius Claudius | opened |
+| N1115 |  | Joshua J. Mark, Mesopotamian Education, World History Encyclopedia, Feb 12 2026 (read through a summary, Dec 29 2026): writing began in Sume | opened |
+| N1116 |  | Wikipedia, History of education (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 145,193 characters read through a summary):  | opened |
+| N1117 |  | The ever-normal granary. Wikipedia, Buffer stock scheme (read through a summary, Dec 29 2026): the first was built in 54 BC, under the Han,  | opened |
+| N1118 |  | Wikipedia, Horreum (read through a summary, Dec 29 2026): the Horrea Galbae had 140 rooms on the ground floor alone, over 21,000 square mete | opened |
+| N1119 |  | Pseudo-Hyginus, De munitionibus castrorum, in translation at roman-britain.co.uk (read through a summary, Dec 29 2026). Chapter 1: a century | opened |
+| N1120 |  | Wikipedia, Polder (read through a summary, Dec 29 2026): Europe's first embankments are Roman; the first polders were made in the 11th centu | opened |
+| N1121 |  | Grain prices after a short harvest. Charles Davenant, An Essay upon the Probable Methods of Making a People Gainers in the Balance of Trade  | opened |
+| N1122 |  | A medieval worker's year in hours. Juliet B. Schor, The Overworked American (1991), its table of yearly hours (copy at groups.csail.mit.edu, | opened |
+| N1123 |  | Timber put up in haste before an attack. Caesar, Gallic War 5.40, winter of 54 BC (the Loeb text of 1917 at penelope.uchicago.edu, read thro | opened |
+| N1124 |  | Dear fuel in a hard frost. John Evelyn, Diary, 24 January 1684, the Thames frozen over (text at twentytrees.co.uk, read through a summary, D | opened |
+| N1125 |  | The bends of a stream. L. B. Leopold and M. G. Wolman, River Meanders, Bulletin of the Geological Society of America 71 (1960), 769 to 794 ( | opened |
+| N1126 |  | The legal width of a Roman road in metres. Wikipedia, Roman roads (read through a summary, Dec 29 2026): the Twelve Tables asked for 8 Roman | opened |
+| N1127 |  | The kerb of a Roman road. Richard W. Steiger, Roads of the Roman Empire (Aberdeen Group, publication C950949, 1995; a copy at pita.ess.washi | opened |
+| N1128 |  | Falls from a height, and who lives. A. Casati, S. Granieri, S. Cimbanassi, E. Reitano and O. Chiara, Falls from Height: Analysis of Predicto | opened |
+| N1129 |  | What a storm surge is. Tidal phenomena, the Canadian government's tide pages (tides.gc.ca, read Dec 29 2026 through a summary of the page):  | opened |
+| N1130 |  | When the tidal stream runs hardest. Segar, Introduction to Ocean Sciences, 10.6, Tidal Currents (geo.libretexts.org, read Dec 29 2026 throug | opened |
+| N1131 |  | Guns against a city's wall. Mark Cartwright, 1453: The Fall of Constantinople, World History Encyclopedia, 23 January 2018 (worldhistory.org | opened |
+| N1132 |  | What height holds a wild boar. Scottish Government, Dangerous wild animals: species guidance, Wild boar, 7 January 2019 (gov.scot, read Dec  | opened |
+| N1133 |  | How far apart a ladder's rungs are. United States, Occupational Safety and Health Administration, 29 CFR 1910.23, Ladders, paragraph (b)(2)  | opened |
+| N1134 |  | Jesús Rodríguez Morales, 200,000 miles of Roman roads provided the framework for empire, National Geographic History, 21 January 2021 (natio | opened |
+| N1135 |  | Wikipedia, Timeline of historic inventions (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 464,532 characters read through a | opened |
+| N1136 |  | Wikipedia, Catapult (its mirror at wikiwand.com, read Dec 29 2026 through a summary): Diodorus tells of a machine that shot arrows, used by  | opened |
+| N1137 |  | The tower and wall of Jericho. The Madain Project, Tower of Jericho (madainproject.com, read Dec 29 2026 through a summary; it cites Kenyon  | opened |
+| N1138 |  | Wikipedia, Beacon (read Dec 29 2026 through a summary): watchmen on and near the Great Wall of China passed signals along chains of beacon t | opened |
+| N1139 |  | Wikipedia, Ötzi (the first 100,000 of 111,001 characters, read Dec 29 2026 through a summary): a man of about 45 who died about 3230 BC, fou | opened |
+| N1140 |  | Wikipedia, Timeline of the gunpowder age (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 119,796 characters read through a s | opened |
+| N1141 |  | C. W. C. Oman, The Art of War in the Middle Ages, A.D. 378-1515 (1885; Project Gutenberg 44308, its last two thirds read Dec 29 2026 through | opened |
+| N1142 |  | Wikipedia, Krak des Chevaliers (read Dec 29 2026 through a summary): Raymond II of Tripoli gave the castle to the Knights Hospitaller in 114 | opened |
+| N1143 |  | Crossbows, from three pages read Dec 29 2026 through summaries. EBSCO Research Starters, Medieval Warfare (ebsco.com): easy to use, through  | opened |
+| N1144 |  | Wikipedia, History of crossbows (the first 100,000 of 109,128 characters, read Dec 29 2026 through a summary): in China bronze locks from ab | opened |
+| N1145 |  | Roman Siege Warfare, World History Encyclopedia (worldhistory.org/roman_siege_warfare, read Dec 29 2026 through a summary of the page): at A | opened |
+| N1146 |  | Joshua J. Mark, Mesopotamian Warfare, World History Encyclopedia (worldhistory.org, read Dec 29 2026 through a summary of the page): the Ste | opened |
+| N1147 |  | The Stele of the Vultures and the shield wall. Wikipedia, three pages read Dec 29 2026 through summaries. Stele of the Vultures: Eannatum of | opened |
+| N1148 |  | Mark Cartwright, Castle Keep, World History Encyclopedia, 14 June 2018 (worldhistory.org, read Dec 29 2026 through a summary of the page): f | opened |
+| N1149 |  | Pliny, Natural History 6.68 (H. Rackham's translation of 1952, slightly altered, at attalus.org) and Plutarch, Life of Alexander 62 (Loeb ed | opened |
+| N1150 |  | Osama Shukir Muhammed Amin, Wall Reliefs: Ashurnasirpal II's War Scenes at the British Museum, World History Encyclopedia, 13 September 2017 | opened |
+| N1151 |  | Ruben Modderman, Who were the cataphracts?, bachelor's thesis in archaeology, Leiden University, 2014 (studenttheses.universiteitleiden.nl,  | opened |
+| N1152 |  | Brian Sandberg, Firearms, in Europe, 1450 to 1789: Encyclopedia of the Early Modern World (encyclopedia.com; opened Dec 29 2026, read throug | opened |
+| N1153 |  | William E. Welsh, English Mercenary Captain John Hawkwood, Military Heritage, spring 2023 (warfarehistorynetwork.com, read Dec 29 2026 throu | opened |
+| N1154 |  | How recruits were marched and drilled. Vegetius, Epitoma rei militaris, book 1 (about AD 400; N. P. Milner's translation, Liverpool, at arch | opened |
+| N1155 |  | Gary Brueggeman, March: the legion components, April 2020 (Karwansaray Publishers, Ancient Warfare; read Dec 29 2026 through a summary of th | opened |
+| N1156 |  | Death from Starvation, R. C. Macfie, The Hospital, 30 October 1920, pp. 99-100 (PMC5257573, read Dec 29 2026 through a summary of the page): | opened |
+| N1157 |  | Fire ships that burned a fleet. Eric Mills, The Flaming Ships of Red Cliffs, Naval History 37(1), February 2023 (US Naval Institute, usni.or | opened |
+| N1158 |  | How a wall and its gate are defended. Vegetius, Epitoma rei militaris, book 4 (about AD 400; N. P. Milner's translation, Liverpool, at archi | opened |
+| N1159 |  | The crescent, and a line that faces every way. Frontinus, Stratagems 2.3 (about AD 90; the Loeb translation at penelope.uchicago.edu, read D | opened |
+| N1160 |  | Battle shapes in the ancient handbooks. Asclepiodotus, Tactics 7 (the Loeb translation at penelope.uchicago.edu, read Dec 29 2026 through a  | opened |
+| N1161 |  | Who pursues a beaten enemy. Vegetius, Epitoma rei militaris (about AD 400; N. P. Milner's translation, Liverpool, at archive.org, read Dec 2 | opened |
+| N1162 |  | The lure and the hidden force. Frontinus, Stratagems 2.5 (about AD 90; the Loeb translation at penelope.uchicago.edu, read Dec 29 2026 throu | opened |
+| N1163 |  | How deep a line stands. Vegetius, Epitoma rei militaris 3.14 and 3.15 (about AD 400; N. P. Milner's translation, Liverpool, at archive.org,  | opened |
+| N1164 |  | How many engines an army had. Vegetius, Epitoma rei militaris 2.25 (about AD 400; N. P. Milner's translation, Liverpool, at archive.org, rea | opened |
+| N1165 |  | M. Baldwin, Wild boar, Wildlife Online (wildlifeonline.me.uk, opened Dec 29 2026, read through a summary of the page). It weighs 45 to 230 k | opened |
+| N1166 |  | An Ax to Grind: A Practical Ax Manual (USDA Forest Service, Missoula Technology and Development Center, 9923-2823P; fs.usda.gov, opened Dec  | opened |
+| N1167 |  | R. Payne-Gallwey, The Crossbow (archive.org's scan as text, its first 100,000 of 720,167 characters opened Dec 29 2026, read through a summa | opened |
+| N1168 |  | R. Payne-Gallwey, The Projectile-Throwing Engines of the Ancients, with a Treatise on Turkish and Other Oriental Bows (Longmans, 1907; Proje | opened |
+| N1169 |  | S. G. Seabra, G. André and J. A. Quartau, Variation in the Acoustic Properties of the Calling Songs of Cicada barbara and C. orni, Zoologica | opened |
+| N1170 |  | Montana State University Extension, Horse Locomotion (animalrangeextension.montana.edu, opened Dec 29 2026, read through a summary of the pa | opened |
+| N1171 |  | S. E. Warner, V. Henry, K. Roskilly, T. Hildebrandt, O. Panagiotopoulou and J. R. Hutchinson, Regional variation in digital cushion pressure | opened |
+| N1172 |  | US National Park Service, Gates of the Arctic National Park and Preserve, Bear dens (nps.gov, updated December 30 2019, after Sorum and othe | opened |
+| N1173 |  | C. L. Hall, M. A. Porter and M. S. Dawkins, Dominance, Sharing, and Assessment in an Iterated Hawk-Dove Game, arXiv 1907.02160 (ar5iv's copy | opened |
+| N1174 |  | S. Gyftopoulou, Historical Information Gathered from Mauricii Strategicon, Byzantina Symmeikta 23 (2013), 59 to 89 (ejournals.epublishing.ek | opened |
+| N1175 |  | Wikipedia, Dioscorides (opened Dec 29 2026, read through a summary): De materia medica, five volumes in Greek written between AD 50 and 70,  | opened |
+| N1176 |  | Two Wikipedia pages opened Dec 29 2026, the first 100,000 characters of each, read through summaries. Medieval medicine of Western Europe: S | opened |
+| N1177 |  | Wikipedia, Avicenna (opened Dec 29 2026, its first 100,000 characters, read through a summary): the Canon of Medicine is in five books, the  | opened |
+| N1178 |  | Wikipedia, Quarantine (opened Dec 29 2026, its first 100,000 characters, read through a summary): by a document of 1377 Ragusa made newcomer | opened |
+| N1179 |  | Wikipedia, Variolation (opened Dec 29 2026, read through a summary): China has it on record from the 16th century (Needham puts the first be | opened |
+| N1180 |  | Wikipedia, Education in the Age of Enlightenment (opened Dec 29 2026, read through a summary): the Enlightenment led Europe's thinking from  | opened |
+| N1181 |  | Wikipedia, Philosophical Transactions of the Royal Society (opened Dec 29 2026, read through a summary): Henry Oldenburg, the Society's firs | opened |
+| N1182 |  | Wikipedia, Encyclopédie (opened Dec 29 2026, read through a summary): 17 volumes of text came out from 1751 to 1765 and 11 of plates by 1772 | opened |
+| N1183 |  | Wikipedia, Compulsory education (opened Dec 29 2026, read through a summary): by Frederick the Great's Generallandschulreglement of 1763 eve | opened |
+| N1184 |  | Wikipedia, Barometer (opened Dec 29 2026, read through a summary): the first is credited to Torricelli, in 1643, though the historian W. E.  | opened |
+| N1185 |  | How much water heavy snow brings. NASA, A Pilot's Guide to Ground Icing, 2.5.3.1 (aircrafticing.grc.nasa.gov, opened Dec 29 2026, read throu | opened |
+| N1186 |  | How long wet ground takes to drain. Wikipedia, Field capacity (opened Dec 29 2026, read through a summary): in a soil that lets water throug | opened |
+| N1187 |  | How high a storm lifts the sea. Wikipedia, Storm surge (opened Dec 29 2026, read through a summary): wind heaping water on the shore does mo | opened |
+| N1188 |  | Manning's formula. Wikipedia, Manning formula (opened Dec 29 2026, read through a summary; the equation itself did not come through): the me | opened |
+| N1189 |  | The Great Wall that stands. TheCollector, Chester Ollivier, on the Ming dynasty in five developments, Oct 24 2022 (thecollector.com, read De | opened |
+| N1190 |  | The shanty's century. US Naval Institute, Proceedings, April 1941, an article on the chanty (usni.org; only its title was read, in the searc | opened |
+| N1191 |  | How a medieval army was divided. Wikipedia, Battle (formation), read at Wikiwand Dec 29 2026 through a summary: armies in the field in the l | opened |
+| N1192 |  | The throwing strap. Wikipedia, Amentum (en.wikipedia.org, read Dec 29 2026 through a summary): a leather strap on the javelin, looped over t | opened |
+| N1193 |  | The petard. Wikipedia, Petard (en.wikipedia.org, read Dec 29 2026 through a summary): a small bomb first made in France in 1579, a bell or a | opened |
+| N1194 |  | Rome's granaries. Leonhard Schmitz, Horreum, in William Smith's Dictionary of Greek and Roman Antiquities, London, 1875, p. 618 (LacusCurtiu | opened |
+| N1195 |  | Karakorum. Daniel C. Waugh, Silk Road Seattle, University of Washington, 2008 (depts.washington.edu/silkroad, read Dec 29 2026 through a sum | opened |
+| N1196 |  | Where Europe's trees grow. FAO, chapter 27, Europe: ecological zones, from its forest assessment of 2000 (fao.org/4/Y1997e, read Dec 29 2026 | opened |
+| N1197 |  | Lime mortar and frost. Society for the Protection of Ancient Buildings, Cold weather precautions (spab.org.uk, read Dec 29 2026 through a su | opened |
+| N1198 |  | The Colosseum. Mark Cartwright, World History Encyclopedia, May 29 2018 (worldhistory.org, read Dec 29 2026 through a summary): begun under  | opened |
+| N1199 |  | Persepolis. Dr. Jeffrey A. Becker, Smarthistory, Jan 24 2016 (smarthistory.org, read Dec 29 2026 through a summary): Darius marked out the s | opened |
+| N1200 |  | The Maurya empire. History of Bharat: From the Earliest Times to 700 CE, Unit 9, a university course text (egyankosh.ac.in, read Dec 29 2026 | opened |
+| N1201 |  | Wikipedia, Sanchi Stupa (the first 100,000 of 176,558 characters, read Dec 29 2026 through a summary): Ashoka had it built in the 3rd centur | opened |
+| N1202 |  | The Djinguereber Mosque. Wikipedia (en.wikipedia.org, read Dec 29 2026 through a summary): laid to Mansa Musa in 1325, soon after his pilgri | opened |
+| N1203 |  | Wikipedia, Hadrian's Wall (read Dec 29 2026 through a summary): begun in AD 122, and most of it built in six years by soldiers of three legi | opened |
+| N1204 |  | Han iron. Donald B. Wagner, Technology as seen through the case of ferrous metallurgy in Han China, the English of his article for the Encic | opened |
+| N1205 |  | The Royal Road. Wikipedia (en.wikipedia.org, read Dec 29 2026 through a summary): Susa to Sardis, 1,677 miles or 2,699 km, with 111 posting  | opened |
+| N1206 |  | The Mongol army's horses. Wikipedia, Military of the Mongol Empire, read at Wikiwand Dec 29 2026 through a summary: a soldier usually kept t | opened |
+| N1207 |  | Strabo, Geography 15.1.39 to 73, India after Megasthenes (at LacusCurtius, penelope.uchicago.edu, opened Dec 29 2026, read through a summary | opened |
+| N1208 |  | Wikipedia, Praetorian Guard (read Dec 29 2026 through a summary): Octavian had praetorians at the end of 40 BC and kept them inside Rome, th | opened |
+| N1209 |  | The Immortals. Joshua J. Mark, Persian Immortals, World History Encyclopedia, Nov 26 2019 (worldhistory.org, read Dec 29 2026 through a summ | opened |
+| N1210 |  | The Mongol army. Wikipedia, Mongol military tactics and organization (a stored copy, read Dec 29 2026 through a summary): units by tens, the | opened |
+| N1211 |  | Wikipedia, Kheshig (read Dec 29 2026 through a summary): Genghis Khan set up the guard after he beat Ong Khan in 1203, mostly from his sworn | opened |
+| N1212 |  | Herodotus, Histories 7.61, 7.83, 7.96 and 7.133 to 136 (A. D. Godley's translation, LacusCurtius, penelope.uchicago.edu, opened Dec 29 2026, | opened |
+| N1213 |  | Darius's satrapies. Herodotus 3.89 to 97 in A. de Sélincourt's translation (livius.org, read Dec 29 2026 through a summary): twenty governme | opened |
+| N1214 |  | The yam. Wikipedia, Yam (route) (en.wikipedia.org, read Dec 29 2026 through a summary; mostly after J. Weatherford, 2005): the Secret Histor | opened |
+| N1215 |  | Shulgi's run. World History Encyclopedia, A Praise Poem of Shulgi, article 2110 (worldhistory.org; only its title and address were read, in  | opened |
+| N1216 |  | Wikipedia, Inca road system (read Dec 29 2026 through a summary): relay stations for the chasqui, the running messengers, stood a short way  | opened |
+| N1217 |  | Jericho's wall. Art Ramos, Early Jericho, World History Encyclopedia, Sep 19 2016 (worldhistory.org, read Dec 29 2026 through a summary): by | opened |
+| N1218 |  | Wikipedia, History of construction (en.wikipedia.org; opened Dec 29 2026, read through a summary): long houses of timber built by Europe's f | opened |
+| N1219 |  | Hammurabi's code. HISTORY.com, its page on Hammurabi (history.com, updated Sep 11 2026, read Dec 29 2026 through a summary): 282 rules, each | opened |
+| N1220 |  | Vikings in Newfoundland. Aeon, a video on how scientists proved that a Viking axe struck a tree there in the year 1021 (aeon.co; only its ti | opened |
+| N1221 |  | Olympedia, the entry Olympic Truce (by the OlyMADMen, after Finley and Pleket, The Olympic Games, 1976; opened Dec 29 2026, read through a s | opened |
+| N1222 |  | When the day is warmest. NBC6 (South Florida), Chelsea Ambriz, Nov 13 2026, on whether noon or afternoon is the hottest time of day (nbcmiam | opened |
+| N1223 |  | Where Alexander's army turned back. Arrian, Anabasis 5.28 to 29, in M. M. Austin's translation (livius.org, the mutiny at the Hyphasis, read | opened |
+| N1224 |  | The peace of Ghent and the battle of New Orleans. US National Park Service, Jean Lafitte National Historical Park and Preserve, The Treaty o | opened |
+| N1225 |  | Smithsonian Magazine, Smart News, on an old sword found mislabeled in the monastery of San Lazzaro, Venice (2020; opened Dec 29 2026, read t | opened |
+| N1226 |  | Wikipedia, Walls of Constantinople (the first 100,000 of 168,693 characters, read Dec 29 2026 through a summary): the Xylokerkos or Belgrade | opened |
+| N1227 |  | What a horse and a bear weigh. Horse: Wikipedia, Horse body mass (en.wikipedia.org, read Dec 29 2026), after Arné and Zalkind, L'élevage du  | opened |
+| N1228 |  | Thayer, J. T. and Ruml, W. (2008), Faster than Weighted A*: An Optimistic Approach to Bounded Suboptimal Search, ICAPS 2008 (cs.unh.edu/~rum | opened |
+| N1229 |  | The Arkadiko bridge. Greek City Times, Athens Bureau, The Arkadiko Bridge, 14 October 2024 (greekcitytimes.com, opened Dec 29 2026, read thr | opened |
+| N1230 |  | Notitia of the Regions of Rome, a list of the city's buildings from AD 334 or a little later (Roger Pearse's translation at ToposText, topos | opened |
+| N1231 |  | Xenophon, On Hunting 10, the wild boar (the edition of E. C. Marchant and G. W. Bowersock at Perseids, cts.perseids.org, opened Dec 29 2026, | opened |
+| N1232 |  | John of Plano Carpini, History of the Mongols, chapters 15 and 16, on how they make war; the Pope sent him to them in 1245 (from Contemporar | opened |
+| N1233 |  | University of Tübingen, on the dig at Schöningen, 17 September 2012 (sciencedaily.com, opened Dec 29 2026, read through a summary): eight sp | opened |
+| N1234 |  | John of Plano Carpini, the Pope's envoy to the Mongols, his journey of 1245 to 1247 (W. W. Rockhill's translation, 1900, at Silk Road Seattl | opened |
+| N1235 |  | William of Rubruck, his journey to the Mongols, 1253 to 1255 (W. W. Rockhill's translation, 1900, at Silk Road Seattle, depts.washington.edu | opened |
+| N1236 |  | Erich B. Anderson, Battle of Kadesh: Clash of the Chariot Armies, Military Heritage, November 2016 (warfarehistorynetwork.com, opened Dec 29 | opened |
+| N1237 |  | Wikipedia, Military history of the Mali Empire (a stored copy, opened Dec 29 2026, read through a summary). Mali's armies are dated 1230 to  | opened |
+| N1238 |  | Wikipedia, Military of the Han dynasty (en.wikipedia.org/wiki/Tower_ship_navy, a stored copy, the first 100,000 of its 173,132 characters re | opened |
+| N1239 |  | Eric Mills, The Last Great Pharaoh vs. the Sea Peoples, Naval History 35(2), April 2021 (US Naval Institute, usni.org, opened Dec 29 2026, r | opened |
+| N1240 |  | Mark Cartwright, Pompeii, World History Encyclopedia, 21 March 2018 (worldhistory.org, opened Dec 29 2026, read through a summary). A Roman  | opened |
+| N1241 |  | Kautilya, Arthashastra 2.12 to 2.29, the state's superintendents (R. Shamasastry's translation, franpritchett.com, opened Dec 29 2026, read  | opened |
+| N1242 |  | Roesch, A., Weisskopf, P., Oberholzer, H., Valsangiacomo, A. and Nemecek, T. (2019), An Approach for Describing the Effects of Grazing on So | opened |
+| N1243 |  | Aoun and others (2025), Shoe configuration effects on equine forelimb gait kinetics at a walk, PeerJ 13: e18940, doi:10.7717/peerj.18940. Re | opened |
+| N1244 |  | European Centre for Medium-Range Weather Forecasts (ECMWF), Forecast User Guide, section 2A.1.4.4, Modelling snow structure. Read Dec 29 202 | opened |
+| N1245 |  | W3C Web Accessibility Initiative, Mobile Accessibility Task Force, Proposed SC Target Size (w3.org wiki, last edited Sept 1 2016; a proposal | opened |
+| N1246 |  | Bruce, M., Jones, C. and Manning, D. P. (1986), Slip-resistance on icy surfaces of shoes, crampons and chains: a new machine, Journal of Occ | opened |
+| N1247 |  | Gao, C., Abeysekera, J., Hirvonen, M. and Aschan, C. (2003), The effect of footwear sole abrasion on the coefficient of friction on melting  | opened |
+| N1248 |  | Wicher, J. (2016), Uncertainty of the estimation of model parameter values in the analysis of pedestrian throw, The Archives of Automotive E | opened |
+| N1249 |  | Nachbauer, W., Mössner, M., Rohm, S., Schindelwig, K. and Hasler, M. (2016), Kinetic Friction of Sport Fabrics on Snow, Lubricants 4(1): 7,  | opened |
+| N1250 |  | Schroeder, R., Fleige, H., Hoffmann, C., Vogel, H. J. and Horn, R. (2022), Mechanical Soil Database, Part I, Frontiers in Environmental Scie | opened |
+| N1251 |  | Vuerich, E., Morel, J. P., Mevel, S. and Oliviéri, J. (2012), Updating and development of methods for worldwide accurate measurements of sun | opened |
+| N1252 |  | F. Hocker (Vasa Museum), Experimental firing trials with a reconstructed 17th-century cannon, an essay on the Viking Ship Museum's site (vik | opened |
+| N1253 |  | What great engines weighed (all opened Dec 29 2026, read through summaries). Cabinet, University of Oxford, The problem of mobility: Mons Me | opened |
+| N1254 |  | What a pack horse and a wagon carry (both opened Dec 29 2026, read through summaries). C. Adams, Quantifying Egyptian Evidence for Transport | opened |
+| N1255 |  | I. Grau-Sologestoa and others, Animal husbandry between the Roman times and the High Middle Ages in central Europe, Archaeological and Anthr | opened |
+| N1256 |  | Wikipedia, European bison (en.wikipedia.org/wiki/Wisent, opened Dec 29 2026, the first 100,000 of its 137,331 characters read through a summ | opened |
+| N1257 |  | The Wildlife Trusts, Fallow deer (wildlifetrusts.org, opened Dec 29 2026, read through a summary): 31 to 63 kg, 0.5 to 1.2 m at the shoulder | opened |
+| N1258 |  | E. Fuchs, V. Beeck, A. Baotic and A. Stoeger, Acoustic structure and information content of trumpets in female Asian elephants, PLoS ONE, No | opened |
+| N1259 |  | V. Palacios, E. Font and R. Márquez, Iberian wolf howls: acoustic structure, individual variation, and a comparison with North American popu | opened |
+| N1260 |  | B. Hibbert, The musical sound quality of church bells, The Sound of Bells (hibberts.co.uk, June 18 2008, revised Dec 29 2021; opened Dec 29  | opened |
+| N1261 |  | R. Klatzky, D. Pai and E. Krotkov, Perception of material from contact sounds, Presence, 2000 (cs.ubc.ca, opened Dec 29 2026, read through a | opened |
+| N1262 |  | H. Benkert, The Size of a (War)Horse, Warhorse project, University of Exeter (medievalwarhorse.exeter.ac.uk, July 9 2022; opened Dec 29 2026 | opened |
+| N1263 |  | Wikipedia, Ancient Greek military personal equipment (opened Dec 29 2026, read through a summary): the hoplite's round shield, about a meter | opened |
+| N1264 |  | Hetairoi e.V., The Phalangite (hetairoi.de; first printed in Desperta Ferro 8, December 2011; opened Dec 29 2026, read through a summary). A | opened |
+| N1265 |  | Milks, Champion, Cowper, Pope and Carr, Human performance in two-handed spear thrusting (accepted manuscript at discovery.ucl.ac.uk, cited e | opened |
+| N1266 |  | Wikipedia, Prehistoric technology (en.wikipedia.org; opened Dec 29 2026, read through a summary): fire in use by Homo erectus about 1.5 mill | opened |
+| N1267 |  | James R. Mathieu, A Tree Falls in Philadelphia, Expedition 42(2), July 2000, Penn Museum (penn.museum; opened Dec 29 2026, read through a su | opened |
+| N1268 |  | Wikipedia, Sawmill (opened Dec 29 2026, read through a summary): water-driven saws cut stone at Hierapolis in Asia Minor in the second half  | opened |
+| N1269 |  | Wikipedia, Two-man saw (en.wikipedia.org; opened Dec 29 2026, read through a summary; it cites Warren Miller's The Crosscut Saw): known to t | opened |
+| N1270 |  | Joachim Hamberger on Peter Stromer, Neue Deutsche Biographie 25, 2013, pp. 575 to 576 (deutsche-biographie.de, in German; opened Dec 29 2026 | opened |
+| N1271 |  | Wikipedia, Royal forest (en.wikipedia.org; opened Dec 29 2026, read through a summary; it cites Grant 1991, Young 1979 and Rackham 1990). Th | opened |
+| N1272 |  | Citéco, the economics museum of the Banque de France in Paris, 10,000 years of economy, Invention of the wheel (citeco.fr; opened Dec 29 202 | opened |
+| N1273 |  | Wikipedia, Sickle (en.wikipedia.org; opened Dec 29 2026, read through a summary): at Ohalo II on the Sea of Galilee, about 23,000 years ago, | opened |
+| N1274 |  | Wikipedia, Timeline of historic inventions (its copy at wikiwand.com; opened Dec 29 2026, read through a summary): plowing at Bubeneč, Czech | opened |
+| N1275 |  | Wikipedia, Agriculture in the Middle Ages (en.wikipedia.org; opened Dec 29 2026, read through a summary): the moldboard plow, in wide use fr | opened |
+| N1276 |  | Wikipedia, History of agriculture (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 192,371 characters read through a summary) | opened |
+| N1277 |  | Soil Science Society of America, Know Soil, Know Life (D. L. Lindbo, D. A. Kozlowski and C. Robinson, editors, 2012), the sheet on salinizat | opened |
+| N1278 |  | University of Oxford, news page on the work of Amy Bogaard and others, Proceedings of the National Academy of Sciences, 2013 (ox.ac.uk; open | opened |
+| N1279 |  | Wikipedia, Grime's Graves (en.wikipedia.org; opened Dec 29 2026, read through a summary; it cites Mercer 1981 and Longworth and others 1991) | opened |
+| N1280 |  | Wikipedia, Ancient Greek technology (en.wikipedia.org; opened Dec 29 2026 by another helper, read through a summary): slaves worked the silv | opened |
+| N1281 |  | Wikipedia, De re metallica (en.wikipedia.org; opened Dec 29 2026, read through a summary), on Georgius Agricola's book, printed in 1556, a y | opened |
+| N1282 |  | Mark Lehner, Building an Old Kingdom Pyramid, chapter 3 of The Treasures of the Pyramids, edited by Zahi Hawass (White Star, 2003), copy at  | opened |
+| N1283 |  | Wikipedia, Basket weaving (en.wikipedia.org; opened Dec 29 2026, read through a summary): the oldest baskets known, from the Faiyum in Egypt | opened |
+| N1284 |  | Wikipedia, Midwifery (en.wikipedia.org; opened Dec 29 2026, read through a summary; it rests on J. Towler and J. Bramall, Midwives in Histor | opened |
+| N1285 |  | Wikipedia, Middle Ages (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 234,561 characters read through a summary): fiefs bec | opened |
+| N1286 |  | Wikipedia, Low-temperature technology timeline (en.wikipedia.org; opened Dec 29 2026, read through a summary): Zimri-Lim, ruler of Mari in S | opened |
+| N1287 |  | Wikipedia, Statute of Winchester (en.wikipedia.org; opened Dec 29 2026, read through a summary): the law of 1285. Its chapter 4 sets when th | opened |
+| N1288 |  | Wikipedia, Al-Khwarizmi (en.wikipedia.org; opened Dec 29 2026, read through a summary): his Compendious Book on Calculation by Completion an | opened |
+| N1289 |  | Wikipedia, De architectura (en.wikipedia.org; opened Dec 29 2026, read through a summary; it cites Krinsky 1967 on the manuscripts): ten boo | opened |
+| N1290 |  | Citéco, the economics museum of the Banque de France, 10,000 years of economy, the page Antiquity to Middle Ages, a list of dated titles (ci | opened |
+| N1291 |  | Wikipedia, Platonic Academy (opened Dec 29 2026, read through a summary): Plato founded his school about 387 BC in a grove of olives sacred  | opened |
+| N1292 |  | Wikipedia, The Wealth of Nations (opened Dec 29 2026, its first 100,000 of 107,000 characters read through a summary): published 9 March 177 | opened |
+| N1293 |  | Wikipedia, British Agricultural Revolution, the page N324 cites for its yields (opened Dec 29 2026, read through a summary; after M. Overton | opened |
+| N1294 |  | Wikipedia, Prussian education system (en.wikipedia.org; opened Dec 29 2026, read through a summary): Frederick the Great's decree of 1763, t | opened |
+| N1295 |  | Wikipedia, History of fishing (en.wikipedia.org; opened Dec 29 2026, read through a summary): Egypt's fishers had reed boats, woven nets, we | opened |
+| N1296 |  | Wikipedia, Fishing net (en.wikipedia.org; opened Dec 29 2026, read through a summary): the net of Antrea, found in 1913 in the Karelian town | opened |
+| N1297 |  | Wikipedia, Bottom trawling (en.wikipedia.org; opened Dec 29 2026, read through a summary): in 1376 a petition to Parliament complained of th | opened |
+| N1298 |  | Ken Trethewey, Ancient Lighthouses, part 3, Early Greek Aids to Navigation (a PDF at ancientportsantiques.com; opened Dec 29 2026, its first | opened |
+| N1299 |  | Vegetius, The Military Institutions of the Romans, books 1 and 2 (late 4th century AD; John Clarke's translation at archive.org, opened Dec  | opened |
+| N1300 |  | Wikipedia, Timeline of clothing and textiles technology (opened Dec 29 2026, read through a summary): basket and cloth marks in clay, Europe | opened |
+| N1301 |  | Hans Stadler, Säumerei (pack transport), Historical Dictionary of Switzerland, 2009, edited June 18 2012 (hls-dhs-dss.ch, in German; opened  | opened |
+| N1302 |  | Strabo, Geography 11.5.6, written about AD 20 (Loeb edition, vol. V, 1928, at LacusCurtius, penelope.uchicago.edu; opened Dec 29 2026, read  | opened |
+| N1303 |  | Theophrastus, Concerning Weather Signs (De signis), Loeb Classical Library, 1926, at LacusCurtius (penelope.uchicago.edu, opened Dec 29 2026 | opened |
+| N1304 |  | Wikipedia, Early Roman army (opened Dec 29 2026, read through a summary): by Livy's account Rome began to pay its soldiers about 400 BC, a m | opened |
+| N1305 |  | Wikipedia, History of weapons (en.wikipedia.org; opened Dec 29 2026, read through a summary): Sumer's warriors had spears, maces, clubs and  | opened |
+| N1306 |  | Wikipedia, Battle of Crécy (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 120,492 characters read through a summary): every | opened |
+| N1307 |  | Wikipedia, Maurya Empire (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 193,874 characters read through a summary): Megasth | opened |
+| N1308 |  | Wikipedia, Caulkin (en.wikipedia.org; opened Dec 29 2026, read through a summary): a caulkin is a blunt piece standing out from a horseshoe, | opened |
+| N1309 |  | Wikipedia, Spear (en.wikipedia.org; opened Dec 29 2026, read through a summary): the oldest known, from Clacton, is about 400,000 years old, | opened |
+| N1310 |  | Wikipedia, Tempering (metallurgy) (en.wikipedia.org; opened Dec 29 2026, read through a summary): the oldest tempered steel known is a pick  | opened |
+| N1311 |  | Wikipedia, Armour (en.wikipedia.org; opened Dec 29 2026, read through a summary): armor began with leather and cloth, and China had it of ma | opened |
+| N1312 |  | Wikipedia, Lorica hamata (en.wikipedia.org; opened Dec 29 2026, read through a summary; it cites Bishop and Coulston 2006 and Goldsworthy 20 | opened |
+| N1313 |  | Wikipedia, Greek fire (en.wikipedia.org; opened Dec 29 2026, read through a summary): worked out about 672 and credited to Kallinikos of Hel | opened |
+| N1314 |  | Wikipedia, Arrowslit (en.wikipedia.org; opened Dec 29 2026, read through a summary; it rests on Jones and Renn 1982, Friar 2003 and Liddiard | opened |
+| N1315 |  | Wikipedia, Medieval fortification (en.wikipedia.org; opened Dec 29 2026, read through a summary): early stone castles had a great tower in t | opened |
+| N1316 |  | Wikipedia, Drawbridge (en.wikipedia.org; opened Dec 29 2026, read through a summary): the ditch or moat of a medieval castle was crossed by  | opened |
+| N1317 |  | Wikipedia, Compagnie d'ordonnance (en.wikipedia.org; opened Dec 29 2026, read through a summary): France's companies grew out of the law of  | opened |
+| N1318 |  | Wikipedia, History of hospitals (opened Dec 29 2026, read through a summary, the first 100,000 of 152,000 characters): in Europe Monte Cassi | opened |
+| N1319 |  | Sallust, The War with Jugurtha 84, Loeb Classical Library, 1921, at LacusCurtius (penelope.uchicago.edu, opened Dec 29 2026, read through a  | opened |
+| N1320 |  | Wikipedia, De velitatione bellica (opened Dec 29 2026, read through a summary): a Byzantine handbook on skirmishing, written about 970 by an | opened |
+| N1321 |  | Wikipedia, Assize of Clarendon (en.wikipedia.org; opened Dec 29 2026, read through a summary): an act of Henry II of England, 1166. The king | opened |
+| N1322 |  | Wikipedia, Code of Hammurabi (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 165,926 characters read through a summary): put | opened |
+| N1323 |  | Wikipedia, Babington Plot (opened Dec 29 2026, read through a summary): in 1586 Walsingham had a double agent, Gilbert Gifford, carry the le | opened |
+| N1324 |  | Wikipedia, Gabriel Nicolas de la Reynie (opened Dec 29 2026, read through a summary): Paris got its first lieutenant general of police by an | opened |
+| N1325 |  | Wikipedia, Medici Bank (opened Dec 29 2026, read through a summary): Giovanni di Bicci de' Medici moved his bank from Rome to Florence in 13 | opened |
+| N1326 |  | Wikipedia, Stock Exchange, Antwerp (opened Dec 29 2026, read through a summary): built in 1531 to the design of Domien de Waghemakere, in pl | opened |
+| N1327 |  | Wikipedia, Spanish treasure fleets (opened Dec 29 2026, read through a summary): the convoys were put in order in 1564, after French private | opened |
+| N1328 |  | Wikipedia, Trial of the Pyx (opened Dec 29 2026, read through a summary): held since the 12th century, with a record of coin examined before | opened |
+| N1329 |  | Wikipedia, Milled coinage (opened Dec 29 2026, read through a summary): in 1550 the French ambassador heard of an engineer at Augsburg who r | opened |
+| N1330 |  | Wikipedia, Achaemenid Empire (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 234,517 characters read through a summary): the | opened |
+| N1331 |  | Encyclopaedia Romana, Milliarium Aureum (penelope.uchicago.edu, opened Dec 29 2026, read through a summary): the golden milestone dates from | opened |
+| N1332 |  | Wikipedia, Steelyard (opened Dec 29 2026, read through a summary): the London house of the Hanse was walled off from the city, as the League | opened |
+| N1333 |  | Wikipedia, Sound Dues (en.wikipedia.org; opened Dec 29 2026, read through a summary): brought in by King Eric of Pomerania in 1429. Every fo | opened |
+| N1334 |  | Wikipedia, Kaiserliche Reichspost (opened Dec 29 2026, read through a summary; after W. Behringer): the Taxis family ran the first line for  | opened |
+| N1335 |  | Bret Devereaux, A Collection of Unmitigated Pedantry, Clothing, How Did They Make It? Part III (acoup.blog, Mar 19 2021; opened Dec 29 2026, | opened |
+| N1336 |  | Wikipedia, Fulling (opened Dec 29 2026, read through a summary): mills that full cloth by water power seem to go back to the 9th or 10th cen | opened |
+| N1337 |  | Wikipedia, Stocking frame (opened Dec 29 2026, read through a summary): William Lee, of Calverton near Nottingham, made the frame in 1589, f | opened |
+| N1338 |  | Wikipedia, History of beer (opened Dec 29 2026, read through a summary): the first written word on hops in beer is Abbot Adalard of Corbie's | opened |
+| N1339 |  | Wikipedia, Timeline of medicine and medical technology (opened Dec 29 2026, its first 100,000 of 132,000 characters read through a summary): | opened |
+| N1340 |  | Wikipedia, Johann Carolus (opened Dec 29 2026, read through a summary): at Strasbourg in 1605 Carolus began to print the weekly news letters | opened |
+| N1341 |  | Wikipedia, Mongol Empire (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 195,401 characters read through a summary): Genghis | opened |
+| N1342 |  | Wikipedia, Bulandi Bagh (opened Dec 29 2026, read through a summary), which gives both ancient passages. Strabo, book 15, after Megasthenes: | opened |
+| N1343 |  | Wikipedia, Mali Empire (opened Dec 29 2026, read through a summary, the first 100,000 of 144,000 characters): Ibn Battuta has a camel load o | opened |
+| N1344 |  | Wikipedia, Economy of the Han dynasty (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 124,189 characters read through a summ | opened |
+| N1345 |  | Josho Brouwers and Roel Konijnendijk, The Chigi Vase, Ancient World Magazine, 11 April 2020 (ancientworldmagazine.com; opened Dec 29 2026, r | opened |
+| N1346 |  | E. Norman Gardiner, Athletics in the Ancient World, chapter 12, Throwing the Javelin (the copy at erenow.org; opened Dec 29 2026, read throu | opened |
+| N1347 |  | Wikipedia on the Arsenal of Venice (en.wikipedia.org; opened Dec 29 2026, read through a summary): galleys were built in stages, the frame,  | opened |
+| N1348 |  | Wikipedia, Line of battle (en.wikipedia.org; opened Dec 29 2026, read through a summary): who first fought in line is disputed, with claims  | opened |
+| N1349 |  | Wikipedia, Tumen (unit) (en.wikipedia.org; opened Dec 29 2026, read through a summary): a body of ten thousand, soldiers or households. Unde | opened |
+| N1350 |  | Wikipedia, Wolf (en.wikipedia.org; opened Dec 29 2026, the first 100,000 of its 160,001 characters read through a summary; it cites Mech and | opened |
+| N1351 |  | Wikipedia, Nicolo Tartaglia (en.wikipedia.org; opened Dec 29 2026, read through a summary; it rests on M. Valleriani, 2013, and M. J. Hennin | opened |
+| N1352 |  | Caesar, Gallic War 7.39 to 7.42, 52 BC (McDevitte and Bohn's translation, fgh.perseids.org; opened Dec 29 2026, read through a summary): lea | opened |
+| N1353 |  | Wikipedia, Marian reforms (en.wikipedia.org; opened Dec 29 2026, read through a summary; it cites M. J. Taylor 2019, C. Matthew 2010 and A.  | opened |
+| N1354 |  | Wikipedia, Pike and shot (en.wikipedia.org; opened Dec 29 2026, read through a summary): France dropped the pike in 1703, England in 1704, t | opened |
+| N1355 |  | Alan R. Williams, The Steel of the Negroli, Metropolitan Museum Journal 34, 1999, pp. 101 to 124 (resources.metmuseum.org; opened Dec 29 202 | opened |
+| N1356 |  | Wikipedia, Bread (en.wikipedia.org; opened Dec 29 2026, read through a summary): Egypt may have had bread-making from Sumer about 3000 BC, a | opened |
+| N1357 |  | Wikipedia, Mines of Laurion (en.wikipedia.org; opened Dec 29 2026, read through a summary): some 700 shafts have been found, and the galleri | opened |
+| N1358 |  | Wikipedia, Early modern warfare (en.wikipedia.org; opened Dec 29 2026, read through a summary): bastions stood out at sharp angles so that t | opened |
+| N1359 |  | Pliny the Elder, Natural History 17.6, on manure (an old English translation, its maker not named, copied at peterburk.github.io/pliny; open | opened |
+| N1360 |  | Wikipedia, History of the potato (en.wikipedia.org; opened Dec 29 2026, read through a summary): potatoes were shipped from Las Palmas to An | opened |
+| N1361 |  | University of Cambridge, research news, 8 January 2016, on P. Mitchell, Human parasites in the Roman World, in Parasitology (cam.ac.uk; open | opened |
+| N1362 |  | Sallust, The War with Jugurtha 38, 44 and 45 (Loeb Classical Library, 1921, at LacusCurtius, penelope.uchicago.edu, opened Dec 29 2026, read | opened |
+| N1363 |  | Wikipedia, Mamma Haidara Commemorative Library (opened Dec 29 2026, read through a summary): Abdel Kader Haidara had between 350,000 and 700 | opened |
+| N1364 |  | Wikipedia, Castra (opened Dec 29 2026, read through a summary): a Roman fort kept its grain in horrea, some beside the headquarters and some | opened |
+| N1365 |  | Wikipedia, Zhang Qian (opened Dec 29 2026, read through a summary): the Han court sent him to the Western Regions in 138 BC with a party of  | opened |
+| N1366 |  | Wikipedia, Carnuntum (opened Dec 29 2026, read through a summary): of the legions' fortress on the Danube only the amphitheatre still stands | opened |
+| N1367 |  | Wikipedia, Mint (facility) (opened Dec 29 2026, read through a summary): the first mint was probably Lydia's, in the 7th century BC, for gol | opened |
+| N1368 |  | Wikipedia, History of banking (opened Dec 29 2026, its first 100,000 of 184,000 characters read through a summary): at medieval fairs, Hambu | opened |
+| N1369 |  | Wikipedia, Abatis (opened Dec 29 2026, read through a summary): boughs or trees laid in a row, sharpened tops toward the enemy, laced or wir | opened |
+| N1370 |  | Wikipedia, Portuguese discovery of the sea route to India (opened Dec 29 2026, read through a summary): cinnamon, ginger, cloves, black pepp | opened |
+| N1371 |  | Wikipedia, Bourse at Bruges (opened Dec 29 2026, read through a summary): an inn set up by Robert van der Beurze and kept by his family, at  | opened |
+| N1372 |  | Wikipedia, Old Assyrian trade (opened Dec 29 2026, read through a summary): merchants of Assur traded with Kanesh (Kültepe) from about 1925  | opened |
+| N1373 |  | Wikipedia, Division of labour (opened Dec 29 2026, read through a summary), giving Adam Smith, The Wealth of Nations, 1776: ten men sharing  | opened |
+| N1374 |  | Wikipedia, Ale Houses Act 1551 (opened Dec 29 2026, read through a summary): the act had the royal assent on 15 April 1552 and was in force  | opened |
+| N1375 |  | Oars on the great junks. Wikipedia, Chinese treasure ship (read Dec 29 2026 in the search's extract): unlike the Ming treasure ships, the gr | opened |
+| N1376 |  | How fast a canoe goes in West Africa. The supplement to an article in the Journal of Economic History, 2022 (static.cambridge.org, S00220507 | opened |
 
 ## colours
 
@@ -966,7 +1303,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | C7 | Ring red | #ff6b5b | N103; N308 |
 | C8 | Ring white | #ece5d3 | N103; N308 |
 | C10 | Gold (on) | #e6b947 | N103 |
-| C11 | The radar's rim and pointer (to N64 also the streak of a shot in flight; a shot is its picture now, N388) | #ffeec8 | N188 |
+| C11 | The radar's rim and pointer (to build n64 also the streak of a shot in flight; a shot is its picture now, N388) | #ffeec8 | N188 |
 | C12 | A burning arrow; a blow's spark | #ffb050 | N188 |
 | C13 | A standard's pole | #3a2a1a | N188 |
 | C14 | A ring's or a flag's shadow | #100c08 | N188 |
@@ -979,24 +1316,24 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | C21 | The small map and the map's labels (Mid's drawMini, miniIncoming, tag): an outline, the view box, the incoming army's ring and its low beat, the whiteout, a fin | {line: #00000099, view: #ffffff, inc: #ff3b2f, incLo: #ffd0c8, white: #ebf0f5eb, find: #f2cf55, pill: #121715eb} | N208 |
 | C23 | the ground's small things: the foam on the water's edge; the play edge's dashes; a stone's own tint in a wall, and the damp moss at a wall's foot | {snow: #eef3f6, ice: #dce9f2, crack: #4a6a86, rim: #9fb2c2, foam: #eef6ffa0, stone: [#fff5dc18, #140f0a1a, #6e5f4b14], moss: #364e2250, clea | N260 |
 | C24 | the ring at a unit's feet, full and bright (Albert, Nov 8 13:38; Nov 28, N588: colour says whose it is, shape says what it is doing): his own blue working, yell | {pick: #ffffff, work: #2f8cff, idle: #ffd21f, wild: #c3c9cc, sent: #ff3b30} | N145; N588 |
-| C25 | the flowers' petals and eyes, the pebbles, a pebble's shadow and shine (N11: the meadow's season and wet colours cut for the paper ground) | {flowers: [[#f4f0e0, #f2d23a], [#e8c23a, #c89a20], [#d8443a, #2a1a10], [#6a7ad8, #e8e0c0], [#b06ac0, #f0e0f0], [#a08a5a, #6a5a3a]], pebbles: | N264; N268 |
+| C25 | the flowers' petals and eyes, the pebbles, a pebble's shadow and shine (build n11: the meadow's season and wet colours cut for the paper ground) | {flowers: [[#f4f0e0, #f2d23a], [#e8c23a, #c89a20], [#d8443a, #2a1a10], [#6a7ad8, #e8e0c0], [#b06ac0, #f0e0f0], [#a08a5a, #6a5a3a]], pebbles: | N301 |
 | C28 | the brown ladder: the tray under a ribbon, the box, a raised box, each a step of x = (17, 12, 9) above the last (Albert, Nov 9 11:16) | {tray: #221811, box: #33241a, lighter: #443023} | N283 |
 | C29 | gunmetal (S1): the queue, the help line, the research boxes (Albert, Nov 9 10:45-11:22) | #2c3238 | N283 |
 | C27 | the progress rings, one colour a kind of work (Albert, Nov 9 12:03-12:19): white the age-up and info; red war; green people and economy; brown building (the woo | {colour: {white: #ece5d3, red: #a3262a, green: #5fd08a, brown: #c08a58, gold: #e6b947, blue: #2f8cff}, share: 0.55} | N284; N369 |
 | C31 | the fog of war's veil: the near-black green of a moonless meadow (Albert, Nov 9 item 6) | #0b0f09 | N290 |
-| C33 | the paper ground (N11, Albert Nov 10): grass is a light neutral that the season colours; wet sand at the waterline; three sheets of water, shallow to deep; the  | {grass: #f4f2ea, wet: #a8976a, water: [#3d86a8, #2a6488, #1a3f58], season: [#8cc63f, #3d7a36, #2c5a2a, #6f7a3e, #69714f, #8cc63f], shadow: # | N301 |
+| C33 | the paper ground (build n11, Albert Nov 10): grass is a light neutral that the season colours; wet sand at the waterline; three sheets of water, shallow to deep | {grass: #f4f2ea, wet: #a8976a, water: [#3d86a8, #2a6488, #1a3f58], season: [#8cc63f, #3d7a36, #2c5a2a, #6f7a3e, #69714f, #8cc63f], shadow: # | N301 |
 | C22 | a carried bundle by its store: meat and berries red, logs brown, stone grey, gold, iron steel; its outline ink (Albert, Nov 10, #35) | {food: #b0413e, wood: #8a5a32, stone: #9a9488, gold: #d8b23a, iron: #6c7a86, ink: #1a140e} | N306 |
-| C35 | the three lines of a lightning bolt, glow, mid and core, and the glow at its foot (Base and Mid; Albert, Nov 10, N17 #15) | {lines: [170,200,255, 210,228,255, 255,255,255], foot: 220,235,255} | N145; N307 |
-| C36 | how much of a colour stays when it is dimmed or made faint, per cent of the mix (moved from the code in the N17 audit) | {dim: 80, faint: 35} | N306 |
+| C35 | the three lines of a lightning bolt, glow, mid and core, and the glow at its foot (Base and Mid; Albert, Nov 10, build n17 #15) | {lines: [170,200,255, 210,228,255, 255,255,255], foot: 220,235,255} | N145; N307 |
+| C36 | how much of a colour stays when it is dimmed or made faint, per cent of the mix (moved from the code in the build n17 audit) | {dim: 80, faint: 35} | N306; N307 |
 | C37 | the Controller's pads, each its zone's colour at four fifths so a little of the board shows and the colour stays true over any ground (command blue, war red); t | {blue: #222e42cc, red: #a3262acc, glass: #ece5d329, edge: #ece5d36b, line: #ece5d34d, go: #2f7a4cd9, ink: #00000066} | N325 |
-| C38 | the menus' own colours (moved from menu.js and the page style, G1, Albert Nov 13): browns b1-b3, steel s3, the gold fill f1-f2, ink, the five resources, the fiv | {b1: #2a1d13, b3: #6b5230, s3: #4d5a68, f1: #f2d27a, f2: #b8862e, ink: #2a1c10, food: #e0708a, wood: #c08a58, stone: #b4bbc0, gold: #f2cf55, | N336 |
+| C38 | the menus' own colours (moved from menu.js and the page style, N336, Albert Nov 13): browns b1-b3, steel s3, the gold fill f1-f2, ink, the five resources, the f | {b1: #2a1d13, b3: #6b5230, s3: #4d5a68, f1: #f2d27a, f2: #b8862e, ink: #2a1c10, food: #e0708a, wood: #c08a58, stone: #b4bbc0, gold: #f2cf55, | N336 |
 | C39 | A timber bridge's deck of planks, weathered oak (art, chosen beside the pole's brown and the stake's pale wood) | #a8855a | N188 |
-| C62 | the walking line behind his groups on the march, by what slows each stretch (P22; Albert, Dec 17 of v193, N720: "brown for mud, green uphill, darker green downh | {mud: #a8743f, up: #6fdc6a, down: #1f7a3a} | N720 |
-| C63 | the Mill's glow on a farm with its bonus (P12, item 5, N745): the gold of ripe wheat, warm and light so it reads over the farm's green and brown in every season | #ffcf5a | N745 |
-| C76 | a gun's flash at the muzzle (P23, D681): the pale yellow-white of a black-powder flash, lighter than the flame so it reads as the hottest part. Tuning, by eye o | #fff3b0 | N790 |
-| C77 | black powder's smoke (P23, D681): a dirty white, as the cloud over a firing line was, so it reads over grass, sand and water. Tuning, by eye on phone-size pictu | #e4e1d8 | N790 |
-| C78 | the glow round a burning shot in the air (P23, D680): a see-through orange, so a volley of fire arrows reads as fire from afar. Tuning, by eye on phone-size pic | #ff7a1a73 | N789 |
-| C79 | a sick man's health bar (Albert, Dec 23, N849: "Turn the bar to brown. That’s no one’s color."; it was a yellow-green dot, P18): brown, the walking line's wet-e | #a8743f | N806; N849 |
+| C62 | the walking line behind his groups on the march, by what slows each stretch (pipeline 22; Albert, Dec 17 of v193, N720: "brown for mud, green uphill, darker gre | {mud: #a8743f, up: #6fdc6a, down: #1f7a3a} | N720 |
+| C63 | the Mill's glow on a farm with its bonus (pipeline 12, item 5, N745): the gold of ripe wheat, warm and light so it reads over the farm's green and brown in ever | #ffcf5a | N745 |
+| C76 | a gun's flash at the muzzle (pipeline 23, D681): the pale yellow-white of a black-powder flash, lighter than the flame so it reads as the hottest part. Tuning,  | #fff3b0 |  |
+| C77 | black powder's smoke (pipeline 23, D681): a dirty white, as the cloud over a firing line was, so it reads over grass, sand and water. Tuning, by eye on phone-si | #e4e1d8 | N790 |
+| C78 | the glow round a burning shot in the air (pipeline 23, D680): a see-through orange, so a volley of fire arrows reads as fire from afar. Tuning, by eye on phone- | #ff7a1a73 | N789 |
+| C79 | a sick man's health bar (Albert, Dec 23, N849: "Turn the bar to brown. That’s no one’s color."; it was a yellow-green dot, pipeline 18): brown, the walking line | #a8743f | N806; N849 |
 | C80 | the links of a chain across the water (E3611): dark wrought iron, a blue-black that reads on the sea's blue and on the sand (art, by eye on phone-size pictures) | #2e2f36 | N845 |
 | C81 | the bar of a sick man in danger (Albert, Dec 23, N854; E3627): yellow, the idle ring's (C24), which no side wears; it pulses | #ffd21f | N854 |
 | C82 | the glow under a find that holds its number of hands (Albert, Dec 23, N852, answer 5: "Can we make the bush glow green when full?"; E3622): a leaf green, yellow | #7be06a | N852 |
@@ -1008,7 +1345,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 |---|---|---|---|
 | E687 |  | past the lane beside a building, the next ring a pace further out, as many rings as the most people need (Mid's spot further out): every pai |  |
 | E688 |  | a computer's soldier holding a choke whose time is up, or sent to help an ally and still there D285's stay s, goes back to the pool for the  |  |
-| E689 |  | the tops are made again when a building is finished or lost: a building blocks sight only once it stands finished (N23, Gemini audit 2: a si |  |
+| E689 |  | the tops are made again when a building is finished or lost: a building blocks sight only once it stands finished (build n23, Gemini audit 2 |  |
 | E690 |  | the dice can tell and set where they are, so a save opened rolls on as it would have |  |
 | E691 |  | a captive is taken alive: gone from the field with no corpse, no killer and no blow to anyone's nerve; who aimed at it looks again |  |
 | E693 |  | the arguments the cells point at are made again with each render, so the table holds only what is on the screen |  |
@@ -1041,7 +1378,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E755 |  | how tall a drawing is: from its first to its last painted row |  |
 | E756 |  | the figures' scale: a villager's body height over its drawing's, one for every figure (riders, animals and engines are drawn at the same art |  |
 | E757 |  | a find's scale: its body's height (tree, bush, outcrop) over its own drawing's; a find with no body is drawn as the figures are |  |
-| E758 |  | a tile's flat colour by what lies there; its light is the meadow layer's (D353), smooth across the tiles (N11: a marsh is shallow water; the |  |
+| E758 |  | a tile's flat colour by what lies there; its light is the meadow layer's (D353), smooth across the tiles (build n11: a marsh is shallow wate |  |
 | E759 |  | the shore and the strata as contours: between four tiles' middles the lowest band is laid, then each higher band above its level, so the coa |  |
 | E760 |  | a stone wall laid course by course, each stone with its own faint tint |  |
 | E761 |  | damp moss rising from a wall's foot, fading upward |  |
@@ -1146,8 +1483,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E50 |  | drawn back to front |  |
 | E51 |  | a tree with trees on all eight sides is deep: nothing can stand between it and its neighbours, so the deep woods are painted once a chunk (s |  |
 | E52 |  | 0 water, 1 sand, 2 dirt, 3 grass; bare dirt again high over the land (D23) |  |
-| E53 |  | the first band is what can be waded (D24) (N11: three sheets of water, shallow to deep) |  |
-| E54 |  | the forest floor: the grass, shaded; the marsh: the grass, toward the water (N11: the paper sheets from the waterline up: wet sand, sand, th |  |
+| E53 |  | three sheets of water by distance from the shore (D366 water; the paper ground, N301); they do not show what can be waded |  |
+| E54 |  | the forest floor: the grass, shaded; the marsh: the grass, toward the water (build n11: the paper sheets from the waterline up: wet sand, sa |  |
 | E55 |  | what a face shows between two heights (L1): the grass is the land's top skin; anything raised above it shows bare earth |  |
 | E56 |  | Drawn once in the view frame: every tile a lifted quad, a face where it steps down toward the camera. Then every frame is one picture, moved |  |
 | E57 |  | the masks at a quarter scale: the land in white and in shadow, the inland water |  |
@@ -1177,7 +1514,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E84 |  | the units and moveables (layer 120), from their shells: name, look, pace (a D86 key) |  |
 | E85 |  | the tool a villager works a find with (WORKTOOL): axe, hands, pick, from the Sprites book (PN1 tool), the one home econ.js reads |  |
 | E86 |  | walking (L5, top rules): land or a ford is walked; a thing, a closed building or a step past the angle of repose is not |  |
-| E87 |  | inland water bearing ice (QQ): walked as if flat; ice bears where its depth step is behind the walking front (K.iceOn) |  |
+| E87 |  | inland water bearing ice (QQ): walked as if flat; ice counts where its thickness holds a person (Gold's formula, D350) |  |
 | E88 |  | the pace's books (QCB): its states and Pandolf's coefficients (D224), the friction a step needs (G9), slipping (G10); the player's side, tol |  |
 | E89 |  | QBL A* over the tiles, the eight ways of D198, straight 1 and diagonal √2, the heuristic the octile distance (N74). goal(k) says when a tile |  |
 | E90 |  | most: the tiles it may open before giving up The search is weighted (f = g + D.tries.weight × h, N446): it opens far fewer tiles for a way t |  |
@@ -1237,7 +1574,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E132 |  | QQ: lake ice grows with the freezing degree-seconds (D350, by Stefan's law); ice on the ground grows the same way while the ground is wet, f |  |
 | E133 |  | fog by the atmosphere (QK, QCL): the air keeps its dew point (D229 fog); falling rain or snow saturates it; past the fog's water the rest se |  |
 | E135 |  | (Albert, Nov 10 16:58: never saw a bolt; a storm strikes all through, not only in its heaviest rain, which had halved the strikes of a storm |  |
-| E136 |  | a strike: on the ground in view when close, a sheet flash when far; the flash never comes within D112 of the last (QL, WCAG 2.3.1), and the  |  |
+| E136 |  | a strike: on the ground in view when close, a sheet flash when far; no flash comes within D112 of the last, counted on the wall clock at eve |  |
 | E137 |  | a far flash: its thunder from beyond the screen |  |
 | E138 |  | the rain's fall speed (QJ, Atlas's fit to Gunn & Kinzer); how many of the pool are falling: the strength |  |
 | E139 |  | on the ground, under everything: snow whitens the land (screen), wet darkens it (multiply), ice whitens the inland water |  |
@@ -1247,7 +1584,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E143 |  | the light: the sun's by the ramp, the horizon's warmth within 8° of it; rain no longer washes the whole picture grey nor darkens the wet gro |  |
 | E144 |  | KW7: Koschmieder's reach (QK) limits sight on the Display floor; here the haze |  |
 | E145 |  | Marsh (TW1): the wet ground E32 found, less what the fords and roads made water |  |
-| E146 |  | Floor 7, display (layer 140): what each side sees, now and nothing else (Albert, Nov 6: no fog of war; the land is always drawn). Every tick |  |
+| E146 |  | Floor 7, display (layer 140): what each side sees now (Albert, Nov 6: no fog of war, the land always drawn; since Nov 23 fog of war is an op |  |
 | E147 |  | a thing's height: a building's from its look (D312), a person's from D117 |  |
 | E148 |  | each tile's top: the ground, a standing tree's height, a finished building's; worked out again when a thing is felled, lost or finished |  |
 | E149 |  | the line of sight (QAM): from the eye's height to the target's top, tile by tile along the grid line (Bresenham), its own footprints aside;  |  |
@@ -1361,7 +1698,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E271 |  | each minute (D188) the minute's in and out become the last minute's |  |
 | E272 |  | the words helpers: numbers shortened (1.2k, 12k), plurals, 'a, b or c', a percent slower, a place as its lettered square, a ledger line; the |  |
 | E273 |  | the first ending in the Words book (J5) that fits the name |  |
-| E274 |  | how much slower a full cover of mud or snow makes a march, in percent, from its terrain factor f: 1 − 1 ÷ (1 + f) (QN) |  |
+| E274 |  | how much slower a full cover of mud or snow makes a march, in percent, from its terrain factor f: 1 − 1 ÷ √(1 + f) by the walking law on the |  |
 | E275 |  | a place as the map's lettered squares, measured from the board's corner: D190 units a square, letters across, numbers down (A1 to V22); off  |  |
 | E276 |  | a ledger line: its reasons largest first, each in its word and shortened, apart by a dot; under half a unit is left out |  |
 | E277 |  | QCA, the effects: what each side has learned, and each side's numbers worked out once until its learning changes; a new game forgets both |  |
@@ -1389,16 +1726,16 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E2401 |  | a building's level is drawn every frame: the two counts that read the side's learned steps (how many of its row's steps are learned; for a t |  |
 | E295 |  | the keep at its level: the bastion from its points in the Sprites book (PB13) |  |
 | E296 |  | the walked length (QBL) from a tile to beside a building: a straight step one tile, a diagonal √2; no way, infinitely far |  |
-| E297 |  | QCI standing spots: everyone stands on a spot of its own a pace (D196) apart. A point's spots lie on the hex lattice, nearest first, rings e |  |
+| E297 |  | QCI standing spots: everyone stands on a spot of its own, 0.6 m apart (D196). A point's spots lie on the hex lattice, nearest first, rings e |  |
 | E298 |  | a find's working ring (Mid's WORK_R, D196): as many spots as fit a pace apart round it, ⌊2π·r ÷ pace⌋ (Mid's findCap), laid on a ring wide e |  |
 | E299 |  | spot i of c: round a find on its ring; round a building on its outline, the lane of tiles beside it, k a side, at least a pace apart, corner |  |
-| E300 |  | a spot is free when its tile is walked and nobody stands on it or has claimed one within a full pace, 3 ft (D196, OSHA 1910.142(b)(3), N166) |  |
+| E300 |  | a spot is free when its tile is walked and nobody stands on it or has claimed one within D196's 0.6 m, the breadth of a standing body (N608, |  |
 | E301 |  | the spot u keeps at c, else the free one nearest u (round a point, the nearest the point) |  |
 | E302 |  | walk to a spot of its own at c: the path's last tile becomes the spot itself; false when none is free or none is reached |  |
 | E303 |  | a path's last point is reached within near-enough (D196), any point within a pace when the crowd has pushed it this step: a walker held off  |  |
-| E304 |  | QCJ separation, neighbours only (the M3 grid): two closer than a pace part to a pace, each moved by the other's share of their mass (the Mas |  |
+| E304 |  | QCJ separation, neighbours only (the M3 grid): two closer than D196's 0.6 m part to it, each moved by the other's share of their mass (the M |  |
 | E305 |  | a find drawn smaller as it is used: PN1's left share and the rest by what is left (Mid's nodeScale) |  |
-| E306 |  | the forager (QV, QX): a find takes D195's cap (a tree one feller, a field one worker) or as many as its ring has spots; the others on it cro |  |
+| E306 |  | the forager (QV, QX): a find takes D195's cap (a tree four fellers, a field one worker) or as many as its ring has spots; the others on it c |  |
 | E307 |  | QV R = c / (c/g + 2d/v + w·c/(A·v)): c the load, g the rate crowded (QX), v the walk, d the walked length to the drop-off (kept per find and |  |
 | E308 |  | a lost find (Mid's decision 1): it delivers what it carries, then looks from where the find ran out within the look (D197), widening over ta |  |
 | E309 |  | builders who finish a place of work take it up (Mid's startWork): a field if nobody works it; a camp (a drop-off that takes fewer than every |  |
@@ -1442,7 +1779,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E348 |  | what a unit eats a second: its kind's shares (its Upkeep, with research) of a person's day; a famine past its grace weakens work and blows ( |  |
 | E349 |  | everyone eats, every moment: a villager working food eats from its find, not the store (a field and game for nothing, a shepherd from the st |  |
 | E351 |  | the year's work: everyone eats; a field's soil wears while worked and rests back, never under its floor (QAA, Mid's natureTick); each season |  |
-| E352 |  | each season's turn: food in store spoils (QAD); in spring fish regrow (QY), lambs come (QY) and a tended flock is culled to half for mutton  |  |
+| E352 |  | each season's turn: food in store spoils (QAD); in spring the berry bushes regrow (QY, D378), lambs come (QY) and a tended flock is culled t |  |
 | E353 |  | a cut-out plot is replanted at D222's share of its price and is full again; from a drop-off, every cut-out plot of what it takes, nearest fi |  |
 | E354 |  | send a hunter: the given villager, or the nearest idle one, else the nearest from other work (not a builder or a posted worker); it fights t |  |
 | E355 |  | QBO the blow on a unit: × the counter; a villager's javelin on game × D221; on a soldier, an animal's at D231 wild, a runner's × routHit, ×  |  |
@@ -1632,7 +1969,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E548 |  | bare earth worn by feet round a finished building (not a field, a wall or a trap) |  |
 | E549 |  | the dark where someone fell, wider for a big body, a blade's cut for a soldier |  |
 | E550 |  | burnt ground and rubble where a building fell (not a wall) |  |
-| E551 |  | the moon (QB to first order, QC): it runs ahead of the sun by its phase on a declination that swings from the sun's at new to its opposite a |  |
+| E551 |  | the moon (QB to first order, QC): it trails the sun by its phase on a declination that swings from the sun's at new to its opposite at full, |  |
 | E552 |  | the sky told ahead, the sky's news, the flood and the ruts (D293–D295); the ground's marks laid when someone falls or a building falls |  |
 | E553 |  | the chain (QH) rolled ahead a forecast step for each step of Weather signs, never less than an hour; when the last rolled hour turns, its si |  |
 | E554 |  | when the sky turns its news is told, with why in the chain's own odds (Mid's skyTurn and wxWhy) |  |
@@ -1776,7 +2113,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E810 |  | familiarity (D355): a cell is known to a side from the last time one of its eyes stood in it; nothing is saved, so a reload forgets the scou |  |
 | E811 |  | a side's familiarity with a tile: one on its own ground (a finished building of its own within D355 home), the Natives' and the wild's every |  |
 | E813 |  | a scout set to Stealth (its card) goes on foot at D224's sneak and takes the spy's veil (E472): unseen unless a foe's soldier is near or a s |  |
-| E815 |  | what a research does, in words from its effects; with no effects, why it is there. N62 (N385): each effect is said as the word, then the amo |  |
+| E815 |  | what a research does, in words from its effects; with no effects, why it is there. build n62 (N385): each effect is said as the word, then t |  |
 | E816 |  | where the finger leaves the ghost: Mid's snap first; if nothing caught it and it stands on no guide, the nearest guide line within tol pulls |  |
 | E817 |  | the small pop-ups on the map (a quick attack on bare ground, the ice's clear, the villager's square) stand a slot above the point, centred o |  |
 | E818 |  | the bottom bars' height, told by the menu when it changes (the top bar's is read as topOf) |  |
@@ -1785,7 +2122,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E821 |  | one tap listener for the whole screen (Albert, Nov 9): every button with a verb answers wherever it sits; the pause panel lived outside the  |  |
 | E822 |  | the rate the frames run at, one home: at rest the idle rate, shedding frames the lower rate, otherwise the full rate; the loop paces by it a |  |
 | E825 |  | every menu ends in the help line, always there (Info Help Ribbon 1): the latest message, and a tap opens Help; the same line under the top r |  |
-| E828 |  | the ring's marker inside a box: its colour and its state (dim not chosen, lit chosen, run at work). N62 (N385): in the dock a ring is drawn  |  |
+| E828 |  | the ring's marker inside a box: its colour and its state (dim not chosen, lit chosen, run at work). build n62 (N385): in the dock a ring is  |  |
 | E829 |  | one colour a kind of work (Albert, Nov 9 12:03-12:19): the age-up white; soldiers red; scouts, envoys and spies blue; caravans gold; other p |  |
 | E830 |  | dim is the colour mixed into the tray brown by one share, never picked by hand |  |
 | E831 |  | the box's outline as one path from 12 o'clock, clockwise, round its corners |  |
@@ -1830,7 +2167,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E894 |  | with ?test the frame meter shows from the start (its only door, the Yard, left the Paused card in N6) |  |
 | E896 |  | the weather's fog as a sheet: each 5 m cell veiled by Beer-Lambert through the fog above it, the layer's top level over the lowest ground, s |  |
 | E897 |  | your own people under the canopy drawn as a ring over the trees, so you see who is inside |  |
-| E900 |  | the ground's soil and paper (N11): wet and snow on the ground for play, and the light, season, snow, flowers and glints over the paper sheet |  |
+| E900 |  | the ground's soil and paper (build n11): wet and snow on the ground for play, and the light, season, snow, flowers and glints over the paper |  |
 | E901 |  | over the baked ground: the hills' sun and shade and the meadow's soft patches as one small soft picture, then the snow sheet, then the flowe |  |
 | E902 |  | grass is painted a light neutral and also on its own sheet; that sheet takes the season's one colour (multiplied), recoloured only when the  |  |
 | E904 |  | a marsh is shallow water; reeds stand in it |  |
@@ -1870,26 +2207,26 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E938 |  | Lanterns (research) make the door torches brighter: light falls off as the square of distance (E = I / r^2), so a torch seen as far reaches  |  |
 | E940 |  | a leafy crown takes a warm gloss on its sun side, painted only over its own leaves, baked once with the tree so it costs nothing a frame (Al |  |
 | E941 |  | the pop-up over the map holds one thing, the ice's Clear button. The quick action (a tap on open ground opening Attack, Build, Rally and the |  |
-| E943 |  | menus are not redrawn while a finger is down on a button (Albert, Nov 10, N17 #7: taps pressed but did nothing): a redraw replaced the butto |  |
-| E944 |  | minus on a job acts at once: the villager drops what it carries and stands idle, so the count falls on the tap (Albert, Nov 10, N17 #10: plu |  |
-| E945 |  | first placed, first built (Albert, Nov 10, N17 #4; AoE2's build queue): a site placed with a builder picked who is still raising another joi |  |
-| E946 |  | an order you give marks each unit sent: its foot ring stays green from the order until its walk ends (Albert, Nov 10, N17 #9); soldiers sent |  |
+| E943 |  | menus are not redrawn while a finger is down on a button (Albert, Nov 10, build n17 #7: taps pressed but did nothing): a redraw replaced the |  |
+| E944 |  | minus on a job acts at once: the villager drops what it carries and stands idle, so the count falls on the tap (Albert, Nov 10, build n17 #1 |  |
+| E945 |  | first placed, first built (Albert, Nov 10, build n17 #4; AoE2's build queue): a site placed with a builder picked who is still raising anoth |  |
+| E946 |  | an order you give marks each unit sent: its foot ring stays green from the order until its walk ends (Albert, Nov 10, build n17 #9); soldier |  |
 | E947 |  | your people under the canopy drawn as a flat ghost in your side's colour, the figure's outline only, with the ring at the feet (Albert, Nov  |  |
 | E949 |  | a flame's flicker by the real puffing rate (QCV, about 5 Hz for a torch), on the wall clock so game speed does not hurry it; the flame's hei |  |
-| E950 |  | campfires after dark (Albert, Nov 10, N17 #12): where two or more people stand or work together at night a campfire is lit among them, and s |  |
-| E953 |  | a sound that will not come back (Albert, Nov 10, N17 #10 and #19): a phone call leaves iOS's audio interrupted and a resume that fails stays |  |
+| E950 |  | campfires after dark (Albert, Nov 10, build n17 #12): where two or more people stand or work together at night a campfire is lit among them, |  |
+| E953 |  | a sound that will not come back (Albert, Nov 10, build n17 #10 and #19): a phone call leaves iOS's audio interrupted and a resume that fails |  |
 | E954 |  | note: a tap or an order's answer, filed in Mail as a letter, with its place if it has one (N377); War's title no longer reads it (N417) |  |
-| E955 |  | the base and the rank row are drawn once a render and that one drawing is both compared and shown (Albert, Nov 10, N17 #11: People's ring di |  |
+| E955 |  | the base and the rank row are drawn once a render and that one drawing is both compared and shown (Albert, Nov 10, build n17 #11: People's r |  |
 | E956 |  | a soldier trained while a rally flag stands joins the ones already marching to it or holding it, and they are dressed into one formation the |  |
 | E957 |  | a sprite is cached at the next size up the √2 ladder, never the one below: drawn smaller it stays sharp, drawn larger it went soft and block |  |
-| E958 |  | your people behind a tree or a building show through it as a silhouette, as Age of Empires II draws them (Albert, Nov 10, N17 #20): each of  |  |
-| E960 |  | an army's standard groups the soldiers of one order, one rally or one march (Albert, Nov 10, N17 #8: an army out carries its torch; a dresse |  |
+| E958 |  | your people behind a tree or a building show through it as a silhouette, as Age of Empires II draws them (Albert, Nov 10, build n17 #20): ea |  |
+| E960 |  | an army's standard groups the soldiers of one order, one rally or one march (Albert, Nov 10, build n17 #8: an army out carries its torch; a  |  |
 | E961 |  | the standards drawn this frame, kept so the lights put a torch on each after dark (v80's fire staff that walked with the army) |  |
 | E962 |  | a campfire after dark by a drop-off where two or more of a side gather and bring their loads there, set just past the building's front corne |  |
 | E963 |  | the lights add a torch on each army's standard, its glow at the standard's foot and its flame at the pole's top |  |
 | E964 |  | an open flame's white-hot core: a bloom at its heart the flame's own height across, laid on with light (Albert, Nov 10 15:30, the fire mock) |  |
 | E965 |  | one scratch canvas for the fire's highlights |  |
-| E966 |  | firelight on the side that faces it (Albert, Nov 10, N17 #8, the mock): each person and finished building in view takes the nearest open fla |  |
+| E966 |  | firelight on the side that faces it (Albert, Nov 10, build n17 #8, the mock): each person and finished building in view takes the nearest op |  |
 | E967 |  | the grass blades' tiles are made at the next step up the √2 ladder of the zoom and stretched to it, so a pinch makes a new one only when it  |  |
 | E968 |  | while a pinch moves, the land sheet is stretched to the new zoom instead of drawn again; once the zoom has stood still a moment, has moved a |  |
 | E970 |  | a soldier whose rout has run its time comes back to the fight: he turns on the nearest foe he can see (within his sight; Nov 10: within the  |  |
@@ -1910,7 +2247,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E986 |  | the picture's resolution steps down with the draw level, three quarters then half, and back up as frames come quickly again (Albert, Nov 10  |  |
 | E987 |  | every untouched tree is baked into the woods' cached picture (Albert, Nov 10 21:08-21:10, option B); a tree leaves it at its first cut, so t |  |
 | E988 |  | the trees standing in front of a person, a thing or a building this frame (lower on the screen, their pictures overlapping, looked for cover |  |
-| E951 |  | a lightning flash is three to five return strokes about 60 ms apart (CIGRÉ TB 549), each re-lighting the bolt and whiting the sky by its nea |  |
+| E951 |  | a lightning flash is three to five return strokes about 60 ms apart (CIGRÉ TB 549), each re-lighting the bolt's own line; the sky whitens on |  |
 | E999 |  | one route for a whole order (Albert Nov 11, N325: 'clean up how army is controlled wholly'): a soldier told to march is set on a path it is  |  |
 | E1000 |  | the route of an order: the soldier nearest the middle of the group finds the way once; each other soldier walks a short way onto that route  |  |
 | E1001 |  | a tap the army cannot reach (water, a cliff top, inside a wall) is moved to the nearest ground it can reach within D372 snap tiles, so the o |  |
@@ -1946,7 +2283,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E1038 |  | the tap table (SN43, Albert Nov 12 08:12-08:15): with something picked, the next tap is its order. What was tapped is named (foe, prey, find |  |
 | E1040 |  | what is under the finger while something is picked (E1038): another of your own units counts only if the finger is on it (D246 armed, not th |  |
 | E1039 |  | garrison (the tap table's soldier + own building): each soldier goes inside up to the building's hold (D-hold by stat), the rest walk to it  |  |
-| E1041 |  | the job door: every unit's job is one property with one setter, so all of the code's writes (75 in N29: econ 41, combat 31, menu, ai, the wo |  |
+| E1041 |  | the job door: every unit's job is one property with one setter, so all of the code's writes (75 in build n29: econ 41, combat 31, menu, ai,  |  |
 | E1042 |  | the health door: every loss of health (a blow, fire, sabotage, a charge's trample, a flood, a sinkhole, a stampede) passes one function that |  |
 | E1043 |  | one health bar: the war module draws its bars with the world's own (index.html bar), not a line-for-line copy (Repeated names - Nov 12, merg |  |
 | E1044 |  | a world event's walker goes in legs (D events leg): each leg is a short search toward the far side, and the next is found when the last ends |  |
@@ -2563,7 +2900,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3041 |  | the briefing (v195, P07): what the rivals have read about him, in the mail when a Rival match begins and on the Playbook sheet; never their  |  |
 | E3042 |  | the Playbook sheet and the Rival rule (v195, P07): the Score sheet's tile opens the Playbook: what they know of him, the lessons with their  |  |
 | E3044 |  | Rival mode's safety net (v195; Albert, Dec 19: \implement built in safety nets\): the game calls its start-of-match and event code without a |  |
-| E3045 |  | a computer bridges water (v195, P07; D499; N698): the crossing is the fewest open water tiles, stepping across or along, from a tile beside  |  |
+| E3045 |  | a computer bridges water (v195, P07; D499; N615): the crossing is the fewest open water tiles, stepping across or along, from a tile beside  |  |
 | E3046 |  | the bridge is laid and built (v195, P07; D499): every piece paid for at once and laid from its own shore, each resting on the one before; a  |  |
 | E3047 |  | (v195, a fault found by the bridge test, Dec 19) a villager set to gather beside his find stops walking and forgets what he walked for: befo |  |
 | E3049 |  | a crossing counted (v195, P07): a computer has crossed the water to a foe when a ferry wave of its lands, as before, or when it sets out by  |  |
@@ -2795,7 +3132,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3570 |  | Fresh water within reach (P33 item 181; D722): once the land is made, every tile's distance to the nearest river or lake tile is counted, up |  |
 | E3571 |  | Thirst (P33 item 181; D722): every few seconds each villager of a side, out of doors, is looked at (soldiers on campaign are left to the cam |  |
 | E3572 |  | Homes need water (P33 item 181; D722): a building gives room only within reach of water; its card says so and how to mend it. A computer who |  |
-| E3573 |  | the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dry land within a tile of a river, whose f |  |
+| E3573 |  | the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dry land within a tile of any fresh water  |  |
 | E3574 |  | what the router may cross: the player's own walls are passed under; his other buildings only on the route he chose to go through (never a To |  |
 | E3575 |  | laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps its kind, its work and what it cost, so a |  |
 | E3576 |  | the water a channel brings: it flows while the noria and every piece stand finished and its end stands; ending at a Town Center it waters ev |  |
@@ -3069,10 +3406,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3905 |  | more raises of the orange disc (N976): a building of his set alight, for fire seconds and again while it burns; a building or villager of hi |  |
 | E3906 |  | the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Rivals) is taken off the board and counted  |  |
 | E3907 |  | the last few come home, and the Well waits for the Steward (N980): while a court has a Town Center its place is kept; once it has none, each |  |
-| E3908 |  | the home water is fresh down to the shore (N981; N696): the land dug for a home's pond, lake, spring or creek is remembered, and the sea doe |  |
+| E3908 |  | the home water is fresh down to the shore (N981; the game's own rule: in life the tide makes a creek's last stretch brackish): the land dug  |  |
 | E3909 |  | shut in without water or food (N981): a villager inside a building is spared thirst only while that building is within reach of water or his |  |
 | E3910 |  | Close order's volley (N982, N983; D238 group): every shooter already takes the foe his choice of foe rates best, so a group shoots one mark  |  |
-| E3911 |  | Close order's second rank (N982; D241 gap): a man on Hold who fights by hand in the plain formation may strike a foe one rank gap beyond his |  |
+| E3911 |  | Close order's second rank (N982; D241 gap): a man on Hold with a spear or a pike in the plain formation (the rear ranks of the swords gave t |  |
 | E3912 |  | a Desert does not freeze (N984; D497): on a desert land the air is never colder than one degree, so no snow falls or lies, the ground does n |  |
 | E3913 |  | a flag on every building with people in it or at work at it (N984: 'all buildings that have people in or attending to - should have flags';  |  |
 | E3914 |  | the second thread, third stage: the picture's numbers from the copy (the pipeline's line 2; his 'Build it' of Dec 27, N950; 'Ok go', Dec 29  |  |
@@ -3117,29 +3454,29 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 
 | Code | Name | Value | Cited |
 |---|---|---|---|
-| G5 | dry grass; a boot's grip on dry ground | {mu: 0.35, grip: 0.7} | QBT; QR; N104; N18; N173 |
-| G6 | mud: wet ground or marsh; a boot's grip on it | {mu: 0.25, grip: 0.45} | QBT; QR; N105; N18; N173 |
-| G7 | snow cover; a boot's grip on packed snow; full: the depth (mm of water on the ground) at which the ground is wholly snow for footing and the skin, covers: the d | {mu: 0.14, grip: 0.3, full: 5, covers: 0.5} | QBT; QR; N106; N18; N173 |
-| G8 | ice that bears a walker; a boot's grip on it: melting ice grip at and above freezing, rising to hard ice's cold at at °C under | {mu: 0.1, grip: 0.055, cold: 0.18, at: 20} | QBT; QR; N107; N18; N178 |
-| G9 | the friction a step needs, by what steps: a person's utilized friction (Burnfield & Powers), a horse and an engine's haulers (Mid's design, to open) | {person: 0.21, horse: 0.25, engine: 0.3} | QR; QCB; N179; N19; N173 |
-| G10 | slipping: iron studs give at least studs on ice; a slip holds a walker secs; each walker is checked every second; the town is told at most every tell seconds | {studs: 0.2, secs: 1.5, every: 1, tell: 20} | QR; QCB; N174; N179; N173 |
-| G11 | (v237: the ox as the bison, chosen) what a step presses on the ground (Albert, Nov 8 16:31: a foot with a shoe, a wagon, a knight, and what they carry): the are | {person: {area: 0.026, feet: 1}, horse: {area: 0.0125, feet: 2}, engine: {area: 0.008, feet: 4}, elephant: {area: 0.12, feet: 2}, deer: {are | N271 |
-| G12 | a meadow's topsoil: it gives way past its precompression stress, pa pascals dry, less by soft at full wetness; past it a step wears the grass by the log of the  | {pa: 10000, soft: 0.5} | N271; N272 |
+| G5 | dry grass; a boot's grip on dry ground | {mu: 0.35, grip: 0.7} | QBT; QR; N173; N1248; N81 |
+| G6 | mud: wet ground or marsh; a boot's grip on it | {mu: 0.25, grip: 0.45} | QBT; QR; N105; N173; N81 |
+| G7 | snow cover; a boot's grip on packed snow; full: the depth (mm of water on the ground) at which the ground is wholly snow for footing and the skin, covers: the d | {mu: 0.14, grip: 0.3, full: 5, covers: 0.5} | QBT; QR; N173; N1244; N1249 |
+| G8 | ice that bears a walker; a boot's grip on it: melting ice grip at and above freezing, rising to hard ice's cold at at °C under | {mu: 0.1, grip: 0.055, cold: 0.18, at: 20} | QBT; QR; N18; N178; N1247 |
+| G9 | the friction a step needs, by what steps: a person's utilized friction (Burnfield & Powers), a horse and an engine's haulers (Mid's design, to open) | {person: 0.21, horse: 0.25, engine: 0.3} | QR; QCB; N179; N19; N173; N1243 |
+| G10 | slipping: iron studs give at least studs on ice; a slip holds a walker secs; each walker is checked every second; the town is told at most every tell seconds | {studs: 0.2, secs: 1.5, every: 1, tell: 20} | QR; QCB; N174; N179; N173; N1246 |
+| G11 | (v237: the ox as the bison, chosen) what a step presses on the ground (Albert, Nov 8 16:31: a foot with a shoe, a wagon, a knight, and what they carry): the are | {person: {area: 0.026, feet: 1}, horse: {area: 0.0125, feet: 2}, engine: {area: 0.008, feet: 4}, elephant: {area: 0.12, feet: 2}, deer: {are | N271; N1171; N1242 |
+| G12 | a meadow's topsoil: it gives way past its precompression stress, pa pascals dry, less by soft at full wetness; past it a step wears the grass by the log of the  | {pa: 10000, soft: 0.5} | N271; N272; N1250 |
 
 ## laws
 
 | Code | Name | Value | Cited |
 |---|---|---|---|
 | QA | Sky and time | Sun height: sin a = sin φ sin δ + cos φ cos δ cos H | N1; N2 |
-| QB | Sky and time | True sun, moon and planets: Meeus and JPL elements | N2; N3 |
+| QB | Sky and time | The sun and the moon, simply: the sun's tilt is A7 × the sine of the year's turn, and the moon trails the sun by its phase (E123, E551), aft | N2 |
 | QC | Sky and time | Moon lit fraction: (1 − cos ψ) / 2, ψ the Moon's elongation from the Sun (0 at new moon, 180° at full; the game's moon phase × 360°). Meeus' | N2 |
-| QD | Sky and time | Day's edges: the day's light by the sun's height, through the twilights at civil −6°, nautical −12° and astronomical −18° (D369's ramp, read | N2 |
-| QF | Sky and time | Colour from temperature: black body (stars via colour index, flames by kelvin) | N4; N5; N54 |
+| QD | Sky and time | Day's edges: the day's light by the sun's height, through the twilights at civil −6°, nautical −12° and astronomical −18° (D369's ramp, read | N2; N217 |
+| QF | Sky and time | Colour from temperature: black body (flames by kelvin) | N54; N209 |
 | QH | Climate | Rain or dry: two-state chain, P(wet/dry), P(wet/wet) | N7 |
 | QI | Climate | Snow line: snow at or below 1 °C | N8 |
 | QJ | Climate | Raindrop speed: v = 9.65 − 10.3 e^(−0.6 D) | N9 |
 | QK | Climate | Visibility: V = −ln(0.02) ÷ β = 3.912 ÷ β, β (km⁻¹) the sum over what is in the air, each as NOAA's CALVIS gives it from its water content C | N10; N210; N245 |
-| QL | Climate | Lightning: flashes ≥ 0.34 s apart; thunder delay = distance / 340 m/s | N11 |
+| QL | Climate | Lightning: flashes ≥ 0.34 s apart, no more than three in a second (N11); thunder delay = distance / 340 m/s (N89) | N11; N89 |
 | QM | Climate | Random events: wait = −mean · ln U; chance a step = 1 − e^(−rate · dt) | N12 |
 | QN | Ground and impacts | Walking cost: the terrain factor η = (1 + a·mud + b·snow) × the woods' η where trees stand (D360) (Pandolf's η, D106, a by how deep the walk | N13 |
 | QO | Ground and impacts | Melt: degree-day, melt = k (T − 0); rain on snow faster | N14; N15 |
@@ -3148,36 +3485,36 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | QR | Ground and impacts | Slip: each second a walker's step lands on ice with the chance of the ground's ice cover (QQ), else on its cover (dry to mud by the mud, to  | N179; N178; N174; N18 |
 | QS | Ground and impacts | Ruts: depth ∝ passes^0.5 (Wronski & Humphreys: z/D = 4.61 n^0.5 (CI/NGP)^−2.6) | N20 |
 | QT | Ground and impacts | Fire vs wetness: η = 1 − 2.59r + 5.11r² − 3.52r³ | N21 |
-| QU | Ground and impacts | Fire growth ∝ t²; heat to a neighbour ∝ (near / (gap + near))² | N22 |
-| QV | Work and economy | Forager's rate: R = c(1 − δ) / (c/g + 2d/v + w·c/(A·v)), d the walked length from the find to its drop-off (A*, QBL), w the straight walk ou | N23; N24 |
+| QU | Ground and impacts | Fire growth ∝ t²; heat to a neighbour ∝ (near / (gap + near))² | N22; N246 |
+| QV | Work and economy | Forager's rate: R = c / (c/g + 2d/v + w·c/(A·v)), d the walked length from the find to its drop-off (A*, QBL), w the straight walk out, A wh | N23; N24 |
 | QW | Work and economy | Move on: only when the new find pays enough more (D132) | N24 |
-| QX | Work and economy | Crowding: g ÷ (1 + others / room), room D195's hold; a find takes as many as its ring has spots a pace apart, ⌊2π·r ÷ d⌋, a tree one | N25; N26 |
-| QY | Work and economy | Growth: ΔN = r N (K − N) ÷ K, once a spring: fish toward their spot's own stock (D218), lambs toward the pasture's most (D219, rounded) | N27 |
+| QX | Work and economy | Crowding: g ÷ (1 + others / room), room D195's hold; a find takes as many as its ring has spots 0.6 m apart (D196), ⌊2π·r ÷ d⌋, a tree four  | N25; N26; N364; N608 |
+| QY | Work and economy | Growth: ΔN = r N (K − N) ÷ K, once a spring: berry bushes toward their own full amount (D378), lambs toward the pasture's most (D219, rounde | N27; N28; N649 |
 | QZ | Work and economy | Sustainable take: hold the stock at K/2, yield r K / 4; a tended flock is culled to K/2 each spring, mutton a sheep (D219) | N28 |
 | QAA | Work and economy | Soil: a field's fertility f falls loss ÷ a year each second it is worked and rises rest ÷ a season each second at rest, held within floor +  | N29 |
-| QAB | Work and economy | Learning curve: labour falls a set share per doubling | N30 |
+| QAB | Work and economy | Learning curve: labour falls a set share per doubling; the game stands in for it with D277's flat share for each finished plot of a kind | N30 |
 | QAC | Work and economy | Crew: n builders work n^p times as fast | N31 |
 | QAD | Work and economy | Spoilage: Q = Q0 e^(−k t); at each season's turn the store loses ⌊Q (1 − e^(−k))⌋, k = −ln(1 − D217's year) × season ÷ year × (1 + Σ researc | N32; N33 |
 | QAE | Work and economy | Price: P = P0 (Q / Q0)^(−1/ε); the price a side meets is that to the power of its band (D239, the Han granary halving the swing in the logar | N34 |
 | QCA | Work and economy | Effects: a kind's number = (base + Σ flat adds) × (1 + Σ boosts) × (1 − c1) × (1 − c2) …: boosts added, never multiplied, and applied once;  | N154; N155; N156; N176; N185 |
 | QCB | Work and economy | Pace: Pandolf, Givoni & Goldman's walking cost M = 1.5W + 2(W + L)(L/W)² + η(W + L)(1.5V² + 0.35VG), W the body's (or mount's) mass (W), L i | N13; N181; N19; N179; N185 |
-| QCI | Work and economy | Standing spots: each stands on a spot of its own a pace d apart: n of them on the hex lattice round a point fill a disc R ≈ 0.525·d·√n (pack | N165 |
+| QCI | Work and economy | Standing spots: each stands on a spot of its own d apart (0.6 m, a standing body's breadth, D196): n of them on the hex lattice round a poin | N165; N608 |
 | QCJ | Work and economy | Separation: two closer than d part along the line between them to d, each moved by the other's share of their mass (m_b ÷ (m_a + m_b)), so t | N163; N167 |
 | QCK | Work and economy | Mending: each villager mends M ÷ (k × T) health a second, M the building's health, T its build time (D125), k D201's time; it pays D201's co | N168 |
 | QCL | Work and economy | Weather: one intensity I, uniform 0 to 1 from the rules' dice, drawn when a wet spell begins and held through it (calm when dry): rain R = I | N9; N10; N180; N182; N183; N184; N186; N187; N210; N211; N212; N213; N214 |
-| QCE | Work and economy | Trade pay: a caravan's run to an ally's Market pays min(cap, d² ÷ div × the trade share), d the run's length in tiles; a good a caravan sell | N195; N197 |
-| QCF | Work and economy | Returns: the Bank pays min(cap, ⌊gold × i⌋) a minute, i the interest research gives; a venture of g gold comes home after a year as round(g  | N195 |
+| QCE | Work and economy | Trade pay: a caravan's run to an ally's Market pays min(cap, d² ÷ div × the trade share), d the run's length in tiles; a good a caravan sell | N195; N197; N1043 |
+| QCF | Work and economy | Returns: the Bank pays min(cap, ⌊gold × i⌋) a minute, i the interest research gives; a venture of g gold comes home after D274's term as rou | N195; N1042 |
 | QCD | Work and economy | Danegeld: a gift of g gold buys max(floor, round(g ÷ (per × (1 + d × n)))) regard, n the gifts already given in the window, floor, per and d | N201; N198 |
-| QCG | Work and economy | Tribute and unrest: each slow beat a vassal pays take × (G − G₀) × f, G − G₀ what it gathered since the last beat and f 2 while tribute is f | N198 |
-| QCH | Work and economy | Messenger: a line from a place out of your sight is told now if your people see it, heard at once if a fight is within D324's hear of your p | N223 |
+| QCG | Work and economy | Tribute and unrest: each slow beat a vassal pays take × (G − G₀) × f, G − G₀ what it gathered since the last beat and f 2 while tribute is f | N198; N1041 |
+| QCH | Work and economy | Messenger: a line from a place out of your sight is told now if your people see it, heard at once if a fight is within D324's hear of your p | N223; N1044 |
 | QCM | Work and economy | By need: for each yield, the shortfall s against the goal (the next age, a building or a wave, and what is due) and the income I = n × ρ − d | N24; N202 |
 | QCN | Work and economy | Counter: a kind's score = the mean over the foe's soldiers of (its blow's multiplier on the foe ÷ max(f, the foe's on it)) ÷ (its price ÷ p) | N202 |
 | QCO | Work and economy | Night: n = clamp(−sun's altitude ÷ D292's twilight (12°), 0, 1), full at nautical twilight; n darkens the sky, lets the moon (lit fraction Q | N2; N203 |
-| QAF | Combat and behaviour | Battle odds: r² / (1 + r²) | N35; N293 |
+| QAF | Combat and behaviour | Battle odds: r² / (1 + r²), r the two sides' summed health × blow, one over the other (even at 1, as in Lanchester's linear law, N983); the  | N35; N293; N1040; N983 |
 | QAG | Combat and behaviour | Who to fight: first one its group can beat (QAF, its side within reach summed against the foe alone), then the most: the foe's damage a seco | N36; N37; N188 |
-| QAH | Combat and behaviour | Fight or not: probability V / C | N38 |
-| QAI | Combat and behaviour | Nerve: steady at 1; each loss nearby drains 1 / (break × n); a blow that lands drains hit × harm ÷ most health, × side or rear by where it c | N76; N188 |
-| QAJ | Combat and behaviour | Arrow flight: projectile motion under gravity with quadratic drag, F = ½ ρ Cd A v²; the range is where it lands (replaces the no-drag range  | N39; N40 |
+| QAH | Combat and behaviour | Fight or not: probability V / C | N38; N1173 |
+| QAI | Combat and behaviour | Nerve: steady at 1; each loss nearby drains 1 / (break × n); missiles shake elephants alone (D452); a kill gives kill; outnumbered drains od | N76; N188; N1024 |
+| QAJ | Combat and behaviour | Arrow flight: projectile motion under gravity with quadratic drag, F = ½ ρ Cd A v²; the range is where it lands (replaces the no-drag range  | N39; N40; N873 |
 | QAL | Combat and behaviour | Sight: range = min(√(D⊕ h), R_day × (1 − (1 − a)(1 − lamp)), V) with a = clamp(ln(E ÷ E_floor) ÷ ln(E_ref ÷ E_floor), 0, 1), E_floor the eye | N41; N215; N216; N217; N218; N220; N247; N248 |
 | QAM | Combat and behaviour | Line of sight: seen when, along the grid line from the eye (ground + eye height) to the target's top (ground + its height), no tile's top (g | N42; N219 |
 | QAN | Combat and behaviour | Many eyes: with fog of war on (a Start-page option; Albert, Nov 23), a side sees now only what any of its units or finished buildings sees;  | N43; N44; N220 |
@@ -3190,9 +3527,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | QAW | Look and sound (Book 2) | Camera: critically damped spring | N57 |
 | QAX | Look and sound (Book 2) | Sound: inverse square less air absorption | N58 |
 | QAY | Look and sound (Book 2) | Material sound by decay rate | N59 |
-| QAZ | Look and sound (Book 2) | Coastline: fractal, a_k = amp · k^(−H), H = 2 − D | N60 |
+| QAZ | Look and sound (Book 2) | Coastline: fractal, a_k = amp · k^(−H), H = 2 − D | N60; N1035; N1039 |
 | QBB | Look and sound (Book 2) | River width grows with its flow as a power (downstream hydraulic geometry, w ∝ Q^0.5): a channel's half-width is D380's wide × √(the ground  | N62 |
-| QBD | The board (floor 1) | The view: the grid turned by A1 about the site's middle; a point's depth on the screen is y · sin(A2), its height h · cos(A2) (parallel proj | N66 |
+| QBD | The board (floor 1) | The view: the grid turned by A1 about the site's middle; a point's depth on the screen is y · sin(A2), its height h · cos(A2) · A10, and A10 | N66 |
 | QBE | The board (floor 1) | Slope or face: a step between two tiles steeper than the angle of repose (A3) is a face; gentler, the tiles meet as a slope | N64 |
 | QBF | The board (floor 1) | The dice: one seed; Mulberry32; the seed of the day is the date YYYYMMDD | N65 |
 | QBG | The board (floor 1) | Headlands and bays: where the coast stands out the waves gather and cut a cliff; where it bends in they spread and lay a beach | N67 |
@@ -3200,7 +3537,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | QBK | The board (floor 1) | The art frame: a building's picture is painted with its front edge along x and sheared by sin A2 · sin A1 so that edge follows the turned gr | N66 |
 | QBL | The board (floor 1) | The way: A* over the tiles, eight neighbours, a straight step 1 and a diagonal √2, the octile distance as the heuristic; a diagonal never cu | N74 |
 | QBM | The board (floor 1) | Walking: a shell moves its pace in metres a second (QCB, its D86 speed on flat firm ground) times the units a metre (D85) along its way (QBL | N71; N72; N73; N79 |
-| QBN | The board (floor 1) | Gathering: a load fills at the find's rate a second (D88) until it holds D87 or the find is gone; then the walk to the nearest drop-off of t | N70 |
+| QBN | The board (floor 1) | Gathering: a load fills at the find's rate a second (D88) until it holds D87 or the find is gone; then the walk to the nearest drop-off of t | N70; N654; N655; N400 |
 | QCQ | The board (floor 1) | The way home: from each Town Center's spot a 0-1 search over the land (a wooded tile costs one, open ground none, water never); a find of th | N229; N233 |
 | QCR | The board (floor 1) | Frame budget: a frame runs at most k slices of the slow work, round-robin over the jobs; a turn of n slices taking T ms spreads over ⌈n ÷ k⌉ | N237 |
 | QCS | The board (floor 1) | The pocket's store, Mid's (Z1): zone 1 need(food) = the next age's price(food) + vils × a villager's food, need(wood) = the price(wood) + ho | N242 |
@@ -3209,7 +3546,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | QCV | The board (floor 1) | A flame's flicker: a buoyant flame puffs at f = 1.5 ÷ √D (D its base across in metres, f in Hz; a torch's 8 cm head puffs about 5 Hz); the f | N309; N307 |
 | QBO | The board (floor 1) | The blow: damage = blow × wear × shape × temper × hunger × counter, and on a soldier × the armour share (D228) × its shape's hit (× against  | N69; N188 |
 | QBP | The board (floor 1) | Upkeep: every unit of a side eats D131 × its share (its Upkeep, D211, × (1 + Σ research shares), QCA) a day from its store, never below noth | N170; N171 |
-| QBQ | The board (floor 1) | The break: a wave goes home when fewer than D142 of the soldiers it set out with still stand | N76 |
+| QBQ | The board (floor 1) | The break: 20 in 100 lost is where an attacker has been held to give up, 40 for a defender, and a unit counts as destroyed at 30 (N76, N1024 | N76; N1024; N967 |
 | QBR | The board (floor 1) | The score: people and army held at their cost, finished buildings standing at theirs, research paid (the ages with it) and everything gather | N75 |
 | QBS | The board (floor 1) | Wounded balance: lost = 1 − health ÷ most health, read as blood lost. Under D167's class III edge (0.30) the body holds: no sway (classes I  | N77; N78; N80 |
 | QBT | The board (floor 1) | Impact: a blow sends the struck one off at v = m_s · v_s ÷ (m_s + m_t), the perfectly inelastic collision, where m_s and v_s are the whole m | N81; N82; N83; N18 |
@@ -3224,7 +3561,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | QDA | The board (floor 1) | A boat's freeboard: her laden freeboard, plus what she rides higher for the load she has not got, less what the water aboard sinks her: each | N690; N691 |
 | QDB | The board (floor 1) | A boat in a stream: the stream is the tide at sea, most × sin(2π t ÷ 12.42 h) along the screen's up and down, and on a river its current (D4 | N692 |
 | QDC | Sky and time | The clock for real spans (P20, item 190; Albert, Dec 21: \Clock - in relying on Claude to solve that\): motion keeps real time and never com | N797; N2 |
-| QDD | The board (floor 1) | Reach by real proportions, with the wind (P31 item 154; Albert, Dec 21: \Gravity and wind would play a role? ... What's the real history say | N524; N189; N797; N808 |
+| QDD | The board (floor 1) | Reach by real proportions, with the wind (P31 item 154; Albert, Dec 21: \Gravity and wind would play a role? ... What's the real history say | N797; N808; N873 |
 | QDE | Work and economy | The channel (P33; Albert, Dec 21, N800 to N802 and N824): a noria by a river lifts the water to L, the level of the ground the channel ends  | N824; N825; N826; N827; N828; N830 |
 | QDF | Ground and impacts | Fire and the wind (P34, cause B10; Hamada's spreading limit distance): the farthest a fire leaps from one wooden building to the next is 1.1 | N865 |
 
@@ -3232,37 +3569,37 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 
 | Code | Name | Value | Cited |
 |---|---|---|---|
-| W1 | a person (its wind drag ½ρCdA went with wind on walkers, ruled off Nov 25) | {kg: 70, height: 1.8, com: 0.99, foot: 0.26, stride: 1.524} | QBS; QBT; QBU; QCB; N84; N108; N109; N110; N181; N524 |
-| W2 | a horse | {kg: 500, height: 1.6, com: 1.2, foot: 0.6, stride: 2.5} | QBS; QBT; QBU; QCB; N85; N524 |
-| W3 | a deer | {kg: 70, height: 1.0, com: 0.7, foot: 0.4, stride: 1.5} | QBS; QBT; QBU; QCB; N85; N524 |
+| W1 | a person (its wind drag ½ρCdA went with wind on walkers, ruled off Nov 25) (Dec 29, the sources' check: 1.80 m is the drawn man, by whom the camera opens and ev | {kg: 70, height: 1.8, com: 0.99, foot: 0.26, stride: 1.524} | QBS; QBT; QBU; QCB; N84; N108; N109; N110; N524; N80 |
+| W2 | a horse | {kg: 500, height: 1.6, com: 1.2, foot: 0.6, stride: 2.5} | QBS; QBT; QBU; QCB; N524; N1262 |
+| W3 | a deer | {kg: 70, height: 1.0, com: 0.7, foot: 0.4, stride: 1.5} | QBS; QBT; QBU; QCB; N85; N524; N1257 |
 | W4 | a wolf | {kg: 40, height: 0.8, com: 0.5, foot: 0.35, stride: 1.4} | QBS; QBT; QBU; QCB; N85; N524 |
-| W5 | a bear | {kg: 200, height: 1.0, com: 0.6, foot: 0.5, stride: 1.2} | QBS; QBT; QBU; QCB; N85; N524 |
-| W6 | an engine on wheels (ram, catapult) | {kg: 1000, height: 1.5, stride: 2.0} | QBT; QBU; QCB; N111 |
-| W7 | a tool (axe, pick, hammer) | {kg: 2, blow: {kg: 2, mps: 8}} | QBT; N524 |
-| W8 | a spear | {kg: 2.5, blow: {kg: 2.5, mps: 6}} | QBT; N524 |
-| W9 | a shield | {kg: 5} | QBT; N524 |
-| W10 | a bow, its blow an arrow; the arrow's drag ½ρCdA in N·s²/m² (ρ 1.2, Cd about 2 on an 8 mm shaft) | {kg: 2, blow: {kg: 0.03, mps: 50, drag: 6e-05}} | QBT; QAJ; N524; N189; N873 |
-| W11 | scale armour | {kg: 12} | QBT; N524 |
-| W13 | a lance: a thrust when standing; moving, the whole rider and horse strike (QBT) | {kg: 4, blow: {kg: 4, mps: 6}} | QBT; N524 |
-| W14 | a wagon's or caravan's load | {kg: 100} | QBT; N97 |
+| W5 | a bear | {kg: 200, height: 1.0, com: 0.6, foot: 0.5, stride: 1.2} | QBS; QBT; QBU; QCB; N85; N524; N1227 |
+| W6 | an engine on wheels (ram, catapult) | {kg: 1000, height: 1.5, stride: 2.0} | QBT; QBU; QCB; N111; N1253; N814; N857; N858; N812 |
+| W7 | a tool (axe, pick, hammer) | {kg: 2, blow: {kg: 2, mps: 8}} | QBT; N524; N1166 |
+| W8 | a spear | {kg: 2.5, blow: {kg: 2.5, mps: 6}} | QBT; N524; N1264; N1265 |
+| W9 | a shield | {kg: 5} | QBT; N524; N1263 |
+| W10 | a bow, its blow an arrow; the arrow's drag ½ρCdA in N·s²/m² (ρ 1.2, Cd about 2 on an 8 mm shaft) | {kg: 2, blow: {kg: 0.03, mps: 50, drag: 6e-05}} | QBT; QAJ; N524; N873; N1168; N177 |
+| W11 | scale armour | {kg: 12} | QBT; N524; N177 |
+| W13 | a lance: a thrust when standing; moving, the whole rider and horse strike (QBT) | {kg: 4, blow: {kg: 4, mps: 6}} | QBT; N524; N1265 |
+| W14 | a wagon's or caravan's load | {kg: 100} | QBT; N97; N1254 |
 | W25 | a tree of the woods by a village: woodland edge and coppiced wood stand 10–15 m (a high forest oak 20–25 m); its crown hides what stands behind it (sight) and t | {height: 10} | N258; N259 |
 | W26 | a berry bush (bramble, hawthorn, elder: 1–3 m) | {height: 1.5} | N259 |
-| W27 | a rock outcrop where stone, gold or iron is dug: a tor or a lode's face standing out of the grass, about two men high (Nov 9 19:21, Albert: v80's gold, stone an | {height: 3} | N259; N287 |
+| W27 | a rock outcrop where stone, gold or iron is dug: a tor or a lode's face standing out of the grass, about two men high (Nov 9 19:21, Albert: v80's gold, stone an | {height: 3} | N287 |
 | W12 | timber | {density: 600} | N87 |
-| W15 | stone | {density: 2400} | N87 |
+| W15 | stone | {density: 2400} | N87; N1168 |
 | W16 | iron | {density: 7870} | N87 |
-| W17 | a boar | {kg: 80, height: 0.9, com: 0.5, foot: 0.3, stride: 1.2} | QBS; QBT; QBU; QCB; N170 |
-| W18 | a bison | {kg: 700, height: 1.8, com: 1.1, foot: 0.6, stride: 2.2} | QBS; QBT; QBU; QCB; N170 |
-| W19 | a sword | {kg: 1.2, blow: {kg: 1.2, mps: 8}} | QBT; N177; N524 |
-| W20 | a javelin, its blow thrown | {kg: 1, blow: {kg: 1, mps: 20}} | QBT; N524 |
-| W21 | a crossbow, its blow a bolt | {kg: 5, blow: {kg: 0.1, mps: 62}} | QBT; N177; N524 |
+| W17 | a boar | {kg: 80, height: 0.9, com: 0.5, foot: 0.3, stride: 1.2} | QBS; QBT; QBU; QCB; N170; N1165 |
+| W18 | a bison | {kg: 700, height: 1.8, com: 1.1, foot: 0.6, stride: 2.2} | QBS; QBT; QBU; QCB; N1256 |
+| W19 | a sword | {kg: 1.2, blow: {kg: 1.2, mps: 8}} | QBT; N177; N524; N1265 |
+| W20 | a javelin, its blow thrown | {kg: 1, blow: {kg: 1, mps: 20}} | QBT; N524; N1072 |
+| W21 | a crossbow, its blow a bolt | {kg: 5, blow: {kg: 0.1, mps: 62}} | QBT; N177; N524; N1167 |
 | W22 | a matchlock gun, its blow a ball | {kg: 5, blow: {kg: 0.02, mps: 449}} | QBT; N177; N524 |
 | W23 | a war elephant | {kg: 3600, height: 2.7, com: 1.5, foot: 0.45, stride: 2.5} | QBS; QBT; QBU; QCB; N177; N524 |
 | W24 | a unit of a load carried: 2.5 kg, the one weight of a unit (Albert, Nov 19 and Nov 23; D53), so a full load of 8 (D87) is 20 kg; the walk under it follows Pando | {kg: 2.5} | QCB; N173; N185; N398; N400 |
 | W28 | a small open fishing boat with its two crew and gear (v165): the Gokstad færing is 6.5 m by 1.38 m (N640); its weight is not given there, so 450 kg is tuning (t | {kg: 450, height: 1.2, stride: 3} | N640 |
-| W29 | the war boat with its ten men (v166): the large Gokstad boat, 9.77 m by 1.86 m (N643), whose weight is not given; Skuldelev 6, 11.2 m, weighs a ton (N644), so a | {kg: 1250, height: 1.4, stride: 4} | N643; N644 |
+| W29 | the war boat with its ten men (v166): the large Gokstad boat, 9.77 m by 1.86 m (N643), whose weight is not given; Skuldelev 6, 11.2 m, weighs a ton (N644), so a | {kg: 1250, height: 1.4, stride: 4} | N643; N644; N1252; N177; N1022 |
 | W30 | the ferry with its crew of five (v167): Skuldelev 6 as the museum rebuilt it weighs a ton (N644), and five men 375 kg | {kg: 1375, height: 1.8, stride: 4} | N644 |
-| W31 | a draught ox (1.4 m at the withers, the size its pictures are drawn to, N896; 600 kg, between the horse's 500, W2, and the bison's 700, W18: chosen, to be tuned | {kg: 600, height: 1.4, com: 0.9, foot: 0.5, stride: 1.8} | QBS; QBT; QBU; QCB; N896 |
+| W31 | a draught ox (1.4 m at the withers, the size its pictures are drawn to, N896; 600 kg, between the horse's 500, W2, and the bison's 700, W18: chosen, to be tuned | {kg: 600, height: 1.4, com: 0.9, foot: 0.5, stride: 1.8} | QBS; QBT; QBU; QCB; N896; N1255; N884 |
 
 ## measure
 
@@ -3279,8 +3616,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D11 | Large: 6 × 6 tiles | 6 | N112 |
 | D12 | a tile | 10 | N112 |
 | D13 | the land's height over the water | 24 | N112 |
-| D14 | the sand's top (N11: a narrow beach, the water filling close to the grass, Albert Nov 10) | 6 | N112 |
-| D15 | the dirt's top: a thin lip of dirt between the beach and the grass, like a cut bank (N11, Albert Nov 10) | 10 | N112 |
+| D14 | the sand's top (build n11: a narrow beach, the water filling close to the grass, Albert Nov 10) | 6 | N112 |
+| D15 | the dirt's top: a thin lip of dirt between the beach and the grass, like a cut bank (build n11, Albert Nov 10) | 10 | N112 |
 | D16 | a beach falls to the water over | 80 | N112 |
 | D17 | a cliff falls over | 4 | N112 |
 | D18 | the coast wanders in and out by | 24 | N112 |
@@ -3288,26 +3625,26 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D21 | (Albert, Dec 8 00:27: 'Seasons should be slower so the weather is more fun and engaging'; three days of the new day, 360 to 1,440 s, 24 minutes; Claude's first  | 1440 | N112 |
 | D22 | (four seasons, 96 minutes since Dec 8) (four seasons, doubled with them) a year (Y3) | 5760 | N112 |
 | D23 | bare ground this high over the land | 12 | N112 |
-| D24 | water deeper than this is not waded | 4 | N112 |
-| D27 | a lake's depth at the middle | 12 | N112 |
-| D29 | a river's depth | 8 | N112 |
+| D24 | water deeper than this is not waded: 25 cm, since the code takes half of it. The depth is the game's own, a quarter of the real one: an army fords 0.91 m on foo | 4 | N112; N1036; N1097 |
+| D27 | a lake's depth at the middle | 12 | N112; N1049 |
+| D29 | a river's depth | 8 | N112; N62; N635 |
 | D32 | a bank falls over, in units: 3 horizontal to 1 vertical over the land's height (NRCS Pond 378: 2:1 or flatter; 3:1 so a tile's diagonal falls 4.7, under REPOSE' | 72 | N112; N303; N304 |
 | D374 | a lake's ford (Albert, Nov 11 23:31: "The lakes need land bridges"; his armies drowned crossing or had to be steered round by hand): every lake has one shallow  | {reach: 1.5, wide: 0.5, deep: 0.25} | QBI; N326 |
 | D33 | a ford's length | 40 | QBI; N112 |
-| D46 | a road's clear half-width | 50 | N112 |
+| D46 | how near a road finds are kept off and fords are cut (the strip kept clear beside a road is D379's) | 50 | N112; N374 |
 | D47 | the middle kept clear | 150 | N112 |
 | D51 | the home pond's spot in the corner's frame | [700, 450] | N112 |
 | D52 | the home pond's radius | 50 | N112 |
 | D53 | a tree's wood at full size (D345: wood follows size); a wood is 2.5 kg (Albert, Nov 19, N398), so a full load of eight (D87) is 20 kg, the march limit (N400) | 100 | N112; N398; N400 |
-| D54 | a bush's food | 125 | N112 |
+| D54 | a bush's food | 125 | N112; N69 |
 | D55 | a gold pile | 800 | N112 |
 | D56 | a stone pile | 350 | N112 |
 | D57 | an iron pile | 350 | N112 |
 | D58 | a ruin's stone | 200 | N112 |
 | D59 | a campfire's food | 100 | N112 |
-| D60 | a treasure's gold | 300 | N112 |
+| D60 | a treasure's gold | 300 | N112; N1050 |
 | D62 | (near: the home cluster alone is laid with its count and amount times this, each bush as full as before: bushes half again, 10 to 15; the pocket's own totals (Z | {age: 1, back: {vils: 6, houses: 5, bushes: 2, trees: 2}, home: {bush: [8, 450], tree: [63, 120], gold: [6, 600], stone: [3, 600], iron: [3, | QCS; N322; N256; N242; N304; N340; N369 |
-| D65 | (Albert, Nov 22 19:58, N568: more outside the home pocket: the ring's gold, stone and iron 3 → 5 piles; tuning) Z3 the transition (the player's Zone 2, the ring | {finds: {bush: [21, 450], tree: [51, 300], gold: [5, 875], stone: [5, 875], iron: [5, 875]}} | QCS; N228; N231; N242; N304 |
+| D65 | (Albert, Nov 22 19:58, N568: more outside the home pocket: the ring's gold, stone and iron 3 → 5 piles; tuning) Z3 the transition (the player's Zone 2, the ring | {finds: {bush: [21, 450], tree: [51, 300], gold: [5, 875], stone: [5, 875], iron: [5, 875]}} | QCS; N228; N231; N242; N304; N568 |
 | D67 | villagers a side begins with (seven since Dec 23: Albert, N852, answer 15, "Yes" to every side starting with one more villager, who tends the Well, P33's E3604; | 7 | N112; N852 |
 | D70 | Z1's spots in the corner's frame (Albert, Nov 10, #6: closer to the Town Center, gold and stone side by side: each about 150 units, 19 m, from the TC at D84's s | {bush: [175, 345], tree: [345, 175], gold: [200, 245], stone: [245, 200], iron: [185, 185]} | N112; N258; N304 |
 | D73 | Z4's gold piles (Albert, Nov 22 19:58, N568: aside from the home pocket there are not many resources on the map; 12 to 18 by his rule of Dec 19 20:55, N776: thr | [12, 18] | N112; N568; N776 |
@@ -3322,14 +3659,14 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D82 | a thing's stand wanders in its tile by | 3 | N112 |
 | D83 | under this many pixels a tile things are dots and the grid is off | 5 | N112 |
 | D84 | the Town Center's spot in the corner's frame, Z2 on the road: Base's 325 from the land's edge (MID − CORNER, decision 5a; Albert, Nov 7 19:35: a bit closer to t | [325, 325] | N112 |
-| D85 | units a metre, read off the Town Center as drawn: its door's point (12 drawing units) is a person's height, 1.8 m, so its wall is 3.3 m, one storey, a hall (Alb | 8 | QBM; N112; N258 |
-| D86 | (v313: liburnian, 2.3, the War boat's 2 and three twentieths more: Appian calls them light and swift, N1014, and gives no figure; the one figure found is 7 knot | {walk: 1.52, row: 1.5, oars: 2, sail: 2.2, ride: 2.28, horse: 1.9, push: 0.76, drag: 0.6333, deer: 1.5, wolf: 2.5, bear: 1.5, boar: 1.9, bis | QBM; N71; N72; N73; N79; N170; N176; N198; N223; N225; N884; N1014; N1016; N1019; N1022 |
+| D85 | units a metre, read off the Town Center as drawn: its door's point (12 drawing units) is a person's height, 1.8 m, so its wall is 3.3 m, one storey, a hall (Alb | 8 | QBM; N112; N258; N84 |
+| D86 | (v313: liburnian, 2.3, the War boat's 2 and three twentieths more: Appian calls them light and swift, N1014, and gives no figure; the one figure found is 7 knot | {walk: 1.52, row: 1.5, oars: 2, sail: 2.2, ride: 2.28, horse: 1.9, push: 0.76, drag: 0.6333, deer: 1.5, wolf: 2.5, bear: 1.5, boar: 1.9, bis | QBM; N71; N72; N73; N79; N170; N176; N198; N223; N225; N884; N1014; N1016; N1019; N1022; N893; N1056; N1057; N1059; N640; N644; N686; N1375; N1376; N1237 |
 | D87 | a full load: 8, at 2.5 kg a unit (W24) the 20 kg of the British Army's 1920 limit for the march, 18 to 20 kg or a third of the body's weight (N400; Albert, Nov  | 8 | N112; N400; N398 |
-| D88 | gathering a second, the old game's own (meat Mid's, for when it comes); fish, v169 (Albert, Dec 10 2026, N651: real world math for fishing against farming): wha | {bush: 0.9, tree: 0.75, gold: 0.6, stone: 0.55, iron: 0.5, fish: 0.066, meat: 1.2} | QBN; QV; N70; N164; N651; N654; N655 |
+| D88 | gathering a second, the old game's own (meat Mid's, for when it comes); fish, v169 (Albert, Dec 10 2026, N651: real world math for fishing against farming): wha | {bush: 0.9, tree: 0.75, gold: 0.6, stone: 0.55, iron: 0.5, fish: 0.066, meat: 1.2} | QBN; QV; N70; N164; N651; N654; N655; N1046 |
 | D90 | (Albert, Nov 10 18:20-18:22, the map twice the area: doubled with the area, the same density) deer herds | [6, 10] | N112 |
 | D91 | a herd | [3, 5] | N112; N580 |
 | D92 | wolf packs | [2, 3] | N112 |
-| D93 | a pack | [2, 3] | N112 |
+| D93 | a pack | [2, 3] | N112; N1053 |
 | D94 | a wander's mean wait | 6 | N112 |
 | D95 | its reach | 60 | N112 |
 | D96 | the poses of one stride (two steps): stand, left foot, stand, right foot; pose 3 is the strike and never shows while walking (Albert, Nov 10, #34: people carry  | [0, 1, 0, 2] | QBU; N113 |
@@ -3338,41 +3675,41 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D350 | ice on the water, by the real rules (Albert, Nov 8 14:15: the math, the weight, how ice grows and how long it takes, the size of the lake). Freezing degree-days | {steps: 6, span: 12, a: 0.9, alpha: {bare: 2.7, snow: 1.4}, onset: {metre: 3, fetch: 0.5, per: 100}, load: {safe: 3.5, fail: 10.5}, flow: 0. | QQ; N17; N173; N262; N263; N633; N634 |
 | D351 | (span, v276, E3800: what the card offers for a timber bridge: Remember this game alone, a bridge standing winter and summer; and three ways of the six: Normal s | {modes: [normal, file, thin, one, edge, around], rules: {normal: {}, file: {gap: 1}, thin: {gap: 3, fit: true}, one: {most: 1, fit: true}, e | N263 |
 | D98 | frames a second, the screen's own rate on most phones (Albert, Nov 8 13:38: snappy; was 30); the draw budget (D321) drops to its fps when a phone cannot keep up | 60 | N112 |
-| D99 | the latitude | 45 | QA; N112 |
-| D100 | the seasons' mean air, spring to winter, each at its season's middle (v147; Albert, Dec 8 2026 07:36: "Move to mid winter"; until then each was read as its seas | [10, 22, 12, -6] | N112; N624 |
-| D101 | the day's swing | 6 | N112 |
+| D99 | the latitude | 45 | QA; N112; N1054 |
+| D100 | the seasons' mean air, spring to winter, each at its season's middle (v147; Albert, Dec 8 2026 07:36: "Move to mid winter"; until then each was read as its seas | [10, 22, 12, -6] | N112; N624; N1034; N1054 |
+| D101 | the day's swing | 6 | N112; N1054 |
 | D102 | P(wet / dry), P(wet / wet) an hour: the two-state chain is Gabriel and Neumann's, which they fitted by the day at Tel Aviv (wet after a dry day 0.25, after a we | [0.12, 0.65] | QH; N7 |
 | D103 | (Albert, Nov 10 18:55: more storms, so lightning is seen: from the top 40% of wet spells, not the top quarter; three 15-minute games had 0 to 90 s of storm) a w | 0.6 | QCL; N112; N185 |
 | D104 | wet settles in | 20 | QP; N112 |
-| D105 | dries out in | 50 | N112 |
+| D105 | dries out in (Dec 29, the sources' check: 50 s, two and a half hours of the clock. In life a soil that drains well sheds a rain in two to three days (N1186), wh | 50 | N112; N1186 |
 | D106 | walking costs of mud and snow, added to one in the terrain factor of the walking law (Pandolf): full mud walks at 1.8, the swampy bog of Soule and Goldman 1972  | {mud: 0.8, snow: 0.6} | QN; N112; N401 |
 | D108 | snow on the ground melts by real rates (Albert, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math  | {day: 3.64, rain: 0.0126} | QO; N677; N852; N859; N860 |
-| D112 | between flashes | 0.34 | QL; N112 |
-| D113 | the startle of a strike is Mid's (25-view-weather): a bolt on the screen whites the picture bolt[0] + bolt[1] × its nearness within near m, a sheet flash sheet[ | {summer: 6, share: [0.2, 0.64, 0.13, 0.03], flash: {bolt: [0.7, 0.3], sheet: [0.25, 0.3], near: 900, close: 0.4, far: 4, decay: 0.09}, bolt: | QCT; N112; N243; N310; N307 |
+| D112 | between flashes | 0.34 | QL; N112; N11 |
+| D113 | the startle of a strike is Mid's (25-view-weather): a bolt on the screen whites the picture bolt[0] + bolt[1] × its nearness within near m, a sheet flash sheet[ | {summer: 6, share: [0.2, 0.64, 0.13, 0.03], flash: {bolt: [0.7, 0.3], sheet: [0.25, 0.3], near: 900, close: 0.4, far: 4, decay: 0.09}, bolt: | QCT; N112; N243; N310; N307; N11 |
 | D116 | Fast, for testing | 8 | N112 |
 | D117 | sight by real math (QAL, QAM, QAN), looked again every tick s: a person is made out by day at day m; the eye's range falls with the light as the log of E from f | {tick: 0.5, day: 1500, body: 1.7, earth: 12742000, ref: 400, floor: 1.6e-05, albedo: {grass: 0.2, snow: 0.8}, sun: [[-12, 0.008], [-6, 3.4], | QAL; QAM; QAN; N41; N215; N216; N217; N218; N220; N247; N248 |
 | D120 | a shadow at most this many heights | 3 | QAT; N112 |
-| D122 | the sides in play, by corner: you (0) and the three computers, Mid's Raiders (1), Rivals (2) and Fortress (3), the rival across the board listed first (v100's o | [0, 2, 1, 3] | N114; N202; N203 |
-| D123 | (v313: the Siege boat, UB4, the Ferry's hull and the Catapult's engine at their own prices added together; a people's own war boat, UB5 to UB10, at the War boat | {BP11: {stone: 30, wood: 10}, BP12: {stone: 100, wood: 50}, BP13: {wood: 120, stone: 20}, BP14: {stone: 1}, BTC1: {wood: 400, stone: 300, fo | N168; N176; N194; N195; N198; N225; N857; N1012; N967 |
-| D124 | (v313: the Siege boat, UB4, the Ferry's time and the Catapult's; a people's own war boat the War boat's) seconds to train (Mid's UNIT t for every unit, Albert,  | {UV: 8, UB1: 30, UB2: 45, UB3: 40, UM1: 10, UM6: 12, UM2: 10, UM7: 9, UM8: 12, UM9: 14, UM10: 12, UM3: 16, UM11: 14, UM12: 28, UM23: 20, UM1 | N169; N176; N194; N195; N198; N225; N385; N1012; N967 |
+| D122 | the sides in play, by corner: you (0) and the three computers, Mid's Raiders (1), Rivals (2) and Fortress (3), the rival across the board listed first (v100's o | [0, 2, 1, 3] | N114; N202 |
+| D123 | (v313: the Siege boat, UB4, the Ferry's hull and the Catapult's engine at their own prices added together; a people's own war boat, UB5 to UB10, at the War boat | {BP11: {stone: 30, wood: 10}, BP12: {stone: 100, wood: 50}, BP13: {wood: 120, stone: 20}, BP14: {stone: 1}, BTC1: {wood: 400, stone: 300, fo | N168; N176; N194; N195; N198; N225; N857; N1012; N967; N1045; N897; N845; N847 |
+| D124 | (v313: the Siege boat, UB4, the Ferry's time and the Catapult's; a people's own war boat the War boat's) seconds to train (Mid's UNIT t for every unit, Albert,  | {UV: 8, UB1: 30, UB2: 45, UB3: 40, UM1: 10, UM6: 12, UM2: 10, UM7: 9, UM8: 12, UM9: 14, UM10: 12, UM3: 16, UM11: 14, UM12: 28, UM23: 20, UM1 | N169; N176; N194; N195; N198; N225; N385; N1012; N967; N1052 |
 | D125 | (Dec 26: BW10, the Stone bridge, twenty seconds a piece, two and a half times the timber piece's: Claude's call, his to overturn, N940) one villager's seconds t | {BP11: 20, BP12: 30, BP13: 40, BP14: 10, BTC1: 60, BR1: 12, BI1: 15, BI2: 15, BI3: 15, BCL1: 10, BM1: 25, BM2: 25, BM3: 25, BM4: 30, BW1: 10 | N169; N168; N195; N198; N370; N1008 |
 | D126 | n villagers raise it at n^this | 0.7 | QAC; N114 |
 | D127 | the people a building houses (Mid's Apartment housed twenty; cut Nov 28) | {BTC1: 10, BR1: 5} | N69; N235; N578 |
 | D128 | the most people, soldiers among them (Mid's POPMAX, by the 10:31 rule) | 180 | N176 |
-| D129 | each age's price and its wait in seconds, by the ages of D130 (Mid's AGES); the sixth is hidden until a year of peace opens it; the first age up sizes Z1's food | {cost: [{}, {food: 300, wood: 100}, {food: 600, gold: 200}, {food: 1000, gold: 500, stone: 200}, {food: 1600, gold: 900, stone: 300, iron: 4 | QCS; N160 |
+| D129 | each age's price and its wait in seconds, by the ages of D130 (Mid's AGES); the sixth is hidden until a season of peace opens it (D322); the first age up sizes  | {cost: [{}, {food: 300, wood: 100}, {food: 600, gold: 200}, {food: 1000, gold: 500, stone: 200}, {food: 1600, gold: 900, stone: 300, iron: 4 | QCS; N160 |
 | D130 | the six ages (Mid's names; Albert, Nov 5 10:30) | [Stone, Bronze, Classical, Medieval, Gunpowder, Enlightenment] | N160 |
 | D131 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | 30 | QBP; N170 |
 | D132 | move on when another find pays this much more (Mid's 1.18) | 0.18 | QW; N114; N164 |
 | D133 | (v313: the Dock builds the Siege boat; a side whose people have a war boat of their own builds that where it says War boat, as a Barracks trains the Legionary f | {BTC1: [UV, US4], BCT2: [UB1, UB2, UB3, UB4], BM1: [Foot], BM2: [Archers], BM3: [Riders, UT4], BM4: [Engines], BP3: [US1], BP6: [US2], BP8:  | N114; N176; N194; N195; N198; N385; N967 |
 | D134 | the bell | 900 | N114 |
 | D135 | the score's divisors | {unit: 5, bld: 5, tech: 5, wealth: 10} | QBR; N75 |
-| D136 | a farm's food a second (Albert, Nov 11, N24 #16: the old game's 0.4 × 1.25, so 15 farms feed 60 villagers and 120 soldiers at the Medieval age; the climb by res | 0.5 | N69; N322; N324 |
+| D136 | a farm's food a second (Albert, Nov 11, build n24 #16: the old game's 0.4 × 1.25, so 15 farms feed 60 villagers and 120 soldiers at the Medieval age; the climb  | 0.5 | N69; N322; N324 |
 | D137 | a find no path reached is left alone for | 60 | N114 |
-| D138 | (v313, the navy's new kinds; E3931. UB4, the Siege boat: the Ferry's hull (its health and draft) carrying the Catapult (its blow, reach and pace of throws), cho | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019; N1027; N1022 |
+| D138 | (v313, the navy's new kinds; E3931. UB4, the Siege boat: the Ferry's hull (its health and draft) carrying the Catapult (its blow, reach and pace of throws), cho | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019; N1027; N1022; N1048; N1058; N1052; N858; N1059; N1011; N1023 |
 | D139 | (Dec 26: BW10, the Stone bridge, a Wall piece's 1,800: Claude's call, his to overturn, N940) (v195, P06: BS1, the Throne, 3,600, three quarters of a Castle; tun | {BP11: 400, BP12: 900, BP13: 500, BP14: 300, BTC1: 2400, BR1: 550, BI1: 600, BI2: 600, BI3: 600, BCL1: 480, BM1: 1200, BM2: 1200, BM3: 1200, | N69; N169; N170; N196; N198; N769 |
-| D141 | a blow from behind the line lands this much harder (Mid's FLANK) | 1.3 | QBO; N188 |
-| D142 | a wave breaks under this share of its start (QBQ); a soldier's loss drains each one near 1 ÷ (this × n) (QAI) | 0.3 | QBQ; QAI; N76 |
-| D143 | what shoots: its blow, seconds a shot, the reach of its bow from the ground and its height (tiles), its reach's research (rng adds): Mid's watchtower, Town Cent | {BW3: {atk: 10, rof: 1.2, bow: 10.6, h: 4.4, rng: 0}, BTC1: {atk: 7, rof: 1, bow: 10.6, h: 3.4, rng: 0}, BTC8: {atk: 6, rof: 1.4, bow: 9, h: | QAJ; QBO; N188; N39; N40; N194; N195 |
+| D141 | a blow from behind the line lands this much harder (Mid's FLANK) | 1.3 | QBO; N188; N1047; N602 |
+| D142 | the share of a group lost at which its nerve goes; a computer's wave goes home by its odds, not at a share (QBQ; D289 quit). A soldier's loss drains each one ne | 0.3 | QBQ; QAI; N76; N1024; N967 |
+| D143 | what shoots: its blow, seconds a shot, the reach of its bow from the ground and its height (tiles), its reach's research (rng adds): Mid's watchtower, Town Cent | {BW3: {atk: 10, rof: 1.2, bow: 10.6, h: 4.4, rng: 0}, BTC1: {atk: 7, rof: 1, bow: 10.6, h: 3.4, rng: 0}, BTC8: {atk: 6, rof: 1.4, bow: 9, h: | QAJ; QBO; N188; N39; N40; N194; N195; N812; N813; N873 |
 | D144 | a soldier takes up a fight within | 8 | N114 |
 | D145 | seconds between its path checks | 1 | N114 |
 | D146 | wildlife bites within | 3 | N114 |
@@ -3385,11 +3722,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D165 | the camera by a person's height on the glass: the game opens with a villager px tall (20 since Nov 9 19:21: further out, as v80, where the town, the trees, the  | {px: 20, most: 60} | QBW; N115; N287 |
 | D166 | the screen jolt: pixels a m/s the struck one is sent, at most, for, and from what speed | {px: 1, max: 3, s: 0.08, from: 1.5} | QBT; N116 |
 | D167 | blood lost at the shock classes' edges: II, III, IV (health lost read as blood lost) | [0.15, 0.3, 0.4] | QBS; N77; N78 |
-| D168 | gravity, m/s² | 9.81 | QBS; QBT; N117 |
+| D168 | gravity, m/s² | 9.81 | QBS; QBT; N117; N1051 |
 | D169 | the ground a find keeps clear round it, in units | {gold: 9, stone: 9, iron: 9, ruins: 14, cemetery: 12, campfire: 6, treasure: 4} | N112 |
 | D170 | a wall piece: one tile | 1 | N112 |
 | D171 | the build: First Keep v100, the build number | 100 · 12 | N118 |
-| D172 | the stores every side starts with: the five yields, and none of the goods | {food: 200, wood: 200, stone: 200, gold: 200, iron: 0, wool: 0, cloth: 0, beer: 0, spice: 0} | N119; N195 |
+| D172 | the stores every side starts with: four of the five yields, no iron, and none of the goods | {food: 200, wood: 200, stone: 200, gold: 200, iron: 0, wool: 0, cloth: 0, beer: 0, spice: 0} | N119; N195 |
 | D173 | tiles a site is searched for, ring by ring | 30 | N120 |
 | D176 | the town is big enough to save for the next age with base + per × its age villagers (Mid's 12 + 4 × age), and the personality's soldiers (ageArmy) | [12, 4] | N202 |
 | D177 | a tower counts as this much strength in the odds (Mid's 120; v100 held 100) | 120 | QAF; N157 |
@@ -3404,100 +3741,100 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D187 | the looks' dice: the map's seed XOR this, a stream apart from the map's and the rules' (QBF) | 1013904223 | QBF; N125 |
 | D188 | the minute's beat: the stores' flow turns over, the last minute's in and out kept (Mid's flowTick, every 1,800 frames from the start) | [60, 0] | N132 |
 | D189 | the stores' flow: a first minute scaled from at least this many seconds; a store's velocity is tanh(net a minute ÷ ref); under half a unit is nothing; falling w | {least: 10, ref: 40, half: 0.5, short: 2} | N132 |
-| D190 | the map's lettered square, in units (J6): A1 to V22 across the board | 100 | N132 |
+| D190 | the map's lettered square, in units (J6): A1 to AE31 across the board | 100 | N132 |
 | D191 | numbers said: from a thousand shortened to tenths of a k (1.2k), from ten thousand to whole k (12k); a share said in percent | {tenth: 100, thousand: 1000, whole: 10000, percent: 100} | N132 |
 | D192 | a side's people count as this much strength in the odds | 250 | QAF; N157 |
 | D193 | the odds: a unit's power is its health × its blow ÷ per; who counters whom is weighed over the first look of each army, held between lo and hi; a building-only  | {per: 6, look: 10, lo: 0.6, hi: 1.6, bonly: 0.3} | QAF; N157; N188 |
 | D194 | a unit's power counts at least this blow (Mid's unitPower) | 1 | QAF; N157 |
-| D195 | (Albert, Nov 14 10:16, N364: a tree holds four villagers, was one) (Albert, Nov 11, N24 #17: a gold vein holds 4 at once, was 3; a design number) the forager: a | {life: 20, hold: {tree: 4, bush: 2, fish: 2, stone: 3, gold: 4, iron: 3, carcass: 2, other: 2}, cap: {tree: 4, bld: 1}} | QV; QX; N364; N322; N164; N166 |
-| D196 | standing, in metres: a body apart (0.6 m, the long side of the standing body ellipse, 0.5 by 0.6 m: FHWA after Fruin, N608, ruled in N338; was a pace, 3 ft), ne | {apart: 0.6, arrive: 0.2286, work: {fish: 1.495, other: 1.035}, pack: 0.525, spare: 2, hex: [0.5, 0.866025], pass: 0.5} | QCI; QCJ; N164; N165; N166; N167; N338; N608 |
+| D195 | (Albert, Nov 14 10:16, N364: a tree holds four villagers, was one) (Albert, Nov 11, build n24 #17: a gold vein holds 4 at once, was 3; a design number) the fora | {life: 20, hold: {tree: 4, bush: 2, fish: 2, stone: 3, gold: 4, iron: 3, carcass: 2, other: 2}, cap: {tree: 4, bld: 1}} | QV; QX; N364; N322; N164 |
+| D196 | standing, in metres: a body apart (0.6 m, the long side of the standing body ellipse, 0.5 by 0.6 m: FHWA after Fruin, N608, ruled in N338; was a pace, 3 ft), ne | {apart: 0.6, arrive: 0.2286, work: {fish: 1.495, other: 1.035}, pack: 0.525, spare: 2, hex: [0.5, 0.866025], pass: 0.5} | QCI; QCJ; N164; N165; N167; N338; N608 |
 | D197 | a worker whose find is gone looks from metres, widening by grow over tau seconds (Mid's REACH ÷ 2 and × 1.5), waits at its drop-off and looks again every again  | {from: 14.95, grow: 44.86, tau: 20, again: 2} | QBN; N164 |
 | D198 | the eight ways from a tile, the four straight first | [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] | QBL; N74 |
 | D199 | (Albert, Nov 30 20:21, N596: farms 6, 12, 16, 18, 20, were 6, 8, 10, 12, 12: "6,12,16,18,20 is what I would do"; his Classical town of 75 villagers and 46 soldi | {BP11: null, BP12: null, BP13: null, BP14: null, BTC1: [0, 0, 1, 2, 2], BTC2: [0, 0, 0, 1, 2], BTC5: null, BTC6: null, BTC7: null, BTC8: nul | QCA; N168; N198; N596 |
-| D200 | the age a building opens in (Mid's BLD age; the rest from the first); (N30) unit count: the age index, 0 Stone to 5; the Wonder in the last open age, Gunpowder  | {BP11: 0, BP12: 1, BP13: 2, BP14: 2, BTC1: 2, BTC2: 3, BTC5: 1, BTC6: 1, BTC7: 1, BTC8: 1, BCR2: 3, BCL4: 2, BCT1: 1, BP1: 1, BP2: 2, BP3: 1 | N168; N198; N370 |
-| D201 | a villager mends a whole building in time × its build time, for cost × its price, paid as it goes; within this much of its health it is whole (Mid's) | {time: 3, cost: 0.25, within: 0.5} | QCK; N168 |
-| D202 | a building taken down pays back share of its price; a site not finished pays back the share not built (N70, his Nov 18 13:29 on the AoE II rule: the completion  | {share: 0.5} | N168; N394 |
+| D200 | the age a building opens in (Mid's BLD age; the rest from the first); (build n30) unit count: the age index, 0 Stone to 5; the Wonder in the last open age, Gunp | {BP11: 0, BP12: 1, BP13: 2, BP14: 2, BTC1: 2, BTC2: 3, BTC5: 1, BTC6: 1, BTC7: 1, BTC8: 1, BCR2: 3, BCL4: 2, BCT1: 1, BP1: 1, BP2: 2, BP3: 1 | N168; N198; N370; N1037; N847; N1229; N1008; N761; N1241; N845 |
+| D201 | a villager mends a whole building in time × its build time, for cost × its price, paid as it goes; within this much of its health it is whole (Mid's) | {time: 3, cost: 0.25, within: 0.5} | QCK; N168; N820 |
+| D202 | a building taken down pays back share of its price; a site not finished pays back the share not built (build n70, his Nov 18 13:29 on the AoE II rule: the compl | {share: 0.5} | N168; N394 |
 | D203 | a line of wall gets crew builders at most, who work down it; a builder done takes the next wall piece within wall tiles, else a site nobody raises within site t | {crew: 2, wall: 6, site: 22} | N168 |
 | D204 | done: the share at which a site stands finished; a site stands at start of its health and gains rise of it as it is raised (Mid's mkBld and bldTick) | {start: 0.1, rise: 0.9, done: 1} | N168 |
-| D205 | a building that costs stone rises at share in frost, the air at or under at °C: mortar will not set (Mid's frost weather) | {share: 0.5, at: 0} | N168 |
+| D205 | a building that costs stone rises at share in frost, the air at or under at °C: mortar will not set (Mid's frost weather) | {share: 0.5, at: 0} | N168; N1055 |
 | D206 | placing, in tiles unless said: lane tiles round every building and from every find (walls and gates may touch; Albert, Nov 19 21:29: the space is back, N421), l | {lane: 2, near: 4, half: 0.5, guide: 26, align: [[0, 0], [-1, -1], [1, 1], [-1, 1], [1, -1]], pad: 1.2, tol: {least: 1.4, zoom: 2.6}, start: | N168; N369; N421; N438; N583; N586 |
 | D207 | while walls are laid: a foe's walk out from the Town Center reaching reach tiles is a way in, shown, else Sealed; looked again every seconds (Mid's SEAL) | {reach: 38, every: 0.3} | QBL; N168 |
 | D208 | the computer's wall ring: ring tiles out from its Town Center, an arc of ± steps of step rad facing the middle, its gates the two squares nearest the middle and | {ring: 26, steps: 66, step: 0.019, gates: 2, age: 1, stone: 60, keep: 40, pieces: 3} | N168 |
 | D209 | what fits a tapped spot, in tiles and scores: a drop-off for finds within near × r with none within dropR; more of what stands within r (a home: a home; a field | {r: 14, near: 0.85, dropR: 11, drop: 3, kin: 3.5, keep: 1, area: 4, choke: {lo: 0.35, hi: 0.75}, chokeW: 4, room: 2, short: 1.5} | N168 |
 | D210 | a building that needs another of its side standing first (Mid's: the Apartment an Aqueduct; none since the Apartment was cut, Nov 28) | {} | N168 |
-| D211 | (v313: the Persian galley 11.5, the War boat's ten and the 30 men over 200 that each Persian ship carried, N1015; the Siege boat ten, five for the hull as the F | {person: 1, boat: 2, warboat: 10, ferry: 5, foot: 1.5, mounted: 4.3, cart: 2, elephant: 40, ox: 2, persiangalley: 11.5} | QBP; N170; N574; N575; N275; N590; N345; N883; N1015 |
+| D211 | (v313: the Persian galley 11.5, the War boat's ten and the 30 men over 200 that each Persian ship carried, N1015; the Siege boat ten, five for the hull as the F | {person: 1, boat: 2, warboat: 10, ferry: 5, foot: 1.5, mounted: 4.3, cart: 2, elephant: 40, ox: 2, persiangalley: 11.5} | QBP; N170; N574; N575; N275; N590; N345; N1015; N1065; N644 |
 | D212 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {days: 0.5, work: 0.72, fed: 20, reach: 75} | QBP; N170; N171 |
-| D214 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {loss: 0.8, rest: 3.2, floor: 0.6, worked: 2, full: 1} | QAA; N29; N170 |
-| D215 | the year's harvest, rolled each spring: the first row whose upTo passes the roll gives the fields' m; one year in 20 fails (half), one in 6 is poor (30% less),  | [{upTo: 0.05, m: 0.5}, {upTo: 0.21666666666666667, m: 0.7}, {upTo: 1, m: 1}] | QAA; N170 |
-| D216 | each season's field yield, spring to winter (Mid's SEASONS; winter was a flat 0.4 until v143: Albert, Dec 8 2026 00:27, the winter's loss is to be in proportion | {farm: [1, 1.1, 1.25, 1]} | QAA; N170 |
+| D214 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {loss: 0.8, rest: 3.2, floor: 0.6, worked: 2, full: 1} | QAA; N29; N170; N1070 |
+| D215 | the year's harvest, rolled each spring: the first row whose upTo passes the roll gives the fields' m; one year in 20 fails (half), one in 6 is poor (30% less),  | [{upTo: 0.05, m: 0.5}, {upTo: 0.21666666666666667, m: 0.7}, {upTo: 1, m: 1}] | QAA; N170; N1061; N621; N1057 |
+| D216 | each season's field yield, spring to winter (Mid's SEASONS; winter was a flat 0.4 until v143: Albert, Dec 8 2026 00:27, the winter's loss is to be in proportion | {farm: [1, 1.1, 1.25, 1]} | QAA; N170; N1075 |
 | D217 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {year: 0.33658, say: 20} | QAD; N32; N33; N170 |
 | D218 | (v169; Albert, Dec 10 2026, N651: "villagers can fish anywhere and the whole water has fish", "I was never into certain spots", "fishing shouldn't run out", "Fi | {shore: 1, off: 6, idle: 20, out: 14, apart: 8, leap: {every: 2.5, secs: 0.7, high: 7, long: 6, size: 3, thin: 0.4, tail: 0.7}} | N651; N365; N357; N361 |
-| D219 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {start: 6, max: 12, lambs: 0.6, milk: 0.03, mutton: 400, wolf: 260, take: 2, takers: [MW4, MW6], hold: 6, fleece: 28} | QY; QZ; N27; N28; N170; N195 |
-| D220 | the food game gives when it falls (Mid's meat × its RICH 2.5) | {MW3: 500, MW7: 850, MW8: 1000} | N170 |
-| D221 | a villager's javelin strikes game at blow times its blow (Mid's huntTick) | {blow: 5} | QBO; N170 |
-| D222 | a plot (a field or a tree farm, the Field tick) holds lasts seconds of its yield at its rate when it is raised (a tree farm's rate here, a field's D136), then i | {lasts: 2160, rate: 0.55, replant: 0.5, endless: [BCL4]} | N170; N235; N599 |
+| D219 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {start: 6, max: 12, lambs: 0.6, milk: 0.03, mutton: 400, wolf: 260, take: 2, takers: [MW4, MW6], hold: 6, fleece: 28} | QY; QZ; N27; N28; N170; N195; N1064 |
+| D220 | the food game gives when it falls (Mid's meat × its RICH 2.5) (Dec 29, the sources' check: a bison fed ten deer's worth of people in life, 400 to 450 lb of meat | {MW3: 500, MW7: 850, MW8: 1000} | N170; N1074 |
+| D221 | a villager's javelin strikes game at blow times its blow (Mid's huntTick) | {blow: 5} | QBO; N170; N1072; N654; N655 |
+| D222 | a plot (a field or a tree farm, the Field tick) holds lasts seconds of its yield at its rate when it is raised (a tree farm's rate here, a field's D136), then i | {lasts: 2160, rate: 0.55, replant: 0.5, endless: [BCL4]} | N170; N235; N599; N1066 |
 | D223 | the boar of each corner and its spot in the corner's frame, about 300 from the Town Center and clear of the home pond (Mid's boar, 280 to 380 from the keep) | {code: MW7, at: [470, 660]} | N170 |
-| D224 | the pace (QCB): each state that slows a walker, by the field that holds it (sickness 0.8; quicksand 0.3, D308; Mid's; a scout stalking unseen at half its pace,  | {state: {sick: 0.8, sand: 0.3, sneak: 0.5, convoy: 0}, bare: 0, sink: {foot: 1, UT2: 2, UT4: 2}, pandolf: {stand: 1.5, load: 2, walk: 1.5, g | QCB; QN; N13; N173; N181; N185; N198; N281; N328; N345 |
-| D225 | ice on the ground: it grows while the ground is wetter than wet and the air below freezing, full at fdd freezing °C·s (thickness ∝ √), and thaws melt a °C·s abo | {wet: 0.225, fdd: 500, melt: 0.0064} | QQ; N17; N173 |
+| D224 | the pace (QCB): each state that slows a walker, by the field that holds it (sickness 0.8; quicksand 0.3, D308; Mid's; a scout stalking unseen at half its pace,  | {state: {sick: 0.8, sand: 0.3, sneak: 0.5, convoy: 0}, bare: 0, sink: {foot: 1, UT2: 2, UT4: 2}, pandolf: {stand: 1.5, load: 2, walk: 1.5, g | QCB; QN; N13; N173; N185; N198; N281; N328; N345; N279; N20 |
+| D225 | ice on the ground: it grows while the ground is wetter than wet and the air below freezing, full at fdd freezing °C·s (thickness ∝ √), and thaws melt a °C·s abo | {wet: 0.225, fdd: 500, melt: 0.0064} | QQ; N17; N173; N14 |
 | D226 | the most soldiers a side may have, queued ones counted (Mid's ARMYMAX: the phone's ceiling); a fallen side's share adds to it | 120 | N176 |
 | D227 | the most soldiers a squad holds (Mid's BNSIZE), with the squads | 40 | N176 |
-| D229 | weather by one intensity I, 0 to 1, drawn at a wet spell's start (QCL): the drops drawn on the glass, the biggest falling glass px/s across the screen whatever  | {pool: 240, glass: 420, rain: {most: 50, n0: 4.1, exp: -0.21, dMin: 0.5, dMax: 4, beta: 2.24, pow: 0.75, mp: {a: 0.072, b: 0.88}}, snow: {mo | QCL; QJ; QK; N9; N10; N180; N182; N183; N184; N186; N187; N185; N210; N211; N212; N213; N214; N282 |
-| D230 | (slice, Dec 28, v300, E3897, N972; tuning, Claude's, his to move: a soldier's march whose search has opened this many tiles without arriving is kept and gone on | {way: 20000, spot: 100, stroll: 500, weight: 1, long: 32, wlong: 2, climb: 1, far: 200000, cell: 16, forget: 5, keep: 4096, lane: 4000, slic | QBL; N112; N446; N447; N792; N721; N925; N972 |
+| D229 | weather by one intensity I, 0 to 1, drawn at a wet spell's start (QCL): the drops drawn on the glass, the biggest falling glass px/s across the screen whatever  | {pool: 240, glass: 420, rain: {most: 50, n0: 4.1, exp: -0.21, dMin: 0.5, dMax: 4, beta: 2.24, pow: 0.75, mp: {a: 0.072, b: 0.88}}, snow: {mo | QCL; QJ; QK; N9; N10; N180; N182; N183; N184; N186; N187; N185; N210; N211; N212; N213; N214; N282; N1185 |
+| D230 | (slice, Dec 28, v300, E3897, N972; tuning, Claude's, his to move: a soldier's march whose search has opened this many tiles without arriving is kept and gone on | {way: 20000, spot: 100, stroll: 500, weight: 1, long: 32, wlong: 2, climb: 1, far: 200000, cell: 16, forget: 5, keep: 4096, lane: 4000, slic | QBL; N112; N446; N447; N792; N721; N925; N972; N13; N1228 |
 | D228 | the share of a blow a soldier takes before its armour research, which keeps the lowest share it reaches (Mid's stats armor) | 1 | QCA; N176 |
-| D231 | a soldier's nerve, 1 when steady (Albert, Nov 10 18:55: soldiers ran like big babies; measured 10 v 10, the first ran at 7.8 s with one dead a side: a blow no l | {full: 1, kill: 0.04, odds: 0.02, crowd: 10, outnumbered: 1.5, tau: 15, shelter: 1.5, shelterR: 6, routHit: 1.5, after: 0.6, wild: 0.5, flee | QAI; QP; QAO; N188; N76; N16 |
+| D231 | a soldier's nerve, 1 when steady (Albert, Nov 10 18:55: soldiers ran like big babies; measured 10 v 10, the first ran at 7.8 s with one dead a side: a blow no l | {full: 1, kill: 0.04, odds: 0.02, crowd: 10, outnumbered: 1.5, tau: 15, shelter: 1.5, shelterR: 6, routHit: 1.5, after: 0.6, wild: 0.5, flee | QAI; QP; QAO; N188; N76; N16; N1025 |
 | D232 | where a blow comes from: a comrade within cover tiles on that side covers it; the line's facing sums those within line tiles; a blow is from behind past the beh | {cover: 3, line: 4, cos: 0.5, behind: -0.5, melee: 2} | QBO; N188 |
 | D233 | a building that falls pays its destroyer this share of its price (Mid's PLUNDER) | 0.25 | N188 |
-| D234 | blades brittle in frost and rusted in rain or snow strike this much less, less each research's share (Mid's CLIMATE.wear; Tempering, Oiled steel) | 0.15 | QCA; N188 |
+| D234 | blades brittle in frost and rusted in rain or snow strike this much less, less each research's share (Mid's CLIMATE.wear; Tempering, Oiled steel) | 0.15 | QCA; N188; N1060 |
 | D235 | a soldier at home fights within this many tiles of its post or its Town Center (Mid's YARD) | 32 | N188 |
 | D236 | a shooter reloading steps back back tiles from a blade within near, for hold seconds (Mid's KITE) | {near: 4.5, back: 2.8, hold: 0.5} | N188 |
 | D237 | (Dec 22, P18 item 172; his N804: "The town center isn't a place for healing": no longer read by the game; a man at rest mends anywhere above the wounds line, D7 | {r: 7} | QP; N188; N16 |
 | D238 | a soldier's choice of foe: its side within group tiles add their power (Lanchester); a foe that cannot hurt still counts least; it keeps a foe within leash × it | {group: 6, least: 0.1, leash: 1.4, temper: {hold: 0, guard: 1, press: 2}, intent: {engage: 0, loose: 1, bld: 2}, step: 1, steps: [10, 1, 5], | QAG; QAF; N188; N36; N37; N983; N1009 |
 | D239 | the bases of shares that research moves and no shell holds (warm, push and twin since Nov 25, when the four dead research were wired: Chimney, Law code and Magi | {rest: 1, shelter: 1, garrison: 0.6, rout: 8, wear: 0, bld: 1, charge: 1, pace: 1, hold: 0, teach: 0, lesson: 1, zealsecs: 0, zealcost: 1, z | QCA; N188; N194; N195; N198; N223; N225 |
-| D240 | a squad's shape, each a trade (P15, his Dec 17 five: the Diamond trades nothing yet, his to set; the Shield wall wears the wall's trade, D248) (Loose, the War c | {line: {dmg: 1, hit: 1, spd: 1, vsRiders: 1, vsShot: 1}, wedge: {dmg: 1.15, hit: 1.1, spd: 1, vsRiders: 1, vsShot: 1}, square: {dmg: 1, hit: | N188; N565; N591 |
-| D241 | (Dec 2, N600) a man whose place cannot be stood on, or is taken, stands on the nearest free tile within shift tiles of it (tuning: a file and a bit, so he stays | {gap: 1.5, rows: 2, most: 14, yard: 2.4, block: 2.5, cols: 10, column: 3, choke: 3, ring: 6, face: [0, 1], shift: 2} | N188; N369; N600; N1001 |
+| D240 | a squad's shape, each a trade (P15, his Dec 17 five: the Diamond trades nothing yet, his to set; the Shield wall wears the wall's trade, D248) (Loose, the War c | {line: {dmg: 1, hit: 1, spd: 1, vsRiders: 1, vsShot: 1}, wedge: {dmg: 1.15, hit: 1.1, spd: 1, vsRiders: 1, vsShot: 1}, square: {dmg: 1, hit: | N188; N565; N591; N716 |
+| D241 | (Dec 2, N600) a man whose place cannot be stood on, or is taken, stands on the nearest free tile within shift tiles of it (tuning: a file and a bit, so he stays | {gap: 1.5, rows: 2, most: 14, yard: 2.4, block: 2.5, cols: 10, column: 3, choke: 3, ring: 6, face: [0, 1], shift: 2} | N188; N369; N600; N1001; N602 |
 | D242 | forming up: a soldier walking to its place in a drill stands and fights where it is when a foe will reach it before it reaches its place (its time to contact, d | {soft: 0.5, yield: [Foot, Archers, Riders, Engines]} | N188; N273 |
 | D243 | a squad's temper, Hold, Guard, Press: blows on it shake its nerve × nerve, it strikes × dmg, chases × chase (Mid's TEMPER) | [{nerve: 0.8, dmg: 1, chase: 1}, {nerve: 1, dmg: 1, chase: 1}, {nerve: 1.3, dmg: 1.1, chase: 1.3}] | N188 |
 | D244 | Muster: a squad's lack in one order at the War Council, cost times the price, the slowest kind's time shared by its buildings, times time (Mid's musterCost) | {cost: 2, time: 1.25} | N188 |
 | D245 | a missile's flight (QAJ): loosed at A5, stepped dt seconds, its speed found in tries halvings; drawn as its shot's picture (N388), turned along the last tail of | {dt: 0.01, tries: 24, tail: 0.12, dots: [1, 3], spark: 0.3, sparks: 40} | QAJ; N188; N39; N40; N388 |
-| D246 | a second press on a War switch (Hold, To the death) within again ms is the same press and is ignored (tuning, N600: at 49:08 of his v134 match two taps a game-s | {find: 30, hold: 250, show: 190, dbl: 320, ring: 26, move: 10, hit: 22, hitZ: 9, lift: 8, box: 12, ms: 1000, armed: 12, again: 1000} | N190; N582; N600; N968 |
+| D246 | a second press on a War switch (Hold, To the death) within again ms is the same press and is ignored (tuning, N600: at 49:08 of his v134 match two taps a game-s | {find: 30, hold: 250, show: 190, dbl: 320, ring: 26, move: 10, hit: 22, hitZ: 9, lift: 8, box: 12, ms: 1000, armed: 12, again: 1000} | N190; N582; N600; N968; N532; N1245 |
 | D247 | orders and missions (Mid's HUD, ARMY_STILL, routeK, ordersTick; distances Mid's px ÷ 10, in tiles): a fight is the hostile soldiers seen within near tiles of a  | {near: 14, lose: 0.4, clear: 0.5, smooth: 0.3, gap: 8, waves: 3, still: 2.5, aim: 56, home: 1.4, route: 3, least: 1, beat: 1, settle: 3, eve | QAF; QBL; QCB; N190 |
 | D248 | (P15) the shield wall is one shape, laid as D530's wall wherever it is called, from the Form tile or the old order; the War Director (Mid's DIRECT; Albert, Nov  | {wall: {shape: square, lay: wall}} | N190; N430 |
-| D249 | the charge (Mid's CHARGE): spd times the pace for secs s; then the pace drops to slow and settles back with time constant tired s (QP); the Charge order, its wa | {secs: 6, spd: 1.5, tired: 10, slow: 0.8} | QBT; QP; N190; N191; N16; N82; N572 |
+| D249 | the charge (Mid's CHARGE): spd times the pace for secs s; then the pace drops to slow and settles back with time constant tired s (QP); the Charge order, its wa | {secs: 6, spd: 1.5, tired: 10, slow: 0.8} | QBT; QP; N190; N191; N16; N82; N572; N72 |
 | D250 | fall back (Albert, Nov 21, N465; Mid's FALLBACK): the picked soldiers walk straight away from the nearest enemies within look tiles until they stand past those  | {look: 20, hit: 0.7, ranks: 4} | N190; N465 |
 | D251 | the choke (Mid's CHOKE): a gap held min to max files across, a file a rank's gap; the computer's (Mid's AB): with foot or more idle foot soldiers, not of the cl | {min: 1, max: 12, ai: {foot: 6, hold: 180, every: 240, min: 2, max: 10, step: 4, from: 15, files: 3, not: [Riders, Engines]}} | N190 |
-| D252 | the ambush (Mid's AMBUSH): cover is an open tile with forest within cover tiles, looked for within find tiles of the crosshair; a soldier within there tiles of  | {cover: 1, spring: 4.5, find: 9, there: 0.8, blow: 0.5, lure: 30, rally: 2.5, tow: 0.75, long: 90} | N190 |
+| D252 | the ambush (Mid's AMBUSH): cover is an open tile with forest within cover tiles, looked for within find tiles of the crosshair; a soldier within there tiles of  | {cover: 1, spring: 4.5, find: 9, there: 0.8, blow: 0.5, lure: 30, rally: 2.5, tow: 0.75, long: 90} | N190; N998; N603 |
 | D253 | the danger map, one a side on the walking grid (Mid's DANGER_R and dangerMap, distances ÷ 10 in tiles), drawn each beat [s, frame]: foe level within near tiles  | {near: 11, reach: 3, mem: 8, secs: 45, far: 20, keep: 8, pad: 1, foe: 3, scare: 1, unsafe: 2, cost: 3, beat: [2, 1], look: [0.67, 2]} | N192 |
 | D254 | villagers run for shelter (Mid's SHELTER, tiles): when a foe's soldier comes within flee (wide × flee once running), raid or more beasts or robbers do, or one h | {flee: 7, clear: 15, raid: 3, hurt: 6, wide: 1.6, tower: 22, look: [0.17, 0]} | QAO; N192 |
 | D255 | the Alarm (Mid's EMG, incomingTick, watchHome, drawRadar; tiles): Garrison's spare soldiers hold a line line tiles toward the danger, rows row apart, perRow a r | {line: 11, row: 1.2, perRow: 12, behind: 6, square: 2, away: 3, dir: 70, far: 52, group: 14, home: 34, again: 20, radar: 15, one: 1, split:  | N192 |
-| D256 | (Dec 22, P18 item 172: the Hospital holds 18, his number, N805: "the medical building should be able to do 18 people at a time"; the Medical tent 8, Claude's ca | {BTC1: 8, BW3: 5, BTC2: 10, BTC8: 3, BCT1: 2, BTC5: 8, BP6: 18} | N192; N798; N1007 |
+| D256 | (Dec 22, P18 item 172: the Hospital holds 18, his number, N805: "the medical building should be able to do 18 people at a time"; the Medical tent 8, Claude's ca | {BTC1: 8, BW3: 5, BTC2: 10, BTC8: 3, BCT1: 2, BTC5: 8, BP6: 18} | N192; N798; N1007; N1063 |
 | D257 | a finished Wonder that stands this many seconds wins for its side: 16:40, Age of Empires II's default of 200 years (Albert, Nov 14, N370: "They always win with  | 1000 | N192; N370 |
 | D258 | the fallen (Mid's SHARE_FALLEN, FALL, drawFallen): a side's army room × share is split among those left; a figure that dies in sight topples over drop s, a turn | {share: 0.5, secs: 1.4, drop: 0.35, fade: 0.7, turn: 0.5, most: 80, not: [Engines], by: 8, home: 300, last: 5} | N192; N980 |
 | D259 | a timed game warns when this many seconds are left, if it is no more than late s past (Mid's judge) | {at: [300, 60], late: 5} | N192 |
 | D260 | each villager's first job at the start, in order, the rest on rest (Mid's layMovers: the second on wood) | {jobs: [food, wood], rest: food} | N192 |
 | D261 | the marker for foes near your Town Center out of view (Mid's drawRadar, screen px): shown when the nearest is past edge of the screen's sides; kept m in, side f | {edge: 40, m: 30, side: 84, top: 80, foot: 40, r: 15, pulse: 2, beat: 6, tip: 24, back: 16, wing: 6, line: 1.5, under: 26, half: 0.5, least: | N192; N971 |
 | D262 | something of yours is hit: a glow round the screen's edge for secs s, from inner to outer of the screen's sides, at most alpha (Mid's drawHitGlow); red for a ri | {secs: 1.6, inner: 0.3, outer: 0.72, alpha: 0.55, stops: [0, 1]} | N192 |
-| D263 | Teach (Mid's TEACH): a soldier learns the newer kind its shell's teach slot names (Mid's TEACH_TO) at the School, seats a School at once; it stands for the newe | {seats: 4, mul: 1.5, tuition: 40} | N194 |
-| D264 | prisoners (Mid's PRISON, MORALE capAfter and capR, takePrisoner): a runner caught within r tiles after after s of its run is taken; its ransom is its price × ra | {secs: 180, ransom: 1, least: 40, after: 2, r: 1} | N194 |
+| D263 | Teach (Mid's TEACH): a soldier learns the newer kind its shell's teach slot names (Mid's TEACH_TO) at the School, seats a School at once; it stands for the newe | {seats: 4, mul: 1.5, tuition: 40} | N194; N1069 |
+| D264 | prisoners (Mid's PRISON, MORALE capAfter and capR, takePrisoner): a runner caught within r tiles after after s of its run is taken; its ransom is its price × ra | {secs: 180, ransom: 1, least: 40, after: 2, r: 1} | N194; N1062 |
 | D265 | a priest turns a foe (Mid's CONVERT, tiles): beside it within r for secs s (research: convert), then rests cd s; the room holds as for a recruit; left to himsel | {r: 4, secs: 12, cd: 60, auto: 8} | N194; N611 |
-| D266 | Zeal at the Temple (Mid's ZEAL): for cost gold (research: zealcost) the squad's soldiers strike × mul for secs s (research adds zealsecs); then the Temple rests | {cost: {gold: 60}, secs: 45, cd: 120, mul: 1.2, near: 12} | N194 |
-| D267 | spies and sabotage (Mid's SAB, the spy's stealth, BLD sab; tiles): a spy is seen by a foe's soldier within seen's first, by a foe's shooting building within its | {burn: 0.6, stall: 40, steal: 0.2, rest: 120, shown: 15, seen: [4.5, 14], far: 30, at: 1.4, look: 6, how: {BR1: burn, BCL1: burn, BCL2: burn | N194; N606; N610 |
+| D266 | Zeal at the Temple (Mid's ZEAL): for cost gold (research: zealcost) the squad's soldiers strike × mul for secs s (research adds zealsecs); then the Temple rests | {cost: {gold: 60}, secs: 45, cd: 120, mul: 1.2, near: 12} | N194; N1068 |
+| D267 | spies and sabotage (Mid's SAB, the spy's stealth, BLD sab; tiles): a spy is seen by a foe's soldier within seen's first, by a foe's shooting building within its | {burn: 0.6, stall: 40, steal: 0.2, rest: 120, shown: 15, seen: [4.5, 14], far: 30, at: 1.4, look: 6, how: {BR1: burn, BCL1: burn, BCL2: burn | N194; N606; N610; N1067 |
 | D268 | (Dec 22, P18 item 172: a healing building mends only the men inside it, at inside times its heal, D728; its r is no longer read; a Medic heals within her r as b | {US2: {heal: 3, r: 5.5}, BP6: {heal: 3, r: 9}, BTC5: {heal: 2, r: 7}} | QP; N194; N198 |
 | D269 | priests and medics walk with the army (Mid's followArmy, tiles): to the nearest soldier of their side out within r, back tiles behind it, once more than near fr | {r: 26, back: 2.4, near: 1} | N194 |
-| D270 | the Market: a bulk sale is bulk raw lots at once, each lot at the price the one before left (1,000 at a time, Albert, Nov 13, N350); a yield is traded by the ra | {lot: {raw: 100, good: 10}, worth: {food: 80, wood: 80, stone: 110, iron: 120}, sell: 0.8, buy: 1.25, sells: [food, wood, stone, iron, cloth | QAE; N195; N350; N385 |
+| D270 | the Market: a bulk sale is bulk raw lots at once, each lot at the price the one before left (1,000 at a time, Albert, Nov 13, N350); a yield is traded by the ra | {lot: {raw: 100, good: 10}, worth: {food: 80, wood: 80, stone: 110, iron: 120}, sell: 0.8, buy: 1.25, sells: [food, wood, stone, iron, cloth | QAE; N195; N350; N385; N1045; N897 |
 | D271 | the going price: × (Q/Q0)^(−1/eps), Q/Q0 the stock against its normal (q0 of a raw yield, of a good), never under least; the price kept within floor and cap; th | {eps: {food: 0.5, wood: 0.8, stone: 1, iron: 1, wool: 0.8, cloth: 1.2, beer: 0.8, spice: 1.5}, q0: {raw: 1000, good: 100}, tau: 100, floor:  | QAE; QP; N34; N195 |
-| D272 | the goods, made, stored and carried beside the five yields: base, a good's gold at a Market next door; wool raw (made into cloth, never sold); spice not made he | {wool: {base: 2, raw: true}, cloth: {base: 7}, beer: {base: 5}, spice: {base: 9, buy: 5}} | N195 |
-| D273 | debasing the coin at a Mint: debase gold at once, and every Market price × price for the rest of the game; sound coin × sound (Mid's MINT; Rome's denarius) | {debase: 600, price: 1.3, sound: 1} | N195 |
-| D274 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {age: 3, back: 1.4, term: 0.25, lost: 0.2, max: 3, sizes: [100, 250, 500]} | QCF; N195 |
+| D272 | the goods, made, stored and carried beside the five yields: base, a good's gold at a Market next door; wool raw (made into cloth, never sold); spice not made he | {wool: {base: 2, raw: true}, cloth: {base: 7}, beer: {base: 5}, spice: {base: 9, buy: 5}} | N195; N1045; N897 |
+| D273 | debasing the coin at a Mint: debase gold at once, and every Market price × price for the rest of the game; sound coin × sound (Mid's MINT; Rome's denarius) | {debase: 600, price: 1.3, sound: 1} | N195; N1076 |
+| D274 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {age: 3, back: 1.4, term: 0.25, lost: 0.2, max: 3, sizes: [100, 250, 500]} | QCF; N195; N1042 |
 | D275 | the Bank: each minute, the gold held × the interest research gives, whole, at most cap (Mid's BANK_CAP, bankTick) | {cap: 40} | QCF; N195 |
-| D276 | what a shop makes, from what in store, at what rate a second for its one worker: the Workshop cloth from wool or beer from food, the Mint gold from stone, the F | {BI8: {cloth: {from: {wool: 2}, rate: 0.12}, beer: {from: {food: 3}, rate: 0.15}}, BI6: {gold: {from: {stone: 1}, rate: 0.2}}, BI7: {iron: { | N195; N579 |
+| D276 | what a shop makes, from what in store, at what rate a second for its one worker: the Workshop cloth from wool or beer from food, the Mint gold from stone, the F | {BI8: {cloth: {from: {wool: 2}, rate: 0.12}, beer: {from: {food: 3}, rate: 0.15}}, BI6: {gold: {from: {stone: 1}, rate: 0.2}}, BI7: {iron: { | N195; N579; N1073; N761 |
 | D277 | Learning by doing: once learned, each farm, tree farm, quarry, mint or foundry of a side past the first adds per to all of its kind, at most cap of them (Mid's  | {base: 1, per: 0.05, cap: 4, kinds: [BCL1, BCL2, BCL4, BI6, BI7]} | QAB; N30; N195 |
-| D278 | trade (Mid's LOAD, CARAVAN, TRADE_CAP, TRADE_DIV, POST, PLACES.stop, ÷ D12 in tiles): a caravan carries load, of a yield only what passes keep in store, at leas | {load: 20, keep: 600, least: 1, carried: [cloth, beer, spice, food, wood, stone, iron], wares: [cloth, beer, spice], want: 1.5, per: 100, fa | QCE; N195; N197; N382 |
-| D279 | the war camp (Mid's CAMP, its reaches ÷ D12 in tiles): soldiers raise its pieces at build of a villager's hands (Field logistics brings them to one), mend a pie | {build: 0.6, extra: 0.25, home: 0.5, burn: 1, burns: tree, supply: 600, load: 200, fee: 2, per: 10, reach: 12, wear: 0.03, mend: 0.6, keep:  | QP; N198; N199 |
+| D278 | trade (Mid's LOAD, CARAVAN, TRADE_CAP, TRADE_DIV, POST, PLACES.stop, ÷ D12 in tiles): a caravan carries load, of a yield only what passes keep in store, at leas | {load: 20, keep: 600, least: 1, carried: [cloth, beer, spice, food, wood, stone, iron], wares: [cloth, beer, spice], want: 1.5, per: 100, fa | QCE; N195; N197; N382; N1045; N897 |
+| D279 | the war camp (Mid's CAMP, its reaches ÷ D12 in tiles): soldiers raise its pieces at build of a villager's hands (Field logistics brings them to one), mend a pie | {build: 0.6, extra: 0.25, home: 0.5, burn: 1, burns: tree, supply: 600, load: 200, fee: 2, per: 10, reach: 12, wear: 0.03, mend: 0.6, keep:  | QP; N198; N199; N200; N992 |
 | D287 | the war camp's two sizes (Albert, Nov 5 11:16 (7); Mid's outpost and camp, 38-camps campLayout): each opens in its first age (one, two from the age after); the  | {small: {first: 1, reach: 9, spots: [[BTC5, -6, 0], [BTC6, -3, 0], [BTC7, 0, 0], [BI5, 3, 0], [BTC8, 6, 0]]}, large: {first: 2, tech: campwa | N198; N199; N200 |
-| D280 | field traps (off: the loop is not called until the Natives lay traps, Albert, Nov 27: traps parked, the code turned off; audit N6) (Mid's trapsTick, CALTROPS, S | {scout: 6, r: 1, beat: [0.3333, 5], kinds: {pit: {hurt: {foot: 0.4, horse: 0.4}, stuck: {foot: 4, horse: 4}}, net: {take: {not: [Engines]}}, | N198; N199 |
-| D281 | relations (Mid's NOTICE, judgeEnvoy, PEACE.truce, overlordWhy, sendHelp): war comes notice s after it is declared (no ambush from peace); an envoy is heard with | {notice: 30, at: 3, peace: 0.6, weak: 0.3, strong: 0.7, truce: {gold: 120, odds: 2, round: 10}, overlord: 2, help: {keep: 0.5}} | QAF; N198; N199 |
+| D280 | field traps (off: the loop is not called until the Natives lay traps, Albert, Nov 27: traps parked, the code turned off; item 6 of that day's audit) (Mid's trap | {scout: 6, r: 1, beat: [0.3333, 5], kinds: {pit: {hurt: {foot: 0.4, horse: 0.4}, stuck: {foot: 4, horse: 4}}, net: {take: {not: [Engines]}}, | N198; N199; N1071; N996 |
+| D281 | relations (Mid's NOTICE, judgeEnvoy, PEACE.truce, overlordWhy, sendHelp): war comes notice s after it is declared (no ambush from peace); an envoy is heard with | {notice: 30, at: 3, peace: 0.6, weak: 0.3, strong: 0.7, truce: {gold: 120, odds: 2, round: 10}, overlord: 2, help: {keep: 0.5}} | QAF; N198; N199; N201 |
 | D282 | a wild group's regard for each side (Mid's REGARD), on scale: it starts at regard0; at peaceAt the group leaves the side be, under it the group is a foe; at all | {regard0: 20, peaceAt: 40, allyAt: 70, slack: 10, pull: 0.1, hitCost: 2, hitGap: 3, warCost: 20, giftMax: 300, giftStep: 50, danegeld: 0.5,  | QCD; N198; N199; N201; N914 |
-| D283 | vassals and tribute (Mid's VASSAL, DEMAND, makeVassal, surrenderWhy, rebel, vassalTick; its fair TAX row as the one tribute: Albert, Nov 5 11:16 (2), the tax ra | {r: 45, tau: 195, garrison: 0.5, garrisonMax: 15, kill: 1, protectMax: 20, decay: 0.98, gift: [60, 150], giftShare: 0.1, giftFrom: 50, giftA | QCG; QP; N198; N199 |
+| D283 | vassals and tribute (Mid's VASSAL, DEMAND, makeVassal, surrenderWhy, rebel, vassalTick; its fair TAX row as the one tribute: Albert, Nov 5 11:16 (2), the tax ra | {r: 45, tau: 195, garrison: 0.5, garrisonMax: 15, kill: 1, protectMax: 20, decay: 0.98, gift: [60, 150], giftShare: 0.1, giftFrom: 50, giftA | QCG; QP; N198; N199; N1077 |
 | D288 | the loyalty a lord's building buys near a vassal's Town Center (Mid's BLD invest: a house, farm, store, tower, market, baths, theatre, tavern, town, castle, pas | {BR1: 1, BCL1: 2, BI4: 2, BW3: 6, BCR1: 10, BP4: 5, BP5: 6, BCR2: 4, BTC1: 15, BTC2: 20, BCL3: 2, BP10: 6, BCT1: 6, BI6: 6, BP9: 3} | QCG; N198; N199 |
 | D284 | Dynamic Diplomacy (Mid's LEAGUE): with least sides standing, when the leader's score is lead × the next best's the others (not the player, not its vassals) ally | {lead: 1.4, release: 1.15, least: 3, floor: 1} | N198; N199 |
 | D285 | the computer's relations (Mid's aiDiplomacy, allyDuty and peaceAll): losing at war (odds under peace, fewer than its personality's waveMin soldiers) it asks pea | {lift: 0.15, peace: 0.3, stand: 0.5, allyAt: 600, envoy: 180, help: {gap: 30, near: 32, stay: 20}} | QAF; N198; N199; N202 |
@@ -3505,10 +3842,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D289 | (v315, E3942: quit is read on the living men of every ally's wave at the same foe together, as the wave was sent on their joint odds, and never above fade of th | {broke: 0.35, stall: 45, step: 3, fight: 30, cool: 180, threat: 0.75, settle: 0.4, full: 2, wonder: 4, riders: Riders, lost: 10, losing: 0.5 | QAF; N202; N600; N676; N954; N957; N978; N1002; N1024; N1028 |
 | D290 | a computer saving for an age (Mid's SAVE): progress counts in steps of the age's price; stall s without one and it spends freely for spend s | {step: 0.02, stall: 90, spend: 45} | N202 |
 | D291 | (Dec 24, E3649, the audit's fairness A4 and A5: wallMen, the most shooters a computer posts on its own wall walk when foes stronger than its men come near its s | {site: 3, drop: {crew: 2, near: 11}, mill: 3, threat: 40, scout: {at: 60, food: 200}, line: 2, spare: 50, extra: 250, tower: {stone: 120, ou | QCM; QCN; N202; N370; N385; N796; N852 |
-| D292 | (N26: the night's wash and the weather's veil together never hide more than stops photographic stops of the picture, a quarter of the light left: film's day for | {month: 29.53, twilight: 12, dark: 1.1, cast: 0.07, stops: 2} | QB; QC; QCO; N2; N203; N327 |
+| D292 | (build n26: the night's wash and the weather's veil together never hide more than stops photographic stops of the picture, a quarter of the light left: film's d | {month: 29.53, twilight: 12, dark: 1.1, cast: 0.07, stops: 2} | QB; QC; QCO; N2; N203; N327 |
 | D293 | the sky told ahead (Weather signs): a forecast step is step s (Mid's minute, WX_EVERY), the chain rolled that far ahead in game hours; the chain's odds told in  | {step: 60, tenths: 10} | QH; N7; N203 |
-| D294 | the ground remembers (KI15, KI3): every unit-second walked on a square of cell tiles (a tile, so a path is as wide as the feet that make it, B24) deepens its ru | {cell: 1, n0: 300, deep: 1, tau: 600, heal: [10, 7], pow: 0.5} | QS; QP; N20; N203 |
-| D295 | a flood (KI4): the water stands rise tiles over every shore for secs s; flood water is waded only with Levees, and a finished building whose middle stands withi | {secs: 90, rise: 4, hit: 0.004, beat: [1, 11], say: [10, 13], show: 0.55} | N203 |
+| D294 | the ground remembers (KI15, KI3): every unit-second walked on a square of cell tiles (a tile, so a path is as wide as the feet that make it, B24) deepens its ru | {cell: 1, n0: 300, deep: 1, tau: 600, heal: [10, 7], pow: 0.5} | QS; QP; N20; N203; N267 |
+| D295 | a flood (KI4): the water stands rise tiles over every shore for secs s; flood water is waded only with Levees, and a finished building whose middle stands withi | {secs: 90, rise: 4, hit: 0.004, beat: [1, 11], say: [10, 13], show: 0.55} | N203; N1091 |
 | D296 | the sky band along the top (Mid's SKY and drawSky), and a wash over the glass shows from least: h of the glass high, at most h px, at base strength fading down; | {h: [0.16, 110], base: 0.6, dusk: 4, least: 0.005, cast: [0.55, 0.7], clouds: {n: 7, speed: [6, 3], calm: 0.4, x: [173, 240, 120], y: [8, 9] | N203 |
 | D297 | ripples on the lakes (Mid's drawLakeRipples): n a lake, the i-th at angle i × turn + spin × t, out at (from + span × ((i × step + drift × t) mod 1)) of the shor | {n: 18, turn: 2.4, spin: 0.05, from: 0.25, span: 0.6, step: 0.37, drift: 0.02, w: 6, lift: 2, line: 1.2} | N203 |
 | D298 | rain rings on the ground (Mid's drawRainRings): on a grid of cell units, one cell in show holds a ring at full rain (fewer as the rain eases), growing from r[0] | {cell: 120, zoom: 1.2, show: 3, rate: 1.6, r: [1, 4, 10], line: 1} | N203 |
@@ -3516,127 +3853,127 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D300 | the plots a computer builds and what each makes (Mid's PLOTS): one at a time, no more than its hands on that yield, when the plot's rate beats the best wild fin | {BCL1: food, BCL2: wood, BCL4: stone, BI6: gold, BI7: iron} | QCM; QV; N202 |
 | D337 | the tower a computer raises toward the middle (Mid's tower, not the castle) | BW3 | N202 |
 | D302 | the places to train a computer adds a second of when every one's line is full (Mid's barracks, range, stable) | [BM1, BM2, BM3] | N202 |
-| D303 | the computers' three personalities, one brain (Mid's PERS): of, the personality of each side; goals, what its hands work toward first; mix, its share of village | {of: [null, aggr, bal, fort], aggr: {goals: [army, age, build], extraBarracks: 1, armyCap: 34, waveMin: 5, bold: 0.5, guard: 0.15, raid: 3,  | N202; N203; N222 |
+| D303 | the computers' three personalities, one brain (Mid's PERS): of, the personality of each side; goals, what its hands work toward first; mix, its share of village | {of: [null, aggr, bal, fort], aggr: {goals: [army, age, build], extraBarracks: 1, armyCap: 34, waveMin: 5, bold: 0.5, guard: 0.15, raid: 3,  | N202; N222 |
 | D304 | (v253: reads, whether the computers read the strength map, ai.reads; on Hard alone, by his ruling of Dec 25, N902: "a hard only", a knowing exception to the lin | [{react: 2, safe: 360, reads: false}, {react: 1, safe: 0, reads: false}, {react: 0.5, safe: 0, reads: true}] | N202 |
-| D305 | the finds of the wild (Mid's FINDS): each find's guards (kind, how many, laid on a ring ring tiles round it), what the first side to touch it within take tiles  | {rows: {MG4: {guard: [MW4, 2], got: {food: 100, gold: 150}}, MG1: {guard: [MH1, 3], got: {gold: 50}, tech: true}, MG2: {guard: [MH3, 2], got | QAH; N205 |
-| D306 | a wayfarer every every seconds from the middle of one of the land's edges (edge tiles in, the next edge each time) to the far one; the first unit of a side with | {every: 240, edge: 6, meet: 2.2, food: 50, code: MH5, joins: {MH5: 1, MH7: 3}, gap: 0.6} | N205 |
+| D305 | the finds of the wild (Mid's FINDS): each find's guards (kind, how many, laid on a ring ring tiles round it), what the first side to touch it within take tiles  | {rows: {MG4: {guard: [MW4, 2], got: {food: 100, gold: 150}}, MG1: {guard: [MH1, 3], got: {gold: 50}, tech: true}, MG2: {guard: [MH3, 2], got | QAH; N205; N1078; N1085; N1086; N1083 |
+| D306 | a wayfarer every every seconds from the middle of one of the land's edges (edge tiles in, the next edge each time) to the far one; the first unit of a side with | {every: 240, edge: 6, meet: 2.2, food: 50, code: MH5, joins: {MH5: 1, MH7: 3}, gap: 0.6} | N205; N1084 |
 | D307 | the robbers' raids (Mid's NATIVE raids, natRaid): none before from s (Easy adds its safe time), then a wait drawn between gap (halved by horde under the Outlaws | {from: 600, gap: [180, 480], horde: 2, n: 2, secs: 45, load: 2, guard: 1, group: 6, beat: 0.5, again: [1, 600], camp: MG7, first: 0.5} | QAR; QAF; N205; N274 |
-| D308 | the events (Mid's EV_MEAN, EV_MIN, EV_WARN, EVENTS, EV): one at a time; the next after min s plus a Poisson wait of mean − min (QM), told warn s ahead, then run | {mean: 120, min: 30, warn: 12, retry: 30, edge: [4, 30], wild: [20, 6, 42, 30], rows: {stampede: {secs: 30, n: 10, herd: MW8, spread: 4, tra | QM; QT; N205; N252; N676 |
+| D308 | the events (Mid's EV_MEAN, EV_MIN, EV_WARN, EVENTS, EV): one at a time; the next after min s plus a Poisson wait of mean − min (QM), told warn s ahead, then run | {mean: 120, min: 30, warn: 12, retry: 30, edge: [4, 30], wild: [20, 6, 42, 30], rows: {stampede: {secs: 30, n: 10, herd: MW8, spread: 4, tra | QM; QT; N205; N252; N676; N1078; N1079; N1080; N1081; N1082; N1083; N1084; N1093; N13; N1094 |
 | D309 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {pts: {hard: 3, starve: 2, winter: 2, drought: 2, horde: 3, plague: 2}, lot: 0.5, base: 1, per: 10, horde: {min: 1200, mean: 1800, warn: [0. | QM; N205 |
-| D310 | fire (Mid's FIRE, FIRE_SMOKE, FIREARMS, ignite, fireTick): a burning wooden building loses burn of its health a second for its fire's strength; every check s it | {rate: 0.12, grow: 20, near: 1, reach: 4, burn: 0.02, check: 3, douse: 0.2, crew: 2, run: 6, smoke: 0.008, eta: [1, -2.59, 5.11, -3.52], mos | QT; QU; QM; QDF; N206; N21; N22; N865 |
-| D311 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {every: 60, risk: 0.06, sickFor: 60, R0: 2, plagueR0: [1, 1.5], death: 0.004, plagueDeath: [1, 4], cure: 0.3, plague: [0.15, 0.45], plagueCa | QAQ; QM; N206; N47; N48; N397; N854 |
-| D312 | (Dec 21, P31 item 155: a wall tower stands 14 m, the wall's 8 m and the 20 feet the Aurelian towers rose above their wall, N813) (Dec 21, P31 item 152: a wall a | {h: {keep: 34, house: 16, farm: 1, treefarm: 1, mill: 18, store: 20, lumber: 14, mining: 14, barracks: 22, wall: 64, pit: 0, net: 0, stakes: | QAL; QAM; N208; N41; N808; N810; N813 |
+| D310 | fire (Mid's FIRE, FIRE_SMOKE, FIREARMS, ignite, fireTick): a burning wooden building loses burn of its health a second for its fire's strength; every check s it | {rate: 0.12, grow: 20, near: 1, reach: 4, burn: 0.02, check: 3, douse: 0.2, crew: 2, run: 6, smoke: 0.008, eta: [1, -2.59, 5.11, -3.52], mos | QT; QU; QM; QDF; N206; N21; N22; N865; N1013; N243 |
+| D311 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {every: 60, risk: 0.06, sickFor: 60, R0: 2, plagueR0: [1, 1.5], death: 0.004, plagueDeath: [1, 4], cure: 0.3, plague: [0.15, 0.45], plagueCa | QAQ; QM; N206; N47; N48; N397; N854; N1092 |
+| D312 | (Dec 21, P31 item 155: a wall tower stands 14 m, the wall's 8 m and the 20 feet the Aurelian towers rose above their wall, N813) (Dec 21, P31 item 152: a wall a | {h: {keep: 34, house: 16, farm: 1, treefarm: 1, mill: 18, store: 20, lumber: 14, mining: 14, barracks: 22, wall: 64, pit: 0, net: 0, stakes: | QAL; QAM; N208; N41; N808; N810; N813; N1089; N996; N992 |
 | D314 | the small map (Mid's MINI_K, drawMini, miniIncoming, miniAt): px square, gap from the top and the edge; a finger that moves pan is looking; a seat's star (outer | {px: 172, gap: 6, pan: 8, seat: [7.5, 3, 10], bld: [2, 3.5, 5], big: 5, dot: 2, find: 3, line: 1, view: 1.5, inc: {beat: 350, r: [9, 6], dot | N208 |
 | D315 | (v187: the sea and sky px are counted from the sea's rim, D489 show, no longer from the board's edge) the camera's glide (Mid's spring, CAM_W): a critically dam | {w: 9, stop: 0.3, sea: 48, sky: 160} | QAW; N208; N57 |
-| D316 | every flame (Mid's FLAME): its power p, colour temperature K (kelvin), size on the glass s, and whether it is covered (a covered flame keeps its light in rain) | {candle: {p: 1, K: 1850, s: 0, covered: true}, lantern: {p: 4, K: 2000, s: 1.4, covered: true}, torch: {p: 9, K: 1900, s: 2.4}, hearth: {p:  | QF; QAU; N208; N54 |
-| D317 | a torch by every door, lit from the start, two on a building four tiles wide or more (Albert, Nov 10, #26); a flame's glow falls by the inverse-square law (QCU) | {two: 4, k: 12, wet: 0.4, a: 0.22, falloff: [8, 0.15], dark: 0.05, rain: 0.3, hurt: 0.5, night: 0.5, lamp: [0.6, 0.5], door: 3, hearth: [hou | QAU; QAT; QCV; QCU; N208; N54; N309; N307; N312 |
+| D316 | every flame (Mid's FLAME): its power p, colour temperature K (kelvin), size on the glass s, and whether it is covered (a covered flame keeps its light in rain) | {candle: {p: 1, K: 1850, s: 0, covered: true}, lantern: {p: 4, K: 2000, s: 1.4, covered: true}, torch: {p: 9, K: 1900, s: 2.4}, hearth: {p:  | QF; QAU; N208; N54; N1095 |
+| D317 | a torch by every door, lit from the start, two on a building four tiles wide or more (Albert, Nov 10, #26); a flame's glow falls by the inverse-square law (QCU) | {two: 4, k: 12, wet: 0.4, a: 0.22, falloff: [8, 0.15], dark: 0.05, rain: 0.3, hurt: 0.5, night: 0.5, lamp: [0.6, 0.5], door: 3, hearth: [hou | QAU; QAT; QCV; QCU; N208; N54; N309; N307; N165 |
 | D318 | a black body's colour by temperature (Mid's kelvinRGB, Tanner Helland's fit to the CIE locus, 1000 to 40000 K): t = K / t; red full to the knee, then r0 (t − r1 | {t: 100, knee: 66, low: 19, r: [329.698727446, 60, -0.1332047592], g: [99.4708025861, -161.1195681661, 288.1221695283, 60, -0.0755148492], b | QF; N208; N209; N54 |
 | D319 | theatrics (Mid's popC, celebrate, ripple, ripDraw, drawFlash): the pop's swell and its seconds, a unit's born pop; a finished building glows for secs at alpha;  | {pop: [0.16, 0.6], born: 0.4, glow: [8, 0.32], rip: [0.25, 6, 18, 2], ease: 3, ms: 1000, flash: [0.9, 0.55], calm: 0.34, wave: [0.06, 1.2, 0 | N256; N257; N208 |
 | D320 | (Dec 2, N600) state: a soldier on Hold has a second ring inside his own at inner of its size (tuning: a little over half, so the two read as two at the smallest | {foot: 1.6, pick: 2.2, halo: {out: 3, line: 1.8, blur: 6}, ring: {person: 7, horse: 11, elephant: 15, engine: 15, scout: 7, fboat: 27, wboat | QAV; QAT; N208; N287; N588; N600 |
 | D321 | (res: the picture's pixels at each level, a share of the screen's own (capped at 2x): full at every level, so the picture never goes soft to save frames, and lv | {tau: 0.3, slow: 0.72, fast: 0.42, ms: 1000, shed: 2, climb: 10, fps: 30, slack: 0.8, top: 4, half: 0.5, res: [1, 1, 1, 1, 1], lv: {shadows: | N208; N238; N282; N283 |
-| D322 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {years: 0.25, stand: {after: 90, keep: 0.5}, crown: {bld: 8, laurel: 5, people: 1}, chron: 80, quiet: 30} | N222; N201 |
-| D323 | the mail (Mid's MSG): a line shows for its reading time (D read; Albert, Nov 10, N17 #18), a line that comes while another shows waits its turn, the last page o | {merge: 30, keep: 30, page: 6} | N223 |
-| D324 | how news reaches you (Mid's TELL ÷ D12, NEWS_EVERY): a place in sight is told now; a fight within hear tiles of your people is heard (× gun from the gunAge on), | {near: 32, far: 90, hear: 38, gun: 2, gunAge: 4, foot: scout, ride: post, ridesAt: 2, every: 150, after: 60, levels: {near: 1, far: 2, ally: | QCH; N223 |
+| D322 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {years: 0.25, stand: {after: 90, keep: 0.5}, crown: {bld: 8, laurel: 5, people: 1}, chron: 80, quiet: 30} | N222 |
+| D323 | the mail (Mid's MSG): a line shows for its reading time (D read; Albert, Nov 10, build n17 #18), a line that comes while another shows waits its turn, the last  | {merge: 30, keep: 30, page: 6} | N223 |
+| D324 | how news reaches you (Mid's TELL ÷ D12, NEWS_EVERY): a place in sight is told now; a fight within hear tiles of your people is heard (× gun from the gunAge on), | {near: 32, far: 90, hear: 38, gun: 2, gunAge: 4, foot: scout, ride: post, ridesAt: 2, every: 150, after: 60, levels: {near: 1, far: 2, ally: | QCH; N223; N1088; N774 |
 | D325 | the milestones and tips (Mid's MS_TEST, goldTight, NEEDS, advise, L): looked at on D328's beat, one a look; mud and snow past their share, a slip within slip s; | {mud: 0.5, snow: 0.5, slip: 20, gold: 50, full: 300, villagers: 6, wood: [3, 80, 2], idle: 20, barracks: 75, spear: [3, 600], age: 10, defic | N224 |
 | D327 | the peace beat: every second, phase 2 frames (Mid's tick % 30 === 2: peaceTick, postTick, newsTick) | [1, 2] | N222; N223 |
 | D328 | the lesson beat: every 3 s, phase 7 frames (Mid's tick % 90 === 7: milestoneTick) | [3, 7] | N224 |
-| D329 | the land's character (Mid's LAND): one of rows rolled a game on a dice of its own (seed: the game's seed XOR this, so the roll moves no other draw), the same in | {seed: 1013904223, rows: {fertile: {amt: {food: 1.4, wood: 1, stone: 0.8, gold: 1, iron: 1}, extra: bush}, timber: {amt: {food: 1, wood: 1.3 | N229 |
+| D329 | the land's character (Mid's LAND): one of rows rolled a game on a dice of its own (seed: the game's seed XOR this, so the roll moves no other draw), the same in | {seed: 1013904223, rows: {fertile: {amt: {food: 1.4, wood: 1, stone: 0.8, gold: 1, iron: 1}, extra: bush}, timber: {amt: {food: 1, wood: 1.3 | N229; N648 |
 | D330 | the scenarios (Mid's SCENARIOS): an age, a store at least this, research with what it waits on, (hold, v279, E3808: the match is won by standing when its length | {open: {}, siege: {age: 3, store: {food: 1200, wood: 900, stone: 900, gold: 500, iron: 150}, techs: [masonry, greattower], rel: war, blds: [ | N229; N979 |
 | D331 | (Albert, Nov 11: one slot, in IndexedDB db/store; N322) the save (Mid's saveGame): its place on the phone, one place per build folder, in slots that roll (the n | {key: fk.save, db: first-keep, store: saves, slots: 1, now: now, fight: 60, fail: 60, tags: {ref: @, map: $M, set: $S, num: $N, base: #, own | N230; N302 |
-| D336 | a quarry's stone a second, to its one worker, never running out (Mid's quarry) | 0.45 | N235 |
+| D336 | a quarry's stone a second, to its one worker, never running out (Mid's quarry) | 0.45 | N235; N1096 |
 | D339 | the slow work (a computer's turn) is done in slices from one queue, each in turn, at most slices a frame, each resuming where it stopped; counted in slices, not | {slices: 4} | QCR; N236; N237 |
-| D332 | the save beat: every 60 s, phase 5 frames, off the other beats' frames (N23, Gemini audit 2: a save writes about 565 KB, a hitch every 10 s on a phone; the game | [60, 5] | N230; N320 |
+| D332 | the save beat: every 60 s, phase 5 frames, off the other beats' frames (build n23, Gemini audit 2: a save writes about 565 KB, a hitch every 10 s on a phone; th | [60, 5] | N230; N320 |
 | D333 | the test field (?test, Mid's testField): Mid's seed, every store, the age and the War Council's ladder; you and one rival at war, each army in rows of a kind at | {seed: 11, store: 5000, age: 2, techs: [engage, command, formations], army: [[150, [[UM1, 10], [UM2, 8], [UM10, 4], [UM5, 2]]], [750, [[UM1, | N229 |
 | D340 | the draw rate at rest (SoRen's tick: 50 ms a frame live, 150 ms idle, 250 ms dark): paused, at the end, or with nothing moving (no page rests the world now: the | {idle: 15, dark: 4} | N238; N369; N776; N779 |
 | D335 | (v252: noRedo, the buttons a replay does not press again, because they leave the match or the page or only make a sound, E3753) (v145: a line of news folds into | {row: 60, taps: fk.taps, orders: 100000, news: 100000, fold: 6, within: 30, errors: 60, stack: 4, part: 30000, say: [no way, broke, cleared] | N230; N431; N440; N584; N587; N592; N864; N876 |
 | D341 | the day's fraction at which the sun stands highest: a match opens at sunrise on the spring equinox (the year begins at declination 0, March 21; sunrise at hour  | 0.25 | QA; N240; N250 |
-| D348 | how the ground takes the light and meets the water: a slope leans warm to the sun or cool to the sky by its lean, at most lean (one light law with the buildings | {lean: 0.12, face: -0.28, steep: 4, seam: 0.6, mask: 4, foam: 0.6, moss: 0.28} | N258; N260; N300 |
+| D348 | how the ground takes the light and meets the water: a slope leans warm to the sun or cool to the sky by its lean, at most lean (one light law with the buildings | {lean: 0.12, face: -0.28, steep: 4, seam: 0.6, mask: 4, foam: 0.6, moss: 0.28} | N258; N260 |
 | D347 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | 0.75 | N250 |
 | D345 | (Albert, Nov 22 19:58, N568: too many trees: the top trees a corner 2586 → 1550, four in ten fewer; this takes back part of his Nov 10 tripling; tuning) (Albert | {size: [0.85, 0.3], solid: 3, broad: 1.6, step: 26, jitter: 6, trees: 1550, edge: 40, home: 130, path: 34, bends: 3, wander: 70, field: {k:  | N256; N249; N362; N363; N398; N399 |
-| D343 | (N26, Albert Nov 11: his phone ran hot and froze: a slow phone stacked six catch-up steps on every frame and never rested; now the steps of one frame stop once  | {hz: 30, catchup: 6, cap: 0.1, budget: 12} | N112 |
+| D343 | (build n26, Albert Nov 11: his phone ran hot and froze: a slow phone stacked six catch-up steps on every frame and never rested; now the steps of one frame stop | {hz: 30, catchup: 6, cap: 0.1, budget: 12} | N112 |
 | D344 | the match speeds, under the pause (Base's ×1 ×2 ×3, SoRen's spdPop) | [1, 2, 3] | N241 |
 | D342 | each computer begins with these standing beside its Town Center, free and finished: Mid's HANDICAP (a mill and a farm), placed by the AI's own site rules within | [BI1, BCL1] | N244 |
-| D353 | (v147: lift, snow lies deeper the higher the ground: a tile's drift is multiplied by e^(lift × its relief, counted in standard deviations from the land's mean), | {lit: 0.03, seed: 37, opaque: 255, octaves: [[0.03, 1], [0.07, 0.5], [0.15, 0.25], [0.33, 0.125], [0.7, 0.0625]], jitter: [0.6, 0.8], twi: 0 | N299; N264; N265; N266; N267; N268; N269; N270; N287 |
+| D353 | (v147: lift, snow lies deeper the higher the ground: a tile's drift is multiplied by e^(lift × its relief, counted in standard deviations from the land's mean), | {lit: 0.03, seed: 37, opaque: 255, octaves: [[0.03, 1], [0.07, 0.5], [0.15, 0.25], [0.33, 0.125], [0.7, 0.0625]], jitter: [0.6, 0.8], twi: 0 | N265; N266; N267; N268; N270; N287; N1090 |
 | D354 | exposure to the weather (Albert, Nov 8 18:39-18:41): a side's share, 0 to 1, is its cold (the air under cold °C, full span °C lower) × its cold cut (Wool cloaks | {cold: 10, span: 20, ration: 0.385, sick: 1, nerve: 0.3} | QCA; N275; N345; N276; N277 |
 | D355 | familiarity with the ground (Albert, Nov 8 18:20: the outsider pays, the defender does not; it replaces D-085's road rule): a side knows a cell of cell tiles wh | {cell: 8, tau: 600, home: 10, pace: 0.4, fight: 0.3} | QCB; N278; N279; N280 |
-| D359 | a game starts this share of a season into spring, when the grass has greened (the meadow's green rises from 0.45 of a season: D353 green up): late spring, about | 0.75 | N287 |
-| D360 | (fell: a Pioneer fells every tree within lane of itself as it goes, a lane an engine can follow; a felled tree is drawn low times its size, lying where it stood | {foot: {r: 7, a: 0.5, core: 0.45}, enter: {person: 1, horse: 1}, fell: {lane: 30, low: 0.5}, eta: 1.5, walk: 1.7, stems: 0.05, trunk: 0.3, e | N367; N292; N294; N287 |
+| D359 | a game starts this share of a season into spring, when the grass has greened (D366's season): late spring, about May in the north (Albert, Nov 9 19:21, 19:48: s | 0.75 | N287; N1; N2 |
+| D360 | (fell: a Pioneer fells every tree within lane of itself as it goes, a lane an engine can follow; a felled tree is drawn low times its size, lying where it stood | {foot: {r: 7, a: 0.5, core: 0.45}, enter: {person: 1, horse: 1}, fell: {lane: 30, low: 0.5}, eta: 1.5, walk: 1.7, stems: 0.05, trunk: 0.3, e | N367; N292; N294; N287; N72 |
 | D361 | (in or under woods an eye looks between the trunks: a ray goes on while the chance a line is still clear, e^(-stems x trunk x metres of wood, D360), stays above | {dark: 0.88, seen: 0.5, cell: 4, rays: 2, rim: 16, wall: 0, see: 0.5} | N290; N287 |
-| D362 | fog seen from the camera (Albert, Nov 9 item 4): radiation fog a layer depth m deep (Roach: tens to a couple of hundred m); the camera's height from the zoom: t | {depth: 100, fov: 60, rad: 0.0174533, km: 1000, step: 0.05} | N291; N287 |
+| D362 | fog seen from the camera (Albert, Nov 9 item 4): radiation fog a layer depth m deep (Roach: tens to a couple of hundred m); the camera's height from the zoom: t | {depth: 100, fov: 60, rad: 0.0174533, km: 1000, step: 0.05} | N291; N287; N212 |
 | D363 | (rest, Dec 28, Claude's call for him to overturn: the land's timer while no ice, flood or sandstorm lies on it; ms, ten seconds, stays the timer while one does, | {ms: 10000, margin: 192, settle: 160, slide: [0.5, 0.62, 0.74, 0.86], cell: 256, span: 64, bands: 8, soft: 0.25, rest: 30000} | N287; N334 |
-| D365 | the wet sand's top: the band the water darkens at its edge (N11) | 2 | N112 |
-| D366 | (v147: the snow's cover is drawn in 20 steps of depth where it was 6, whose first step whitened every tile with a drift of six tenths or more at once; Albert, D | {season: [0, 0.22, 0.45, 0.68, 0.85, 1], step: 2, year: 7919, light: {slope: 0.6, patch: 0.07, sun: 0.22, shade: 0.3}, shadow: {dx: 0.8, dy: | N301; N305; N304 |
+| D365 | the wet sand's top: the band the water darkens at its edge (build n11) | 2 | N1087; N269 |
+| D366 | (v147: the snow's cover is drawn in 20 steps of depth where it was 6, whose first step whitened every tile with a drift of six tenths or more at once; Albert, D | {season: [0, 0.22, 0.45, 0.68, 0.85, 1], step: 2, year: 7919, light: {slope: 0.6, patch: 0.07, sun: 0.22, shade: 0.3}, shadow: {dx: 0.8, dy: | N301; N305; N304; N299; N264; N300 |
 | D367 | what a villager carries home, drawn on the back while walking to drop off: a bundle rx by ry figure px, dx behind and dy up from the feet, in its store's colour | {dx: 4, dy: 16, rx: 3.2, ry: 2.4} | N306 |
 | D369 | the day's light by the sun's height in degrees: the twilights at −6, −12, −18 (SoRen's ramp, QD), read through a monotone cubic with flat ends so the light neve | [[-18, 0.18], [-12, 0.3], [-6, 0.45], [0, 0.62], [6, 0.85], [20, 1]] | QD; N322; N323 |
 | D370 | the zoom past which a figure is not drawn sharper, only bigger: zoomed in to 3x the sprite cache filled and redrew itself every frame (1,183 new canvases in 3 s | 2 | N322 |
 | D371 | the research tab over a building with research you can start now (v80's badge, which Albert asked back Nov 15 10:03: 'the one that has the old icon I like and w | {every: 1, w: [23, 31], h: 17, shift: 6.5, page: 6, edge: 4, spine: [2.4, 5.6], ink: 1.3, num: 8, fs: 11, font: 600 {px}px 'Barlow Semi Cond | N322; N380 |
-| D368 | the clock on the top ribbon: hours in a day and minutes in an hour (moved from the code in the N17 audit) | [24, 60] | N311 |
+| D368 | the clock on the top ribbon: hours in a day and minutes in an hour (moved from the code in the build n17 audit) | [24, 60] | N311 |
 | D372 | a group marches on one route (measured Nov 11: twenty picked soldiers each searched the whole way at every tap, a step stalled up to 104 ms, a tap on water 215  | {near: 12, tries: 600, stagger: 0.05, most: 2, snap: 8} | N325 |
 | D373 | Defend answers the foe striking what is worth most: your hall, then your people, a building, a soldier (the order Claude proposed Nov 11 15:39; the numbers only | {seat: 4, folk: 3, bld: 2, soldier: 1} | N325 |
-| D375 | Prep (Albert, Nov 11, talk; yes Nov 12 05:27): every villager boards up the nearest building. add: the health boarding adds, as a share of the building's own, + | {add: {wood: 0.5, stone: 1}, back: 0.5, time: {wood: 0.25, stone: 0.5}, cost: {wood: 0.2, stone: 0.3}, least: 30, planks: 4, techs: [fortpos | N326 |
+| D375 | Prep (Albert, Nov 11, talk; yes Nov 12 05:27): every villager boards up the nearest building. add: the health boarding adds, as a share of the building's own, + | {add: {wood: 0.5, stone: 1}, back: 0.5, time: {wood: 0.25, stone: 0.5}, cost: {wood: 0.2, stone: 0.3}, least: 30, planks: 4, techs: [fortpos | N326; N1123 |
 | D376 | (v238: plough, an ox yoked to a Farm; E3730) (v237: graze, an ox at its Pasture, and haul, an ox yoked to an engine or walking to it; E3726) every job a unit ma | [idle, walk, gather, carry, back, wait, build, repair, raise, board, school, inside, shelter, march, hold, fight, rout, follow, scout, sab,  | N326 |
 | D377 | who gives way when two people meet (Albert, Nov 13 09:39, N339): each has a level by what it is doing: at work (standing at a task: gathering, building, holding | {work: 3, move: 2, rest: 1, working: [gather, build, hold], resting: [idle, wait]} | QCJ; N339; N344 |
-| D378 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {fish: {r: 2}, bush: {r: 8, root: 0.25}, bld: {r: 2, root: 0.25}} | QY; N365; N353; N776; N780 |
-| D379 | a trade road, tiles: w its worn width, the Twelve Tables' 8 feet for a straight road, 2.45 m; clear the strip each side kept clear underneath, the Statute of Wi | {w: 1.96, clear: 48.77, rim: 0.96, waves: 6, dim: 1.3, wave: 40, cost: 3, soft: 2, cut: 0.25, ford: 8} | N372; N373; N374; N379; N381; N383; N398; N407 |
-| D380 | the nature-made land (Draft 1; Albert, Nov 19 14:59): the seed shapes the land, water follows once. waves, dim, wave: the relief's sine waves, a profile's fract | {waves: 24, dim: 1.2, wave: 2800, relief: 25, plain: 0.25, blend: 200, lake: 3, head: 380, slope: 1.27, flat: 0.0001, wet: 10.5, wide: 0.3,  | QBB; N407; N402; N403; N404; N405; N62; N268 |
+| D378 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | {bush: {r: 8, root: 0.25}} | QY; N365; N353; N776; N780 |
+| D379 | a trade road, tiles: w its worn width, the Twelve Tables' 8 feet for a straight road, 2.37 m; clear the strip each side kept clear underneath, the Statute of Wi | {w: 1.96, clear: 48.77, rim: 0.96, waves: 6, dim: 1.3, wave: 40, cost: 3, soft: 2, cut: 0.25, ford: 8} | N372; N373; N374; N379; N381; N383; N398; N407; N1126; N1127 |
+| D380 | the nature-made land (Draft 1; Albert, Nov 19 14:59): the seed shapes the land, water follows once. waves, dim, wave: the relief's sine waves, a profile's fract | {waves: 24, dim: 1.2, wave: 2800, relief: 25, plain: 0.25, blend: 200, lake: 3, head: 380, slope: 1.27, flat: 0.0001, wet: 10.5, wide: 0.3,  | QBB; N407; N402; N403; N404; N405; N62; N265; N60 |
 | D381 | a load this close to the most a carrier holds counts as full | 1e-06 | N424 |
 | D382 | a villager idle home seconds walks to the nearest town center and stands beside it, unless you walked her to a spot and she is within park tiles of it (Albert,  | {home: 60, park: 2} | N441 |
 | D383 | your own farm, tree farm, pasture, quarry, mint and foundry (codes) show whether anyone works them (Albert, Nov 21, N439): worked, a flag on a pole pole px tall | {codes: [BCL1, BCL2, BCL3, BCL4, BI6, BI7], pole: 13, fly: [8, 2.5, 5.5], across: 0.28, up: 0.12, line: 1.1, beat: 3, wave: 1.2, reach: 1.1, | N439 |
 | D420 | attacking a group by its front line (Albert, Nov 21, N490; since Dec 2 the group is what he boxed, N600, and no longer every foe within ten tiles of a man he ta | {deep: 2, span: 1, come: 0.2, join: 2, leave: 4, gang: 3, away: 5, det: 1.5, how: [stand, engage, chase], types: [folk, bld]} | N490; N600; N601; N602; N603; N676 |
 | D469 | villagers who fight (Albert, Dec 7: 'They should defend themselves no matter what. But if they can gang up on an attacker that's just smart common sense'; the s | {ring: {man: 6, horse: 8, elephant: 0}, odds: 3, r: 5} | N606; N602; N607; N608; N609 |
 | D470 | what the ice feels (v140; Albert, Dec 7 23:27: 'based off temperature, weather, ice thickness, vs movement and mass of the army ... the depth and for what is mo | {len: 0.47, step: 0.5, bowl: [1, 0.855, 0.63, 0.422, 0.258, 0.141, 0.065, 0.02, 0], move: {from: 0.6, peak: 1.5, to: 1.5, deep: 1.32}, stand | N612; N613; N614 |
-| D472 | how fast the sun's clock runs from sunset to sunrise against sunrise to sunset (Albert, Dec 8 00:27: 'there is too much night'): at 2 the half of the sun's roun | 2 | N311 |
-| D471 | the timber bridge (v141; Albert, Dec 7 23:33: 'Build bridge - accurate - historical - scientific - and with all formulas and math'). A deck of planks on logs st | {bay: 4, logs: 2, d: 0.2, mor: 57000000, safe: 0.2, beam: 8, round: 32, wear: 0.05, warn: 1.5} | N615; N616; N617 |
+| D472 | how fast the sun's clock runs from sunset to sunrise against sunrise to sunset (Albert, Dec 8 00:27: 'there is too much night'): at 2 the half of the sun's roun | 2 | N620 |
+| D471 | the timber bridge (v141; Albert, Dec 7 23:33: 'Build bridge - accurate - historical - scientific - and with all formulas and math'). A deck of planks on logs st | {bay: 4, logs: 2, d: 0.2, mor: 57000000, safe: 0.2, beam: 8, round: 32, wear: 0.05, warn: 1.5} | N615; N616; N617; N1098 |
 | D390 | each match deals every computer its own plan from the match seed, by the same rules for every side, so no two games play alike and the same seed plays the same  | {seed: 7919, burn: 4, pick: [aggr, bal, fort], by: {armyCap: [0.8, 1.25], waveMin: [0.6, 1.6], bold: [0.85, 1.05], guard: [0.5, 1.5], raid:  | N460; N202 |
 | D391 | a computer never sits on one aim (Albert's seed-3382234986 log, N460: a second Town Center aimed at for 106 minutes and never built, full at 180 people with 146 | {stall: 420, skip: 900, vills: {aggr: 80, bal: 100, fort: 105}} | N460; N202 |
 | D400 | a soldier with no way to its foe (N470): wait path checks before it tries again (the 3 the chase line held); backing off from enemy shooters it looks for any wi | {wait: 3, spare: 2, look: 16, through: 20} | N470 |
 | D452 | courage on the War card's Mode (N565): Focused soldiers take the losses that break Normal ones × focused before they run; Normal is ×1; To death and a Hold neve | {focused: 3} | N565 |
-| D453 | Specialty and Wide on the War card's Mode (N565); Loose (N591) turns each man the golden angle on from the last, loose of a turn ((3 − √5) / 2, derived: the sun | {of: {Foot: square, Riders: wedge, Archers: crescent, Engines: battery}, place: {Foot: [0, 0], Riders: [1, 0], Archers: [0, -1], Engines: [0 | N565; N591 |
+| D453 | Specialty and Wide on the War card's Mode (N565); Loose (N591) turns each man the golden angle on from the last, loose of a turn ((3 − √5) / 2, derived: the sun | {of: {Foot: square, Riders: wedge, Archers: crescent, Engines: battery}, place: {Foot: [0, 0], Riders: [1, 0], Archers: [0, -1], Engines: [0 | N565; N591; N716; N603 |
 | D454 | a marching soldier walking but coming no further along his road (gain tiles of it) for secs seconds is jammed in a crowd: the first time he finds his own way th | {secs: 6, gain: 0.5, walk: 3} | N566; N589; N636 |
 | D455 | the Steward on the Store's card (N569): every few seconds it sends idle villagers where the mix is shortest; in all, it also moves one villager at work a turn f | {every: [3, 2], most: 5, mix: {food: 4, wood: 3, gold: 2, stone: 1, iron: 0}, modes: [off, idle, all]} | N569 |
-| D456 | (v165: a ford is cut to deep × the deepest water waded, so it can be waded: before, to exactly that depth, which nobody wades, N639; nine tenths is tuning, any  | {home: {terms: 10, dim: 1.25}, river: {terms: 6, dim: 1.3}, wander: {from: 0.2, span: 0.3}, ford: {every: 10, from: 0.3, to: 0.7, deep: 0.9} | QBI; N639 |
+| D456 | (v165: a ford is cut to deep × the deepest water waded, so it can be waded: before, to exactly that depth, which nobody wades, N639; nine tenths is tuning, any  | {home: {terms: 10, dim: 1.25}, river: {terms: 6, dim: 1.3}, wander: {from: 0.2, span: 0.3}, ford: {every: 10, from: 0.3, to: 0.7, deep: 0.9} | QBI; N639; N60 |
 | D457 | a building's reach past its own round footprint (√(tiles ÷ π) tiles), in tiles. tuning, chosen when the code was written; moved here unchanged (Albert, Nov 23:  | 1.5 | N557 |
 | D458 | a striker moving slower than this counts as standing: its blow is its weapon's, not its whole moving mass (QBT). tuning, chosen when the code was written; moved | 0.1 | QBT; N557 |
-| D459 | the weather's feel: a match starts at start °C; the day's warmth swings round the light at mid; rain and snow ease in over ease s; rain or falling snow counts o | {start: 10, mid: 0.6, ease: 12, wet: 0.1, cover: 0.85, dusk: {alt: 8, glow: 0.18}, gold: {alt: 22, glow: 0.09, band: 0.6}, shade: 0.35} | N557 |
+| D459 | the weather's feel: a match starts at start °C; the day's warmth swings round the light at mid; rain and snow ease in over ease s; rain or falling snow counts o | {start: 10, mid: 0.6, ease: 12, wet: 0.1, cover: 0.85, dusk: {alt: 8, glow: 0.18}, gold: {alt: 22, glow: 0.09, band: 0.6}, shade: 0.35} | N557; N631 |
 | D460 | the camera's fit of the whole board: side px kept clear left and right together, top px kept for the bars and cards; a mouse wheel's step zooms by e^(−step × wh | {side: 24, top: 200, wheel: 0.0015, phase: 10} | N557 |
 | D461 | how near is near: a march whose goal cannot be stood on ends within goal tiles of it (held tiles when it can); a soldier strikes at his reach plus slack tiles.  | {goal: 4, held: 1, slack: 0.5} | N557 |
-| D462 | the mix that turns a match's seed, a side, a building's code and how many it has into one number, so a computer's building stands somewhere else each game but t | {seed: 7, side: 7919, char: 31, mod: 100003, count: 131} | N557 |
+| D462 | the mix that turns a match's seed, a side, a building's code and how many it has into one number, so a computer's building stands somewhere else each game but t | {seed: 7, side: 7919, char: 31, mod: 100003, count: 131} | N557; N460 |
 | D463 | the war elephant (Albert, Nov 23): its trample lands on every foe within its reach whose bearing from its target's line has a cosine of at least arc (0.5, sixty | {arc: 0.5, fear: 0.01, panic: 1.5, amok: 1} | N570; N571; N573 |
-| D464 | the home water and the home layout, different each game (Albert, Nov 24: the straight cut with a pond at its end looked the same every game, boring; the home fi | {seed: 7919, kinds: [creek, lake, pond, spring], turn: 35, at: [5, 85], wave: {a: 40, len: 220}, spring: {len: 0.45, r: 0.7}, lake: {n: 5, s | N112 |
+| D464 | the home water and the home layout, different each game (Albert, Nov 24: the straight cut with a pond at its end looked the same every game, boring; the home fi | {seed: 7919, kinds: [creek, lake, pond, spring], turn: 35, at: [5, 85], wave: {a: 40, len: 220}, spring: {len: 0.45, r: 0.7}, lake: {n: 5, s | N1125 |
 | D465 | Advance and Fall back on the War card, step orders for a holding group: each tap moves it tiles along the forward of its last Move, or back along it (Albert, No | {tiles: 5} | N591 |
 | D466 | the tips the game reads from its own log (Albert, Nov 29, N592), all tuning, each cut-off set from one of his own matches (N593) so a tip speaks only past what  | {most: 3, pct: 100, order: [cap, idle, food, pile, upkeep, losses, raids, refused], cap: {near: 5, mins: 5}, idle: {n: 8, mins: 3}, food: {l | N592; N593; N594; N600 |
 | D467 | grazing (Albert, Nov 30 20:21 to 20:28, N597: "Did we code that troops graze at home? And when they are standing still out of home? But eat when marching?"; "Le | {kinds: [D211.mounted, D211.elephant], as: D211.foot} | QBP; N597 |
 | D468 | the computers' ramp (Albert, Dec 1 2026, N598; tuning: his numbers, tried on three maps before the build): until a computer has to villagers or the match is unt | {to: 50, from: 15, per: 2, turn: 45, late: 3, until: 1200} | N598 |
 | D473 | the winter's severity and what it costs (Albert, Dec 8 2026 00:27: "the diminished output and other logisitcs - war and economic function should scale down to 4 | {floor: 0.4, at: 0, w: {frost: 0.5, snow: 0.3, storm: 0.2}, chill: {a: 13.12, b: 0.6215, c: 11.37, d: 0.3965, exp: 0.16, calm: 4.8, warm: 10 | N618; N619 |
-| D474 | the Market's mood (Albert, Dec 7 2026: "Make it exciting - stock market like ... Dynamic"): a Market price is the going price of what is in stock (D271) × the w | {seed: 4201, k: 5, dim: 1.5, period: 40, apart: 7.3, size: 0.08, harvest: {food: 1, beer: 0.5}, frost: {wood: 0.5, cloth: 0.3, food: 0.3}, e | N621; N622 |
+| D474 | the Market's mood (Albert, Dec 7 2026: "Make it exciting - stock market like ... Dynamic"): a Market price is the going price of what is in stock (D271) × the w | {seed: 4201, k: 5, dim: 1.5, period: 40, apart: 7.3, size: 0.08, harvest: {food: 1, beer: 0.5}, frost: {wood: 0.5, cloth: 0.3, food: 0.3}, e | N621; N622; N1121; N34; N1124 |
 | D475 | the ribbon's food warning (Albert, Dec 8 2026 07:07: "We don't want starvation"; his rule that every penalty be seen coming): the food on the ribbon turns gold  | {cover: 2} | N623 |
-| D476 | (Dec 23 2026, P11 item 130, E3619: it also buys a lot of the wood, stone or iron its saving lacks most while it keeps the gold that saving needs and its purse,  | {short: 100, purse: 100, keep: 800, rich: 400} | N623 |
+| D476 | (Dec 23 2026, pipeline 11 item 130, E3619: it also buys a lot of the wood, stone or iron its saving lacks most while it keeps the gold that saving needs and its | {short: 100, purse: 100, keep: 800, rich: 400} | N623 |
 | D477 | the pose a figure is drawn in while its lunge lasts after a blow of its own has landed (unitSprite): pose 3 of the painters, the strike (weapon arm thrown forwa | 3 | N628 |
-| D478 | (v195, P06: inset, how far in from both of its corner's shores a home's frame starts. Tried at 200, with the rounding at 1,000 and the free ground at 150, Dec 1 | {round: 300, free: 110, inset: 0} | N632; N677; N684 |
-| D479 | a river's bed and current (v161; Albert, Dec 8 2026: "wider rivers", "Rivers freeze sure by size bigger no smaller yes", from the banks inward, N633). Downstrea | {r0: 80, deep: 0.8, fast: 0.2, v0: 0.55, full: 1.5, shear: 0.667, least: 1} | QBB; N633; N62; N635 |
-| D480 | (v195, P06: desert, no channel starts, no hollow holds a lake, no ground is marsh: each a thousandfold or tenfold out of reach; its trees and sand are D497) (v1 | {coast: {}, rivers: {head: 0.4, wide: 1.3}, plains: {relief: 0.4, head: 2.5, wide: 0.7}, islands: {}, desert: {head: 1000, lake: 1000, wet:  | N637 |
-| D481 | (v179, N673; tuning, mine, his to move: come, how many tiles a ferry lying still comes toward people sent to board it, 12, half as far again as they board from; | {draft: 0.2, ice: 2, jetty: 6, room: 200, crew: 2, net: 3.36, cast: 4, seek: 60, tries: 3, wait: 5, plank: 8, come: 12, near: 300} | N640; N642; N643; N644 |
+| D478 | (v195, pipeline 6: inset, how far in from both of its corner's shores a home's frame starts. Tried at 200, with the rounding at 1,000 and the free ground at 150 | {round: 300, free: 110, inset: 0} | N632; N677; N684 |
+| D479 | a river's bed and current (v161; Albert, Dec 8 2026: "wider rivers", "Rivers freeze sure by size bigger no smaller yes", from the banks inward, N633). Downstrea | {r0: 80, deep: 0.8, fast: 0.2, v0: 0.55, full: 1.5, shear: 0.667, least: 1} | QBB; N633; N62; N635; N1188 |
+| D480 | (v195, pipeline 6: desert, no channel starts, no hollow holds a lake, no ground is marsh: each a thousandfold or tenfold out of reach; its trees and sand are D4 | {coast: {}, rivers: {head: 0.4, wide: 1.3}, plains: {relief: 0.4, head: 2.5, wide: 0.7}, islands: {}, desert: {head: 1000, lake: 1000, wet:  | N637 |
+| D481 | (v179, N673; tuning, mine, his to move: come, how many tiles a ferry lying still comes toward people sent to board it, 12, half as far again as they board from; | {draft: 0.2, ice: 2, jetty: 6, room: 200, crew: 2, net: 3.36, cast: 4, seek: 60, tries: 3, wait: 5, plank: 8, come: 12, near: 300} | N640; N642; N643; N644; N263; N1122 |
 | D483 | the Islands land (v167; Albert, Dec 8 2026, N637: Islands "once a boat carries people"; "Archipelago.. coastlines.. no water desert.. plains.. do what you want. | {kinds: [islands], half: 150, wander: 70, seed: 60013} | N637 |
-| D484 | (v169; Albert, Dec 10 2026, N651: "There has to be real world math for fishing vs farming production rates by a single person / vessel") fishing against farming | {farm: {bushels: 153, seed: 0.25, kgBushel: 27.216, kcalKg: 3340, acre: 8.71, haAcre: 0.4047, plot: BCL1}, boat: {fish: 892, kg: 4.536, kcal | QY; N651; N646; N647; N648; N649; N650; N652; N653; N324 |
+| D484 | (v169; Albert, Dec 10 2026, N651: "There has to be real world math for fishing vs farming production rates by a single person / vessel") fishing against farming | {farm: {bushels: 153, seed: 0.25, kgBushel: 27.216, kcalKg: 3340, acre: 8.71, haAcre: 0.4047, plot: BCL1}, boat: {fish: 892, kg: 4.536, kcal | QY; N651; N646; N647; N648; N649; N650; N652; N653; N324; N1122 |
 | D485 | the count of guards under a guarded thing's ring (v171; Albert, Nov 26, N656: the Defend ring "with its count of guards"): the number is drawn fs px high, under | {fs: 12, under: 9} | N656 |
-| D486 | work on the ice (v172; Albert, Dec 8, N661: every negative a true remedy, both visible; ice remedies "tactile and visible"). Flooding: water is put on the ice a | {lift: 5, half: 2, reach: 60, bore: 2.4, pour: 2.1, every: 3, fs: 11, white: rgba(255,255,255,0.3), wet: rgba(140,200,255,0.5), bear: [[UM16 | N657; N658; N659; N660; N661 |
+| D486 | work on the ice (v172; Albert, Dec 8, N661: every negative a true remedy, both visible; ice remedies "tactile and visible"). Flooding: water is put on the ice a | {lift: 5, half: 2, reach: 60, bore: 2.4, pour: 2.1, every: 3, fs: 11, white: rgba(255,255,255,0.3), wet: rgba(140,200,255,0.5), bear: [[UM16 | N657; N658; N659; N660; N661; N1099 |
 | D487 | a computer answering a raid and manning its towers (v175; Albert, Dec 8, N664: "the computers use everything"; E2932). A raid: when a foe's man strikes one of i | {near: 12, edge: 1.25, fresh: 20, secs: 60} | N664; N1000 |
 | D488 | snow held on the trees (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; E2934). What a canopy can hold, Hedstrom and Pomeroy 1998 as given in N6 | {load: 6.3, a: 0.27, b: 46, rho: [67.92, 51.25, 2.59], lai: 3, contact: 1, tm: -3, ct: 187000, cv: 156000, vm: 5, looks: [0.1, 0.35, 0.65],  | N665; N666; N667; N668; N669 |
 | D489 | (v187; Albert, Dec 15, N677: "You can't tap them and they can even disappear beyond the edge. You also can't scroll there. So make it scrollable or give them a  | {sail: 250, show: 300} | N677 |
 | D490 | (v188; Albert, Dec 16, N678: "Let's get all these photos in the game.") his pictures, drawn in place of the game's own drawing (the Pictures book). q: a buildin | {q: 4, step: 2, mips: 3, band: [1.2, 0.6], fig: 4, bytes: 4, tint: [1.25, 150], pose: [stand, walk, walk, strike], run: charge, work: [10, s | N678; N679; N680; N682; N683 |
-| D491 | (v313: the Siege boat as long as the Ferry whose hull she is; the War canoe 11.8 m, two trunks end to end, as his picture draws her beside the War boat, N1019,  | {breeze: {most: 15, seed: 4177, k: 3, dim: 1.2, period: 153}, light: 1.5, eye: 60, beat: 0.4, top: 2, fresh: 10.8, rig: {UB3: 0.59}, windage | QCW; QCX; QCY; N640; N643; N644; N684; N685; N686; N687; N688; N689; N1019; N1026 |
-| D492 | (Dec 29, the sources sweep: leak tight, the Mongol warship's half: hulls parted into rooms are sourced, 13 compartments in the Quanzhou ship of about 1275 and M | {free: {UB1: 0.35, UB2: 0.5, UB3: 0.75, other: 0.5, UB4: 0.75, UB10: 0.35}, beam: {UB1: 1.38, UB2: 1.86, UB3: 2.4, other: 1.86, UB4: 2.4, UB | QCZ; QDA; N640; N643; N644; N684; N687; N690; N691; N693; N1017; N1018; N1019; N1023 |
+| D491 | (v313: the Siege boat as long as the Ferry whose hull she is; the War canoe 11.8 m, two trunks end to end, as his picture draws her beside the War boat, N1019,  | {breeze: {most: 15, seed: 4177, k: 3, dim: 1.2, period: 153}, light: 1.5, eye: 60, beat: 0.4, top: 2, fresh: 10.8, rig: {UB3: 0.59}, windage | QCW; QCX; QCY; N640; N643; N644; N684; N685; N686; N687; N688; N689; N1019; N1026; N1100; N1016; N952 |
+| D492 | (Dec 29, the sources sweep: leak tight, the Mongol warship's half: hulls parted into rooms are sourced, 13 compartments in the Quanzhou ship of about 1275 and M | {free: {UB1: 0.35, UB2: 0.5, UB3: 0.75, other: 0.5, UB4: 0.75, UB10: 0.35}, beam: {UB1: 1.38, UB2: 1.86, UB3: 2.4, other: 1.86, UB4: 2.4, UB | QCZ; QDA; N640; N643; N644; N684; N687; N690; N691; N693; N1017; N1018; N1019; N1023; N1101 |
 | D493 | currents, fog and night at sea (v194, the third of the sea's systems; Albert, Dec 10: "currents, fog", "night at sea"; Dec 19, N684: "Build all"). Sourced: hour | {tide: {most: 0.5, hours: 12.42, least: 0.1, show: 0.05}, nav: {need: 400, grope: 0.4}, say: {tide: 0.15, nav: 0.9}} | QDB; N684; N692; N776; N778 |
 | D494 | war boats on their own (v194, P05; Albert, Dec 17, of v193: "war boats don't attack war boats automatically"; N684). Tuning, mine, his to move: leash, a war boa | {leash: 25, lose: 4, board: 3} | N683; N684 |
 | D495 | pirates (v194, P05; Albert, Dec 10: "pirates and commandeering"; N694). Tuning, mine, his to move, on the robbers' pattern (D307): none before from s (Easy adds | {code: MH9, from: 900, gap: [240, 600], most: 2, secs: 150, off: [26, 40], tries: 60} | N684; N694 |
 | D496 | the Throne (v195, P06; Albert, Dec 15, N677: "We should build the throne when we do the house relaying"; N695, the first game's numbers). It stands at the middl | {code: BS1, yard: 6, garrison: 8, perAge: 2, kinds: [UM1, UM1, UM2], regrow: 30, gunAge: 4, gunMax: 0.5, take: 0.3333, tithe: 0.1, traps: {n | N677; N684; N695 |
 | D497 | dry lands (v195, P06; Albert, Dec 8, N637: his "no water desert"): the kinds of land that are desert; on them a corner grows trees of the forest's number (D345) | {kinds: [desert], trees: 0.3} | N637; N684; N696; N1003 |
 | D498 | Rival mode (v195, P07; Albert, Dec 17 and 18, N697: "Side 1: plays like the best computer did on the game before. Side 2: plays like you. Side 3: plays to count | {roles: [null, champion, mirror, counter], keep: 3, need: 3, least: 5, fade: 0.8, hist: 30, beat: [60, 7], seed: 104729, try: 0.25, late: 20 | N697; N684; N954; N957 |
-| D499 | (stretch, v277, E3801: a computer that cannot pay the whole bridge lays the pieces it can pay, stretch of them at the least, six, a bay and a half of D471, some | {most: 80, crew: 4, wait: 600, stretch: 6} | N698; N684 |
+| D499 | (stretch, v277, E3801: a computer that cannot pay the whole bridge lays the pieces it can pay, stretch of them at the least, six, a bay and a half of D471, seve | {most: 80, crew: 4, wait: 600, stretch: 6} | N684; N615; N1008 |
 | D550 | the alarm's reach (P14; his open list items 133 and 136, N725): when the alarm is rung, the villagers within reach tiles of the raid go inside and the rest keep | {reach: 20, again: 600} | N725 |
-| D530 | (P15; Albert, Dec 17, N715: formations "slow, loose and all one shape", the five he named "formed fast", tight and unlike each other; N716) the five shapes on t | {wall: {ranks: 2, most: 20}, crescent: {ranks: 2, most: 20}, square: {ranks: 1, most: 9}} | N715; N716 |
+| D530 | (P15; Albert, Dec 17, N715: formations "slow, loose and all one shape", the five he named "formed fast", tight and unlike each other; N716) the five shapes on t | {wall: {ranks: 2, most: 20}, crescent: {ranks: 2, most: 20}, square: {ranks: 1, most: 9}} | N715; N716; N1159; N1160; N603; N1163 |
 | D520 | (Albert, Dec 19 2026 17:39, N710: "when a side is down to 5 or fewer, record each remaining unit's kind, tile and whether it is hidden") the match log writes a  | 5 | N710 |
-| D570 | (Albert, Dec 19 2026 18:14 to 18:15, N735: "We should have a rule like real life.. nothing to eat, no where to sleep. Eventually a spy has to die or be discover | {die: 10} | N735 |
+| D570 | (Albert, Dec 19 2026 18:14 to 18:15, N735: "We should have a rule like real life.. nothing to eat, no where to sleep. Eventually a spy has to die or be discover | {die: 10} | N735; N1156 |
 | D540 | the walking line behind a group of his on the march (P22; the open list, item 15; Albert, Dec 17 of v193, N720: the walking line "to trail behind the unit", bro | {every: 0.25, step: 1, least: 0.1, grade: 0.05, secs: 8, most: 400, line: 3, edge: 2, alpha: 0.9, ink: 0.5} | N720; N721 |
 | D541 | the line round a group of his that is under an order and not picked (P22; the open list, item 111; v183's line round his picked group, N676: "if I make a box an | {alpha: 0.7} | N676 |
 | D600 | the Mill's bonus (P12; the open list, item 5; Albert, Dec 17 of v193, N745: farms near the Mill give about 15% more, with a glow so you can see it): a farm (the | {at: BI1, share: 0.15, reach: 2} | N745 |
@@ -3647,17 +3984,17 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D650 | a spy by night (Albert, Dec 19 2026 20:55, N773, asked whether a spy is harder to see at night: "Harder."): the distances at which a foe sees through a spy's ve | {heard: 40} | N773; N774; N218; N215 |
 | D705 | how far past the screen's edge a thing's place may lie and the thing still be drawn, in pixels at zoom one, times the zoom, so a building or tree whose foot is  | 70 | N334; N792 |
 | D706 | a walker held up by his own side's people at work squeezes past them (Dec 20; found by the v200 release check: on the kept seed one of nine men sent to board a  | {stall: 2, pass: 1.5, gain: 0.1, jobs: [walk, march]} | N339; N447 |
-| D707 | a walker who slips is seen to fall (P13, the open list item 85: "men seen falling on ice"; Albert, Dec 15, N677: "if something turns to ice and the units slip w | {lie: 1.35, big: 0.3, down: 0.2, up: 0.75} | N677; N174 |
+| D707 | a walker who slips is seen to fall (P13, the open list item 85: "men seen falling on ice"; Albert, Dec 15, N677: "if something turns to ice and the units slip w | {lie: 1.35, big: 0.3, down: 0.2, up: 0.75} | N677; N179; N19 |
 | D708 | the tropical year, the real year the seasons keep, in days (Meeus): the clock for real spans (QDC, P20 item 190) reads a real season as this year's hours over t | 365.2422 | QDC; N2 |
 | D709 | a wall and a gate are drawn at about a third of the height they have in the math, as the game draws every building (P31 item 152; Albert, Dec 21, N810, his choi | 0.3333 | N810; N808 |
-| D710 | a gate is three tiles wide, 3.75 m, which passes a cart (P31 item 156; Albert, Dec 21: "double or triple", N799; ruled triple, N808). Placed into a wall it take | 3 | N799; N808 |
+| D710 | a gate is three tiles wide, 3.75 m, which passes a cart (P31 item 156; Albert, Dec 21: "double or triple", N799; ruled triple, N808). Placed into a wall it take | 3 | N799; N808; N1226 |
 | D711 | the height a man gains a second on a stair, so the climb to the wall walk, 8 m, takes about 15 s each way (P31 item 153): young men climbed a long stairway at 0 | 0.55 | N811 |
-| D712 | men on the wall walk (P31 items 153 and 157; Albert, Dec 21: "Men walk the wall tops", "Men on the wall. Assigned to it, or sent there when trouble comes", N798 | {men: 2, apart: 0.25, fall: 0.5} | N798; N799; N812 |
-| D713 | ladders (P31 items 158 and 160; Albert, Dec 21: ladders "can't be so easy", men must be on the wall to stop them, N798; Pioneers make them, Claude's call record | {climb: 0.3, tip: 6, rungs: 9, wide: 3} | N797; N798 |
-| D714 | the seconds of one man's work to set a gate alight, piling brushwood and pitch against its doors (P31 items 159 and 167; Albert, Dec 21: "Gates burn", N797; Cla | 10 | N797; N798 |
+| D712 | men on the wall walk (P31 items 153 and 157; Albert, Dec 21: "Men walk the wall tops", "Men on the wall. Assigned to it, or sent there when trouble comes", N798 | {men: 2, apart: 0.25, fall: 0.5} | N798; N799; N812; N1128; N602 |
+| D713 | ladders (P31 items 158 and 160; Albert, Dec 21: ladders "can't be so easy", men must be on the wall to stop them, N798; Pioneers make them, Claude's call record | {climb: 0.3, tip: 6, rungs: 9, wide: 3} | N797; N798; N1133; N815 |
+| D714 | the seconds of one man's work to set a gate alight, piling brushwood and pitch against its doors (P31 items 159 and 167; Albert, Dec 21: "Gates burn", N797; Cla | 10 | N797; N798; N1158 |
 | D715 | a siege tower that carries men onto the wall (P31 item 161; Albert, Dec 21, N798 and N799: men on the walls, siege towers that carry men; Claude's calls): it ho | {cross: 2} | N814; N815; N798; N799 |
-| D716 | the shots that break stone walls, gates and wall towers (P31 item 159; Albert, Dec 21: foot soldiers do nothing to stone, N797, N798; Claude's call): the thrown | [stone, cannonball] | N797; N798; N814 |
-| D717 | a wall tower's stocks (P31 items 157 and 165; Albert, Dec 21, N799: men on the walls drop stones, wall towers hold stocks carried in ahead, an empty stock means | {stone: 30, wood: 10, kg: 3, every: 3, reach: 4, below: 1.5, hot: 12, splash: 1, watch: 15, like: UM2, shot: stone} | N799; N815; N812 |
+| D716 | the shots that break stone walls, gates and wall towers (P31 item 159; Albert, Dec 21: foot soldiers do nothing to stone, N797, N798; Claude's call): the thrown | [stone, cannonball] | N797; N798; N814; N1131; N857; N815 |
+| D717 | a wall tower's stocks (P31 items 157 and 165; Albert, Dec 21, N799: men on the walls drop stones, wall towers hold stocks carried in ahead, an empty stock means | {stone: 30, wood: 10, kg: 3, every: 3, reach: 4, below: 1.5, hot: 12, splash: 1, watch: 15, like: UM2, shot: stone} | N799; N815; N812; N1158 |
 | D718 | (Dec 23, Albert, N852, answer 8: "For now they stay as is. We should introduce a \"heavy\" trebuchet- that is one that travels in parts and you see it get built | {near: 2, each: 1, on: 0, heavy: {UM24: {parts: wagon, big: 1.25}}} | QDC; N799; N808; N816; N817; N850; N852 |
 | D719 | a mine dug by Pioneers (P31 item 160; Albert, Dec 21, N799: Pioneers dig and fire mines; Claude's calls): Pioneers sent at a foe's building dig at its foot, wit | {hours: 336, at: 1.5} | QDC; N799; N818; N819 |
 | D720 | the citadel round the Throne (P06 item 78, his Dec 15 words N677: the Throne and citadel in the middle; with P31, Dec 21, N809; Claude's calls): a ring of the N | {wall: BW1, corner: BW6, in: 1} | N677; N809 |
@@ -3669,13 +4006,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D726 | the noria drawn (P33, N824 to N826; Claude's, drawing): a wheel r across its half, hub hub, spokes spokes and boxes boxes of box on a rim rim thick, held in a t | {r: 9, hub: 1.4, spokes: 8, boxes: 12, box: 1.6, rim: 1.1, frame: 1.2, trough: 5, up: 2, shade: -0.25, half: 0.5, lip: 0.12} | N825; N826 |
 | D727 | the Water house drawn (P33 item 182; Claude's, drawing): a stone house w wide and tall high under a tiled roof roof high, a stone basin basin across front in fr | {w: 18, tall: 12, roof: 8, basin: 7, water: 5.5, front: 2, doorX: -3, doorW: 4, doorH: 7, band: 9, bandW: 1.2, shade: -0.3, line: 0.5, half: | N802 |
 | D728 | wounds (P18 items 172 and 173; Albert, Dec 21, N804: no bleeding and no blood; below one line a man is badly wounded, untreated he gets worse and dies, above it | {line: 0.3, inside: 3, body: person} | QBS; QDC; N804; N805; N832; N842; N871 |
-| D729 | (Dec 29, the sources sweep: the order, foot least and riders most, is the sources': heavy foot seldom caught men who had thrown their shields away, and it was t | {foot: 4, ride: 14, safe: 6} | N796; N797; N798; N997; N1025 |
+| D729 | (Dec 29, the sources sweep: the order, foot least and riders most, is the sources': heavy foot seldom caught men who had thrown their shields away, and it was t | {foot: 4, ride: 14, safe: 6} | N796; N797; N798; N997; N1025; N1161 |
 | D730 | Prep's boards drawn (Albert, Dec 22, N833, N836, N837; Claude's, drawing): the planks go by turns onto a building's faces front walls; each runs along the wall' | {faces: 2, inset: 0.02, low: 0.46, step: 0.42, thick: 0.3, lean: 0.2, nail: 0.12, in: 0.06, line: 0.8, grain: 0.5, half: 0.5, dark: 0.86, li | N833; N836; N837 |
-| D731 | a computer's lure (P18 item 171; Albert, Dec 21, N796: to lure the chasers onto more troops; the record: for every side; Claude's numbers, tuning): with at leas | {men: 6, bait: 2, foes: 4, see: 28, close: 12, out: 0.45, touch: 3, wait: 60, cool: 180} | N796; N998 |
+| D731 | a computer's lure (P18 item 171; Albert, Dec 21, N796: to lure the chasers onto more troops; the record: for every side; Claude's numbers, tuning): with at leas | {men: 6, bait: 2, foes: 4, see: 28, close: 12, out: 0.45, touch: 3, wait: 60, cool: 180} | N796; N998; N1162; N603 |
 | D732 | engines mended (P18; Albert, Dec 21, N805: "siege units can't go into the medical building. Siege units should be able to go into the workshop"; the record: or  | {shop: {BI8: {heal: 2, room: 3}}, hand: {UM23: {heal: 1, r: 3}}, body: engine} | N805; N999 |
-| D734 | (Dec 29, the sources sweep: range, a metre either side of the mean at the biggest tides, 2 m in all, is the top of what open oceanic coasts have, 1 to 2 m; neap | {range: 1, neap: 0.4, bare: 0.55, deep: 1, surge: 0.6, warn: 20, fade: 6, show: 0.02, block: 8, soft: 1.2, haste: 1.5} | N797; N799; N842; N692; N1021 |
+| D734 | (Dec 29, the sources sweep: range, a metre either side of the mean at the biggest tides, 2 m in all, is the top of what open oceanic coasts have, 1 to 2 m; neap | {range: 1, neap: 0.4, bare: 0.55, deep: 1, surge: 0.6, warn: 20, fade: 6, show: 0.02, block: 8, soft: 1.2, haste: 1.5} | N797; N799; N842; N692; N1021; N1129; N1130; N1187 |
 | D735 | the eight ways a unit with faces is drawn (Albert, Dec 22, N844; E3608): rows, for each eighth of a turn counted from the right of the screen round through the  | {rows: [right, poses, front, poses, right, backRight, back, backRight], flip: [0, 0, 0, 1, 1, 1, 0, 0], base: poses, hold: 10} | N844 |
-| D736 | the fire ship (P35 item 179; Albert, Dec 21, N797, and Dec 22, N842; N846; E3612; Claude's numbers, tuning): a boat set alight and let go kindles every boat wit | {reach: 1.5, catch: 0.5} | N846; N842 |
+| D736 | the fire ship (P35 item 179; Albert, Dec 21, N797, and Dec 22, N842; N846; E3612; Claude's numbers, tuning): a boat set alight and let go kindles every boat wit | {reach: 1.5, catch: 0.5} | N846; N842; N1157 |
 | D737 | the art trial's field (?trial; Albert, Dec 23, N849: "Knights take forever. Can you make a small simulation to get to see the new art trial"): the test field (D | {store: 5000, age: 3, techs: [engage, command, formations, phalanx, stirrups, knighthood], army: [[150, [[UM1, 8], [UM3, 8]]], [600, [[UM1,  | N849; N844; N229 |
 | D740 | a unit's pictures in a file of their own (Albert, Dec 23, N852: "Bring them all in. Do all the new art. All the photos. Everything."; "You'll have to raise it m | {of: [archer, arquebus, ballista, bandit, bear, bison, boar, bombard, caravan, carrack, cata, catapult, chariot, crossbow, deer, elephant, e | N852; N853; N844 |
 | D739 | a crowded find (Albert, Dec 23 2026, his Siege match on v218, N849: "Why next to bush but not working"; twenty villagers sent at one bush of a patch of fifteen  | {spread: 4, reach: 3, check: 1, glow: 2.2} | QX; N849; N852 |
@@ -3692,8 +4029,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D763 | the wind shown (Albert, Dec 28, N971: "Right now we need a way to show wind"): n pale streaks drift across the screen along the wind (the board's east-west line | {n: 14, skip: 5, len: 34, px: 90, alpha: 0.5, line: 1.5, calm: 0.08, steps: [0.08, 0.4, 0.7], turn: 180} | N971 |
 | D764 | (Dec 29, v302, E3899, N974, his words: "Learn all - was meant to be a thing you tap… it basically adds up all the things you can do at a specific moment.. shows | {with: tally} | N971; N974 |
 | D765 | the orange disc for a town emergency (Albert, Dec 28 23:49, N976: "the way we have a red disk for enemies we need a yellow one or orange one for town emergencie | {up: 34, apart: 38, raid: 20, fire: 20} | N976 |
-| D766 | the set battle's settings (Albert, Dec 28 20:12, N979: "We might as well make a scenario builder.. Set how may opponents / Set the units they have / Set everyon | {mix: {Foot: 0.4, Archers: 0.3, Riders: 0.2, Engines: 0.1}, codes: {Foot: [UM6, UM1], Archers: [UM2, UM8], Riders: [UM3, UM11], Engines: [UM | N979; N1004 |
-| D767 | how high an unfinished wall, gate, palisade or wall tower stands before it stops each kind (Albert, Dec 29 13:54, N991: "I would only have it stop people if it  | {stops: {wheels: 0.9, hooves: 1.2, elephant: 2.0, foot: 2.4}, wheels: [engine, wagon, caravan], codes: {UM10: wheels, UM23: foot, UT6: hoove | N991; N992; N993; N994; N995; N996; N1005; N1006; N1027 |
+| D766 | the set battle's settings (Albert, Dec 28 20:12, N979: "We might as well make a scenario builder.. Set how may opponents / Set the units they have / Set everyon | {mix: {Foot: 0.4, Archers: 0.3, Riders: 0.2, Engines: 0.1}, codes: {Foot: [UM6, UM1], Archers: [UM2, UM8], Riders: [UM3, UM11], Engines: [UM | N979; N1004; N1164 |
+| D767 | how high an unfinished wall, gate, palisade or wall tower stands before it stops each kind (Albert, Dec 29 13:54, N991: "I would only have it stop people if it  | {stops: {wheels: 0.9, hooves: 1.2, elephant: 2.0, foot: 2.4}, wheels: [engine, wagon, caravan], codes: {UM10: wheels, UM23: foot, UT6: hoove | N991; N992; N993; N994; N995; N996; N1005; N1006; N1027; N1132 |
 | D768 | how war boats lie together (v312, E3927; Albert, Dec 27, N950: boats are "the same as units now but just different sprites"; Dec 28 15:29, N967 pick 5: war boat | {abreast: 0.486, file: 1.43, least: 0.314, most: 8, forms: [abreast, file]} | N950; N967; N1010; N1011 |
 | D769 | marching in ranks (v315, E3937 to E3941, E3947; N1028: "they come at me single file"; "Neither they, nor I, can match in formation which I hate"; the source, N1 | {least: 6, far: 12, step: 4, look: 3, beat: [0.5, 0.3], again: [10, 0.7], sure: 0.95, slack: 1.5, soft: 6, low: 0.5} | N1028; N1029 |
 
@@ -3701,37 +4038,37 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 
 | Code | Name | Value | Cited |
 |---|---|---|---|
-| SN1 | (lnIcon: the icon beside a number in a two-line cell of the top row, Albert, Nov 10 18:27) the mold: six slots a row, a slot 44 tall (Apple's least touch target | {lnIcon: 13, slots: 6, slot: 44, gap: 6} | N133; N283 |
-| SN2 | the Build tabs: six of two rows of three (each cell two slots wide), Dwelling first, top left; the Courthouse in Defence (it trains spies and shoots only spies) | {Town: [BR1, BP11, BP12, BI4, BCR2, BP5, BP4, BP7], Work: [BI1, BI2, BI3, BCT2, BI8, BCR1], Army: [BM1, BM2, BM3, BM4, BI9, BP10], Keep: [BT | N134; N287; N725; N852 |
+| SN1 | (lnIcon: the icon beside a number in a two-line cell of the top row, Albert, Nov 10 18:27) the mold: six slots a row, a slot 44 tall (Apple's least touch target | {lnIcon: 13, slots: 6, slot: 44, gap: 6} | N133; N283; N1245 |
+| SN2 | the Build tabs: five, of eight, six, six, nine and six (each cell two slots wide), Dwelling first, top left; the Courthouse in Defence (it trains spies and shoo | {Town: [BR1, BP11, BP12, BI4, BCR2, BP5, BP4, BP7], Work: [BI1, BI2, BI3, BCT2, BI8, BCR1], Army: [BM1, BM2, BM3, BM4, BI9, BP10], Keep: [BT | N134; N287; N725; N852 |
 | SN4 | a card's tabs, in order, each with the tick the subject must carry (none: always); a tab with nothing in it is not shown, so a card never has more than six: the | [[Steward, Steward], [Train, Spawn], [Plant, null], [Make, Make], [Sell, Trade], [Buy, Trade], [Learn, Research], [Talk, Seat]] | N136; N170; N194; N385 |
 | SN5 | (Albert, Nov 20: a single strip again, readings only: the five stores, the people as villagers and army (the count over the cap once the cap is reached), the se | [food, wood, stone, gold, iron, people, when, rank] | N137; N241; N426; N427 |
 | SN10 | the Start page | {ticks: [Tall], rows: the new game's choices} | N139 |
 | SN50 | the Jobs page: Dock, drawn in the dock's two rows (Albert, Nov 18 08:40: "If you tap jobs" opens it; 08:44: tapped again it closes) | {ticks: [Dock], rows: the − + row, the six jobs} | N393 |
-| SN11 | the Build page: Dock, drawn in the dock's two rows, never on a sheet (Albert, Nov 15: the dock is the menu) | {ticks: [Dock], rows: the six tabs, the tab's six places} | N140; N384 |
+| SN11 | the Build page: Dock, drawn in the dock's two rows, never on a sheet (Albert, Nov 15: the dock is the menu) | {ticks: [Dock], rows: the five tabs, the tab's places} | N140; N384 |
 | SN16 | the Mail card, as Base (the Nov 7 re-read, item 13) | {ticks: [Tall], rows: title, the messages newest first, each with its group; a tap on one with a place goes there} | N241 |
 | SN15 | the Welcome back card, as Base: a saved game opens paused behind it; the pause itself has no page (the speeds, New game and the volumes drop under the pause but | {ticks: [Tall], rows: title Welcome back, Resume, New game} | N241 |
 | SN14 | words on the map (Mid's LABEL, mapFont, tag): px whatever the zoom, as a screen's words (Albert, Nov 8 21:21: a label must not scale with the zoom; 12 is Mid's, | {px: 12, pad: [10, 4, 13, 19, 5, 1]} | N208 |
-| SN19 | the menu's icons, every one (24-unit paths; N71: the 39 that menu.js typed moved here, Design 18, 3): close, back, the resources, the seasons, the bar's, the or | {map: <path d=\M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z\/><path d=\M9 4v13.5M15 6.5V20\/>, follow: <path d=\M2 12s4-7 10-7 10 7 10 7-4 7- | N133; N386; N465 |
+| SN19 | the menu's icons, every one (24-unit paths; build n71: the 39 that menu.js typed moved here, Design 18, 3): close, back, the resources, the seasons, the bar's,  | {map: <path d=\M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z\/><path d=\M9 4v13.5M15 6.5V20\/>, follow: <path d=\M2 12s4-7 10-7 10 7 10 7-4 7- | N133; N386; N465; N395 |
 | SN20 | the type rule: card titles in the display font at title (weight, px); row headers in column 1 head; inside a box, the first line first and the second line secon | {ui: Barlow Semi Condensed, display: IM Fell English SC, crumb: [600, 20], title: [600, 17], head: [600, 14], first: [400, 14], second: [400 | N283; N285; N287; N410 |
 | SN21 | the jobs rows: the two rows and a job's − and + gap apart, columns as the mold; icon, count and word at the second line's size, icons icon px; one ink and one f | {gap: 3, icon: 12} | N283 |
-| SN31 | Info Help Ribbon 1, the help line: h tall on its tray (44 since Nov 21, was 22: the line is the fold row, so it takes the 44 px tap size, N564), text pad in fro | {h: 44, pad: 10} | N283; N564 |
+| SN31 | Info Help Ribbon 1, the help line: h tall on its tray (44 since Nov 21, was 22: the line is the fold row, so it takes the 44 px tap size, N564), text pad in fro | {h: 44, pad: 10} | N283; N564; N1245 |
 | SN32 | the ring round a box (research buttons, the queue, the help line): dim (thin, the dim colour) not chosen; lit (thin, bright) chosen; run (thick, bright, over th | {thin: 1, thick: 2, r: 6, seam: 0.006, verbs: {opt: white, speed: white, hazard: white, vol: white, resume: white, pause: white, mail: white | N284; N285; N369; N385; N581; N663 |
 | SN27 | MR title: the title's wide box, then back, book (or info) and close, always, in the last slots of the mold, the three small boxes jobs-gap apart (Albert, Nov 9  | {slots: 2} | N283; N285 |
 | SN33 | a wide box, two columns of the mold: train and research boxes in a card, and the small cards (Mail and Welcome back centred over the bars; Paused under the paus | {slots: 2, small: [Mail]} | N286; N564 |
 | SN34 | made from a building's own card, not the Build menu: a Dwelling raised to an Apartment (a house adding a floor), a Tree farm planted from the Lumber camp (Alber | {BI1: [BCL1, BCL3], BI3: [BCL4, BI6, BI7], BI2: [BCL2], BW1: [BW2, BW6], BCR1: [BCT1]} | N287; N852; N725 |
 | SN35 | the menus' sizes in px, once (item 1, the stray sweep: every size typed in menu.js's style comes here): hair a 1 px line; edge a 2 px border; r a box's corner,  | {hair: 1, edge: 2, r: 6, rc: 6, icon: 18, glyph: 18, pad: 4, side: 12, tpad: 14, vpad: 8, hpad: 10, bar: 3, strip: 30, none: 0, sym: 10} | N283; N287; N386 |
 | SN41 | the Controller (replaces the 14-box sheet of Nov 9): three pads, each two slots of the mold wide and two high, one box with dividers inset as the villager's squ | {dot: 28, glyph: 14, icon: 18, stroke: 1.5, full: 100, dim: 0.45, box: 0 0 24 24, warBox: -1.8 1.8 27.6 20.8, warW: 1.33} | N325 |
-| SN42 | (N66, N390: trash, Demolish; sendv, send a villager, the person with a plus; plant, Replant) the Controller's icons: one thin line, one size, no picture used tw | {foldDown: <path d='M6 9l6 6 6-6'/>, foldUp: <path d='M6 15l6-6 6 6'/>, trash: <path d='M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6'/ | N325 |
+| SN42 | (build n66, N390: trash, Demolish; sendv, send a villager, the person with a plus; plant, Replant) the Controller's icons: one thin line, one size, no picture u | {foldDown: <path d='M6 9l6 6 6-6'/>, foldUp: <path d='M6 15l6-6 6 6'/>, trash: <path d='M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6'/ | N325; N390 |
 | SN43 | the tap table (Albert, Nov 12 08:12-08:15: "If X, then Y"; "Tap item 1: item 1 is now selected. Tap item 2: item 1 actions, and thus becomes deselected"): each  | {rows: [[villager, find, gather], [villager, prey, hunt], [villager, foe, fight], [villager, site, build], [villager, hurt, repair], [villag | N326 |
 | SN44 | (v193, N683: 0.74, was 0.77, so that Crossbowman is drawn in full like every other soldier) the dock's words: a line wider than its cell is drawn narrower to fi | {fit: 0.74} | N385; N683 |
-| SN45 | (P29, the open list item 123: whole, a number under this many keeps its tenth, so a blow of 1.5 a second reads 1.5 and not 2; it was 0, which rounded every one) | {class: {Foot: train, Archers: archer, Riders: cata, Engines: wheel}, bld: gather, stats: [[heart, hp], [blow, atk, rof], [reach, rng]], who | N386; N627; N638 |
-| SN46 | the Help page (Albert, Nov 16, N387: "Yes, as mocked"): a sheet with its title row and Close since Nov 27 (N585: it was marked Dock, the dock went with the bar  | {ticks: [Tall], rows: the six tabs; the tab's cells, as many rows of six as it holds (Buildings: the Build page's six groups first; Research | N387; N585 |
+| SN45 | (pipeline 29, the open list item 123: whole, a number under this many keeps its tenth, so a blow of 1.5 a second reads 1.5 and not 2; it was 0, which rounded ev | {class: {Foot: train, Archers: archer, Riders: cata, Engines: wheel}, bld: gather, stats: [[heart, hp], [blow, atk, rof], [reach, rng]], who | N386; N627; N638 |
+| SN46 | the Help page (Albert, Nov 16, N387: "Yes, as mocked"): a sheet with its title row and Close since Nov 27 (N585: it was marked Dock, the dock went with the bar  | {ticks: [Tall], rows: the six tabs; the tab's cells, as many rows of six as it holds (Buildings: the Build page's five groups first; Researc | N387; N585 |
 | SN47 | the building card (Design 13; Albert, Nov 17, N390): a bar over a box in the Jobs dock's two rectangles. (v164: a unit's picture is no longer drawn in a cell, A | {small: 3, disarm: 3000, top: [Train, Plant, Make], low: Learn, label: {Sell: Trade}, hide: [raise, scrap, helpers], direct: [plan, more, wh | N390 |
-| SN49 | (N70, his Nov 18 14:14 to 14:15: lift .12, left .10 of the width, the building drawn at an angle) a picked building's halo (N68, Design 15 F; his 18:39 "1." on  | {glow: 0.3, hold: 0.5, rx: 1.2, ry: 0.9, lift: 0.12, dx: 0.1} | N392 |
-| SN48 | the mold (Design 14; N68, Design 15: every tapped button drawn big, small 26 → 40, his 18:02 "Some of the buttons are too small" with Claude's 40, Apple 44 pt,  | {gap: 2, line: 44, ctl: 44, tile: 44, big: 44, small: 44, jobs: [people, food, wood, stone, gold, iron], settle: 1.2, pm: 22, pct: 100, flas | N391; N392; N410; N415; N433; N465; N532; N560; N683 |
+| SN49 | (build n70, his Nov 18 14:14 to 14:15: lift .12, left .10 of the width, the building drawn at an angle) a picked building's halo (build n68, Design 15 F; his 18 | {glow: 0.3, hold: 0.5, rx: 1.2, ry: 0.9, lift: 0.12, dx: 0.1} | N392 |
+| SN48 | the mold (Design 14; build n68, Design 15: every tapped button drawn big, small 26 → 40, his 18:02 "Some of the buttons are too small" with Claude's 40, Apple 4 | {gap: 2, line: 44, ctl: 44, tile: 44, big: 44, small: 44, jobs: [people, food, wood, stone, gold, iron], settle: 1.2, pm: 22, pct: 100, flas | N391; N392; N410; N415; N433; N465; N532; N560; N683; N1245 |
 | SN51 | (v254, E3757: the mode, Turtle's truce in seconds, the player's side at the bell and the teams) the new game's options, what each choice sets (its word is the W | {len: [0, 900, 1800], scen: [open, siege, road, last, battle], map: [null, coast, rivers, plains, islands, desert], daily: [false, true], ha | N395 |
-| SN52 | (P14, N725: on a Town Center, Shelter, which reads All clear and is lit gold while the alarm or Prep is on, and Prep beside it, lit gold while a building is boa | {build: [{verb: build, word: mold.build, cls: grn, when: [ghost]}], site: [{verb: scrap, arg: key, word: mold.demolish, wordIf: [scrapArmed, | N425; N430; N725 |
-| SN53 | (P19, item 86: a Priest, Medic or Spy picked, a tile for each of his skills, SN110, green while he is at it) the tile row, a list for each state of the mold, in | {jobs: [{each: jobs, verb: jsel, cls: ic, clsIf: [[rally, sel]]}], build: [{each: groupBuildings, verb: pick, cls: two, clsIf: [[picked, sel | N425; N876 |
+| SN52 | (pipeline 14, N725: on a Town Center, Shelter, which reads All clear and is lit gold while the alarm or Prep is on, and Prep beside it, lit gold while a buildin | {build: [{verb: build, word: mold.build, cls: grn, when: [ghost]}], site: [{verb: scrap, arg: key, word: mold.demolish, wordIf: [scrapArmed, | N425; N430; N725 |
+| SN53 | (pipeline 19, item 86: a Priest, Medic or Spy picked, a tile for each of his skills, SN110, green while he is at it) the tile row, a list for each state of the  | {jobs: [{each: jobs, verb: jsel, cls: ic, clsIf: [[rally, sel]]}], build: [{each: groupBuildings, verb: pick, cls: two, clsIf: [[picked, sel | N425; N876 |
 | SN54 | (Dec 23, Albert 21:07, N863: the channel's Build belongs on the left, "like where the people / learning things would be in other buildings": the Channel is the  | {Steward: [{verb: stew}, {each: yields, verb: stewMix, on: stewShort}], Train: [{verb: exchange, when: [trader]}, {verb: routes, when: [trad | N425; N863 |
 | SN55 | (map, v277, E3840, N943: the small map's control, the leftmost, always there, lit while the small map is open; follow, Albert, Dec 7: 'Add follow': a third roun | [map, follow, pause, mail] | N427 |
 | SN56 | the sheets, a list of parts for each, top to bottom. A part is one of: welcome (two words), toggle (a word list, the option it picks, its verb), pair (two pads  | {Start: [{pair: [{rows: [{welcome: [mold.setup.welcome, mold.setup.title]}, {toggle: mold.setup.modes, pick: daily, verb: mdaily}, {cells: s | N428 |
@@ -3739,149 +4076,149 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN58 | a tapped button's press (Albert, Nov 21, N445), like an iPhone's: the moment the finger lands it grows to grow times its size and lifts its light to lift times, | {grow: 1.06, lift: 1.25, down: 0.08, up: 0.35, hold: 0.12, spring: [0.34, 1.56, 0.64, 1]} | N445 |
 | SN61 | how near the room (people or the army's ceiling) a count turns gold on the bar and the War card, so the cap is seen coming (Albert, Nov 24: 'we need to get caps | 5 |  |
 | SN62 | the bar's frame (Albert, Nov 26, N581: one frame for every card, drawn on his screenshots and built on 'Ok build'): the mold's six columns (SN1 slots) hold ever | {gap: 3, row: 6, tabs: 19, ctl: 21, tall: 46} | N581 |
-| SN40 | the New Game sheet: each row's label span in slots, its choices taking the rest of the six (Daily first, Albert, Nov 10, N17 #2; moved from the code in the N17  | {daily: 4, civ: 0, diff: 3, len: 2, scen: 2, tension: 4, fog: 4} | N307 |
+| SN40 | the New Game sheet: each row's label span in slots, its choices taking the rest of the six (Daily first, Albert, Nov 10, build n17 #2; moved from the code in th | {daily: 4, civ: 0, diff: 3, len: 2, scen: 2, tension: 4, fog: 4} | N307 |
 | SN63 | the research tile's effect line (Albert, Dec 1 and Dec 2, N599): the effects said by what they reach (+10% farm), since their own word (Gather, Limit, Making) t | {named: [rate, limit, make]} | N599 |
-| SN64 | (P29, the open list item 3; Albert, Dec 17 of v193: strong red when far short, fading to white at exactly affordable, then deepening green, and it should visibl | {ticks: 10, curve: 2, deep: 1} | N606 |
+| SN64 | (pipeline 29, the open list item 3; Albert, Dec 17 of v193: strong red when far short, fading to white at exactly affordable, then deepening green, and it shoul | {ticks: 10, curve: 2, deep: 1} | N606 |
 | SN65 | the sun mark by the clock (v164; Albert, Dec 9 2026 18:52: the shadow looks off because there is no other cue for the time of day; Dec 10 15:29, of a sun by the | {left: 2, wide: 20, base: 19, rise: 12, r: 3.5, half: 180} | N638 |
-| SN66 | the Playbook page (v195, P07; N697): a tall sheet opened from the Score sheet | {ticks: [Tall], rows: what the rivals have read of him; the lessons, each with its tallies; the history, a line a match; the reset tile} | N697 |
-| SN110 | the card of a Priest, Medic or Spy (P19, item 86): the tick a unit carries and the skills its tile row shows, in order left to right; the words of each are the  | {Convert: [convert, zeal], Heal: [heal], Spy: [hide, burn, steal, stall]} | N675 |
-| SN111 | the ice work's card (P19, item 84; Albert, Dec 15, N677, to "one tap for both, as built, or a card to choose": "Card"): its two tiles, left to right: Sound, the | [sound, flood] | N677 |
+| SN66 | the Playbook page (v195, pipeline 7; N697): a tall sheet opened from the Score sheet | {ticks: [Tall], rows: what the rivals have read of him; the lessons, each with its tallies; the history, a line a match; the reset tile} | N697 |
+| SN110 | the card of a Priest, Medic or Spy (pipeline 19, item 86): the tick a unit carries and the skills its tile row shows, in order left to right; the words of each  | {Convert: [convert, zeal], Heal: [heal], Spy: [hide, burn, steal, stall]} | N675 |
+| SN111 | the ice work's card (pipeline 19, item 84; Albert, Dec 15, N677, to "one tap for both, as built, or a card to choose": "Card"): its two tiles, left to right: So | [sound, flood] | N677 |
 
 ## shells
 
 | Code | Name | Value | Cited |
 |---|---|---|---|
-| R1 | Tree | [Yield] | N144 |
-| R5 | Bush | [Yield, Regrow] | N144 |
-| R6 | Carcass | [Yield] | N170 |
-| MW1 | Fish | [Yield, Catch] | N170 |
-| R2 | Gold | [Yield] | N144 |
-| R3 | Stone | [Yield] | N144 |
-| R4 | Iron | [Yield] | N144 |
-| MG1 | Ruins | [Yield, Take] | N144; N205 |
-| MG2 | Cemetery | [Take] | N144; N205 |
+| R1 | Tree | [Yield] | N144; N399; N219 |
+| R5 | Bush | [Yield, Regrow] | N144; N780 |
+| R6 | Carcass | [Yield] | N170; N654; N655 |
+| MW1 | Fish | [Yield, Catch] | N170; N646; N652 |
+| R2 | Gold | [Yield] | N144; N1073 |
+| R3 | Stone | [Yield] | N144; N1096; N87 |
+| R4 | Iron | [Yield] | N144; N761 |
+| MG1 | Ruins | [Yield, Take] | N144; N205; N1234 |
+| MG2 | Cemetery | [Take] | N144; N205; N1071 |
 | MG3 | Campfire | [Yield] | N144 |
 | MG4 | Treasure | [Yield, Take] | N144; N205 |
-| MT1 | Trade stop | [Trade] | N195 |
-| BTC1 | Town Center | [Seat, Drop-off, Spawn, Shoot, House, Research, Health, Shelter, Hold] | N144 |
-| BTC2 | Castle | [Shoot, Health, Shelter, Hold, Research] | N144; N235 |
-| BTC5 | Medical tent | [Heal, Health, Burn] | N144; N198; N206 |
-| BTC6 | Training tent | [Spawn, Health, Burn] | N144; N198; N206 |
-| BTC7 | Mess tent | [Shelter, Health, Burn] | N144; N198; N206 |
-| BTC8 | Camp tower | [Shoot, Health, Burn, Hold] | N144; N198; N206 |
-| BR1 | House | [House, Health, Burn, Research, Repeat] | N144; N206 |
-| BCR1 | Market | [Trade, Spawn, Burn, Health, Research] | N144; N195; N206 |
-| BCR2 | Tavern | [Burn, Care, Health] | N144; N206; N903 |
-| BCL1 | Farm | [Field, Health, Soil, Repeat, Yoke] | N144; N170 |
-| BCL2 | Tree farm | [Field, Health, Repeat] | N144; N170 |
-| BCL3 | Pasture | [Field, Health, Flock, Repeat] | N144; N170 |
-| BCL4 | Quarry | [Field, Health, Research, Repeat, Store] | N144; N235; N342 |
-| BCT1 | Trade post | [Post, Shoot, Health, Research, Hold] | N144; N195 |
-| BCT2 | Dock | [Drop-off, Health, Shore, Burn, Research, Spawn] | N144; N170; N206 |
-| BP1 | School | [Teach, Health, Research] | N144; N194 |
-| BP2 | Library | [Health, Research] | N144 |
-| BP3 | Temple | [Spawn, Zeal, Care, Health, Research] | N144; N194 |
-| BP4 | Baths | [Care, Health] | N144 |
-| BP5 | Theater | [Care, Health] | N144 |
-| BP6 | Hospital | [Spawn, Heal, Care, Health, Research] | N144; N194 |
+| MT1 | Trade stop | [Trade] | N195; N696 |
+| BTC1 | Town Center | [Seat, Drop-off, Spawn, Shoot, House, Research, Health, Shelter, Hold] | N144; N1071 |
+| BTC2 | Castle | [Shoot, Health, Shelter, Hold, Research] | N144; N235; N819; N857 |
+| BTC5 | Medical tent | [Heal, Health, Burn] | N144; N198; N206; N200; N1007 |
+| BTC6 | Training tent | [Spawn, Health, Burn] | N144; N198; N206; N887 |
+| BTC7 | Mess tent | [Shelter, Health, Burn] | N144; N198; N206; N200 |
+| BTC8 | Camp tower | [Shoot, Health, Burn, Hold] | N144; N198; N206; N1123 |
+| BR1 | House | [House, Health, Burn, Research, Repeat] | N144; N206; N578 |
+| BCR1 | Market | [Trade, Spawn, Burn, Health, Research] | N144; N195; N206; N1240 |
+| BCR2 | Tavern | [Burn, Care, Health] | N144; N206; N903; N1241 |
+| BCL1 | Farm | [Field, Health, Soil, Repeat, Yoke] | N144; N170; N324; N648 |
+| BCL2 | Tree farm | [Field, Health, Repeat] | N144; N170; N1066 |
+| BCL3 | Pasture | [Field, Health, Flock, Repeat] | N144; N170; N579 |
+| BCL4 | Quarry | [Field, Health, Research, Repeat, Store] | N144; N235; N342; N1096; N828 |
+| BCT1 | Trade post | [Post, Shoot, Health, Research, Hold] | N144; N195; N696 |
+| BCT2 | Dock | [Drop-off, Health, Shore, Burn, Research, Spawn] | N144; N170; N206; N1241 |
+| BP1 | School | [Teach, Health, Research] | N144; N194; N1240 |
+| BP2 | Library | [Health, Research] | N144; N1230 |
+| BP3 | Temple | [Spawn, Zeal, Care, Health, Research] | N144; N194; N1071 |
+| BP4 | Baths | [Care, Health] | N144; N1240 |
+| BP5 | Theater | [Care, Health] | N144; N1240 |
+| BP6 | Hospital | [Spawn, Heal, Care, Health, Research] | N144; N194; N200 |
 | BP11 | Well | [Health, Well] | N802; N822 |
-| BP12 | Water house | [Health, Research, Channel] | N802 |
+| BP12 | Water house | [Health, Research, Channel] | N802; N1240 |
 | BP13 | Noria | [Health, Burn, Intake] | N824; N825; N826 |
 | BP14 | Channel | [Health, Conduit] | N802; N827 |
-| BP7 | Aqueduct | [Health, Research] | N144 |
-| BP8 | Courthouse | [Spawn, Shoot, Health, Research] | N144; N194 |
-| BP9 | Hall | [Health, Research] | N144 |
-| BP10 | War Council | [Squad, Health, Research] | N144 |
-| BI1 | Mill | [Drop-off, Health, Burn, Research] | N144; N206 |
-| BI2 | Lumber camp | [Drop-off, Health, Burn, Research] | N144; N206 |
-| BI3 | Mining camp | [Drop-off, Health, Research, Shaft, Store] | N144 |
-| BI4 | Store | [Health, Research, Steward] | N144; N569 |
-| BI5 | Depot | [Drop-off, Supply, Health, Burn] | N144; N198; N206 |
-| BI6 | Mint | [Make, Health, Research, Repeat] | N144; N195 |
-| BI7 | Foundry | [Make, Health, Research, Repeat] | N144; N195 |
-| BI8 | Workshop | [Make, Burn, Health, Research] | N144; N195; N206 |
-| BI9 | Smith | [Health, Research] | N144 |
-| BM1 | Barracks | [Spawn, Health, Shelter, Burn, Research] | N144; N206 |
-| BM2 | Range | [Spawn, Health, Burn, Research] | N144; N206 |
-| BM3 | Stable | [Spawn, Health, Burn, Research] | N144; N206 |
-| BM4 | Siege workshop | [Spawn, Health, Research] | N144 |
-| BW1 | Wall | [Health, Line] | N144 |
-| BW2 | Gate | [Health, Gate, Burn, Stair] | N144; N206 |
-| BW3 | Tower | [Shoot, Health, Hold, Research] | N144 |
+| BP7 | Aqueduct | [Health, Research] | N144; N827 |
+| BP8 | Courthouse | [Spawn, Shoot, Health, Research] | N144; N194; N1071 |
+| BP9 | Hall | [Health, Research] | N144; N1240 |
+| BP10 | War Council | [Squad, Health, Research] | N144; N1071 |
+| BI1 | Mill | [Drop-off, Health, Burn, Research] | N144; N206; N829 |
+| BI2 | Lumber camp | [Drop-off, Health, Burn, Research] | N144; N206; N1241 |
+| BI3 | Mining camp | [Drop-off, Health, Research, Shaft, Store] | N144; N1073 |
+| BI4 | Store | [Health, Research, Steward] | N144; N569; N1241; N33 |
+| BI5 | Depot | [Drop-off, Supply, Health, Burn] | N144; N198; N206; N1068 |
+| BI6 | Mint | [Make, Health, Research, Repeat] | N144; N195; N1241 |
+| BI7 | Foundry | [Make, Health, Research, Repeat] | N144; N195; N761 |
+| BI8 | Workshop | [Make, Burn, Health, Research] | N144; N195; N206; N1241 |
+| BI9 | Smith | [Health, Research] | N144; N999 |
+| BM1 | Barracks | [Spawn, Health, Shelter, Burn, Research] | N144; N206; N1230; N887 |
+| BM2 | Range | [Spawn, Health, Burn, Research] | N144; N206; N782 |
+| BM3 | Stable | [Spawn, Health, Burn, Research] | N144; N206; N1071 |
+| BM4 | Siege workshop | [Spawn, Health, Research] | N144; N999 |
+| BW1 | Wall | [Health, Line] | N144; N812 |
+| BW2 | Gate | [Health, Gate, Burn, Stair] | N144; N206; N1158 |
+| BW3 | Tower | [Shoot, Health, Hold, Research] | N144; N813 |
 | BW5 | Bridge | [Health, Burn, Span] | N144; N615 |
 | BW6 | Wall tower | [Health, Line, Stair, Stock] | N144; N797; N813 |
-| BW7 | Ladder | [Health, Burn, Ladder] | N144; N797; N798 |
+| BW7 | Ladder | [Health, Burn, Ladder] | N144; N797; N798; N815 |
 | BW8 | Chain | [Health, Span, Boom] | N845; N842; N797 |
 | BW9 | Sea stakes | [Health, Burn, Span, Boom, Stake] | N847; N842; N797 |
-| BW10 | Stone bridge | [Health, Span] | N940; N615 |
-| BW4 | Palisade | [Health, Line, Burn] | N144; N206 |
-| BF5 | Abatis | [Health, Burn] | N144; N198; N206 |
-| BF1 | Pit | [Trap, Health] | N144; N198 |
-| BF2 | Net | [Trap, Health] | N144; N198 |
-| BF3 | Stakes | [Trap, Health] | N144; N198 |
-| BF4 | Caltrops | [Trap, Health] | N144; N198 |
-| BS1 | Throne | [] | N144 |
-| BS2 | Wonder | [Wonder, Health] | N144 |
-| UV | Villager | [Walk, Gather, Build, Fight, Health] | N144; N170; N882 |
-| UM1 | Spearman | [Walk, Fight, Health] | N144; N170; N176 |
-| UM6 | Swordsman | [Walk, Fight, Health] | N144; N170; N176 |
-| UM2 | Archer | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM7 | Javelineer | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM8 | Crossbowman | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM9 | Arquebusier | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM10 | Chariot | [Walk, Fight, Health] | N144; N170; N176 |
-| UM3 | Cataphract | [Walk, Fight, Health] | N144; N170; N176 |
-| UM11 | Horse archer | [Walk, Fight, Shoot, Health] | N144; N170; N176 |
-| UM12 | War elephant | [Walk, Fight, Health] | N144; N170; N176 |
-| UM23 | Pioneer | [Walk, Health, Fell] | N144; N367 |
-| UM13 | Siege tower | [Walk, Fight, Shoot, Health, Carry, Yoke] | N144; N170; N176 |
-| UM5 | Catapult | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176 |
-| UM14 | Bombard | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176 |
-| UM15 | Ballista | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176 |
-| UM16 | Trebuchet | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176 |
+| BW10 | Stone bridge | [Health, Span] | N940; N1229; N1008 |
+| BW4 | Palisade | [Health, Line, Burn] | N144; N206; N992 |
+| BF5 | Abatis | [Health, Burn] | N144; N198; N206; N996 |
+| BF1 | Pit | [Trap, Health] | N144; N198; N1071 |
+| BF2 | Net | [Trap, Health] | N144; N198; N1231 |
+| BF3 | Stakes | [Trap, Health] | N144; N198; N1071; N996 |
+| BF4 | Caltrops | [Trap, Health] | N144; N198; N1071 |
+| BS1 | Throne | [] | N144; N677; N695 |
+| BS2 | Wonder | [Wonder, Health] | N144; N760 |
+| UV | Villager | [Walk, Gather, Build, Fight, Health] | N144; N170; N882; N897; N609 |
+| UM1 | Spearman | [Walk, Fight, Health] | N144; N170; N176; N1233; N1001 |
+| UM6 | Swordsman | [Walk, Fight, Health] | N144; N170; N176; N1236 |
+| UM2 | Archer | [Walk, Fight, Shoot, Health] | N144; N170; N176; N1236 |
+| UM7 | Javelineer | [Walk, Fight, Shoot, Health] | N144; N170; N176; N1025; N389 |
+| UM8 | Crossbowman | [Walk, Fight, Shoot, Health] | N144; N170; N176; N177; N1009 |
+| UM9 | Arquebusier | [Walk, Fight, Shoot, Health] | N144; N170; N176; N1009; N177 |
+| UM10 | Chariot | [Walk, Fight, Health] | N144; N170; N176; N1236 |
+| UM3 | Cataphract | [Walk, Fight, Health] | N144; N170; N176; N1004 |
+| UM11 | Horse archer | [Walk, Fight, Shoot, Health] | N144; N170; N176; N1004; N998 |
+| UM12 | War elephant | [Walk, Fight, Health] | N144; N170; N176; N570; N571 |
+| UM23 | Pioneer | [Walk, Health, Fell] | N144; N367; N1068; N740; N71 |
+| UM13 | Siege tower | [Walk, Fight, Shoot, Health, Carry, Yoke] | N144; N170; N176; N814; N815 |
+| UM5 | Catapult | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176; N1012 |
+| UM14 | Bombard | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176; N1059; N817 |
+| UM15 | Ballista | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176; N1020; N1012 |
+| UM16 | Trebuchet | [Walk, Fight, Shoot, Health, Yoke] | N144; N170; N176; N816; N857 |
 | UM24 | Heavy trebuchet | [Walk, Fight, Shoot, Health, Yoke] | N852; N857; N858 |
-| US1 | Priest | [Walk, Health, Convert] | N144; N170; N194; N376 |
-| US2 | Medic | [Walk, Health, Heal] | N144; N170; N194; N376 |
-| US3 | Spy | [Walk, Health, Spy] | N144; N170; N194; N376 |
-| US4 | Scout | [Walk, Fight, Scout, Health] | N144; N170 |
-| US5 | Envoy | [Walk, Envoy, Health] | N144; N198 |
-| UT1 | Caravan | [Walk, Trade, Health] | N144; N170; N195 |
-| UT2 | Small camp wagon | [Walk, Unpack, Health] | N144; N199; N198 |
-| UT4 | Large camp wagon | [Walk, Unpack, Health] | N144; N199; N198 |
-| MH1 | Bandits | [Walk, Fight, Health] | N144; N205; N772 |
-| MH3 | Robbers | [Walk, Fight, Health] | N144; N205 |
-| MH4 | Vagabonds | [Walk, Health] | N144; N205 |
-| MH5 | Wayfarers | [Walk, Join, Health] | N144; N205 |
-| MH6 | Rebels | [Walk, Fight, Health] | N144; N198 |
-| MW3 | Deer | [Walk, Wander, Prey, Health] | N144; N170 |
-| MW4 | Wolf | [Walk, Wander, Fight, Health] | N144 |
-| MW6 | Bear | [Walk, Wander, Fight, Health] | N144 |
-| MW7 | Boar | [Walk, Wander, Prey, Health] | N170 |
-| MW8 | Bison | [Walk, Wander, Prey, Health] | N170 |
-| MG7 | Robbers' camp | [Take] | N205 |
-| MG8 | Bear den | [Take] | N205 |
-| MG9 | Drifters' camp | [Hire] | N205 |
-| MG10 | Mercenaries | [Hire] | N205 |
-| MG11 | Fallen star | [Take] | N205 |
-| MH8 | Performers | [Walk, Health] | N252 |
-| MH7 | Wagon train | [Walk, Join, Health] | N205 |
-| UM17 | Legionary | [Walk, Fight, Health] | N144; N170; N176; N225 |
-| UM18 | Han crossbowman | [Walk, Fight, Shoot, Health] | N144; N170; N176; N225 |
-| UM19 | Immortal | [Walk, Fight, Health] | N144; N170; N176; N225 |
-| UM20 | Mongol horse archer | [Walk, Fight, Shoot, Health] | N144; N170; N176; N225 |
-| UM21 | Maurya war elephant | [Walk, Fight, Health] | N144; N170; N176; N225 |
-| UM22 | Mali horseman | [Walk, Fight, Health] | N144; N170; N176; N225 |
-| UB1 | Fishing boat | [Walk, Float, Fish, Health] | N640; N641; N642 |
-| UB2 | War boat | [Walk, Float, Volley, Health] | N643; N644; N642 |
+| US1 | Priest | [Walk, Health, Convert] | N144; N170; N194; N376; N1068 |
+| US2 | Medic | [Walk, Health, Heal] | N144; N170; N194; N376; N1068 |
+| US3 | Spy | [Walk, Health, Spy] | N144; N170; N194; N376; N1236 |
+| US4 | Scout | [Walk, Fight, Scout, Health] | N144; N170; N1113; N1236 |
+| US5 | Envoy | [Walk, Envoy, Health] | N144; N198; N1234; N72; N1212 |
+| UT1 | Caravan | [Walk, Trade, Health] | N144; N170; N195; N1043; N696 |
+| UT2 | Small camp wagon | [Walk, Unpack, Health] | N144; N199; N198; N1235; N200 |
+| UT4 | Large camp wagon | [Walk, Unpack, Health] | N144; N199; N198; N1235; N200 |
+| MH1 | Bandits | [Walk, Fight, Health] | N144; N205; N772; N1235 |
+| MH3 | Robbers | [Walk, Fight, Health] | N144; N205; N1235 |
+| MH4 | Vagabonds | [Walk, Health] | N144; N205; N1241 |
+| MH5 | Wayfarers | [Walk, Join, Health] | N144; N205; N1241 |
+| MH6 | Rebels | [Walk, Fight, Health] | N144; N198; N609 |
+| MW3 | Deer | [Walk, Wander, Prey, Health] | N144; N170; N580; N85 |
+| MW4 | Wolf | [Walk, Wander, Fight, Health] | N144; N73; N85 |
+| MW6 | Bear | [Walk, Wander, Fight, Health] | N144; N1227 |
+| MW7 | Boar | [Walk, Wander, Prey, Health] | N170; N1231 |
+| MW8 | Bison | [Walk, Wander, Prey, Health] | N170; N1006 |
+| MG7 | Robbers' camp | [Take] | N205; N1235 |
+| MG8 | Bear den | [Take] | N205; N1172 |
+| MG9 | Drifters' camp | [Hire] | N205; N1068 |
+| MG10 | Mercenaries | [Hire] | N205; N1068 |
+| MG11 | Fallen star | [Take] | N205; N1083 |
+| MH8 | Performers | [Walk, Health] | N252; N1241 |
+| MH7 | Wagon train | [Walk, Join, Health] | N205; N1235 |
+| UM17 | Legionary | [Walk, Fight, Health] | N144; N170; N176; N225; N602; N1001 |
+| UM18 | Han crossbowman | [Walk, Fight, Shoot, Health] | N144; N170; N176; N225; N1238 |
+| UM19 | Immortal | [Walk, Fight, Health] | N144; N170; N176; N225; N1212 |
+| UM20 | Mongol horse archer | [Walk, Fight, Shoot, Health] | N144; N170; N176; N225; N1232; N1023; N1017 |
+| UM21 | Maurya war elephant | [Walk, Fight, Health] | N144; N170; N176; N225; N1207; N576 |
+| UM22 | Mali horseman | [Walk, Fight, Health] | N144; N170; N176; N225; N1237 |
+| UB1 | Fishing boat | [Walk, Float, Fish, Health] | N640; N641; N642; N1026 |
+| UB2 | War boat | [Walk, Float, Volley, Health] | N643; N644; N642; N1239 |
 | UB3 | Ferry | [Walk, Float, Carry, Health] | N644; N642 |
-| UB4 | Siege boat | [Walk, Float, Volley, Health] | N1012; N1013; N1020; N644; N896 |
+| UB4 | Siege boat | [Walk, Float, Volley, Health] | N1012; N1013; N1020; N644; N896; N685 |
 | UB5 | Liburnian | [Walk, Float, Volley, Health] | N1014; N643; N896 |
-| UB6 | Tower ship | [Walk, Float, Volley, Health] | N1016; N643; N896 |
+| UB6 | Tower ship | [Walk, Float, Volley, Health] | N1016; N643; N896; N1238 |
 | UB7 | Persian galley | [Walk, Float, Volley, Health] | N1015; N643; N896 |
-| UB8 | Mongol warship | [Walk, Float, Volley, Health] | N1017; N643; N896 |
-| UB9 | Maurya galley | [Walk, Float, Volley, Health] | N1018; N643; N896 |
-| UB10 | War canoe | [Walk, Float, Volley, Health] | N1019; N643; N896 |
-| MH9 | Pirates | [Walk, Float, Volley, Health] | N684; N694 |
+| UB8 | Mongol warship | [Walk, Float, Volley, Health] | N1017; N643; N896; N1023 |
+| UB9 | Maurya galley | [Walk, Float, Volley, Health] | N1018; N643; N896; N1207 |
+| UB10 | War canoe | [Walk, Float, Volley, Health] | N1019; N643; N896; N1237; N1026 |
+| MH9 | Pirates | [Walk, Float, Volley, Health] | N684; N694; N1014; N1018 |
 | UT6 | Ox | [Walk, Draught, Health] | N797; N883; N884; N896 |
 
 ## sides
@@ -3902,7 +4239,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | Code | Name | Value | Cited |
 |---|---|---|---|
 | HM1 | wood: a struck mode dies with time constant tau ÷ Hz | {tau: 3.2, modes: [[1, 1], [2.756, 0.25]]} | QAY; N59; N86 |
-| HM2 | stone | {tau: 12, modes: [[1, 1], [2.756, 0.35], [5.404, 0.12]]} | QAY; N59; N86 |
+| HM2 | stone | {tau: 12, modes: [[1, 1], [2.756, 0.35], [5.404, 0.12]]} | QAY; N59; N86; N1261 |
 | HM3 | metal: rings on | {tau: 447, modes: [[1, 1], [2.756, 0.5], [5.404, 0.3]]} | QAY; N59; N86 |
 | HU1 | a tap on the glass | [0.03, [tone, 700, 0.05, triangle, 0.16]] | N145 |
 | HU19 | an order given: a short rising two-note go, sure and quick (Albert, Nov 8 13:38: a sound for every tap, and it makes sense) | [0.12, [tone, 520, 0.05, triangle, 0.13], [tone, 780, 0.07, triangle, 0.13, 0, 0.06]] | N145 |
@@ -3921,21 +4258,21 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | HU11 | a unit picked: its tool creaks | [0.15, [knock, wood, 330, 0.18, 0, 0.6]] | QAY; N145 |
 | HU12 | a unit picked: a blade clinks | [0.15, [knock, metal, 1800, 0.08, 0, 0.4]] | QAY; N145 |
 | HU13 | a unit picked: a bowstring, its fundamental and two harmonics | [0.15, [tone, 180, 0.18, triangle, 0.12], [tone, 360, 0.09, triangle, 0.06], [tone, 540, 0.06, triangle, 0.04]] | N145 |
-| HU14 | a unit picked: a horse stamps twice | [0.15, [knock, wood, 90, 0.22, 0, 0.3], [knock, wood, 90, 0.22, 0.11, 0.3]] | QAY; N145 |
+| HU14 | a unit picked: a horse stamps twice | [0.15, [knock, wood, 90, 0.22, 0, 0.3], [knock, wood, 90, 0.22, 0.11, 0.3]] | QAY; N145; N1258; N571 |
 | HU15 | gold from anything but your own mint: a soft bell. Played when he pays or is paid tribute in one act: peace bought, a gift to a camp, a side made his vassal or  | [3, [tone, 523, 0.45, sine, 0.1], [tone, 784, 0.6, sine, 0.08, 0, 0.12]] | N146; N662 |
 | HU16 | zeal: a rising call. Played when zeal is raised at a temple: his own wherever he looks, a rival's from where it stands (v173) | [2, [tone, 262, 0.5, triangle, 0.18, 523], [tone, 392, 0.5, sine, 0.12, 784, 0.1], [hiss, 0.4, 0.1, 2000, 1, 5000]] | N146; N662 |
 | HU17 | a travelling show. Played when the circus comes (v173) | [2, [tone, 784, 0.12, triangle, 0.1], [tone, 988, 0.12, triangle, 0.1, 0, 0.1], [tone, 1175, 0.12, triangle, 0.1, 0, 0.2], [tone, 988, 0.12, | N146; N662 |
-| HU18 | a beast. Played where wolves take sheep from his flock (v173) | [4, [tone, 90, 0.9, sawtooth, 0.14, 60], [hiss, 0.9, 0.3, 500, 0.8, 150]] | N146; N662 |
-| HU23 | the town's alarm bell, three strokes (P24, Claude's call): rung when a side rings its alarm or boards up its town; his own heard wherever he looks, a computer's | [6, [knock, metal, 330, 0.2, 0, 0.3], [knock, metal, 330, 0.2, 0.9, 0.3], [knock, metal, 330, 0.2, 1.8, 0.3]] | QAY; N662; N755 |
+| HU18 | (Dec 29, the sources' check: a howl: a wolf's averages 270 to 720 Hz, climbs fast and sinks slowly over 1 to 13 s, N1259; a note of 60 to 90 Hz before is a lion | [4, [tone, 330, 0.7, triangle, 0.12, 560], [tone, 560, 1.4, triangle, 0.14, 520, 0.4], [tone, 520, 1.4, triangle, 0.12, 420, 1.1], [tone, 42 | N146; N662; N1259 |
+| HU23 | (Dec 29, the sources' check: struck as a bell and not as a bar: its partials stand at 0.5, 1, 1.2, 1.5 and 2 of its note, N1260; armies called a withdrawal by t | [6, [knock, bellmetal, 330, 0.2, 0, 0.3], [knock, bellmetal, 330, 0.2, 0.9, 0.3], [knock, bellmetal, 330, 0.2, 1.8, 0.3]] | QAY; N662; N755; N1260 |
 | HU24 | his men broke: a horn falling, the march's call turned down (P24, Claude's call); heard wherever he looks. Armies called a withdrawal by horn and trumpet | [8, [tone, 262, 0.3, sawtooth, 0.1, 247], [tone, 220, 0.35, sawtooth, 0.1, 208, 0.3], [tone, 165, 0.7, sawtooth, 0.1, 147, 0.65]] | N662; N755 |
 | HU25 | the food store fails: two hollow knocks, an empty barrel (P24, Claude's call): his people hungry, a famine, food spoiled, his side starving; one sound for one m | [4, [knock, wood, 220, 0.5], [knock, wood, 165, 0.5, 0.28, 0.5]] | QAY; N662 |
 | HU26 | a star falls (Dec 20, P24's open part, Claude's call, written blind and measured): a rushing whoosh falling from high to low over a second, then the strike far  | [10, [hiss, 1.1, 0.225, 4200, 1.5, 700], [tone, 1200, 0.9, sine, 0.025, 240], [hiss, 0.7, 0.25, 520, 0.8, 140, 1.0], [tone, 60, 0.7, sine, 0 | N662 |
-| HU27 | a merchant's wagon comes (Dec 20, P24's open part, Claude's call, written blind and measured): a horse's trot on hard ground, two pairs of hooves, and the axle' | [10, [knock, wood, 420, 0.45], [knock, wood, 360, 0.45, 0.17], [knock, wood, 420, 0.45, 0.42], [knock, wood, 360, 0.45, 0.59], [tone, 760, 0 | N662 |
+| HU27 | (Dec 29, the sources' check: a horse at the walk, four even beats, as the wagon rolls at 1.0 m/s, D86; the knocks before were neither a walk nor a trot) a merch | [10, [knock, wood, 420, 0.45], [knock, wood, 360, 0.45, 0.4], [knock, wood, 420, 0.45, 0.8], [knock, wood, 360, 0.45, 1.2], [tone, 760, 0.3, | N662; N1170; N72 |
 | HU28 | sellswords come to hire (Dec 20, P24's open part, Claude's call, written blind and measured): a war drum, three strokes and a harder fourth, with a short call o | [10, [knock, wood, 180, 0.42], [knock, wood, 180, 0.42, 0.32], [knock, wood, 180, 0.42, 0.64], [knock, wood, 240, 0.525, 0.96], [tone, 392,  | N662 |
-| HU29 | a heatwave (Dec 20, P24's open part, Claude's call, written blind and measured): cicadas, a dry rattle of short buzzes. The summer insect of the heat, and the w | [10, [tone, 4800, 0.07, square, 0.08, 4400, 0.0], [tone, 4800, 0.07, square, 0.08, 4400, 0.09], [tone, 4800, 0.07, square, 0.08, 4400, 0.18] | N662 |
+| HU29 | a heatwave (Dec 20, P24's open part, Claude's call, written blind and measured): cicadas, a dry rattle of short buzzes. The summer insect of the heat, and the w | [10, [tone, 4800, 0.07, square, 0.08, 4400, 0.0], [tone, 4800, 0.07, square, 0.08, 4400, 0.09], [tone, 4800, 0.07, square, 0.08, 4400, 0.18] | N662; N1169 |
 | HU30 | a mirage (Dec 20, P24's open part, Claude's call, written blind and measured): high glassy notes that bend apart and back, the shimmer over hot ground that show | [12, [tone, 1568, 1.2, sine, 0.06, 1661], [tone, 2093, 1.1, sine, 0.05, 1976, 0.12], [tone, 2637, 0.9, sine, 0.04, 2794, 0.25]] | N662 |
 | HU31 | the northern lights (Dec 20, P24's open part, Claude's call, written blind and measured): a soft open chord rising in three, under a breath of high air. Nothing | [20, [tone, 523, 2.2, sine, 0.05], [tone, 659, 2.2, sine, 0.04, 0, 0.35], [tone, 784, 2.2, sine, 0.04, 0, 0.7], [hiss, 2.6, 0.04, 6000, 0.5] | N662 |
-| HU32 | a rival's Wonder stands (Dec 20, his 73-minute v197 match lost to the Rival's Wonder, N793; P24's open part, Claude's call, written blind and measured): a heral | [30, [tone, 294, 0.34, sawtooth, 0.078, 294], [tone, 392, 0.34, sawtooth, 0.078, 392, 0.38], [tone, 587, 1.1, sawtooth, 0.078, 587, 0.76], [ | N662; N793 |
+| HU32 | (Dec 29, the sources' check: its bell is struck as a bell, HM4, not as a bar) a rival's Wonder stands (Dec 20, his 73-minute v197 match lost to the Rival's Wond | [30, [tone, 294, 0.34, sawtooth, 0.078, 294], [tone, 392, 0.34, sawtooth, 0.078, 392, 0.38], [tone, 587, 1.1, sawtooth, 0.078, 587, 0.76], [ | N662; N793; N1260 |
 | HW1 | a site raised, a blow | [0.25, [hiss, 0.04, 0.3, 2200, 3], [tone, 900, 0.05, square, 0.06, 500]] | N145 |
 | HW2 | an axe in a trunk | [0.18, [knock, wood, 220, 0.3]] | QAY; N145 |
 | HW3 | a pick on rock | [0.18, [knock, stone, 1400, 0.12]] | QAY; N145 |
@@ -3965,12 +4302,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | HX3 | voices at once; how many each kind leaves free | {max: 14, keep: {alert: 0, fx: 2, amb: 5}} | N145 |
 | HX4 | songs a second a singer in view (a Poisson rate), and the most singers counted; the wind heard past wind of its most, a chance a second its share × gust (Mid's  | {bird: 0.025, cricket: 0.04, singers: 12, wind: 0.35, gust: 0.25} | QM; N12; N145; N203 |
 | HX5 | the air's top: Hz with no snow, Hz under full snow; how much rain masks a quiet sound | {open: 16000, snow: 2500, rainMask: 0.5} | QBX; N88; N97 |
-| HX6 | which events are also felt, milliseconds of buzz; a strike twice Base's (Albert, Nov 10, N17 #15) | {place: 8, order: 6, crack: 30, splash: 45, built: 25, builtWar: 25, impact: 25, fell: 40, strike: 80, err: 8, raid: 60} | N145; N307 |
-| HX7 | how far a sound carries before it fades to the quietest heard, metres: thunder about 10 miles | {thunder: 16093} | QBY; N89 |
+| HX6 | which events are also felt, milliseconds of buzz; a strike twice Base's (Albert, Nov 10, build n17 #15) | {place: 8, order: 6, crack: 30, splash: 45, built: 25, builtWar: 25, impact: 25, fell: 40, strike: 80, err: 8, raid: 60} | N145; N307 |
+| HX7 | how far a sound carries before it fades to the quietest heard, metres: thunder about 10 miles | {thunder: 16093} | QBY; N89; N58 |
 | HX8 | the phone's audio session: ambient obeys the Ring/Silent switch and plays under the player's own music | ambient | N148 |
 | HX9 | the limiter: a battle's many blows never clip a phone speaker (dB, dB, ratio, seconds, seconds) | {threshold: -3, knee: 10, ratio: 4, attack: 0.005, release: 0.25} | N146 |
 | HX10 | the three volumes the player sets, a step a tap; each tile says its name over its level (the three icons alone all read Full, design audit 11) | {steps: [[1, Full], [0.5, Half], [0, Off]], names: {fx: Effects, alert: Alerts, amb: Ambience}} | N149 |
-| HX11 | the synthesiser's own settings: master gain; an envelope starts and ends at floor, peaks no lower than least, rises in attack s and plays tail s past its end; a | {master: 0.5, floor: 0.0001, least: 0.0002, attack: 0.01, tail: 0.03, snap: {secs: 0.03, vol: 0.2, most: 6000, over: 6}, ring: {least: 0.04, |  |
+| HX11 | the synthesiser's own settings: master gain; an envelope starts and ends at floor, peaks no lower than least, rises in attack s and plays tail s past its end; a | {master: 0.5, floor: 0.0001, least: 0.0002, attack: 0.01, tail: 0.03, snap: {secs: 0.03, vol: 0.2, most: 6000, over: 6}, ring: {least: 0.04, | N1261; N59; N88 |
+| HM4 | a bell: its hum an octave under its note, the note, and the tierce a minor third over it, often the loudest; the quiet quint and the nominal are left out, to ke | {tau: 447, most: 2, modes: [[0.5, 0.4], [1, 0.5], [1.2, 0.9]]} | QAY; N1260; N59 |
 
 ## sprites
 
@@ -4010,10 +4348,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | PB11 | the siege building picture | {top: 40} | N151 |
 | PB12 | research on its building (Mid's UP): 1 when a step of its own is learned sets it on a stone footing (foot tall, its side in shade); 2, half its steps or more, a | {half: 0.5, top: 2, foot: 3, shade: -0.45, line: 0.4, stone: [3.4, 3, 6, 2], lift: 0.15, rim: 0.3, ridge: #e6c75a, ridgeW: 1.6} | N151; N160 |
 | PB13 | the keep at its level (Gunpowder): an angled stone bastion with a gun on it, from the keep's front corner | {at: [-27, -1], face: [[-9, -1], [0, 6], [9, -1], [9, -10], [0, -4], [-9, -10]], top: [[-9, -10], [0, -16], [9, -10], [0, -4]], shade: [0.08 | N151; N160 |
-| PF2 | the person's cut, one style for every figure (Albert, Nov 8 12:19: all the units as the lady's mock): each line edged in a darker shade of its own colour (rim:  | {rim: {k: 0.45, w: 0.8, base: 0.5, hex: 7, ink: rgba(26,20,14,.75)}, alt: 2, hem: 4.2, far: 0.72, near: 0.95, nose: 0.75, hand: 0.8, sash: 0 | N261 |
+| PF2 | the person's cut, one style for every figure (Albert, Nov 8 12:19: all the units as the lady's mock): each line edged in a darker shade of its own colour (rim:  | {rim: {k: 0.45, w: 0.8, base: 0.5, hex: 7, ink: rgba(26,20,14,.75)}, alt: 2, hem: 4.2, far: 0.72, near: 0.95, nose: 0.75, hand: 0.8, sash: 0 |  |
 | P1b | the villager, a woman: a kirtle to the ground, an apron, a coif, her side's colour at the girdle (Albert, Nov 8 12:00: lady villagers; medieval women gathered,  | {brush: worker, o: {tunic: #7d5f48, trim: $side, girdle: $side, head: coif, body: dress, apron: #d6ccb4, legs: #5a4a38}, box: [30, 30]} | N261 |
-| PT1 | the trees as a cast, like the units (Albert, Nov 8 13:54: twenty or thirty, reused; 13:55: variants, not all the same): twelve kinds, each in variants drawn fro | {gloss: {x: 0.68, y: 0.22, r: 0.62, a: 0.38, col: #fff0b8, clear: #fff0b800}, half: 0.5, lag: 0.25, wet: 20, kinds: [{name: Oak, bark: #5e46 | N261; N683 |
-| PF1 | a person drawn in true proportion, about 7.5 heads tall (Vitruvius; Loomis): the legs half the height (hip), the torso (hip to shoulder), the head drawn at head | {hip: -11, torso: 6.6, head: 0.55, slim: 0.8} | N261 |
+| PT1 | the trees as a cast, like the units (Albert, Nov 8 13:54: twenty or thirty, reused; 13:55: variants, not all the same): twelve kinds, each in variants drawn fro | {gloss: {x: 0.68, y: 0.22, r: 0.62, a: 0.38, col: #fff0b8, clear: #fff0b800}, half: 0.5, lag: 0.25, wet: 20, kinds: [{name: Oak, bark: #5e46 | N683; N1196; N264 |
+| PF1 | a person drawn in true proportion, about 7.5 heads tall (Kollmann's canon 7.7, N261): the legs half the height (hip), the torso (hip to shoulder), the head draw | {hip: -11, torso: 6.6, head: 0.55, slim: 0.8} | N261 |
 | PN1 | the finds: their scale, drawn smaller as they are used (left[0] + left[1] × the share left, Mid's nodeScale), the tool each is worked with (the figure's work fr | {left: [0.6, 0.4], tool: {tree: 0, bush: 1, bld: 1, other: 2, fish: 1, meat: 1}, dot: {tree: #3c6c32, bush: #3f6b33, gold: gold, stone: rock | N152; N164; N170; N195; N205; N683 |
 | P20 | the boar figure | {brush: quad, o: {col: #4a3a2e, len: 13, h: 7, legH: 3.4, legW: 1, head: 2.8, headY: 0.55, tusk: true, bristle: true, tail: 0.6}, box: [24,  | N150; N170 |
 | P21 | the bison figure: the hump, a shaggy mane and a short horn | {brush: quad, o: {col: #3e2a1c, len: 20, h: 10, legH: 6, legW: 1.4, head: 3.4, headY: 0.4, hump: true, bristle: true, tail: 0.8, horn: {col: | N150; N170 |
@@ -4034,7 +4372,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | P32 | the treb figure | {brush: draw, parts: [[planks, -14, -5, 14, -2, #8a5d34], [P, [[-6, -5], [0, -30], [6, -5]], null, #8a5d34, 1.6], [L, -3, -18, 3, -18, #8a5d | N150; N176 |
 | P33 | the armour a side's research puts on its soldiers (Mid's KIT): leather a shoulder guard, chain mail and a steel helm, plate with a great helm, its crest and a c | [{}, {body: {: mail, scale: mail}, head: {bare: kettle, hood: kettle, cap: kettle, straw: kettle}}, {body: {: plate, mail: plate, scale: pla | N150; N176 |
 | P34 | the elite rank's gold pennant on a staff, for a look marked elite at a rank (Mid's elitePennant, ELITE_LOOK) | {parts: [[L, 8, -4, 8, -30, #5a3a1c, 0.9], [P, [[8, -30], [16, -27.5], [8, -25]], #e6b947, #8a6a1a, 0.4], [P, [[8.6, -29], [13.5, -27.5], [8 | N150; N176 |
-| P35 | the standard an army out carries, marching or standing (an order, a rally or a march, Albert, Nov 10, N17 #8): drawn over a group of least or more (three: the s | {least: 3, zoom: 0.4, pole: 30, ring: [6, 2], line: 2.4, flag: [10, 1, 6, 7], wave: [4, 1.4, 1.5], tilt: 0.5, alpha: 0.6, top: -1.5708} | N188 |
+| P35 | the standard an army out carries, marching or standing (an order, a rally or a march, Albert, Nov 10, build n17 #8): drawn over a group of least or more (three: | {least: 3, zoom: 0.4, pole: 30, ring: [6, 2], line: 2.4, flag: [10, 1, 6, 7], wave: [4, 1.4, 1.5], tilt: 0.5, alpha: 0.6, top: -1.5708} | N188 |
 | P36 | a blow's sparks: rays rays turned turn apart and spinning spin, from from out to to plus grow over its life, lifted lift (Mid's sparkDraw) | {rays: 5, turn: 1.26, spin: 7, from: 2, to: 3, grow: 6, line: 1.4, lift: 6} | N188 |
 | P37 | the marks over the map: a health bar h tall, its shadow's alpha; a unit's width, lift and margin; a building's width and lift a tile of its size, plus, and marg | {bar: {h: 3, alpha: 0.5, unit: [16, 34, 20], bld: [10, 12, 20, 40]}, arc: [0, 6.2832]} | N114 |
 | P38 | (own, Albert, Dec 13, N676: "if I make a box and select 10 men they should get a boarder around the group - but a tight one like the enemies have"; "Drop rings  | {out: 4, flat: 0.4, line: 2.5, hug: 1.5, own: 2, arcs: [[0.3491, 1.2217], [1.9199, 2.7925], [3.4907, 4.3633], [5.0615, 5.9341]]} | N190; N392; N588; N600; N676 |
@@ -4058,7 +4396,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | P57 | the arrowhead at the edge of the map that points to something of his under attack off the screen (Albert, Dec 2, N600; it stands in for the mail line): inset px | {inset: 16, ways: 8, len: 26, wide: 9, notch: 0.7, line: 1.5} | N600 |
 | P58 | the timber bridge as drawn (v141): each piece its tile of deck in the deck colour with planks − 1 seams across it and an edge line px wide; at each row of piles | {pile: 7, post: 2, line: 0.6, planks: 3, site: 0.4} | N615 |
 | P59 | depth, the pass every figure and building picture gets after it is painted (v153; Albert, Dec 8 19:55: "substantial maybe. Deep. Weighted"; 20:52, of the three  | {ink: #17120c, light: #ffeec8, dark: #0e0a1e, lit: 0.2, shade: 0.5, mid: 0.5, from: [0.25, 0], to: [0.8, 0.25], low: 0.5, ground: 0.34, ring | N628 |
-| P60 | the fishing boat figure (v165): the færing, a 6.5 m open boat seen from the side (54 px at 8 px a metre, N640), two crew, a small square sail on a yard, a side  | {brush: draw, parts: [[P, [[-27, -3], [27, -3], [22, 3.5], [-22, 3.5]], [LG, 0, -3, 0, 3.5, [#8a6a44, #5a4028]], #141210, 0.6], [L, -27, -3, | N640; N641 |
+| P60 | the fishing boat figure (v165): the færing, a 6.5 m open boat seen from the side (N640; drawn 54 px long, 6.75 m at 8 px a metre), two crew, a small square sail | {brush: draw, parts: [[P, [[-27, -3], [27, -3], [22, 3.5], [-22, 3.5]], [LG, 0, -3, 0, 3.5, [#8a6a44, #5a4028]], #141210, 0.6], [L, -27, -3, | N640; N641 |
 | P61 | the war boat figure (v166): the large Gokstad boat seen from the side, 9.77 m (78 px at 8 px a metre, N643), five oars a side, shields along the gunwale in the  | {brush: draw, parts: [[P, [[-37, -3], [37, -3], [31, 4], [-31, 4]], [LG, 0, -3, 0, 4, [#7a5a3a, #4a3422]], #141210, 0.6], [L, -37, -3, -42,  | N643 |
 | P62 | the ferry figure (v167): Skuldelev 6 seen from the side, 11.2 m (90 px at 8 px a metre, N644), a square sail on a yard, four of its crew, a side rudder; the str | {brush: draw, parts: [[P, [[-43, -4], [43, -4], [36, 5], [-36, 5]], [LG, 0, -4, 0, 5, [#86663f, #523a24]], #141210, 0.6], [L, -43, -4, -47,  | N644 |
 | P63 | a floating word (Albert, Dec 13, N676: "we need a way to show visible lines or markers for ambush - and high ground and low ground - mud - wind rain etc. all go | {secs: 2.4, fs: 11, line: 2, again: 30, every: 1, down: 20, sink: 8, near: 90, alpha: 0.9, wide: 250, lead: 1.25, tally: 8} | N676; N852; N844 |
@@ -4068,281 +4406,281 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | P67 | the sea stakes as drawn (Dec 23, E3613; art, by eye on phone-size pictures): n stakes across each piece's tile along its run, each a line wide px wide standing  | {n: 3, tall: 5, wide: 1.3, lean: 0.8, site: 0.4} | N847 |
 | P68 | the ox figure, drawn until its pictures are read (v237, D740): the bison's brush without the hump and the mane, in a dun coat | {brush: quad, o: {col: #a8845c, len: 19, h: 9, legH: 6.4, legW: 1.3, head: 3.2, headY: 0.5, tail: 0.8, horn: {col: #e8dcc4, w: 0.7, pts: [13 | N150; N896 |
 | P69 | the lord's banner over a vassal's Town Center (Dec 28, N971, E3891): a pole pole px tall standing up building-widths over the Town Center's middle, a pennant w  | {up: 0.9, pole: 16, w: 12, h: 8, line: 1} | N971 |
-| P70 | the Siege boat's drawing until her pictures are read (v313, E3933): the Ferry's | {like: ferry} | N644 |
-| P71 | the Liburnian's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
-| P72 | the Tower ship's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
-| P73 | the Persian galley's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
-| P74 | the Mongol warship's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
-| P75 | the Maurya galley's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
-| P76 | the War canoe's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643 |
+| P70 | the Siege boat's drawing until her pictures are read (v313, E3933): the Ferry's | {like: ferry} | N644; N1012; N1013; N1020 |
+| P71 | the Liburnian's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643; N1014; N1022 |
+| P72 | the Tower ship's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643; N1016 |
+| P73 | the Persian galley's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643; N1015 |
+| P74 | the Mongol warship's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643; N1017; N1023 |
+| P75 | the Maurya galley's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643; N1018 |
+| P76 | the War canoe's drawing until her pictures are read (v313, E3933): the War boat's | {like: wboat} | N643; N1019; N1026 |
 
 ## tech
 
 | Code | Name | Value | Cited |
 |---|---|---|---|
-| O1 | Hafted axes | {at: BI2, line: Felling, age: 0, cost: {food: 50, wood: 40}, time: 18, fx: [{s: rate, k: [R1, BCL2], p: 0.1}], when: 6000 BC, w: 5} | QCA; N160; N161 |
-| O2 | Bronze axes | {at: BI2, line: Felling, age: 1, cost: {food: 100, wood: 70}, time: 28, fx: [{s: rate, k: [R1, BCL2], p: 0.15}], when: 3000 BC, w: 5} | QCA; N160; N161 |
-| O3 | Iron axes | {at: BI2, line: Felling, age: 1, cost: {food: 180, wood: 120}, time: 41, fx: [{s: rate, k: [R1, BCL2], p: 0.15}], need: [iron], when: 1000 B | QCA; N160; N161 |
-| O4 | Saw pits | {at: BI2, line: Felling, age: 2, cost: {food: 130, wood: 90}, time: 32, fx: [{s: rate, k: [R1, BCL2], p: 0.1}], when: Roman, w: 3} | QCA; N160; N161 |
-| O5 | Crosscut saw | {at: BI2, line: Felling, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: rate, k: [R1, BCL2], p: 0.15}], when: 1400s, w: 4} | QCA; N160; N161 |
-| O6 | Sawmill | {at: BI2, line: Felling, age: 4, cost: {food: 470, wood: 310}, time: 77, fx: [{s: rate, k: BCL2, p: 0.3}], need: [windmill], when: 1500s, w: | QCA; N160; N161 |
-| O7 | Coppicing | {at: BI2, line: Woodland, age: 0, cost: {food: 50, wood: 30}, time: 17, fx: [{s: rate, k: BCL2, p: 0.25}], when: 4000 BC, w: 4} | QCA; N160; N161 |
-| O8 | Pollarding | {at: BI2, line: Woodland, age: 1, cost: {food: 70, wood: 50}, time: 21, fx: [{s: rate, k: BCL2, p: 0.1}], when: Bronze age, w: 2} | QCA; N160; N161 |
-| O9 | Forest law | {at: BI2, line: Woodland, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: limit, k: BCL2, a: 2}], when: 1100s, w: 4} | QCA; N160; N161 |
-| O10 | Plantations | {at: BI2, line: Woodland, age: 4, cost: {food: 350, wood: 230}, time: 61, fx: [{s: rate, k: BCL2, p: 0.2}], when: 1600s, w: 4} | QCA; N160; N161 |
-| O11 | Timber framing | {at: BI2, line: Carpentry, age: 1, cost: {food: 100, wood: 70}, time: 28, fx: [{s: room, k: BR1, a: 1}], when: 2000 BC, w: 5} | QCA; N160; N161 |
-| O12 | Charcoal burning | {at: BI2, line: Carpentry, age: 3, cost: {food: 260, wood: 180}, time: 52, fx: [{s: make, k: iron, p: 0.15}], when: 1000 BC, w: 5} | QCA; N160; N161 |
-| O13 | Wagons | {at: BI2, line: Carpentry, age: 3, cost: {food: 260, wood: 180}, time: 52, fx: [{s: carry, k: UV, a: 3}], when: 1000s, w: 5} | QCA; N160; N161 |
-| O14 | Log driving | {at: BI2, line: Carpentry, age: 4, cost: {food: 310, wood: 210}, time: 55, fx: [{s: rate, k: BCL2, p: 0.15}], when: 1500s, w: 3} | QCA; N160; N161 |
-| O15 | Sickles | {at: BI1, line: Harvest, age: 0, cost: {food: 50, wood: 40}, time: 18, fx: [{s: rate, k: BCL1, p: 0.1}], when: 9000 BC, w: 5} | QCA; N160; N161 |
-| O16 | Threshing sledge | {at: BI1, line: Harvest, age: 0, cost: {food: 80, wood: 50}, time: 24, fx: [{s: rate, k: BCL1, p: 0.1}], when: 6000 BC, w: 3} | QCA; N160; N161 |
-| O17 | Plow | {at: BI1, line: Harvest, age: 0, cost: {food: 140, wood: 100}, time: 37, fx: [{s: rate, k: BCL1, p: 0.2}], when: 3500 BC, w: 9} | QCA; N160; N161 |
-| O18 | Water wheel | {at: BI1, line: Harvest, age: 2, cost: {food: 180, wood: 120}, time: 41, fx: [{s: rate, k: BCL1, p: 0.1}], when: 300 BC, w: 6} | QCA; N160; N161 |
-| O19 | Horse collar | {at: BI1, line: Harvest, age: 3, cost: {food: 320, wood: 210}, time: 60, fx: [{s: rate, k: BCL1, p: 0.15}], need: [horses], when: 900s, w: 7 | QCA; N160; N161 |
-| O20 | Heavy plow | {at: BI1, line: Harvest, age: 3, cost: {food: 340, wood: 230}, time: 64, fx: [{s: rate, k: BCL1, p: 0.15}], when: 1000s, w: 8} | QCA; N160; N161 |
+| O1 | Hafted axes | {at: BI2, line: Felling, age: 0, cost: {food: 50, wood: 40}, time: 18, fx: [{s: rate, k: [R1, BCL2], p: 0.1}], when: 6000 BC, w: 5} | QCA; N160; N1266 |
+| O2 | Bronze axes | {at: BI2, line: Felling, age: 1, cost: {food: 100, wood: 70}, time: 28, fx: [{s: rate, k: [R1, BCL2], p: 0.15}], when: 3000 BC, w: 5} | QCA; N160; N1267 |
+| O3 | Iron axes | {at: BI2, line: Felling, age: 1, cost: {food: 180, wood: 120}, time: 41, fx: [{s: rate, k: [R1, BCL2], p: 0.15}], need: [iron], when: 1000 B | QCA; N160; N1112 |
+| O4 | Saw pits | {at: BI2, line: Felling, age: 2, cost: {food: 130, wood: 90}, time: 32, fx: [{s: rate, k: [R1, BCL2], p: 0.1}], when: Roman, w: 3} | QCA; N160; N1268 |
+| O5 | Crosscut saw | {at: BI2, line: Felling, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: rate, k: [R1, BCL2], p: 0.15}], when: 1400s, w: 4} | QCA; N160; N1269 |
+| O6 | Sawmill | {at: BI2, line: Felling, age: 4, cost: {food: 470, wood: 310}, time: 77, fx: [{s: rate, k: BCL2, p: 0.3}], need: [windmill], when: 1500s, w: | QCA; N160; N1268 |
+| O7 | Coppicing | {at: BI2, line: Woodland, age: 0, cost: {food: 50, wood: 30}, time: 17, fx: [{s: rate, k: BCL2, p: 0.25}], when: 4000 BC, w: 4} | QCA; N160; N1066 |
+| O8 | Pollarding | {at: BI2, line: Woodland, age: 1, cost: {food: 70, wood: 50}, time: 21, fx: [{s: rate, k: BCL2, p: 0.1}], when: Bronze age, w: 2} | QCA; N160 |
+| O9 | Forest law | {at: BI2, line: Woodland, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: limit, k: BCL2, a: 2}], when: 1100s, w: 4} | QCA; N160; N1270; N1271 |
+| O10 | Plantations | {at: BI2, line: Woodland, age: 4, cost: {food: 350, wood: 230}, time: 61, fx: [{s: rate, k: BCL2, p: 0.2}], when: 1600s, w: 4} | QCA; N160; N1271 |
+| O11 | Timber framing | {at: BI2, line: Carpentry, age: 1, cost: {food: 100, wood: 70}, time: 28, fx: [{s: room, k: BR1, a: 1}], when: 2000 BC, w: 5} | QCA; N160; N1218 |
+| O12 | Charcoal burning | {at: BI2, line: Carpentry, age: 3, cost: {food: 260, wood: 180}, time: 52, fx: [{s: make, k: iron, p: 0.15}], when: 1000 BC, w: 5} | QCA; N160; N1112; N1066 |
+| O13 | Wagons | {at: BI2, line: Carpentry, age: 3, cost: {food: 260, wood: 180}, time: 52, fx: [{s: carry, k: UV, a: 3}], when: 1000s, w: 5} | QCA; N160; N1272; N1254 |
+| O14 | Log driving | {at: BI2, line: Carpentry, age: 4, cost: {food: 310, wood: 210}, time: 55, fx: [{s: rate, k: BCL2, p: 0.15}], when: 1500s, w: 3} | QCA; N160; N1066 |
+| O15 | Sickles | {at: BI1, line: Harvest, age: 0, cost: {food: 50, wood: 40}, time: 18, fx: [{s: rate, k: BCL1, p: 0.1}], when: 9000 BC, w: 5} | QCA; N160; N1273 |
+| O16 | Threshing sledge | {at: BI1, line: Harvest, age: 0, cost: {food: 80, wood: 50}, time: 24, fx: [{s: rate, k: BCL1, p: 0.1}], when: 6000 BC, w: 3} | QCA; N160 |
+| O17 | Plow | {at: BI1, line: Harvest, age: 0, cost: {food: 140, wood: 100}, time: 37, fx: [{s: rate, k: BCL1, p: 0.2}], when: 3500 BC, w: 9} | QCA; N160; N1274; N1276 |
+| O18 | Water wheel | {at: BI1, line: Harvest, age: 2, cost: {food: 180, wood: 120}, time: 41, fx: [{s: rate, k: BCL1, p: 0.1}], when: 300 BC, w: 6} | QCA; N160; N1274; N825; N826 |
+| O19 | Horse collar | {at: BI1, line: Harvest, age: 3, cost: {food: 320, wood: 210}, time: 60, fx: [{s: rate, k: BCL1, p: 0.15}], need: [horses], when: 900s, w: 7 | QCA; N160; N1113; N1105 |
+| O20 | Heavy plow | {at: BI1, line: Harvest, age: 3, cost: {food: 340, wood: 230}, time: 64, fx: [{s: rate, k: BCL1, p: 0.15}], when: 1000s, w: 8} | QCA; N160; N1275; N1105 |
 | O21 | Windmill | {at: BI1, line: Harvest, age: 3, cost: {food: 430, wood: 290}, time: 71, fx: [{s: rate, k: BCL1, p: 0.1}], when: 1185, w: 6} | QCA; N160; N161; N776; N777 |
-| O22 | Seed drill | {at: BI1, line: Harvest, age: 4, cost: {food: 430, wood: 290}, time: 71, fx: [{s: rate, k: BCL1, p: 0.15}], when: 1701, w: 6} | QCA; N160; N161 |
-| O23 | Bread ovens | {at: BI1, line: Stores, age: 1, cost: {food: 90, wood: 60}, time: 26, fx: [{s: rate, k: BCL1, p: 0.1}], when: 3000 BC, w: 4} | QCA; N160; N161 |
-| O24 | Stone granary | {at: BI1, line: Stores, age: 1, cost: {food: 110, wood: 70}, time: 30, fx: [{s: plague, c: 0.5}], need: [masonry], when: 2500 BC, w: 6} | QCA; N160; N161 |
-| O25 | Wheelbarrow | {at: BI1, line: Stores, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: carry, k: UV, a: 5}], when: 1100s, w: 4} | QCA; N160; N161 |
-| O26 | Antler picks | {at: BI3, line: Digging, age: 0, cost: {food: 50, stone: 30}, time: 17, fx: [{s: rate, k: R3, p: 0.2}, {s: rate, k: R2, p: 0.2}], when: 4000 | QCA; N160; N161 |
-| O27 | Fire-setting | {at: BI3, line: Digging, age: 1, cost: {food: 90, stone: 60}, time: 26, fx: [{s: rate, k: R3, p: 0.1}, {s: rate, k: R2, p: 0.1}], when: 3000 | QCA; N160; N161 |
-| O28 | Deep shafts | {at: BI3, line: Digging, age: 2, cost: {food: 170, stone: 110}, time: 38, fx: [{s: rate, k: R3, p: 0.2}, {s: rate, k: R2, p: 0.2}], when: 50 | QCA; N160; N161 |
-| O29 | Mine pumps | {at: BI3, line: Digging, age: 3, cost: {food: 260, stone: 180}, time: 52, fx: [{s: rate, k: R3, p: 0.15}, {s: rate, k: R2, p: 0.15}, {s: rat | QCA; N160; N161 |
-| O30 | Mine wagons | {at: BI3, line: Digging, age: 4, cost: {food: 350, stone: 230}, time: 61, fx: [{s: carry, k: UV, a: 3}], when: 1500s, w: 4} | QCA; N160; N161 |
+| O22 | Seed drill | {at: BI1, line: Harvest, age: 4, cost: {food: 430, wood: 290}, time: 71, fx: [{s: rate, k: BCL1, p: 0.15}], when: 1701, w: 6} | QCA; N160; N1276; N1135 |
+| O23 | Bread ovens | {at: BI1, line: Stores, age: 1, cost: {food: 90, wood: 60}, time: 26, fx: [{s: rate, k: BCL1, p: 0.1}], when: 3000 BC, w: 4} | QCA; N160; N1135; N1356 |
+| O24 | Stone granary | {at: BI1, line: Stores, age: 1, cost: {food: 110, wood: 70}, time: 30, fx: [{s: plague, c: 0.5}], need: [masonry], when: 2500 BC, w: 6} | QCA; N160; N1276 |
+| O25 | Wheelbarrow | {at: BI1, line: Stores, age: 3, cost: {food: 240, wood: 160}, time: 48, fx: [{s: carry, k: UV, a: 5}], when: 1100s, w: 4} | QCA; N160; N1105; N1135 |
+| O26 | Antler picks | {at: BI3, line: Digging, age: 0, cost: {food: 50, stone: 30}, time: 17, fx: [{s: rate, k: R3, p: 0.2}, {s: rate, k: R2, p: 0.2}], when: 4000 | QCA; N160; N1279 |
+| O27 | Fire-setting | {at: BI3, line: Digging, age: 1, cost: {food: 90, stone: 60}, time: 26, fx: [{s: rate, k: R3, p: 0.1}, {s: rate, k: R2, p: 0.1}], when: 3000 | QCA; N160; N1073; N1281 |
+| O28 | Deep shafts | {at: BI3, line: Digging, age: 2, cost: {food: 170, stone: 110}, time: 38, fx: [{s: rate, k: R3, p: 0.2}, {s: rate, k: R2, p: 0.2}], when: 50 | QCA; N160; N1280; N1357 |
+| O29 | Mine pumps | {at: BI3, line: Digging, age: 3, cost: {food: 260, stone: 180}, time: 52, fx: [{s: rate, k: R3, p: 0.15}, {s: rate, k: R2, p: 0.15}, {s: rat | QCA; N160; N1281 |
+| O30 | Mine wagons | {at: BI3, line: Digging, age: 4, cost: {food: 350, stone: 230}, time: 61, fx: [{s: carry, k: UV, a: 3}], when: 1500s, w: 4} | QCA; N160; N1281 |
 | O31 | Blasting | {at: BI3, line: Digging, age: 4, cost: {food: 470, stone: 310}, time: 77, fx: [{s: rate, k: R3, p: 0.25}, {s: rate, k: R4, p: 0.25}, {s: sha | QCA; N366; N160; N161 |
-| O32 | Fired brick | {at: BI3, line: Building, age: 1, cost: {food: 170, stone: 110}, time: 38, fx: [{s: room, k: BR1, a: 1}], when: 3000 BC, w: 5} | QCA; N160; N161 |
-| O33 | Masonry | {at: BI3, line: Building, age: 1, cost: {food: 120, stone: 80}, time: 32, fx: [{s: hp, k: B, p: 0.3}], when: 2600 BC, w: 7} | QCA; N160; N161 |
-| O34 | Ventilation | {at: BI3, line: Building, age: 4, cost: {food: 310, stone: 210}, time: 55, fx: [{s: rate, k: R4, p: 0.2}], when: 1500s, w: 3} | QCA; N160; N161 |
-| O35 | Iron wedges | {at: BCL4, line: Cutting, age: 2, cost: {wood: 150, iron: 100}, time: 35, fx: [{s: rate, k: BCL4, p: 0.2}], need: [iron], when: 500 BC, w: 4 | QCA; N160; N161 |
-| O36 | Steel chisels | {at: BCL4, line: Cutting, age: 3, cost: {wood: 210, iron: 140}, time: 44, fx: [{s: rate, k: BCL4, p: 0.15}], when: 1200s, w: 3} | QCA; N160; N161 |
-| O37 | Stone saws | {at: BCL4, line: Cutting, age: 4, cost: {wood: 350, iron: 230}, time: 61, fx: [{s: rate, k: BCL4, p: 0.2}], need: [sawmill], when: 1500s, w: | QCA; N160; N161 |
-| O38 | Rollers and sledges | {at: BCL4, line: Hauling, age: 2, cost: {wood: 130, iron: 90}, time: 32, fx: [{s: carry, k: UV, a: 2}], when: 2500 BC, w: 3} | QCA; N160; N161 |
-| O39 | Treadwheel crane | {at: BCL4, line: Hauling, age: 3, cost: {wood: 290, iron: 190}, time: 56, fx: [{s: rate, k: BCL4, p: 0.2}], when: 1200s, w: 6} | QCA; N160; N161 |
-| O40 | Tally sticks | {at: BTC1, line: Household, age: 0, cost: {food: 40, gold: 30}, time: 15, fx: [{s: time, k: O, c: 0.05}], when: 20,000 BC, w: 3} | QCA; N160; N161 |
-| O41 | Baskets | {at: BTC1, line: Household, age: 0, cost: {food: 40, gold: 30}, time: 15, fx: [{s: carry, k: UV, a: 3}], when: 8000 BC, w: 3} | QCA; N160; N161 |
-| O42 | Midwives | {at: BTC1, line: Household, age: 1, cost: {food: 150, gold: 50}, time: 30, fx: [{s: twin, k: UV, a: 1}], when: 1550 BC, w: 4} | QCA; N160; N161 |
-| O43 | Census | {at: BTC1, line: Household, age: 2, cost: {food: 170, gold: 110}, time: 38, fx: [{s: train, k: UV, c: 0.2}], need: [writing], when: 500 BC,  | QCA; N160; N161 |
-| O44 | Town charter | {at: BTC1, line: Household, age: 3, cost: {food: 290, gold: 190}, time: 56, fx: [{s: room, k: BR1, a: 1}], when: 1100s, w: 6} | QCA; N160; N161 |
-| O45 | Hearth and pot | {at: BR1, line: Dwelling, age: 0, cost: {food: 30, wood: 40}, time: 20, fx: [{s: eat, c: 0.1}], when: about 8000 BC, w: 4} | QCA; N160; N161 |
-| O46 | Ice house | {at: BR1, line: Dwelling, age: 2, cost: {wood: 80, stone: 120}, time: 32, fx: [{s: rate, k: MW1, p: 0.15}, {s: rate, k: R6, p: 0.15}, {s: sp | QCA; N160; N161; N170 |
-| O47 | Chimney and fireplace | {at: BR1, line: Dwelling, age: 3, cost: {wood: 120, stone: 180}, time: 40, fx: [{s: warm, a: 0.05}, {s: chill, c: 0.5}], when: 1100s, w: 5} | QCA; N160; N161 |
-| O48 | Calendar | {at: BTC1, line: Watch, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: rate, k: BCL1, p: 0.05}, {s: time, k: O, c: 0.05}], need: [ | QCA; N160; N161 |
-| O49 | Town watch | {at: BTC1, line: Watch, age: 3, cost: {food: 90, gold: 60}, time: 26, fx: [{s: rng, k: BTC1, a: 1.5}], when: 1200s, w: 4} | QCA; N160; N161 |
-| O50 | Civic pride | {at: BTC1, line: Watch, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: shelter, p: 1}], when: 1300s, w: 4} | QCA; N160; N161 |
-| O51 | Lanterns | {at: BTC1, line: Watch, age: 3, cost: {wood: 200, gold: 120}, time: 40, fx: [{s: lamp, k: B, a: 0.6}], when: 1417, w: 4} | QCA; N160; N161 |
-| O52 | Writing | {at: BP1, line: Letters, age: 1, cost: {wood: 150, gold: 100}, time: 39, fx: [{s: time, k: O, c: 0.15}], when: 3200 BC, w: 10} | QCA; N160; N161 |
-| O53 | Record keeping | {at: BP1, line: Letters, age: 1, cost: {wood: 100, gold: 70}, time: 28, fx: [{s: queue, a: 1}], when: 3000 BC, w: 5} | QCA; N160; N161 |
-| O54 | Rhetoric | {at: BP1, line: Letters, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: diplo, a: 0.1}], when: 400 BC, w: 5} | QCA; N160; N161 |
-| O55 | Universities | {at: BP1, line: Letters, age: 3, cost: {wood: 320, gold: 210}, time: 60, fx: [{s: time, k: O, c: 0.1}], when: 1088, w: 7} | QCA; N160; N161 |
-| O56 | Natural philosophy | {at: BP1, line: Letters, age: 4, cost: {wood: 550, gold: 360}, time: 87, fx: [{s: time, k: O, c: 0.15}], need: [press], when: 1600s, w: 9} | QCA; N160; N161 |
-| O57 | Geometry | {at: BP1, line: Numbers, age: 2, cost: {wood: 110, gold: 70}, time: 30, fx: [{s: atk, k: [BTC1, BW3, BTC8], a: 2}], when: 300 BC, w: 6} | QCA; N160; N161 |
-| O58 | Algebra | {at: BP1, line: Numbers, age: 3, cost: {wood: 290, gold: 190}, time: 56, fx: [{s: rng, k: Engines, a: 1.0}], when: 820, w: 6} | QCA; N160; N161 |
-| O59 | Ballistics | {at: BP1, line: Numbers, age: 4, cost: {wood: 430, gold: 290}, time: 71, fx: [{s: atk, k: Engines, a: 5}], need: [algebra], when: 1537, w: 6 | QCA; N160; N161 |
-| O208 | Medicine | {at: BP2, line: Learning, age: 2, cost: {stone: 120, gold: 180}, time: 41, fx: [{s: heal, p: 0.5}], when: 400 BC, w: 6} | QCA; N160; N161; N206 |
-| O60 | Architecture | {at: BP2, line: Learning, age: 2, cost: {stone: 120, gold: 180}, time: 41, fx: [{s: build, c: 0.2}], need: [masonry], when: 25 BC, w: 6} | QCA; N160; N161 |
-| O209 | Medical school | {at: BP2, line: Learning, age: 3, cost: {stone: 190, gold: 290}, time: 56, fx: [{s: death, c: 0.5}, {s: cure, p: 1}], need: [medicine], when | QCA; QAQ; N160; N161; N206 |
-| O61 | Guilds | {at: BP2, line: Learning, age: 3, cost: {stone: 180, gold: 260}, time: 52, fx: [{s: queue, a: 2}], when: 1100s, w: 5} | QCA; N160; N161 |
-| O62 | Printing press | {at: BP2, line: Learning, age: 4, cost: {stone: 360, gold: 550}, time: 87, fx: [{s: time, k: O, c: 0.32}], when: 1450s, w: 9} | QCA; N160; N161 |
-| O63 | Optics | {at: BP2, line: Learning, age: 4, cost: {stone: 290, gold: 430}, time: 71, fx: [{s: sight, k: *, a: 2.0}], need: [press], when: 1608, w: 6} | QCA; N160; N161 |
-| O64 | Seed selection | {at: BI1, line: Soil, age: 0, cost: {food: 60, wood: 40}, time: 19, fx: [{s: soil, a: 0.1}], when: 8000 BC, w: 6} | QCA; N160; N161; N170 |
-| O65 | Irrigation | {at: BI1, line: Soil, age: 1, cost: {food: 200, wood: 130}, time: 44, fx: [{s: soil, a: 0.15}], when: 3000 BC, w: 7} | QCA; N160; N161; N170 |
-| O66 | Manuring | {at: BI1, line: Soil, age: 1, cost: {food: 90, wood: 60}, time: 26, fx: [{s: soil, a: 0.1}], when: 2000 BC, w: 4} | QCA; N160; N161; N170 |
-| O67 | Crop rotation | {at: BI1, line: Soil, age: 3, cost: {food: 340, wood: 230}, time: 64, fx: [{s: rate, k: BCL1, p: 0.2}, {s: limit, k: BCL1, a: 3}], when: 800 | QCA; N160; N161; N170 |
-| O68 | Enclosure | {at: BI1, line: Soil, age: 4, cost: {food: 390, wood: 260}, time: 66, fx: [{s: limit, k: BCL1, a: 3}], when: 1500s, w: 5} | QCA; N160; N161; N170 |
-| O69 | New World crops | {at: BI1, line: Soil, age: 4, cost: {food: 510, wood: 340}, time: 82, fx: [{s: rate, k: BCL1, p: 0.2}], need: [deepboats], when: 1570s, w: 8 | QCA; N160; N161; N170 |
-| O70 | Fish traps | {at: BCT2, line: Fishing, age: 0, cost: {food: 30, wood: 40}, time: 15, fx: [{s: rate, k: MW1, p: 0.15}], when: 8000 BC, w: 3} | QCA; N160; N161; N170 |
-| O71 | Nets | {at: BCT2, line: Fishing, age: 0, cost: {food: 70, wood: 100}, time: 28, fx: [{s: rate, k: MW1, p: 0.3}], when: 6000 BC, w: 5} | QCA; N160; N161; N170 |
-| O72 | Salting | {at: BCT2, line: Fishing, age: 2, cost: {food: 110, wood: 170}, time: 38, fx: [{s: rate, k: MW1, p: 0.2}, {s: spoil, c: 0.5}], when: 300 BC, | QCA; N160; N161; N170 |
-| O73 | Decked boats | {at: BCT2, line: Fishing, age: 3, cost: {food: 190, wood: 290}, time: 56, fx: [{s: rate, k: MW1, p: 0.3}, {s: ship, k: Float, c: 0.5}], when | QCA; N160; N161; N170; N684 |
-| O74 | Trawl nets | {at: BCT2, line: Fishing, age: 4, cost: {food: 230, wood: 350}, time: 61, fx: [{s: rate, k: MW1, p: 0.2}], when: 1376, w: 4} | QCA; N160; N161; N170 |
-| O75 | Dugout canoes | {at: BCT2, line: Harbour, age: 0, cost: {food: 30, wood: 50}, time: 17, fx: [{s: rate, k: MW1, p: 0.1}], when: 8000 BC, w: 4} | QCA; N160; N161; N170 |
-| O76 | Sails | {at: BCT2, line: Harbour, age: 1, cost: {food: 80, wood: 120}, time: 32, fx: [{s: rate, k: MW1, p: 0.15}, {s: spd, k: Float, p: 0.15}], when | QCA; N160; N161; N170; N645 |
-| O77 | Harbor works | {at: BCT2, line: Harbour, age: 2, cost: {food: 110, wood: 170}, time: 38, fx: [{s: hp, k: BCT2, p: 0.5}, {s: mend, k: Float, p: 1}], need: [ | QCA; N160; N161; N170; N684 |
-| O78 | Compass | {at: BCT2, line: Harbour, age: 3, cost: {food: 210, wood: 320}, time: 60, fx: [{s: sight, k: [UV, US4, UT1], a: 3}, {s: nav, k: Float, a: 1} | QCA; N160; N161; N170; N684 |
-| O79 | Lighthouse | {at: BCT2, line: Harbour, age: 4, cost: {food: 210, wood: 310}, time: 55, fx: [{s: sight, k: BCT2, a: 6}, {s: beam, k: BCT2, a: 60}], when:  | QCA; N160; N161; N170; N684 |
-| O80 | Fieldcraft | {at: BM1, line: March, age: 0, cost: {food: 40, gold: 30}, time: 15, fx: [{s: sight, k: [Foot, Archers], a: 1}], when: Stone age, w: 3} | QCA; N160; N161; N173 |
-| O200 | Marching camps | {at: BM1, line: March, age: 2, cost: {food: 100, gold: 70}, time: 28, fx: [{s: rest, p: 0.3}], when: 400 BC, w: 5} | QCA; N160; N161; N198 |
-| O81 | Forced marches | {at: BM1, line: March, age: 2, cost: {food: 170, gold: 110}, time: 38, fx: [{s: spd, k: [Foot, Archers], p: 0.08}], when: 200 BC, w: 5} | QCA; QCB; N160; N161; N173 |
-| O82 | Wool cloaks | {at: BM1, line: March, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: cold, c: 0.5}], need: [spinwheel], when: 1000s, w: 4} | QCA; N160; N161; N173 |
-| O83 | Oiled cloaks | {at: BM1, line: March, age: 4, cost: {food: 310, gold: 210}, time: 55, fx: [{s: wet, c: 0.5}], need: [warmclothes], when: 1500s, w: 3} | QCA; N160; N161; N173 |
-| O84 | Roads | {at: BP2, line: Weather, age: 2, cost: {stone: 130, gold: 200}, time: 44, fx: [{s: mud, c: 0.5}, {s: trade, p: 0.15}], when: 300 BC, w: 7} | QCA; QCB; N160; N161; N173 |
-| O85 | Field drains | {at: BP2, line: Weather, age: 2, cost: {stone: 110, gold: 170}, time: 38, fx: [{s: mud, c: 0.3}], when: 100 BC, w: 5} | QCA; QCB; N160; N161; N173 |
-| O86 | Snow clearing | {at: BP2, line: Weather, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: snow, c: 0.5}], when: 1200s, w: 4} | QCA; QCB; N160; N161; N173 |
-| O87 | Crampons | {at: BP2, line: Weather, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: studs, k: [UV, Foot, Archers, Engines, US1, US2, US3], a: | QCA; QCB; N160; N161; N173 |
-| O88 | Shields | {at: BM1, line: Ranks, age: 1, cost: {food: 50, gold: 40}, time: 18, fx: [{s: armor, k: [Foot, Archers], min: 0.92}], when: 3000 BC, w: 5} | QCA; N160; N161; N176 |
-| O89 | Spear wall | {at: BM1, line: Ranks, age: 1, cost: {food: 100, gold: 70}, time: 28, fx: [{s: hp, k: UM1, p: 0.1}], when: 2500 BC, w: 5} | QCA; N160; N161; N176 |
-| O90 | Drill | {at: BM1, line: Ranks, age: 1, cost: {food: 110, gold: 70}, time: 30, fx: [{s: hp, k: UM, p: 0.15}], when: 700 BC, w: 6} | QCA; N160; N161; N176 |
-| O91 | Phalanx | {at: BM1, line: Ranks, age: 2, cost: {food: 200, gold: 130}, time: 44, fx: [{s: hp, k: UM1, p: 0.25}, {s: atk, k: UM1, a: 2}], rank: {k: UM1 | QCA; N160; N161; N176 |
-| O92 | Legion | {at: BM1, line: Ranks, age: 2, cost: {food: 220, gold: 150}, time: 47, fx: [{s: hp, k: [Foot, Archers], p: 0.1}, {s: atk, k: [Foot, Archers] | QCA; N160; N161; N176 |
-| O93 | Halberd | {at: BM1, line: Ranks, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: hp, k: UM1, p: 0.15}, {s: atk, k: UM1, a: 1}], rank: {k: UM1 | QCA; N160; N161; N176 |
-| O94 | Men-at-arms | {at: BM1, line: Swords, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: hp, k: UM6, p: 0.3}, {s: atk, k: UM6, a: 3}], rank: {k: UM6 | QCA; N160; N161; N176 |
-| O95 | Pike square | {at: BM1, line: Ranks, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: hp, k: UM1, p: 0.1}, {s: atk, k: UM1, a: 2}], rank: {k: UM1, | QCA; N160; N161; N176 |
-| O96 | Tercio | {at: BM1, line: Ranks, age: 4, cost: {food: 470, gold: 310}, time: 77, fx: [{s: hp, k: [Foot, Archers], p: 0.15}], need: [volley], when: 153 | QCA; N160; N161; N176 |
-| O97 | Bayonet | {at: BM1, line: Ranks, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: atk, k: UM9, a: 3}], need: [musket], when: 1670s, w: 6} | QCA; N160; N161; N176 |
-| O98 | Slings | {at: BM2, line: Shot, age: 1, cost: {wood: 80, gold: 50}, time: 24, fx: [{s: atk, k: UM7, a: 1}], when: 7000 BC, w: 3} | QCA; N160; N161; N176 |
-| O99 | Composite bow | {at: BM2, line: Shot, age: 1, cost: {wood: 120, gold: 80}, time: 32, fx: [{s: rng, k: [UM2, UM8, UM11, UM18, UM20], a: 1.5}], when: 2000 BC, | QCA; N160; N161; N176 |
-| O100 | Fire arrows | {at: BM2, line: Shot, age: 3, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: fire, k: [UM2, UM8, UM11, UM18, UM20, UB2], a: 1}], need: [co | QCA; N160; N161; N176; N693 |
-| O101 | Bodkin points | {at: BM2, line: Shot, age: 3, cost: {wood: 150, gold: 100}, time: 35, fx: [{s: atk, k: [UM2, UM8, UM11, UM18, UM20], a: 1}], need: [iron], w | QCA; N160; N161; N176 |
-| O102 | Crossbow drill | {at: BM2, line: Shot, age: 3, cost: {wood: 240, gold: 160}, time: 48, fx: [{s: atk, k: [UM8, UM18], a: 2}], when: 1200s, w: 4} | QCA; N160; N161; N176 |
-| O103 | Longbow | {at: BM2, line: Shot, age: 3, cost: {wood: 290, gold: 190}, time: 56, fx: [{s: atk, k: UM2, a: 1}, {s: rng, k: UM2, a: 2.0}], rank: {k: UM2, | QCA; N160; N161; N176 |
-| O104 | Musket | {at: BM2, line: Shot, age: 4, cost: {wood: 510, gold: 340}, time: 82, fx: [{s: hp, k: UM9, p: 0.1}, {s: atk, k: UM9, a: 4}, {s: rng, k: UM9, | QCA; N160; N161; N176 |
-| O105 | Volley fire | {at: BM2, line: Shot, age: 4, cost: {wood: 470, gold: 310}, time: 77, fx: [{s: atk, k: [UM9, UM14], a: 4}], need: [musket], when: 1590s, w:  | QCA; N160; N161; N176 |
-| O106 | Horse breeding | {at: BM3, line: Horse, age: 1, cost: {food: 130, gold: 90}, time: 35, fx: [{s: spd, k: Riders, p: 0.12}, {s: spd, k: US4, p: 0.35}, {s: sigh | QCA; QCB; N160; N161; N176 |
-| O107 | Bits and bridles | {at: BM3, line: Horse, age: 1, cost: {food: 80, gold: 50}, time: 24, fx: [{s: spd, k: Riders, p: 0.05}], when: 2000 BC, w: 3} | QCA; QCB; N160; N161; N176 |
-| O108 | Saddles | {at: BM3, line: Horse, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: hp, k: Riders, p: 0.1}], when: 200 BC, w: 4} | QCA; N160; N161; N176 |
-| O109 | Stirrups | {at: BM3, line: Horse, age: 2, cost: {food: 220, gold: 150}, time: 47, fx: [{s: atk, k: Riders, a: 1}], need: [saddles], when: 300s, w: 8} | QCA; N160; N161; N176 |
-| O110 | Horseshoes | {at: BM3, line: Horse, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: studs, k: Riders, a: 1}, {s: mud, k: Riders, c: 0.2}], when: | QCA; QCB; N160; N161; N176 |
-| O111 | Stud farms | {at: BM3, line: Horse, age: 4, cost: {food: 350, gold: 230}, time: 61, fx: [{s: train, k: Riders, c: 0.2}], when: 1500s, w: 4} | QCA; N160; N161; N176 |
-| O112 | Cavalry | {at: BM3, line: Cavalry, age: 2, cost: {food: 200, gold: 130}, time: 44, fx: [{s: hp, k: UM10, p: 0.15}, {s: spd, k: UM10, p: 0.12}], rank:  | QCA; QCB; N160; N161; N176; N771 |
-| O113 | Knighthood | {at: BM3, line: Cavalry, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: hp, k: UM3, p: 0.2}, {s: atk, k: UM3, a: 2}, {s: spd, k: U | QCA; QCB; N160; N161; N176; N771 |
-| O114 | Dragoons | {at: BM3, line: Cavalry, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: spd, k: Riders, p: 0.1}], need: [musket], when: 1600s, w:  | QCA; QCB; N160; N161; N176; N771 |
-| O115 | Bronze | {at: BI9, line: Blades, age: 1, cost: {gold: 100}, time: 37, fx: [{s: atk, k: UM, a: 1}, {s: atk, k: [BTC1, BW3, BTC8], a: 1}], when: 3300 B | QCA; N160; N161; N176 |
-| O116 | Socketed heads | {at: BI9, line: Blades, age: 1, cost: {gold: 60}, time: 26, fx: [{s: atk, k: UM1, a: 1}], when: 2000 BC, w: 4} | QCA; N160; N161; N176 |
-| O117 | Iron working | {at: BI9, line: Blades, age: 1, cost: {gold: 240, iron: 160}, time: 50, fx: [{s: atk, k: UM, a: 2}, {s: atk, k: [BTC1, BW3, BTC8], a: 2}], w | QCA; N160; N161; N176 |
-| O118 | Tempering | {at: BI9, line: Blades, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: wear, a: 0.5}], when: 1200s, w: 6} | QCA; N160; N161; N176 |
-| O119 | Case hardening | {at: BI9, line: Blades, age: 4, cost: {gold: 350, iron: 230}, time: 61, fx: [{s: atk, k: UM, a: 1}], when: 1500s, w: 4} | QCA; N160; N161; N176 |
-| O120 | Helmets | {at: BI9, line: Armour, age: 1, cost: {gold: 60}, time: 26, fx: [{s: armor, k: [Foot, Archers], min: 0.9}], when: 2500 BC, w: 4} | QCA; N160; N161; N176 |
-| O121 | Leather armor | {at: BI9, line: Armour, age: 1, cost: {gold: 60}, time: 26, fx: [{s: armor, k: UM, min: 0.85}], kit: true, when: 2000 BC, w: 4} | QCA; N160; N161; N176 |
-| O122 | Scale armor | {at: BI9, line: Armour, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: armor, k: Riders, min: 0.8}], when: 900 BC, w: 4} | QCA; N160; N161; N176 |
-| O123 | Chain mail | {at: BI9, line: Armour, age: 2, cost: {gold: 180, iron: 120}, time: 41, fx: [{s: armor, k: UM, min: 0.7}], kit: true, need: [iron], when: 30 | QCA; N160; N161; N176 |
-| O124 | Plate armor | {at: BI9, line: Armour, age: 3, cost: {gold: 320, iron: 210}, time: 60, fx: [{s: armor, k: UM, min: 0.6}], kit: true, need: [chain, bellows] | QCA; N160; N161; N176 |
-| O125 | Oiled steel | {at: BI9, line: Armour, age: 4, cost: {gold: 310, iron: 210}, time: 55, fx: [{s: wear, a: 0.5}], need: [tempering], when: 1500s, w: 3} | QCA; N160; N161; N176 |
-| O126 | Torsion springs | {at: BM4, line: Siege, age: 2, cost: {wood: 180, gold: 120}, time: 41, fx: [{s: rng, k: UM5, a: 1.5}, {s: rng, k: UM15, a: 1.5}], when: 332  | QCA; N160; N161; N176; N771 |
-| O127 | Siege engineers | {at: BM4, line: Siege, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: train, k: Engines, c: 0.25}], when: 300 BC, w: 5} | QCA; N160; N161; N176; N771 |
-| O128 | Burning shot | {at: BM4, line: Siege, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: fire, k: Engines, a: 1}], need: [firearrows], when: 600s, w: | QCA; N160; N161; N176; N771 |
-| O129 | Counterweight | {at: BM4, line: Siege, age: 3, cost: {wood: 320, gold: 210}, time: 60, fx: [{s: atk, k: UM16, a: 10}], when: 1100s, w: 7} | QCA; N160; N161; N176; N771 |
-| O130 | Corned powder | {at: BM4, line: Siege, age: 4, cost: {wood: 510, gold: 340}, time: 82, fx: [{s: atk, k: UM14, a: 20}], when: 1420s, w: 8} | QCA; N160; N161; N176; N771 |
-| O131 | Gun carriages | {at: BM4, line: Siege, age: 4, cost: {wood: 430, gold: 290}, time: 71, fx: [{s: spd, k: Engines, p: 0.25}, {s: setup, k: UM14, min: 3}], nee | QCA; QCB; N160; N161; N176; N771; N817 |
-| O132 | Petards | {at: BM4, line: Siege, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: blast, k: [UM9, UM14], a: 1}], need: [corned], when: 1570s,  | QCA; N160; N161; N176; N771 |
-| O133 | Arrow slits | {at: BI9, line: Walls, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: rng, k: [BTC1, BTC2, BTC8, BCT1, BP8, BW3], a: 2.0}], when:  | QCA; N160; N161; N188 |
-| O134 | Curtain walls | {at: BI9, line: Walls, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: hp, k: [Line, Gate], p: 0.6}, {s: hp, k: BW3, p: 0.4}], need | QCA; N160; N161; N188 |
-| O135 | Machicolations | {at: BI9, line: Walls, age: 3, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: atk, k: BW3, a: 5}], need: [fortify], when: 1200s, w: 4} | QCA; N160; N161; N188 |
-| O136 | Gun founding | {at: BI9, line: Walls, age: 4, cost: {gold: 470, iron: 310}, time: 77, fx: [{s: atk, k: [UM9, UM14], a: 10}], need: [blast], when: 1400s, w: | QCA; N160; N161; N188 |
-| O137 | Star fort | {at: BI9, line: Walls, age: 4, cost: {gold: 510, iron: 340}, time: 82, fx: [{s: hp, k: [Line, Gate], p: 0.5}, {s: hp, k: [BTC1, BTC2, BTC8,  | QCA; N160; N161; N188 |
-| O138 | Beacons | {at: BW3, line: Towers, age: 2, cost: {wood: 150, gold: 80}, time: 35, fx: [{s: sight, k: [BTC1, BTC2, BTC8, BCT1, BP8, BW3], a: 6.0}], when | QCA; N160; N161; N188 |
-| O139 | Great towers | {at: BW3, line: Towers, age: 3, cost: {stone: 300, gold: 150}, time: 50, fx: [{s: hp, k: BW3, p: 0.4}, {s: atk, k: BW3, a: 4}, {s: rng, k: B | QCA; N160; N161; N188 |
-| O140 | Gun towers | {at: BW3, line: Towers, age: 4, cost: {stone: 400, gold: 200, iron: 200}, time: 70, fx: [{s: hp, k: BW3, p: 0.4}, {s: atk, k: BW3, a: 10}, { | QCA; N160; N161; N188 |
-| O141 | Drawbridge | {at: BTC2, line: Garrison, age: 3, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: hp, k: BTC2, p: 0.2}], when: 1200s, w: 4} | QCA; N160; N161; N188 |
-| O142 | Standing army | {at: BTC2, line: Garrison, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: rest, p: 0.3}, {s: train, c: 0.1}], when: 1445, w: 6} | QCA; N160; N161; N188 |
-| O143 | Garrison wards | {at: BTC2, line: Garrison, age: 4, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: garrison, p: 1}], need: [hospitals], when: 1500s, w: 5} | QCA; N160; N161; N188 |
-| O144 | Bastions | {at: BTC2, line: Garrison, age: 4, cost: {gold: 430, iron: 290}, time: 71, fx: [{s: atk, k: BTC2, a: 8}], need: [starfort], when: 1530s, w:  | QCA; N160; N161; N188 |
-| O145 | Engagement | {at: BP10, line: Command, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: rout, c: 0.5}], when: 500 BC, w: 6} | QCA; N160; N161; N188 |
-| O146 | Battalions | {at: BP10, line: Command, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [], need: [engage], when: 300 BC, w: 6} | QCA; N160; N161; N188; N645 |
-| O147 | Formations | {at: BP10, line: Command, age: 2, cost: {food: 170, gold: 110}, time: 38, fx: [], need: [command], when: 300 BC, w: 5} | N160; N161; N188 |
-| O148 | Standards | {at: BP10, line: Command, age: 2, cost: {food: 260, gold: 180}, time: 52, fx: [{s: rest, p: 0.5}], when: 100 BC, w: 5} | QCA; N160; N161; N188 |
-| O149 | Supply trains | {at: BP10, line: Command, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: rest, p: 0.2}], when: 1200s, w: 5} | QCA; N160; N161; N188 |
-| O150 | Muster | {at: BP10, line: Command, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [], when: 1600s, w: 6} | N160; N161; N188 |
-| O151 | General staff | {at: BP10, line: Command, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: charge, p: 0.2}], need: [muster], when: 1630s, w: 6} | QCA; N160; N161; N188 |
-| O260 | Local guides | {at: BM1, line: Ground, age: 1, cost: {food: 90, gold: 60}, time: 26, fx: [{s: guides, c: 0.5}], when: 401 BC, w: 4} | QCA; N160; N161; N280 |
-| O261 | Guerrilla warfare | {at: BM1, line: Ground, age: 3, cost: {food: 220, gold: 150}, time: 44, fx: [{s: spring, p: 0.5}], when: 1808, w: 5} | QCA; N160; N161; N280 |
-| O152 | Drill yard | {at: BM1, line: Levy, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: train, c: 0.1}], when: 300 BC, w: 4} | QCA; N160; N161 |
-| O153 | Veterans | {at: BM1, line: Levy, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: teach, a: 1}], need: [writing], when: 100 BC, w: 6} | QCA; N160; N161 |
-| O154 | Feudal levy | {at: BM1, line: Levy, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: cost, k: [Foot, Archers], c: 0.1}], when: 900s, w: 4} | QCA; N160; N161 |
-| O155 | Apprenticeship | {at: BP1, line: Teaching, age: 1, cost: {wood: 90, gold: 60}, time: 26, fx: [{s: train, c: 0.1}], when: 1700 BC, w: 4} | QCA; N160; N161 |
-| O156 | Academy | {at: BP1, line: Teaching, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: lesson, c: 0.3}], need: [veterans], when: 387 BC, w: 5} | QCA; N160; N161 |
-| O157 | War college | {at: BP1, line: Teaching, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: lesson, c: 0.3}], need: [academy], when: 1617, w: 5} | QCA; N160; N161 |
-| O158 | Rites | {at: BP3, line: Faith, age: 1, cost: {stone: 60, gold: 90}, time: 26, fx: [{s: zealsecs, a: 15}], when: Bronze age, w: 4} | QCA; N160; N161 |
-| O159 | Sacred games | {at: BP3, line: Faith, age: 2, cost: {stone: 100, gold: 150}, time: 35, fx: [{s: zealcost, c: 0.5}, {s: zealcd, c: 0.3}], when: 776 BC, w: 4 | QCA; N160; N161 |
-| O160 | Relics | {at: BP3, line: Faith, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: convert, c: 0.25}], when: 800s, w: 4} | QCA; N160; N161 |
-| O161 | Preaching orders | {at: BP3, line: Faith, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: rest, p: 0.2}], when: 1210s, w: 4} | QCA; N160; N161 |
-| O162 | Reformation | {at: BP3, line: Faith, age: 4, cost: {stone: 310, gold: 470}, time: 77, fx: [{s: zealcost, c: 0.3}], need: [press], when: 1517, w: 7} | QCA; N160; N161 |
-| O163 | Law code | {at: BP8, line: Order, age: 1, cost: {wood: 130, gold: 200}, time: 44, fx: [{s: push, c: 0.15}], need: [writing], when: 1750 BC, w: 7} | QCA; N160; N161 |
-| O164 | Magistrates | {at: BP8, line: Order, age: 3, cost: {wood: 180, gold: 260}, time: 52, fx: [{s: push, c: 0.2}], when: 1100s, w: 5} | QCA; N160; N161 |
-| O165 | Night watch | {at: BP8, line: Order, age: 3, cost: {wood: 50, gold: 80}, time: 24, fx: [{s: spysight, a: 6}], when: 1200s, w: 3} | QCA; N160; N161 |
-| O166 | Informers | {at: BP8, line: Order, age: 4, cost: {wood: 230, gold: 350}, time: 61, fx: [{s: cost, k: US3, c: 0.3}], when: 1500s, w: 4} | QCA; N160; N161 |
-| O167 | Tolls | {at: BP8, line: Revenue, age: 2, cost: {wood: 100, gold: 150}, time: 35, fx: [{s: trade, p: 0.1}], when: 100s, w: 4} | QCA; N160; N161 |
-| O168 | Assizes | {at: BP8, line: Revenue, age: 3, cost: {wood: 160, gold: 240}, time: 48, fx: [{s: spysight, a: 4}], when: 1166, w: 4} | QCA; N160; N161 |
-| O169 | Police | {at: BP8, line: Revenue, age: 4, cost: {wood: 260, gold: 390}, time: 66, fx: [{s: cost, k: US3, c: 0.15}, {s: spysight, a: 4}], need: [infor | QCA; N160; N161 |
-| O170 | Weights and measures | {at: BCR1, line: Trade, age: 1, cost: {stone: 70, gold: 100}, time: 28, fx: [{s: sell, a: 0.05}], when: 3000 BC, w: 5} | QCA; N160; N161; N195 |
-| O171 | Coinage | {at: BCR1, line: Trade, age: 2, cost: {stone: 150, gold: 220}, time: 47, fx: [{s: sell, a: 0.1}], when: 600 BC, w: 8} | QCA; N160; N161; N195 |
-| O172 | Letters of credit | {at: BCR1, line: Trade, age: 3, cost: {stone: 190, gold: 290}, time: 56, fx: [{s: trade, p: 0.25}], need: [coinage], when: 1200s, w: 6} | QCA; N160; N161; N195 |
-| O173 | Bank | {at: BCR1, line: Trade, age: 3, cost: {stone: 200, gold: 300}, time: 56, fx: [{s: interest, a: 0.01}], need: [credit], when: 1397, w: 6} | QCA; N160; N161; N195 |
-| O174 | Banking | {at: BCR1, line: Trade, age: 4, cost: {stone: 310, gold: 470}, time: 77, fx: [{s: venture, a: 0.2}], need: [credit], when: 1400s, w: 7} | QCA; N160; N161; N195 |
-| O175 | Bourse | {at: BCR1, line: Trade, age: 4, cost: {stone: 260, gold: 390}, time: 66, fx: [{s: trade, p: 0.15}], need: [banking], when: 1531, w: 5} | QCA; N160; N161; N195 |
-| O176 | Armed caravans | {at: BCR1, line: Caravans, age: 2, cost: {stone: 100, gold: 150}, time: 35, fx: [{s: hp, k: UT1, p: 1}, {s: armed, k: UT1, a: 1}], when: 100 | QCA; N160; N161; N195 |
-| O177 | Convoys | {at: BCR1, line: Caravans, age: 4, cost: {stone: 230, gold: 350}, time: 61, fx: [{s: hp, k: UT1, p: 0.5}], when: 1560s, w: 4} | QCA; N160; N161; N195 |
-| O178 | Engraved dies | {at: BI6, line: Coin, age: 2, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: make, k: gold, p: 0.2}], when: 500 BC, w: 4} | QCA; N160; N161; N195 |
-| O179 | Assaying | {at: BI6, line: Coin, age: 3, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: make, k: gold, p: 0.5}], when: 1200s, w: 5} | QCA; N160; N161; N195 |
-| O180 | Milled coin | {at: BI6, line: Coin, age: 4, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: sell, a: 0.05}], need: [assay], when: 1550s, w: 5} | QCA; N160; N161; N195 |
-| O181 | Learning by doing | {at: BI4, line: Scale, age: 2, cost: {wood: 220, gold: 140}, time: 40, fx: [{s: scale, a: 1}], when: 100s BC, w: 6} | QCA; N160; N161; N195 |
-| O182 | Division of labor | {at: BI4, line: Scale, age: 4, cost: {wood: 360, gold: 260}, time: 55, fx: [{s: make, k: gold, p: 0.2}, {s: make, k: [cloth, beer], p: 0.1}] | QCA; N160; N161; N195 |
-| O183 | Warp-weighted loom | {at: BI8, line: Cloth, age: 1, cost: {wood: 100, gold: 70}, time: 28, fx: [{s: make, k: cloth, p: 0.15}], when: 5000 BC, w: 5} | QCA; N160; N161; N195 |
-| O184 | Spinning wheel | {at: BI8, line: Cloth, age: 3, cost: {wood: 180, gold: 120}, time: 41, fx: [{s: make, k: cloth, p: 0.3}], when: 1000s, w: 6} | QCA; N160; N161; N195 |
-| O185 | Fulling mill | {at: BI8, line: Cloth, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: make, k: cloth, p: 0.3}], need: [noria], when: 1000s, w: 5} | QCA; N160; N161; N195 |
-| O186 | Stocking frame | {at: BI8, line: Cloth, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: make, k: cloth, p: 0.3}], when: 1589, w: 5} | QCA; N160; N161; N195 |
-| O187 | Hops | {at: BI8, line: Drink, age: 3, cost: {wood: 150, gold: 100}, time: 35, fx: [{s: make, k: beer, p: 0.3}], when: 1100s, w: 4} | QCA; N160; N161; N195 |
-| O188 | Common brewhouse | {at: BI8, line: Drink, age: 3, cost: {wood: 210, gold: 140}, time: 44, fx: [{s: make, k: beer, p: 0.2}], when: 1300s, w: 3} | QCA; N160; N161; N195 |
-| O189 | Cold brewing | {at: BI8, line: Drink, age: 4, cost: {wood: 310, gold: 210}, time: 55, fx: [{s: make, k: beer, p: 0.2}], when: 1500s, w: 3} | QCA; N160; N161; N195 |
-| O190 | Cast iron | {at: BI7, line: Furnace, age: 3, cost: {wood: 290, stone: 190}, time: 56, fx: [{s: make, k: iron, p: 0.15}], when: 500 BC, w: 6} | QCA; N160; N161; N195 |
-| O191 | Water bellows | {at: BI7, line: Furnace, age: 3, cost: {wood: 290, stone: 190}, time: 56, fx: [{s: make, k: iron, p: 0.2}], when: 31 AD, w: 6} | QCA; N160; N161; N195 |
-| O192 | Blast furnace | {at: BI7, line: Furnace, age: 4, cost: {wood: 510, stone: 340}, time: 82, fx: [{s: make, k: iron, p: 0.5}], need: [castiron], when: 1300s, w | QCA; N160; N161; N195 |
-| O193 | Finery forge | {at: BI7, line: Furnace, age: 4, cost: {wood: 390, stone: 260}, time: 66, fx: [{s: make, k: iron, p: 0.15}], need: [blast], when: 1400s, w:  | QCA; N160; N161; N195 |
-| O194 | Caravanserai | {at: BCT1, line: Roads, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: hp, k: UT1, p: 0.5}], when: 500 BC, w: 5} | QCA; N160; N161; N195 |
-| O195 | Milestones | {at: BCT1, line: Roads, age: 2, cost: {wood: 130, gold: 90}, time: 32, fx: [{s: trade, p: 0.05}], when: 250 BC, w: 3} | QCA; N160; N161; N195 |
-| O196 | Fortified posts | {at: BCT1, line: Roads, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: hp, k: BCT1, p: 0.5}, {s: atk, k: BCT1, a: 5}], need: [fort | QCA; N160; N161; N195 |
-| O197 | Customs | {at: BCT1, line: Roads, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: cut, a: 0.1}], when: 1300s, w: 5} | QCA; N160; N161; N195 |
-| O198 | Post roads | {at: BCT1, line: Roads, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: trade, p: 0.1}], need: [roads], when: 1500s, w: 5} | QCA; N160; N161; N195 |
-| O223 | Scientific method | {at: BP2, line: Enlightenment, age: 5, cost: {stone: 300, gold: 600}, time: 90, fx: [{s: time, k: O, c: 0.25}], when: 1660, w: 1} | QCA; N160; N161; N222 |
-| O224 | Four-course rotation | {at: BP2, line: Enlightenment, age: 5, cost: {wood: 400, gold: 600}, time: 90, fx: [{s: rate, k: BCL1, p: 0.25}], when: 1730s, w: 3} | QCA; N160; N161; N222 |
-| O225 | Encyclopédie | {at: BP2, line: Enlightenment, age: 5, cost: {stone: 300, gold: 700}, time: 100, fx: [{s: cost, k: O, c: 0.15}], when: 1751, w: 4} | QCA; N160; N161; N222 |
-| O226 | Public schooling | {at: BP2, line: Enlightenment, age: 5, cost: {food: 500, gold: 700}, time: 100, fx: [{s: rate, k: Yield, p: 0.1}], when: 1763, w: 5} | QCA; N160; N161; N222 |
-| O199 | Free trade | {at: BP2, line: Enlightenment, age: 5, cost: {stone: 400, gold: 800}, time: 110, fx: [{s: trade, p: 0.25}], when: 1776, w: 6} | QCA; N160; N161; N195 |
-| O201 | Camp wagons | {at: BM3, line: Camps, age: 2, cost: {wood: 200, gold: 120}, time: 40, fx: [], when: 100s BC, w: 6} | QCA; N160; N161; N198 |
-| O202 | Field logistics | {at: BM3, line: Camps, age: 2, cost: {food: 180, gold: 120}, time: 40, fx: [{s: campbuild, p: 0.6667}, {s: tentcost, c: 0.6}], need: [campwa | QCA; N160; N161; N198 |
-| O205 | Weather signs | {at: BP1, line: Sky, age: 2, cost: {wood: 60, gold: 120}, time: 30, fx: [{s: forecast, a: 1}], when: 300 BC, w: 3} | QCA; QH; N160; N161; N203 |
-| O206 | Levees | {at: BP2, line: Weather, age: 3, cost: {stone: 190, gold: 290}, time: 56, fx: [{s: flood, a: 1}], need: [irrigation], when: 1000s, w: 6} | QCA; N160; N161; N203 |
-| O207 | Weather glass | {at: BP2, line: Weather, age: 4, cost: {stone: 290, gold: 430}, time: 71, fx: [{s: rate, k: BCL1, p: 0.1022}], need: [science, weathersigns] | QCA; N160; N161; N204 |
-| O210 | Vaccination | {at: BP2, line: Enlightenment, age: 5, cost: {food: 400, gold: 600}, time: 90, fx: [{s: sick, c: 0.5}], when: 1796, w: 2} | QCA; QAQ; N160; N161; N206 |
-| O211 | Bandages | {at: BP6, line: Wards, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: heal, p: 0.3}], when: 400 BC, w: 4} | QCA; N160; N161; N206 |
-| O212 | Herbals | {at: BP6, line: Wards, age: 2, cost: {food: 130, gold: 90}, time: 32, fx: [{s: cure, p: 0.3}], when: 50 AD, w: 3} | QCA; QAQ; N160; N161; N206 |
-| O213 | Hospitals | {at: BP6, line: Wards, age: 3, cost: {food: 290, gold: 190}, time: 56, fx: [{s: death, c: 0.30000000000000004}], when: 800s, w: 6} | QCA; QAQ; N160; N161; N206 |
-| O214 | Pharmacy | {at: BP6, line: Wards, age: 3, cost: {food: 290, gold: 190}, time: 56, fx: [{s: cure, p: 0.5}], need: [herbs], when: 1025, w: 6} | QCA; QAQ; N160; N161; N206 |
-| O215 | Quarantine | {at: BP6, line: Wards, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: spread, c: 0.4}], when: 1377, w: 7} | QCA; QAQ; N160; N161; N206; N48 |
-| O216 | Inoculation | {at: BP6, line: Wards, age: 4, cost: {food: 510, gold: 340}, time: 82, fx: [{s: plague, c: 0.7}], need: [quarantine], when: 1500s, w: 8} | QCA; QAQ; N160; N161; N206 |
-| O217 | Anatomy | {at: BP6, line: Wards, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: heal, p: 0.2}], when: 1543, w: 6} | QCA; N160; N161; N206 |
-| O218 | Surgeons | {at: BP6, line: Wards, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: heal, p: 0.5}], when: 1545, w: 6} | QCA; N160; N161; N206 |
-| O219 | Sewers | {at: BP7, line: Water, age: 2, cost: {stone: 320, gold: 210}, time: 60, fx: [{s: spread, c: 0.1157363374391791}], when: 600 BC, w: 7} | QCA; QAQ; N160; N161; N206; N207 |
-| O220 | Clean water | {at: BP12, line: Water, age: 2, cost: {stone: 200, gold: 130}, time: 44, fx: [{s: spread, c: 0.11838515321658394}], when: 312 BC, w: 7} | QCA; QAQ; N160; N161; N206; N207 |
-| O221 | Plumbing | {at: BP7, line: Water, age: 2, cost: {stone: 260, gold: 180}, time: 52, fx: [{s: room, k: BR1, a: 1}], when: 100s, w: 5} | QCA; N160; N161; N206; N645 |
-| O222 | Waterworks | {at: BP7, line: Water, age: 4, cost: {stone: 390, gold: 260}, time: 66, fx: [{s: sick, c: 0.19999999999999996}], need: [pumps], when: 1582,  | QCA; QAQ; N160; N161; N206 |
-| O227 | Runners | {at: BTC1, line: Post, age: 1, cost: {food: 120, gold: 40}, time: 30, fx: [{s: news, a: 1}], when: 2000 BC, w: 3} | QCA; N160; N161; N223 |
-| O228 | Royal Road | {at: BTC1, line: Post, age: 2, cost: {food: 240, stone: 80, gold: 160}, time: 50, fx: [{s: news, a: 1}], when: 500 BC, w: 5} | QCA; N160; N161; N223 |
-| O229 | Relay stations | {at: BTC1, line: Post, age: 3, cost: {food: 300, gold: 200}, time: 55, fx: [{s: news, a: 1}], when: 1230s, w: 5} | QCA; N160; N161; N223 |
-| O230 | Post riders | {at: BTC1, line: Post, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: news, a: 1}, {s: diplo, a: 0.1}], when: 1490, w: 5} | QCA; N160; N161; N223 |
-| O231 | News sheets | {at: BTC1, line: Post, age: 4, cost: {wood: 150, gold: 300}, time: 50, fx: [{s: news, a: 1}], when: 1605, w: 4} | QCA; N160; N161; N223 |
-| O232 | Via militaris | {at: BP9, line: Rome, age: 2, cost: {wood: 200, stone: 150}, time: 40, fx: [{s: spd, k: [Foot, Archers], p: 0.2}], when: 312 BC, w: 6, civ:  | QCA; N161; N225 |
-| O233 | Horrea | {at: BP9, line: Rome, age: 2, cost: {wood: 220, stone: 200}, time: 42, fx: [{s: spoil, c: 0.5}], need: [viamil], when: 100s, w: 5, civ: roma | QCA; N161; N225 |
-| O234 | Castra | {at: BP9, line: Rome, age: 2, cost: {wood: 260, gold: 140}, time: 45, fx: [{s: campbuild, p: 0.5}, {s: hp, k: [BW4, BTC8, BF5], p: 0.5}], ne | QCA; N161; N225 |
-| O235 | Bronze trigger | {at: BP9, line: Han, age: 2, cost: {wood: 200, iron: 120}, time: 40, fx: [{s: rng, k: [UM8, UM18], a: 2}], when: 200s BC, w: 6, civ: han} | QCA; N161; N225 |
-| O236 | Ever-normal granary | {at: BP9, line: Han, age: 2, cost: {wood: 220, gold: 140}, time: 42, fx: [{s: band, c: 0.5}], need: [trigger], when: 54 BC, w: 5, civ: han} | QCA; N161; N225 |
-| O237 | Taixue | {at: BP9, line: Han, age: 2, cost: {wood: 260, gold: 180}, time: 45, fx: [{s: time, k: O, c: 0.1}], need: [changping], when: 124 BC, w: 6, c | QCA; N161; N225 |
-| O238 | Royal Road (Persia) | {at: BP9, line: Persia, age: 2, cost: {wood: 200, gold: 150}, time: 40, fx: [{s: spd, k: [UT1, UT2, UT4], p: 0.2}], when: 500 BC, w: 6, civ: | QCA; N161; N225 |
-| O239 | The Immortals | {at: BP9, line: Persia, age: 2, cost: {wood: 260, gold: 200}, time: 45, fx: [{s: train, k: UM19, c: 0.25}], when: 480 BC, w: 6, civ: persian | QCA; N161; N225 |
-| O240 | Yam | {at: BP9, line: Mongol, age: 3, cost: {food: 150, wood: 200}, time: 40, fx: [{s: sight, k: Riders, p: 0.2}], when: 1234, w: 6, civ: mongol} | QCA; N161; N225 |
-| O241 | Remounts (Mongol) | {at: BP9, line: Mongol, age: 3, cost: {food: 240, gold: 140}, time: 42, fx: [{s: spd, k: Riders, p: 0.1}], need: [mongolyam], when: 1241, w: | QCA; N161; N225; N645 |
-| O242 | Tumen | {at: BP9, line: Mongol, age: 3, cost: {wood: 260, gold: 180}, time: 45, fx: [{s: rng, k: [UM11, UM20], a: 1.5}], need: [mongolremounts], whe | QCA; N161; N225 |
-| O243 | Hastin | {at: BP9, line: Maurya, age: 2, cost: {food: 260, gold: 160}, time: 42, fx: [{s: bld, k: [UM12, UM21], p: 0.2}], when: 305 BC, w: 5, civ: ma | QCA; N161; N225 |
-| O244 | Pataliputra | {at: BP9, line: Maurya, age: 2, cost: {wood: 280, stone: 200}, time: 45, fx: [{s: hp, k: [BW3, BW1, BW2, BW6], p: 0.25}], need: [hastin], wh | QCA; N161; N225 |
-| O245 | Bambuk gold | {at: BP9, line: Mali, age: 3, cost: {wood: 200, gold: 100}, time: 40, fx: [{s: rate, k: R2, p: 0.12}, {s: make, k: gold, p: 0.12}], when: 13 | QCA; N161; N225 |
-| O246 | Salt road | {at: BP9, line: Mali, age: 3, cost: {wood: 220, gold: 160}, time: 42, fx: [{s: trade, p: 0.25}], need: [bambuk], when: 1352, w: 5, civ: mali | QCA; N161; N225 |
-| O247 | Sankore | {at: BP9, line: Mali, age: 3, cost: {wood: 260, gold: 200}, time: 45, fx: [{s: time, k: O, c: 0.1}], need: [saltroad], when: 1400s, w: 6, ci | QCA; N161; N225 |
-| O248 | Elite: Praetorian | {at: BTC2, line: Rome, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.25, k: UM17}, {s: atk, a: 3, k: UM17}],  | QCA; N161; N225 |
-| O249 | Elite crossbowman | {at: BTC2, line: Han, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: atk, a: 2, k: UM18}, {s: rng, a: 1.5, k: UM18}], w | QCA; N161; N225 |
-| O250 | Elite: Apple-bearer | {at: BTC2, line: Persia, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.25, k: UM19}, {s: atk, a: 2, k: UM19}] | QCA; N161; N225 |
-| O251 | Elite: Keshig | {at: BTC2, line: Mongol, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.2, k: UM20}, {s: atk, a: 2, k: UM20},  | QCA; N161; N225 |
-| O252 | Elite: Royal elephant | {at: BTC2, line: Maurya, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.25, k: UM21}, {s: atk, a: 3, k: UM21}] | QCA; N161; N225 |
-| O253 | Elite horseman | {at: BTC2, line: Mali, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.2, k: UM22}, {s: atk, a: 2, k: UM22}, {s | QCA; N161; N225 |
-| O254 | Roman bonus | {civ: roman, given: true, fx: [{s: build, c: 0.15}]} | QCA; N225; N226; N227 |
-| O255 | Han bonus | {civ: han, given: true, fx: [{s: rate, k: BCL1, p: 0.1}]} | QCA; N225; N226; N227 |
-| O256 | Persian bonus | {civ: persian, given: true, fx: [{s: trade, p: 0.2}]} | QCA; N225; N226; N227 |
-| O257 | Mongol bonus | {civ: mongol, given: true, fx: [{s: spd, k: Riders, p: 0.1}]} | QCA; N225; N226; N227 |
-| O258 | Maurya bonus | {civ: maurya, given: true, fx: [{s: train, k: Riders, c: 0.25}]} | QCA; N225; N226; N227 |
-| O259 | Mali bonus | {civ: mali, given: true, fx: [{s: rate, k: R2, p: 0.15}, {s: make, k: gold, p: 0.15}]} | QCA; N225; N226; N227 |
+| O32 | Fired brick | {at: BI3, line: Building, age: 1, cost: {food: 170, stone: 110}, time: 38, fx: [{s: room, k: BR1, a: 1}], when: 3000 BC, w: 5} | QCA; N160; N1274; N1104 |
+| O33 | Masonry | {at: BI3, line: Building, age: 1, cost: {food: 120, stone: 80}, time: 32, fx: [{s: hp, k: B, p: 0.3}], when: 2600 BC, w: 7} | QCA; N160; N1218; N1282 |
+| O34 | Ventilation | {at: BI3, line: Building, age: 4, cost: {food: 310, stone: 210}, time: 55, fx: [{s: rate, k: R4, p: 0.2}], when: 1500s, w: 3} | QCA; N160; N1281 |
+| O35 | Iron wedges | {at: BCL4, line: Cutting, age: 2, cost: {wood: 150, iron: 100}, time: 35, fx: [{s: rate, k: BCL4, p: 0.2}], need: [iron], when: 500 BC, w: 4 | QCA; N160; N1282 |
+| O36 | Steel chisels | {at: BCL4, line: Cutting, age: 3, cost: {wood: 210, iron: 140}, time: 44, fx: [{s: rate, k: BCL4, p: 0.15}], when: 1200s, w: 3} | QCA; N160; N1218 |
+| O37 | Stone saws | {at: BCL4, line: Cutting, age: 4, cost: {wood: 350, iron: 230}, time: 61, fx: [{s: rate, k: BCL4, p: 0.2}], need: [sawmill], when: 1500s, w: | QCA; N160; N1268 |
+| O38 | Rollers and sledges | {at: BCL4, line: Hauling, age: 2, cost: {wood: 130, iron: 90}, time: 32, fx: [{s: carry, k: UV, a: 2}], when: 2500 BC, w: 3} | QCA; N160; N1282 |
+| O39 | Treadwheel crane | {at: BCL4, line: Hauling, age: 3, cost: {wood: 290, iron: 190}, time: 56, fx: [{s: rate, k: BCL4, p: 0.2}], when: 1200s, w: 6} | QCA; N160; N1105; N1106 |
+| O40 | Tally sticks | {at: BTC1, line: Household, age: 0, cost: {food: 40, gold: 30}, time: 15, fx: [{s: time, k: O, c: 0.05}], when: 20,000 BC, w: 3} | QCA; N160; N1135 |
+| O41 | Baskets | {at: BTC1, line: Household, age: 0, cost: {food: 40, gold: 30}, time: 15, fx: [{s: carry, k: UV, a: 3}], when: 8000 BC, w: 3} | QCA; N160; N1283 |
+| O42 | Midwives | {at: BTC1, line: Household, age: 1, cost: {food: 150, gold: 50}, time: 30, fx: [{s: twin, k: UV, a: 1}], when: 1550 BC, w: 4} | QCA; N160; N1284 |
+| O43 | Census | {at: BTC1, line: Household, age: 2, cost: {food: 170, gold: 110}, time: 38, fx: [{s: train, k: UV, c: 0.2}], need: [writing], when: 500 BC,  | QCA; N160; N1107 |
+| O44 | Town charter | {at: BTC1, line: Household, age: 3, cost: {food: 290, gold: 190}, time: 56, fx: [{s: room, k: BR1, a: 1}], when: 1100s, w: 6} | QCA; N160; N1285 |
+| O45 | Hearth and pot | {at: BR1, line: Dwelling, age: 0, cost: {food: 30, wood: 40}, time: 20, fx: [{s: eat, c: 0.1}], when: about 8000 BC, w: 4} | QCA; N160; N1266; N1135 |
+| O46 | Ice house | {at: BR1, line: Dwelling, age: 2, cost: {wood: 80, stone: 120}, time: 32, fx: [{s: rate, k: MW1, p: 0.15}, {s: rate, k: R6, p: 0.15}, {s: sp | QCA; N160; N170; N1286 |
+| O47 | Chimney and fireplace | {at: BR1, line: Dwelling, age: 3, cost: {wood: 120, stone: 180}, time: 40, fx: [{s: warm, a: 0.05}, {s: chill, c: 0.5}], when: 1100s, w: 5} | QCA; N160; N1105 |
+| O48 | Calendar | {at: BTC1, line: Watch, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: rate, k: BCL1, p: 0.05}, {s: time, k: O, c: 0.05}], need: [ | QCA; N160; N1108 |
+| O49 | Town watch | {at: BTC1, line: Watch, age: 3, cost: {food: 90, gold: 60}, time: 26, fx: [{s: rng, k: BTC1, a: 1.5}], when: 1200s, w: 4} | QCA; N160; N1287 |
+| O50 | Civic pride | {at: BTC1, line: Watch, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: shelter, p: 1}], when: 1300s, w: 4} | QCA; N160 |
+| O51 | Lanterns | {at: BTC1, line: Watch, age: 3, cost: {wood: 200, gold: 120}, time: 40, fx: [{s: lamp, k: B, a: 0.6}], when: 1417, w: 4} | QCA; N160; N1109 |
+| O52 | Writing | {at: BP1, line: Letters, age: 1, cost: {wood: 150, gold: 100}, time: 39, fx: [{s: time, k: O, c: 0.15}], when: 3200 BC, w: 10} | QCA; N160; N1274 |
+| O53 | Record keeping | {at: BP1, line: Letters, age: 1, cost: {wood: 100, gold: 70}, time: 28, fx: [{s: queue, a: 1}], when: 3000 BC, w: 5} | QCA; N160; N1135 |
+| O54 | Rhetoric | {at: BP1, line: Letters, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: diplo, a: 0.1}], when: 400 BC, w: 5} | QCA; N160; N1116 |
+| O55 | Universities | {at: BP1, line: Letters, age: 3, cost: {wood: 320, gold: 210}, time: 60, fx: [{s: time, k: O, c: 0.1}], when: 1088, w: 7} | QCA; N160; N1116 |
+| O56 | Natural philosophy | {at: BP1, line: Letters, age: 4, cost: {wood: 550, gold: 360}, time: 87, fx: [{s: time, k: O, c: 0.15}], need: [press], when: 1600s, w: 9} | QCA; N160; N1181 |
+| O57 | Geometry | {at: BP1, line: Numbers, age: 2, cost: {wood: 110, gold: 70}, time: 30, fx: [{s: atk, k: [BTC1, BW3, BTC8], a: 2}], when: 300 BC, w: 6} | QCA; N160; N1314 |
+| O58 | Algebra | {at: BP1, line: Numbers, age: 3, cost: {wood: 290, gold: 190}, time: 56, fx: [{s: rng, k: Engines, a: 1.0}], when: 820, w: 6} | QCA; N160; N1288 |
+| O59 | Ballistics | {at: BP1, line: Numbers, age: 4, cost: {wood: 430, gold: 290}, time: 71, fx: [{s: atk, k: Engines, a: 5}], need: [algebra], when: 1537, w: 6 | QCA; N160; N1140; N1351 |
+| O208 | Medicine | {at: BP2, line: Learning, age: 2, cost: {stone: 120, gold: 180}, time: 41, fx: [{s: heal, p: 0.5}], when: 400 BC, w: 6} | QCA; N160; N206; N1339 |
+| O60 | Architecture | {at: BP2, line: Learning, age: 2, cost: {stone: 120, gold: 180}, time: 41, fx: [{s: build, c: 0.2}], need: [masonry], when: 25 BC, w: 6} | QCA; N160; N1289 |
+| O209 | Medical school | {at: BP2, line: Learning, age: 3, cost: {stone: 190, gold: 290}, time: 56, fx: [{s: death, c: 0.5}, {s: cure, p: 1}], need: [medicine], when | QCA; QAQ; N160; N206; N1339; N1176 |
+| O61 | Guilds | {at: BP2, line: Learning, age: 3, cost: {stone: 180, gold: 260}, time: 52, fx: [{s: queue, a: 2}], when: 1100s, w: 5} | QCA; N160; N1218 |
+| O62 | Printing press | {at: BP2, line: Learning, age: 4, cost: {stone: 360, gold: 550}, time: 87, fx: [{s: time, k: O, c: 0.32}], when: 1450s, w: 9} | QCA; N160; N1290; N1110; N1111 |
+| O63 | Optics | {at: BP2, line: Learning, age: 4, cost: {stone: 290, gold: 430}, time: 71, fx: [{s: sight, k: *, a: 2.0}], need: [press], when: 1608, w: 6} | QCA; N160; N1274; N762 |
+| O64 | Seed selection | {at: BI1, line: Soil, age: 0, cost: {food: 60, wood: 40}, time: 19, fx: [{s: soil, a: 0.1}], when: 8000 BC, w: 6} | QCA; N160; N170; N1276 |
+| O65 | Irrigation | {at: BI1, line: Soil, age: 1, cost: {food: 200, wood: 130}, time: 44, fx: [{s: soil, a: 0.15}], when: 3000 BC, w: 7} | QCA; N160; N170; N1277; N1135 |
+| O66 | Manuring | {at: BI1, line: Soil, age: 1, cost: {food: 90, wood: 60}, time: 26, fx: [{s: soil, a: 0.1}], when: 2000 BC, w: 4} | QCA; N160; N170; N1278; N1359 |
+| O67 | Crop rotation | {at: BI1, line: Soil, age: 3, cost: {food: 340, wood: 230}, time: 64, fx: [{s: rate, k: BCL1, p: 0.2}, {s: limit, k: BCL1, a: 3}], when: 800 | QCA; N160; N170; N29; N1105 |
+| O68 | Enclosure | {at: BI1, line: Soil, age: 4, cost: {food: 390, wood: 260}, time: 66, fx: [{s: limit, k: BCL1, a: 3}], when: 1500s, w: 5} | QCA; N160; N170; N1276 |
+| O69 | New World crops | {at: BI1, line: Soil, age: 4, cost: {food: 510, wood: 340}, time: 82, fx: [{s: rate, k: BCL1, p: 0.2}], need: [deepboats], when: 1570s, w: 8 | QCA; N160; N170; N1276; N1360 |
+| O70 | Fish traps | {at: BCT2, line: Fishing, age: 0, cost: {food: 30, wood: 40}, time: 15, fx: [{s: rate, k: MW1, p: 0.15}], when: 8000 BC, w: 3} | QCA; N160; N170; N1295 |
+| O71 | Nets | {at: BCT2, line: Fishing, age: 0, cost: {food: 70, wood: 100}, time: 28, fx: [{s: rate, k: MW1, p: 0.3}], when: 6000 BC, w: 5} | QCA; N160; N170; N1296 |
+| O72 | Salting | {at: BCT2, line: Fishing, age: 2, cost: {food: 110, wood: 170}, time: 38, fx: [{s: rate, k: MW1, p: 0.2}, {s: spoil, c: 0.5}], when: 300 BC, | QCA; N160; N170; N1295 |
+| O73 | Decked boats | {at: BCT2, line: Fishing, age: 3, cost: {food: 190, wood: 290}, time: 56, fx: [{s: rate, k: MW1, p: 0.3}, {s: ship, k: Float, c: 0.5}], when | QCA; N160; N170; N684; N1295 |
+| O74 | Trawl nets | {at: BCT2, line: Fishing, age: 4, cost: {food: 230, wood: 350}, time: 61, fx: [{s: rate, k: MW1, p: 0.2}], when: 1376, w: 4} | QCA; N160; N170; N1297 |
+| O75 | Dugout canoes | {at: BCT2, line: Harbour, age: 0, cost: {food: 30, wood: 50}, time: 17, fx: [{s: rate, k: MW1, p: 0.1}], when: 8000 BC, w: 4} | QCA; N160; N170; N1135 |
+| O76 | Sails | {at: BCT2, line: Harbour, age: 1, cost: {food: 80, wood: 120}, time: 32, fx: [{s: rate, k: MW1, p: 0.15}, {s: spd, k: Float, p: 0.15}], when | QCA; N160; N170; N645; N1135 |
+| O77 | Harbor works | {at: BCT2, line: Harbour, age: 2, cost: {food: 110, wood: 170}, time: 38, fx: [{s: hp, k: BCT2, p: 0.5}, {s: mend, k: Float, p: 1}], need: [ | QCA; N160; N170; N684; N1135 |
+| O78 | Compass | {at: BCT2, line: Harbour, age: 3, cost: {food: 210, wood: 320}, time: 60, fx: [{s: sight, k: [UV, US4, UT1], a: 3}, {s: nav, k: Float, a: 1} | QCA; N160; N170; N684; N1105 |
+| O79 | Lighthouse | {at: BCT2, line: Harbour, age: 4, cost: {food: 210, wood: 310}, time: 55, fx: [{s: sight, k: BCT2, a: 6}, {s: beam, k: BCT2, a: 60}], when:  | QCA; N160; N170; N684; N1298; N1135 |
+| O80 | Fieldcraft | {at: BM1, line: March, age: 0, cost: {food: 40, gold: 30}, time: 15, fx: [{s: sight, k: [Foot, Archers], a: 1}], when: Stone age, w: 3} | QCA; N160; N173; N1266 |
+| O200 | Marching camps | {at: BM1, line: March, age: 2, cost: {food: 100, gold: 70}, time: 28, fx: [{s: rest, p: 0.3}], when: 400 BC, w: 5} | QCA; N160; N198; N1236; N992; N200; N1362 |
+| O81 | Forced marches | {at: BM1, line: March, age: 2, cost: {food: 170, gold: 110}, time: 38, fx: [{s: spd, k: [Foot, Archers], p: 0.08}], when: 200 BC, w: 5} | QCA; QCB; N160; N173; N1299; N1352 |
+| O82 | Wool cloaks | {at: BM1, line: March, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: cold, c: 0.5}], need: [spinwheel], when: 1000s, w: 4} | QCA; N160; N173; N1300 |
+| O83 | Oiled cloaks | {at: BM1, line: March, age: 4, cost: {food: 310, gold: 210}, time: 55, fx: [{s: wet, c: 0.5}], need: [warmclothes], when: 1500s, w: 3} | QCA; N160; N173 |
+| O84 | Roads | {at: BP2, line: Weather, age: 2, cost: {stone: 130, gold: 200}, time: 44, fx: [{s: mud, c: 0.5}, {s: trade, p: 0.15}], when: 300 BC, w: 7} | QCA; QCB; N160; N173; N1127; N1134 |
+| O85 | Field drains | {at: BP2, line: Weather, age: 2, cost: {stone: 110, gold: 170}, time: 38, fx: [{s: mud, c: 0.3}], when: 100 BC, w: 5} | QCA; QCB; N160; N173 |
+| O86 | Snow clearing | {at: BP2, line: Weather, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: snow, c: 0.5}], when: 1200s, w: 4} | QCA; QCB; N160; N173; N1301 |
+| O87 | Crampons | {at: BP2, line: Weather, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: studs, k: [UV, Foot, Archers, Engines, US1, US2, US3], a: | QCA; QCB; N160; N173; N1302 |
+| O88 | Shields | {at: BM1, line: Ranks, age: 1, cost: {food: 50, gold: 40}, time: 18, fx: [{s: armor, k: [Foot, Archers], min: 0.92}], when: 3000 BC, w: 5} | QCA; N160; N176; N1236; N1146; N1147 |
+| O89 | Spear wall | {at: BM1, line: Ranks, age: 1, cost: {food: 100, gold: 70}, time: 28, fx: [{s: hp, k: UM1, p: 0.1}], when: 2500 BC, w: 5} | QCA; N160; N176; N1146; N1147; N1225 |
+| O90 | Drill | {at: BM1, line: Ranks, age: 1, cost: {food: 110, gold: 70}, time: 30, fx: [{s: hp, k: UM, p: 0.15}], when: 700 BC, w: 6} | QCA; N160; N176; N1299; N1002 |
+| O91 | Phalanx | {at: BM1, line: Ranks, age: 2, cost: {food: 200, gold: 130}, time: 44, fx: [{s: hp, k: UM1, p: 0.25}, {s: atk, k: UM1, a: 2}], rank: {k: UM1 | QCA; N160; N176; N602; N1001 |
+| O92 | Legion | {at: BM1, line: Ranks, age: 2, cost: {food: 220, gold: 150}, time: 47, fx: [{s: hp, k: [Foot, Archers], p: 0.1}, {s: atk, k: [Foot, Archers] | QCA; N160; N176; N1304; N1353 |
+| O93 | Halberd | {at: BM1, line: Ranks, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: hp, k: UM1, p: 0.15}, {s: atk, k: UM1, a: 1}], rank: {k: UM1 | QCA; N160; N176; N1305 |
+| O94 | Men-at-arms | {at: BM1, line: Swords, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: hp, k: UM6, p: 0.3}, {s: atk, k: UM6, a: 3}], rank: {k: UM6 | QCA; N160; N176; N1306 |
+| O95 | Pike square | {at: BM1, line: Ranks, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: hp, k: UM1, p: 0.1}, {s: atk, k: UM1, a: 2}], rank: {k: UM1, | QCA; N160; N176; N1152; N1141 |
+| O96 | Tercio | {at: BM1, line: Ranks, age: 4, cost: {food: 470, gold: 310}, time: 77, fx: [{s: hp, k: [Foot, Archers], p: 0.15}], need: [volley], when: 153 | QCA; N160; N176; N1152; N1009; N1354 |
+| O97 | Bayonet | {at: BM1, line: Ranks, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: atk, k: UM9, a: 3}], need: [musket], when: 1670s, w: 6} | QCA; N160; N176; N1140; N1354 |
+| O98 | Slings | {at: BM2, line: Shot, age: 1, cost: {wood: 80, gold: 50}, time: 24, fx: [{s: atk, k: UM7, a: 1}], when: 7000 BC, w: 3} | QCA; N160; N176; N1135; N1345; N1346 |
+| O99 | Composite bow | {at: BM2, line: Shot, age: 1, cost: {wood: 120, gold: 80}, time: 32, fx: [{s: rng, k: [UM2, UM8, UM11, UM18, UM20], a: 1.5}], when: 2000 BC, | QCA; N160; N176; N1305 |
+| O100 | Fire arrows | {at: BM2, line: Shot, age: 3, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: fire, k: [UM2, UM8, UM11, UM18, UM20, UB2], a: 1}], need: [co | QCA; N160; N176; N1015; N1012; N1140 |
+| O101 | Bodkin points | {at: BM2, line: Shot, age: 3, cost: {wood: 150, gold: 100}, time: 35, fx: [{s: atk, k: [UM2, UM8, UM11, UM18, UM20], a: 1}], need: [iron], w | QCA; N160; N176 |
+| O102 | Crossbow drill | {at: BM2, line: Shot, age: 3, cost: {wood: 240, gold: 160}, time: 48, fx: [{s: atk, k: [UM8, UM18], a: 2}], when: 1200s, w: 4} | QCA; N160; N176; N1052; N1009 |
+| O103 | Longbow | {at: BM2, line: Shot, age: 3, cost: {wood: 290, gold: 190}, time: 56, fx: [{s: atk, k: UM2, a: 1}, {s: rng, k: UM2, a: 2.0}], rank: {k: UM2, | QCA; N160; N176; N1052 |
+| O104 | Musket | {at: BM2, line: Shot, age: 4, cost: {wood: 510, gold: 340}, time: 82, fx: [{s: hp, k: UM9, p: 0.1}, {s: atk, k: UM9, a: 4}, {s: rng, k: UM9, | QCA; N160; N176; N1140 |
+| O105 | Volley fire | {at: BM2, line: Shot, age: 4, cost: {wood: 470, gold: 310}, time: 77, fx: [{s: atk, k: [UM9, UM14], a: 4}], need: [musket], when: 1590s, w:  | QCA; N160; N176; N1140; N1009; N1358 |
+| O106 | Horse breeding | {at: BM3, line: Horse, age: 1, cost: {food: 130, gold: 90}, time: 35, fx: [{s: spd, k: Riders, p: 0.12}, {s: spd, k: US4, p: 0.35}, {s: sigh | QCA; QCB; N160; N176; N1113; N1135 |
+| O107 | Bits and bridles | {at: BM3, line: Horse, age: 1, cost: {food: 80, gold: 50}, time: 24, fx: [{s: spd, k: Riders, p: 0.05}], when: 2000 BC, w: 3} | QCA; QCB; N160; N176; N1113 |
+| O108 | Saddles | {at: BM3, line: Horse, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: hp, k: Riders, p: 0.1}], when: 200 BC, w: 4} | QCA; N160; N176; N1113 |
+| O109 | Stirrups | {at: BM3, line: Horse, age: 2, cost: {food: 220, gold: 150}, time: 47, fx: [{s: atk, k: Riders, a: 1}], need: [saddles], when: 300s, w: 8} | QCA; N160; N176; N1113; N1105 |
+| O110 | Horseshoes | {at: BM3, line: Horse, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: studs, k: Riders, a: 1}, {s: mud, k: Riders, c: 0.2}], when: | QCA; QCB; N160; N176; N1105; N1308 |
+| O111 | Stud farms | {at: BM3, line: Horse, age: 4, cost: {food: 350, gold: 230}, time: 61, fx: [{s: train, k: Riders, c: 0.2}], when: 1500s, w: 4} | QCA; N160; N176; N1113 |
+| O112 | Cavalry | {at: BM3, line: Cavalry, age: 2, cost: {food: 200, gold: 130}, time: 44, fx: [{s: hp, k: UM10, p: 0.15}, {s: spd, k: UM10, p: 0.12}], rank:  | QCA; QCB; N160; N176; N771; N1113 |
+| O113 | Knighthood | {at: BM3, line: Cavalry, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: hp, k: UM3, p: 0.2}, {s: atk, k: UM3, a: 2}, {s: spd, k: U | QCA; QCB; N160; N176; N771; N1105; N1141 |
+| O114 | Dragoons | {at: BM3, line: Cavalry, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: spd, k: Riders, p: 0.1}], need: [musket], when: 1600s, w:  | QCA; QCB; N160; N176; N771; N1113 |
+| O115 | Bronze | {at: BI9, line: Blades, age: 1, cost: {gold: 100}, time: 37, fx: [{s: atk, k: UM, a: 1}, {s: atk, k: [BTC1, BW3, BTC8], a: 1}], when: 3300 B | QCA; N160; N176; N1135; N1103 |
+| O116 | Socketed heads | {at: BI9, line: Blades, age: 1, cost: {gold: 60}, time: 26, fx: [{s: atk, k: UM1, a: 1}], when: 2000 BC, w: 4} | QCA; N160; N176; N1309 |
+| O117 | Iron working | {at: BI9, line: Blades, age: 1, cost: {gold: 240, iron: 160}, time: 50, fx: [{s: atk, k: UM, a: 2}, {s: atk, k: [BTC1, BW3, BTC8], a: 2}], w | QCA; N160; N176; N1112; N1309 |
+| O118 | Tempering | {at: BI9, line: Blades, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: wear, a: 0.5}], when: 1200s, w: 6} | QCA; N160; N176; N1310 |
+| O119 | Case hardening | {at: BI9, line: Blades, age: 4, cost: {gold: 350, iron: 230}, time: 61, fx: [{s: atk, k: UM, a: 1}], when: 1500s, w: 4} | QCA; N160; N176; N1311; N1355 |
+| O120 | Helmets | {at: BI9, line: Armour, age: 1, cost: {gold: 60}, time: 26, fx: [{s: armor, k: [Foot, Archers], min: 0.9}], when: 2500 BC, w: 4} | QCA; N160; N176; N1299 |
+| O121 | Leather armor | {at: BI9, line: Armour, age: 1, cost: {gold: 60}, time: 26, fx: [{s: armor, k: UM, min: 0.85}], kit: true, when: 2000 BC, w: 4} | QCA; N160; N176; N1311 |
+| O122 | Scale armor | {at: BI9, line: Armour, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: armor, k: Riders, min: 0.8}], when: 900 BC, w: 4} | QCA; N160; N176; N1212 |
+| O123 | Chain mail | {at: BI9, line: Armour, age: 2, cost: {gold: 180, iron: 120}, time: 41, fx: [{s: armor, k: UM, min: 0.7}], kit: true, need: [iron], when: 30 | QCA; N160; N176; N1312 |
+| O124 | Plate armor | {at: BI9, line: Armour, age: 3, cost: {gold: 320, iron: 210}, time: 60, fx: [{s: armor, k: UM, min: 0.6}], kit: true, need: [chain, bellows] | QCA; N160; N176; N1311 |
+| O125 | Oiled steel | {at: BI9, line: Armour, age: 4, cost: {gold: 310, iron: 210}, time: 55, fx: [{s: wear, a: 0.5}], need: [tempering], when: 1500s, w: 3} | QCA; N160; N176; N1060 |
+| O126 | Torsion springs | {at: BM4, line: Siege, age: 2, cost: {wood: 180, gold: 120}, time: 41, fx: [{s: rng, k: UM5, a: 1.5}, {s: rng, k: UM15, a: 1.5}], when: 332  | QCA; N160; N176; N771; N1012; N1136 |
+| O127 | Siege engineers | {at: BM4, line: Siege, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: train, k: Engines, c: 0.25}], when: 300 BC, w: 5} | QCA; N160; N176; N771; N1299; N1012; N999 |
+| O128 | Burning shot | {at: BM4, line: Siege, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: fire, k: Engines, a: 1}], need: [firearrows], when: 600s, w: | QCA; N160; N176; N771; N1313 |
+| O129 | Counterweight | {at: BM4, line: Siege, age: 3, cost: {wood: 320, gold: 210}, time: 60, fx: [{s: atk, k: UM16, a: 10}], when: 1100s, w: 7} | QCA; N160; N176; N771; N1105; N857 |
+| O130 | Corned powder | {at: BM4, line: Siege, age: 4, cost: {wood: 510, gold: 340}, time: 82, fx: [{s: atk, k: UM14, a: 20}], when: 1420s, w: 8} | QCA; N160; N176; N771; N1140; N1105 |
+| O131 | Gun carriages | {at: BM4, line: Siege, age: 4, cost: {wood: 430, gold: 290}, time: 71, fx: [{s: spd, k: Engines, p: 0.25}, {s: setup, k: UM14, min: 3}], nee | QCA; QCB; N160; N176; N771; N817; N1140 |
+| O132 | Petards | {at: BM4, line: Siege, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: blast, k: [UM9, UM14], a: 1}], need: [corned], when: 1570s,  | QCA; N160; N176; N771; N1193 |
+| O133 | Arrow slits | {at: BI9, line: Walls, age: 2, cost: {gold: 150, iron: 100}, time: 35, fx: [{s: rng, k: [BTC1, BTC2, BTC8, BCT1, BP8, BW3], a: 2.0}], when:  | QCA; N160; N188; N1314 |
+| O134 | Curtain walls | {at: BI9, line: Walls, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: hp, k: [Line, Gate], p: 0.6}, {s: hp, k: BW3, p: 0.4}], need | QCA; N160; N188; N1315; N1141; N1142 |
+| O135 | Machicolations | {at: BI9, line: Walls, age: 3, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: atk, k: BW3, a: 5}], need: [fortify], when: 1200s, w: 4} | QCA; N160; N188; N1315 |
+| O136 | Gun founding | {at: BI9, line: Walls, age: 4, cost: {gold: 470, iron: 310}, time: 77, fx: [{s: atk, k: [UM9, UM14], a: 10}], need: [blast], when: 1400s, w: | QCA; N160; N188; N1140 |
+| O137 | Star fort | {at: BI9, line: Walls, age: 4, cost: {gold: 510, iron: 340}, time: 82, fx: [{s: hp, k: [Line, Gate], p: 0.5}, {s: hp, k: [BTC1, BTC2, BTC8,  | QCA; N160; N188; N1140; N1358 |
+| O138 | Beacons | {at: BW3, line: Towers, age: 2, cost: {wood: 150, gold: 80}, time: 35, fx: [{s: sight, k: [BTC1, BTC2, BTC8, BCT1, BP8, BW3], a: 6.0}], when | QCA; N160; N188; N1138 |
+| O139 | Great towers | {at: BW3, line: Towers, age: 3, cost: {stone: 300, gold: 150}, time: 50, fx: [{s: hp, k: BW3, p: 0.4}, {s: atk, k: BW3, a: 4}, {s: rng, k: B | QCA; N160; N188; N1089; N1148 |
+| O140 | Gun towers | {at: BW3, line: Towers, age: 4, cost: {stone: 400, gold: 200, iron: 200}, time: 70, fx: [{s: hp, k: BW3, p: 0.4}, {s: atk, k: BW3, a: 10}, { | QCA; N160; N188; N1140 |
+| O141 | Drawbridge | {at: BTC2, line: Garrison, age: 3, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: hp, k: BTC2, p: 0.2}], when: 1200s, w: 4} | QCA; N160; N188; N1316 |
+| O142 | Standing army | {at: BTC2, line: Garrison, age: 3, cost: {gold: 290, iron: 190}, time: 56, fx: [{s: rest, p: 0.3}, {s: train, c: 0.1}], when: 1445, w: 6} | QCA; N160; N188; N1317 |
+| O143 | Garrison wards | {at: BTC2, line: Garrison, age: 4, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: garrison, p: 1}], need: [hospitals], when: 1500s, w: 5} | QCA; N160; N188; N1318 |
+| O144 | Bastions | {at: BTC2, line: Garrison, age: 4, cost: {gold: 430, iron: 290}, time: 71, fx: [{s: atk, k: BTC2, a: 8}], need: [starfort], when: 1530s, w:  | QCA; N160; N188; N1315 |
+| O145 | Engagement | {at: BP10, line: Command, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: rout, c: 0.5}], when: 500 BC, w: 6} | QCA; N160; N188 |
+| O146 | Battalions | {at: BP10, line: Command, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [], need: [engage], when: 300 BC, w: 6} | QCA; N160; N188; N645; N1299; N602 |
+| O147 | Formations | {at: BP10, line: Command, age: 2, cost: {food: 170, gold: 110}, time: 38, fx: [], need: [command], when: 300 BC, w: 5} | N160; N188; N1160; N1002 |
+| O148 | Standards | {at: BP10, line: Command, age: 2, cost: {food: 260, gold: 180}, time: 52, fx: [{s: rest, p: 0.5}], when: 100 BC, w: 5} | QCA; N160; N188; N1299 |
+| O149 | Supply trains | {at: BP10, line: Command, age: 3, cost: {food: 260, gold: 180}, time: 52, fx: [{s: rest, p: 0.2}], when: 1200s, w: 5} | QCA; N160; N188; N1299 |
+| O150 | Muster | {at: BP10, line: Command, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [], when: 1600s, w: 6} | N160; N188 |
+| O151 | General staff | {at: BP10, line: Command, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: charge, p: 0.2}], need: [muster], when: 1630s, w: 6} | QCA; N160; N188 |
+| O260 | Local guides | {at: BM1, line: Ground, age: 1, cost: {food: 90, gold: 60}, time: 26, fx: [{s: guides, c: 0.5}], when: 401 BC, w: 4} | QCA; N160; N280 |
+| O261 | Guerrilla warfare | {at: BM1, line: Ground, age: 3, cost: {food: 220, gold: 150}, time: 44, fx: [{s: spring, p: 0.5}], when: 1808, w: 5} | QCA; N160; N280; N1320 |
+| O152 | Drill yard | {at: BM1, line: Levy, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: train, c: 0.1}], when: 300 BC, w: 4} | QCA; N160; N1299 |
+| O153 | Veterans | {at: BM1, line: Levy, age: 2, cost: {food: 180, gold: 120}, time: 41, fx: [{s: teach, a: 1}], need: [writing], when: 100 BC, w: 6} | QCA; N160; N1319 |
+| O154 | Feudal levy | {at: BM1, line: Levy, age: 3, cost: {food: 240, gold: 160}, time: 48, fx: [{s: cost, k: [Foot, Archers], c: 0.1}], when: 900s, w: 4} | QCA; N160; N1285; N1141 |
+| O155 | Apprenticeship | {at: BP1, line: Teaching, age: 1, cost: {wood: 90, gold: 60}, time: 26, fx: [{s: train, c: 0.1}], when: 1700 BC, w: 4} | QCA; N160; N1116 |
+| O156 | Academy | {at: BP1, line: Teaching, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: lesson, c: 0.3}], need: [veterans], when: 387 BC, w: 5} | QCA; N160; N1291 |
+| O157 | War college | {at: BP1, line: Teaching, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: lesson, c: 0.3}], need: [academy], when: 1617, w: 5} | QCA; N160 |
+| O158 | Rites | {at: BP3, line: Faith, age: 1, cost: {stone: 60, gold: 90}, time: 26, fx: [{s: zealsecs, a: 15}], when: Bronze age, w: 4} | QCA; N160; N1068 |
+| O159 | Sacred games | {at: BP3, line: Faith, age: 2, cost: {stone: 100, gold: 150}, time: 35, fx: [{s: zealcost, c: 0.5}, {s: zealcd, c: 0.3}], when: 776 BC, w: 4 | QCA; N160; N1221 |
+| O160 | Relics | {at: BP3, line: Faith, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: convert, c: 0.25}], when: 800s, w: 4} | QCA; N160; N1285 |
+| O161 | Preaching orders | {at: BP3, line: Faith, age: 3, cost: {stone: 160, gold: 240}, time: 48, fx: [{s: rest, p: 0.2}], when: 1210s, w: 4} | QCA; N160; N1285 |
+| O162 | Reformation | {at: BP3, line: Faith, age: 4, cost: {stone: 310, gold: 470}, time: 77, fx: [{s: zealcost, c: 0.3}], need: [press], when: 1517, w: 7} | QCA; N160 |
+| O163 | Law code | {at: BP8, line: Order, age: 1, cost: {wood: 130, gold: 200}, time: 44, fx: [{s: push, c: 0.15}], need: [writing], when: 1750 BC, w: 7} | QCA; N160; N1322 |
+| O164 | Magistrates | {at: BP8, line: Order, age: 3, cost: {wood: 180, gold: 260}, time: 52, fx: [{s: push, c: 0.2}], when: 1100s, w: 5} | QCA; N160; N1321 |
+| O165 | Night watch | {at: BP8, line: Order, age: 3, cost: {wood: 50, gold: 80}, time: 24, fx: [{s: spysight, a: 6}], when: 1200s, w: 3} | QCA; N160; N1287 |
+| O166 | Informers | {at: BP8, line: Order, age: 4, cost: {wood: 230, gold: 350}, time: 61, fx: [{s: cost, k: US3, c: 0.3}], when: 1500s, w: 4} | QCA; N160; N1323 |
+| O167 | Tolls | {at: BP8, line: Revenue, age: 2, cost: {wood: 100, gold: 150}, time: 35, fx: [{s: trade, p: 0.1}], when: 100s, w: 4} | QCA; N160; N1043 |
+| O168 | Assizes | {at: BP8, line: Revenue, age: 3, cost: {wood: 160, gold: 240}, time: 48, fx: [{s: spysight, a: 4}], when: 1166, w: 4} | QCA; N160; N1321 |
+| O169 | Police | {at: BP8, line: Revenue, age: 4, cost: {wood: 260, gold: 390}, time: 66, fx: [{s: cost, k: US3, c: 0.15}, {s: spysight, a: 4}], need: [infor | QCA; N160; N1324 |
+| O170 | Weights and measures | {at: BCR1, line: Trade, age: 1, cost: {stone: 70, gold: 100}, time: 28, fx: [{s: sell, a: 0.05}], when: 3000 BC, w: 5} | QCA; N160; N195; N1135 |
+| O171 | Coinage | {at: BCR1, line: Trade, age: 2, cost: {stone: 150, gold: 220}, time: 47, fx: [{s: sell, a: 0.1}], when: 600 BC, w: 8} | QCA; N160; N195; N1135; N1367 |
+| O172 | Letters of credit | {at: BCR1, line: Trade, age: 3, cost: {stone: 190, gold: 290}, time: 56, fx: [{s: trade, p: 0.25}], need: [coinage], when: 1200s, w: 6} | QCA; N160; N195; N1285; N1368 |
+| O173 | Bank | {at: BCR1, line: Trade, age: 3, cost: {stone: 200, gold: 300}, time: 56, fx: [{s: interest, a: 0.01}], need: [credit], when: 1397, w: 6} | QCA; N160; N195; N1325 |
+| O174 | Banking | {at: BCR1, line: Trade, age: 4, cost: {stone: 310, gold: 470}, time: 77, fx: [{s: venture, a: 0.2}], need: [credit], when: 1400s, w: 7} | QCA; N160; N195; N1290 |
+| O175 | Bourse | {at: BCR1, line: Trade, age: 4, cost: {stone: 260, gold: 390}, time: 66, fx: [{s: trade, p: 0.15}], need: [banking], when: 1531, w: 5} | QCA; N160; N195; N1326 |
+| O176 | Armed caravans | {at: BCR1, line: Caravans, age: 2, cost: {stone: 100, gold: 150}, time: 35, fx: [{s: hp, k: UT1, p: 1}, {s: armed, k: UT1, a: 1}], when: 100 | QCA; N160; N195; N1043 |
+| O177 | Convoys | {at: BCR1, line: Caravans, age: 4, cost: {stone: 230, gold: 350}, time: 61, fx: [{s: hp, k: UT1, p: 0.5}], when: 1560s, w: 4} | QCA; N160; N195; N1327 |
+| O178 | Engraved dies | {at: BI6, line: Coin, age: 2, cost: {gold: 240, iron: 160}, time: 48, fx: [{s: make, k: gold, p: 0.2}], when: 500 BC, w: 4} | QCA; N160; N195; N1241; N1367 |
+| O179 | Assaying | {at: BI6, line: Coin, age: 3, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: make, k: gold, p: 0.5}], when: 1200s, w: 5} | QCA; N160; N195; N1328 |
+| O180 | Milled coin | {at: BI6, line: Coin, age: 4, cost: {gold: 390, iron: 260}, time: 66, fx: [{s: sell, a: 0.05}], need: [assay], when: 1550s, w: 5} | QCA; N160; N195; N1329 |
+| O181 | Learning by doing | {at: BI4, line: Scale, age: 2, cost: {wood: 220, gold: 140}, time: 40, fx: [{s: scale, a: 1}], when: 100s BC, w: 6} | QCA; N160; N195; N30 |
+| O182 | Division of labor | {at: BI4, line: Scale, age: 4, cost: {wood: 360, gold: 260}, time: 55, fx: [{s: make, k: gold, p: 0.2}, {s: make, k: [cloth, beer], p: 0.1}] | QCA; N160; N195; N1347; N1373 |
+| O183 | Warp-weighted loom | {at: BI8, line: Cloth, age: 1, cost: {wood: 100, gold: 70}, time: 28, fx: [{s: make, k: cloth, p: 0.15}], when: 5000 BC, w: 5} | QCA; N160; N195; N1335 |
+| O184 | Spinning wheel | {at: BI8, line: Cloth, age: 3, cost: {wood: 180, gold: 120}, time: 41, fx: [{s: make, k: cloth, p: 0.3}], when: 1000s, w: 6} | QCA; N160; N195; N1335 |
+| O185 | Fulling mill | {at: BI8, line: Cloth, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: make, k: cloth, p: 0.3}], need: [noria], when: 1000s, w: 5} | QCA; N160; N195; N1336 |
+| O186 | Stocking frame | {at: BI8, line: Cloth, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: make, k: cloth, p: 0.3}], when: 1589, w: 5} | QCA; N160; N195; N1337 |
+| O187 | Hops | {at: BI8, line: Drink, age: 3, cost: {wood: 150, gold: 100}, time: 35, fx: [{s: make, k: beer, p: 0.3}], when: 1100s, w: 4} | QCA; N160; N195; N1338 |
+| O188 | Common brewhouse | {at: BI8, line: Drink, age: 3, cost: {wood: 210, gold: 140}, time: 44, fx: [{s: make, k: beer, p: 0.2}], when: 1300s, w: 3} | QCA; N160; N195; N1338 |
+| O189 | Cold brewing | {at: BI8, line: Drink, age: 4, cost: {wood: 310, gold: 210}, time: 55, fx: [{s: make, k: beer, p: 0.2}], when: 1500s, w: 3} | QCA; N160; N195; N1338 |
+| O190 | Cast iron | {at: BI7, line: Furnace, age: 3, cost: {wood: 290, stone: 190}, time: 56, fx: [{s: make, k: iron, p: 0.15}], when: 500 BC, w: 6} | QCA; N160; N195; N1112 |
+| O191 | Water bellows | {at: BI7, line: Furnace, age: 3, cost: {wood: 290, stone: 190}, time: 56, fx: [{s: make, k: iron, p: 0.2}], when: 31 AD, w: 6} | QCA; N160; N195; N1112 |
+| O192 | Blast furnace | {at: BI7, line: Furnace, age: 4, cost: {wood: 510, stone: 340}, time: 82, fx: [{s: make, k: iron, p: 0.5}], need: [castiron], when: 1300s, w | QCA; N160; N195; N1112 |
+| O193 | Finery forge | {at: BI7, line: Furnace, age: 4, cost: {wood: 390, stone: 260}, time: 66, fx: [{s: make, k: iron, p: 0.15}], need: [blast], when: 1400s, w:  | QCA; N160; N195; N1112 |
+| O194 | Caravanserai | {at: BCT1, line: Roads, age: 2, cost: {wood: 170, gold: 110}, time: 38, fx: [{s: hp, k: UT1, p: 0.5}], when: 500 BC, w: 5} | QCA; N160; N195; N1330 |
+| O195 | Milestones | {at: BCT1, line: Roads, age: 2, cost: {wood: 130, gold: 90}, time: 32, fx: [{s: trade, p: 0.05}], when: 250 BC, w: 3} | QCA; N160; N195; N1331 |
+| O196 | Fortified posts | {at: BCT1, line: Roads, age: 3, cost: {wood: 260, gold: 180}, time: 52, fx: [{s: hp, k: BCT1, p: 0.5}, {s: atk, k: BCT1, a: 5}], need: [fort | QCA; N160; N195; N1332 |
+| O197 | Customs | {at: BCT1, line: Roads, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: cut, a: 0.1}], when: 1300s, w: 5} | QCA; N160; N195; N1333 |
+| O198 | Post roads | {at: BCT1, line: Roads, age: 4, cost: {wood: 390, gold: 260}, time: 66, fx: [{s: trade, p: 0.1}], need: [roads], when: 1500s, w: 5} | QCA; N160; N195; N1334 |
+| O223 | Scientific method | {at: BP2, line: Enlightenment, age: 5, cost: {stone: 300, gold: 600}, time: 90, fx: [{s: time, k: O, c: 0.25}], when: 1660, w: 1} | QCA; N160; N222; N1181 |
+| O224 | Four-course rotation | {at: BP2, line: Enlightenment, age: 5, cost: {wood: 400, gold: 600}, time: 90, fx: [{s: rate, k: BCL1, p: 0.25}], when: 1730s, w: 3} | QCA; N160; N222; N1293; N324 |
+| O225 | Encyclopédie | {at: BP2, line: Enlightenment, age: 5, cost: {stone: 300, gold: 700}, time: 100, fx: [{s: cost, k: O, c: 0.15}], when: 1751, w: 4} | QCA; N160; N222; N1182 |
+| O226 | Public schooling | {at: BP2, line: Enlightenment, age: 5, cost: {food: 500, gold: 700}, time: 100, fx: [{s: rate, k: Yield, p: 0.1}], when: 1763, w: 5} | QCA; N160; N222; N1294; N1183 |
+| O199 | Free trade | {at: BP2, line: Enlightenment, age: 5, cost: {stone: 400, gold: 800}, time: 110, fx: [{s: trade, p: 0.25}], when: 1776, w: 6} | QCA; N160; N195; N1292 |
+| O201 | Camp wagons | {at: BM3, line: Camps, age: 2, cost: {wood: 200, gold: 120}, time: 40, fx: [], when: 100s BC, w: 6} | QCA; N160; N198; N1299; N1155 |
+| O202 | Field logistics | {at: BM3, line: Camps, age: 2, cost: {food: 180, gold: 120}, time: 40, fx: [{s: campbuild, p: 0.6667}, {s: tentcost, c: 0.6}], need: [campwa | QCA; N160; N198; N1299 |
+| O205 | Weather signs | {at: BP1, line: Sky, age: 2, cost: {wood: 60, gold: 120}, time: 30, fx: [{s: forecast, a: 1}], when: 300 BC, w: 3} | QCA; QH; N160; N203; N1303 |
+| O206 | Levees | {at: BP2, line: Weather, age: 3, cost: {stone: 190, gold: 290}, time: 56, fx: [{s: flood, a: 1}], need: [irrigation], when: 1000s, w: 6} | QCA; N160; N203; N1120 |
+| O207 | Weather glass | {at: BP2, line: Weather, age: 4, cost: {stone: 290, gold: 430}, time: 71, fx: [{s: rate, k: BCL1, p: 0.1022}], need: [science, weathersigns] | QCA; N160; N204; N1184 |
+| O210 | Vaccination | {at: BP2, line: Enlightenment, age: 5, cost: {food: 400, gold: 600}, time: 90, fx: [{s: sick, c: 0.5}], when: 1796, w: 2} | QCA; QAQ; N160; N206; N1339; N1179 |
+| O211 | Bandages | {at: BP6, line: Wards, age: 2, cost: {food: 150, gold: 100}, time: 35, fx: [{s: heal, p: 0.3}], when: 400 BC, w: 4} | QCA; N160; N206; N1068 |
+| O212 | Herbals | {at: BP6, line: Wards, age: 2, cost: {food: 130, gold: 90}, time: 32, fx: [{s: cure, p: 0.3}], when: 50 AD, w: 3} | QCA; QAQ; N160; N206; N1339; N1175 |
+| O213 | Hospitals | {at: BP6, line: Wards, age: 3, cost: {food: 290, gold: 190}, time: 56, fx: [{s: death, c: 0.30000000000000004}], when: 800s, w: 6} | QCA; QAQ; N160; N206; N1318 |
+| O214 | Pharmacy | {at: BP6, line: Wards, age: 3, cost: {food: 290, gold: 190}, time: 56, fx: [{s: cure, p: 0.5}], need: [herbs], when: 1025, w: 6} | QCA; QAQ; N160; N206; N1177 |
+| O215 | Quarantine | {at: BP6, line: Wards, age: 3, cost: {food: 320, gold: 210}, time: 60, fx: [{s: spread, c: 0.4}], when: 1377, w: 7} | QCA; QAQ; N160; N206; N48; N1178 |
+| O216 | Inoculation | {at: BP6, line: Wards, age: 4, cost: {food: 510, gold: 340}, time: 82, fx: [{s: plague, c: 0.7}], need: [quarantine], when: 1500s, w: 8} | QCA; QAQ; N160; N206; N1179; N1339 |
+| O217 | Anatomy | {at: BP6, line: Wards, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: heal, p: 0.2}], when: 1543, w: 6} | QCA; N160; N206; N1339 |
+| O218 | Surgeons | {at: BP6, line: Wards, age: 4, cost: {food: 430, gold: 290}, time: 71, fx: [{s: heal, p: 0.5}], when: 1545, w: 6} | QCA; N160; N206; N1339 |
+| O219 | Sewers | {at: BP7, line: Water, age: 2, cost: {stone: 320, gold: 210}, time: 60, fx: [{s: spread, c: 0.1157363374391791}], when: 600 BC, w: 7} | QCA; QAQ; N160; N206; N207; N1135 |
+| O220 | Clean water | {at: BP12, line: Water, age: 2, cost: {stone: 200, gold: 130}, time: 44, fx: [{s: spread, c: 0.11838515321658394}], when: 312 BC, w: 7} | QCA; QAQ; N160; N206; N207; N1114 |
+| O221 | Plumbing | {at: BP7, line: Water, age: 2, cost: {stone: 260, gold: 180}, time: 52, fx: [{s: room, k: BR1, a: 1}], when: 100s, w: 5} | QCA; N160; N206; N645; N1240; N1104 |
+| O222 | Waterworks | {at: BP7, line: Water, age: 4, cost: {stone: 390, gold: 260}, time: 66, fx: [{s: sick, c: 0.19999999999999996}], need: [pumps], when: 1582,  | QCA; QAQ; N160; N206; N830 |
+| O227 | Runners | {at: BTC1, line: Post, age: 1, cost: {food: 120, gold: 40}, time: 30, fx: [{s: news, a: 1}], when: 2000 BC, w: 3} | QCA; N160; N223; N1215; N1216 |
+| O228 | Royal Road | {at: BTC1, line: Post, age: 2, cost: {food: 240, stone: 80, gold: 160}, time: 50, fx: [{s: news, a: 1}], when: 500 BC, w: 5} | QCA; N160; N223; N1044; N1205 |
+| O229 | Relay stations | {at: BTC1, line: Post, age: 3, cost: {food: 300, gold: 200}, time: 55, fx: [{s: news, a: 1}], when: 1230s, w: 5} | QCA; N160; N223; N1214 |
+| O230 | Post riders | {at: BTC1, line: Post, age: 4, cost: {food: 390, gold: 260}, time: 66, fx: [{s: news, a: 1}, {s: diplo, a: 0.1}], when: 1490, w: 5} | QCA; N160; N223; N1334 |
+| O231 | News sheets | {at: BTC1, line: Post, age: 4, cost: {wood: 150, gold: 300}, time: 50, fx: [{s: news, a: 1}], when: 1605, w: 4} | QCA; N160; N223; N1340 |
+| O232 | Via militaris | {at: BP9, line: Rome, age: 2, cost: {wood: 200, stone: 150}, time: 40, fx: [{s: spd, k: [Foot, Archers], p: 0.2}], when: 312 BC, w: 6, civ:  | QCA; N225; N1299; N1154 |
+| O233 | Horrea | {at: BP9, line: Rome, age: 2, cost: {wood: 220, stone: 200}, time: 42, fx: [{s: spoil, c: 0.5}], need: [viamil], when: 100s, w: 5, civ: roma | QCA; N225; N1118 |
+| O234 | Castra | {at: BP9, line: Rome, age: 2, cost: {wood: 260, gold: 140}, time: 45, fx: [{s: campbuild, p: 0.5}, {s: hp, k: [BW4, BTC8, BF5], p: 0.5}], ne | QCA; N225; N992; N200 |
+| O235 | Bronze trigger | {at: BP9, line: Han, age: 2, cost: {wood: 200, iron: 120}, time: 40, fx: [{s: rng, k: [UM8, UM18], a: 2}], when: 200s BC, w: 6, civ: han} | QCA; N225; N1144 |
+| O236 | Ever-normal granary | {at: BP9, line: Han, age: 2, cost: {wood: 220, gold: 140}, time: 42, fx: [{s: band, c: 0.5}], need: [trigger], when: 54 BC, w: 5, civ: han} | QCA; N225; N1117 |
+| O237 | Taixue | {at: BP9, line: Han, age: 2, cost: {wood: 260, gold: 180}, time: 45, fx: [{s: time, k: O, c: 0.1}], need: [changping], when: 124 BC, w: 6, c | QCA; N225; N1116 |
+| O238 | Royal Road (Persia) | {at: BP9, line: Persia, age: 2, cost: {wood: 200, gold: 150}, time: 40, fx: [{s: spd, k: [UT1, UT2, UT4], p: 0.2}], when: 500 BC, w: 6, civ: | QCA; N225; N1330; N1205 |
+| O239 | The Immortals | {at: BP9, line: Persia, age: 2, cost: {wood: 260, gold: 200}, time: 45, fx: [{s: train, k: UM19, c: 0.25}], when: 480 BC, w: 6, civ: persian | QCA; N225; N1212 |
+| O240 | Yam | {at: BP9, line: Mongol, age: 3, cost: {food: 150, wood: 200}, time: 40, fx: [{s: sight, k: Riders, p: 0.2}], when: 1234, w: 6, civ: mongol} | QCA; N225; N1341; N1214 |
+| O241 | Remounts (Mongol) | {at: BP9, line: Mongol, age: 3, cost: {food: 240, gold: 140}, time: 42, fx: [{s: spd, k: Riders, p: 0.1}], need: [mongolyam], when: 1241, w: | QCA; N225; N645; N1206; N1210 |
+| O242 | Tumen | {at: BP9, line: Mongol, age: 3, cost: {wood: 260, gold: 180}, time: 45, fx: [{s: rng, k: [UM11, UM20], a: 1.5}], need: [mongolremounts], whe | QCA; N225; N1341; N1349; N1210 |
+| O243 | Hastin | {at: BP9, line: Maurya, age: 2, cost: {food: 260, gold: 160}, time: 42, fx: [{s: bld, k: [UM12, UM21], p: 0.2}], when: 305 BC, w: 5, civ: ma | QCA; N225; N1307; N1149 |
+| O244 | Pataliputra | {at: BP9, line: Maurya, age: 2, cost: {wood: 280, stone: 200}, time: 45, fx: [{s: hp, k: [BW3, BW1, BW2, BW6], p: 0.25}], need: [hastin], wh | QCA; N225; N1342 |
+| O245 | Bambuk gold | {at: BP9, line: Mali, age: 3, cost: {wood: 200, gold: 100}, time: 40, fx: [{s: rate, k: R2, p: 0.12}, {s: make, k: gold, p: 0.12}], when: 13 | QCA; N225; N1343 |
+| O246 | Salt road | {at: BP9, line: Mali, age: 3, cost: {wood: 220, gold: 160}, time: 42, fx: [{s: trade, p: 0.25}], need: [bambuk], when: 1352, w: 5, civ: mali | QCA; N225; N1343 |
+| O247 | Sankore | {at: BP9, line: Mali, age: 3, cost: {wood: 260, gold: 200}, time: 45, fx: [{s: time, k: O, c: 0.1}], need: [saltroad], when: 1400s, w: 6, ci | QCA; N225; N1116; N1363 |
+| O248 | Elite: Praetorian | {at: BTC2, line: Rome, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.25, k: UM17}, {s: atk, a: 3, k: UM17}],  | QCA; N225; N1230; N1208 |
+| O249 | Elite crossbowman | {at: BTC2, line: Han, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: atk, a: 2, k: UM18}, {s: rng, a: 1.5, k: UM18}], w | QCA; N225; N1144 |
+| O250 | Elite: Apple-bearer | {at: BTC2, line: Persia, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.25, k: UM19}, {s: atk, a: 2, k: UM19}] | QCA; N225; N1209 |
+| O251 | Elite: Keshig | {at: BTC2, line: Mongol, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.2, k: UM20}, {s: atk, a: 2, k: UM20},  | QCA; N225; N1341; N1210; N1211 |
+| O252 | Elite: Royal elephant | {at: BTC2, line: Maurya, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.25, k: UM21}, {s: atk, a: 3, k: UM21}] | QCA; N225; N1307 |
+| O253 | Elite horseman | {at: BTC2, line: Mali, age: 3, cost: {food: 400, gold: 400, iron: 150}, time: 60, fx: [{s: hp, p: 0.2, k: UM22}, {s: atk, a: 2, k: UM22}, {s | QCA; N225; N1343 |
+| O254 | Roman bonus | {civ: roman, given: true, fx: [{s: build, c: 0.15}]} | QCA; N225; N226; N1218 |
+| O255 | Han bonus | {civ: han, given: true, fx: [{s: rate, k: BCL1, p: 0.1}]} | QCA; N225; N226; N1344 |
+| O256 | Persian bonus | {civ: persian, given: true, fx: [{s: trade, p: 0.2}]} | QCA; N225; N226; N1330 |
+| O257 | Mongol bonus | {civ: mongol, given: true, fx: [{s: spd, k: Riders, p: 0.1}]} | QCA; N225; N226; N1341 |
+| O258 | Maurya bonus | {civ: maurya, given: true, fx: [{s: train, k: Riders, c: 0.25}]} | QCA; N225; N226; N1307 |
+| O259 | Mali bonus | {civ: mali, given: true, fx: [{s: rate, k: R2, p: 0.15}, {s: make, k: gold, p: 0.15}]} | QCA; N225; N226; N1343 |
 | O262 | Pioneer corps | {at: BM4, line: Pioneers, age: 2, cost: {wood: 180, gold: 120}, time: 41, fx: [{s: build, k: Span, c: 0.3}, {s: hp, k: Span, p: 0.5}], when: | QCA; N367; N645; N740 |
-| O263 | Elephant armor | {at: BM3, line: Elephant, age: 2, cost: {gold: 420, iron: 300}, time: 60, fx: [{s: armor, k: [UM12, UM21], min: 0.65}], when: c. 300 BC, w:  | QCA; N576; N577 |
-| O264 | Ship's guns | {at: BCT2, line: Warships, age: 4, cost: {wood: 560, gold: 380}, time: 88, fx: [{s: hp, k: UB2, p: 0.6}, {s: atk, k: UB2, a: 30}, {s: rng, k | QCA; N684; N693 |
-| O265 | Broadside | {at: BCT2, line: Warships, age: 5, cost: {wood: 700, gold: 480}, time: 100, fx: [{s: hp, k: UB2, p: 0.5}, {s: atk, k: UB2, a: 40}, {s: rng,  | QCA; N684; N693 |
+| O263 | Elephant armor | {at: BM3, line: Elephant, age: 2, cost: {gold: 420, iron: 300}, time: 60, fx: [{s: armor, k: [UM12, UM21], min: 0.65}], when: c. 300 BC, w:  | QCA; N576; N577; N1307 |
+| O264 | Ship's guns | {at: BCT2, line: Warships, age: 4, cost: {wood: 560, gold: 380}, time: 88, fx: [{s: hp, k: UB2, p: 0.6}, {s: atk, k: UB2, a: 30}, {s: rng, k | QCA; N684; N693; N1140 |
+| O265 | Broadside | {at: BCT2, line: Warships, age: 5, cost: {wood: 700, gold: 480}, time: 100, fx: [{s: hp, k: UB2, p: 0.5}, {s: atk, k: UB2, a: 40}, {s: rng,  | QCA; N684; N693; N1140; N1348 |
 
 ## units
 
@@ -4378,25 +4716,25 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UN28 | air temperature | °C |  |
 | UN29 | a colour's temperature | kelvin |  |
 | UN30 | a colour's temperature ÷ 100, as the fit takes it | hundred kelvin |  |
-| UN31 | warmth over time | °C·s |  |
-| UN32 | air pressure | hPa |  |
+| UN31 | degrees above or below a line, summed over seconds | °C·s |  |
+| UN32 | pressure; here water vapour's | hPa |  |
 | UN33 | light on the ground | lux |  |
 | UN34 | photographic stops: each halves the light | stops |  |
 | UN35 | water in the air | g/m³ |  |
-| UN36 | heat a kilogram holds per kelvin | J/(kg·K) |  |
-| UN37 | load on the ground | kg per cm² |  |
+| UN36 | a gas's own constant: its pressure times the room a kilogram takes, per kelvin | J/(kg·K) |  |
+| UN37 | the load ice bears, for each centimetre of its thickness squared | kg per cm² |  |
 | UN38 | a part of a whole, 0 to 1 | share |  |
 | UN39 | a part of a whole, 0 to 100 | percent |  |
 | UN40 | how likely, 0 to 1 | chance |  |
-| UN41 | a fight's odds: r² ÷ (1 + r²) | odds |  |
+| UN41 | the chance of winning a fight, 0 to 1: r² ÷ (1 + r²) | odds |  |
 | UN42 | a multiplier: 2 is twice | times |  |
 | UN43 | the power a number is raised to | exponent |  |
 | UN44 | a fitted number in a formula from its source | coefficient |  |
-| UN45 | how far a price moves when the stock does | elasticity |  |
+| UN45 | how far the amount bought moves when the price does; the bigger it is, the less the price swings with the stock (QAE) | elasticity |  |
 | UN46 | a fractal dimension | dimension |  |
 | UN47 | the cosine of an angle | cosine |  |
 | UN48 | a multiplier on a logarithm | log scale |  |
-| UN49 | Pandolf's ground term: walking cost, 1 on firm ground | terrain factor |  |
+| UN49 | Pandolf's ground term, 1 on firm ground; D106's numbers are what mud and snow add to it | terrain factor |  |
 | UN50 | layers of noise, each twice as fine | octaves |  |
 | UN51 | the camera's zoom, 1 as drawn | zoom |  |
 | UN52 | how many, of whatever the entry names | count |  |
@@ -4460,7 +4798,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UN110 | waves | waves |  |
 | UN111 | orders waiting | queued |  |
 | UN112 | Stefan's ice growth | cm per √(°C·day) |  |
-| UN113 | freezing needed per metre of ice | °C·days per metre |  |
+| UN113 | freezing needed for each metre of the water's depth before ice starts | °C·days per metre |  |
 | UN114 | a pressure conversion as its formula takes it | Pa per hPa ×1000 |  |
 | UN115 | a rate conversion as its formula takes it | seconds per hour ÷ 1000 |  |
 | UN117 | land a gold buys | tiles² per gold |  |
@@ -4469,7 +4807,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UN120 | rain or snow falling | mm per hour |  |
 | UN121 | an ice sheet's characteristic length from its thickness | metres per cm^¾ |  |
 | UN122 | pascals: a stress, newtons on a square metre | Pa |  |
-| UN123 | metres per second, real: the speed of a current | m/s |  |
+| UN123 | metres per second, real: a current, the wind, a walk or a climb | m/s |  |
 | UN124 | centimetres, real: a thickness of ice | cm |  |
 | UN125 | kilograms, real: a weight carried, a catch | kg |  |
 | UN126 | bushels of wheat, real: 60 lb | bushels |  |
@@ -4494,68 +4832,68 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J4 | a number shortened: 1.2k | k | N132 |
 | J5 | one, two: the first ending that fits, as [pattern, flags, ending] (a man-at-arms, men-at-arms; a spearman; a wolf; an ally; a ditch; the rest take s) | [[^(m)an(-at-arms)$, i, $1en$2], [man$, , men], [(wol)f$, i, $1ves], [([^aeiou])y$, , $1ies], [(s/x/ch/sh)$, , $1es], [$, , s]] | N132 |
 | J6 | the map's lettered squares: a letter across, a number down (A1 to V22 on the board, D190) | ABCDEFGHIJKLMNOPQRSTUVWXYZ | N132 |
-| J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019 |
+| J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019; N1102; N1103; N1104; N1105; N1106; N1101; N1107; N1108; N1109; N1110; N1111; N1112; N1113; N1114; N1115; N1116; N1117; N1118; N1119; N1120; N1134; N1052; N177; N1135; N1136; N1137; N1138; N1139; N1140; N1141; N1142; N1143; N1144; N1145; N996; N1146; N1147; N1148; N1058; N1149; N1150; N1151; N1152; N1153; N1154; N1155; N1174; N1175; N1176; N1177; N1178; N1179; N1180; N1181; N1182; N1183; N1184; N1198; N1199; N1195; N1200; N1201; N1202; N1203; N1204; N1205; N1206; N1207; N1208; N1209; N1210; N1211; N1212; N1213; N1214; N1215; N1216; N1225; N1350; N1268; N1351; N1352; N1353; N602; N1354; N1309; N1355; N1317; N1276; N1356; N1281; N1357; N1280; N1314; N1025; N200; N1271; N1284; N1002; N997; N572; N1020; N1009; N983; N1358; N1273; N1288; N1301; N1269; N1289; N1306; N1312; N1267; N1066; N1254; N1275; N1359; N1360; N1296; N1297; N1064; N1283; N1279; N1282; N1286; N1277; N29; N857; N1361; N1291; N1362; N992; N1304; N1363; N1364; N1365; N1366; N1332; N1324; N1367; N1368; N1369; N1370; N1338; N1325; N1326; N1328; N1329; N1371; N1372; N1076; N1292; N1327; N1340; N1373; N1374; N1336; N1323; N1236; N1221; N1337; N1318; N1293; N1334; N1331; N1319; N1335; N1343; N1342; N30; N1303; N204; N825; N830; N777; N280; N716 |
 | J8 | what the town is told when food, the seasons and the flock turn, or its people slip on ice, by the event that tells it (Mid's news; {n}, {m} and {at} filled in) | {hungry: Food stores empty: put villagers on food., fed: Your people are fed again., famine: Famine: no food in reach. Work soon slows, unti | N170; N173 |
-| J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); N71 (Des | {noBerth: No open water deep enough for a boat by this Dock, boatIced: Your {name} is frozen in at {at} until the thaw., boatNoWay: A boat c | N170; N395; N480; N890; N883; N911; N979 |
-| J10 | the army's words: the three squads (Mid's BN, the NATO names), the tempers, the shapes, the intents and the squad dials (Mid's TEMPER, FORM, INTENT) | {squads: [Alpha, Bravo, Charlie], all: Army, setup: Set up, mid: {train: [Train, train], squad: [Squad, squad], direct: [Direct, direct], fi | N188 |
+| J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); build n7 | {noBerth: No open water deep enough for a boat by this Dock, boatIced: Your {name} is frozen in at {at} until the thaw., boatNoWay: A boat c | N170; N395; N480; N890; N883; N911; N979 |
+| J10 | the army's words: the three squads (Mid's BN, the NATO names), the tempers, the shapes, the intents and the squad dials (Mid's TEMPER, FORM, INTENT) | {squads: [Van, Middle, Rear], all: Army, setup: Set up, mid: {train: [Train, train], squad: [Squad, squad], direct: [Direct, direct], field: | N188; N1191 |
 | J11 | orders you can follow, the quick action, the choke, the ambush and the War Director: what each says (Mid's 11-orders, 28-army-quick, 39-huddle words); a move is | {noLadder: A ladder goes against a wall: pick Pioneers, tap Ladder, then tap a wall piece., ladder: {n} Pioneers to make a ladder: {at}., no | N190; N600; N876 |
 | J12 | the Alarm's four orders (each a name and its icon), what it says, the danger's causes and the warnings (Mid's EMERGENCY, emgStart, emgStop, dangerWhy, watchHome | {cells: {square: {name: Gather, icon: gather}, hands: {name: Garrison, icon: garrison}, shelter: {name: Shelter, icon: shelter}, split: {nam | N192; N656 |
-| J13 | the end: the sides' names, a side's fall, the wonder, the bell and the score (Mid's judge, fall, finish, built); (Nov 12, N29, list C1) a rival's fall reads "Th | {sides: [You, Raiders, Rivals, Fortress], byPers: {aggr: Raiders, bal: Rivals, fort: Fortress}, colours: [Blue, Green, Red, White], fell: Yo | N192; N370; N980 |
+| J13 | the end: the sides' names, a side's fall, the wonder, the bell and the score (Mid's judge, fall, finish, built); (Nov 12, build n29, list C1) a rival's fall rea | {sides: [You, Raiders, Rivals, Fortress], byPers: {aggr: Raiders, bal: Rivals, fort: Fortress}, colours: [Blue, Green, Red, White], fell: Yo | N192; N370; N980 |
 | J14 | what Teach, prisoners, priests, Zeal and spies say (Mid's teachWhy, graduate, takePrisoner, payRansom, prisonersTick, priestTick, zealWhy, zeal, sabotage, intel | {teach: {label: Teach, none: Nothing newer to learn., busy: Already learning., vets: Research Veterans at the Barracks., age: Needs the {age | N194 |
 | J15 | what trade says: the goods' names, a caravan's sale, its spice, an ally's pay, a venture sent, home or lost, the coin debased, a caravan robbed, and why a trade | {goods: {wool: Wool, cloth: Cloth, beer: Beer, spice: Spice}, sold: A caravan sold {what} for {n} gold., reached: A caravan reached the stop | N195 |
 | J16 | what the war camp and the traps say (Mid's 38-camps and 38-natives words) | {why: {edge: Too near the edge of the map., water: A camp cannot stand in water., bld: A building stands there., find: A resource lies there | N198 |
 | J17 | what relations, envoys, regard, vassals and the league say (Mid's 11-orders, 36-economy, 38-natives and 17-ai words) | {why: {now: Not now., truce: The truce holds until the bell., teams: The teams are set for this match., already: Already., vassal: Your vass | N198; N202 |
-| J18 | the sky's news (Mid's WEATHER texts, wxWhy and skyTurn's signs, in v100's hourly chain; what v100's weather does not do is left out of the line) and the flood's | {turn: {rain: Rain: the ground softens., snow: Snow: the ground deepens and sight shortens., blizzard: Blizzard: a whiteout. Marches crawl a | N202; N203 |
-| J19 | what the wild says (Mid's news for finds, wayfarers, hiring, raids and the horde; EV_TEXT, each event's warning and start; EV_WHY, its why, kept for the chronic | {took: {name}: {got}{extra}., scroll:  and a scroll: {name}, wayfarer: {come: A wayfarer: reach him first to gain him., one: A wayfarer join | N205; N914 |
+| J18 | the sky's news (Mid's WEATHER texts, wxWhy and skyTurn's signs, in v100's hourly chain; what v100's weather does not do is left out of the line) and the flood's | {turn: {rain: Rain: the ground softens., snow: Snow: the ground deepens and sight shortens., blizzard: Blizzard: a whiteout. Marches crawl a | N202; N203; N1055; N1197 |
+| J19 | what the wild says (Mid's news for finds, wayfarers, hiring, raids and the horde; EV_TEXT, each event's warning and start; EV_WHY, its why, kept for the chronic | {took: {name}: {got}{extra}., scroll:  and a scroll: {name}, wayfarer: {come: A wayfarer: reach him first to gain him., one: A wayfarer join | N205; N914; N1083 |
 | J20 | what fire and sickness say (Mid's news for ignite, fireTick, repairTick's smoke, outbreak and the plague year) | {fire: {at: Fire at the {b} ({why}). {who}, who: [Nobody is near it., A neighbor runs with a bucket., Two neighbors run with buckets.], out: | N206 |
-| J21 | a board at peace, the hidden age, standing down and the crowns (Mid's peaceTick, standDown, enlightenTick, CROWN_NAME); {age}, {n} and {side} filled in | {truce: The whole board is at peace., opens: A year of peace: the {age} opens., stood: {n} soldiers stood down to work., they: {side} stood  | N222 |
+| J21 | a board at peace, the hidden age, standing down and the crowns (Mid's peaceTick, standDown, enlightenTick, CROWN_NAME); {age}, {n} and {side} filled in | {truce: The whole board is at peace., opens: A season of peace: the {age} opens., stood: {n} soldiers stood down to work., they: {side} stoo | N222 |
 | J22 | the mail (Mid's GROUPS, QUIET, urgentCls, DIR8, tell): the groups a line goes to; the quiet kinds wait in the mail unshown; a warning is urgent; a fight out of  | {title: Mail, empty: Nothing yet., groups: {war: War, home: Home, land: Land, trade: Trade, realm: Realm, chronicle: Chronicle, lesson: Less | N223 |
-| J23 | the world's news by age (Mid's NEWS): one line every D324 every, the next of the age you are in | [[Someone has tamed a horse. Opinions are divided., Jericho builds a wall. Neighbors unimpressed., Çatalhöyük: no streets. Walk across the r | N223; N161 |
-| J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772 |
+| J23 | the world's news by age (Mid's NEWS): one line every D324 every, the next of the age you are in | [[Someone has tamed a horse. Opinions are divided., Jericho builds a wall. Neighbors unimpressed., Çatalhöyük: no streets. Walk across the r | N223; N1110; N1189; N1217; N1218; N1219; N1220; N1140; N1223; N1139; N1202 |
+| J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
-| J26 | the six peoples (Mid's CIVS names, wonders and halls; TITLE_SHORT, short card titles for long names); the Start card's line for the people you pick | {roman: {name: Roman, wonder: Colosseum, hall: Forum}, han: {name: Han, wonder: Weiyang Palace, hall: Taixue}, persian: {name: Persian, wond | N225 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234 |
+| J26 | the six peoples (Mid's CIVS names, wonders and halls; TITLE_SHORT, short card titles for long names); the Start card's line for the people you pick | {roman: {name: Roman, wonder: Colosseum, hall: Forum}, han: {name: Han, wonder: Weiyang Palace, hall: Taixue}, persian: {name: Persian, wond | N225; N1195; N760; N1199; N1200; N1202 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
-| J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234; N161 |
+| J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
 | J31 | a Build cell's second line when the store cannot pay: the sign before each shortfall, the amount you are short of each store (Albert, Nov 10, #24: what you are  | − | N132 |
-| J36 | why a research cannot start now (B8, as Base's research buttons); shown on the button in place of its price, every lock but the purse (Albert, Nov 10, N17 #18); | {age: Needs the {age} age, need: Needs {name} first, busy: Being researched, at: Needs its building standing, full: That line is full: wait  | N251; N307; N385; N890; N974 |
+| J36 | why a research cannot start now (B8, as Base's research buttons); shown on the button in place of its price, every lock but the purse (Albert, Nov 10, build n17 | {age: Needs the {age} age, need: Needs {name} first, busy: Being researched, at: Needs its building standing, full: That line is full: wait  | N251; N307; N385; N890; N974 |
 | J35 | the Welcome back card (Base's: the saved game opens paused, Resume or New game) and the pause's line (Base's pauseT) | {title: Welcome back, resume: Resume, paused: Paused · tap to carry on} | N241 |
 | J34 | the place bar's words, Base's (26-input placeT; Albert's screenshot Nov 7 20:38) | {start: Press where the {name} goes · drag empty ground to look around, lineStart: Tap where the {line} starts, ok: drag to move · Build to  | N241 |
-| J49 | the Stores and Score cards (Base's, Albert's screenshots Nov 11); (N30) key ledger renamed stores: two entries shared the key ledger and this one silently hid J | {stores: Stores, last: the last minute, cols: [Have, In, Out, Net, On it], storesSay: In: gathered and brought home in the last minute. Out: | N322 |
+| J49 | the Stores and Score cards (Base's, Albert's screenshots Nov 11); (build n30) key ledger renamed stores: two entries shared the key ledger and this one silently | {stores: Stores, last: the last minute, cols: [Have, In, Out, Net, On it], storesSay: In: gathered and brought home in the last minute. Out: | N322 |
 | J33 | the picked villagers' bar (Base's selection bar, Albert Nov 7 20:38): its header | {picked: {n} picked, fallBack: Fall back, hold: Hold, recall: Recall, hunt: Hunt, said: {fallBack: {n} falling back., hold: {n} holding here | N241 |
 | J32 | the Pause screen's words: its title, the pause mark on the top bar (SoRen's), New game and its confirm (Albert, Nov 7: New game on the pause screen, with a conf | {title: Paused, mark: ❙❙, newGame: New game, sure: Sure? Tap again} | N241 |
 | J39 | the help line under the top bar (Albert, Nov 8 18:57, 20:49: one place the eyes go; quiet-looking; a research tells what it does on the first tap and is bought  | {arm: {name}: {what} · {cost}. Tap again to research., done: {name}: {what}, refused: {why}. {name}: {what}, plural: s, rank: A new rank, ti | N208 |
-| J40 | each number research moves (the O book's fx s), in words, and the family that tints it (C26): economy, speed, health, war, sight, other; N62 (N385): each said a | {rate: [Gather, economy], make: [Making, economy], scale: [Plot yield, economy], sell: [Sale, economy], trade: [Trade, economy], interest: [ | N160; N385 |
-| J42 | N5 words: the stances of Relations and Misfits (a name, then four), the Paused and Sound cards' help lines, the book with no game, the Help page empty (Albert,  | {sets: {Relations: [gift, war, terms, ally], Misfits: [bribe, war, terms, ally], Vassal: [demand, tribute, levy, free]}, labels: {gift: Gift | N286; N663 |
-| J43 | a card's words in the dock (N385): the count on a cell at work; the More cell (how many more than six); what Back says when it cancels a unit; Manage's readings | {welcome: Resume where you left off, or start a New game., count: ×{n}, control: {name} Control, more: +{n}, unq: {name} cancelled: its pric | N287; N385; N386 |
-| J44 | N6 Build words: the Build menu's show-all box; what to say when a raise or planting finds no room (Albert, Nov 9 18:29) | {noRoom: No room to raise it here} | N287 |
+| J40 | each number research moves (the O book's fx s), in words, and the family that tints it (C26): economy, speed, health, war, sight, other; build n62 (N385): each  | {rate: [Gather, economy], make: [Making, economy], scale: [Plot yield, economy], sell: [Sale, economy], trade: [Trade, economy], interest: [ | N160; N385 |
+| J42 | build n5 words: the stances of Relations and Misfits (a name, then four), the Paused and Sound cards' help lines, the book with no game, the Help page empty (Al | {sets: {Relations: [gift, war, terms, ally], Misfits: [bribe, war, terms, ally], Vassal: [demand, tribute, levy, free]}, labels: {gift: Gift | N286; N663 |
+| J43 | a card's words in the dock (N385): the count on a cell at work; the More cell (how many more than six); what Back says when it cancels a unit; Manage's readings | {welcome: Resume where you left off, or start a New game., count: ×{n}, control: {name} Control, more: +{n}, unq: {name} canceled: its price | N287; N385; N386 |
+| J44 | build n6 Build words: the Build menu's show-all box; what to say when a raise or planting finds no room (Albert, Nov 9 18:29) | {noRoom: No room to raise it here} | N287 |
 | J46 | the Start page's Fog of war row (Albert, Nov 9 item 6, 19:37: it should have been there) | {label: Fog of war, on: On, off: Off} | N287 |
 | J47 | the crossing card when the way runs through woods (Albert, Nov 9 19:59) | {title: Through the woods?, lead: The woods slow the march and break the line: arrows are lost in the trunks, and every man fights his own f | N287 |
 | J48 | the Daily challenge: its row's label, why the dangers can't be tapped while it is on (Albert, Nov 10, #14), and the ordinals for rank in the Top Info Ribbon (#2 | {label: Daily Challenge, set: Today's challenge sets this., ranks: [1st, 2nd, 3rd, 4th], idle: idle, army: army} | N306 |
 | J50 | the Controller's words the War card still says: why a button cannot act, and what it says once it has (Albert, Nov 11; its buttons, pages and Execute went with  | {why: {none: No soldiers picked, spot: Tap a spot on the map, noAttack: No one is under attack, wardTap: Tap one of yours to guard it., busy | N325; N465; N656; N909; N968 |
 | J51 | the Market's Sell and Buy, the Workshop's Make, a camp's Hire, a caravan's route and why it stands idle (Audit D, Albert Nov 11 09:52: show it all; Nov 11 22:48 | {sell: Sell, buy: Buy, short: Needs {n} to sell, gold: Not enough gold, make: Make, hire: Hire, route: Trade route, routed: Caravan set on t | N322; N326 |
 | J52 | Prep's words | {started: Prep: everyone boards up., short: Not enough wood or stone to board every building., off: The boards come off. Back to work., earl | N326 |
-| J53 | the pace meter's second line: the drawing layers, in the order they are drawn (N29) | [land, clouds, things, fog, marks, sky, lights] | N208 |
+| J53 | the pace meter's second line: the drawing layers, in the order they are drawn (build n29) | [land, clouds, things, fog, marks, sky, lights] | N208 |
 | J54 | the call's toasts (Design 08): a spot already full, so the rest go to the nearest of the same kind (N435); a soldier sent to a site or a find | {full: Full: the rest go to the next one., cant: Can't do that.} | N331; N435 |
 | J55 | the unit card's exit (Design 08, P2b): the word, and the word once armed, tap again to let the unit go | {exit: Exit, exitArm: Tap again} | N332 |
 | J56 | the villager's words the cards still say (Design 08 section 8; its pads and pill went with the Controller): hunt, the Hunt button on a prey's card; none, what G | {hunt: Hunt, none: No room nearby} | N333 |
-| J57 | a bare bush's card line (N353) | Picked bare. It fruits again in spring. | N353 |
+| J57 | a bare bush's card line (N353) | Picked bare. It grows back in spring. | N353; N780 |
 | J58 | short names for a cell of the dock: a name too wide for a cell even drawn narrower (SN44) is shown by its short form here; the full name stays in its own book,  | {Charcoal burning: Charcoal, Threshing sledge: Threshing, Rollers and sledges: Rollers, Treadwheel crane: Treadwheel, Chimney and fireplace: | N385; N683 |
-| J59 | the Help card's words (N64, N387; mock 7): its title and the door's word; its six tabs, in order; a short name for a cell for each tip (J25, by its key) and eac | {title: Help, tabs: [Tips, Units, Buildings, Research, Ages, Peoples], tips: {full: Houses, more: Villagers, wood: Wood, idle: Idle, barrack | N387 |
+| J59 | the Help card's words (build n64, N387; mock 7): its title and the door's word; its six tabs, in order; a short name for a cell for each tip (J25, by its key) a | {title: Help, tabs: [Tips, Units, Buildings, Research, Ages, Peoples], tips: {full: Houses, more: Villagers, wood: Wood, idle: Idle, barrack | N387 |
 | J60 | the building card's words (Design 13, N390): say, the button's word for the chosen cell's verb (go for any other); cancel, the button on a cell at work; noIdle  | {say: {train: Train, research: Learn, ageUp: Learn, pick: Place, sell: Sell, sellK: Sell, buy: Buy, zeal: Call, muster: Muster, fromCard: Bu | N390 |
 | J61 | the mold's words (Design 14, N391): the Jobs / Build toggle, the left word of a card that plants (all fields) or builds, the villager card's buttons (Dismiss ta | {modes: [Jobs, Build], warTab: War, build: Build, go: Go, cancel: Exit, dismiss: Dismiss, ladder: Ladder, mine: Mine, alight: Fire ship, sto | N391; N410; N414; N433; N465; N556; N565; N600; N979; N1028 |
 | J62 | the clock's season names, in the order of the year from spring (index.html's seasonName, for the ribbon; they were typed in the code, N557) | [Spring, Summer, Autumn, Winter] | N557 |
-| J63 | the Weather sheet (Albert, Dec 8 2026 00:27: "We will need a time / season / weather / precipitation/ wind vane and weather legend"; 00:31 and 00:36: every pena | {title: Weather, day: {season}, day {d} of {n} · {clock}, rows: {air: Air, sky: Sky, wind: Wind, sea: At sea, snow: Snow lying, ice: Ice, ah | N620; N684; N771 |
+| J63 | the Weather sheet (Albert, Dec 8 2026 00:27: "We will need a time / season / weather / precipitation/ wind vane and weather legend"; 00:31 and 00:36: every pena | {title: Weather, day: {season}, day {d} of {n} · {clock}, rows: {air: Air, sky: Sky, wind: Wind, sea: At sea, snow: Snow lying, ice: Ice, ah | N620; N684; N771; N1197; N1222; N1055 |
 | J64 | the exchange sheet (Albert, Dec 7 2026: "Make it exciting - stock market like ... Rowdy. Fun. Engaging. Dynamic. Playful."): the board's marks (a ware's price a | {title: The exchange, open: Prices, at: {pct}%, arrow: [▼, •, ▲], line: {name} stands at {pct}% of its usual price{why}., because: : , and:  | N622 |
-| J65 | (Albert, Dec 8 2026, N645: a sentence for each research, "Looks pretty good") what each research does, in one sentence, by its key: said when it is bought, when | {hafting: Wood comes in {1} faster., axes: Wood comes in {1} faster., ironaxe: Wood comes in {1} faster., sawpits: Wood comes in {1} faster. | N645; N160; N771 |
+| J65 | (Albert, Dec 8 2026, N645: a sentence for each research, "Looks pretty good") what each research does, in one sentence, by its key: said when it is bought, when | {hafting: Wood comes in {1} faster., axes: Wood comes in {1} faster., ironaxe: Wood comes in {1} faster., sawpits: Wood comes in {1} faster. | N645; N160; N771; N1192; N1193; N1194 |
 | J66 | the floating words (v185; Albert, Dec 13, N676; P63): one for each thing on the ground or in the air that changes what a group of his soldiers can do, said over | {mud: Mud, snow: Deep snow, woods: Woods, strange: Strange ground, high: High ground, low: Low ground, rain: Rain, snowing: Snowfall, frost: | N676; N684 |
 | J67 | the sea's words to him (v194, P02; N684): a boat of his lost to the waves, alone or with people aboard; the first warning that one under his order is filling; t | {aground: Your {name} lies on the sand at {at} until the tide comes back., founder: Your {name} foundered in heavy seas at {at}., tide: The  | N684 |
 | J68 | Rival mode's words (v195, P07; N697): the sheet's title, the tile that opens it, the three parts' names, the briefing's lines, what they have read of him, the t | {title: Playbook, open: Playbook, names: {champion: Champion, mirror: Mirror, counter: Counter}, few: Rival mode: {n} of {need} matches on r | N697; N771 |
 | J69 | a computer's bridge (v195, P07; E3046): told when one is begun toward him and when it is across; card (E3800, N930): the crossing card's title when his order's  | {begun: {side} are laying a bridge toward you, {n} pieces, at {at}., across: {side}'s bridge is across, at {at}. Their soldiers can walk to  | N684 |
 | J95 | the alarm's switch and what it says (P14, N725): All clear, the switch's word while the alarm or Prep is on, on the Town Center card and on Jobs; rang, said whe | {allClear: All clear, rang: Shelter: {n} near the raid go inside, {m} keep working.} | N725 |
 | J100 | what a Dismiss says once it is done (v198, P25, item 8; E3180): how many went | {said: {n} dismissed} | N730 |
-| J90 | the remedy beside a red floating word (P22; the open list item 109; RULES, the world, rule 2: the loss, its remedy and whether you have it in the same place; Al | {sep: : , join:  · , fix: {mud: go round, or {roads}, snow: {snowclear}, strange: scout it first, low: take the high ground, rain: {oiling}, | N722 |
+| J90 | the remedy beside a red floating word (P22; the open list item 109; RULES, the world, rule 2: the loss, its remedy and whether you have it in the same place; Al | {sep: : , join:  · , fix: {mud: go round, or {roads}, snow: {snowclear}, strange: scout it first, low: take the high ground, rain: {oiling}, | N722; N740 |
 | J80 | the match log's line of a side's last units (N710; E3101, E3102) | {cols: few: a side's units once it is down to {n} or fewer, and again each time that number changes (a line each time; none while it has mor | N710 |
 | J105 | the starving rule's words (Albert, Dec 19 2026 18:14 to 18:15, N735; E3201, E3205; D570): why, the cause the match log gives a death by hunger; you, told him on | {why: starved, you: Starving: your people have no food in store and nowhere to sleep. From full health each dies within {m} minutes, and a s | N735 |
 | J115 | the card of a Priest, Medic or Spy (P19, item 86; Albert, Dec 13, N675 list, ruled for later: the support units' own controls, the spy by night and what a spy m | {convert: {name: Convert, line: {s} s · {r} tiles, how: Convert: tap an enemy soldier with him picked; he turns him in {s} s standing within | N675 |
