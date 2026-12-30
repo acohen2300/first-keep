@@ -1045,6 +1045,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3729** The engines' yoke line on the War card (N883, pick 1: "Yoke oxen", greyed with the reason when no pa · N883
 - **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
+- **E3943** soldiers and war boats stay picked after an order (Albert, Dec 29, N1028: "Why does holding a group, · N1028 · N329 · N435
 - **E3821** (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick fro
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
 - **E3893** a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: "We need a wa · N971 · D465 (N591)
@@ -1170,7 +1171,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2840** Priests and medics picked together with soldiers go with those soldiers (v139; N611: in Warcraft III · N611
 - **E2792** Broken soldiers and orders (Albert, Dec 2 05:42, N599): an attack order leaves a soldier who has bro · N599
 - **E2754** One way to command soldiers (Albert, Nov 26, the rule sheet, N582). With soldiers picked a tap on th · N582
-- **E3943** soldiers and war boats stay picked after an order (Albert, Dec 29, N1028: "Why does holding a group, · N1028 · N329 · N435
 - **E3374** with two or more of his buildings picked by a box, the card is the group's, not the lead's.
 - **E1211** which card shows: ice, war, a crew, my building, any other subject, then Build or Jobs
 - **E1441** the mold's top line: the hint over it (not in War), the ice reading on the ice card, the tab row Hom
