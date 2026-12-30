@@ -253,7 +253,7 @@ function brain(u, dt, look) { // E396
   if (u.mute) t = u.focus = null; // E2747
   if (t && t.kind === 'unit' && !ranged(u) && ranged(t) && !u.chg && u.rush !== t && d(t) > s.rng && d(t) <= stat(t).rng) { u.rush = t; u.chg = K.t + CH.secs; } // E2702
   if (t && t.kind === 'unit' && setupOf(u) && !canStrike(u, t, s)) { if (u.focus === t) u.focus = null; t = u.target && u.target.kind === 'bld' ? u.target : null; } /* E3614 */
-  u.pacex = shapeOf(u).spd * ((marching(u) || inRank(u)) && u.slow ? u.slow : 1) * (inRank(u) ? u.rk.kp : 1) /* E3940 */ * (u.chg ? CH.spd * FK.stat(u.code, u.side, 'charge') : u.tire ?? D.bases.pace);
+  u.pacex = shapeOf(u).spd * ((marching(u) || inRank(u)) && u.slow ? u.slow : 1) * (inRank(u) ? u.rk.kp : 1) /* E3940 */ * (u.chg ? (FK.tix(u).Horse ? CH.ride : CH.spd) * FK.stat(u.code, u.side, 'charge') : u.tire ?? D.bases.pace);
   if (t && u.target !== t) { if (u.job !== 'fight') u.was = isIdle(u) ? null : u.goal; fight(u, t, t === u.focus); u.path = null; }
   else if (!t && u.job === 'fight') { u.target = null; u.path = null; if (u.was != null) march(u, u.was); else if (u.stand && !u.holdNext) Object.assign(u, { job: 'hold', goal: u.k }); /* E3744 */ else { u.job = 'idle'; rest(u); } u.was = null; }
   else if (onMarch(u) && !u.path) { if (u.slot && nearK(u.k, u.goal, D.near.held) && FK.tileAt(...u.slot) === u.goal) { u.path = [u.slot]; u.at = 0; u.slot = null; /* E2808 E3128 */ } else if (u.goal == null || nearK(u.k, u.goal, FK.walkable(u.goal, u) ? D.near.held : D.near.goal)) { u.job = 'hold'; u.sent = false; rest(u); } else if (due(u.rp)) { u.rp = D.repath; if (!FK.walkTo(u, atK(u.goal, u), u.goal, undefined, PARK.again /* E3897 */)) { u.job = 'hold'; rest(u); /* E2684 E3744 */ } } }
@@ -438,7 +438,7 @@ FK.on('tick', (dt) => {
   if (ECON.result()) return; FK.safe(heal, dt); homeT -= dt; if (due(homeT)) { homeT = D.scan; FK.safe(formHome); } // E2757
   for (const t of FK.blds()) try { if (t.hpMax == null) fill(t);
     const tw = D.tower[t.code]; if (!tw || !up(t)) continue; t.cd = (t.cd || 0) - dt; if (!due(t.cd)) continue; const reach = reachOf(t); let best = null; FK.unitsNear(t, (reach + t.n) * T, (u) => { if (foeOf(t.side, u, t) && !tame(t, u) /* E3791 */ && (!tw.only || FK.has(u, tw.only)) && edgeDist(u, t) <= reachOf(t, u) && (!best || edgeDist(u, t) < edgeDist(best, t))) best = u; }); // E1026
-    if (best) { const men = ECON.within(t); /* E3557 E3777 */ FK.fire('event', 'shot', t); shot(t, best, tw.h * mpt); hit(t, best, FK.stat(t.code, t.side, 'atk') + men); /* E3557 */ t.cd = FK.stat(t.code, t.side, 'rof'); } } catch (e) { FK.fault(e); }
+    if (best) { const men = ECON.within(t); /* E3557 E3777 */ FK.fire('event', 'shot', t); shot(t, best, tw.h * mpt * D.drawnAt); hit(t, best, FK.stat(t.code, t.side, 'atk') + men); /* E3557 */ t.cd = FK.stat(t.code, t.side, 'rof'); } } catch (e) { FK.fault(e); }
   for (const v of units()) if (v.back != null && !v.path && !FK.onIce(v) && alive(v)) try { const k = v.back; v.back = null; march(v, k); } catch (e) { FK.fault(e); }
   const prey = new Map(); for (const b of units()) if (!SIDES[b.side] && b.job === 'fight' && b.target && !prey.has(b.target)) prey.set(b.target, b); // E1010
   FK.safe(mob); FK.safe(ladders, dt); /* E3558 */ FK.safe(mines, dt); /* E3565 */ FK.safe(thirst, dt); /* E3571 */ { const y = Math.floor(K.t / D.year); if (y > (K.upY || 0)) { K.upY = y; for (const s of D.players) FK.safe(() => upkeep(s)); } } /* E3568 */

@@ -86,7 +86,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **QBQ** (The board (floor 1)) The break: 20 in 100 lost is where an attacker has been held to give up, 40 for a defender, and a unit counts  → N76, N1024, N967 · used by D142
 - **QBR** (The board (floor 1)) The score: people and army held at their cost, finished buildings standing at theirs, research paid (the ages  → N75 · used by D135
 - **QBS** (The board (floor 1)) Wounded balance: lost = 1 − health ÷ most health, read as blood lost. Under D167's class III edge (0.30) the b → N77, N78, N80 · used by W1, W2, W3, W4, W5, W17, W18, W23, W31, D167, D168, D728
-- **QBT** (The board (floor 1)) Impact: a blow sends the struck one off at v = m_s · v_s ÷ (m_s + m_t), the perfectly inelastic collision, whe → N81, N82, N83, N18 · used by G5, G6, G7, G8, W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W13, W14, W17, W18, W19, W20, W21, W22, W23, W31, D166, D168, D249, D458, HC3
+- **QBT** (The board (floor 1)) Impact: a blow sends the struck one off at v = m_s · v_s ÷ (m_s + m_t), the perfectly inelastic collision, whe → N81, N82, N83, N18 · used by G5, G6, G7, G8, W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W13, W14, W17, W18, W19, W20, W21, W22, W23, W31, W32, W33, W34, D166, D168, D249, D458, HC3
 - **QBU** (The board (floor 1)) The stride: a walker's frame = ⌊frames a stride (D96) × metres walked ÷ its stride (W)⌋ mod D96, the stride it → N79 · used by W1, W2, W3, W4, W5, W6, W17, W18, W23, W31, D96
 - **QBW** (The board (floor 1)) The opening view: the game opens on the player's Town Center, the camera's zoom set so a person stands D165's  → N115, N287 · used by D165
 - **QBX** (The board (floor 1)) The air's top: snow cover lowers the highest pitch that carries, from HX5's open to its snow value (fresh snow → N88 · used by HX5
@@ -545,7 +545,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N568** [design] Albert, Nov 22 19:58, on Build C: 'For C it's the fact that aside from the home pocket there's not many resour → D65, D73, D74, D75
 - **N569** [design] Albert, Nov 23 04:35-04:38: the Steward is a tab, on a building that only has research and no spawning (Claude → D455, BI4
 - **N570** [history] Moore, Maj.-Gen. Sir John, 'Elephants in War', historical column, Canadian Veterinary Journal (PMC1680291): fr → D138, D463, UM12
-- **N571** [history] Cartwright, M., Elephants in Greek & Roman Warfare, World History Encyclopedia (article 876): the beasts terri → D138, D463, UM12, HU14
+- **N571** [history] Cartwright, M., Elephants in Greek & Roman Warfare, World History Encyclopedia (article 876): the beasts terri → D138, D463, UM12, HU14, HU33
 - **N572** [history] Herodotus, Histories 6.112 (tr. A. D. Godley, 1920, Perseus): at Marathon the Athenians, once let go, charged  → D249, J7
 - **N573** [history] Missile fire and elephants: concentrated missile fire could confuse and enrage an elephant and make it turn an → D463
 - **N574** [science] Horse energy: maintenance digestible energy DE (Mcal/day) = 1.4 + 0.03 × body weight (kg) (NRC 1989, as given  → D211
@@ -839,7 +839,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N937** [note] Dec 26 2026, a helper's build on the day's sprint (N926: the small items, 'war boats on the army cards'; Alber → J175
 - **N927** [note] Albert, Dec 26 2026. At 14:28 he sent the log of a 225-minute match on v269 (Islands, difficulty 2 in its sett → named by no entry
 - **N928** [design] Albert, Dec 26 2026, 16:56, with the log of his 39-minute match on v274 (Coast; sent 16:52: "They are getting  → named by no entry
-- **N929** [web] Wikipedia, Saqiyah: a mechanical water-lifting device, a wheel or chain of pots traditionally set in motion by → named by no entry
+- **N929** [web] Wikipedia, Saqiyah: a mechanical water-lifting device, a wheel or chain of pots traditionally set in motion by → D724
 - **N940** [design] Albert, Dec 26 2026, on bridges, after v275 made every walker wait its turn at a bridge head. 18:43: "Aren't t → D755, BW10
 - **N930** [design] Albert, Dec 26 2026, on v275's wait at the bridge head (E3811), sent to him at 18:37. 18:43: "Aren't they supp → named by no entry
 - **N931** [design] Dec 26 2026, the computers' bridges, Claude's build under Albert's words of that day (15:31: the order is Clau → named by no entry
@@ -931,7 +931,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1025** [history] Who kills in a pursuit. Plutarch, Life of Pelopidas 32 (the Perseus translation, fgh.perseids.org, read Dec 29 → D231, D729, UM7, J7
 - **N1026** [history] West Africa's canoes. R. Smith, 'The Canoe in West African History', Journal of African History 11(4), 1970 (d → D491, UB1, UB10, P76
 - **N1027** [design] Albert, Dec 29 2026, 17:06, while v313 was at the gate: "Can you resolve the sources isssues please and let's  → D138, D767
-- **N1028** [design] Albert, Dec 29 2026. At 21:51, after his v310 match: "Yes they don't fight right… they come at me single file. → D289, D741, D769, J61, J162
+- **N1028** [design] Albert, Dec 29 2026. At 21:51, after his v310 match: "Yes they don't fight right… they come at me single file. → D138, D289, D741, D769, J61, J162
 - **N1029** [web] Marching in ranks. Josephus, Jewish War 3.124 (Whiston; studylight.org, read Dec 29 2026 in the search's extra → D769
 - **N1030** [web] Training oxen. The Sierra Leone Work Oxen Programme (fao.org/4/x5483b/x5483b10.htm, read Dec 29 2026 in the se → D741
 - **N1031** [web] The general's route. Vegetius 3.6 (classicsforall.org.uk, CfA Bellaria 105, read Dec 29 2026 in the search's e → named by no entry
@@ -962,7 +962,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1056** [science] San Diego Zoo Wildlife Alliance Library, American Bison (Bison bison) Fact Sheet, Behavior and Ecology (ielc.l → D86
 - **N1057** [science] John Lees, James Gardiner, James Usherwood and Robert Nudds, Locomotor preferences in terrestrial vertebrates: → D86, D215
 - **N1058** [history] Mark Cartwright, Artillery in Medieval Europe, World History Encyclopedia, May 28 2018 (worldhistory.org/artic → D138, J7
-- **N1059** [history] How far a great bombard and a great trebuchet threw. Historic Environment Scotland, Mons Meg (edinburghcastle. → D86, D138, UM14
+- **N1059** [history] How far a great bombard and a great trebuchet threw. Historic Environment Scotland, Mons Meg (edinburghcastle. → W32, D86, D138, UM14
 - **N1060** [history] British Battles, Battle of Crécy (britishbattles.com, no author named; opened Dec 29 2026, read through a summ → D234, O125
 - **N1061** [history] B. M. S. Campbell and C. Ó Gráda, Harvest Shortfalls, Grain Prices, and Famines in Preindustrial England, Jour → D215
 - **N1062** [history] Herodotus, Histories 5.77 (A. D. Godley's translation, Loeb, at cts.perseids.org, opened Dec 29 2026, read thr → D264
@@ -992,7 +992,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1086** [history] A buried hoard. The Hoxne Hoard, Suffolk (Wikipedia, read Dec 29 2026 through a summary): an oak chest hidden  → D305
 - **N1087** [science] How high water climbs in sand. Raul Valle-Rodas, Capillarity in Sands, Highway Research Board, Proceedings, vo → D365
 - **N1088** [history] How far guns are heard. Wikipedia, Acoustic shadow (read Dec 29 2026 through a summary): in the Four Days' Bat → D324
-- **N1089** [history] Rochester Castle, Kent, for how far a keep stands above its walls. Mark Cartwright, Rochester Castle, World Hi → D312, O139
+- **N1089** [history] Rochester Castle, Kent, for how far a keep stands above its walls. Mark Cartwright, Rochester Castle, World Hi → D143, D312, O139
 - **N1090** [science] Grünewald, T., Bühler, Y. and Lehning, M. (2014), Elevation dependency of mountain snow depth, The Cryosphere  → D353
 - **N1091** [history] Cassius Dio, Roman History 39.61, in Earnest Cary's translation (lexundria.com, read Dec 29 2026 through a sum → D295
 - **N1092** [science] World Health Organization, fact sheet Plague (who.int, read Dec 29 2026 through a summary of the page): of eve → D311
@@ -1057,7 +1057,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1151** [history] Ruben Modderman, Who were the cataphracts?, bachelor's thesis in archaeology, Leiden University, 2014 (student → J7
 - **N1152** [history] Brian Sandberg, Firearms, in Europe, 1450 to 1789: Encyclopedia of the Early Modern World (encyclopedia.com; o → O95, O96, J7
 - **N1153** [history] William E. Welsh, English Mercenary Captain John Hawkwood, Military Heritage, spring 2023 (warfarehistorynetwo → J7
-- **N1154** [history] How recruits were marched and drilled. Vegetius, Epitoma rei militaris, book 1 (about AD 400; N. P. Milner's t → O232, J7
+- **N1154** [history] How recruits were marched and drilled. Vegetius, Epitoma rei militaris, book 1 (about AD 400; N. P. Milner's t → D717, O232, J7
 - **N1155** [history] Gary Brueggeman, March: the legion components, April 2020 (Karwansaray Publishers, Ancient Warfare; read Dec 2 → O201, J7
 - **N1156** [science] Death from Starvation, R. C. Macfie, The Hospital, 30 October 1920, pp. 99-100 (PMC5257573, read Dec 29 2026 t → D570
 - **N1157** [history] Fire ships that burned a fleet. Eric Mills, The Flaming Ships of Red Cliffs, Naval History 37(1), February 202 → D736
@@ -1071,7 +1071,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1165** [web] M. Baldwin, Wild boar, Wildlife Online (wildlifeonline.me.uk, opened Dec 29 2026, read through a summary of th → W17
 - **N1166** [web] An Ax to Grind: A Practical Ax Manual (USDA Forest Service, Missoula Technology and Development Center, 9923-2 → W7
 - **N1167** [history] R. Payne-Gallwey, The Crossbow (archive.org's scan as text, its first 100,000 of 720,167 characters opened Dec → W21
-- **N1168** [history] R. Payne-Gallwey, The Projectile-Throwing Engines of the Ancients, with a Treatise on Turkish and Other Orient → W10, W15
+- **N1168** [history] R. Payne-Gallwey, The Projectile-Throwing Engines of the Ancients, with a Treatise on Turkish and Other Orient → W10, W15, W34
 - **N1169** [science] S. G. Seabra, G. André and J. A. Quartau, Variation in the Acoustic Properties of the Calling Songs of Cicada  → HU29
 - **N1170** [science] Montana State University Extension, Horse Locomotion (animalrangeextension.montana.edu, opened Dec 29 2026, re → HU27
 - **N1171** [science] S. E. Warner, V. Henry, K. Roskilly, T. Hildebrandt, O. Panagiotopoulou and J. R. Hutchinson, Regional variati → G11
@@ -1100,7 +1100,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1194** [history] Rome's granaries. Leonhard Schmitz, Horreum, in William Smith's Dictionary of Greek and Roman Antiquities, Lon → J65
 - **N1195** [history] Karakorum. Daniel C. Waugh, Silk Road Seattle, University of Washington, 2008 (depts.washington.edu/silkroad,  → J7, J26
 - **N1196** [science] Where Europe's trees grow. FAO, chapter 27, Europe: ecological zones, from its forest assessment of 2000 (fao. → PT1
-- **N1197** [science] Lime mortar and frost. Society for the Protection of Ancient Buildings, Cold weather precautions (spab.org.uk, → J18, J63
+- **N1197** [science] Lime mortar and frost. Society for the Protection of Ancient Buildings, Cold weather precautions (spab.org.uk, → D205, J18, J63
 - **N1198** [history] The Colosseum. Mark Cartwright, World History Encyclopedia, May 29 2018 (worldhistory.org, read Dec 29 2026 th → J7
 - **N1199** [history] Persepolis. Dr. Jeffrey A. Becker, Smarthistory, Jan 24 2016 (smarthistory.org, read Dec 29 2026 through a sum → J7, J26
 - **N1200** [history] The Maurya empire. History of Bharat: From the Earliest Times to 700 CE, Unit 9, a university course text (egy → J7, J26
@@ -1156,12 +1156,12 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1250** [science] Schroeder, R., Fleige, H., Hoffmann, C., Vogel, H. J. and Horn, R. (2022), Mechanical Soil Database, Part I, F → G12
 - **N1251** [science] Vuerich, E., Morel, J. P., Mevel, S. and Oliviéri, J. (2012), Updating and development of methods for worldwid → A8, A9
 - **N1252** [history] F. Hocker (Vasa Museum), Experimental firing trials with a reconstructed 17th-century cannon, an essay on the  → W29
-- **N1253** [history] What great engines weighed (all opened Dec 29 2026, read through summaries). Cabinet, University of Oxford, Th → W6
-- **N1254** [history] What a pack horse and a wagon carry (both opened Dec 29 2026, read through summaries). C. Adams, Quantifying E → W14, O13, J7
+- **N1253** [history] What great engines weighed (all opened Dec 29 2026, read through summaries). Cabinet, University of Oxford, Th → W6, W32
+- **N1254** [history] What a pack horse and a wagon carry (both opened Dec 29 2026, read through summaries). C. Adams, Quantifying E → W14, W33, O13, J7
 - **N1255** [science] I. Grau-Sologestoa and others, Animal husbandry between the Roman times and the High Middle Ages in central Eu → W31
 - **N1256** [science] Wikipedia, European bison (en.wikipedia.org/wiki/Wisent, opened Dec 29 2026, the first 100,000 of its 137,331  → W18
 - **N1257** [science] The Wildlife Trusts, Fallow deer (wildlifetrusts.org, opened Dec 29 2026, read through a summary): 31 to 63 kg → W3
-- **N1258** [science] E. Fuchs, V. Beeck, A. Baotic and A. Stoeger, Acoustic structure and information content of trumpets in female → HU14
+- **N1258** [science] E. Fuchs, V. Beeck, A. Baotic and A. Stoeger, Acoustic structure and information content of trumpets in female → HU14, HU33
 - **N1259** [science] V. Palacios, E. Font and R. Márquez, Iberian wolf howls: acoustic structure, individual variation, and a compa → HU18
 - **N1260** [science] B. Hibbert, The musical sound quality of church bells, The Sound of Bells (hibberts.co.uk, June 18 2008, revis → HU23, HU32, HM4
 - **N1261** [science] R. Klatzky, D. Pai and E. Krotkov, Perception of material from contact sounds, Presence, 2000 (cs.ubc.ca, open → HM2, HX11
@@ -1280,3 +1280,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1374** [history] Wikipedia, Ale Houses Act 1551 (opened Dec 29 2026, read through a summary): the act had the royal assent on 1 → J7
 - **N1375** [history] Oars on the great junks. Wikipedia, Chinese treasure ship (read Dec 29 2026 in the search's extract): unlike t → D86
 - **N1376** [history] How fast a canoe goes in West Africa. The supplement to an article in the Journal of Economic History, 2022 (s → D86
+- **N1377** [web] The chariot was a bowman's. Penn Museum, Canaan and Ancient Israel, Warfare (penn.museum/sites/canaan/Warfare. → D138, UM10

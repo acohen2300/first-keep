@@ -181,7 +181,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3931** the navy's new kinds (v313; Albert, Dec 24 08:23, N868: "Can we make newer war boats? Archer boats?  · N868 · N950 · N967 · UB4 (N1012, N1013, N1020, N644, N896, N685) · UB5 (N1014, N643, N896) · UB10 (N1019, N643, N896, N1237, N1026)
 - **E278** a thing's keys, the names an effect may reach it by: every head of its code's letters (B, BR for BR1 · BR1 (N144, N206, N578)
 - **E3022** the numbers the sea's researches move (v194, P03): nav, 1 when the side has the Compass; beam, the t · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019, N1023, N1101)
-- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022, N893, N1056, N1057, N1059, N640, N644, N686, N1375, N1376, N1237) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1027, N1022, N1048, N1058, N1052, N858, N1059, N1011, N1023) · D123 (N168, N176, N194, N195, N198, N225, N857, N1012, N967, N1045, N897, N845, N847) · D124 (N169, N176, N194, N195, N198, N225, N385, N1012, N967, N1052) · D125 (N169, N168, N195, N198, N370, N1008) · SN1 (N133, N283, N1245) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
+- **E279** a number's base, from its one home: the pace (D86), a building's health (D139) or a unit's (D138), a · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022, N893, N1056, N1057, N1059, N640, N644, N686, N1375, N1376, N1237) · D139 (N69, N169, N170, N196, N198, N769) · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1027, N1022, N1048, N1058, N1052, N858, N1059, N1011, N1023, N1377, N1028) · D123 (N168, N176, N194, N195, N198, N225, N857, N1012, N967, N1045, N897, N845, N847) · D124 (N169, N176, N194, N195, N198, N225, N385, N1012, N967, N1052) · D125 (N169, N168, N195, N198, N370, N1008) · SN1 (N133, N283, N1245) · D87 (N112, N400, N398) · D127 (N69, N235, N578) · D106 (N112, N401) · D228 (N176)
 - **E280** the one window for a kind's number after research (QCA): flat adds first, then the boosts summed and · QCA (N154, N155, N156, N176, N185)
 - **E1590** a stat is looked up by its unit and then its name, two steps, not by a name strung together each tim
 - **E1591** one side's remembered stats, one row a unit: stat keeps each number under its name, statRow keeps th
@@ -469,7 +469,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E566** a walker that leaves the land (no fall, no carcass), and a find taken away
 - **E110** what carries a walker: its mount, else its own body (W)
 - **E111** The body's laws (Book 1): mass from what a shell is made of (W), the blow that sends a body off (QBT · QBT (N81, N82, N83, N18) · QBS (N77, N78, N80)
-- **E112** QBT: the whole striker when it moves, else its weapon; the struck one is sent off at v = m·v ÷ (m +  · QBT (N81, N82, N83, N18)
+- **E112** QBT: a shooter's missile whether he stands or moves; by hand, the whole striker when it moves, else  · QBT (N81, N82, N83, N18)
 - **E727** a blow from beyond melee reach (D.flanking.melee, the combat book's own line) is a missile: its hit 
 - **E2930** v173, the eight sounds written and never played (N662; the sound book's event table and its missile  · N662
 - **E113** QBT: friction slows it by μ g a second until it rests; anything it cannot stand on stops it · QBT (N81, N82, N83, N18)
@@ -818,7 +818,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
 - **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956) · N955
-- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
+- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830, N929)
 - **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
 - **E3045** a computer bridges water (v195, P07; D499; N615): the crossing is the fewest open water tiles, stepp · D499 (N684, N615, N1008) · N615
 - **E2874** Save, on the Pause sheet (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a sa
@@ -1016,7 +1016,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1123** Help's verb (N387): with no word it opens Help on its first tab, from the pause drop, the game left  · N387
 - **E1114** the More cell, in the sixth place only when a tab holds more than six: it says how many more than si · N385
 - **E1115** a people's cell on Relations or Misfits: a tap chooses it, and the row then shows that people and it · N385
-- **E3562** A wall tower's stocks (P31 item 165; D717): stone and firewood carried in from the store one for one · P31 (N150, N176) · D717 (N799, N815, N812, N1158)
+- **E3562** A wall tower's stocks (P31 item 165; D717): stone and firewood carried in from the store one for one · P31 (N150, N176) · D717 (N799, N815, N812, N1158, N1154)
 - **E1127** Repair (N390): no villager need be picked: the picked one if there is one, else autoBuilder's own ch · N390 · SN47 (N390)
 - **E3084** A Town Center may be taken down while the side has another finished one (P29, the open list item 9;  · P29 (N150, N176)
 - **E1128** Demolish (N390: "tap the icon once, red fill, tap again"): the first tap arms it (S.dm), the second  · N390 · SN47 (N390)
@@ -1508,7 +1508,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3560** The siege tower that carries men (P31 item 161; D715). Men on foot board it as they board a ferry, b · P31 (N150, N176) · D715 (N814, N815, N798, N799)
 - **E3790** boats as units, stage 1 (N926; the plan's stage 1: ticks say what it does, not what it is): the tick · N926
 - **E3565** Mines (P31 item 160; D719): Pioneers sent with Mine at a foe's building walk to its foot and dig, ea · P31 (N150, N176) · D719 (N799, N818, N819)
-- **E3562** A wall tower's stocks (P31 item 165; D717): stone and firewood carried in from the store one for one · P31 (N150, N176) · D717 (N799, N815, N812, N1158)
+- **E3562** A wall tower's stocks (P31 item 165; D717): stone and firewood carried in from the store one for one · P31 (N150, N176) · D717 (N799, N815, N812, N1158, N1154)
 - **E3835** a held boat does nothing by herself (Dec 26, N944; Albert, Dec 24, N868, N869, asked whether by anch · N944 · N868 · N869
 - **E2945** (N673, his ruling 3: "If you tap units and tap a boat it goes to the boat and the boat helps a bit w · N673
 - **E2946** (N673: "it's difficult to get off") where the land the ferry was sent at is farther than people can  · N673
@@ -1726,7 +1726,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E666** the economy's part of the save: a finished game clears the save instead
 - **E3164** A save made before P14 kept his alarm as one list of his villagers: it becomes his side's. · P14 (N150)
 - **E3573** the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dr · P33 (N150, N176) · N800 · N802 · N824 · QDE (N824, N825, N826, N827, N828, N830)
-- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
+- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830, N929)
 - **E3913** a flag on every building with people in it or at work at it (N984: 'all buildings that have people i · N984 · D383 (N439)
 - **E3765** The channel's wheel is a ghost like any building's (v259; Albert, Dec 25 21:27 and 21:31, N911: "Why · N911
 - **E3574** what the router may cross: the player's own walls are passed under; his other buildings only on the 
@@ -1777,7 +1777,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E230** the blow's strength (Mid's dmgOf): its blow after research, blades worn by frost, rain or snow (D234 · D234 (N188, N1060)
 - **E2830** Rain or falling snow counts once past D459's wet, here as everywhere else (Dec 7 audit). The strengt · D459 (N557, N631) · D234 (N188, N1060)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
-- **E282** who counters whom (Mid's vsMul): the most of the striker's counters (D138 vs, its ranks' added) over · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1027, N1022, N1048, N1058, N1052, N858, N1059, N1011, N1023) · QBO (N69, N188) · QAG (N36, N37, N188) · QAF (N35, N293, N1040, N983)
+- **E282** who counters whom (Mid's vsMul): the most of the striker's counters (D138 vs, its ranks' added) over · D138 (N69, N170, N176, N188, N194, N195, N198, N225, N570, N571, N694, N814, N815, N816, N817, N852, N857, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1027, N1022, N1048, N1058, N1052, N858, N1059, N1011, N1023, N1377, N1028) · QBO (N69, N188) · QAG (N36, N37, N188) · QAF (N35, N293, N1040, N983)
 - **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E387** where a blow comes from (Mid's fromWhere): the cosine between the line's facing (its own and its com · D232 (N188)
 - **E355** QBO the blow on a unit: × the counter; a villager's javelin on game × D221; on a soldier, an animal' · QBO (N69, N188) · D221 (N170, N1072, N654, N655) · D231 (N188, N76, N16, N1025) · D228 (N176) · D141 (N188, N1047, N602) · D355 (N278, N279, N280)
@@ -1960,7 +1960,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3911** Close order's second rank (N982; D241 gap): a man on Hold with a spear or a pike in the plain format · N982 · D241 (N188, N369, N600, N1001, N602) · N1001 · N602 · N983
 - **E3471** P23: a Tower whose look has reached its Gun tower step (D680 towerGun) looses a gun's ball, drawn so · P23 (N150, N176) · D680 (N388, N789, N794, N795)
 - **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
-- **E3563** Stones and hot water from the wall (P31 items 157 and 165; D717). A man on the wall with nothing he  · P31 (N150, N176) · D717 (N799, N815, N812, N1158)
+- **E3563** Stones and hot water from the wall (P31 items 157 and 165; D717). A man on the wall with nothing he  · P31 (N150, N176) · D717 (N799, N815, N812, N1158, N1154)
 - **E2930** v173, the eight sounds written and never played (N662; the sound book's event table and its missile  · N662
 - **E3474** P23 (item 13, "fire from ... gun towers and ship cannon"; P04's left muzzle flash): at a gun's muzzl · P23 (N150, N176) · D681 (N790) · D245 (N188, N39, N40, N388)
 - **E409** the orders' shared measures: a point of a tile, the tile of a point, the length between, a group's c
@@ -2175,7 +2175,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3638** A computer with no Town Center lets its men out (Dec 23, his 123-minute match on v221, N861: White's · N861
 - **E3175** A computer with no Town Center still sounds its All clear (E3166), so the villagers its alarm or Pre
 - **E3584** the computers' water (P33; his talk record: the computers doing all of it): in the Water wheel's age · P33 (N150, N176)
-- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830)
+- **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830, N929)
 - **E3787** a computer's site sweep (every D291 site seconds: a builder for each unfinished building that is not · D291 (N202, N370, N385, N796, N852) · N924 · W13 (N524, N1265)
 - **E3789** a computer's site sweep sends builders to its channel only up to the channel's crew (N925; E3584, D. · N925
 - **E530** shelter before it is needed: a Home (the Apartment is cut, Nov 28) when the people come within D152  · D152 (N202)

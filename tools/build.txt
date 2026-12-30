@@ -1,5 +1,23 @@
-# Build (v317's record)
-1fddd71
-RULINGS.md
-LIST.md
+# Build (v318: the sources pass, its second build: bodies, ground, weather, boats and units by their sources, and the Chariot shoots; his orders of Dec 29, N1028, N1032, N1033; the pipeline's line 37)
+96bab22
+books/angles.js
+books/citations.js
+books/comments.js
+books/ground.js
+books/mass.js
+books/measure.js
+books/shells.js
+books/sound.js
+books/sprites.js
+books/words.js
+combat.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+econ.js
+index.html
+menu.js
+tools/build.txt
+tools/check.py
 tools/kept.json
