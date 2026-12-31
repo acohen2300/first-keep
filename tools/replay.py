@@ -27,7 +27,7 @@ async def match(log, root=run.ROOT, looks=True):
             if looks: await pg.evaluate('FK.looksAll().then(() => true)')
             # the rivals' memory as it stood at the start (none when Rival was off), then the settings; Start deals the peoples and sets the bell as it did on the phone
             await pg.evaluate("""([set, mem]) => { const K = D.rival.store; for (const [k, v] of [[K.plays, mem && mem.plays], [K.book, mem && mem.book]]) { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } localStorage.removeItem(K.now);
-                const { hz, ...o } = set; Object.assign(MENU.S.opt, o, { hz: new Set(hz || []) }); MENU.render(true); }""", [log['set'], head.get('rival')])
+                const { hz, ...o } = set; Object.assign(MENU.S.opt, { nerve: 1 + 1 }, o, { hz: new Set(hz || []) }); MENU.render(true); }""", [log['set'], head.get('rival')])
             # the page's wall clock is held from here and moved only by each input's own wait (play), so a button pressed twice to confirm, and one left to lapse, meet the same clock they met on the phone
             await pg.clock.install(); await pg.clock.pause_at(await pg.evaluate('Date.now() / 1000 + 1'))
             # Start alone begins the match, as on the phone (it deals the peoples, which a bare reset does not): its seed is drawn from Math.random, held here to the one number that gives the log's seed

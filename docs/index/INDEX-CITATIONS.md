@@ -1334,3 +1334,10 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1430** [science] Why the first snow melts. The daily wave of heat goes into soil with a damping depth of 11.7 cm, and comes to  → G14
 - **N1431** [science] The weight of soaked cloth. The American overcoat of the Second World War grew by about 3.6 kg when wet (R. Or → W35
 - **N1432** [science] Where water stands. What rain cannot sink in gathers on the ground and fills the small hollows; ground soaked  → G15
+- **N1433** [design] Albert, Dec 30 2026, on nerve. 21:20: "No bias.. don't yes me.. but also don't disagree to simply not be a yes → D452, SN51
+- **N1434** [design] Albert, Dec 30 2026, 21:36: "Side question- how come when I do tally sticks I don't see bronze cost drop?" 21: → named by no entry
+- **N1435** [history] Rest mends. Clausewitz wanted marches broken up so that soldiers could recover from their exertions, and held  → J65
+- **N1436** [history] The clear ground behind a gate. Polybius' Roman camp, as Smith's Dictionary tells it (1871 edition, digi.ub.un → D762
+- **N1437** [history] Caesar, The Gallic War 2.12 (McDevitte and Bohn's translation, fgh.perseids.org, read Dec 30 2026 in the searc → D773
+- **N1438** [paper] B. H. Liddell Hart, The Essence of War, 1930 (regimentalrogue.com/misc/1930_essence_of_war_liddell-hart.htm, r → D773
+- **N1439** [note] Albert's match on v326 (Dec 30 2026, his log, seed 2367128814, Hard, Coast, Rival on, 165 minutes of the game' → D762, D773

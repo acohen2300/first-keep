@@ -1,5 +1,22 @@
-# Build (v329's record)
-59faee5
-RULINGS.md
+# Build (v330: a rival can leave its own town, the storm's call, Nerve a setting, ages count as research)
+bd27122
 LIST.md
+RULINGS.md
+ai.js
+combat.js
+econ.js
+menu.js
+books/citations.js
+books/comments.js
+books/measure.js
+books/screen.js
+books/words.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+tools/build.txt
+tools/check.py
 tools/kept.json
+tools/replay.py
+tools/run.py

@@ -37,11 +37,12 @@ def served(root=ROOT):
     finally: s.shutdown()
 
 @contextlib.asynccontextmanager
-async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True, looks=True, rival=False, shore=False):
+async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True, looks=True, rival=False, shore=False, nerve=None):
     """A page with a match begun from `seed` and held still: nothing moves until step() is called.
     setup: labels to tap on the new-game screen first. begin=False stops on that screen. test: the game's own test mode (full stores); a word instead of True opens the page with that word (?trial, the art trial). cover: record which functions run.
     rival: False (the tests' matches) sets the Start sheet's Rival rule off before any label is tapped, as it stood before the sheet opened with it on (E3639, Dec 23); True leaves the sheet as the game opens it.
     looks: every unit's look is read before the match begins (E3624: the page reads a look only when a unit wears it; the tests written before that expect every picture there); False leaves the page to ask for them itself.
+    nerve: None gives the tests' matches (rival False) nerve at Normal, as it stood before the sheet had the rule (E4010, Dec 30), and leaves the sheet as the game opens it, Off, where rival is True; 0, 1 or 2 sets Off, Low or Normal.
     shore: False (the tests' matches) lays the land with the straight sides it had before v320 (E3951, E3952), the ground every older test was set down on; True lays it as the game does, for the tests of the coast, the sea and what stands by it."""
     with served(root) as url:
         async with async_playwright() as p:
@@ -58,6 +59,7 @@ async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True,
             await pg.locator('button:has-text("Start")').first.wait_for(timeout=240000)
             if looks: await pg.evaluate('FK.looksAll().then(() => true)')
             if not rival: await pg.evaluate('MENU.S.opt.rival = false; MENU.render(true); 0')
+            if nerve is not None or not rival: await pg.evaluate('(n) => { MENU.S.opt.nerve = n; MENU.render(true); }', 2 if nerve is None else nerve)
             for label in setup:
                 try: await tap(pg, label)
                 except RuntimeError as e: pg.errors.append(str(e))
