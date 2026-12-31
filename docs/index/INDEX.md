@@ -1351,6 +1351,14 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1437 |  | Caesar, The Gallic War 2.12 (McDevitte and Bohn's translation, fgh.perseids.org, read Dec 30 2026 in the search's extract): he tried to take | opened |
 | N1438 |  | B. H. Liddell Hart, The Essence of War, 1930 (regimentalrogue.com/misc/1930_essence_of_war_liddell-hart.htm, read Dec 30 2026): an effort th | opened |
 | N1439 |  | Albert's match on v326 (Dec 30 2026, his log, seed 2367128814, Hard, Coast, Rival on, 165 minutes of the game's clock), read and played agai | opened |
+| N1440 |  | Albert, Dec 30 2026, 23:27: \A control problem I have is boxing a group of emenies and then they turn red and my people are stuck fighting t | opened |
+| N1441 |  | Jakob Nielsen, 10 Usability Heuristics for User Interface Design (Nielsen Norman Group, nngroup.com/articles/ten-usability-heuristics, first | opened |
+| N1442 |  | Carl von Clausewitz, On War, book 3, chapter 11, Assembly of Forces in Space (Graham's translation of 1874, marxists.org and Project Gutenbe | opened |
+| N1443 |  | The breach. Encyclopaedia Britannica, first edition, 1771, under Breach (jimclifford.ca/early_encyclopedia_britannica, read Dec 31 2026 in t | opened |
+| N1444 |  | The storm watched on his own town, Dec 30 and 31 2026 (Claude; /tmp/storm.py on the match of his v326 log saved at its minute 41, nobody pla | opened |
+| N1445 |  | Albert, Dec 31 2026, 01:09, the whole log of his match on v330 (\Quick one\): 164 minutes of the game's clock, seed 639110174, Hard, Coast,  | opened |
+| N1446 |  | The night's whole check on v330 (a3d978b; Dec 30 23:27 to Dec 31 02:10 2026, on a machine busy all night with other runs): 1,454 rules passi | opened |
+| N1447 |  | Caesar, The Gallic War, book 7, chapter 24, the siege of Avaricum (McDevitte and Bohn's translation of 1869, the Perseus text at fgh.perseid | opened |
 
 ## colours
 
@@ -3574,6 +3582,16 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4011 |  | a soldier at rest mends faster by the researches that rest him (Marching camps, Standards, Supply trains, Standing army, Preaching orders),  |  |
 | E4012 |  | the wait of the next age is a research's wait: what makes research quicker makes it quicker, the Water house too (Albert, N1434). The price  |  |
 | E4013 |  | fresh men sent to a storm go in as one: each stops at the mustering place, and none goes on before as large a share of those still coming st |  |
+| E4014 |  | called off, his men have no order left (Albert, Dec 30, N1440; found by playing it: Clear in a fight cleared nothing). Clear took the group  |  |
+| E4015 |  | the mark on the line (Albert, Dec 30, N1440: \I don't know how to clear it\; Nielsen's third rule, a clearly marked way out of what was done |  |
+| E4016 |  | a fort is worth what it takes to bring down (found Dec 30 in his own town, N1439, N1444: one band of the camp picked the wall under his Cast |  |
+| E4017 |  | at a wall the camp goes in at one place (Clausewitz, N1442: no simpler law than to keep the forces concentrated; found Dec 30, N1444: three  |  |
+| E4018 |  | the men wait for the breach (N1443: the engines open the wall, then the storming party goes in through the opening). A band of the pact stay |  |
+| E4019 |  | a box round men of his who are not picked picks them, when the pick is spent (Albert, Dec 30 23:27, N1440: \boxing a group of enemies and th |  |
+| E4020 |  | a group knows whose foes it holds (found Dec 31 while the storm was watched, N1444: WAR.group told foes by the player's side, so a computer' |  |
+| E4021 |  | the men at the muster guard the engines (Caesar, Gallic War 7.24, N1447: two legions always stood on guard before the camp while the others  |  |
+| E4022 |  | with Nerve off the War card shows no To Death (Albert's match on v330, N1445: the tile refused him nine times with \Nerve is off in this mat |  |
+| E4023 |  | the log carries the Nerve rule (found Dec 31 replaying his v330 match, N1445: the match's settings held no nerve where the Start sheet had n |  |
 
 ## ground
 
@@ -4168,7 +4186,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D770 | the council board (v321, N1385; what is counted, N1386: people, food, homes, yearly yield, as Domesday's men asked each manor). every, how often its asks are lo | {every: 1, food: [2, 6], room: 2, near: 10, hurt: 0.5, idle: 1} | N1385; N1386 |
 | D771 | the marks of events on the map (E3965; N1389), drawn as the town's orange disc is (D765, D261): how long a good one stands and a bad one, seconds (a bad one as  | {good: 8, bad: 20, icon: 18, under: 25} | N1389 |
 | D772 | the engine the Shore engines step sets on every building that shoots (O266, E3968): a Catapult's stone, by that unit's own reach, blow and pace (D138), thrown f | {as: UM5} | N1393 |
-| D773 | Rival mode's pact against him (v323, N1394; the plan, N1395; E3969 to E3972). odds, what the three armies' joint odds against him must reach before they march;  | {odds: 0.6, full: 600, wait: 480, ready: 0.75, bleed: 0.5, per: 6, from: 2, guns: 2, off: 24, siege: 300, raid: {from: 600, every: 240, shar | N1394; N1395; N1397; N1398; N1408; N1437; N1438; N1439 |
+| D773 | (v331, E4018: gap, the pieces of his wall the camp's engines open, one beside the other, before the men go in. Chosen, three, which lets two files through abrea | {odds: 0.6, full: 600, wait: 480, ready: 0.75, bleed: 0.5, per: 6, from: 2, guns: 2, off: 24, siege: 300, raid: {from: 600, every: 240, shar | N1394; N1395; N1397; N1398; N1408; N1437; N1438; N1439; N1442; N1443; N1444 |
 | D774 | the prints that feet, hooves and wheels leave (E3983; Albert, Dec 30, N1399). most, how many are kept, the oldest going first; snow, the depth from which it tak | {most: 2400, snow: 1, mud: 0.35, gauge: 1.4, rim: 0.08, apart: 0.06, zoom: 0.8, wash: 8, shades: 4, least: 0.7, lip: 0.6, lift: 0.6} | N1399; N1403 |
 | D775 | what a computer learns within a match (v326, E3988; Albert, N1405: "they have to truly be learning", "counter me properly"; the source, N1407). What killed each | {least: 8, half: 0.5, weigh: 2, stone: 0.35, guns: 0.25} | N1405; N1407 |
 | D776 | how long each people's men stand (v328, E3992; Albert, Dec 30, N1425 and N1405: "can we look in sources to see what the surrender percentage was so we don't hav | {roman: 0.59, spartan: 0.57, frankish: 0.5, mongol: 0.5, han: 0.4, english: 0.4, persian: 0.26} | QBQ; N1425; N1423 |
@@ -4525,7 +4543,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | P35 | the standard an army out carries, marching or standing (an order, a rally or a march, Albert, Nov 10, build n17 #8): drawn over a group of least or more (three: | {least: 3, zoom: 0.4, pole: 30, ring: [6, 2], line: 2.4, flag: [10, 1, 6, 7], wave: [4, 1.4, 1.5], tilt: 0.5, alpha: 0.6, top: -1.5708} | N188 |
 | P36 | a blow's sparks: rays rays turned turn apart and spinning spin, from from out to to plus grow over its life, lifted lift (Mid's sparkDraw) | {rays: 5, turn: 1.26, spin: 7, from: 2, to: 3, grow: 6, line: 1.4, lift: 6} | N188 |
 | P37 | the marks over the map: a health bar h tall, its shadow's alpha; a unit's width, lift and margin; a building's width and lift a tile of its size, plus, and marg | {bar: {h: 3, alpha: 0.5, unit: [16, 34, 20], bld: [10, 12, 20, 40]}, arc: [0, 6.2832]} | N114 |
-| P38 | (own, Albert, Dec 13, N676: "if I make a box and select 10 men they should get a boarder around the group - but a tight one like the enemies have"; "Drop rings  | {out: 4, flat: 0.4, line: 2.5, hug: 1.5, own: 2, arcs: [[0.3491, 1.2217], [1.9199, 2.7925], [3.4907, 4.3633], [5.0615, 5.9341]]} | N190; N392; N588; N600; N676 |
+| P38 | (x, v331, E4015, Albert, Dec 30, N1440: the mark that calls his men off a group, a disc r px in radius in the line's own colour, joined to the line by a stem, w | {out: 4, flat: 0.4, line: 2.5, hug: 1.5, own: 2, arcs: [[0.3491, 1.2217], [1.9199, 2.7925], [3.4907, 4.3633], [5.0615, 5.9341]], x: {r: 11,  | N190; N392; N588; N600; N676; N1440; N1441; N1245 |
 | P39 | a group on the march (Mid's drawOrders): a dashed line from the group to where it goes along the way it will walk, a point every step tiles (N567, tuning) (dash | {dash: [6, 6], done: [3, 5], line: [1.5, 2, 1.2], alpha: [0.7, 0.85, 0.35, 0.95], ring: 14, flow: 60, up: 4, tilt: 0.5, step: 2} | N190 |
 | P41 | leaves over a soldier in ambush (Mid's leavesOver): a leaf at each of at (spread apart), lifted by lift (rise), up a zoom over its foot, spread apart and rise b | {at: [-1, 0, 1], lift: [0, 1, 0], up: 8, spread: 4.5, rise: 3, sway: [0.8, 2.1, 0.6], r: [3.6, 2.2], turn: [0.5, 0.9], cols: [rgba(96,142,66 | N190 |
 | P42 | the finger's marks (Mid's drawTouch): the hold's ring line; the box's fill alpha and line; a whole turn from the top | {ring: 3, box: [0.12, 2], turn: 6.2832, top: -1.5708} | N190 |
@@ -5053,7 +5071,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J55 | the unit card's exit (Design 08, P2b): the word, and the word once armed, tap again to let the unit go | {exit: Exit, exitArm: Tap again} | N332 |
 | J56 | the villager's words the cards still say (Design 08 section 8; its pads and pill went with the Controller): hunt, the Hunt button on a prey's card; none, what G | {hunt: Hunt, none: No room nearby} | N333 |
 | J57 | a bare bush's card line (N353) | Picked bare. It grows back in spring. | N353; N780 |
-| J58 | short names for a cell of the dock: a name too wide for a cell even drawn narrower (SN44) is shown by its short form here; the full name stays in its own book,  | {Charcoal burning: Charcoal, Threshing sledge: Threshing, Rollers and sledges: Rollers, Treadwheel crane: Treadwheel, Chimney and fireplace: | N385; N683 |
+| J58 | short names for a cell of the dock: a name too wide for a cell even drawn narrower (SN44) is shown by its short form here; the full name stays in its own book,  | {Charcoal burning: Charcoal, Threshing sledge: Threshing, Rollers and sledges: Rollers, Treadwheel crane: Treadwheel, Chimney and fireplace: | N385; N683; N1446 |
 | J59 | the Help card's words (build n64, N387; mock 7): its title and the door's word; its six tabs, in order; a short name for a cell for each tip (J25, by its key) a | {title: Help, tabs: [Tips, Units, Buildings, Research, Ages, Peoples], tips: {full: Houses, more: Villagers, wood: Wood, idle: Idle, barrack | N387 |
 | J60 | the building card's words (Design 13, N390): say, the button's word for the chosen cell's verb (go for any other); cancel, the button on a cell at work; noIdle  | {say: {train: Train, research: Learn, ageUp: Learn, pick: Place, sell: Sell, sellK: Sell, buy: Buy, zeal: Call, muster: Muster, fromCard: Bu | N390 |
 | J61 | the mold's words (Design 14, N391): the Jobs / Build toggle, the left word of a card that plants (all fields) or builds, the villager card's buttons (Dismiss ta | {modes: [Jobs, Build], warTab: War, build: Build, go: Go, cancel: Exit, dismiss: Dismiss, ladder: Ladder, mine: Mine, alight: Fire ship, sto | N391; N410; N414; N433; N465; N556; N565; N600; N979; N1028; N1405 |

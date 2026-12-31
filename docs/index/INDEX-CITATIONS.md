@@ -1148,7 +1148,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1242** [science] Roesch, A., Weisskopf, P., Oberholzer, H., Valsangiacomo, A. and Nemecek, T. (2019), An Approach for Describin → G11
 - **N1243** [science] Aoun and others (2025), Shoe configuration effects on equine forelimb gait kinetics at a walk, PeerJ 13: e1894 → G9
 - **N1244** [science] European Centre for Medium-Range Weather Forecasts (ECMWF), Forecast User Guide, section 2A.1.4.4, Modelling s → G7
-- **N1245** [web] W3C Web Accessibility Initiative, Mobile Accessibility Task Force, Proposed SC Target Size (w3.org wiki, last  → D246, SN1, SN31, SN48
+- **N1245** [web] W3C Web Accessibility Initiative, Mobile Accessibility Task Force, Proposed SC Target Size (w3.org wiki, last  → D246, SN1, SN31, SN48, P38
 - **N1246** [science] Bruce, M., Jones, C. and Manning, D. P. (1986), Slip-resistance on icy surfaces of shoes, crampons and chains: → G10
 - **N1247** [science] Gao, C., Abeysekera, J., Hirvonen, M. and Aschan, C. (2003), The effect of footwear sole abrasion on the coeff → G8
 - **N1248** [science] Wicher, J. (2016), Uncertainty of the estimation of model parameter values in the analysis of pedestrian throw → G5
@@ -1341,3 +1341,11 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1437** [history] Caesar, The Gallic War 2.12 (McDevitte and Bohn's translation, fgh.perseids.org, read Dec 30 2026 in the searc → D773
 - **N1438** [paper] B. H. Liddell Hart, The Essence of War, 1930 (regimentalrogue.com/misc/1930_essence_of_war_liddell-hart.htm, r → D773
 - **N1439** [note] Albert's match on v326 (Dec 30 2026, his log, seed 2367128814, Hard, Coast, Rival on, 165 minutes of the game' → D762, D773
+- **N1440** [design] Albert, Dec 30 2026, 23:27: "A control problem I have is boxing a group of emenies and then they turn red and  → P38
+- **N1441** [web] Jakob Nielsen, 10 Usability Heuristics for User Interface Design (Nielsen Norman Group, nngroup.com/articles/t → P38
+- **N1442** [paper] Carl von Clausewitz, On War, book 3, chapter 11, Assembly of Forces in Space (Graham's translation of 1874, ma → D773
+- **N1443** [history] The breach. Encyclopaedia Britannica, first edition, 1771, under Breach (jimclifford.ca/early_encyclopedia_bri → D773
+- **N1444** [note] The storm watched on his own town, Dec 30 and 31 2026 (Claude; /tmp/storm.py on the match of his v326 log save → D773
+- **N1445** [note] Albert, Dec 31 2026, 01:09, the whole log of his match on v330 ("Quick one"): 164 minutes of the game's clock, → named by no entry
+- **N1446** [note] The night's whole check on v330 (a3d978b; Dec 30 23:27 to Dec 31 02:10 2026, on a machine busy all night with  → J58
+- **N1447** [history] Caesar, The Gallic War, book 7, chapter 24, the siege of Avaricum (McDevitte and Bohn's translation of 1869, t → named by no entry
