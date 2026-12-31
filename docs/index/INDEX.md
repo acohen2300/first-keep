@@ -1362,6 +1362,16 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1448 |  | A match that differed by the day the page was opened, found Dec 31 2026 (Claude; the night's whole check on v331's code). The test of the co | opened |
 | N1449 |  | The storm watched again on its one course, Dec 31 2026 (Claude; the storm test's own match on v331, his town of minute 41 on a map 454 tiles | opened |
 | N1450 |  | Carl von Clausewitz, On War (1832), book 5, chapter 4, the relationship between the branches of the service (the excerpt of German History i | opened |
+| N1451 |  | Albert on third person, Dec 30 and 31 2026. Dec 30, 23:41: \If you're able to look at the game in the same view angle as the 2-D game, but j | opened |
+| N1452 |  | SoRen's sky and weather, his own app (the repository acohen2300/soren at commit 1c3f23b, preview p31, v100; its one page read Dec 31 2026).  | opened |
+| N1453 |  | The pinhole camera (Wikipedia, Pinhole camera model; D. Forsyth and J. Ponce, Computer Vision: A Modern Approach, chapter 1; both read Dec 3 | opened |
+| N1454 |  | The dolly zoom (Wikipedia, Dolly zoom; Adobe, the dolly zoom shot; both read Dec 31 2026 in the search's extracts): the lens is zoomed to ch | opened |
+| N1455 |  | Mode 7 and the ground laid by rows (Wikipedia, Mode 7; SnesLab, Mode 7; M. Birken, F-Zero True Horizons, meatfighter.com; all read Dec 31 20 | opened |
+| N1456 |  | Koschmieder's law of visibility (Wikipedia, Visibility; a summary of his theory of 1924-25 at core.ac.uk; both read Dec 31 2026 in the searc | opened |
+| N1457 |  | The three twilights (US National Weather Service, weather.gov/fsd/twilight; US Naval Observatory, aa.usno.navy.mil/faq/RST_defs; both read D | opened |
+| N1458 |  | A star's height and bearing (US Naval Observatory, Computing Altitude and Azimuth from Greenwich Apparent Sidereal Time, aa.usno.navy.mil/fa | opened |
+| N1459 |  | Two of the lens's stars checked against their pages (Wikipedia, Dubhe and Merak, read Dec 31 2026 in the search's extracts; epoch J2000): Du | opened |
+| N1460 |  | The lens built into the game and looked at, Dec 31 2026 (Claude; his match on v330 loaded at 35:40 and 36:40 on a phone's screen of 390 by 6 | opened |
 
 ## colours
 
@@ -1411,6 +1421,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | C82 | the glow under a find that holds its number of hands (Albert, Dec 23, N852, answer 5: "Can we make the bush glow green when full?"; E3622): a leaf green, yellow | #7be06a | N852 |
 | C83 | the glow under a shop stopped at its reserve (Albert, Dec 23, N854: "Stop the mint and turn it soft red glow"; E3629): a soft red light on the ground, drawn as  | #ff5a4a | N854 |
 | C84 | prints and wheel ruts (E3983): the blue shade in a hollow of the snow and the bright lip of it that the light catches; wet earth pressed dark | {snow: rgba(104,124,158,.55), lip: rgba(255,255,255,.8), mud: rgba(52,36,22,.45)} | N1399 |
+| C85 | The lens's sky (E4047 to E4049), every colour SoRen's own (N1452): top, mid, hor: the sky's top, middle and horizon at each of the eight stops of the sun's heig | {top: [#141a26, #141a26, #1b2436, #2d3b56, #4a6287, #5f81aa, #7399c3, #7ea1c6], mid: [#1b2231, #1b2231, #2a3449, #505b78, #8694ad, #9bb1c9,  | N1452 |
 
 ## comments
 
@@ -3599,6 +3610,30 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4025 |  | a fort's strength is whole over its whole reach, and the square past it (E3755 and D743 have always said a shooting building counts a tower' |  |
 | E4026 |  | those who join a band on the road are of the band (found Dec 31, N1449: 67 of a band's 72 men joined it two minutes out, were called late, w |  |
 | E4027 |  | his siege park counts nothing against men (Clausewitz, N1450: artillery has no independence; it must be covered by infantry, since by itself |  |
+| E4028 |  | The lens: third person inside the game (v333; Albert, Dec 31, N1451: \we just have to import all the control and visuals\; what was found bu |  |
+| E4029 |  | The setting and the choice (Albert, Dec 31 09:04, N1451: \Setting and pop up\; 08:59: \zoom in gives you options - regular or switch to thir |  |
+| E4030 |  | The lens's projection (the pinhole camera, N1453; his pick of camera, N1451; D779). A point of the ground dx to the right of the axis and dy |  |
+| E4031 |  | What is under a finger. The same formulas turned round give the ground under a place on the screen, through the lens or on the map, and the  |  |
+| E4032 |  | A ground sheet kept and not laid. The keeper that slides and repaints the map's ground sheet (E889) keeps the lens's sheets too: told to be  |  |
+| E4033 |  | Through the lens every size of a thing is on the screen at once, the near ones large and the far ones small, where the map shows one size at |  |
+| E4034 |  | The scale where a thing stands. The game's drawing was written for one scale over the whole screen. Through the lens each place has its own, |  |
+| E4035 |  | A figure stands as tall as the lens sees it. The pictures are drawn as the map sees them, from 30 degrees up; seen from lower a standing thi |  |
+| E4036 |  | The lens's ground (N1460). The ground is the game's own paint, kept in sheets at fixed zooms, each twice as coarse as the last and the coars |  |
+| E4037 |  | The fog of war through the lens: the map's own fog (E2871), painted once for the whole board at an eighth of a pixel to the screen unit when |  |
+| E4038 |  | The ground laid by rows (Mode 7's way, N1455: a scanline of a flat plane in perspective is one line of the ground scaled by a constant). Fro |  |
+| E4039 |  | Haze, by the game's own visibility (Koschmieder, N1456; the better way he allowed, N1451: \unless you have a better way\). On the map rain,  |  |
+| E4040 |  | The things through the lens. From the farthest to the nearest as on the map, each at its own place and scale: buildings to the horizon; tree |  |
+| E4041 |  | What lies flat is laid flat. A Farm, a Pasture, a Quarry and a Tree farm are pictures of the ground, not of a thing standing on it; stood up |  |
+| E4042 |  | The washes fall on the world alone and the sky is laid behind. On the map the flash, the dusk's glow, the night's blue and the frost wash th |  |
+| E4043 |  | A shadow's line on the lens's ground: the same sun and the same length as on the map (E151), laid as flat as the ground is seen where the th |  |
+| E4044 |  | Rings and glows lie as flat as the ground. On the map a circle on the ground is drawn half as high as it is wide. Through the lens it is as  |  |
+| E4045 |  | The camera keeps to the board through the lens. On the map the screen's edges are held inside the sea round the board; fully tipped the spot |  |
+| E4046 |  | The zoom is one glide (Albert, Dec 31 08:57, N1451: \it doesn't follow the same angle it seems to zoom and sweep at a curved route\). With t |  |
+| E4047 |  | The sky, SoRen's (Albert, Dec 31 09:04, N1451: \steal all of Soren's weather sky code to build the weather\; N1452; the twilights, N1457). A |  |
+| E4048 |  | The stars (N1452; N1458; two checked, N1459). At night, where the cover lets them through, the named stars of the northern sky stand where t |  |
+| E4049 |  | The clouds (N1452). SoRen's ten: each a light body and a dark one of nine soft puffs, set in the sky by the height SoRen gives it, drifting  |  |
+| E4050 |  | His log keeps the camera's own zoom and the lens's tip beside the camera's place, so a match played through the lens can be played again fro |  |
+| E4051 |  | The marks of what stands right at the camera are not drawn (N1460: the ready-marks of a House at the camera's feet came out as wide as the s |  |
 
 ## ground
 
@@ -4199,6 +4234,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D776 | how long each people's men stand (v328, E3992; Albert, Dec 30, N1425 and N1405: "can we look in sources to see what the surrender percentage was so we don't hav | {roman: 0.59, spartan: 0.57, frankish: 0.5, mongol: 0.5, han: 0.4, english: 0.4, persian: 0.26} | QBQ; N1425; N1423 |
 | D777 | the class each people is best at (N1424), which a computer of that people likes (E3993) in the place of one drawn by lot (D390 likes); one that copies or answer | {roman: Foot, han: Archers, persian: Archers, mongol: Riders, maurya: Riders, mali: Riders, frankish: Riders, english: Archers, spartan: Foo | QBO; N1425; N1424 |
 | D778 | All nations (v328, E3996; Albert, N1425): for each common kind, the people whose own soldier or boat every computer trains in its place | {UM1: spartan, UM2: english, UM3: frankish, UM6: roman, UM8: han, UM11: mongol, UM12: maurya, UB2: english} | QBO; N1425; N1426 |
+| D779 | The lens, the third-person view the map tips into (v333, E4028 to E4051; Albert, Dec 31, N1451; the pinhole camera, N1453; the dolly zoom, N1454; SoRen's sky, N | {up: 7.62, back: 18.288, pitch: 14, fov: 75, tip: 1.5, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, modes: [ask, always, off], | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460 |
 
 ## screen
 

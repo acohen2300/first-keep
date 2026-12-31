@@ -1,5 +1,17 @@
-# Build (v332's record)
-091a2758
+# Build (v333: third person in the game: the map tips into the lens in one glide, a setting and a pop-up, SoRen's sky)
+fbd13e0b
 RULINGS.md
-LIST.md
-tools/kept.json
+index.html
+menu.js
+books/citations.js
+books/colours.js
+books/comments.js
+books/measure.js
+books/screen.js
+books/words.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+tools/build.txt
+tools/check.py

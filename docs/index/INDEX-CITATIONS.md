@@ -1352,3 +1352,13 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1448** [note] A match that differed by the day the page was opened, found Dec 31 2026 (Claude; the night's whole check on v3 → named by no entry
 - **N1449** [note] The storm watched again on its one course, Dec 31 2026 (Claude; the storm test's own match on v331, his town o → named by no entry
 - **N1450** [history] Carl von Clausewitz, On War (1832), book 5, chapter 4, the relationship between the branches of the service (t → named by no entry
+- **N1451** [design] Albert on third person, Dec 30 and 31 2026. Dec 30, 23:41: "If you're able to look at the game in the same vie → D779
+- **N1452** [source] SoRen's sky and weather, his own app (the repository acohen2300/soren at commit 1c3f23b, preview p31, v100; it → C85, D779
+- **N1453** [science] The pinhole camera (Wikipedia, Pinhole camera model; D. Forsyth and J. Ponce, Computer Vision: A Modern Approa → D779
+- **N1454** [art] The dolly zoom (Wikipedia, Dolly zoom; Adobe, the dolly zoom shot; both read Dec 31 2026 in the search's extra → D779
+- **N1455** [game] Mode 7 and the ground laid by rows (Wikipedia, Mode 7; SnesLab, Mode 7; M. Birken, F-Zero True Horizons, meatf → D779
+- **N1456** [science] Koschmieder's law of visibility (Wikipedia, Visibility; a summary of his theory of 1924-25 at core.ac.uk; both → D779
+- **N1457** [science] The three twilights (US National Weather Service, weather.gov/fsd/twilight; US Naval Observatory, aa.usno.navy → D779
+- **N1458** [science] A star's height and bearing (US Naval Observatory, Computing Altitude and Azimuth from Greenwich Apparent Side → named by no entry
+- **N1459** [web] Two of the lens's stars checked against their pages (Wikipedia, Dubhe and Merak, read Dec 31 2026 in the searc → D779
+- **N1460** [note] The lens built into the game and looked at, Dec 31 2026 (Claude; his match on v330 loaded at 35:40 and 36:40 o → D779

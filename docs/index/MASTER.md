@@ -171,8 +171,15 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E549** the dark where someone fell, wider for a big body, a blade's cut for a soldier
 - **E550** burnt ground and rubble where a building fell (not a wall)
 - **E63** The view (layer 140): one camera, drag to pan, pinch or wheel to zoom; the overlays are drawn each f
+- **E4028** The lens: third person inside the game (v333; Albert, Dec 31, N1451: "we just have to import all the · N1451 · N1460
+- **E4029** The setting and the choice (Albert, Dec 31 09:04, N1451: "Setting and pop up"; 08:59: "zoom in gives · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
 - **E64** (the Pace meter starts on when the page is opened with ?fps, so a phone can show it: Albert, Nov 10 
+- **E4030** The lens's projection (the pinhole camera, N1453; his pick of camera, N1451; D779). A point of the g · N1453 · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460) · N1454
+- **E4051** The marks of what stands right at the camera are not drawn (N1460: the ready-marks of a House at the · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4031** What is under a finger. The same formulas turned round give the ground under a place on the screen,  · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4040** The things through the lens. From the farthest to the nearest as on the map, each at its own place a · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460) · N1460
 - **E3856** only the things in view are walked each frame. The list of things is kept in depth order (top of the
+- **E4045** The camera keeps to the board through the lens. On the map the screen's edges are held inside the se
 - **E698** a draw-level change redraws the canvas at its new sharpness; only a real change of the window's size
 - **E973** asking for a fresh picture marks the frame wanted; the loop draws every frame while the game runs, a
 - **E65** The door (floor 8): the modules (menu, econ, combat, ai) hang on these hooks and read the world thro
@@ -247,13 +254,14 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E889** the land sheet slid by the camera's move since it was drawn: a pan costs one copy, not a new land; d
 - **E968** while a pinch moves, the land sheet is stretched to the new zoom instead of drawn again; once the zo
 - **E3536** A kept picture is stretched, and then painted again in bands, while the zoom is within twice or half
+- **E4032** A ground sheet kept and not laid. The keeper that slides and repaints the map's ground sheet (E889) 
 - **E3535** A kept layer whose look has changed (its key: the snow's step, the season, the fog's reach, the fell · D363 (N287, N334) · P27 (N150, N176) · N793
 - **E2886** A strip is painted from the kept picture's own camera (v156). When a picture slides (E2881) its old 
+- **E1061** the ground picture repaints when what is on it changes (Albert's freeze fix, Nov 13, N334): the seas · N334
 - **E3051** A frame makes at most D490 strips.make new pictures for the frames of strips (the open list, items 6 · D490 (N678, N679, N680, N682, N683)
 - **E3242** The screen shakes only while time runs: paused, every redraw (a pan, a zoom) shifted the picture and
 - **E68** the screen jolts with a heavy impact (QBT) · QBT (N81, N82, N83, N18)
 - **E3858** the snow's outline is drawn up a few rows a frame. Each time the snow deepened by one of its twenty  · N946 · D366 (N301, N305, N304, N299, N264, N300, N1384)
-- **E1061** the ground picture repaints when what is on it changes (Albert's freeze fix, Nov 13, N334): the seas · N334
 - **E3881** the land's timer rests while nothing lies on it (Dec 28; D363 rest, Claude's call for him to overtur · D363 (N287, N334) · N965
 - **E880** the land kept while the camera holds still: one copy drawn back instead of the ground, the meadow, t
 - **E3983** prints (Albert, N1399): a foot, a hoof or a pair of wheels leaves its mark at each step in snow or m · N1399 · G11 (N271, N1171, N1242) · D774 (N1399, N1403)
@@ -508,7 +516,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2894** The log's frame numbers, put right and added to (v158). A slow frame's parts (rules, drawing, save) 
 - **E2977** (v187; Albert, Dec 15, N677: the pictures made climbing each minute, "this one is in your court") th · N677 · D164 (N114, N254, N255)
 - **E118** W × H units, the art's origin at (tx, ty), its anchor (the point stamped at the thing's stand) at (a
+- **E4033** Through the lens every size of a thing is on the screen at once, the near ones large and the far one · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
 - **E957** a sprite is cached at the next size up the √2 ladder, never the one below: drawn smaller it stays sh
+- **E4041** What lies flat is laid flat. A Farm, a Pasture, a Quarry and a Tree farm are pictures of the ground,
+- **E4035** A figure stands as tall as the lens sees it. The pictures are drawn as the map sees them, from 30 de
 - **E2981** His pictures (v188; Albert, Dec 16, N678: "Let's get all these photos in the game. So do what you ne · N678
 - **E3760** A look by people (Dec 24 2026; Albert's pictures of that day, N900: a Wonder and a Hall for each of  · N900
 - **E2993** a building's look from his pictures (v193; Albert, Dec 17, N683: "The ages should advance the buildi · N683 · D490 (N678, N679, N680, N682, N683)
@@ -612,6 +623,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E781** the ice drawn: the mask of the deepest step frozen so far, over the water
 - **E791** the holes and the cracks drawn over the ice: a hole open water ringed with broken edge, a crack's ra
 - **E578** quicksand on the ground while it lasts
+- **E143** the light: the sun's by the ramp, the horizon's warmth within 8° of it; rain no longer washes the wh · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · QAL (N41, N215, N216, N217, N218, N220, N247, N248)
 - **E140** over everything: what falls, the strikes, the flash, the night, the white of low visibility and the 
 - **E719** rain and snow are drawn on the glass, as Mid's: the biggest drop crosses the screen at glass px/s wh
 - **E379** rain: Marshall–Palmer sizes at the rate (λ = N0 R^exp), each drop falling at its size's speed in met
@@ -619,7 +631,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E141** SoRen's bolt: a channel from the top of the sky to the ground with a fork or two, three strokes from
 - **E142** the channel wanders but leans home to its foot
 - **E579** a falling star streaks down onto its spot
-- **E143** the light: the sun's by the ramp, the horizon's warmth within 8° of it; rain no longer washes the wh · D117 (N41, N215, N216, N217, N218, N220, N247, N248) · QAL (N41, N215, N216, N217, N218, N220, N247, N248)
+- **E4042** The washes fall on the world alone and the sky is laid behind. On the map the flash, the dusk's glow · N1452
+- **E4039** Haze, by the game's own visibility (Koschmieder, N1456; the better way he allowed, N1451: "unless yo · N1456 · N1451
 - **E381** the white of low visibility: the contrast lost over the screen's width, 1 − e^(−3.912 d ÷ V) (QK) · QK (N10, N210, N245)
 - **E144** KW7: Koschmieder's reach (QK) limits sight on the Display floor; here the haze · QK (N10, N210, N245)
 - **E552** the sky told ahead, the sky's news, the flood and the ruts (D293–D295); the ground's marks laid when · D293 (N7, N203) · D295 (N203, N1091)
@@ -696,6 +709,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2942** (N671) the moon's shadow falls from where the moon stands: the day's turn less the phase, as its hei · N671
 - **E151** left at sunrise, up at noon, right at sunset
 - **E152** under the buildings and units: a building's footprint thrown by its height, a unit's foot by its own
+- **E4043** A shadow's line on the lens's ground: the same sun and the same length as on the map (E151), laid as
 - **E2642** a shadow only for what is drawn: a building the hide rule keeps off the map (unseen and not remember
 - **E153** the box's shadow: its top thrown, joined to its foot along every edge, one fill so the overlaps stay
 - **E623** the shadows of the trees, bushes and rocks in sight, not the deep woods, cast like everything else ( · QAT (N53)
@@ -733,6 +747,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1016** a light's glow painted once a kind and stamped at its size and the night's strength; before, a fresh
 - **E610** a flame's light on the ground: a disc fading to a quarter at half its reach, added to the dark, only
 - **E714** the glow's gradient is the inverse-square law itself (QCU), sampled at falloff stops, instead of two · QCU (N246)
+- **E4044** Rings and glows lie as flat as the ground. On the map a circle on the ground is drawn half as high a
 - **E964** an open flame's white-hot core: a bloom at its heart the flame's own height across, laid on with lig
 - **E950** campfires after dark (Albert, Nov 10, build n17 #12): where two or more people stand or work togethe
 - **E611** what burns after dark: a blazing or badly hurt building, a hearth in a home, a lantern at a lit door
@@ -741,6 +756,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E963** the lights add a torch on each army's standard, its glow at the standard's foot and its flame at the
 - **E965** one scratch canvas for the fire's highlights
 - **E1015** the fire-light rim of a figure or building, made once for its picture, the light's kind and one of d
+- **E4034** The scale where a thing stands. The game's drawing was written for one scale over the whole screen. 
 - **E3539** The drawing's margin past the screen's edge is the book's (D705), and the rim light at night asks fo · D705 (N334, N792) · P27 (N150, N176)
 - **E966** firelight on the side that faces it (Albert, Nov 10, build n17 #8, the mock): each person and finish
 - **E938** Lanterns (research) make the door torches brighter: light falls off as the square of distance (E = I
@@ -807,10 +823,17 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2878** Trees stand still (v153; Albert, Dec 8 20:52: "they flicker in place, disappear sometimes and come b
 - **E3065** A built Bridge piece is his picture (drawn by drawBld, from lookOf), so the deck drawn here is left 
 - **E2922** v169 (Albert, Dec 10 2026, N651: fish in all water, no spots, never running out; "Fish can be drawn  · N651
+- **E160** a wounded one sways about its feet (QBS) · QBS (N77, N78, N80)
 - **E766** the ring at a unit's feet, full and bright: blue working, yellow idle (yours; picked, E855); a foe's · C24 (N145, N588) · D320 (N208, N287, N588, N600) · N588
 - **E855** a picked unit: its own blue ring, thicker, with a white band outside it (Albert, Nov 28, N588; the g · N588
-- **E160** a wounded one sways about its feet (QBS) · QBS (N77, N78, N80)
 - **E305** a find drawn smaller as it is used: PN1's left share and the rest by what is left (Mid's nodeScale) · PN1 (N152, N164, N170, N195, N205, N683)
+- **E4046** The zoom is one glide (Albert, Dec 31 08:57, N1451: "it doesn't follow the same angle it seems to zo · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4036** The lens's ground (N1460). The ground is the game's own paint, kept in sheets at fixed zooms, each t · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4037** The fog of war through the lens: the map's own fog (E2871), painted once for the whole board at an e
+- **E4038** The ground laid by rows (Mode 7's way, N1455: a scanline of a flat plane in perspective is one line  · N1455 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4047** The sky, SoRen's (Albert, Dec 31 09:04, N1451: "steal all of Soren's weather sky code to build the w · N1451 · N1452 · N1457 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4048** The stars (N1452; N1458; two checked, N1459). At night, where the cover lets them through, the named · N1452 · N1458 · N1459
+- **E4049** The clouds (N1452). SoRen's ten: each a light body and a dark one of nine soft puffs, set in the sky · N1452
 - **E162** Touch: one finger pans, two pinch; a wheel zooms about the pointer; a held finger picks more, drags 
 - **E818** the bottom bars' height, told by the menu when it changes (the top bar's is read as topOf)
 - **E163** the camera rule: the board never leaves the screen's middle; past its edge the camera may show what  · D315 (N208, N57)
@@ -977,6 +1000,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2931** v174, vassals and tribute return (N663). The first game's vassal code was whole in the economy and n · N663
 - **E3518** P17: a tile of his lord's card is run by its own entry. · P17 (N150)
 - **E845** the book: Welcome back mid-match (Resume, New game), paused
+- **E4029** The setting and the choice (Albert, Dec 31 09:04, N1451: "Setting and pop up"; 08:59: "zoom in gives · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
 - **E3919** the Cool switch (the pipeline's line 6; his ruling of Dec 27 16:01, N950: 'I don't see how that coul · N950 · D321 (N208, N238, N282, N283)
 - **E187** a channel's volume, a step a tap (HX10) · HX10 (N149)
 - **E3170** During his alarm the Jobs card's first box is All clear in place of Idle (Albert, Nov 28: Work durin
@@ -1251,6 +1275,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2683** A finger on a button is kept by its pointer: a second finger touching the map or lifting no longer c
 - **E943** menus are not redrawn while a finger is down on a button (Albert, Nov 10, build n17 #7: taps pressed · N445
 - **E206** the ghost: press and slide on the map moves it; the tile under the finger is its middle. Build confi
+- **E4031** What is under a finger. The same formulas turned round give the ground under a place on the screen,  · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
 - **E333** the ghost to the finger, lifted above it on a phone, snapped beside yours; the reason it may not sta
 - **E334** a wall's next corner snaps flat or upright when nearly so; its tiles from its corners (Mid's wallSna
 - **E335** a finger on a wall's corner moves it, on its line slides the whole wall; elsewhere it looks around a
@@ -1270,6 +1295,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E343** what fits a spot: a drop-off for finds far from theirs, more of what stands round you, a wall in a n
 - **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
 - **E2755** what the thumbs did, for the copied log (Albert, Nov 26, N584): one short row for every tap on the m · N584
+- **E4050** His log keeps the camera's own zoom and the lens's tip beside the camera's place, so a match played 
 - **E772** every tap on the map sounds once, by what it did: a pick the unit's voice, an order the go, a double
 - **E1252** placing: a still tap on the green ghost builds it; a tap elsewhere moves it (Design 17, 4, 16)
 - **E1234** a tap on a ready book opens that building's card on Learn (Design 15 E): the book wins over what is  · N420
@@ -1298,6 +1324,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3420** The reach drawn as a range, not as a pick (Albert, Dec 19 20:55, N781: 'It's the reach. I like it. B · N781 · N588
 - **E3421** The edge of the reach marked as archers' marks were (N782: men shot at marks set at known distances, · N782
 - **E2810** The attack mark (Albert, Dec 2, N600: 'The messeges do not work', and of four readings the fourth, t · N600
+- **E4044** Rings and glows lie as flat as the ground. On the map a circle on the ground is drawn half as high a
 - **E2836** The outline round a group hugs it (Albert, Dec 7; P38 hug): a bubble is laid round every member on a · P38 (N190, N392, N588, N600, N676, N1440, N1441, N1245)
 - **E2965** (v183; Albert, Dec 13, N676: "The enemy fronts get that cool red boarder but I'm not sure my people  · N676 · P38 (N190, N392, N588, N600, N676, N1440, N1441, N1245)
 - **E2803** The box (Albert, Dec 2, N600): a drag is a tap on many. It takes his soldiers in it (his villagers i · N600
