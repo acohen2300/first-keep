@@ -1372,6 +1372,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1458 |  | A star's height and bearing (US Naval Observatory, Computing Altitude and Azimuth from Greenwich Apparent Sidereal Time, aa.usno.navy.mil/fa | opened |
 | N1459 |  | Two of the lens's stars checked against their pages (Wikipedia, Dubhe and Merak, read Dec 31 2026 in the search's extracts; epoch J2000): Du | opened |
 | N1460 |  | The lens built into the game and looked at, Dec 31 2026 (Claude; his match on v330 loaded at 35:40 and 36:40 on a phone's screen of 390 by 6 | opened |
+| N1461 |  | The published v333 page driven by real touches with the game's own loop running, Dec 31 2026, about 11:10 (Claude; the page as fetched from  | opened |
 
 ## colours
 
@@ -3634,6 +3635,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4049 |  | The clouds (N1452). SoRen's ten: each a light body and a dark one of nine soft puffs, set in the sky by the height SoRen gives it, drifting  |  |
 | E4050 |  | His log keeps the camera's own zoom and the lens's tip beside the camera's place, so a match played through the lens can be played again fro |  |
 | E4051 |  | The marks of what stands right at the camera are not drawn (N1460: the ready-marks of a House at the camera's feet came out as wide as the s |  |
+| E4052 |  | The one spare sheet is not kept by a sheet the view has left (found on the published v333 page, N1461). The land's, the woods', the fog's, t |  |
+| E4053 |  | The whole board's sheet is made ready before the view tips (N1461). Through the lens the far ground falls back on the coarsest sheet, the wh |  |
 
 ## ground
 

@@ -251,6 +251,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2881** A kept picture slides (v154; Albert, Dec 8 20:19: "Finding what's the biggest offender and figure ou · D363 (N287, N334)
 - **E2900** A kept picture drawn again in strips (v162; D363 bands; Albert, Dec 8 2026 19:55: frame rate is crit · D363 (N287, N334)
 - **E893** a sheet (a cel of the old cartoon): a picture a margin larger than the screen, slid pixel for pixel 
+- **E4052** The one spare sheet is not kept by a sheet the view has left (found on the published v333 page, N146 · N1461
 - **E889** the land sheet slid by the camera's move since it was drawn: a pan costs one copy, not a new land; d
 - **E968** while a pinch moves, the land sheet is stretched to the new zoom instead of drawn again; once the zo
 - **E3536** A kept picture is stretched, and then painted again in bands, while the zoom is within twice or half
@@ -265,6 +266,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3881** the land's timer rests while nothing lies on it (Dec 28; D363 rest, Claude's call for him to overtur · D363 (N287, N334) · N965
 - **E880** the land kept while the camera holds still: one copy drawn back instead of the ground, the meadow, t
 - **E3983** prints (Albert, N1399): a foot, a hoof or a pair of wheels leaves its mark at each step in snow or m · N1399 · G11 (N271, N1171, N1242) · D774 (N1399, N1403)
+- **E4053** The whole board's sheet is made ready before the view tips (N1461). Through the lens the far ground  · N1461 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
 - **E3238** The frame's draw and over events and the match's start event are each run guarded (each), so one han
 - **E975** the mist and the fog of war share one sheet, the mist painted under the fog, so the screen takes one
 - **E71** The brushes (preview 49, 18-figures.js): a polygon, an ellipse, a line, two gradients; g is the canv

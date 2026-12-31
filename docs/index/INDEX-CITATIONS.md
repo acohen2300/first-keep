@@ -1362,3 +1362,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1458** [science] A star's height and bearing (US Naval Observatory, Computing Altitude and Azimuth from Greenwich Apparent Side → named by no entry
 - **N1459** [web] Two of the lens's stars checked against their pages (Wikipedia, Dubhe and Merak, read Dec 31 2026 in the searc → D779
 - **N1460** [note] The lens built into the game and looked at, Dec 31 2026 (Claude; his match on v330 loaded at 35:40 and 36:40 o → D779
+- **N1461** [note] The published v333 page driven by real touches with the game's own loop running, Dec 31 2026, about 11:10 (Cla → named by no entry
