@@ -81,9 +81,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **QCT** (The board (floor 1)) Lightning through the year: in a storm, the mean seconds between strikes = the summer interval × share(summer) → N243 · used by D113
 - **QCU** (The board (floor 1)) A flame's glow on the ground: brightness E(d) = p ÷ (d² + s²), the inverse-square law with the source's size s → N246 · used by D317
 - **QCV** (The board (floor 1)) A flame's flicker: a buoyant flame puffs at f = 1.5 ÷ √D (D its base across in metres, f in Hz; a torch's 8 cm → N309, N307 · used by D317
-- **QBO** (The board (floor 1)) The blow: damage = blow × wear × shape × temper × hunger × counter, and on a soldier × the armour share (D228) → N69, N188 · used by D138, D141, D143, D221, D232
+- **QBO** (The board (floor 1)) The blow: damage = blow × wear × shape × temper × hunger × counter, and on a soldier × the armour share (D228) → N69, N188 · used by D138, D141, D143, D221, D232, D777, D778
 - **QBP** (The board (floor 1)) Upkeep: every unit of a side eats D131 × its share (its Upkeep, D211, × (1 + Σ research shares), QCA) a day fr → N170, N171 · used by D131, D211, D212, D467
-- **QBQ** (The board (floor 1)) The break: 20 in 100 lost is where an attacker has been held to give up, 40 for a defender, and a unit counts  → N76, N1024, N967 · used by D142
+- **QBQ** (The board (floor 1)) The break: 20 in 100 lost is where an attacker has been held to give up, 40 for a defender, and a unit counts  → N76, N1024, N967 · used by D142, D776
 - **QBR** (The board (floor 1)) The score: people and army held at their cost, finished buildings standing at theirs, research paid (the ages  → N75 · used by D135
 - **QBS** (The board (floor 1)) Wounded balance: lost = 1 − health ÷ most health, read as blood lost. Under D167's class III edge (0.30) the b → N77, N78, N80 · used by W1, W2, W3, W4, W5, W17, W18, W23, W31, D167, D168, D728
 - **QBT** (The board (floor 1)) Impact: a blow sends the struck one off at v = m_s · v_s ÷ (m_s + m_t), the perfectly inelastic collision, whe → N81, N82, N83, N18 · used by G5, G6, G7, G8, W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W13, W14, W17, W18, W19, W20, W21, W22, W23, W31, W32, W33, W34, D166, D168, D249, D458, HC3
@@ -1324,3 +1324,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1420** [history] The Gerousia of Sparta (Wikipedia, Gerousia; read Dec 30 2026 in the search's extract): twenty-eight elders of → J26
 - **N1421** [history] Thucydides 7.34, the sea fight off Erineus, 413 BC (Dale's translation, Perseus; read Dec 30 2026 in the searc → D138, UB13, P82, J7
 - **N1422** [history] The throne of Apollo at Amyclae, by Sparta (Pausanias 3.18.9 to 3.19.2, Perseus; Warwick, Sanctuary of Apollo, → J7, J26
+- **N1423** [history] How much of an army had fallen when it broke, gave up or was destroyed, one battle a people (all read Dec 30 2 → D776, J7, J26
+- **N1424** [history] What each people was best and worst at in war (read Dec 30 2026 in the search's extracts). ROME: the foot was  → D777, O254, O255, O256, O257, O258, O259, O279, O280, O281, J26
+- **N1425** [design] Albert, Dec 30 2026, 06:15: "Right now all peoples are about the same… but I want to make some better than oth → D309, D776, D777, D778, O254, O255, O256, O257, O258, O259, O279, O280, O281, J9, J26, J65
+- **N1426** [history] Herodotus 7.60 to 7.99 (Godley's translation, Thayer's site, penelope.uchicago.edu; and the list of the chapte → D778

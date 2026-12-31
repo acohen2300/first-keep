@@ -191,9 +191,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1591** one side's remembered stats, one row a unit: stat keeps each number under its name, statRow keeps th
 - **E2400** fromKnown(make, code, side) remembers anything worked out from what a side has learned, in that side
 - **E2403** the shells never change in a match, so a class's kinds (KINDS, in book order) and the kind each civi
+- **E3996** All nations, a hazard (v328, D778; Albert, N1425: "a mode that takes the best units from each civ an · D778 (N1425, N1426) · N1425 · N1426
 - **E369** the Unit shell's classes: a class's kinds in book order; what a building trains (D133: a shell, or a · D133 (N114, N176, N194, N195, N198, N385, N967) · D130 (N160)
 - **E370** a kind's ranks (Mid's tiers): the steps whose rank names it, learned, in book order, give its level 
-- **E3441** The ranks of a line come in the order history gives (P16; N770: "let history decide"). The Spearman' · P16 (N150) · N770 · J7 (N160, N161, N170, N176, N195, N198, N222, N223, N225, N234, N760, N761, N576, N577, N693, N762, N763, N771, N772, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1102, N1103, N1104, N1105, N1106, N1101, N1107, N1108, N1109, N1110, N1111, N1112, N1113, N1114, N1115, N1116, N1117, N1118, N1119, N1120, N1134, N1052, N177, N1135, N1136, N1137, N1138, N1139, N1140, N1141, N1142, N1143, N1144, N1145, N996, N1146, N1147, N1148, N1058, N1149, N1150, N1151, N1152, N1153, N1154, N1155, N1174, N1175, N1176, N1177, N1178, N1179, N1180, N1181, N1182, N1183, N1184, N1198, N1199, N1195, N1200, N1201, N1202, N1203, N1204, N1205, N1206, N1207, N1208, N1209, N1210, N1211, N1212, N1213, N1214, N1215, N1216, N1225, N1350, N1268, N1351, N1352, N1353, N602, N1354, N1309, N1355, N1317, N1276, N1356, N1281, N1357, N1280, N1314, N1025, N200, N1271, N1284, N1002, N997, N572, N1020, N1009, N983, N1358, N1273, N1288, N1301, N1269, N1289, N1306, N1312, N1267, N1066, N1254, N1275, N1359, N1360, N1296, N1297, N1064, N1283, N1279, N1282, N1286, N1277, N29, N857, N1361, N1291, N1362, N992, N1304, N1363, N1364, N1365, N1366, N1332, N1324, N1367, N1368, N1369, N1370, N1338, N1325, N1326, N1328, N1329, N1371, N1372, N1076, N1292, N1327, N1340, N1373, N1374, N1336, N1323, N1236, N1221, N1337, N1318, N1293, N1334, N1331, N1319, N1335, N1343, N1342, N30, N1303, N204, N825, N830, N777, N280, N716, N1409, N1410, N1411, N1412, N1413, N1414, N1415, N1416, N1417, N1418, N1419, N1421, N1422)
+- **E3441** The ranks of a line come in the order history gives (P16; N770: "let history decide"). The Spearman' · P16 (N150) · N770 · J7 (N160, N161, N170, N176, N195, N198, N222, N223, N225, N234, N760, N761, N576, N577, N693, N762, N763, N771, N772, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1102, N1103, N1104, N1105, N1106, N1101, N1107, N1108, N1109, N1110, N1111, N1112, N1113, N1114, N1115, N1116, N1117, N1118, N1119, N1120, N1134, N1052, N177, N1135, N1136, N1137, N1138, N1139, N1140, N1141, N1142, N1143, N1144, N1145, N996, N1146, N1147, N1148, N1058, N1149, N1150, N1151, N1152, N1153, N1154, N1155, N1174, N1175, N1176, N1177, N1178, N1179, N1180, N1181, N1182, N1183, N1184, N1198, N1199, N1195, N1200, N1201, N1202, N1203, N1204, N1205, N1206, N1207, N1208, N1209, N1210, N1211, N1212, N1213, N1214, N1215, N1216, N1225, N1350, N1268, N1351, N1352, N1353, N602, N1354, N1309, N1355, N1317, N1276, N1356, N1281, N1357, N1280, N1314, N1025, N200, N1271, N1284, N1002, N997, N572, N1020, N1009, N983, N1358, N1273, N1288, N1301, N1269, N1289, N1306, N1312, N1267, N1066, N1254, N1275, N1359, N1360, N1296, N1297, N1064, N1283, N1279, N1282, N1286, N1277, N29, N857, N1361, N1291, N1362, N992, N1304, N1363, N1364, N1365, N1366, N1332, N1324, N1367, N1368, N1369, N1370, N1338, N1325, N1326, N1328, N1329, N1371, N1372, N1076, N1292, N1327, N1340, N1373, N1374, N1336, N1323, N1236, N1221, N1337, N1318, N1293, N1334, N1331, N1319, N1335, N1343, N1342, N30, N1303, N204, N825, N830, N777, N280, N716, N1409, N1410, N1411, N1412, N1413, N1414, N1415, N1416, N1417, N1418, N1419, N1421, N1422, N1423)
 - **E2402** every unit's picture asks its rank and kit every frame: both counts are kept per side and kind (E240
 - **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
 - **E2994** a unit's look from his pictures (v193; N683). lookPic: the look of the unit's kind, then the woman's · N683
@@ -411,7 +412,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1042** the health door: every loss of health (a blow, fire, sabotage, a charge's trample, a flood, a sinkho · P3 (N150, N176)
 - **E3764** A unit set back on the board is told (v258; N910): place() records it at the one door for errors (E6 · N910
 - **E3762** A unit cannot stand off the board, and the camera cannot be sent nowhere (v257; Albert, Dec 25 20:32 · N910
-- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979, N1425)
 - **E2917** The ferry (v167; Albert, Dec 8, N642: a transport; an Islands map once a boat carries people). It is · N642 · N644 · D481 (N640, N642, N643, N644, N263, N1122)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
 - **E93** a path of one tile (already there) walks to its middle: no step past the end
@@ -1200,7 +1201,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1211** which card shows: ice, war, a crew, my building, any other subject, then Build or Jobs
 - **E1441** the mold's top line: the hint over it (not in War), the ice reading on the ice card, the tab row Hom
 - **E1213** under the line the control row and the tile row; empty rows keep their height so Home and War never 
-- **E735** the hammer carries the receding brown ring for every site going up (the mean of their progress; Albe · D309 (N205)
+- **E735** the hammer carries the receding brown ring for every site going up (the mean of their progress; Albe · D309 (N205, N1425)
 - **E202** the top bar: Albert's two ribbons. The stores, sound, play, mail; the age, the clock, people, idle, 
 - **E203** Relations and Misfits: one row a people: who and where they stand, (a bribe for misfits), the three 
 - **E2201** the Relations card's wild rows are the Sides book's group names (I5), in its order; whoOf reads each · I5 (N198)
@@ -1228,6 +1229,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E730** the Build card as Base's: opening it reads the middle of the view and opens the tab of what fits the
 - **E3222** A new match forgets the last match's answer about ice and its own choice to keep it, and Rival mode 
 - **E872** the Start page's Fog of war: off, every side sees all (one rule for all)
+- **E3996** All nations, a hazard (v328, D778; Albert, N1425: "a mode that takes the best units from each civ an · D778 (N1425, N1426) · N1425 · N1426
 - **E817** the small pop-ups on the map (a quick attack on bare ground, the ice's clear, the villager's square)
 - **E821** one tap listener for the whole screen (Albert, Nov 9): every button with a verb answers wherever it 
 - **E2683** A finger on a button is kept by its pointer: a second finger touching the map or lifting no longer c
@@ -1380,6 +1382,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E676** a unit is trained at the first building that trains it (or the kind it replaces), as Mid gives each 
 - **E677** a rule's numbers and names are filled from the books: {D:path} a measurement, {S:code} a shell's nam
 - **E678** Mid's guideModel, field for field, on v100's tables (a building's menu is its Build tab, else why it
+- **E3995** the Guide tells what each people is given in words and numbers and how long its men stand, with the  · N1405
 - **E679** History (Mid's yearOf, histRows, histText): a step's date as a year (BC below none; an era by name; 
 - **E680** the Guide as Markdown (Mid's guideMd): one table a part, its headings from the words, a bar in a cel
 - **E1122** Help, a card in the dock (N387, mock 7): one function a tab, each giving its body and what the readi · N387
@@ -1462,6 +1465,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1520** the line a train order goes to (N480): the tapped building's own while it has room, else the least b · N480
 - **E3779** Each building's line is its own (v269; Albert, Dec 26 2026, 07:03, N920: "Tap a range, tap spawn 10  · N920 · N480
 - **E1030** one schedule for everything that waits its turn in a building (Decisions Nov 11, #19): for each item
+- **E3996** All nations, a hazard (v328, D778; Albert, N1425: "a mode that takes the best units from each civ an · D778 (N1425, N1426) · N1425 · N1426
 - **E3585** P33 items 186 and 188: the Mill's Water wheel is researched only with a Mill by flowing water, a riv · P33 (N150, N176)
 - **E3701** A research is refused when the line it would join is full (the review of Dec 24, finding M11; N890). · N890
 - **E220** the jobs (SM Gather): a villager's job is the yield it works; counts are read, not kept
@@ -1541,7 +1545,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2946** (N673: "it's difficult to get off") where the land the ferry was sent at is farther than people can  · N673
 - **E3655** A boat the tide leaves on the sand is told so (his question, Dec 23, N864: "do boats run ashore?"; f · N864
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
-- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979, N1425)
 - **E2949** (N673: "It's difficult to load") when a ferry comes to rest, everyone sent to board it is looked at  · N673
 - **E3612** The fire ship (P35 item 179; Albert, Dec 21, N797: 'a fire ship is a boat set burning and let go', a · P35 (N188) · N797 · N842 · N846 · D736 (N846, N842, N1157)
 - **E3015** the sum, once a second for every boat afloat (v194; N684): water in less water bailed; she founders, · N684 · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019, N1023, N1101)
@@ -1792,6 +1796,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E382** a side knows a step of research by its key
 - **E383** the player's three squads (Mid's battalions): each one's plan by class, its shape, temper and intent
 - **E3600** P18, the standing order to send the wounded back (Claude's call in the record of Dec 21, his to over · P18 (N150)
+- **E3992** how long each people's men stand (v328, D776; Albert, N1425, N1405): the drain a fallen man puts on  · D776 (N1425, N1423) · N1425 · N1405 · D142 (N76, N1024, N967)
 - **E2662** Courage on the War card's Mode (N565, D452): a soldier's share of a loss or of being outnumbered; Fo · N565 · D452 (N565)
 - **E2663** Formation from the War card's Mode (N565): Specialty gives each class its own shape (D453), Wide its · N565 · D453 (N565, N591, N716, N603)
 - **E2792** Broken soldiers and orders (Albert, Dec 2 05:42, N599): an attack order leaves a soldier who has bro · N599
@@ -1957,7 +1962,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2961** (N676: "Held men on a move can fire or kill enemies on their way to the hold point"; "A man who fire · N676
 - **E3927** war boats sent together lie in line (D768; N1010, N1011). Until v312 each took the free water tile n · D768 (N950, N967, N1010, N1011) · N1010 · N1011
 - **E3928** Retreat takes picked war boats to the nearest Dock of theirs they can reach, by the way a holed boat
-- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979)
+- **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979, N1425)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
 - **E396** a soldier's day (Mid's solTick): nerve, healing by a shelter (QP), its drill; it keeps its foe while · QP (N16) · D238 (N188, N36, N37, N983, N1009) · D132 (N114, N164)
 - **E408** a charge spent: the pace drops to D249 slow and settles back to the walker's own (QP, N16); while it · D249 (N190, N191, N16, N82, N572, N72) · QP (N16) · N16
@@ -2202,8 +2207,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2673** A computer's build goal asks its gatherers for what the build loop waits for: the larger of the pric
 - **E3988** a computer learns from its dead within the match (Albert, N1405; D775, N1407). Until v325 it trained · N1405 · D775 (N1405, N1407) · N1407
 - **E3989** he is told what a rival has learned, when what kills it most has changed since it last came at him
+- **E3994** the price a computer weighs a soldier by is its own side's, with its people's bonus and research on 
 - **E1405** the class it likes this match (D390): with no foe in sight every other soldier is of it, the turns b · D390 (N460, N202)
 - **E3960** the best soldier he can train now against the enemies in his sight: the same reckoning a computer us
+- **E3993** a computer likes the class its people is best at (D777, N1424): until v328 the class was drawn by lo · D777 (N1425, N1424) · N1424
 - **E528** the counter (QCN, Mid's bestCounter): among the soldiers it can train now, the best answer to what i · QCN (N202)
 - **E3974** once a side of the pact has half its army it chooses its soldiers by what each is worth against his,
 - **E529** a computer's turn, every D304 react s (Mid's think), in Mid's order: a site nobody raises, homes, dr · D304 (N202)

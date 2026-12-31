@@ -1,5 +1,20 @@
-# Build (v327's record)
-e3a7e17
-RULINGS.md
+# Build (v328: how long each people stands, best and worst, balance, All nations)
+7bdf67e
 LIST.md
-tools/kept.json
+ai.js
+books/citations.js
+books/comments.js
+books/measure.js
+books/screen.js
+books/tech.js
+books/words.js
+combat.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+econ.js
+index.html
+menu.js
+tools/build.txt
+tools/check.py
