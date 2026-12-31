@@ -15,7 +15,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **QK** (Climate) Visibility: V = −ln(0.02) ÷ β = 3.912 ÷ β, β (km⁻¹) the sum over what is in the air, each as NOAA's CALVIS giv → N10, N210, N245 · used by D229
 - **QL** (Climate) Lightning: flashes ≥ 0.34 s apart, no more than three in a second (N11); thunder delay = distance / 340 m/s (N → N11, N89 · used by D112
 - **QM** (Climate) Random events: wait = −mean · ln U; chance a step = 1 − e^(−rate · dt) → N12 · used by D181, D308, D309, D310, D311, HX4
-- **QN** (Ground and impacts) Walking cost: the terrain factor η = (1 + a·mud + b·snow) × the woods' η where trees stand (D360) (Pandolf's η → N13 · used by G13, D106, D224
+- **QN** (Ground and impacts) Walking cost: the terrain factor η = (1 + a·mud + b·snow) × the woods' η where trees stand (D360) (Pandolf's η → N13 · used by G13, G14, G15, D106, D224
 - **QO** (Ground and impacts) Melt: degree-day, melt = k (T − 0); rain on snow faster → N14, N15 · used by D108
 - **QP** (Ground and impacts) Settle: x(t) = L + (x0 − L) e^(−t/τ) (wetness, healing, decay, nerve, loyalty) → N16 · used by D104, D231, D237, D249, D268, D271, D279, D283, D294
 - **QQ** (Ground and impacts) Ice growth: thickness ∝ √(freezing degree-seconds) → N17 · used by D350, D225
@@ -34,7 +34,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **QAD** (Work and economy) Spoilage: Q = Q0 e^(−k t); at each season's turn the store loses ⌊Q (1 − e^(−k))⌋, k = −ln(1 − D217's year) ×  → N32, N33 · used by D217
 - **QAE** (Work and economy) Price: P = P0 (Q / Q0)^(−1/ε); the price a side meets is that to the power of its band (D239, the Han granary  → N34 · used by D270, D271
 - **QCA** (Work and economy) Effects: a kind's number = (base + Σ flat adds) × (1 + Σ boosts) × (1 − c1) × (1 − c2) …: boosts added, never  → N154, N155, N156, N176, N185 · used by D199, D228, D234, D239, D354, O1, O2, O3, O4, O5, O6, O7, O8, O9, O10, O13, O11, O12, O14, O15, O16, O17, O18, O19, O20, O21, O22, O23, O24, O25, O26, O27, O28, O29, O30, O31, O32, O33, O34, O35, O37, O36, O38, O39, O40, O41, O42, O43, O44, O45, O46, O47, O48, O49, O50, O51, O52, O53, O54, O55, O56, O57, O58, O59, O208, O60, O209, O61, O62, O63, O64, O66, O65, O67, O68, O69, O70, O71, O72, O74, O73, O75, O76, O77, O79, O78, O80, O200, O81, O82, O83, O84, O85, O87, O86, O88, O89, O90, O91, O92, O93, O94, O95, O96, O97, O99, O98, O100, O101, O102, O103, O125, O104, O105, O106, O107, O108, O109, O110, O111, O112, O113, O114, O115, O116, O117, O118, O119, O120, O121, O122, O123, O124, O126, O127, O128, O129, O130, O131, O132, O133, O134, O135, O136, O137, O138, O139, O140, O141, O142, O143, O144, O145, O146, O148, O149, O151, O260, O261, O152, O153, O154, O155, O156, O157, O158, O159, O160, O161, O162, O163, O164, O165, O166, O167, O168, O169, O170, O171, O172, O173, O174, O175, O176, O177, O178, O179, O180, O181, O182, O183, O184, O185, O186, O187, O188, O189, O190, O191, O192, O193, O194, O195, O196, O197, O198, O223, O224, O225, O226, O199, O201, O202, O205, O206, O207, O210, O211, O212, O213, O214, O215, O216, O217, O218, O219, O220, O221, O222, O227, O228, O229, O230, O231, O232, O233, O234, O235, O237, O236, O238, O239, O242, O240, O241, O243, O244, O245, O246, O247, O248, O249, O250, O251, O252, O253, O254, O255, O256, O257, O258, O259, O262, O263, O264, O265, O266, O267, O268, O269, O270, O271, O272, O273, O274, O275, O276, O277, O278, O279, O280, O281
-- **QCB** (Work and economy) Pace: Pandolf, Givoni & Goldman's walking cost M = 1.5W + 2(W + L)(L/W)² + η(W + L)(1.5V² + 0.35VG), W the bod → N13, N181, N19, N179, N185 · used by G9, G10, W1, W2, W3, W4, W5, W6, W17, W18, W23, W24, W31, D224, D247, D355, O81, O84, O85, O87, O86, O106, O107, O110, O112, O113, O114, O131
+- **QCB** (Work and economy) Pace: Pandolf, Givoni & Goldman's walking cost M = 1.5W + 2(W + L)(L/W)² + η(W + L)(1.5V² + 0.35VG), W the bod → N13, N181, N19, N179, N185 · used by G9, G10, W1, W2, W3, W4, W5, W6, W17, W18, W23, W24, W31, W35, D224, D247, D355, O81, O84, O85, O87, O86, O106, O107, O110, O112, O113, O114, O131
 - **QCI** (Work and economy) Standing spots: each stands on a spot of its own d apart (0.6 m, a standing body's breadth, D196): n of them o → N165, N608 · used by D196
 - **QCJ** (Work and economy) Separation: two closer than d part along the line between them to d, each moved by the other's share of their  → N163, N167 · used by D196, D377
 - **QCK** (Work and economy) Mending: each villager mends M ÷ (k × T) health a second, M the building's health, T its build time (D125), k  → N168 · used by D201
@@ -177,7 +177,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N81** [science] Engineering ToolBox, Friction coefficients for common materials: rubber on dry concrete 0.6–0.85, on wet 0.45– → QBT, G5, G6
 - **N82** [science] Conservation of momentum; the perfectly inelastic collision v = m₁v₁ / (m₁ + m₂) (standard mechanics) → QBT, D249
 - **N83** [science] Sliding to rest under Coulomb friction: d = v² / (2 μ g) (standard mechanics) → QBT
-- **N84** [science] ICRP Publication 23 (1975) Report of the Task Group on Reference Man, Pergamon: Reference Man 70 kg, 170 cm, a → W1, D85
+- **N84** [science] ICRP Publication 23 (1975) Report of the Task Group on Reference Man, Pergamon: Reference Man 70 kg, 170 cm, a → W1, W35, D85
 - **N85** [science] Wolf Haven gray wolf facts; USGS NPWRC Estimating Big Game Weights (ND white-tailed deer): Wolf 36-50 kg (male → W3, W4, W5, MW3, MW4
 - **N86** [science] Hopkin, Musical Instrument Design, as given in Univ. Rochester PHY103 'Bars and bells' notes (opened Nov 21):  → HM1, HM2, HM3
 - **N87** [science] AmesWeb material density tables: Pure iron 7874; granite 2750, sandstone 2300, marble 2770; red oak 660, white → W12, W15, W16, R3
@@ -1300,7 +1300,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1396** [history] The chevauchee. Wikipedia, Chevauchee (read Dec 30 2026 in the search's extract): in the Hundred Years War the → named by no entry
 - **N1397** [history] War of the League of Cambrai (Wikipedia, read Dec 30 2026 in the search's extract). 1508: the Pope, France, th → D773
 - **N1398** [design] Albert, Dec 30 2026, 12:01: "You know they are allowed to fight each other. They can form a 2 way alliance. Or → D773
-- **N1399** [design] Albert, Dec 30 2026, 07:22: "Don't forget the footprints in snow and next we have to tackle mud and rain and f → C84, G13, D774
+- **N1399** [design] Albert, Dec 30 2026, 07:22: "Don't forget the footprints in snow and next we have to tackle mud and rain and f → C84, G13, G14, D774
 - **N1400** [science] Snow underfoot. Richmond, Potter, Looney and Santee, Terrain coefficients for predicting energy costs of walki → G13
 - **N1401** [science] Bekker's law of pressure and sinkage, p = (kc/b + kphi) z^n, with n about 0.6 for clay and 1.2 for sand (as us → G13
 - **N1402** [source] Baker's table of draught, given in a farm manual of the University of Wisconsin's library (read Dec 30 2026 in → G13
@@ -1328,3 +1328,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1424** [history] What each people was best and worst at in war (read Dec 30 2026 in the search's extracts). ROME: the foot was  → D777, O254, O255, O256, O257, O258, O259, O279, O280, O281, J26
 - **N1425** [design] Albert, Dec 30 2026, 06:15: "Right now all peoples are about the same… but I want to make some better than oth → D309, D776, D777, D778, O254, O255, O256, O257, O258, O259, O279, O280, O281, J9, J26, J65
 - **N1426** [history] Herodotus 7.60 to 7.99 (Godley's translation, Thayer's site, penelope.uchicago.edu; and the list of the chapte → D778
+- **N1427** [science] Where the wind lays snow. The maximum upwind slope, Sx: the steepest rise of the ground upwind of a place is a → G14
+- **N1428** [science] Snow on steep ground. From 60 to 90 degrees snow sluffs often and in small amounts; from 50 to 60 loose snow s → G14
+- **N1429** [science] How snow settles. The common model of land surface schemes lets a cover's density rise toward 300 kg a cubic m → G14
+- **N1430** [science] Why the first snow melts. The daily wave of heat goes into soil with a damping depth of 11.7 cm, and comes to  → G14
+- **N1431** [science] The weight of soaked cloth. The American overcoat of the Second World War grew by about 3.6 kg when wet (R. Or → W35
+- **N1432** [science] Where water stands. What rain cannot sink in gathers on the ground and fills the small hollows; ground soaked  → G15

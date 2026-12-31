@@ -54,6 +54,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E27** a wandering line (QAZ) from a to b, pinned at both ends; null when any point fails ok · QAZ (N60, N1035, N1039)
 - **E28** a channel: discs along a line; w the half-width, deep the bed; the bank falls over D32 · D32 (N112, N303, N304)
 - **E1259** the smallest-first queue, one home: the roads' search and the water's flood
+- **E4003** water that runs and pools (G15, N1432). When the land is made, each closed hollow is measured from i · G15 (N1432) · N1432
 - **E1260** distance over the tiles from where src holds, out to lim
 - **E30** The home cove: every corner · the pond, a channel to the sea, a ford midway (his 'bridges', N407) · N407
 - **E2901** The kind of land (v163; D480, N637). MAPK names the kind a match is laid on; makeTerrain reads the n · D480 (N637) · N637 · D380 (N407, N402, N403, N404, N405, N62, N265, N60)
@@ -362,6 +363,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E88** the pace's books (QCB): its states and Pandolf's coefficients (D224), the friction a step needs (G9) · QCB (N13, N181, N19, N179, N185) · D224 (N13, N173, N185, N198, N281, N328, N345, N279, N20) · G9 (N179, N19, N173, N1243) · G10 (N174, N179, N173, N1246)
 - **E360** the ground under a walker as it steps toward the tile to (QN, QR): its mud (the marsh always), its s · QN (N13) · QR (N179, N178, N174, N18) · D225 (N17, N173, N14) · G9 (N179, N19, N173, N1243) · G8 (N18, N178, N1247) · G10 (N174, N179, N173, N1246)
 - **E3981** what snow costs goes on rising with its depth (G13, N1400); until v323 it stopped at ten centimetres · G13 (N1399, N1400, N1401, N1402, N401) · N1400
+- **E3999** settled and trodden snow (N1429, N1400). K.rho is the cover's density against water: new snow comes  · N1429 · N1400 · G13 (N1399, N1400, N1401, N1402, N401) · G14 (N1399, N1427, N1428, N1429, N1430)
+- **E4001** soaked cloth is carried (W35, N1431): the rain that falls fills it, dry air empties it, and mud adds · W35 (N1431, N84) · N1431 · QCB (N13, N181, N19, N179, N185)
 - **E361** QCB the pace: Pandolf's cost of walking solved for the speed, its power set by the walker's base (D8 · QCB (N13, N181, N19, N179, N185) · D86 (N71, N72, N73, N79, N170, N176, N198, N223, N225, N884, N1014, N1016, N1019, N1022, N893, N1056, N1057, N1059, N640, N644, N686, N1375, N1376, N1237) · QCA (N154, N155, N156, N176, N185) · D224 (N13, N173, N185, N198, N281, N328, N345, N279, N20) · QR (N179, N178, N174, N18)
 - **E3008** what the wind and the waves leave of a boat's pace (v194; QCW, QCX, QCY): the first number is the wi · QCW (N644, N685, N686, N688) · QCX (N686, N689) · QCY (N687)
 - **E3737** One function gives a unit's own number (D742; the paper's rule 4: one home): the shell's number, wit · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
@@ -545,6 +548,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2997** a built trap is drawn from his picture; a foe's trap that is seen still gets the game's mark over it
 - **E121** a find far out, from its look
 - **E122** Floor 6, climate (layer 130): one sky over the whole board (185 m across: one weather), acting on ev · D20 (N112) · D21 (N112) · D22 (N112)
+- **E3997** how the snow lies, from v329: this one place keeps the lying snow and the things it did not do (N139 · N1399
 - **E2280** the season names the ribbon shows, read once from the words book (J62) instead of typed here · J62 (N557)
 - **E862** the year's clock: the game's time from a start late in spring (D359), for seasons, leaves, the meado · D359 (N287, N1, N2)
 - **E2850** The day's phase since v141 (Albert, Dec 8 00:27: too much night, too often; D472): the seconds of a  · D472 (N620) · D341 (N240, N250)
@@ -563,6 +567,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E873** the fog drawn by Beer-Lambert: its veil 1 - e^(-beta x path), the path the fog layer or the camera's
 - **E713** visibility by CALVIS alone (QK): rain and snow enter as water content, rain by Marshall–Palmer, snow · QK (N10, N210, N245)
 - **E3636** Snow on the ground by real rates (Albert, Dec 15, N677: "It should be lifelike. Same rates. Same acc · N677 · N852 · D108 (N677, N852, N859, N860) · D229 (N9, N10, N180, N182, N183, N184, N186, N187, N185, N210, N211, N212, N213, N214, N282, N1185) · N859 · N860
+- **E4000** the ground's own warmth (K.gnd, N1430): it follows the air some hours behind, no higher than freezin · N1430
+- **E3998** snow laid by the wind (G14, N1427). Shelter is the steepest rise of the ground upwind, read once for · G14 (N1399, N1427, N1428, N1429, N1430) · N1427 · D353 (N265, N266, N267, N268, N270, N287, N1090)
 - **E378** QCL rain and snow rates, the wind, its gusts and the visibility (QK: Koschmieder over rain's and sno · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · QK (N10, N210, N245)
 - **E2856** The Market's mood (v144, D474, N621). A Market price is the going price of what is in stock, as befo · D474 (N621, N622, N1121, N34, N1124) · N621
 - **E3005** the sea's own wind (v194; D491 breeze; N684). The weather's wind blows only in a wet hour; at sea th · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952) · N684 · QCY (N687)
@@ -771,6 +777,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3841** the small map wears the fog of war (N943; found giving it its place: it drew the whole ground, so wi · N943 · D361 (N290, N287)
 - **E747** the mirage's dots on the small map, in the colour of what is coming
 - **E900** the ground's soil and paper (build n11): wet and snow on the ground for play, and the light, season,
+- **E4002** hollows stay wet longest, crests dry first (N265, D353's own figure for the wetness index): each til · N265 · D353 (N265, N266, N267, N268, N270, N287, N1090)
 - **E804** a tile's wetness by its wetness index and its snow by its drift: one home each for the step, the foo
 - **E805** a step's wear on the grass: the pressure of everything that walks there (body, mount, kit and the lo
 - **E800** made once a map: which tiles are grass, bare or other land; a micro-relief, and on it each tile's fl
@@ -779,6 +786,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E901** over the baked ground: the hills' sun and shade and the meadow's soft patches as one small soft pict
 - **E906** the flowers come up in new places each year; the pebbles stay where they lie
 - **E907** snow is one more paper sheet, in six steps: it lies where play's drift would cover the ground, hollo
+- **E4004** the cover's tracer, made light (v329): a row's whole stretch of covered tiles goes into the outline 
 - **E2865** No seams in the snow (v147). The sheet of snow is one path filled twice, once dark and shifted as it
 - **E3953** the snow's edge a touch softer in some places (Albert, Dec 30, N1384; D366 snow soft): two thinner s · N1384 · D366 (N301, N305, N304, N299, N264, N300, N1384)
 - **E908** glints on the water: a few short strokes that come and go
@@ -1099,6 +1107,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E996** the Stores card (Have, In, Out, On it over the last minute) and the Score card (each side's parts), 
 - **E3524** The Stores sheet's Net column (Albert, Dec 20, 13:19, his screenshot of the Stores sheet on v197: 'A
 - **E1274** the two tables a sheet can hold, Stores and Score: the columns are worked out here, the words come f
+- **E4001** soaked cloth is carried (W35, N1431): the rain that falls fills it, dry air empties it, and mud adds · W35 (N1431, N84) · N1431 · QCB (N13, N181, N19, N179, N185)
 - **E3017** the Weather sheet's eighth cost, Heavy seas (v194): which of his kinds of boat would fill on open wa
 - **E3931** the navy's new kinds (v313; Albert, Dec 24 08:23, N868: "Can we make newer war boats? Archer boats?  · N868 · N950 · N967 · UB4 (N1012, N1013, N1020, N644, N896, N685) · UB5 (N1014, N643, N896) · UB10 (N1019, N643, N896, N1237, N1026)
 - **E3012** the Weather sheet's row for the sea and its seventh cost (v194): the wind at sea with its arrow and 
@@ -1110,6 +1119,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3960** the best soldier he can train now against the enemies in his sight: the same reckoning a computer us
 - **E3961** the signals: a low row above the bar, only while nothing is picked and no menu is open, one part for
 - **E3965** a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in · N1389 · SN113 (N1389, N1390) · D771 (N1389)
+- **E3998** snow laid by the wind (G14, N1427). Shelter is the steepest rise of the ground upwind, read once for · G14 (N1399, N1427, N1428, N1429, N1430) · N1427 · D353 (N265, N266, N267, N268, N270, N287, N1090)
+- **E4003** water that runs and pools (G15, N1432). When the land is made, each closed hollow is measured from i · G15 (N1432) · N1432
 - **E1273** the sheets as shells: each sheet is a list of parts in the Screen book (SN56), and SHEET holds one m · SN56 (N428, N1385)
 - **E1121** what to build, told on the cell (N386): top, the trained kind of your side that scores highest over  · N386 · SN45 (N386, N627, N638)
 - **E1116** the card's helpers: up, your building and finished; info, a cell that only tells; docked, the thing  · N385

@@ -1338,6 +1338,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1424 |  | What each people was best and worst at in war (read Dec 30 2026 in the search's extracts). ROME: the foot was the mainstay, the legion's own | opened |
 | N1425 |  | Albert, Dec 30 2026, 06:15: \Right now all peoples are about the same… but I want to make some better than others in their own areas of expe | opened |
 | N1426 |  | Herodotus 7.60 to 7.99 (Godley's translation, Thayer's site, penelope.uchicago.edu; and the list of the chapters at reed.edu, humanities 110 | opened |
+| N1427 |  | Where the wind lays snow. The maximum upwind slope, Sx: the steepest rise of the ground upwind of a place is a simple but reasonable stand-i | opened |
+| N1428 |  | Snow on steep ground. From 60 to 90 degrees snow sluffs often and in small amounts; from 50 to 60 loose snow slides are frequent; from 45 to | opened |
+| N1429 |  | How snow settles. The common model of land surface schemes lets a cover's density rise toward 300 kg a cubic metre with a time constant of 1 | opened |
+| N1430 |  | Why the first snow melts. The daily wave of heat goes into soil with a damping depth of 11.7 cm, and comes to a depth z later by z over that | opened |
+| N1431 |  | The weight of soaked cloth. The American overcoat of the Second World War grew by about 3.6 kg when wet (R. Orr, The history of the soldier' | opened |
+| N1432 |  | Where water stands. What rain cannot sink in gathers on the ground and fills the small hollows; ground soaked to the top lies most often in  | opened |
 
 ## colours
 
@@ -3544,6 +3550,14 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3994 |  | the price a computer weighs a soldier by is its own side's, with its people's bonus and research on it (until v328 the common price, so chea |  |
 | E3995 |  | the Guide tells what each people is given in words and numbers and how long its men stand, with the battle it is from (Albert, N1405: \we mu |  |
 | E3996 |  | All nations, a hazard (v328, D778; Albert, N1425: \a mode that takes the best units from each civ and throws it against you\; N1426): every  |  |
+| E3997 |  | how the snow lies, from v329: this one place keeps the lying snow and the things it did not do (N1399, line 46 of the list): it drifts (E399 |  |
+| E3998 |  | snow laid by the wind (G14, N1427). Shelter is the steepest rise of the ground upwind, read once for each of the two ways the wind can blow, |  |
+| E3999 |  | settled and trodden snow (N1429, N1400). K.rho is the cover's density against water: new snow comes in at G13's fresh and the whole settles  |  |
+| E4000 |  | the ground's own warmth (K.gnd, N1430): it follows the air some hours behind, no higher than freezing under snow. The first flakes on warm g |  |
+| E4001 |  | soaked cloth is carried (W35, N1431): the rain that falls fills it, dry air empties it, and mud adds to it where the ground is mud. It joins |  |
+| E4002 |  | hollows stay wet longest, crests dry first (N265, D353's own figure for the wetness index): each tile dries at its own time, the land's mean |  |
+| E4003 |  | water that runs and pools (G15, N1432). When the land is made, each closed hollow is measured from its bed to its brim, and each tile in it  |  |
+| E4004 |  | the cover's tracer, made light (v329): a row's whole stretch of covered tiles goes into the outline as one strip along the ground's own heig |  |
 
 ## ground
 
@@ -3558,6 +3572,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | G11 | (Dec 29, the sources' check: a horse's print 0.017 m², the middle of seven measured, and an elephant's 0.12 is right, N1171; an ox's 0.009, N1242; a man's and t | {person: {area: 0.026, feet: 1}, horse: {area: 0.017, feet: 2}, engine: {area: 0.008, feet: 4}, elephant: {area: 0.12, feet: 2}, deer: {area | N271; N1171; N1242 |
 | G12 | a meadow's topsoil: it gives way past its precompression stress, pa pascals dry, less by soft at full wetness; past it a step wears the grass by the log of the  | {pa: 10000, soft: 0.5} | N271; N272; N1250 |
 | G13 | how deep whoever walks sinks, and what it costs (Albert, Dec 30, N1399; E3980, E3981). Mud: a man sinks man cm in full mud, the depth whose cost is the swampy b | {man: 10, soil: 20, n: 0.6, wheel: 3, wheels: [UT2, UT4, UM10], flat: 0.3, cm: 0.08, fresh: 0.1, trod: 1.186, mm: 0.1} | QN; N1399; N1400; N1401; N1402; N401 |
+| G14 | how the snow lies (v329; Albert, Dec 30, N1399: "melting.. sliding.. drag., friction.. weight and mass for the weather"; and of the look of it, "The snow was 99 | {lift: 7.7, steps: 4, wide: 3, cv: 0.35, end: 3, old: 0.3, settle: 100, lag: 3.3, eats: 0.63} | QN; N1399; N1427; N1428; N1429; N1430 |
+| G15 | water standing in the hollows (v329, E4003; the list's line 46: "water that runs and pools"). The places are the land's own: every closed hollow of six tiles or | {sinks: 10, runs: 0.2, most: 60, steps: 8} | QN; N1432 |
 
 ## laws
 
@@ -3699,6 +3715,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | W32 | a great bombard's barrel, on its carriage (W6, 1,000 kg): Mons Meg weighed nearly 7,000 kg and took a hundred workmen and a team of oxen to move (N1253); 1,000  | {kg: 6000} | QBT; N1253; N1059 |
 | W33 | a laden wagon without its driver: the Theodosian Code let one carry some 500 kg, and a Roman wagon, its load and its driver came to about a tonne (N1254); a pac | {kg: 930} | QBT; N1254 |
 | W34 | a ballista's bolt: 5 to 6 lb, 2.3 to 2.7 kg, thrown 450 to 500 yards by the largest engines of the ancients, which needs some 65 m/s (N1168, an estimate and no  | {kg: 2.5, blow: {kg: 2.5, mps: 65}} | QBT; N1168 |
+| W35 | soaked cloth, on everyone who walks or rides (v329, E4001, N1431): rain, the kilograms of water a coat takes up; mud, the kilograms more where the ground is mud | {rain: 3.6, mud: 2.8, mm: 12, dry: 4.45} | QCB; N1431; N84 |
 
 ## measure
 
@@ -5025,7 +5042,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J60 | the building card's words (Design 13, N390): say, the button's word for the chosen cell's verb (go for any other); cancel, the button on a cell at work; noIdle  | {say: {train: Train, research: Learn, ageUp: Learn, pick: Place, sell: Sell, sellK: Sell, buy: Buy, zeal: Call, muster: Muster, fromCard: Bu | N390 |
 | J61 | the mold's words (Design 14, N391): the Jobs / Build toggle, the left word of a card that plants (all fields) or builds, the villager card's buttons (Dismiss ta | {modes: [Jobs, Build], warTab: War, build: Build, go: Go, cancel: Exit, dismiss: Dismiss, ladder: Ladder, mine: Mine, alight: Fire ship, sto | N391; N410; N414; N433; N465; N556; N565; N600; N979; N1028; N1405 |
 | J62 | the clock's season names, in the order of the year from spring (index.html's seasonName, for the ribbon; they were typed in the code, N557) | [Spring, Summer, Autumn, Winter] | N557 |
-| J63 | the Weather sheet (Albert, Dec 8 2026 00:27: "We will need a time / season / weather / precipitation/ wind vane and weather legend"; 00:31 and 00:36: every pena | {title: Weather, day: {season}, day {d} of {n} · {clock}, rows: {air: Air, sky: Sky, wind: Wind, sea: At sea, snow: Snow lying, ice: Ice, ah | N620; N684; N771; N1197; N1222; N1055 |
+| J63 | the Weather sheet (Albert, Dec 8 2026 00:27: "We will need a time / season / weather / precipitation/ wind vane and weather legend"; 00:31 and 00:36: every pena | {title: Weather, day: {season}, day {d} of {n} · {clock}, rows: {air: Air, sky: Sky, wind: Wind, sea: At sea, snow: Snow lying, ice: Ice, po | N620; N684; N771; N1197; N1222; N1055 |
 | J64 | the exchange sheet (Albert, Dec 7 2026: "Make it exciting - stock market like ... Rowdy. Fun. Engaging. Dynamic. Playful."): the board's marks (a ware's price a | {title: The exchange, open: Prices, at: {pct}%, arrow: [▼, •, ▲], line: {name} stands at {pct}% of its usual price{why}., because: : , and:  | N622 |
 | J65 | (Albert, Dec 8 2026, N645: a sentence for each research, "Looks pretty good") what each research does, in one sentence, by its key: said when it is bought, when | {hafting: Wood comes in {1} faster., axes: Wood comes in {1} faster., ironaxe: Wood comes in {1} faster., sawpits: Wood comes in {1} faster. | N645; N160; N771; N1192; N1193; N1194; N1425 |
 | J66 | the floating words (v185; Albert, Dec 13, N676; P63): one for each thing on the ground or in the air that changes what a group of his soldiers can do, said over | {mud: Mud, snow: Deep snow, woods: Woods, strange: Strange ground, high: High ground, low: Low ground, rain: Rain, snowing: Snowfall, hidden | N676; N684 |
