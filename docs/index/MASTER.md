@@ -780,6 +780,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4002** hollows stay wet longest, crests dry first (N265, D353's own figure for the wetness index): each til · N265 · D353 (N265, N266, N267, N268, N270, N287, N1090)
 - **E804** a tile's wetness by its wetness index and its snow by its drift: one home each for the step, the foo
 - **E805** a step's wear on the grass: the pressure of everything that walks there (body, mount, kit and the lo
+- **E4024** the drying table is laid anew for every match (found Dec 31, N1448: it was written for the land tile · N1448
 - **E800** made once a map: which tiles are grass, bare or other land; a micro-relief, and on it each tile's fl
 - **E3853** the soil's lean at the map's edge. The lean reads the relief of the four tiles round a tile; on the 
 - **E2864** Snow lies deeper the higher the ground (v147, D353 lift): the drift a tile holds is multiplied by e^ · D353 (N265, N266, N267, N268, N270, N287, N1090)

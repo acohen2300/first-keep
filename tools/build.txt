@@ -1,6 +1,7 @@
 # Build (v331: a group can be called off, the storm as one operation at one breach, the night's findings mended)
 a3d978b
 RULINGS.md
+index.html
 ai.js
 combat.js
 menu.js
@@ -18,3 +19,4 @@ tools/check.py
 tools/his-m41.json
 tools/kept.json
 tools/replay.py
+tools/run.py

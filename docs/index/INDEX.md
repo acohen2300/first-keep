@@ -1359,6 +1359,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1445 |  | Albert, Dec 31 2026, 01:09, the whole log of his match on v330 (\Quick one\): 164 minutes of the game's clock, seed 639110174, Hard, Coast,  | opened |
 | N1446 |  | The night's whole check on v330 (a3d978b; Dec 30 23:27 to Dec 31 02:10 2026, on a machine busy all night with other runs): 1,454 rules passi | opened |
 | N1447 |  | Caesar, The Gallic War, book 7, chapter 24, the siege of Avaricum (McDevitte and Bohn's translation of 1869, the Perseus text at fgh.perseid | opened |
+| N1448 |  | A match that differed by the day the page was opened, found Dec 31 2026 (Claude; the night's whole check on v331's code). The test of the co | opened |
 
 ## colours
 
@@ -3592,6 +3593,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4021 |  | the men at the muster guard the engines (Caesar, Gallic War 7.24, N1447: two legions always stood on guard before the camp while the others  |  |
 | E4022 |  | with Nerve off the War card shows no To Death (Albert's match on v330, N1445: the tile refused him nine times with \Nerve is off in this mat |  |
 | E4023 |  | the log carries the Nerve rule (found Dec 31 replaying his v330 match, N1445: the match's settings held no nerve where the Start sheet had n |  |
+| E4024 |  | the drying table is laid anew for every match (found Dec 31, N1448: it was written for the land tiles of the new match only, and a tile that |  |
 
 ## ground
 

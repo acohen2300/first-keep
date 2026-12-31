@@ -611,7 +611,7 @@ async def told():
     async with run.game(SEED, test=True) as pg:
         await run.step(pg, 5); await pg.evaluate(STICK); await run.step(pg, 25)
         await pg.evaluate("WAR.order(ZQV, ZQB, fk.tileAt(ZQB.bx, ZQB.by))"); await run.step(pg, 120)
-        kept = await pg.evaluate("[ZQV.filter((u) => u.target && u.target.kind === 'bush' && fk.dist(u.target, ZQB) < 6 * fk.D.tile).length, ZQV.length]")
+        kept = await pg.evaluate("[ZQV.filter((u) => !u.gone && u.hp > 0 && u.target && u.target.kind === 'bush' && fk.dist(u.target, ZQB) < 6 * fk.D.tile).length, ZQV.filter((u) => !u.gone && u.hp > 0).length]")   # v331 (the night's whole check of Dec 30, N1446): of the living. On v330 one of the four was set on and killed on the way, 78 tiles from the bush, and was counted as having left it
         await pg.evaluate(POST); await run.step(pg, 30)
         await pg.evaluate("(() => { const e = units.find((u) => u.side === 2 && fk.SH[u.code].class === 'Foot'); for (let n = 0; n < 3; n++) fk.spawn(e.code, 2, fk.tileAt(ZQW.bx + 30 + 10 * n, ZQW.by + 20), fk.rng); })()")
         await run.step(pg, 6)
@@ -2351,7 +2351,7 @@ async def dec31_calloff():
 
 
 async def dec31_storm():
-    """Dec 31 (his main quest 1, N1405; LIST line 44; the watch, N1444; E4016 to E4018, E4020, E4021). His own town as it stood at minute 41 of his match on v326 (tools/his-m41.json: a shut ring of 190 wall pieces and 9 gate pieces, 7 Towers, a Castle, 32 Archers on Hold), nobody playing, the three rivals a camp against him. Their armies are called home and, three minutes on, each is told its army has stood full long enough; the match is then looked at every twenty seconds for eighteen minutes: each band's mark, how many forts of his cover it, whether the band has formed and waits, its men and its engines, whether he still has his Town Center and whose vassal he is; and every piece of his that falls is written down with its time. Returned: what was loaded, the time of the call, the rows, the falls, the measure of the gap."""
+    """Dec 31 (his main quest 1, N1405; LIST line 44; the watch, N1444; E4016 to E4018, E4020, E4021). His own town as it stood at minute 41 of his match on v326 (tools/his-m41.json: a shut ring of 190 wall pieces and 9 gate pieces, 7 Towers, a Castle, 32 Archers on Hold), nobody playing, the three rivals a camp against him. Their armies are called home and, three minutes on, each is told its army has stood full long enough; the match is then looked at every twenty seconds for twenty-four minutes (eighteen until the drying table's mend, E4024, see the last rule): each band's mark, how many forts of his cover it, whether the band has formed and waits, its men and its engines, whether he still has his Town Center and whose vassal he is; and every piece of his that falls is written down with its time. Returned: what was loaded, the time of the call, the rows, the falls, the measure of the gap."""
     save = (pathlib.Path(run.ROOT) / 'tools' / 'his-m41.json').read_text(encoding='utf-8'); out = {}
     Q = """(() => { const o = { t: Math.round(K.t), lord: SIDES[0].lord ?? null, mine: units.filter((u) => u.side === 0 && ECON.soldier(u.code) && u.hp > 0).length, tc: !!things.find((b) => b.kind === 'bld' && b.side === 0 && FK.tix(b).Seat && b.hp > 0), bands: {} }, forts = things.filter((b) => b.kind === 'bld' && b.side === 0 && D.tower[b.code] && !FK.tix(b).Seat && b.hp > 0 && !(b.done < 1));
       for (const s of [1, 2, 3]) { const w = WAR.waves[s]; if (!w || !w.S || w.raid || w.to !== 0) continue; const L = w.S.filter((u) => !u.gone && u.hp > 0), at = w.at, bld = !!at && at.kind === 'bld';
@@ -2365,11 +2365,23 @@ async def dec31_storm():
         await run.step(pg, 180)
         out['t0'] = await J("(() => { for (const p of [1, 2, 3]) if (AI.mind[p]) AI.mind[p].fullAt = K.t - 1e5; window.__fell.length = 0; return Math.round(K.t); })()")
         out['rows'] = []
-        for n in range(54):
+        for n in range(72):
             await run.step(pg, 20); out['rows'].append(await J(Q))
             if out['rows'][-1]['lord'] is not None or not out['rows'][-1]['tc']: break
         out['fell'] = await J("__fell"); out['gap'] = await J("D.pact.gap")
         return out, pg.errors[:3]
+async def dec31_days():
+    """Dec 31 (E4024; found by the night's whole check, N1448: the test of the computers' rings gave one match on Dec 30 and another on Dec 31). The match of that test (the kept seed, begun from the Start sheet on a Coast, three computers that wall) on two pages, one told it was opened on Dec 30 and one on Dec 31, each run eight minutes: a mark of everything a save holds, taken every twenty seconds. On v330's code the two part between 6:40 and 6:45, when rain has wetted the ground and a walker wades."""
+    out = {}
+    for day in (30, 31):
+        async with run.game(SEED, setup=('Normal',), begin=False, day=day) as pg:
+            J = pg.evaluate
+            await J("(() => { Math.random = () => (%d + 0.5) / 4294967296; MENU.S.opt.rival = false; MENU.S.opt.len = 0; MENU.S.opt.map = 1 + Object.keys(D.maps).indexOf('coast'); MENU.act('start'); for (const s of [1, 2, 3]) AI.per(s).walls = true; return 0; })()" % SEED)
+            out[day] = await J("""() => { const DT = 1 / D.step.hz, H = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }, rows = []; for (let k = 0; k < 24; k++) { for (let i = 0; i < 20 * D.step.hz; i++) sim(DT); rows.push(H(JSON.stringify(pack()))); } return { today: fk.today(), rows, rain: fk.K.rain > 0 || fk.K.wet > 0 }; }""")
+            out.setdefault('err', []).extend(pg.errors[:2])
+    return out, out.get('err', [])
+
+
 async def dec30_stands():
     """Dec 30 (Albert, 04:33, 06:15 and 17:08, N1425, N1405; v328). In the test world. (a) Ten soldiers of a rival are set close together, one is killed, and how far each of the others' nerve fell is read, for a rival of each of the nine peoples and for one of none; the same for ten Legionaries in a Persian army. (b) Each people is given to his side in turn and what the book gives it is read off its units. (c) The class a computer of each people likes the first time it picks a soldier, and that of one whose plan was taken from his own play; the price a Han computer weighs a crossbowman at. (d) What the Guide and the Start button say of each people. (e) A match with All nations picked (its tile reads Nations): what each side's Barracks, Range, Stable and Dock train, whether a computer may research the elite rank of another people's soldier and he may not, and whether he is told."""
     async with run.game(SEED, setup=('Normal',), test=True) as pg:
@@ -7906,7 +7918,7 @@ async def check_game():
     rg = await rings()
     rule('an order at a foe draws no ring where the foe stood; a move keeps its ring', rg == [False, True], f'live orders, marked foe: {rg}')
     tk, tp = await told()
-    rule('villagers keep to the find they were sent to, and a worker at a farm stays when raiders come', tk[0] == tk[1] and tp == [True, False], f'on the told bush after two minutes: {tk[0]} of {tk[1]}; farm worker still at the farm, ran: {tp}')
+    rule('villagers keep to the find they were sent to, and a worker at a farm stays when raiders come (since v331 the ones still living are counted: on v330 one of the four was killed on the way and read as having left the bush, N1446)', tk[0] == tk[1] > 0 and tp == [True, False], f'on the told bush after two minutes: {tk[0]} of {tk[1]}; farm worker still at the farm, ran: {tp}')
     gf, gh = await gaps()
     rule('fields may touch each other, a house keeps one tile from a house and two from the rest', gf == {'farmFarm0': True, 'farmMint0': True, 'farmHouse0': False, 'farmHouse2': True} and gh == {'house0': False, 'house1': True, 'barracks1': False, 'barracks2': True}, f'may stand there: {gf}, {gh}')
     mk, me = await marks()
@@ -8774,8 +8786,12 @@ async def check_game():
     emax = max((sum(v['eng'] for v in b.values()) for b in sb[:max(1, m1)]), default=0); e1 = sum(v['eng'] for v in sb[min(m1, len(sb) - 1)].values())
     rule('the men at the muster guard the engines (Caesar at Avaricum, N1447: two legions always on guard before the camp; E4021; N1444: nine of his Archers killed twelve engines of one band while its men stood by): when the marked piece falls the camp still has three fifths of the most engines it had before', emax > 0 and e1 >= 0.6 * emax, f"engines: the most before the breach {emax}, at the breach {e1}")
     last = sr[-1]; mins = round((last['t'] - t0s) / 60, 1)
-    rule('the storm takes his town when nobody defends it (his main quest 1, N1405: "Rivals need to be very hard on hard mode... they haven\'t yet done anything to beat me. Or even try"; N1444: on v330 the town stood after sixteen minutes with none of his Archers dead): within eighteen minutes of the call he has yielded to one of them or his Town Center is down', last['lord'] is not None or not last['tc'], f"{mins} minutes after the call: his lord {last['lord']}, his Town Center standing {last['tc']}, his soldiers {last['mine']} of {sr[0]['mine']}")
+    rule('the storm takes his town when nobody defends it (his main quest 1, N1405: "Rivals need to be very hard on hard mode... they haven\'t yet done anything to beat me. Or even try"; N1444: on v330 the town stood after sixteen minutes with none of his Archers dead): within twenty-four minutes of the call he has yielded to one of them or his Town Center is down (eighteen until the day this test went in: before the drying table\'s mend, E4024, the wetness of every waded tile came from whatever world the page had held, so the storm ran another course at every run, the gate down 5 minutes after the call in the night\'s whole check and 10 in the watch of N1444; on the one course it has now the far ally\'s train of 21 engines is 17 minutes on the road round his town, the gate\'s first piece falls at 14.9 minutes and he yields at 19.7, LIST line 44)', last['lord'] is not None or not last['tc'], f"{mins} minutes after the call: his lord {last['lord']}, his Town Center standing {last['tc']}, his soldiers {last['mine']} of {sr[0]['mine']}")
     rule('the Dec 31 storm test met no error', not st0e, f'{st0e}')
+    dy0, dy0e = await dec31_days()
+    dya, dyb = dy0[30]['rows'], dy0[31]['rows']; dyn = next((n for n, (x, y) in enumerate(zip(dya, dyb)) if x != y), None)
+    rule('a match is its seed, whatever day the page is opened (E4024; found Dec 31, N1448: the drying table kept another world\'s numbers on every tile that is water now, and the first world on a page is laid from the day\'s date, so the ring test\'s match differed from Dec 30 to Dec 31): the kept seed begun from the Start sheet on a Coast, on a page told it is Dec 30 and on one told it is Dec 31, eight minutes each with the ground wetted on the way: the two pages do believe different days, and every one of the 24 marks of the whole save, twenty seconds apart, is the same on both', dy0[30]['today'] != dy0[31]['today'] and dy0[30]['rain'] and len(dya) == 24 and dyn is None, f"days {dy0[30]['today']}, {dy0[31]['today']}; wet ground: {dy0[30]['rain']}; first mark that differs: {None if dyn is None else f'{(dyn + 1) * 20} s'}")
+    rule('the Dec 31 days test met no error', not dy0e, f'{dy0e}')
     ib0, ib0e = await dec30_idlesea()
     rule('boats jump to idle as men do (Albert, Dec 27, N950; the pipeline\'s line 14; E3987): an idle Fishing boat counts in the Jobs card\'s Idle and two War boats once they have been led; its taps go to the two together and to the one; at anchor none counts', not ib0.get('none') and ib0['fresh'] == f"Idle {ib0['vil'] + 1}" and ib0['box'] == f"Idle {ib0['vil'] + 3}" and ib0['taps'] == ['F', 'WW'] and ib0['held'] == f"Idle {ib0['vil']}", f'{ib0}')
     rule('the Dec 30 idle boats test met no error', not ib0e, f'{ib0e}')

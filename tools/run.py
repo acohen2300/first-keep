@@ -37,12 +37,13 @@ def served(root=ROOT):
     finally: s.shutdown()
 
 @contextlib.asynccontextmanager
-async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True, looks=True, rival=False, shore=False, nerve=None):
+async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True, looks=True, rival=False, shore=False, nerve=None, day=None):
     """A page with a match begun from `seed` and held still: nothing moves until step() is called.
     setup: labels to tap on the new-game screen first. begin=False stops on that screen. test: the game's own test mode (full stores); a word instead of True opens the page with that word (?trial, the art trial). cover: record which functions run.
     rival: False (the tests' matches) sets the Start sheet's Rival rule off before any label is tapped, as it stood before the sheet opened with it on (E3639, Dec 23); True leaves the sheet as the game opens it.
     looks: every unit's look is read before the match begins (E3624: the page reads a look only when a unit wears it; the tests written before that expect every picture there); False leaves the page to ask for them itself.
     nerve: None gives the tests' matches (rival False) nerve at Normal, as it stood before the sheet had the rule (E4010, Dec 30), and leaves the sheet as the game opens it, Off, where rival is True; 0, 1 or 2 sets Off, Low or Normal.
+    day: a day of December 2026 the page believes it is opened on (the world behind the Start sheet is laid from the day's date, E165); None leaves the machine's own clock.
     shore: False (the tests' matches) lays the land with the straight sides it had before v320 (E3951, E3952), the ground every older test was set down on; True lays it as the game does, for the tests of the coast, the sea and what stands by it."""
     with served(root) as url:
         async with async_playwright() as p:
@@ -52,6 +53,7 @@ async def game(seed=1, root=ROOT, setup=(), test=False, cover=False, begin=True,
             pg.on('pageerror', lambda e: pg.errors.append(str(e)[:300]))
             pg.on('console', lambda m: pg.errors.append(m.text[:300]) if m.type == 'error' and 'favicon' not in m.text and '404' not in m.text else None)
             await pg.add_init_script(WATCH + HOLD)
+            if day: await pg.add_init_script('(() => { const R = Date, T = new R(2026, 11, %d, 12, 0, 0).getTime(); window.Date = class extends R { constructor(...a) { if (a.length) super(...a); else super(T); } static now() { return T; } }; })();' % int(day))
             if cover:
                 pg.cdp = await pg.context.new_cdp_session(pg)
                 await pg.cdp.send('Profiler.enable'); await pg.cdp.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False})
