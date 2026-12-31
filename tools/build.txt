@@ -1,13 +1,5 @@
-# Build (v332: the far ally's road to the camp's breach, his siege park counts nothing against men)
-3c0b36a
+# Build (v332's record)
+091a2758
 RULINGS.md
-ai.js
-combat.js
-books/citations.js
-books/comments.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-tools/build.txt
-tools/check.py
+LIST.md
+tools/kept.json
