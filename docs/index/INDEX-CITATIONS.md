@@ -1350,3 +1350,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1446** [note] The night's whole check on v330 (a3d978b; Dec 30 23:27 to Dec 31 02:10 2026, on a machine busy all night with  → J58
 - **N1447** [history] Caesar, The Gallic War, book 7, chapter 24, the siege of Avaricum (McDevitte and Bohn's translation of 1869, t → named by no entry
 - **N1448** [note] A match that differed by the day the page was opened, found Dec 31 2026 (Claude; the night's whole check on v3 → named by no entry
+- **N1449** [note] The storm watched again on its one course, Dec 31 2026 (Claude; the storm test's own match on v331, his town o → named by no entry
+- **N1450** [history] Carl von Clausewitz, On War (1832), book 5, chapter 4, the relationship between the branches of the service (t → named by no entry

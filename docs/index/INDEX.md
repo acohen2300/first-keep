@@ -1360,6 +1360,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1446 |  | The night's whole check on v330 (a3d978b; Dec 30 23:27 to Dec 31 02:10 2026, on a machine busy all night with other runs): 1,454 rules passi | opened |
 | N1447 |  | Caesar, The Gallic War, book 7, chapter 24, the siege of Avaricum (McDevitte and Bohn's translation of 1869, the Perseus text at fgh.perseid | opened |
 | N1448 |  | A match that differed by the day the page was opened, found Dec 31 2026 (Claude; the night's whole check on v331's code). The test of the co | opened |
+| N1449 |  | The storm watched again on its one course, Dec 31 2026 (Claude; the storm test's own match on v331, his town of minute 41 on a map 454 tiles | opened |
+| N1450 |  | Carl von Clausewitz, On War (1832), book 5, chapter 4, the relationship between the branches of the service (the excerpt of German History i | opened |
 
 ## colours
 
@@ -3594,6 +3596,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4022 |  | with Nerve off the War card shows no To Death (Albert's match on v330, N1445: the tile refused him nine times with \Nerve is off in this mat |  |
 | E4023 |  | the log carries the Nerve rule (found Dec 31 replaying his v330 match, N1445: the match's settings held no nerve where the Start sheet had n |  |
 | E4024 |  | the drying table is laid anew for every match (found Dec 31, N1448: it was written for the land tiles of the new match only, and a tile that |  |
+| E4025 |  | a fort's strength is whole over its whole reach, and the square past it (E3755 and D743 have always said a shooting building counts a tower' |  |
+| E4026 |  | those who join a band on the road are of the band (found Dec 31, N1449: 67 of a band's 72 men joined it two minutes out, were called late, w |  |
+| E4027 |  | his siege park counts nothing against men (Clausewitz, N1450: artillery has no independence; it must be covered by infantry, since by itself |  |
 
 ## ground
 

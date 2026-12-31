@@ -2129,6 +2129,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3001** an army's standard from his picture, in the army's side colour, in place of the drawn pole and flag;
 - **E329** a gate is shut to a foe of its owner, and to an unknown walker (the seal's foe)
 - **E238** QAF a group's power: each one's health × its blow (Mid's dmgOf), the blow at least D194, over D193 p · QAF (N35, N293, N1040, N983) · D194 (N157) · D193 (N157, N188)
+- **E4027** his siege park counts nothing against men (Clausewitz, N1450: artillery has no independence; it must · N1450 · N1445 · D193 (N157, N188)
 - **E3873** a side remembers the strongest it has seen of a foe (Albert, Dec 27, N957: "they have to learn"). Th · N957 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E283** QAF the odds an army gives itself against a side, the one home the computers read, counting only the · QAF (N35, N293, N1040, N983) · D193 (N157, N188)
 - **E284** against theirs: its soldiers, its towers (not its seat) at D177 each, its people at D192 (Mid's powe · D177 (N157) · D192 (N157)
@@ -2326,6 +2327,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
 - **E3977** a band of the pact at its muster is not drawn in by one man who has seen a soldier of his: it leaves · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
 - **E3979** while a band of the pact stands before his town, every D773 more it sends home for whoever is free t · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
+- **E4026** those who join a band on the road are of the band (found Dec 31, N1449: 67 of a band's 72 men joined · N1449 · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
 - **E3975** how the pact takes a town (N1394; watched on the desk, Dec 30: a band of forty-one mustered in good  · N1394 · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
 - **E3990** the bands of the camp come at him from different sides (Albert, Dec 30 06:12, "truly hard"; N1395):  · N1395 · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
 - **E3971** the pact arrives together: a band that has come up to its mustering place before his town (E3903) st · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
@@ -2350,7 +2352,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2773** Allies go together (rule 2): a computer weighs a rival on its own free soldiers and its computer all
 - **E4009** raids that lose more than they kill come less often: each one in a row adds one more D773 raid every · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444) · N1439
 - **E3654** A wave waits at a wall only for Pioneers who are at work (found Dec 24 rereading E3648 before his ev
+- **E4025** a fort's strength is whole over its whole reach, and the square past it (E3755 and D743 have always  · D743 (N902, N906, N908) · N908 · N1449
 - **E3755** The strength map, read on Hard alone (Albert, Dec 25, N902: "a hard only"; "Yes build."; his Dec 24  · N902 · N867 · D743 (N902, N906, N908) · N906 · D304 (N202)
+- **E4027** his siege park counts nothing against men (Clausewitz, N1450: artillery has no independence; it must · N1450 · N1445 · D193 (N157, N188)
 - **E3916** under fog a computer aims at what it has seen, and otherwise at where a town must be (the pipeline's · N950 · N980 · N987 · D291 (N202, N370, N385, N796, N852, N1391)
 - **E4016** a fort is worth what it takes to bring down (found Dec 30 in his own town, N1439, N1444: one band of · N1439 · N1444
 - **E3969** Rival mode's pact against him (Albert, Dec 30, N1394; the three powers against Napoleon, N1395). Wit · N1394 · N1395
