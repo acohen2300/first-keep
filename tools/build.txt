@@ -1,12 +1,5 @@
-# Build (v334: through the lens the far ground is painted: a sheet the view has left no longer keeps the spare sheet; the whole board's sheet ready before the tip)
-11108b7b
+# Build (v334's record)
+99ad1157
 RULINGS.md
-index.html
-books/citations.js
-books/comments.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-tools/build.txt
-tools/check.py
+LIST.md
+tools/kept.json
