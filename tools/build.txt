@@ -1,22 +1,5 @@
-# Build (v331: a group can be called off, the storm as one operation at one breach, the night's findings mended)
-a3d978b
+# Build (v331's record)
+bb6f0cb
 RULINGS.md
-index.html
-ai.js
-combat.js
-menu.js
-books/citations.js
-books/comments.js
-books/measure.js
-books/sprites.js
-books/words.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-tools/build.txt
-tools/check.py
-tools/his-m41.json
+LIST.md
 tools/kept.json
-tools/replay.py
-tools/run.py
