@@ -1,13 +1,5 @@
-# Build (v345)
-92227030
-books/citations.js
-books/comments.js
-books/words.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-econ.js
-menu.js
-tools/check.py
-tools/build.txt
+# Build (v345's record)
+6a717d06
+RULINGS.md
+LIST.md
+tools/kept.json
