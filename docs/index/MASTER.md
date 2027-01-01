@@ -552,6 +552,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2995** trees from his pictures (v193; N683). A tree's kind is its place in the tree book's list, its pictur · N683
 - **E3491** A tree's picture is asked for with the tree itself, so every place that draws or measures it (the wo · P27 (N150, N176)
 - **E2935** v177 (N670, the outside audit's finding 13, measured Dec 12): a tap that is not on a unit asked for  · N670 · D164 (N114, N254, N255)
+- **E4072** Walls, gates, palisades and bridges turn with the view by quarters (Albert, Jan 1 15:41, N1468: "the · N1468 · N1462 · N1471
 - **E3063** lookRun: a joined picture (the Wall, Gate, Palisade) or a span's (the Bridge) is chosen by its run: 
 - **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
 - **E3066** A Bridge piece still being built is drawn as before, without his picture: its frame and the deck at 

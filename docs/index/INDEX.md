@@ -3679,6 +3679,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4069 |  | A building shows its other sides as the view turns (Albert, Jan 1 15:41, N1468: \the buildings change orientation weirdly\, the one picture  |  |
 | E4070 |  | His ruling on the Natives and their bands (Albert, Dec 31 15:43, N1472: \If you are allies with the natives you become neutral with all. If  |  |
 | E4071 |  | A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475; D783). A side that is a friend of the Ro |  |
+| E4072 |  | Walls, gates, palisades and bridges turn with the view by quarters (Albert, Jan 1 15:41, N1468: \the buildings change orientation weirdly\;  |  |
 
 ## ground
 
