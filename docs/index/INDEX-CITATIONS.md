@@ -1383,3 +1383,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1479** [history, to open] The creditor works the land, and the pledge seized. Antichresis (Wikipedia, Antichresis; R. C. Aquino, Philipp → D784, MH10, J27
 - **N1480** [history, to open] The wolf's head: outlawry, and outlawry for debt. Wikipedia, Caput lupinum: in medieval England a man outlawed → J27
 - **N1481** [history, to open] A debt made over to a third party at Rome. Zeszyty Prawnicze 3.1 (on the Roman origins of the notice to the de → J27
+- **N1482** [design] Albert's rulings on who the Natives are. Dec 31 2026 18:02, in the talk: "One people per map." 18:05, on Claud → I9
+- **N1483** [history, to open] The Cherusci: a Germanic tribe of the plains and forests by the river Weser, first century BC to first century → I9
+- **N1484** [history, to open] The Pechenegs: a Turkic federation of the steppe north of the Black Sea, ninth to eleventh century; they raide → I9
+- **N1485** [history, to open] The Bedouin: the nomad Arabs of the desert; the raid (ghazw) on caravans and on each other, and protection mon → I9
+- **N1486** [history, to open] The Barbary corsairs: the sea raiders of Algiers, Tunis and Tripoli, sixteenth to nineteenth century: raids on → I9

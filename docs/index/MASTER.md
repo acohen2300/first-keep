@@ -1793,6 +1793,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E509** A wild group's regard for each side (Mid's gangState, regardOf, addRegard, gangSync): peace and war  · D282 (N198, N199, N201, N914)
 - **E510** Gifts (Mid's giftGain, QCD): each gift in the window buys less regard than the last, as the Danegeld · QCD (N201, N198)
 - **E4073** The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO A · N1476 · D784 (N1476, N1477, N1478, N1479) · O172 (N160, N195, N1285, N1368) · N1477 · N1478 · N1479 · MH10 (N1476, N1479)
+- **E4075** One people to a map, by name (Albert, N1482; sides I9). The Natives are the real people of the match · N1482 · I9 (N1482, N1483, N1484, N1485, N1486) · I5 (N198)
 - **E511** Vassals and tribute (F28, Mid's 36-economy; Albert, Nov 5 11:16 (2): tribute, the tax rate parked; Q · QCG (N198, N1041)
 - **E512** A side becomes a vassal (Mid's makeVassal): by surrender, its army beaten and the lord's soldiers at
 - **E3511** P17: when he is the one made a vassal he is told the terms in one mail, the sheet in words: who his  · P17 (N150)

@@ -1403,6 +1403,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1479 |  | The creditor works the land, and the pledge seized. Antichresis (Wikipedia, Antichresis; R. C. Aquino, Philippine Law Journal 24, p. 205, ph | to open |
 | N1480 |  | The wolf's head: outlawry, and outlawry for debt. Wikipedia, Caput lupinum: in medieval England a man outlawed was said to bear the wolf's h | to open |
 | N1481 |  | A debt made over to a third party at Rome. Zeszyty Prawnicze 3.1 (on the Roman origins of the notice to the debtor of an assignment, C. 8,41 | to open |
+| N1482 |  | Albert's rulings on who the Natives are. Dec 31 2026 18:02, in the talk: \One people per map.\ 18:05, on Claude's four (forest tribes on the | opened |
+| N1483 |  | The Cherusci: a Germanic tribe of the plains and forests by the river Weser, first century BC to first century AD; under Arminius they destr | to open |
+| N1484 |  | The Pechenegs: a Turkic federation of the steppe north of the Black Sea, ninth to eleventh century; they raided the Rus, served as mercenari | to open |
+| N1485 |  | The Bedouin: the nomad Arabs of the desert; the raid (ghazw) on caravans and on each other, and protection money (khifara) taken from carava | to open |
+| N1486 |  | The Barbary corsairs: the sea raiders of Algiers, Tunis and Tripoli, sixteenth to nineteenth century: raids on ships and coasts, captives he | to open |
 
 ## colours
 
@@ -3688,6 +3693,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4072 |  | Walls, gates, palisades and bridges turn with the view by quarters (Albert, Jan 1 15:41, N1468: \the buildings change orientation weirdly\;  |  |
 | E4073 |  | The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO AND WHEN: a side that has learned Letters |  |
 | E4074 |  | The Natives' bank, its second part: what the price on a side does (Albert, Dec 31 18:41 to 18:46, N1476; E4073 puts the price on; the wolf's |  |
+| E4075 |  | One people to a map, by name (Albert, N1482; sides I9). The Natives are the real people of the match's kind of land: the Barbary corsairs on |  |
 
 ## ground
 
@@ -4503,6 +4509,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | I6 | each stance's word, in the Relations card's order (Mid's REL_WORD) | {war: Foe, peace: Neutral, ally: Friend} | N198 |
 | I7 | a group whose gifts need its seat standing: the Natives' the Throne (Mid's giftWhy; since v195, P06, the Throne stands at the middle of a map whose middle is dr | {nat: BS1} | N198 |
 | I8 | one people (the Natives' engine, stage 1; E3769): the bands that answer to a head group while the head's seat stands in no side's hands. The Natives are the hea | {nat: [out, ban, rob, pir]} | N914 |
+| I9 | one people to a map, by name (v346, E4075; Albert, Dec 31 18:02 and Jan 1 16:03, N1482): the Natives of a match are the real people of its kind of land: on the  | {by: {coast: Barbary corsairs, islands: Barbary corsairs, rivers: Cherusci, plains: Pechenegs, desert: Bedouin}, own: [', 's], plural: s} | N1482; N1483; N1484; N1485; N1486 |
 
 ## sound
 
