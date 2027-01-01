@@ -1363,7 +1363,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1459** [web] Two of the lens's stars checked against their pages (Wikipedia, Dubhe and Merak, read Dec 31 2026 in the searc → D779
 - **N1460** [note] The lens built into the game and looked at, Dec 31 2026 (Claude; his match on v330 loaded at 35:40 and 36:40 o → D779
 - **N1461** [note] The published v333 page driven by real touches with the game's own loop running, Dec 31 2026, about 11:10 (Cla → named by no entry
-- **N1462** [design] Albert on third person's turning and controls, in the talk of Dec 31 2026, and his order to build, Jan 1 2027. → D779, D780, D781, SN19, SN55
+- **N1462** [design] Albert on third person's turning and controls, in the talk of Dec 31 2026, and his order to build, Jan 1 2027. → D779, D780, D781, D782, SN19, SN55
 - **N1463** [note] The night's whole check on v334, in the night to Jan 1 2027, ended 00:33 (Claude; log night-jan1.log): 376 tes → named by no entry
 - **N1464** [design] Albert on the pause, Jan 1 2027. 14:51: "It used to be that I went from my browser to anything else on my phon → named by no entry
 - **N1465** [web, to open] Ian Ni-Lewis, Making Android Games that Play Nice, Android Developers Blog, Nov 22 2011 (read Jan 1 2027 in th → named by no entry
@@ -1372,3 +1372,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1468** [design] Albert, Jan 1 2027, 15:41, on third person in v335 and v336: "Also the buildings change orientation weirdly. A → D780
 - **N1469** [design] Albert, Jan 1 2027, 15:49: "The turn should be based off how hard you turn or move the finger no? There is act → D780
 - **N1470** [design] Albert's ruling on the pause, Jan 1 2027, 16:03: "Pause - when you tap pause / When you leave the screen / Unp → named by no entry
+- **N1471** [art] Albert's pictures of the buildings' other sides, Jan 1 2027. Claude's asking, sent to him as one paste at 14:5 → D782

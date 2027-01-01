@@ -1392,6 +1392,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1468 |  | Albert, Jan 1 2027, 15:41, on third person in v335 and v336: \Also the buildings change orientation weirdly. Also it's choppy. Can we make i | opened |
 | N1469 |  | Albert, Jan 1 2027, 15:49: \The turn should be based off how hard you turn or move the finger no? There is action like that out there I just | opened |
 | N1470 |  | Albert's ruling on the pause, Jan 1 2027, 16:03: \Pause - when you tap pause / When you leave the screen / Unpause when you tap resume. / Wh | opened |
+| N1471 |  | Albert's pictures of the buildings' other sides, Jan 1 2027. Claude's asking, sent to him as one paste at 14:52: 59 turnarounds, each a buil | opened |
 
 ## colours
 
@@ -3671,6 +3672,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4066 |  | The camera slides to a tapped spot (Albert, Jan 1 15:41, N1468: \Can we make it slide to the end point of where you pick?... Like smooth and |  |
 | E4067 |  | The turn has momentum (Albert, Jan 1 15:49, N1469: \The turn should be based off how hard you turn or move the finger\). While the thumb sli |  |
 | E4068 |  | The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 15:27, N1462: \The blue orientation rin |  |
+| E4069 |  | A building shows its other sides as the view turns (Albert, Jan 1 15:41, N1468: \the buildings change orientation weirdly\, the one picture  |  |
 
 ## ground
 
@@ -4274,6 +4276,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D779 | (v335: tip, modes, key and pop went with the pop-up and the setting, E4056, N1462) The lens, the third-person view the map tips into (v333, E4028 to E4051; Albe | {up: 7.62, back: 18.288, pitch: 14, fov: 75, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, blank: blank, levels: 6, sheet: [2,  | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460; N1462 |
 | D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.45, leave: 0.8, glide: 0.9, coast: 20, friction: 0.35, blend: 0.5, still: 80} | N1462; N1467; N1468; N1469 |
 | D781 | His fire, smoke and ruin pictures in the game (v336, E4060, E4061; Albert's pictures of Dec 30, N1405; his order of Jan 1, N1462: "let's get art in"). pics, rui | {pics: {big: flame_big, wind: flame_wind, small: flame_small, embers: embers, thick: smoke_thick, side: smoke_side, thin: smoke_thin}, ruins | N1405; N1462 |
+| D782 | a building's other sides through the turned lens (v340, E4069; Albert, Dec 31 15:27, N1462: "grouping together like four or five buildings and saying like these | {file: sides, own: own, views: [own, side, corner, back, corner, side, own, own], flip: [0, 0, 0, 0, 1, 1, 1, 0], of: {medtent: [tent], trai | N1462; N1471 |
 
 ## screen
 
