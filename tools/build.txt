@@ -1,14 +1,5 @@
-# Build (v340)
-00be4064
-index.html
-books/measure.js
-books/comments.js
-books/citations.js
-books/looks/sides.js
-tools/art/sides.py
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-tools/check.py
-tools/build.txt
+# Build (v340's record)
+5355294b
+RULINGS.md
+LIST.md
+tools/kept.json
