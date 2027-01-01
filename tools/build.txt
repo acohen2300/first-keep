@@ -1,14 +1,5 @@
-# Build (v342)
-18acfe85
-books/citations.js
-books/comments.js
-books/measure.js
-books/words.js
-combat.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-menu.js
-tools/check.py
-tools/build.txt
+# Build (v342's record)
+0865ac15
+RULINGS.md
+LIST.md
+tools/kept.json
