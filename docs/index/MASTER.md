@@ -169,6 +169,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2540** a new scar (a fall, a blade's cut, worn earth, a burn and its stones, a strike) is drawn onto the li
 - **E548** bare earth worn by feet round a finished building (not a field, a wall or a trap)
 - **E549** the dark where someone fell, wider for a big body, a blade's cut for a soldier
+- **E4061** A fallen building leaves its ruin (his ruin pictures of Dec 30, N1405; D781). Where a finished build · N1405 · D781 (N1405, N1462)
 - **E550** burnt ground and rubble where a building fell (not a wall)
 - **E63** The view (layer 140): one camera, drag to pan, pinch or wheel to zoom; the overlays are drawn each f
 - **E4028** The lens: third person inside the game (v333; Albert, Dec 31, N1451: "we just have to import all the · N1451 · N1460
@@ -184,6 +185,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E973** asking for a fresh picture marks the frame wanted; the loop draws every frame while the game runs, a
 - **E65** The door (floor 8): the modules (menu, econ, combat, ai) hang on these hooks and read the world thro
 - **E4029** The view's mode and its swing (v335; first the setting and the pop-up of v333, Albert, Dec 31 09:04, · N1451 · N1462 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
+- **E4062** The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: "It used to be... an au · N1464 · N1465
 - **E3606** P35 item 180, the tide that moves the shore (Albert, Dec 21, N797, N799: at low tide the blue draws  · P35 (N188) · N797 · N799 · N842 · D493 (N684, N692, N776, N778) · D734 (N797, N799, N842, N692, N1021, N1129, N1130, N1187)
 - **E3897** a soldier's hard path search is spread over the steps that follow (N972): march tries the way with s · N972
 - **E3965** a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in · N1389 · SN113 (N1389, N1390) · D771 (N1389)
@@ -558,6 +560,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1099** a stop draws its empty booth from the Trade post's own art, with its wanted ware; once a post stands
 - **E580** a find drawn as blobs from the Sprites book
 - **E2998** a find sized as a building (the trade stop: lot in the Pictures book) is drawn at the map's scale, n
+- **E4060** A fire is drawn with his pictures (Albert, Jan 1 13:49, N1462: "let's get art in"; the fire and smok · N1462 · N1405 · D781 (N1405, N1462) · D310 (N206, N21, N22, N865, N1013, N243)
 - **E581** flames on what burns, with its smoke, as strong as the fire
 - **E524** A hidden trap is drawn flat on the ground from the Sprites book, in its side's shade or the foe's re
 - **E2997** a built trap is drawn from his picture; a foe's trap that is seen still gets the game's mark over it
@@ -831,6 +834,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E766** the ring at a unit's feet, full and bright: blue working, yellow idle (yours; picked, E855); a foe's · C24 (N145, N588) · D320 (N208, N287, N588, N600) · N588
 - **E855** a picked unit: its own blue ring, thicker, with a white band outside it (Albert, Nov 28, N588; the g · N588
 - **E305** a find drawn smaller as it is used: PN1's left share and the rest by what is left (Mid's nodeScale) · PN1 (N152, N164, N170, N195, N205, N683)
+- **E4059** A tap on the ground goes there (Albert, Dec 31 14:25, N1462: "I would sooner tap the ground like you · N1462
 - **E4056** One button switches the view and it sticks; two fingers only zoom (Albert, Dec 31 14:19, N1462: "we  · N1462 · SN55 (N427, N1462)
 - **E4046** Two fingers through the lens zoom it (v335; first the one glide from the map through the tip into th · N1451 · N1462
 - **E4036** The lens's ground (N1460). The ground is the game's own paint, kept in sheets at fixed zooms, each t · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
@@ -866,7 +870,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
-- **E4059** A tap on the ground goes there (Albert, Dec 31 14:25, N1462: "I would sooner tap the ground like you · N1462
 - **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956, N1436, N1439) · N955
 - **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830, N929)
@@ -997,6 +1000,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1112** Back, the circle beside Close: on a card with a people chosen it steps back to the peoples; with uni · N385
 - **E1445** the War tab: opening the War card keeps the soldiers already picked and drops any primed target; clo
 - **E3928** Retreat takes picked war boats to the nearest Dock of theirs they can reach, by the way a holed boat
+- **E4059** A tap on the ground goes there (Albert, Dec 31 14:25, N1462: "I would sooner tap the ground like you · N1462
 - **E1436** the War card's orders that act at once on the picked group: Defend (says how many defend and where, 
 - **E2928** v171, the Defend ring (Albert, N656: Nov 21 "tap Defend, then the unit or building; the defended one · N656 · N325
 - **E1022** the Market sells and buys by the lot at the going price (D270, D271), the Workshop is set to cloth o · D270 (N195, N350, N385, N1045, N897) · D271 (N34, N195)
@@ -1278,6 +1282,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3222** A new match forgets the last match's answer about ice and its own choice to keep it, and Rival mode 
 - **E872** the Start page's Fog of war: off, every side sees all (one rule for all)
 - **E3996** All nations, a hazard (v328, D778; Albert, N1425: "a mode that takes the best units from each civ an · D778 (N1425, N1426) · N1425 · N1426
+- **E4062** The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: "It used to be... an au · N1464 · N1465
 - **E817** the small pop-ups on the map (a quick attack on bare ground, the ice's clear, the villager's square)
 - **E821** one tap listener for the whole screen (Albert, Nov 9): every button with a verb answers wherever it 
 - **E2683** A finger on a button is kept by its pointer: a second finger touching the map or lifting no longer c
@@ -1304,7 +1309,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
 - **E2755** what the thumbs did, for the copied log (Albert, Nov 26, N584): one short row for every tap on the m · N584
 - **E4050** His log keeps the camera's own zoom and the lens's tip beside the camera's place, so a match played 
-- **E4059** A tap on the ground goes there (Albert, Dec 31 14:25, N1462: "I would sooner tap the ground like you · N1462
 - **E772** every tap on the map sounds once, by what it did: a pick the unit's voice, an order the go, a double
 - **E1252** placing: a still tap on the green ghost builds it; a tap elsewhere moves it (Design 17, 4, 16)
 - **E1234** a tap on a ready book opens that building's card on Learn (Design 15 E): the book wins over what is  · N420

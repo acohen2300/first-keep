@@ -1306,7 +1306,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1402** [source] Baker's table of draught, given in a farm manual of the University of Wisconsin's library (read Dec 30 2026 in → G13
 - **N1403** [science] Wheel ruts measured: 1.40 m at two places and 1.20 at one in the Cardo of Zippori (JSME 2006), 1.44 at Perge ( → D774
 - **N1404** [science] Slipping on a slope. A slip comes when the friction a step uses is more than the ground gives (Leamon and Li 1 → named by no entry
-- **N1405** [design] Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the → D258, D775, J13, J26, J61, J68
+- **N1405** [design] Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the → X167, X168, X169, X170, X171, X172, X173, X174, X175, X176, D258, D775, D781, J13, J26, J61, J68
 - **N1406** [history] The hue and cry. The Statute of Winchester, 1285 (13 Edw. 1; statutes.org.uk, read Dec 30 2026 in the search's → D258
 - **N1407** [history] Polybius 6.25.11 (Paton's translation, quoted in Brusa, Change and Evolution in the Roman Army, classicsmalta. → D775
 - **N1408** [history] Caesar, The Gallic War 3.4 and 7.85 (McDevitte and Bohn's translation, Perseus; read Dec 30 2026 in the search → D773, J17
@@ -1363,5 +1363,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1459** [web] Two of the lens's stars checked against their pages (Wikipedia, Dubhe and Merak, read Dec 31 2026 in the searc → D779
 - **N1460** [note] The lens built into the game and looked at, Dec 31 2026 (Claude; his match on v330 loaded at 35:40 and 36:40 o → D779
 - **N1461** [note] The published v333 page driven by real touches with the game's own loop running, Dec 31 2026, about 11:10 (Cla → named by no entry
-- **N1462** [design] Albert on third person's turning and controls, in the talk of Dec 31 2026, and his order to build, Jan 1 2027. → D779, D780, SN19, SN55
+- **N1462** [design] Albert on third person's turning and controls, in the talk of Dec 31 2026, and his order to build, Jan 1 2027. → D779, D780, D781, SN19, SN55
 - **N1463** [note] The night's whole check on v334, in the night to Jan 1 2027, ended 00:33 (Claude; log night-jan1.log): 376 tes → named by no entry
+- **N1464** [design] Albert on the pause, Jan 1 2027. 14:51: "It used to be that I went from my browser to anything else on my phon → named by no entry
+- **N1465** [web, to open] Ian Ni-Lewis, Making Android Games that Play Nice, Android Developers Blog, Nov 22 2011 (read Jan 1 2027 in th → named by no entry

@@ -109,6 +109,16 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | X151 | the Noria's picture (Albert's, drawn by his image model Dec 24 2026, N900: a wooden wheel of buckets in a timber frame, standing in a square stone basin; no wat | {src: data:image/webp;base64,U…, at: [52.7, 79.2], band: [[1.3, 81.9], [47.6, 107.0]]} | N900; N901 |
 | X152 | the Sea stakes' thirty-two pictures (Albert's, drawn by his image model Dec 24 2026, N900: five stakes lashed to a rail, seen for a run along the tiles, straigh | {span: 1, looks: [{src: data:image/webp;base64,U…, at: [20.8, 60.3]}, {src: data:image/webp;base64,U…, at: [43.2, 60.3]}, {src: data:image/w | N900; N847 |
 | X153 | the anchor's picture (Albert's, drawn by his image model Dec 24 2026, N900; his ruling that boats, fishing boats too, are to have anchors, N869: "Both - for fis | {q: 4, prop: 1, plain: 1, poses: {stand: {src: data:image/webp;base64,U…, at: [25.0, 63]}}} | N900; N869 |
+| X167 | a big flame, eight steps that run back into the first: what burns on a building, a tree or a boat alight (Albert's picture, made by him with an image model on D | {src: data:image/webp;base64,U…, n: 8, fw: 88, fh: 100, q: 4, at: [44.0, 100]} | N1405 |
+| X168 | a flame leaning in a strong wind, eight steps: the big flame's place when the wind is up, turned to the side the wind blows to (Albert's picture, made by him wi | {src: data:image/webp;base64,U…, n: 8, fw: 96, fh: 53, q: 4, at: [48.0, 53]} | N1405 |
+| X169 | a small flame, eight steps: the side tongues of a wide fire and a weak one's only flame (Albert's picture, made by him with an image model on Dec 30 2026, N1405 | {src: data:image/webp;base64,U…, n: 8, fw: 36, fh: 68, q: 4, at: [18.0, 68]} | N1405 |
+| X170 | embers rising, eight steps: over a full fire after dark (Albert's picture, made by him with an image model on Dec 30 2026, N1405; cut by tools/art/fire.py; v336 | {src: data:image/webp;base64,U…, n: 8, fw: 48, fh: 101, q: 4, at: [24.0, 101]} | N1405 |
+| X171 | thick smoke, eight steps from a first billow to its thinning away: over a fire in still air (Albert's picture, made by him with an image model on Dec 30 2026, N | {src: data:image/webp;base64,U…, n: 8, fw: 80, fh: 88, q: 4, at: [40.0, 88]} | N1405 |
+| X172 | smoke blown sideways, eight steps: over a fire in a wind, turned to the side the wind blows to (Albert's picture, made by him with an image model on Dec 30 2026 | {src: data:image/webp;base64,U…, n: 8, fw: 104, fh: 66, q: 4, at: [52.0, 33.0]} | N1405 |
+| X173 | a thin thread of smoke, eight shapes: over a chimney (Albert's picture, made by him with an image model on Dec 30 2026, N1405; cut by tools/art/fire.py; v336).  | {src: data:image/webp;base64,U…, n: 8, fw: 28, fh: 64, q: 4, at: [14.0, 64]} | N1405 |
+| X174 | the ruin of a small house: what is left where a building up to three tiles across fell (Albert's picture, made by him with an image model on Dec 30 2026, N1405; | {src: data:image/webp;base64,U…, q: 4, at: [60.0, 44.0]} | N1405 |
+| X175 | the ruin of a big hall: what is left where a building four tiles across or more fell (Albert's picture, made by him with an image model on Dec 30 2026, N1405; c | {src: data:image/webp;base64,U…, q: 4, at: [116.0, 98.6]} | N1405 |
+| X176 | the ruin of a stone tower: what is left where a tower fell (Albert's picture, made by him with an image model on Dec 30 2026, N1405; cut by tools/art/fire.py; v | {src: data:image/webp;base64,U…, q: 4, at: [48.0, 48.4]} | N1405 |
 
 ## citations
 
@@ -1375,6 +1385,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1461 |  | The published v333 page driven by real touches with the game's own loop running, Dec 31 2026, about 11:10 (Claude; the page as fetched from  | opened |
 | N1462 |  | Albert on third person's turning and controls, in the talk of Dec 31 2026, and his order to build, Jan 1 2027. Dec 31, 14:19: \I definitely  | opened |
 | N1463 |  | The night's whole check on v334, in the night to Jan 1 2027, ended 00:33 (Claude; log night-jan1.log): 376 tests run and 55 remembered, 1,50 | opened |
+| N1464 |  | Albert on the pause, Jan 1 2027. 14:51: \It used to be that I went from my browser to anything else on my phone and it was an auto pause. No | opened |
+| N1465 |  | Ian Ni-Lewis, Making Android Games that Play Nice, Android Developers Blog, Nov 22 2011 (read Jan 1 2027 in the search's extract): pause the | to open |
 
 ## colours
 
@@ -3645,6 +3657,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4057 |  | The ground under a turned lens (E4054; Mode 7's rows, N1455). The sheets stay in the map's frame, so a turn paints nothing again: each row o |  |
 | E4058 |  | What is drawn through a turned lens, and in what order (E4054, E4040). The trees and finds are taken from the stretch of the map's frame tha |  |
 | E4059 |  | A tap on the ground goes there (Albert, Dec 31 14:25, N1462: \I would sooner tap the ground like you do in Google Maps to go somewhere else\ |  |
+| E4060 |  | A fire is drawn with his pictures (Albert, Jan 1 13:49, N1462: \let's get art in\; the fire and smoke pictures of Dec 30, N1405; D781). blaz |  |
+| E4061 |  | A fallen building leaves its ruin (his ruin pictures of Dec 30, N1405; D781). Where a finished building that is no wall, gate, field or trap |  |
+| E4062 |  | The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: \It used to be... an auto pause. Now it keeps playing.\). Until |  |
 
 ## ground
 
@@ -4247,6 +4262,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D778 | All nations (v328, E3996; Albert, N1425): for each common kind, the people whose own soldier or boat every computer trains in its place | {UM1: spartan, UM2: english, UM3: frankish, UM6: roman, UM8: han, UM11: mongol, UM12: maurya, UB2: english} | QBO; N1425; N1426 |
 | D779 | (v335: tip, modes, key and pop went with the pop-up and the setting, E4056, N1462) The lens, the third-person view the map tips into (v333, E4028 to E4051; Albe | {up: 7.62, back: 18.288, pitch: 14, fov: 75, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, blank: blank, levels: 6, sheet: [2,  | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460; N1462 |
 | D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.25} | N1462 |
+| D781 | His fire, smoke and ruin pictures in the game (v336, E4060, E4061; Albert's pictures of Dec 30, N1405; his order of Jan 1, N1462: "let's get art in"). pics, rui | {pics: {big: flame_big, wind: flame_wind, small: flame_small, embers: embers, thick: smoke_thick, side: smoke_side, thin: smoke_thin}, ruins | N1405; N1462 |
 
 ## screen
 
