@@ -1397,6 +1397,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1473 |  | Encyclopedia.com, 'Pechenegs' (Encyclopedia of Russian History; read Jan 1 2027 in the search's extract): the Pechenegs raided the lands of  | to open |
 | N1474 |  | Albert's ruling on raids paid for, Dec 31 2026, in the talk. Put to him at 16:55: may an ally of the Natives pay for a raid on a rival; Clau | opened |
 | N1475 |  | Constantine VII Porphyrogenitus, De administrando imperio (about 950), on the Pechenegs: the emperor's advice to his heir that the Pechenegs | to open |
+| N1476 |  | Albert's rulings on the Natives' bank, Dec 31 2026, in the talk. 18:35: \Misssdd repayment = forced costs.. they come and mine and work your | opened |
+| N1477 |  | Suetonius, Life of Augustus 41 (Thomson's translation at cts.perseids.org, latinLit phi1348 abo012 perseus-eng2 41-60; Rolfe's at lexundria. | to open |
+| N1478 |  | The centesima, Rome's lawful interest. N. Jones, Usury, EH.Net Encyclopedia (eh.net/encyclopedia/usury): the Lex Unciaria of 88 BC recognise | to open |
+| N1479 |  | The creditor works the land, and the pledge seized. Antichresis (Wikipedia, Antichresis; R. C. Aquino, Philippine Law Journal 24, p. 205, ph | to open |
 
 ## colours
 
@@ -3680,6 +3684,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4070 |  | His ruling on the Natives and their bands (Albert, Dec 31 15:43, N1472: \If you are allies with the natives you become neutral with all. If  |  |
 | E4071 |  | A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475; D783). A side that is a friend of the Ro |  |
 | E4072 |  | Walls, gates, palisades and bridges turn with the view by quarters (Albert, Jan 1 15:41, N1468: \the buildings change orientation weirdly\;  |  |
+| E4073 |  | The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO AND WHEN: a side that has learned Letters |  |
 
 ## ground
 
@@ -3943,7 +3948,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D135 | the score's divisors | {unit: 5, bld: 5, tech: 5, wealth: 10} | QBR; N75 |
 | D136 | a farm's food a second (Albert, Nov 11, build n24 #16: the old game's 0.4 × 1.25, so 15 farms feed 60 villagers and 120 soldiers at the Medieval age; the climb  | 0.5 | N69; N322; N324 |
 | D137 | a find no path reached is left alone for | 60 | N114 |
-| D138 | (v318: the Chariot, UM10, shoots, as his picture has him and as he fought in life, N1377; Albert, Dec 29, N1028, on Claude's "I'd let him shoot": his bow the Ho | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019; N1027; N1022; N1048; N1058; N1052; N858; N1059; N1011; N1023; N1377; N1028; N1411; N1413; N1414; N1416; N1419; N1421 |
+| D138 | (v344: the Natives' collectors, MH10, E4073: unarmed, a wayfarer's health and a vagabond's sight) (v318: the Chariot, UM10, shoots, as his picture has him and a | {UV: {hp: 25, atk: 3, rng: 1, rof: 1.5, tags: [civ]}, UB1: {hp: 60, carry: 60, tags: [civ]}, UB2: {hp: 200, atk: 20, rng: 9.5, rof: 1.6, sig | QBO; N69; N170; N176; N188; N194; N195; N198; N225; N570; N571; N694; N814; N815; N816; N817; N852; N857; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019; N1027; N1022; N1048; N1058; N1052; N858; N1059; N1011; N1023; N1377; N1028; N1411; N1413; N1414; N1416; N1419; N1421 |
 | D139 | (Dec 26: BW10, the Stone bridge, a Wall piece's 1,800: Claude's call, his to overturn, N940) (v195, P06: BS1, the Throne, 3,600, three quarters of a Castle; tun | {BP11: 400, BP12: 900, BP13: 500, BP14: 300, BTC1: 2400, BR1: 550, BI1: 600, BI2: 600, BI3: 600, BCL1: 480, BM1: 1200, BM2: 1200, BM3: 1200, | N69; N169; N170; N196; N198; N769 |
 | D141 | a blow from behind the line lands this much harder (Mid's FLANK) | 1.3 | QBO; N188; N1047; N602 |
 | D142 | the share of a group lost at which its nerve goes; a computer's wave goes home by its odds, not at a share (QBQ; D289 quit). A soldier's loss drains each one ne | 0.3 | QBQ; QAI; N76; N1024; N967 |
@@ -4285,6 +4290,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D781 | His fire, smoke and ruin pictures in the game (v336, E4060, E4061; Albert's pictures of Dec 30, N1405; his order of Jan 1, N1462: "let's get art in"). pics, rui | {pics: {big: flame_big, wind: flame_wind, small: flame_small, embers: embers, thick: smoke_thick, side: smoke_side, thin: smoke_thin}, ruins | N1405; N1462 |
 | D782 | a building's other sides through the turned lens (v340, E4069; Albert, Dec 31 15:27, N1462: "grouping together like four or five buildings and saying like these | {file: sides, own: own, views: [own, side, corner, back, corner, side, own, own], flip: [0, 0, 0, 0, 1, 1, 1, 0], of: {medtent: [tent], trai | N1462; N1471 |
 | D783 | a raid paid for (v342, E4071; Albert, Dec 31 18:02, N1474; the Pechenegs set on the empire's neighbours for pay, N1475). band: the group of the wild whose camp  | {band: rob, per: 50, open: 2, every: 480, keep: 200} | N1474; N1475 |
+| D784 | the Natives' bank (v344, E4073; Albert, Dec 31 18:35 to 18:46, N1476). head: the group that lends, the Natives. tech: the research that opens borrowing to a sid | {head: nat, tech: credit, rate: [0.04, 0.12], bad: 0.02, months: 12, term: 1, gold: 2000, steps: [100, 250, 500, 1000], open: 250, pledge: 2 | N1476; N1477; N1478; N1479 |
 
 ## screen
 
@@ -4479,6 +4485,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UB12 | English cog | [Walk, Float, Volley, Health] | N1416; N643; N896 |
 | UB13 | Spartan trireme | [Walk, Float, Volley, Health] | N1421; N643; N896 |
 | MH9 | Pirates | [Walk, Float, Volley, Health] | N684; N694; N1014; N1018 |
+| MH10 | Collectors | [Walk, Health] | N1476; N1479 |
 | UT6 | Ox | [Walk, Draught, Health] | N797; N883; N884; N896 |
 
 ## sides
@@ -5137,7 +5144,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |

@@ -137,5 +137,6 @@ BOOK("shells", {
  "UB12": {"name": "English cog", "layer": 120, "age": "Bronze", "look": "englishcog", "shot": "arrow", "pace": "D86.cog", "body": "warboat", "ticks": ["Walk", "Float", "Volley", "Health"], "voice": "pickTwang", "upkeep": "D211.warboat", "cite": ["N1416", "N643", "N896"], "civ": "english", "replaces": "UB2", "as": "UB2", "kit": ["bow"]},
  "UB13": {"name": "Spartan trireme", "layer": 120, "age": "Bronze", "look": "trireme", "shot": "arrow", "pace": "D86.galley", "body": "warboat", "ticks": ["Walk", "Float", "Volley", "Health"], "voice": "pickTwang", "upkeep": "D211.warboat", "cite": ["N1421", "N643", "N896"], "civ": "spartan", "replaces": "UB2", "as": "UB2", "kit": ["bow"]},
  "MH9": {"name": "Pirates", "layer": 120, "look": "wboat", "shot": "arrow", "pace": "D86.oars", "body": "warboat", "ticks": ["Walk", "Float", "Volley", "Health"], "cite": ["N684", "N694", "N1014", "N1018"], "kit": ["bow"]},
+ "MH10": {"name": "Collectors", "one": "Collector", "layer": 120, "look": "wayfarer", "pace": "D86.walk", "body": "person", "ticks": ["Walk", "Health"], "cite": ["N1476", "N1479"]},
  "UT6": {"name": "Ox", "layer": 120, "look": "ox", "pace": "D86.ox", "body": "ox", "ticks": ["Walk", "Draught", "Health"], "voice": "pickHoof", "upkeep": "D211.ox", "cite": ["N797", "N883", "N884", "N896"]}
 });
