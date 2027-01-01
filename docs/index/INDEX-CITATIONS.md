@@ -1373,3 +1373,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1469** [design] Albert, Jan 1 2027, 15:49: "The turn should be based off how hard you turn or move the finger no? There is act → D780
 - **N1470** [design] Albert's ruling on the pause, Jan 1 2027, 16:03: "Pause - when you tap pause / When you leave the screen / Unp → named by no entry
 - **N1471** [art] Albert's pictures of the buildings' other sides, Jan 1 2027. Claude's asking, sent to him as one paste at 14:5 → D782
+- **N1472** [design] Albert's ruling on the Natives and their bands, Dec 31 2026, 15:43, in the talk: "If you are allies with the n → named by no entry
+- **N1473** [history, to open] Encyclopedia.com, 'Pechenegs' (Encyclopedia of Russian History; read Jan 1 2027 in the search's extract): the  → named by no entry

@@ -1766,7 +1766,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2691** The Start page's Allies switch (Albert, Nov 22: it lets the computers or me join together): on, any 
 - **E506** Why a side cannot take a stance toward another, or a group, now (Mid's relWhy, envoyWhy): a group by · D282 (N198, N199, N201, N914)
 - **E2763** an emissary's reason not to go: with Alliances off no alliance can be asked for, before anything is  · N8
-- **E3769** One people (v261; the Natives' engine, stage 1, N914: "One people. The four groups under one owner;  · N914
+- **E3769** One people (v261; the Natives' engine, stage 1, N914: "One people. The four groups under one owner;  · N914 · N1472
 - **E507** An envoy rides from the Town Center to the court (its Town Center) or the group (its nearest band), 
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E508** The answer (Mid's judgeEnvoy): at war and not asked for peace, the envoy is killed; the player answe
@@ -1775,6 +1775,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E590** the finds: the first side to touch one whose guards have fallen takes what it holds, once; the ruins · N347
 - **E2678** A ruins scroll teaches only research the finder's own civilization may learn, as researchWhy asks (r
 - **E591** drifters fight for whoever pays, with a unit of the payer beside them and room in the army
+- **E4070** His ruling on the Natives and their bands (Albert, Dec 31 15:43, N1472: "If you are allies with the  · N1472 · N1473 · QCD (N201, N198)
 - **E592** fire: the ground's dryness by Rothermel (QT), the t² fire's heat across a gap (QU), and a chance in  · QT (N21) · QU (N22, N246) · QM (N12)
 - **E3652** Fire and the wind (P34, cause B10: 'fire spreads by how wet the day is, not by the wind'; his rule o · P34 (N150, N176) · N798 · QDF (N865) · N865 · D310 (N206, N21, N22, N865, N1013, N243)
 - **E593** a wooden building catches fire, and the nearest villagers of its side run with buckets (Mid's ignite
@@ -1890,7 +1891,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2706** an elephant struck by a shot or a thrown blow loses D463 panic × the share of its health the blow to · D463 (N570, N571, N573) · N573
 - **E2821** A Move during a fight means leave (Albert, Dec 7). An order to ground given while its men are being  · D420 (N490, N600, N601, N602, N603, N676)
 - **E231** a blow lands (QBO); it shakes the struck one's nerve by where it comes from (QAI), sends it off by t · QBO (N69, N188) · QAI (N76, N188, N1024) · QBT (N81, N82, N83, N18)
-- **E3769** One people (v261; the Natives' engine, stage 1, N914: "One people. The four groups under one owner;  · N914
+- **E3769** One people (v261; the Natives' engine, stage 1, N914: "One people. The four groups under one owner;  · N914 · N1472
 - **E518** A blow on a shooter's stake, or on one of a wild group (its regard falls).
 - **E3025** fire on a boat (v194, P04; his Dec 10 "fires from fire arrows"; D492 fire; D310's chances): a shot f · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019, N1023, N1101) · D310 (N206, N21, N22, N865, N1013, N243)
 - **E3660** One alarm for a drowning, and only when the ice did it (review W2, N880; N874). E1017 is his words a · W2 (N524, N1262) · N880 · N874 · D372 (N325)
@@ -2220,6 +2221,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3650** Pirates come for any side's boats (the audit of fairness, C1, Dec 23; Albert, Dec 21, N796: "whateve · C1 (N102) · N796
 - **E3144** P22 (the open list item 109): a floating word on an event the game already tells him of, a man of hi · P22 (N150, N176)
 - **E588** a computer hires drifters it can pay for, and sends half its idle army at the nearest find while not
+- **E4070** His ruling on the Natives and their bands (Albert, Dec 31 15:43, N1472: "If you are allies with the  · N1472 · N1473 · QCD (N201, N198)
 - **E813** a scout set to Stealth (its card) goes on foot at D224's sneak and takes the spy's veil (E472): unse · D224 (N13, N173, N185, N198, N281, N328, N345, N279, N20)
 - **E589** a scout left to itself goes for a find whose guards have fallen, else loops the land
 - **E519** Field traps (F25, Mid's trapsTick, trapShown): hidden from all but their side, its allies and a side · D280 (N198, N199, N1071, N996)

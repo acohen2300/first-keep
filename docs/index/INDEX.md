@@ -1393,6 +1393,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1469 |  | Albert, Jan 1 2027, 15:49: \The turn should be based off how hard you turn or move the finger no? There is action like that out there I just | opened |
 | N1470 |  | Albert's ruling on the pause, Jan 1 2027, 16:03: \Pause - when you tap pause / When you leave the screen / Unpause when you tap resume. / Wh | opened |
 | N1471 |  | Albert's pictures of the buildings' other sides, Jan 1 2027. Claude's asking, sent to him as one paste at 14:52: 59 turnarounds, each a buil | opened |
+| N1472 |  | Albert's ruling on the Natives and their bands, Dec 31 2026, 15:43, in the talk: \If you are allies with the natives you become neutral with | opened |
+| N1473 |  | Encyclopedia.com, 'Pechenegs' (Encyclopedia of Russian History; read Jan 1 2027 in the search's extract): the Pechenegs raided the lands of  | to open |
 
 ## colours
 
@@ -3673,6 +3675,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4067 |  | The turn has momentum (Albert, Jan 1 15:49, N1469: \The turn should be based off how hard you turn or move the finger\). While the thumb sli |  |
 | E4068 |  | The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 15:27, N1462: \The blue orientation rin |  |
 | E4069 |  | A building shows its other sides as the view turns (Albert, Jan 1 15:41, N1468: \the buildings change orientation weirdly\, the one picture  |  |
+| E4070 |  | His ruling on the Natives and their bands (Albert, Dec 31 15:43, N1472: \If you are allies with the natives you become neutral with all. If  |  |
 
 ## ground
 
