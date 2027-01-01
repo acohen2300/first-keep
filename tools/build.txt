@@ -1,15 +1,5 @@
-# Build (v336)
-1507ad9f
-index.html
-menu.js
-books/art.js
-books/measure.js
-books/comments.js
-books/citations.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-tools/check.py
-tools/build.txt
-tools/art/fire.py
+# Build (v336's record)
+7f681df5
+RULINGS.md
+LIST.md
+tools/kept.json
