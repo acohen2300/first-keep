@@ -172,17 +172,18 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E550** burnt ground and rubble where a building fell (not a wall)
 - **E63** The view (layer 140): one camera, drag to pan, pinch or wheel to zoom; the overlays are drawn each f
 - **E4028** The lens: third person inside the game (v333; Albert, Dec 31, N1451: "we just have to import all the · N1451 · N1460
-- **E4029** The setting and the choice (Albert, Dec 31 09:04, N1451: "Setting and pop up"; 08:59: "zoom in gives · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
 - **E64** (the Pace meter starts on when the page is opened with ?fps, so a phone can show it: Albert, Nov 10 
-- **E4030** The lens's projection (the pinhole camera, N1453; his pick of camera, N1451; D779). A point of the g · N1453 · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460) · N1454
-- **E4051** The marks of what stands right at the camera are not drawn (N1460: the ready-marks of a House at the · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
-- **E4031** What is under a finger. The same formulas turned round give the ground under a place on the screen,  · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
-- **E4040** The things through the lens. From the farthest to the nearest as on the map, each at its own place a · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460) · N1460
+- **E4054** The lens turns (Albert, Dec 31 14:19 and 14:25, N1462: "you can't turn so that's a problem"; "if you · N1462 · D780 (N1462)
+- **E4030** The lens's projection (the pinhole camera, N1453; his pick of camera, N1451; D779). A point of the g · N1453 · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462) · N1454
+- **E4051** The marks of what stands right at the camera are not drawn (N1460: the ready-marks of a House at the · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
+- **E4031** What is under a finger. The same formulas turned round give the ground under a place on the screen,  · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
+- **E4040** The things through the lens. From the farthest to the nearest as on the map, each at its own place a · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462) · N1460
 - **E3856** only the things in view are walked each frame. The list of things is kept in depth order (top of the
 - **E4045** The camera keeps to the board through the lens. On the map the screen's edges are held inside the se
 - **E698** a draw-level change redraws the canvas at its new sharpness; only a real change of the window's size
 - **E973** asking for a fresh picture marks the frame wanted; the loop draws every frame while the game runs, a
 - **E65** The door (floor 8): the modules (menu, econ, combat, ai) hang on these hooks and read the world thro
+- **E4029** The view's mode and its swing (v335; first the setting and the pop-up of v333, Albert, Dec 31 09:04, · N1451 · N1462 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
 - **E3606** P35 item 180, the tide that moves the shore (Albert, Dec 21, N797, N799: at low tide the blue draws  · P35 (N188) · N797 · N799 · N842 · D493 (N684, N692, N776, N778) · D734 (N797, N799, N842, N692, N1021, N1129, N1130, N1187)
 - **E3897** a soldier's hard path search is spread over the steps that follow (N972): march tries the way with s · N972
 - **E3965** a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in · N1389 · SN113 (N1389, N1390) · D771 (N1389)
@@ -266,7 +267,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3881** the land's timer rests while nothing lies on it (Dec 28; D363 rest, Claude's call for him to overtur · D363 (N287, N334) · N965
 - **E880** the land kept while the camera holds still: one copy drawn back instead of the ground, the meadow, t
 - **E3983** prints (Albert, N1399): a foot, a hoof or a pair of wheels leaves its mark at each step in snow or m · N1399 · G11 (N271, N1171, N1242) · D774 (N1399, N1403)
-- **E4053** The whole board's sheet is made ready before the view tips (N1461). Through the lens the far ground  · N1461 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4053** The whole board's sheet is made ready before the view tips (N1461). Through the lens the far ground  · N1461
 - **E3238** The frame's draw and over events and the match's start event are each run guarded (each), so one han
 - **E975** the mist and the fog of war share one sheet, the mist painted under the fog, so the screen takes one
 - **E71** The brushes (preview 49, 18-figures.js): a polygon, an ellipse, a line, two gradients; g is the canv
@@ -503,6 +504,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E753** a figure that moved this step walks; it swings its tool only standing at its work
 - **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
 - **E3624** A unit's pictures are a file of their own (Albert, Dec 23 08:58, N852: "Bring them all in. Do all th · N852 · D740 (N852, N853, N844) · N853
+- **E4055** What is seen turned (E4054). A man is drawn from the side further round by the rest the view stands  · N1462
 - **E3050** His units in frames (v196, P09; the open list, items 19 and 62; his v193 read, Dec 17: "I don't like
 - **E3057** A ramp is let down and taken up by degrees (v196, the independent review of P09): each look with a r
 - **E3932** a boat that shoots fire is drawn shooting it (v313): a look with a strip named lit shows that strip 
@@ -518,7 +520,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2894** The log's frame numbers, put right and added to (v158). A slow frame's parts (rules, drawing, save) 
 - **E2977** (v187; Albert, Dec 15, N677: the pictures made climbing each minute, "this one is in your court") th · N677 · D164 (N114, N254, N255)
 - **E118** W × H units, the art's origin at (tx, ty), its anchor (the point stamped at the thing's stand) at (a
-- **E4033** Through the lens every size of a thing is on the screen at once, the near ones large and the far one · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4033** Through the lens every size of a thing is on the screen at once, the near ones large and the far one · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
 - **E957** a sprite is cached at the next size up the √2 ladder, never the one below: drawn smaller it stays sh
 - **E4041** What lies flat is laid flat. A Farm, a Pasture, a Quarry and a Tree farm are pictures of the ground,
 - **E4035** A figure stands as tall as the lens sees it. The pictures are drawn as the map sees them, from 30 de
@@ -789,7 +791,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3614** Engines that set up, seen and kept at their work (Dec 23; his N848: "notice the trebs don't shoot";  · N848 · D718 (N799, N808, N816, N817, N850, N852)
 - **E2809** What a soldier is doing, shown at his feet (Albert, Dec 2, N600: 'all these things need to be explai · N600 · N588
 - **E620** the small map: the ground, the fog, buildings you know (a seat is a star), units you see, an army co
-- **E3840** the small map has its place again: top right, folding away (Albert, Nov 25 to 28, N943: "the small m · N943 · SN55 (N427) · SN19 (N133, N386, N465, N395) · D760 (N943) · D314 (N208)
+- **E3840** the small map has its place again: top right, folding away (Albert, Nov 25 to 28, N943: "the small m · N943 · SN55 (N427, N1462) · SN19 (N133, N386, N465, N395, N1462) · D760 (N943) · D314 (N208)
 - **E3842** the small map's ground wears the season's green (N943; found looking at it: the land's drawing is ke · N943
 - **E2060** the mini map: drawn into the box a card sets (FK.miniBox), a square of the box's shorter side centre
 - **E3841** the small map wears the fog of war (N943; found giving it its place: it drew the whole ground, so wi · N943 · D361 (N290, N287)
@@ -829,11 +831,14 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E766** the ring at a unit's feet, full and bright: blue working, yellow idle (yours; picked, E855); a foe's · C24 (N145, N588) · D320 (N208, N287, N588, N600) · N588
 - **E855** a picked unit: its own blue ring, thicker, with a white band outside it (Albert, Nov 28, N588; the g · N588
 - **E305** a find drawn smaller as it is used: PN1's left share and the rest by what is left (Mid's nodeScale) · PN1 (N152, N164, N170, N195, N205, N683)
-- **E4046** The zoom is one glide (Albert, Dec 31 08:57, N1451: "it doesn't follow the same angle it seems to zo · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
-- **E4036** The lens's ground (N1460). The ground is the game's own paint, kept in sheets at fixed zooms, each t · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4056** One button switches the view and it sticks; two fingers only zoom (Albert, Dec 31 14:19, N1462: "we  · N1462 · SN55 (N427, N1462)
+- **E4046** Two fingers through the lens zoom it (v335; first the one glide from the map through the tip into th · N1451 · N1462
+- **E4036** The lens's ground (N1460). The ground is the game's own paint, kept in sheets at fixed zooms, each t · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
+- **E4057** The ground under a turned lens (E4054; Mode 7's rows, N1455). The sheets stay in the map's frame, so · N1455
 - **E4037** The fog of war through the lens: the map's own fog (E2871), painted once for the whole board at an e
-- **E4038** The ground laid by rows (Mode 7's way, N1455: a scanline of a flat plane in perspective is one line  · N1455 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
-- **E4047** The sky, SoRen's (Albert, Dec 31 09:04, N1451: "steal all of Soren's weather sky code to build the w · N1451 · N1452 · N1457 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4038** The ground laid by rows (Mode 7's way, N1455: a scanline of a flat plane in perspective is one line  · N1455 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
+- **E4058** What is drawn through a turned lens, and in what order (E4054, E4040). The trees and finds are taken
+- **E4047** The sky, SoRen's (Albert, Dec 31 09:04, N1451: "steal all of Soren's weather sky code to build the w · N1451 · N1452 · N1457 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
 - **E4048** The stars (N1452; N1458; two checked, N1459). At night, where the cover lets them through, the named · N1452 · N1458 · N1459
 - **E4049** The clouds (N1452). SoRen's ten: each a light body and a dark one of nine soft puffs, set in the sky · N1452
 - **E162** Touch: one finger pans, two pinch; a wheel zooms about the pointer; a held finger picks more, drags 
@@ -861,6 +866,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
+- **E4059** A tap on the ground goes there (Albert, Dec 31 14:25, N1462: "I would sooner tap the ground like you · N1462
 - **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956, N1436, N1439) · N955
 - **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830, N929)
@@ -889,14 +895,14 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3757** Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: "the concept i · N907 · D744 (N907) · SN51 (N395, N1433)
 - **E178** the base's columns, Albert's template: the five stores in the top bar's order, read from SN5's top ( · SN5 (N137, N241, N426, N427) · N560
 - **E179** the base's icons: one 24-unit box each, line icons in the cell's colour, finds in their own
-- **E2062** the icons, each made once at load from the Screen book's icons (SN19) · SN19 (N133, N386, N465, N395)
+- **E2062** the icons, each made once at load from the Screen book's icons (SN19) · SN19 (N133, N386, N465, N395, N1462)
 - **E181** the colours: the menus read every colour from the Colours book (C38 the menus' own, the rings, Gold  · C38 (N336)
 - **E839** a font from the type rule: its weight and size, in the face named
 - **E2726** The caps show: the people cell always reads people over room (it showed villagers and soldiers until
 - **E2723** The pause card: Speed and Sounds stand side by side, halving its height (it took about 30% of the sc
 - **E866** the menus' sizes, once: every px in the style read from the Screen book's css entry (SN35); a row wo · SN35 (N283, N287, N386) · N423
 - **E1271** a cell of the single strip is thinner than a finger, so each cell that can be tapped takes taps a fu
-- **E3840** the small map has its place again: top right, folding away (Albert, Nov 25 to 28, N943: "the small m · N943 · SN55 (N427) · SN19 (N133, N386, N465, N395) · D760 (N943) · D314 (N208)
+- **E3840** the small map has its place again: top right, folding away (Albert, Nov 25 to 28, N943: "the small m · N943 · SN55 (N427, N1462) · SN19 (N133, N386, N465, N395, N1462) · D760 (N943) · D314 (N208)
 - **E1303** the dark patch's look (SN57): the red ring's box, filled with the cards' dark (b1) at SCR.patch.most · SN57 (N443)
 - **E2794** The research tile's third line (Albert, Dec 1: 'For the tech I'd change it to a shortened effect. +1 · N599 · SN63 (N599) · J40 (N160, N385)
 - **E1310** the small card (Mail; SN33) keeps Albert's width, and its rows wrap their words onto more lines inst · SN33 (N286, N564)
@@ -1002,7 +1008,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2931** v174, vassals and tribute return (N663). The first game's vassal code was whole in the economy and n · N663
 - **E3518** P17: a tile of his lord's card is run by its own entry. · P17 (N150)
 - **E845** the book: Welcome back mid-match (Resume, New game), paused
-- **E4029** The setting and the choice (Albert, Dec 31 09:04, N1451: "Setting and pop up"; 08:59: "zoom in gives · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4056** One button switches the view and it sticks; two fingers only zoom (Albert, Dec 31 14:19, N1462: "we  · N1462 · SN55 (N427, N1462)
 - **E3919** the Cool switch (the pipeline's line 6; his ruling of Dec 27 16:01, N950: 'I don't see how that coul · N950 · D321 (N208, N238, N282, N283)
 - **E187** a channel's volume, a step a tap (HX10) · HX10 (N149)
 - **E3170** During his alarm the Jobs card's first box is All clear in place of Idle (Albert, Nov 28: Work durin
@@ -1277,7 +1283,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2683** A finger on a button is kept by its pointer: a second finger touching the map or lifting no longer c
 - **E943** menus are not redrawn while a finger is down on a button (Albert, Nov 10, build n17 #7: taps pressed · N445
 - **E206** the ghost: press and slide on the map moves it; the tile under the finger is its middle. Build confi
-- **E4031** What is under a finger. The same formulas turned round give the ground under a place on the screen,  · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460)
+- **E4031** What is under a finger. The same formulas turned round give the ground under a place on the screen,  · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
 - **E333** the ghost to the finger, lifted above it on a phone, snapped beside yours; the reason it may not sta
 - **E334** a wall's next corner snaps flat or upright when nearly so; its tiles from its corners (Mid's wallSna
 - **E335** a finger on a wall's corner moves it, on its line slides the whole wall; elsewhere it looks around a
@@ -1298,6 +1304,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1056** Add task (Design 08): the card asks for the next task; taps on the map are queued on the unit (plan)
 - **E2755** what the thumbs did, for the copied log (Albert, Nov 26, N584): one short row for every tap on the m · N584
 - **E4050** His log keeps the camera's own zoom and the lens's tip beside the camera's place, so a match played 
+- **E4059** A tap on the ground goes there (Albert, Dec 31 14:25, N1462: "I would sooner tap the ground like you · N1462
 - **E772** every tap on the map sounds once, by what it did: a pick the unit's voice, an order the go, a double
 - **E1252** placing: a still tap on the green ghost builds it; a tap elsewhere moves it (Design 17, 4, 16)
 - **E1234** a tap on a ready book opens that building's card on Learn (Design 15 E): the book wins over what is  · N420
@@ -2354,7 +2361,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4013** fresh men sent to a storm go in as one: each stops at the mustering place, and none goes on before a · N1395 · N1408
 - **E4017** at a wall the camp goes in at one place (Clausewitz, N1442: no simpler law than to keep the forces c · N1442 · N1444
 - **E2712** No way on: every soldier of the wave stands with no route and no blow taken within fight s, lost til
-- **E3977** a band of the pact at its muster is not drawn in by one man who has seen a soldier of his: it leaves · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
+- **E3977** a band of the pact at its muster is not drawn in by one man who has seen a soldier of his: it leaves · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444) · N1463
 - **E3979** while a band of the pact stands before his town, every D773 more it sends home for whoever is free t · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
 - **E4026** those who join a band on the road are of the band (found Dec 31, N1449: 67 of a band's 72 men joined · N1449 · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
 - **E3975** how the pact takes a town (N1394; watched on the desk, Dec 30: a band of forty-one mustered in good  · N1394 · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)

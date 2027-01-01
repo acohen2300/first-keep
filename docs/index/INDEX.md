@@ -1373,6 +1373,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1459 |  | Two of the lens's stars checked against their pages (Wikipedia, Dubhe and Merak, read Dec 31 2026 in the search's extracts; epoch J2000): Du | opened |
 | N1460 |  | The lens built into the game and looked at, Dec 31 2026 (Claude; his match on v330 loaded at 35:40 and 36:40 on a phone's screen of 390 by 6 | opened |
 | N1461 |  | The published v333 page driven by real touches with the game's own loop running, Dec 31 2026, about 11:10 (Claude; the page as fetched from  | opened |
+| N1462 |  | Albert on third person's turning and controls, in the talk of Dec 31 2026, and his order to build, Jan 1 2027. Dec 31, 14:19: \I definitely  | opened |
+| N1463 |  | The night's whole check on v334, in the night to Jan 1 2027, ended 00:33 (Claude; log night-jan1.log): 376 tests run and 55 remembered, 1,50 | opened |
 
 ## colours
 
@@ -3612,7 +3614,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4026 |  | those who join a band on the road are of the band (found Dec 31, N1449: 67 of a band's 72 men joined it two minutes out, were called late, w |  |
 | E4027 |  | his siege park counts nothing against men (Clausewitz, N1450: artillery has no independence; it must be covered by infantry, since by itself |  |
 | E4028 |  | The lens: third person inside the game (v333; Albert, Dec 31, N1451: \we just have to import all the control and visuals\; what was found bu |  |
-| E4029 |  | The setting and the choice (Albert, Dec 31 09:04, N1451: \Setting and pop up\; 08:59: \zoom in gives you options - regular or switch to thir |  |
+| E4029 |  | The view's mode and its swing (v335; first the setting and the pop-up of v333, Albert, Dec 31 09:04, N1451: \Setting and pop up\, which he r |  |
 | E4030 |  | The lens's projection (the pinhole camera, N1453; his pick of camera, N1451; D779). A point of the ground dx to the right of the axis and dy |  |
 | E4031 |  | What is under a finger. The same formulas turned round give the ground under a place on the screen, through the lens or on the map, and the  |  |
 | E4032 |  | A ground sheet kept and not laid. The keeper that slides and repaints the map's ground sheet (E889) keeps the lens's sheets too: told to be  |  |
@@ -3629,7 +3631,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4043 |  | A shadow's line on the lens's ground: the same sun and the same length as on the map (E151), laid as flat as the ground is seen where the th |  |
 | E4044 |  | Rings and glows lie as flat as the ground. On the map a circle on the ground is drawn half as high as it is wide. Through the lens it is as  |  |
 | E4045 |  | The camera keeps to the board through the lens. On the map the screen's edges are held inside the sea round the board; fully tipped the spot |  |
-| E4046 |  | The zoom is one glide (Albert, Dec 31 08:57, N1451: \it doesn't follow the same angle it seems to zoom and sweep at a curved route\). With t |  |
+| E4046 |  | Two fingers through the lens zoom it (v335; first the one glide from the map through the tip into the lens, Albert, Dec 31 08:57 and 08:59,  |  |
 | E4047 |  | The sky, SoRen's (Albert, Dec 31 09:04, N1451: \steal all of Soren's weather sky code to build the weather\; N1452; the twilights, N1457). A |  |
 | E4048 |  | The stars (N1452; N1458; two checked, N1459). At night, where the cover lets them through, the named stars of the northern sky stand where t |  |
 | E4049 |  | The clouds (N1452). SoRen's ten: each a light body and a dark one of nine soft puffs, set in the sky by the height SoRen gives it, drifting  |  |
@@ -3637,6 +3639,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4051 |  | The marks of what stands right at the camera are not drawn (N1460: the ready-marks of a House at the camera's feet came out as wide as the s |  |
 | E4052 |  | The one spare sheet is not kept by a sheet the view has left (found on the published v333 page, N1461). The land's, the woods', the fog's, t |  |
 | E4053 |  | The whole board's sheet is made ready before the view tips (N1461). Through the lens the far ground falls back on the coarsest sheet, the wh |  |
+| E4054 |  | The lens turns (Albert, Dec 31 14:19 and 14:25, N1462: \you can't turn so that's a problem\; \if you slide your thumb either to the left or  |  |
+| E4055 |  | What is seen turned (E4054). A man is drawn from the side further round by the rest the view stands at (seen), so eight rests show his eight |  |
+| E4056 |  | One button switches the view and it sticks; two fingers only zoom (Albert, Dec 31 14:19, N1462: \we need to figure out a better way to toggl |  |
+| E4057 |  | The ground under a turned lens (E4054; Mode 7's rows, N1455). The sheets stay in the map's frame, so a turn paints nothing again: each row o |  |
+| E4058 |  | What is drawn through a turned lens, and in what order (E4054, E4040). The trees and finds are taken from the stretch of the map's frame tha |  |
+| E4059 |  | A tap on the ground goes there (Albert, Dec 31 14:25, N1462: \I would sooner tap the ground like you do in Google Maps to go somewhere else\ |  |
 
 ## ground
 
@@ -4237,7 +4245,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D776 | how long each people's men stand (v328, E3992; Albert, Dec 30, N1425 and N1405: "can we look in sources to see what the surrender percentage was so we don't hav | {roman: 0.59, spartan: 0.57, frankish: 0.5, mongol: 0.5, han: 0.4, english: 0.4, persian: 0.26} | QBQ; N1425; N1423 |
 | D777 | the class each people is best at (N1424), which a computer of that people likes (E3993) in the place of one drawn by lot (D390 likes); one that copies or answer | {roman: Foot, han: Archers, persian: Archers, mongol: Riders, maurya: Riders, mali: Riders, frankish: Riders, english: Archers, spartan: Foo | QBO; N1425; N1424 |
 | D778 | All nations (v328, E3996; Albert, N1425): for each common kind, the people whose own soldier or boat every computer trains in its place | {UM1: spartan, UM2: english, UM3: frankish, UM6: roman, UM8: han, UM11: mongol, UM12: maurya, UB2: english} | QBO; N1425; N1426 |
-| D779 | The lens, the third-person view the map tips into (v333, E4028 to E4051; Albert, Dec 31, N1451; the pinhole camera, N1453; the dolly zoom, N1454; SoRen's sky, N | {up: 7.62, back: 18.288, pitch: 14, fov: 75, tip: 1.5, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, modes: [ask, always, off], | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460 |
+| D779 | (v335: tip, modes, key and pop went with the pop-up and the setting, E4056, N1462) The lens, the third-person view the map tips into (v333, E4028 to E4051; Albe | {up: 7.62, back: 18.288, pitch: 14, fov: 75, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, blank: blank, levels: 6, sheet: [2,  | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460; N1462 |
+| D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.25} | N1462 |
 
 ## screen
 
@@ -4253,7 +4262,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN16 | the Mail card, as Base (the Nov 7 re-read, item 13) | {ticks: [Tall], rows: title, the messages newest first, each with its group; a tap on one with a place goes there} | N241 |
 | SN15 | the Welcome back card, as Base: a saved game opens paused behind it; the pause itself has no page (the speeds, New game and the volumes drop under the pause but | {ticks: [Tall], rows: title Welcome back, Resume, New game} | N241 |
 | SN14 | words on the map (Mid's LABEL, mapFont, tag): px whatever the zoom, as a screen's words (Albert, Nov 8 21:21: a label must not scale with the zoom; 12 is Mid's, | {px: 12, pad: [10, 4, 13, 19, 5, 1]} | N208 |
-| SN19 | the menu's icons, every one (24-unit paths; build n71: the 39 that menu.js typed moved here, Design 18, 3): close, back, the resources, the seasons, the bar's,  | {map: <path d=\M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z\/><path d=\M9 4v13.5M15 6.5V20\/>, follow: <path d=\M2 12s4-7 10-7 10 7 10 7-4 7- | N133; N386; N465; N395 |
+| SN19 | the menu's icons, every one (24-unit paths; build n71: the 39 that menu.js typed moved here, Design 18, 3): close, back, the resources, the seasons, the bar's,  | {map: <path d=\M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z\/><path d=\M9 4v13.5M15 6.5V20\/>, lens: <path d=\M8 5h8l5 15H3z\/><path d=\M12 5 | N133; N386; N465; N395; N1462 |
 | SN20 | the type rule: card titles in the display font at title (weight, px); row headers in column 1 head; inside a box, the first line first and the second line secon | {ui: Barlow Semi Condensed, display: IM Fell English SC, crumb: [600, 20], title: [600, 17], head: [600, 14], first: [400, 14], second: [400 | N283; N285; N287; N410 |
 | SN21 | the jobs rows: the two rows and a job's − and + gap apart, columns as the mold; icon, count and word at the second line's size, icons icon px; one ink and one f | {gap: 3, icon: 12} | N283 |
 | SN31 | Info Help Ribbon 1, the help line: h tall on its tray (44 since Nov 21, was 22: the line is the fold row, so it takes the 44 px tap size, N564), text pad in fro | {h: 44, pad: 10} | N283; N564; N1245 |
@@ -4275,7 +4284,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | SN52 | (v321, E3963: Board, on a Town Center, a Market and a Tavern, the page of the council board that belongs to it) (pipeline 14, N725: on a Town Center, Shelter, w | {build: [{verb: build, word: mold.build, cls: grn, when: [ghost]}], site: [{verb: scrap, arg: key, word: mold.demolish, wordIf: [scrapArmed, | N425; N430; N725; N1385 |
 | SN53 | (pipeline 19, item 86: a Priest, Medic or Spy picked, a tile for each of his skills, SN110, green while he is at it) the tile row, a list for each state of the  | {jobs: [{each: jobs, verb: jsel, cls: ic, clsIf: [[rally, sel]]}], build: [{each: groupBuildings, verb: pick, cls: two, clsIf: [[picked, sel | N425; N876 |
 | SN54 | (Dec 23, Albert 21:07, N863: the channel's Build belongs on the left, "like where the people / learning things would be in other buildings": the Channel is the  | {Steward: [{verb: stew}, {each: yields, verb: stewMix, on: stewShort}], Train: [{verb: exchange, when: [trader]}, {verb: routes, when: [trad | N425; N863 |
-| SN55 | (map, v277, E3840, N943: the small map's control, the leftmost, always there, lit while the small map is open; follow, Albert, Dec 7: 'Add follow': a third roun | [map, follow, pause, mail] | N427 |
+| SN55 | (lens, v335, E4056, N1462: the switch between the map and third person, next to the map's, lit in third person; map, v277, E3840, N943: the small map's control, | [map, lens, follow, pause, mail] | N427; N1462 |
 | SN56 | (v321, E3957: Board) the sheets, a list of parts for each, top to bottom. A part is one of: welcome (two words), toggle (a word list, the option it picks, its v | {Start: [{pair: [{rows: [{welcome: [mold.setup.welcome, mold.setup.title]}, {toggle: mold.setup.modes, pick: daily, verb: mdaily}, {cells: s | N428; N1385 |
 | SN57 | the dark patch behind a word or clear icon that floats over the map (Albert, Nov 21, N443): the red ring's box, filled with the dark of the cards (b1), always o | {most: 0.4} | N443 |
 | SN58 | a tapped button's press (Albert, Nov 21, N445), like an iPhone's: the moment the finger lands it grows to grow times its size and lifts its light to lift times, | {grow: 1.06, lift: 1.25, down: 0.08, up: 0.35, hold: 0.12, spring: [0.34, 1.56, 0.64, 1]} | N445 |
