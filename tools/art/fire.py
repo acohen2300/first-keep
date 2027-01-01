@@ -44,13 +44,13 @@ L = BOOK.read_text(encoding='utf-8').split('\n'); end = max(i for i, l in enumer
 L = [l for l in L if not any(l.startswith(f' "{c}": ') for c, *_ in MAKE + RUINS)]; end = max(i for i, l in enumerate(L) if l.startswith('});'))
 new = []
 for code, key, f, wide, kw, what in MAKE:
-    im, v = strip(RAW / f, wide, **kw); v = dict(src=uri(im), **v)
-    new.append(f' "{code}": ' + json.dumps({'key': key, 'value': v, 'name': f"{what} {WHO}. One row of n steps, each fw pixels wide and fh high at q pixels to a world unit, {wide} units across; at: the middle of its foot" + (" (the middle of the picture for the smoke blown sideways)" if kw.get('foot') else "") + ". The black it was drawn on is made clear: " + ("by its grey, and the smoke kept one pale grey" if kw.get('smoke') else "by its brightest colour"), 'cite': ['N1405'], 'law': []}, ensure_ascii=False))
-    print(key, im.size, len(v['src']))
+    im, v = strip(RAW / f, wide, **kw); v = {'q': v['q'], 'prop': 1, 'plain': 1, 'n': v['n'], 'fw': v['fw'], 'fh': v['fh'], 'poses': {'stand': {'src': uri(im), 'at': v['at']}}}
+    new.append(f' "{code}": ' + json.dumps({'key': key, 'value': v, 'name': f"{what} {WHO}. One row of n steps, each fw pixels wide and fh high at q pixels to a world unit, {wide} units across; at: the middle of its foot; prop, plain: a thing of the scene in its own colours, no unit's look" + (" (the middle of the picture for the smoke blown sideways)" if kw.get('foot') else "") + ". The black it was drawn on is made clear: " + ("by its grey, and the smoke kept one pale grey" if kw.get('smoke') else "by its brightest colour"), 'cite': ['N1405'], 'law': []}, ensure_ascii=False))
+    print(key, im.size)
 for code, key, f, wide, what in RUINS:
-    im, v = ruin(RAW / f, wide); v = dict(src=uri(im), **v)
+    im, v = ruin(RAW / f, wide); v = {'q': v['q'], 'prop': 1, 'plain': 1, 'poses': {'stand': {'src': uri(im), 'at': v['at']}}}
     new.append(f' "{code}": ' + json.dumps({'key': key, 'value': v, 'name': f"{what} {WHO}: a heap of rubble the size of the building that stood there, {wide} units across at q pixels to a unit; at: where the middle of the fallen building's ground lies in it; plain: its own colours whatever the side", 'cite': ['N1405'], 'law': []}, ensure_ascii=False))
-    print(key, im.size, len(v['src']))
-assert not L[end - 1].endswith(','); L[end - 1] += ','
+    print(key, im.size)
+L[end - 1] = L[end - 1].rstrip(',') + ','
 L[end:end] = [x + ',' for x in new[:-1]] + [new[-1]]
 BOOK.write_text('\n'.join(L), encoding='utf-8')
