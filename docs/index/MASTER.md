@@ -174,7 +174,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E63** The view (layer 140): one camera, drag to pan, pinch or wheel to zoom; the overlays are drawn each f
 - **E4028** The lens: third person inside the game (v333; Albert, Dec 31, N1451: "we just have to import all the · N1451 · N1460
 - **E64** (the Pace meter starts on when the page is opened with ?fps, so a phone can show it: Albert, Nov 10 
-- **E4054** The lens turns (Albert, Dec 31 14:19 and 14:25, N1462: "you can't turn so that's a problem"; "if you · N1462 · D780 (N1462)
+- **E4054** The lens turns (Albert, Dec 31 14:19 and 14:25, N1462: "you can't turn so that's a problem"; "if you · N1462 · D780 (N1462, N1467, N1468)
 - **E4030** The lens's projection (the pinhole camera, N1453; his pick of camera, N1451; D779). A point of the g · N1453 · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462) · N1454
 - **E4051** The marks of what stands right at the camera are not drawn (N1460: the ready-marks of a House at the · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
 - **E4031** What is under a finger. The same formulas turned round give the ground under a place on the screen,  · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
@@ -532,6 +532,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3552** A wall and a gate stand 8 m in the math and are drawn at about a third of it, as every building is ( · P31 (N150, N176) · N808 · N810
 - **E3064** A Bridge piece, like a joined one, meets its neighbours edge to edge, so it gets no outline of the g
 - **E3004** a tree's picture stands on the patch of forest floor (v193; his word of Dec 9 that E2888 answers: "i
+- **E4064** The buildings under snow and lit at night (Albert's pictures of Dec 30, N1405, part 4 of that order; · N1405 · N1462 · D740 (N852, N853, N844)
 - **E3625** Every look is kept for a day with no signal (Albert, Nov 7: it works offline; E3624; D740 wait and g · D740 (N852, N853, N844)
 - **E3492** The held sizes, one for each tree, kept beside the trees and not on them, so a save never carries a  · P27 (N150, N176)
 - **E3056** A picture asked for that is not in the book, or not yet read, is no picture (v196, the independent r
@@ -836,7 +837,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E305** a find drawn smaller as it is used: PN1's left share and the rest by what is left (Mid's nodeScale) · PN1 (N152, N164, N170, N195, N205, N683)
 - **E4059** A tap on the ground goes there (Albert, Dec 31 14:25, N1462: "I would sooner tap the ground like you · N1462
 - **E4056** One button switches the view and it sticks; two fingers only zoom (Albert, Dec 31 14:19, N1462: "we  · N1462 · SN55 (N427, N1462)
+- **E4066** The camera slides to a tapped spot (Albert, Jan 1 15:41, N1468: "Can we make it slide to the end poi · N1468 · D780 (N1462, N1467, N1468)
 - **E4046** Two fingers through the lens zoom it (v335; first the one glide from the map through the tip into th · N1451 · N1462
+- **E4065** Pinching out of the lens lifts the view back to the map (Albert, Jan 1 15:39, N1467: "How come we ca · N1467 · D780 (N1462, N1467, N1468)
 - **E4036** The lens's ground (N1460). The ground is the game's own paint, kept in sheets at fixed zooms, each t · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
 - **E4057** The ground under a turned lens (E4054; Mode 7's rows, N1455). The sheets stay in the map's frame, so · N1455
 - **E4037** The fog of war through the lens: the map's own fog (E2871), painted once for the whole board at an e
@@ -1110,9 +1113,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
 - **E3943** soldiers and war boats stay picked after an order (Albert, Dec 29, N1028: "Why does holding a group, · N1028 · N329 · N435
 - **E3821** (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick fro
-- **E3967** the class box steps inside a boxed group (Albert, Dec 30, N1391: "I can then drag a box, highlight a · N1391
+- **E3967** the class box steps inside a boxed group (Albert, Dec 30, N1391: "I can then drag a box, highlight a · N1391 · N1466
 - **E3950** the class box steps through what is on the screen, and the picture does not move (Albert, Dec 29, N1 · N1028 · N656
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
+- **E4063** A class box takes its class out of a boxed group, a kind at a tap (Albert, Jan 1 15:10 and 15:24, N1 · N1466
 - **E3893** a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: "We need a wa · N971 · D465 (N591)
 - **E3820** the War card's box for his war boats (Albert, Dec 24, N868: war boats "need their own slot" on the a · N868 · N937 · J175 (N868, N937)
 - **E3249** The host is gathered once per question: asked again for every soldier, it cost about 3.5 ms a render
