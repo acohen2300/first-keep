@@ -1,13 +1,5 @@
-# Build (v341)
-5614d38e
-books/citations.js
-books/comments.js
-books/words.js
-combat.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-econ.js
-tools/check.py
-tools/build.txt
+# Build (v341's record)
+c88a5f35
+RULINGS.md
+LIST.md
+tools/kept.json
