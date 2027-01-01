@@ -1395,6 +1395,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1471 |  | Albert's pictures of the buildings' other sides, Jan 1 2027. Claude's asking, sent to him as one paste at 14:52: 59 turnarounds, each a buil | opened |
 | N1472 |  | Albert's ruling on the Natives and their bands, Dec 31 2026, 15:43, in the talk: \If you are allies with the natives you become neutral with | opened |
 | N1473 |  | Encyclopedia.com, 'Pechenegs' (Encyclopedia of Russian History; read Jan 1 2027 in the search's extract): the Pechenegs raided the lands of  | to open |
+| N1474 |  | Albert's ruling on raids paid for, Dec 31 2026, in the talk. Put to him at 16:55: may an ally of the Natives pay for a raid on a rival; Clau | opened |
+| N1475 |  | Constantine VII Porphyrogenitus, De administrando imperio (about 950), on the Pechenegs: the emperor's advice to his heir that the Pechenegs | to open |
 
 ## colours
 
@@ -3676,6 +3678,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4068 |  | The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 15:27, N1462: \The blue orientation rin |  |
 | E4069 |  | A building shows its other sides as the view turns (Albert, Jan 1 15:41, N1468: \the buildings change orientation weirdly\, the one picture  |  |
 | E4070 |  | His ruling on the Natives and their bands (Albert, Dec 31 15:43, N1472: \If you are allies with the natives you become neutral with all. If  |  |
+| E4071 |  | A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475; D783). A side that is a friend of the Ro |  |
 
 ## ground
 
@@ -4280,6 +4283,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.45, leave: 0.8, glide: 0.9, coast: 20, friction: 0.35, blend: 0.5, still: 80} | N1462; N1467; N1468; N1469 |
 | D781 | His fire, smoke and ruin pictures in the game (v336, E4060, E4061; Albert's pictures of Dec 30, N1405; his order of Jan 1, N1462: "let's get art in"). pics, rui | {pics: {big: flame_big, wind: flame_wind, small: flame_small, embers: embers, thick: smoke_thick, side: smoke_side, thin: smoke_thin}, ruins | N1405; N1462 |
 | D782 | a building's other sides through the turned lens (v340, E4069; Albert, Dec 31 15:27, N1462: "grouping together like four or five buildings and saying like these | {file: sides, own: own, views: [own, side, corner, back, corner, side, own, own], flip: [0, 0, 0, 0, 1, 1, 1, 0], of: {medtent: [tent], trai | N1462; N1471 |
+| D783 | a raid paid for (v342, E4071; Albert, Dec 31 18:02, N1474; the Pechenegs set on the empire's neighbours for pay, N1475). band: the group of the wild whose camp  | {band: rob, per: 50, open: 2, every: 480, keep: 200} | N1474; N1475 |
 
 ## screen
 
@@ -5132,7 +5136,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |

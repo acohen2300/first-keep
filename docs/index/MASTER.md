@@ -1012,6 +1012,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1022** the Market sells and buys by the lot at the going price (D270, D271), the Workshop is set to cloth o · D270 (N195, N350, N385, N1045, N897) · D271 (N34, N195)
 - **E3629** A shop stopped at its reserve glows soft red (Albert, Dec 23 09:19, N854: "Stop the mint and turn it · N854
 - **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
+- **E4071** A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475;  · N1474 · N1475 · D783 (N1474, N1475) · D307 (N205, N274)
 - **E1045** a caravan's escort (Albert, Oct 27): its card has Escort +4 (the nearest idle soldiers of yours, up 
 - **E1023** a caravan takes a trade route two ways: Trade route on its card sends it to the nearest trade stop n
 - **E1024** the Relations and Misfits rows work: each shows your stance (Foe red, Neutral white, Friend green); 
@@ -2218,6 +2219,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E586** one weighted draw: p = w_i / Σw (QAR) · QAR (N49)
 - **E587** now and then the robbers send a band from the camp nearest a side at a villager or caravan of any si · D307 (N205, N274)
 - **E2761** a raid's go-home time has its own name (backT): it shared back with the fall-back tile, which the ma
+- **E4071** A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475;  · N1474 · N1475 · D783 (N1474, N1475) · D307 (N205, N274)
 - **E3650** Pirates come for any side's boats (the audit of fairness, C1, Dec 23; Albert, Dec 21, N796: "whateve · C1 (N102) · N796
 - **E3144** P22 (the open list item 109): a floating word on an event the game already tells him of, a man of hi · P22 (N150, N176)
 - **E588** a computer hires drifters it can pay for, and sends half its idle army at the nearest find while not
