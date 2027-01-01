@@ -1390,6 +1390,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1466 |  | Albert on the class boxes, Jan 1 2027. 15:10: \Another thing is that you know how you highlight a group then you can tap a class and you hav | opened |
 | N1467 |  | Albert, Jan 1 2027, 15:39, on v335 and v336: \How come we can't zoom out of the 3rd person like we liked?\ Claude had taken the pinch out of | opened |
 | N1468 |  | Albert, Jan 1 2027, 15:41, on third person in v335 and v336: \Also the buildings change orientation weirdly. Also it's choppy. Can we make i | opened |
+| N1469 |  | Albert, Jan 1 2027, 15:49: \The turn should be based off how hard you turn or move the finger no? There is action like that out there I just | opened |
 
 ## colours
 
@@ -3667,6 +3668,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4064 |  | The buildings under snow and lit at night (Albert's pictures of Dec 30, N1405, part 4 of that order; his order of Jan 1, N1462: \let's get a |  |
 | E4065 |  | Pinching out of the lens lifts the view back to the map (Albert, Jan 1 15:39, N1467: \How come we can't zoom out of the 3rd person like we l |  |
 | E4066 |  | The camera slides to a tapped spot (Albert, Jan 1 15:41, N1468: \Can we make it slide to the end point of where you pick?... Like smooth and |  |
+| E4067 |  | The turn has momentum (Albert, Jan 1 15:49, N1469: \The turn should be based off how hard you turn or move the finger\). While the thumb sli |  |
 
 ## ground
 
@@ -4268,7 +4270,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D777 | the class each people is best at (N1424), which a computer of that people likes (E3993) in the place of one drawn by lot (D390 likes); one that copies or answer | {roman: Foot, han: Archers, persian: Archers, mongol: Riders, maurya: Riders, mali: Riders, frankish: Riders, english: Archers, spartan: Foo | QBO; N1425; N1424 |
 | D778 | All nations (v328, E3996; Albert, N1425): for each common kind, the people whose own soldier or boat every computer trains in its place | {UM1: spartan, UM2: english, UM3: frankish, UM6: roman, UM8: han, UM11: mongol, UM12: maurya, UB2: english} | QBO; N1425; N1426 |
 | D779 | (v335: tip, modes, key and pop went with the pop-up and the setting, E4056, N1462) The lens, the third-person view the map tips into (v333, E4028 to E4051; Albe | {up: 7.62, back: 18.288, pitch: 14, fov: 75, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, blank: blank, levels: 6, sheet: [2,  | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460; N1462 |
-| D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.45, leave: 0.8, glide: 0.9} | N1462; N1467; N1468 |
+| D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.45, leave: 0.8, glide: 0.9, coast: 20, friction: 0.35, blend: 0.5, still: 80} | N1462; N1467; N1468; N1469 |
 | D781 | His fire, smoke and ruin pictures in the game (v336, E4060, E4061; Albert's pictures of Dec 30, N1405; his order of Jan 1, N1462: "let's get art in"). pics, rui | {pics: {big: flame_big, wind: flame_wind, small: flame_small, embers: embers, thick: smoke_thick, side: smoke_side, thin: smoke_thin}, ruins | N1405; N1462 |
 
 ## screen

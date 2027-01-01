@@ -174,7 +174,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E63** The view (layer 140): one camera, drag to pan, pinch or wheel to zoom; the overlays are drawn each f
 - **E4028** The lens: third person inside the game (v333; Albert, Dec 31, N1451: "we just have to import all the · N1451 · N1460
 - **E64** (the Pace meter starts on when the page is opened with ?fps, so a phone can show it: Albert, Nov 10 
-- **E4054** The lens turns (Albert, Dec 31 14:19 and 14:25, N1462: "you can't turn so that's a problem"; "if you · N1462 · D780 (N1462, N1467, N1468)
+- **E4054** The lens turns (Albert, Dec 31 14:19 and 14:25, N1462: "you can't turn so that's a problem"; "if you · N1462 · D780 (N1462, N1467, N1468, N1469)
 - **E4030** The lens's projection (the pinhole camera, N1453; his pick of camera, N1451; D779). A point of the g · N1453 · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462) · N1454
 - **E4051** The marks of what stands right at the camera are not drawn (N1460: the ready-marks of a House at the · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
 - **E4031** What is under a finger. The same formulas turned round give the ground under a place on the screen,  · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
@@ -837,9 +837,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E305** a find drawn smaller as it is used: PN1's left share and the rest by what is left (Mid's nodeScale) · PN1 (N152, N164, N170, N195, N205, N683)
 - **E4059** A tap on the ground goes there (Albert, Dec 31 14:25, N1462: "I would sooner tap the ground like you · N1462
 - **E4056** One button switches the view and it sticks; two fingers only zoom (Albert, Dec 31 14:19, N1462: "we  · N1462 · SN55 (N427, N1462)
-- **E4066** The camera slides to a tapped spot (Albert, Jan 1 15:41, N1468: "Can we make it slide to the end poi · N1468 · D780 (N1462, N1467, N1468)
+- **E4066** The camera slides to a tapped spot (Albert, Jan 1 15:41, N1468: "Can we make it slide to the end poi · N1468 · D780 (N1462, N1467, N1468, N1469)
+- **E4067** The turn has momentum (Albert, Jan 1 15:49, N1469: "The turn should be based off how hard you turn o · N1469 · D780 (N1462, N1467, N1468, N1469)
 - **E4046** Two fingers through the lens zoom it (v335; first the one glide from the map through the tip into th · N1451 · N1462
-- **E4065** Pinching out of the lens lifts the view back to the map (Albert, Jan 1 15:39, N1467: "How come we ca · N1467 · D780 (N1462, N1467, N1468)
+- **E4065** Pinching out of the lens lifts the view back to the map (Albert, Jan 1 15:39, N1467: "How come we ca · N1467 · D780 (N1462, N1467, N1468, N1469)
 - **E4036** The lens's ground (N1460). The ground is the game's own paint, kept in sheets at fixed zooms, each t · N1460 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
 - **E4057** The ground under a turned lens (E4054; Mode 7's rows, N1455). The sheets stay in the map's frame, so · N1455
 - **E4037** The fog of war through the lens: the map's own fog (E2871), painted once for the whole board at an e

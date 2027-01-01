@@ -1370,3 +1370,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1466** [design] Albert on the class boxes, Jan 1 2027. 15:10: "Another thing is that you know how you highlight a group then y → named by no entry
 - **N1467** [design] Albert, Jan 1 2027, 15:39, on v335 and v336: "How come we can't zoom out of the 3rd person like we liked?" Cla → D780
 - **N1468** [design] Albert, Jan 1 2027, 15:41, on third person in v335 and v336: "Also the buildings change orientation weirdly. A → D780
+- **N1469** [design] Albert, Jan 1 2027, 15:49: "The turn should be based off how hard you turn or move the finger no? There is act → D780
