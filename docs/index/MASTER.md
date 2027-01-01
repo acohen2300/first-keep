@@ -185,7 +185,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E973** asking for a fresh picture marks the frame wanted; the loop draws every frame while the game runs, a
 - **E65** The door (floor 8): the modules (menu, econ, combat, ai) hang on these hooks and read the world thro
 - **E4029** The view's mode and its swing (v335; first the setting and the pop-up of v333, Albert, Dec 31 09:04, · N1451 · N1462 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462)
-- **E4062** The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: "It used to be... an au · N1464 · N1465
+- **E4062** The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: "It used to be... an au · N1464 · N1465 · N1470 · D246 (N190, N582, N600, N968, N532, N1245)
 - **E3606** P35 item 180, the tide that moves the shore (Albert, Dec 21, N797, N799: at low tide the blue draws  · P35 (N188) · N797 · N799 · N842 · D493 (N684, N692, N776, N778) · D734 (N797, N799, N842, N692, N1021, N1129, N1130, N1187)
 - **E3897** a soldier's hard path search is spread over the steps that follow (N972): march tries the way with s · N972
 - **E3965** a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in · N1389 · SN113 (N1389, N1390) · D771 (N1389)
@@ -874,6 +874,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
+- **E4068** The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 · N1462 · P56 (N600, N604, N781, N782)
 - **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956, N1436, N1439) · N955
 - **E3799** the channel's wheel stands by any fresh water (Albert, Dec 26, 16:56, N928: "The big issue is that t · N928 · N800 · N825 · N826 · N929 · D724 (N842, N800, N801, N802, N824, N825, N826, N827, N828, N829, N830, N929)
@@ -1037,6 +1038,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1248** Build placed: the crumb reads Building, then the Build page stays open for the next building (N418); · N418 · N409
 - **E2666** Hold is die in place (N565, Albert 09:35): a held soldier is never pulled off his spot by a nearby f · N565 · A6 (N228)
 - **E3955** why a thing of the wild happened, said under its line in the log (J19 why, the weather's own reasons · J19 (N205, N914, N1083) · J18 (N202, N203, N1055, N1197)
+- **E4062** The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: "It used to be... an au · N1464 · N1465 · N1470 · D246 (N190, N582, N600, N968, N532, N1245)
 - **E702** pause stops the clock and opens the Pause menu right under the top bar, by the pause button (N419);  · N419
 - **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
 - **E2839** Priests convert by themselves (v139; Albert, Dec 7, asked for priests to be worked out from the olde · N611 · D265 (N194, N611)
@@ -1287,7 +1289,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3222** A new match forgets the last match's answer about ice and its own choice to keep it, and Rival mode 
 - **E872** the Start page's Fog of war: off, every side sees all (one rule for all)
 - **E3996** All nations, a hazard (v328, D778; Albert, N1425: "a mode that takes the best units from each civ an · D778 (N1425, N1426) · N1425 · N1426
-- **E4062** The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: "It used to be... an au · N1464 · N1465
 - **E817** the small pop-ups on the map (a quick attack on bare ground, the ice's clear, the villager's square)
 - **E821** one tap listener for the whole screen (Albert, Nov 9): every button with a verb answers wherever it 
 - **E2683** A finger on a button is kept by its pointer: a second finger touching the map or lifting no longer c
@@ -1337,6 +1338,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E433** a tile on the board (the floor gives -1 off it)
 - **E2802** A group's outline (Albert, Dec 2, N600: the ring should 'fit a walking battlefront ... moves and mor · N600 · N604
 - **E2958** (Albert, Dec 12, N672: boats need "the walking lines, circle and target rules that archers and army  · N672
+- **E4068** The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 · N1462 · P56 (N600, N604, N781, N782)
 - **E3556** Reach by real proportions, with the wind (P31 item 154, law QDD): a bow's reach is its flat reach sc · P31 (N150, N176) · QDD (N797, N808, N873)
 - **E2805** The reach of picked archers (Albert, Dec 2, N600: 'Perhaps the archer marks go by group. Doest apply · N600 · N781 · N604
 - **E3420** The reach drawn as a range, not as a pick (Albert, Dec 19 20:55, N781: 'It's the reach. I like it. B · N781 · N588

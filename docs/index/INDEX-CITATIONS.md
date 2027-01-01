@@ -1371,3 +1371,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1467** [design] Albert, Jan 1 2027, 15:39, on v335 and v336: "How come we can't zoom out of the 3rd person like we liked?" Cla → D780
 - **N1468** [design] Albert, Jan 1 2027, 15:41, on third person in v335 and v336: "Also the buildings change orientation weirdly. A → D780
 - **N1469** [design] Albert, Jan 1 2027, 15:49: "The turn should be based off how hard you turn or move the finger no? There is act → D780
+- **N1470** [design] Albert's ruling on the pause, Jan 1 2027, 16:03: "Pause - when you tap pause / When you leave the screen / Unp → named by no entry

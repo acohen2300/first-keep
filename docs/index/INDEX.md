@@ -1391,6 +1391,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1467 |  | Albert, Jan 1 2027, 15:39, on v335 and v336: \How come we can't zoom out of the 3rd person like we liked?\ Claude had taken the pinch out of | opened |
 | N1468 |  | Albert, Jan 1 2027, 15:41, on third person in v335 and v336: \Also the buildings change orientation weirdly. Also it's choppy. Can we make i | opened |
 | N1469 |  | Albert, Jan 1 2027, 15:49: \The turn should be based off how hard you turn or move the finger no? There is action like that out there I just | opened |
+| N1470 |  | Albert's ruling on the pause, Jan 1 2027, 16:03: \Pause - when you tap pause / When you leave the screen / Unpause when you tap resume. / Wh | opened |
 
 ## colours
 
@@ -3669,6 +3670,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4065 |  | Pinching out of the lens lifts the view back to the map (Albert, Jan 1 15:39, N1467: \How come we can't zoom out of the 3rd person like we l |  |
 | E4066 |  | The camera slides to a tapped spot (Albert, Jan 1 15:41, N1468: \Can we make it slide to the end point of where you pick?... Like smooth and |  |
 | E4067 |  | The turn has momentum (Albert, Jan 1 15:49, N1469: \The turn should be based off how hard you turn or move the finger\). While the thumb sli |  |
+| E4068 |  | The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 15:27, N1462: \The blue orientation rin |  |
 
 ## ground
 
