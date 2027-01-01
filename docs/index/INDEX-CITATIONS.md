@@ -1377,7 +1377,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1473** [history, to open] Encyclopedia.com, 'Pechenegs' (Encyclopedia of Russian History; read Jan 1 2027 in the search's extract): the  → named by no entry
 - **N1474** [design] Albert's ruling on raids paid for, Dec 31 2026, in the talk. Put to him at 16:55: may an ally of the Natives p → D783, J27
 - **N1475** [history, to open] Constantine VII Porphyrogenitus, De administrando imperio (about 950), on the Pechenegs: the emperor's advice  → D783, J27
-- **N1476** [design] Albert's rulings on the Natives' bank, Dec 31 2026, in the talk. 18:35: "Misssdd repayment = forced costs.. th → D784, MH10, J27
+- **N1476** [design] Albert's rulings on the Natives' bank, Dec 31 2026, in the talk. 18:35: "Misssdd repayment = forced costs.. th → D784, MH10, J27, J27
 - **N1477** [history, to open] Suetonius, Life of Augustus 41 (Thomson's translation at cts.perseids.org, latinLit phi1348 abo012 perseus-eng → D784, J27
 - **N1478** [history, to open] The centesima, Rome's lawful interest. N. Jones, Usury, EH.Net Encyclopedia (eh.net/encyclopedia/usury): the L → D784, J27
 - **N1479** [history, to open] The creditor works the land, and the pledge seized. Antichresis (Wikipedia, Antichresis; R. C. Aquino, Philipp → D784, MH10, J27
+- **N1480** [history, to open] The wolf's head: outlawry, and outlawry for debt. Wikipedia, Caput lupinum: in medieval England a man outlawed → J27
+- **N1481** [history, to open] A debt made over to a third party at Rome. Zeszyty Prawnicze 3.1 (on the Roman origins of the notice to the de → J27

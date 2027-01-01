@@ -1015,6 +1015,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
 - **E4071** A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475;  · N1474 · N1475 · D783 (N1474, N1475) · D307 (N205, N274)
 - **E4073** The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO A · N1476 · D784 (N1476, N1477, N1478, N1479) · O172 (N160, N195, N1285, N1368) · N1477 · N1478 · N1479 · MH10 (N1476, N1479)
+- **E4074** The Natives' bank, its second part: what the price on a side does (Albert, Dec 31 18:41 to 18:46, N1 · N1476 · N1480 · D283 (N198, N199, N1077) · N1481 · D784 (N1476, N1477, N1478, N1479)
 - **E1045** a caravan's escort (Albert, Oct 27): its card has Escort +4 (the nearest idle soldiers of yours, up 
 - **E1023** a caravan takes a trade route two ways: Trade route on its card sends it to the nearest trade stop n
 - **E1024** the Relations and Misfits rows work: each shows your stance (Foe red, Neutral white, Friend green); 
@@ -1475,6 +1476,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E216** paying: a side pays all of a cost or none of it (SB Cost)
 - **E268** earn and spend: every store in or out goes through these two, the one home for the stores, the minut · J1 (N132)
 - **E3034** the Throne's tithe (v195, P06; D496 tithe; N695): of everything a side gathers, a tenth goes to the  · D496 (N677, N684, N695) · N695
+- **E4074** The Natives' bank, its second part: what the price on a side does (Albert, Dec 31 18:41 to 18:46, N1 · N1476 · N1480 · D283 (N198, N199, N1077) · N1481 · D784 (N1476, N1477, N1478, N1479)
 - **E269** what was paid comes back the way it went out: the store, the minute's spending and the ledger step b
 - **E270** the stores' flow a minute: the last full minute, or before there is one the minute so far scaled up  · D189 (N132)
 - **E2699** The Steward (Albert, Nov 23, N569, D455): a side's Store keeps a mix; every few seconds idle and new · N569 · D455 (N569)

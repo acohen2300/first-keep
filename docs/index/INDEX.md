@@ -1401,6 +1401,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1477 |  | Suetonius, Life of Augustus 41 (Thomson's translation at cts.perseids.org, latinLit phi1348 abo012 perseus-eng2 41-60; Rolfe's at lexundria. | to open |
 | N1478 |  | The centesima, Rome's lawful interest. N. Jones, Usury, EH.Net Encyclopedia (eh.net/encyclopedia/usury): the Lex Unciaria of 88 BC recognise | to open |
 | N1479 |  | The creditor works the land, and the pledge seized. Antichresis (Wikipedia, Antichresis; R. C. Aquino, Philippine Law Journal 24, p. 205, ph | to open |
+| N1480 |  | The wolf's head: outlawry, and outlawry for debt. Wikipedia, Caput lupinum: in medieval England a man outlawed was said to bear the wolf's h | to open |
+| N1481 |  | A debt made over to a third party at Rome. Zeszyty Prawnicze 3.1 (on the Roman origins of the notice to the debtor of an assignment, C. 8,41 | to open |
 
 ## colours
 
@@ -3685,6 +3687,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4071 |  | A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475; D783). A side that is a friend of the Ro |  |
 | E4072 |  | Walls, gates, palisades and bridges turn with the view by quarters (Albert, Jan 1 15:41, N1468: \the buildings change orientation weirdly\;  |  |
 | E4073 |  | The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO AND WHEN: a side that has learned Letters |  |
+| E4074 |  | The Natives' bank, its second part: what the price on a side does (Albert, Dec 31 18:41 to 18:46, N1476; E4073 puts the price on; the wolf's |  |
 
 ## ground
 
@@ -5144,7 +5147,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
