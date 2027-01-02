@@ -581,7 +581,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N604** [paper] Andrew, A. M. (1979), Another efficient algorithm for convex hulls in two dimensions, Information Processing L → P56
 - **N605** [paper] Kuhn, H. W. (1955), The Hungarian method for the assignment problem, Naval Research Logistics Quarterly 2(1-2) → named by no entry
 - **N606** [chosen] The three builds of the night of Dec 7 2026 (v136 to v138), after Claude's audit of v135 (twelve faults proven → D267, D469, SN64
-- **N607** [paper] Lanchester, F. W. (1916), Aircraft in Warfare: The Dawn of the Fourth Arm, London: Constable; read through Wik → D469
+- **N607** [paper] Lanchester, F. W. (1916), Aircraft in Warfare: The Dawn of the Fourth Arm, London: Constable; read through Wik → D469, D792
 - **N608** [source] Federal Highway Administration (1998), Capacity Analysis of Pedestrian and Bicycle Facilities, FHWA-RD-98-107, → QX, QCI, D196, D469
 - **N609** [history] Villagers against soldiers, what the record gives (pages opened Dec 7 2026 by a helper, read through summaries → D469, UV, MH6
 - **N610** [game] Spies in older games, what a spy is for and whether he lives (pages opened Dec 7 2026 by a helper, read throug → D267
@@ -1432,3 +1432,10 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1528** [paper, to open] M. Olson, Dictatorship, Democracy, and Development, American Political Science Review 87 (1993), 567 to 576, a → D791
 - **N1529** [web, to open] Philip IV of France, heavily in debt, the Templars among those he owed, had every Templar in France arrested o → D791
 - **N1530** [note] Albert on the boss of the bands. Dec 25 2026, by voice, as the sheet of that talk has it (First Keep: drive ta → D791, J27, J192
+- **N1531** [history, to open] J. Barbour, The Bruce (about 1375), on Bannockburn, June 1314: Bruce had pits dug beside the road the English  → D792, J27
+- **N1532** [history, to open] Epictetus, Discourses 4.1.91 (about AD 108): a careful traveller who hears that the road is held by robbers do → D792, J27
+- **N1533** [history, to open] Suetonius, Augustus 32: bands of brigands went about openly armed, travellers in the country, free men and sla → D792, J27
+- **N1534** [history, to open] Pliny the Younger, Letters 6.25: Robustus, a Roman knight, travelled as far as Ocriculum with a friend and was → D792, J27
+- **N1535** [history] Encyclopaedia Britannica, 11th edition (1911), Barbary Pirates: captives of means could ransom themselves, the → D792
+- **N1536** [note] Albert on the Natives as the land, Dec 25 2026, by voice, as the sheet of that talk has it (First Keep: drive  → D792, J27, J193
+- **N1537** [history] Tacitus, Germania 6 (AD 98), Church and Brodribb's translation (IntraText): the foot scatter showers of missil → D792

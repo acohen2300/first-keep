@@ -1452,6 +1452,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1528 |  | M. Olson, Dictatorship, Democracy, and Development, American Political Science Review 87 (1993), 567 to 576, abstract: a bandit who settles  | to open |
 | N1529 |  | Philip IV of France, heavily in debt, the Templars among those he owed, had every Templar in France arrested on October 13 1307 and took the | to open |
 | N1530 |  | Albert on the boss of the bands. Dec 25 2026, by voice, as the sheet of that talk has it (First Keep: drive talk of Dec 25, what we decided) | opened |
+| N1531 |  | J. Barbour, The Bruce (about 1375), on Bannockburn, June 1314: Bruce had pits dug beside the road the English had to take, a foot across and | to open |
+| N1532 |  | Epictetus, Discourses 4.1.91 (about AD 108): a careful traveller who hears that the road is held by robbers does not set out alone but waits | to open |
+| N1533 |  | Suetonius, Augustus 32: bands of brigands went about openly armed, travellers in the country, free men and slaves alike, were seized and kep | to open |
+| N1534 |  | Pliny the Younger, Letters 6.25: Robustus, a Roman knight, travelled as far as Ocriculum with a friend and was never seen again; Metilius Cr | to open |
+| N1535 |  | Encyclopaedia Britannica, 11th edition (1911), Barbary Pirates: captives of means could ransom themselves, the poor were made slaves; orders | opened |
+| N1536 |  | Albert on the Natives as the land, Dec 25 2026, by voice, as the sheet of that talk has it (First Keep: drive talk of Dec 25, what we decide | opened |
+| N1537 |  | Tacitus, Germania 6 (AD 98), Church and Brodribb's translation (IntraText): the foot scatter showers of missiles, each man having several an | opened |
 
 ## colours
 
@@ -3788,6 +3795,15 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4140 |  | What the collectors seize serves whoever keeps the bank (Albert, Dec 31 18:35: \Or they take expensive units - siege - knights - boats\, and |  |
 | E4141 |  | The Throne's guards find their way home (found Jan 2 while sending a band at the Throne): one who had followed a foe off was told to walk to |  |
 | E4142 |  | A price draws the computers (the bounty of Dec 31 18:39 to 18:46, N1476, E4074, of which the computers so far only paid their own). A side w |  |
+| E4143 |  | Whose ground it is (Albert, Dec 25, N1536: the Natives have the advantage \everywhere outside a player's own property line: his walls or the |  |
+| E4144 |  | Traps on the roads (his Dec 25, N1536: the Natives are the only side that sets traps). Against a side the Robbers are at war with, a robber  |  |
+| E4145 |  | A stray is taken, not killed (his Dec 25, N1536: the Natives are the only side that kidnaps and ransoms). A villager struck down by one of t |  |
+| E4146 |  | What standing with the Natives is worth on their land (the sheet, N1405). At peace with them no trap of theirs takes you; a road trap goes b |  |
+| E4147 |  | The bands ride to the Throne (his Dec 25, N1536: \they rise with every mercenary and outlaw they have\). When a side strikes the Throne or o |  |
+| E4148 |  | The Throne's strength (his Dec 25, N1536: no hard rule, they are simply that strong, so that one side fails, two might manage at great cost, |  |
+| E4149 |  | The computers and the boss (his Dec 25, N1530: a boss is attacked from outside by the other sides). The side that holds the Throne weighs wi |  |
+| E4150 |  | The Natives' own men, the Throne's guard, are fast, light and deadly, with little health (Albert, Dec 25, N1536): against the same man of a  |  |
+| E4151 |  | The guard looks as one: while nobody of any side is near the Throne (one look for all of them each scan), its men do not each search the gro |  |
 | E4117 |  | Empire mode (Albert, Dec 31 19:18: \Empire - wars set up - city stays safe\; 20:03: \Empire - just war\; N1512). Every side is at peace with |  |
 | E4118 |  | The field (N1512, Dec 25: the sides \meet somewhere in the middle of the map for a battle\; N1514, N1516): a ring on the dry open ground nea |  |
 | E4119 |  | A battle. Men told to the field walk to their own side of it. When the clock runs out those inside the ring fight; one who comes within a mi |  |
@@ -4415,6 +4431,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D789 | Hare mode (v354, E4109 to E4116; Albert, Dec 31 20:05 to 20:51, N1508). mode, any, sep, maps: its name, and how a land of it is named: one of three kinds, drawn | {mode: hare, any: hare, sep: /, maps: {hcoast: coast, hplains: plains, hrivers: rivers}, terms: [vils, keep, age, food, dock, barracks, stab | N1508; N1509; N1510; N1511 |
 | D790 | Empire mode (v354, E4117 to E4122; Albert, Dec 25 and Dec 31 19:51 to 20:03, N1512). mode, any, maps: its name, and how a land of it is named: the kind, then th | {mode: empire, any: empire, maps: {ecoast: coast, edesert: desert, eplains: plains, erivers: rivers}, battles: 3, purse: [300, 500, 800], re | N1512; N1513; N1514; N1515; N1516 |
 | D791 | the boss of the bands, the side that holds the Throne (E4132 to E4139; Albert, Dec 25 and Dec 31 18:22, N1530: four dials, the cut, the pay, protection, strengt | {cuts: [0, 0.1, 0.2, 0.3333], pays: [0, 0.5, 1], first: {cut: 1, pay: 2}, month: 5, crew: 4, ahead: 2, hire: out, ride: 300, wait: 120, good | N1524; N1525; N1526; N1527; N1528; N1529; N1530; N1405 |
+| D792 | the Natives' land, and the Throne's strength (v357, E4143 to E4149; Albert, Dec 25, N1536). band, who lays the traps on the roads, the Robbers. most, how many o | {band: rob, most: 3, every: 150, ahead: 12, secs: 240, cross: 20, rise: 60, light: {hp: 0.7, blow: 1.4, pace: 1.2}, guard: {share: 0.75, mos | N1531; N1532; N1533; N1534; N1535; N1536; N1537; N607 |
 
 ## screen
 
@@ -5271,7 +5288,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514; N1517; N1518; N1519; N1520; N1521; N1524; N1526; N1527; N1530 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514; N1517; N1518; N1519; N1520; N1521; N1524; N1526; N1527; N1530; N1531; N1532; N1533; N1534; N1536 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
@@ -5340,4 +5357,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J190 | Empire mode (v354, E4117 to E4122): the purse, the field, the three battles, and what is told | {terms: {epurse: The purse, points, erest: Between battles}, sheet: Empire: just war, and the towns stay safe. Each side fills an equal purs | N1512 |
 | J191 | the trade ships' page (v355, E4125): its title and tile, what it says with no Dock, no ship and no open port, the picked port's line, the two tiles, the Natives | {title: Ports, open: Ports, noDock: Build a Dock first: it builds trade ships and is where they load., noShip: No trade ships yet: build one | N1517; N1521 |
 | J192 | the boss of the bands (v356, E4132 to E4139): what the Tavern says to the side that holds the Throne, the cuts and the pays by name, the two dials and Agree, a  | {say: You hold the Throne: these bands answer to you, each on its own terms. What they think of you moves with four things: your cut, their  | N1530 |
+| J193 | the Natives' land and the Throne's strength (v357, E4146, E4147): the bands riding to the Throne against him, or for him when it is his, and his army standing t | {rise: The bands ride to the Throne: {n} of them., help: Your bands ride to the Throne: {n} of them., cross: Your army stands on the Natives | N1536 |
 
