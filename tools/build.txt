@@ -1,16 +1,5 @@
-# Build (v357)
-40f75fe8
-ai.js
-books/citations.js
-books/comments.js
-books/measure.js
-books/words.js
-combat.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-econ.js
-index.html
-menu.js
-tools/check.py
+# Build (v357's record)
+98929a35
+RULINGS.md
+LIST.md
+tools/kept.json
