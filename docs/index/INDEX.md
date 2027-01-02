@@ -1424,6 +1424,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1500 |  | The Twelve Tables, Table III, Execution of Judgment (Avalon Project, Yale Law School): thirty days to pay a debt confessed or judged; then t | opened |
 | N1501 |  | Publius Falcidius, tribune of the plebs in 40 BC, and his Lex Falcidia: gifts out of an estate could take three quarters of it at most, so t | opened |
 | N1502 |  | Magna Carta, 1215, clause 41 (The Magna Carta Project): merchants of a land at war with the king, found in England when war breaks out, are  | to open |
+| N1503 |  | Albert, Dec 31 2026, in the talk on the modes. 19:18: \The only reason economy mode exists is to highlight the economic engine we've built.  | opened |
+| N1504 |  | Livy, From the Founding of the City 1.43, in Canon Roberts' translation: by the census of Servius Tullius the first class were those with pr | to open |
+| N1505 |  | Lex Caecilia Didia, 98 BC: a trinundinum had to pass between the posting of a law and the vote on it, taken as three Roman weeks of eight da | to open |
+| N1506 |  | Livy, From the Founding of the City 23.48 to 49, 215 BC: with the treasury empty and the army in Spain short of pay, clothes and corn, three | opened |
+| N1507 |  | Economy of Sumer (Wikipedia): Mesopotamia had no stone, metals or good timber of its own and got them by trade for what it had in plenty, gr | to open |
 
 ## colours
 
@@ -3735,6 +3740,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4101 |  | A side passes whole to another (N1497: \giving the other player full ownership\). Its people, its buildings, its store, its parts in other s |  |
 | E4102 |  | The computers deal in shares by the same rules. Short of gold, one sells a part of what brings in most to the richest rival that will have i |  |
 | E4103 |  | Where shares stand on the screen: under Shares on the board's Trade page, who takes what of whom, what he may have back, sell and buy; Sell  |  |
+| E4104 |  | Economic mode (Albert, Dec 31, N1503: \Economic - no wars - focus is on wealth\). Every side is at peace with every other from the first min |  |
+| E4105 |  | How an Economic match ends (N1503: \lead the wealth score by a margin and hold it, all told, with an end time where the richest wins\). A si |  |
+| E4106 |  | The Throne's orders (N1503: orders every few minutes, with rewards; N1506). Every few minutes the Throne calls for so much of one thing, mor |  |
+| E4107 |  | The computers in Economic mode: each minute one with a Market sells what it holds too much of and buys what it is short of (in the other mod |  |
+| E4108 |  | The race on the screen (N1503: \the wealth race and money in/out always on screen\): a bar for each side under the stores, as long as its we |  |
 
 ## ground
 
@@ -4344,6 +4354,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D785 | what his thumb does with held men (v352, E4090 to E4092; his "Yes" of Jan 2, N1493). press: how long a press is held before it counts as a hold, 500 thousandths | {press: 500, sets: 3, chips: 6} | N1493; N1494 |
 | D786 | how wide a breach men told at a wall open before they stop: 15 fathoms, 27.4 m, the least an old Britannica gives for a practicable breach, "where the men may m | {wide: 27.4} | N1495 |
 | D787 | shares in things and what they lead to (v353, E4098 to E4102; Albert, Dec 31 19:29 to 19:42, N1497). parts: a mill, a camp, a dock or a workshop stands in eight | {parts: 8, coin: gold, of: [gather, trade, venture, share], span: 3, least: 200, back: 0.0625, half: 0.5, whole: 0.75, notice: 90, turn: [48 | N1497; N1498; N1499; N1500; N1501 |
+| D788 | Economic mode (v353, E4104 to E4108; Albert, Dec 31 19:18 to 19:33, N1503). mode: its name on the Start sheet. lead: how far ahead of the next richest a side mu | {mode: economic, lead: 0.3333, hold: 24, least: 1500, lack: [gold, stone, iron], near: 60, beat: [5, 3], orders: {of: [food, wood, stone, ir | N1503; N1504; N1505; N1506; N1507 |
 
 ## screen
 
@@ -5198,7 +5209,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
@@ -5262,4 +5273,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J185 | the War card's words for war boats (v312, E3926 to E3930): form, the Formation tile's two shapes when only war boats are picked; land, said for the tiles that s | {form: {abreast: Abreast, file: In file}, land: That is for soldiers: war boats have Attack, Move, Anchor, Advance, Fall back, Stop and Retr | N967 |
 | J186 | the council board (v321, N1385): its pages, what opens each, the signals above the bar, the pulse's six readings, what the town asks (a line, then what to do),  | {pages: {town: Town, trade: Trade, powers: Powers, tavern: Tavern}, needs: {tech: Learn the {name} at the Town Center to open this., bld: Bu | N1385 |
 | J187 | shares in things (v353, E4098 to E4103): the board's rows, the card's button, the bell, what is told at a sale, at a claim and when a side passes to another, an | {head: Shares, say: A mill, a camp, a dock or a workshop is worth {parts} parts. Sell a part for gold now, and its holder takes that part of | N1497 |
+| J188 | Economic mode (v353, E4104 to E4108): the race on the glass and on the board, the orders, and how the match ends | {head: The race for wealth, say: All you bring in counts, in gold's worth. Lead the next richest by a third for {t} and the match is yours;  | N1503 |
 

@@ -1404,3 +1404,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1500** [history] The Twelve Tables, Table III, Execution of Judgment (Avalon Project, Yale Law School): thirty days to pay a de → D787, J27
 - **N1501** [web] Publius Falcidius, tribune of the plebs in 40 BC, and his Lex Falcidia: gifts out of an estate could take thre → D787, J27
 - **N1502** [history, to open] Magna Carta, 1215, clause 41 (The Magna Carta Project): merchants of a land at war with the king, found in Eng → J27
+- **N1503** [note] Albert, Dec 31 2026, in the talk on the modes. 19:18: "The only reason economy mode exists is to highlight the → D788, J27, J188
+- **N1504** [history, to open] Livy, From the Founding of the City 1.43, in Canon Roberts' translation: by the census of Servius Tullius the  → D788, J27
+- **N1505** [web, to open] Lex Caecilia Didia, 98 BC: a trinundinum had to pass between the posting of a law and the vote on it, taken as → D788, J27
+- **N1506** [history] Livy, From the Founding of the City 23.48 to 49, 215 BC: with the treasury empty and the army in Spain short o → D788, J27
+- **N1507** [web, to open] Economy of Sumer (Wikipedia): Mesopotamia had no stone, metals or good timber of its own and got them by trade → D788, J27

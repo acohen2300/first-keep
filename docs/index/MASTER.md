@@ -906,6 +906,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E174** the classes War's Train box offers (D133), each as the first kind of it open at this age (Mid's kind · D133 (N114, N176, N194, N195, N198, N385, N967)
 - **E175** a page that keeps its own height (SC20)
 - **E176** the new game's choices: the first is the label's row in Albert's template; built ones set the game, 
+- **E4104** Economic mode (Albert, Dec 31, N1503: "Economic - no wars - focus is on wealth"). Every side is at p · N1503 · N1507
 - **E3922** the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what y · N979 · D766 (N979, N1004, N1164)
 - **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979, N1004, N1164)
 - **E177** which choices are floors yet
@@ -919,6 +920,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2723** The pause card: Speed and Sounds stand side by side, halving its height (it took about 30% of the sc
 - **E866** the menus' sizes, once: every px in the style read from the Screen book's css entry (SN35); a row wo · SN35 (N283, N287, N386) · N423
 - **E1271** a cell of the single strip is thinner than a finger, so each cell that can be tapped takes taps a fu
+- **E4108** The race on the screen (N1503: "the wealth race and money in/out always on screen"): a bar for each  · N1503
 - **E3840** the small map has its place again: top right, folding away (Albert, Nov 25 to 28, N943: "the small m · N943 · SN55 (N427, N1462) · SN19 (N133, N386, N465, N395, N1462) · D760 (N943) · D314 (N208)
 - **E1303** the dark patch's look (SN57): the red ring's box, filled with the cards' dark (b1) at SCR.patch.most · SN57 (N443)
 - **E2794** The research tile's third line (Albert, Dec 1: 'For the tech I'd change it to a shortened effect. +1 · N599 · SN63 (N599) · J40 (N160, N385)
@@ -1013,6 +1015,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E373** why a kind waits: the age it opens in (Mid's trainWhy)
 - **E184** read: the one window onto the world the glass draws from
 - **E4103** Where shares stand on the screen: under Shares on the board's Trade page, who takes what of whom, wh
+- **E4105** How an Economic match ends (N1503: "lead the wealth score by a margin and hold it, all told, with an · N1503 · D788 (N1503, N1504, N1505, N1506, N1507) · N1504 · N1505
 - **E2780** Share the log (N592): the phone's share sheet, with the log as one text file; where the browser cann · N592
 - **E3672** The Clear tile (N876, E3671): the third tile of the pause screen's Log row, after Share and the Copy · N876
 - **E1112** Back, the circle beside Close: on a card with a people chosen it steps back to the peoples; with uni · N385
@@ -1026,6 +1029,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
 - **E4071** A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475;  · N1474 · N1475 · D783 (N1474, N1475) · D307 (N205, N274)
 - **E4073** The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO A · N1476 · D784 (N1476, N1477, N1478, N1479) · O172 (N160, N195, N1285, N1368) · N1477 · N1478 · N1479 · MH10 (N1476, N1479)
+- **E4106** The Throne's orders (N1503: orders every few minutes, with rewards; N1506). Every few minutes the Th · N1503 · N1506
 - **E4074** The Natives' bank, its second part: what the price on a side does (Albert, Dec 31 18:41 to 18:46, N1 · N1476 · N1480 · D283 (N198, N199, N1077) · N1481 · D784 (N1476, N1477, N1478, N1479)
 - **E1045** a caravan's escort (Albert, Oct 27): its card has Escort +4 (the nearest idle soldiers of yours, up 
 - **E1023** a caravan takes a trade route two ways: Trade route on its card sends it to the nearest trade stop n
@@ -1483,6 +1487,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
 - **E267** a side's economy, fresh: its age, the steps it knows, its gathered total, the rally, and the stores'
 - **E3231** A side's hunger, famine and stew start fresh with a new match.
+- **E4104** Economic mode (Albert, Dec 31, N1503: "Economic - no wars - focus is on wealth"). Every side is at p · N1503 · N1507
 - **E214** seconds played, and when the bell rings
 - **E2743** The four research that were paid for and did nothing do what they did in the source they came from (
 - **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
@@ -1738,6 +1743,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4101** A side passes whole to another (N1497: "giving the other player full ownership"). Its people, its bu · N1497
 - **E1071** the standing wonder nearest its win (N351): one home for the judge and for the countdown under the c · N351
 - **E448** who wins (Mid's judge): your fall loses; every rival fallen wins; a Wonder standing D257 s wins for  · D257 (N192, N370) · D259 (N192)
+- **E4105** How an Economic match ends (N1503: "lead the wealth score by a margin and hold it, all told, with an · N1503 · D788 (N1503, N1504, N1505, N1506, N1507) · N1504 · N1505
 - **E3807** a Wonder of his team's wins for him. The judge knew his Turtle team for the rivals' fall and asked o
 - **E3808** the Siege is won by holding. Its words say Hold for thirty and its length is thirty minutes, but at 
 - **E449** the end (Mid's finish): won or lost, the text and the score (Mid's level played comes with the hazar
@@ -1820,6 +1826,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4083** The Natives' bank, mended (the audit of Jan 1 2027, N1490). (1) It was made by the first thing that  · N1490 · D784 (N1476, N1477, N1478, N1479)
 - **E4099** What a part costs (N1497: the price moves with the takings; N1499): what it brought in over the last · N1497 · N1499 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E4102** The computers deal in shares by the same rules. Short of gold, one sells a part of what brings in mo · D787 (N1497, N1498, N1499, N1500, N1501)
+- **E4106** The Throne's orders (N1503: orders every few minutes, with rewards; N1506). Every few minutes the Th · N1503 · N1506
+- **E4107** The computers in Economic mode: each minute one with a Market sells what it holds too much of and bu · D788 (N1503, N1504, N1505, N1506, N1507)
 - **E511** Vassals and tribute (F28, Mid's 36-economy; Albert, Nov 5 11:16 (2): tribute, the tax rate parked; Q · QCG (N198, N1041)
 - **E512** A side becomes a vassal (Mid's makeVassal): by surrender, its army beaten and the lord's soldiers at
 - **E3511** P17: when he is the one made a vassal he is told the terms in one mail, the sheet in words: who his  · P17 (N150)
@@ -2261,6 +2269,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3144** P22 (the open list item 109): a floating word on an event the game already tells him of, a man of hi · P22 (N150, N176)
 - **E588** a computer hires drifters it can pay for, and sends half its idle army at the nearest find while not
 - **E4070** His ruling on the Natives and their bands (Albert, Dec 31 15:43, N1472: "If you are allies with the  · N1472 · N1473 · QCD (N201, N198)
+- **E4107** The computers in Economic mode: each minute one with a Market sells what it holds too much of and bu · D788 (N1503, N1504, N1505, N1506, N1507)
 - **E813** a scout set to Stealth (its card) goes on foot at D224's sneak and takes the spy's veil (E472): unse · D224 (N13, N173, N185, N198, N281, N328, N345, N279, N20)
 - **E589** a scout left to itself goes for a find whose guards have fallen, else loops the land
 - **E519** Field traps (F25, Mid's trapsTick, trapShown): hidden from all but their side, its allies and a side · D280 (N198, N199, N1071, N996)
@@ -2312,6 +2321,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E682** a computer's estimate of what one more worker earns on a yield is kept for the slow beat (D182: the  · D182 (N122)
 - **E527** the army a side keeps: its personality's ceiling plus D291's armyAge an age, at most D226; at peace  · D291 (N202, N370, N385, N796, N852, N1391) · D226 (N176) · D285 (N198, N199, N202)
 - **E3633** The computers spend to win (Albert, Dec 23, N852, answer 10: "They should spend to win."; D291 chest · N852 · D291 (N202, N370, N385, N796, N852, N1391)
+- **E4107** The computers in Economic mode: each minute one with a Market sells what it holds too much of and bu · D788 (N1503, N1504, N1505, N1506, N1507)
 - **E3757** Turtle mode, its first build: the countdown clock and the pick (Albert, Dec 25, N907: "the concept i · N907 · D744 (N907) · SN51 (N395, N1433)
 - **E2775** Every character fills its army by the middle of a match (rule 3): from fill s of match time the army
 - **E2788** The computers' ramp (Albert, Dec 1 2026, N598; D468): while a computer has fewer than the ramp's vil · N598 · D468 (N598)
@@ -2458,6 +2468,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3844** an error in the Rival's memory no longer empties it. The safety net caught any error in reading or f
 - **E3044** Rival mode's safety net (v195; Albert, Dec 19: "implement built in safety nets"): the game calls its
 - **E3586** Rival mode's safety net, narrowed (Dec 21; the outside audit's fix list, item 3; Albert, N831: "Buil · N831
+- **E4104** Economic mode (Albert, Dec 31, N1503: "Economic - no wars - focus is on wealth"). Every side is at p · N1503 · N1507
 - **E3846** only an ordinary match is filed. A Siege, a Silk Road, a Last Keep or a Turtle match was filed like 
 - **E3038** a match is filed (v195, P07): at its end, or at the next match's start if it was left. Shorter than  · D498 (N697, N684, N954, N957)
 - **E3707** A match is filed once (the review of Dec 24, finding W10; N890). E3038: a match is filed at its end, · W10 (N524, N873, N1168, N177) · N890
