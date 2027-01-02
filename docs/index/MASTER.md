@@ -892,6 +892,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
+- **E4138** A boss who runs it badly is attacked from within (Albert, Dec 25, N1530). Under the line of peace a  · N1530
 - **E4101** A side passes whole to another (N1497: "giving the other player full ownership"). Its people, its bu · N1497
 - **E4068** The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 · N1462 · P56 (N600, N604, N781, N782)
 - **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
@@ -1041,6 +1042,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1022** the Market sells and buys by the lot at the going price (D270, D271), the Workshop is set to cloth o · D270 (N195, N350, N385, N1045, N897) · D271 (N34, N195)
 - **E3629** A shop stopped at its reserve glows soft red (Albert, Dec 23 09:19, N854: "Stop the mint and turn it · N854
 - **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
+- **E4134** What a band thinks of its boss moves by the vassals' own rule (E512, E2743; the sheet, N1405: "One s · N1405
+- **E4137** The Natives' bank (E4073) is the boss's to run (the sheet: "The port and the bank are the holder's t · N1405 · N1530 · N1529
 - **E4071** A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475;  · N1474 · N1475 · D783 (N1474, N1475) · D307 (N205, N274)
 - **E4073** The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO A · N1476 · D784 (N1476, N1477, N1478, N1479) · O172 (N160, N195, N1285, N1368) · N1477 · N1478 · N1479 · MH10 (N1476, N1479)
 - **E4106** The Throne's orders (N1503: orders every few minutes, with rewards; N1506). Every few minutes the Th · N1503 · N1506
@@ -1197,9 +1200,11 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3023** the Weather sheet's sea row names the stream when there is one, with an arrow up or down the screen;
 - **E3582** the outside audit, Dec 21, findings F7 to F10: a trade of the player's counts toward the trade tip b
 - **E2862** Who last dealt (v146): each trade told to the screen is kept by ware with its side and the time. Whi
+- **E4132** The boss of the bands (Albert, Dec 25: the Natives run the outlaws, vagabonds and wayfarers like a c · N1530
 - **E4130** Shares in a trade ship, as in a mill or a dock (E4098; Albert, Dec 31 19:32, N1521): her takings are · N1521 · N1523
 - **E3959** the food left in minutes: what is in store over what runs out more than comes in; none while more co
 - **E3968** stone engines against ships (Albert, Dec 30, N1392; Archimedes at Syracuse, N1393; O266). A Siege bo · N1392 · N1393 · O266 (N1393, N1392)
+- **E4135** Terms (Albert, Dec 25: each band comes to negotiate and says whether it is unhappy, N1530). A band t · N1530 · N1527
 - **E3960** the best soldier he can train now against the enemies in his sight: the same reckoning a computer us
 - **E3961** the signals: a low row above the bar, only while nothing is picked and no menu is open, one part for
 - **E3965** a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in · N1389 · SN113 (N1389, N1390) · D771 (N1389)
@@ -1809,6 +1814,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E490** each frame the caravans; each beat a stop's holder, an armed caravan's blow and a whole route's pay;
 - **E3791** boats as units, stage 2: one shooter (N926; the plan's stage 2 and the sameness paper's family d). W · N926
 - **E491** a caravan taken by a side pays its cargo and goods to the taker; one killed by the wild is robbed (t
+- **E4133** The cut: a band that has agreed pays its boss his share of what it takes. The Outlaws' takings are w · N1524 · N1525 · N1526
 - **E494** The war camp (F25, Mid's 38-camps; Albert, Nov 5 11:16 (7)): a wagon of two sizes (D287) unpacks whe · D287 (N198, N199, N200) · D279 (N198, N199, N200, N992)
 - **E495** A camp's pieces: each spot [code, across, along toward home] turned by the facing and snapped to a t
 - **E496** Why a camp cannot stand here (Mid's campWhy): off the map's edge, on water, on a building, on a reso
@@ -1851,8 +1857,15 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E510** Gifts (Mid's giftGain, QCD): each gift in the window buys less regard than the last, as the Danegeld · QCD (N201, N198)
 - **E4073** The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO A · N1476 · D784 (N1476, N1477, N1478, N1479) · O172 (N160, N195, N1285, N1368) · N1477 · N1478 · N1479 · MH10 (N1476, N1479)
 - **E4075** One people to a map, by name (Albert, N1482; sides I9). The Natives are the real people of the match · N1482 · I9 (N1482, N1483, N1484, N1485, N1486) · I5 (N198)
+- **E4137** The Natives' bank (E4073) is the boss's to run (the sheet: "The port and the bank are the holder's t · N1405 · N1530 · N1529
 - **E4077** The bank's word on a map with no Throne (found on the live page of v345, Jan 1 2027: two seconds int · I7 (N198)
 - **E4083** The Natives' bank, mended (the audit of Jan 1 2027, N1490). (1) It was made by the first thing that  · N1490 · D784 (N1476, N1477, N1478, N1479)
+- **E4140** What the collectors seize serves whoever keeps the bank (Albert, Dec 31 18:35: "Or they take expensi · N1476
+- **E4132** The boss of the bands (Albert, Dec 25: the Natives run the outlaws, vagabonds and wayfarers like a c · N1530
+- **E4134** What a band thinks of its boss moves by the vassals' own rule (E512, E2743; the sheet, N1405: "One s · N1405
+- **E4135** Terms (Albert, Dec 25: each band comes to negotiate and says whether it is unhappy, N1530). A band t · N1530 · N1527
+- **E4138** A boss who runs it badly is attacked from within (Albert, Dec 25, N1530). Under the line of peace a  · N1530
+- **E4136** The wage falls due each month of the year (D784's months). If the gold is there it is paid; if not i · D784 (N1476, N1477, N1478, N1479) · N1527
 - **E4099** What a part costs (N1497: the price moves with the takings; N1499): what it brought in over the last · N1497 · N1499 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E4102** The computers deal in shares by the same rules. Short of gold, one sells a part of what brings in mo · D787 (N1497, N1498, N1499, N1500, N1501)
 - **E4119** A battle. Men told to the field walk to their own side of it. When the clock runs out those inside t · N1513
@@ -1972,6 +1985,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E796** one who falls through the ice is lost, as any death, and leaves no body on the ice (under); a crack,
 - **E1280** a band told to bring a building down keeps its nerve while it is winning: a loss beside him shakes a · N432
 - **E3033** the Throne changes hands (v195, P06; N695): broken down by a side it does not fall; it is that side' · N695 · D496 (N677, N684, N695)
+- **E4138** A boss who runs it badly is attacked from within (Albert, Dec 25, N1530). Under the line of peace a  · N1530
 - **E2694** Who felled a building is kept as killer, as for a unit (Albert, Nov 22: the fallen alert named the w · I1 (N158, N159, N198)
 - **E3988** a computer learns from its dead within the match (Albert, N1405; D775, N1407). Until v325 it trained · N1405 · D775 (N1405, N1407) · N1407
 - **E3401** P25: a man of his drowned is told the moment he dies (MENU.drowned): his cause and the spot, before  · P25 (N150, N176)
@@ -2096,6 +2110,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3028** taking a boat (v194, P05; D494 board; his Dec 10 "pirates and commandeering"; N694). An unarmed boat · D494 (N683, N684) · N694
 - **E4128** Pirates go for a laden trade ship before any other boat (E3029), since the cargo is what they are af · N1517
 - **E4130** Shares in a trade ship, as in a mill or a dock (E4098; Albert, Dec 31 19:32, N1521): her takings are · N1521 · N1523
+- **E4133** The cut: a band that has agreed pays its boss his share of what it takes. The Outlaws' takings are w · N1524 · N1525 · N1526
 - **E3926** the War card's orders reach his war boats (Albert, Dec 28 15:29, N967 pick 5: "war boats on the War  · N967 · N950
 - **E3929** Advance and Fall back for war boats (N591: a step is five tiles; N1010). They step along the way the · N591 · N1010
 - **E3029** pirates (v194, P05; D495; N694): a wild galley, the fifth of the wild's groups, with its own stance  · D495 (N684, N694) · N694
@@ -2295,6 +2310,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E582** the wild's guards and travellers, the robbers' raids, the computers' detachments and the scout (Mid'
 - **E583** a guard keeps to its home: it looks for a stranger near home (a raider, near its reach), lets go pas
 - **E584** a defender weighs a stranger now and then: it fights with probability V / C, C the stranger's streng · QAH (N38, N1173)
+- **E4141** The Throne's guards find their way home (found Jan 2 while sending a band at the Throne): one who ha
 - **E585** a traveller joins the first side to meet him, as villagers (on its rally job), or as food when the t
 - **E586** one weighted draw: p = w_i / Σw (QAR) · QAR (N49)
 - **E587** now and then the robbers send a band from the camp nearest a side at a villager or caravan of any si · D307 (N205, N274)
@@ -2302,7 +2318,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4071** A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475;  · N1474 · N1475 · D783 (N1474, N1475) · D307 (N205, N274)
 - **E4114** The knock-out by halves of the map (N1508, 20:05: "Top vs bottom / Top left fights top right - faste · N1508 · N1509
 - **E4117** Empire mode (Albert, Dec 31 19:18: "Empire - wars set up - city stays safe"; 20:03: "Empire - just w · N1512 · D135 (N75)
+- **E4139** A band under him rides for pay as it does for a friend of its own (E4071), and the boss has his cut  · D791 (N1524, N1525, N1526, N1527, N1528, N1529, N1530, N1405)
 - **E4126** The Natives' ports (Albert, Dec 25: "a mysterious port that doesn't exist right now", and why it can · N1521 · N1486
+- **E4132** The boss of the bands (Albert, Dec 25: the Natives run the outlaws, vagabonds and wayfarers like a c · N1530
 - **E3650** Pirates come for any side's boats (the audit of fairness, C1, Dec 23; Albert, Dec 21, N796: "whateve · C1 (N102) · N796
 - **E3144** P22 (the open list item 109): a floating word on an event the game already tells him of, a man of hi · P22 (N150, N176)
 - **E4121** The computers in Empire: no head start (D342; his "Everyone starts the same"), no walls, towers, spi · D342 (N244) · D790 (N1512, N1513, N1514, N1515, N1516)
@@ -2317,6 +2335,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E667** the war's part of the save: the waves, the orders, the relations, the squads
 - **E3232** The pirates' clock is saved and loaded with the war: after a reopen a galley came within seconds eve
 - **E691** a captive is taken alive: gone from the field with no corpse, no killer and no blow to anyone's nerv
+- **E4140** What the collectors seize serves whoever keeps the bank (Albert, Dec 31 18:35: "Or they take expensi · N1476
 - **E3979** while a band of the pact stands before his town, every D773 more it sends home for whoever is free t · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)
 - **E3871** a wave does not go at a town walled shut unless it can break in (Albert, Dec 27, N954: "look at the  · N954 · N957 · N958 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E3475** P23: the shots in the air and the guns' puffs, for the tests. · P23 (N150, N176)
@@ -2480,6 +2499,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2774** A losing rival is finished (rule 4): one with no Town Center, or whose army is under losing of the c
 - **E2811** No whole way in (Albert, Dec 2, N600; the sitting of his v134 match replayed: with a wall closed rou · N600
 - **E2772** The whole army goes (Albert, Nov 28: "All four", rule 1): a wave takes every free soldier, keeping i
+- **E4142** A price draws the computers (the bounty of Dec 31 18:39 to 18:46, N1476, E4074, of which the compute · N1476
 - **E1406** the side it bears a grudge against this match (D390): its odds on that side read grudge times higher · D390 (N460, N202)
 - **E3709** A computer whose people are at their ceiling is as full as one whose army is at its ceiling (the rev · W4 (N85, N524) · N890 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028) · D226 (N176) · D128 (N176)
 - **E3803** a computer does not sit on a full army (Dec 26, N932; his 225-minute Islands match on v269, N926: af · N932 · N926 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028) · D304 (N202)
@@ -2502,6 +2522,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2967** (v184; N676: "they try different routes ... like a smart real player. If they are getting crushed go · N676 · D289 (N202, N600, N676, N954, N957, N978, N1002, N1024, N1028)
 - **E2462** what a wave marches at, as dealt (D390): seat, the foe's Town Center; near, the foe's standing build · D390 (N460, N202)
 - **E522** The computer's relations (Mid's aiDiplomacy, allyDuty, peaceAll): its personality's bold and the dif · D304 (N202) · D285 (N198, N199, N202)
+- **E4139** A band under him rides for pay as it does for a friend of its own (E4071), and the boss has his cut  · D791 (N1524, N1525, N1526, N1527, N1528, N1529, N1530, N1405)
 - **E3510** P17, item 83 (Albert, Dec 15, N677: a computer may make him its vassal, "Sure why not."): a computer · P17 (N150) · N677
 - **E4007** a band of the pact musters clear of his walls as well as his houses: his wall stood more than D773 o · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444) · N1439
 - **E3978** who stands with whom in Rival mode (Albert, N1398; the four camps of the League of Cambrai's war, N1 · N1398 · N1397 · D773 (N1394, N1395, N1397, N1398, N1408, N1437, N1438, N1439, N1442, N1443, N1444)

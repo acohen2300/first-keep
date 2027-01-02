@@ -1306,7 +1306,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1402** [source] Baker's table of draught, given in a farm manual of the University of Wisconsin's library (read Dec 30 2026 in → G13
 - **N1403** [science] Wheel ruts measured: 1.40 m at two places and 1.20 at one in the Cardo of Zippori (JSME 2006), 1.44 at Perge ( → D774
 - **N1404** [science] Slipping on a slope. A slip comes when the friction a step uses is more than the ground gives (Leamon and Li 1 → named by no entry
-- **N1405** [design] Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the → X167, X168, X169, X170, X171, X172, X173, X174, X175, X176, D258, D775, D781, J13, J26, J61, J68
+- **N1405** [design] Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the → X167, X168, X169, X170, X171, X172, X173, X174, X175, X176, D258, D775, D781, D791, J13, J26, J61, J68
 - **N1406** [history] The hue and cry. The Statute of Winchester, 1285 (13 Edw. 1; statutes.org.uk, read Dec 30 2026 in the search's → D258
 - **N1407** [history] Polybius 6.25.11 (Paton's translation, quoted in Brusa, Change and Evolution in the Roman Army, classicsmalta. → D775
 - **N1408** [history] Caesar, The Gallic War 3.4 and 7.85 (McDevitte and Bohn's translation, Perseus; read Dec 30 2026 in the search → D773, J17
@@ -1425,3 +1425,10 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1521** [note] Albert on trade by sea. Dec 25 2026, by voice, on the modes: the trade boat is basically a caravan, "things ar → D489, J27, J191
 - **N1522** [history, to open] Polybius, Histories 3.22 to 3.24, the treaties between Rome and Carthage: a trader may do business only before → named by no entry
 - **N1523** [source, to open] A contract of July 17, 1248, in Marseilles: James Lavagne has bought at Genoa, for William Cadenet, a sixth pa → named by no entry
+- **N1524** [history] Encyclopaedia Britannica, 11th edition (1911), Barbary Pirates: the cruisers were fitted out by capitalists an → D791, J27
+- **N1525** [paper, to open] The fifth: the Hafsid ruler of Tunis let the Barbarossas use the Goletta in return for a fifth of their booty  → D791
+- **N1526** [paper] S. Walker, Profit and Loss in the Hundred Years War: the Subcontracts of Sir John Strother, 1374, Bulletin of  → D791, J27
+- **N1527** [web, to open] The Battle of Halmyros, March 15 1311 (Wikipedia): Walter of Brienne, Duke of Athens, hired the Catalan Compan → D791, J27
+- **N1528** [paper, to open] M. Olson, Dictatorship, Democracy, and Development, American Political Science Review 87 (1993), 567 to 576, a → D791
+- **N1529** [web, to open] Philip IV of France, heavily in debt, the Templars among those he owed, had every Templar in France arrested o → D791
+- **N1530** [note] Albert on the boss of the bands. Dec 25 2026, by voice, as the sheet of that talk has it (First Keep: drive ta → D791, J27, J192
