@@ -6,7 +6,7 @@ const { D, B, U, KIND, SIDES, OCC, H, N, isIdle } = FK;
 const YIELDS = ['food', 'wood', 'gold', 'stone', 'iron'];
 // E290
 const T = BOOKS.tech, TK = FK.TK;
-const fresh = () => ({ age: 0, aging: 0, civ: null, war: null, laurels: null, techs: new Set(), gathered: 0, rally: null, flow: {}, rate: {}, spent1: {}, orate: {}, flowBy: {}, rateBy: {}, spentBy: {}, orateBy: {}, ledger: { in: {}, out: {} }, intel: {}, zealT: null, ventures: [], debased: false, ally: null, lord: null, rebel: null, envoyOut: false, envoyAt: -Infinity, outT: null /* E3985 */, few: false /* E3986 */, hungry: false, famine: null, stew: null, keep: null /* E3618 */ }); // E267 E3231
+const fresh = () => ({ age: 0, aging: 0, civ: null, war: null, laurels: null, techs: new Set(), gathered: 0, rally: null, flow: {}, rate: {}, spent1: {}, orate: {}, flowBy: {}, rateBy: {}, spentBy: {}, orateBy: {}, ledger: { in: {}, out: {} }, intel: {}, zealT: null, ventures: [], debased: false, ally: null, lord: null, rebel: null, envoyOut: false, envoyAt: -Infinity, outT: null /* E3985 */, few: false /* E3986 */, hungry: false, famine: null, stew: null, keep: null /* E3618 */, takes: null, claim: null /* E4098 E4100 */, rich: 0, rich0: 0, rate0: 0 /* E4104 */ }); // E267 E3231
 for (const s of SIDES) Object.assign(s, fresh());
 let result = null, bell = 0, limit = D.bell, turned, harvest, eco = null; /* E4104 */ // E214
 const all = FK.things, things = FK.rest, units = FK.units;

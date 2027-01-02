@@ -1485,9 +1485,11 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3985** a side is beaten when it has no villager, no soldier and no way to raise one (Albert, N1405; it take · N1405 · N710
 - **E3986** the last people of a rival are given away (Albert, N1405; N1406): once he has no Town Center and las · N1405 · N1406 · D258 (N192, N980, N1405, N1406)
 - **E3618** A shop leaves a reserve (P11, item 131; D738; N851): a Mint works only the stone over the reserve in · P11 (N150) · D738 (N851) · N851
+- **E4098** Shares in things (Albert, Dec 31 19:29 to 19:42, N1497: "Shares would be fun to add"; "Yes let's do  · N1497 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
+- **E4100** The clock (his rulings of Dec 31 19:33 to 19:42, N1497). A holder who takes half or more of all a si · N1497 · N1500 · N1502 · N1501
+- **E4104** Economic mode (Albert, Dec 31, N1503: "Economic - no wars - focus is on wealth"). Every side is at p · N1503 · N1507
 - **E267** a side's economy, fresh: its age, the steps it knows, its gathered total, the rally, and the stores'
 - **E3231** A side's hunger, famine and stew start fresh with a new match.
-- **E4104** Economic mode (Albert, Dec 31, N1503: "Economic - no wars - focus is on wealth"). Every side is at p · N1503 · N1507
 - **E214** seconds played, and when the bell rings
 - **E2743** The four research that were paid for and did nothing do what they did in the source they came from (
 - **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
@@ -1499,7 +1501,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E268** earn and spend: every store in or out goes through these two, the one home for the stores, the minut · J1 (N132)
 - **E3034** the Throne's tithe (v195, P06; D496 tithe; N695): of everything a side gathers, a tenth goes to the  · D496 (N677, N684, N695) · N695
 - **E4074** The Natives' bank, its second part: what the price on a side does (Albert, Dec 31 18:41 to 18:46, N1 · N1476 · N1480 · D283 (N198, N199, N1077) · N1481 · D784 (N1476, N1477, N1478, N1479)
-- **E4098** Shares in things (Albert, Dec 31 19:29 to 19:42, N1497: "Shares would be fun to add"; "Yes let's do  · N1497 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E269** what was paid comes back the way it went out: the store, the minute's spending and the ledger step b
 - **E270** the stores' flow a minute: the last full minute, or before there is one the minute so far scaled up  · D189 (N132)
 - **E2699** The Steward (Albert, Nov 23, N569, D455): a side's Store keeps a mix; every few seconds idle and new · N569 · D455 (N569)
@@ -1739,7 +1740,6 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E445** the warnings (Mid's incomingTick, watchHome, drawRadar): the nearest foe's soldier you see near your · D255 (N192)
 - **E446** a site nobody builds (F23, Albert's play test): one no villager of its side can reach says why once; · D203 (N168)
 - **E447** a side falls (Mid's fall): its killer takes its stores and D233 of what its buildings cost; its peop · D233 (N188) · D258 (N192, N980, N1405, N1406)
-- **E4100** The clock (his rulings of Dec 31 19:33 to 19:42, N1497). A holder who takes half or more of all a si · N1497 · N1500 · N1502 · N1501
 - **E4101** A side passes whole to another (N1497: "giving the other player full ownership"). Its people, its bu · N1497
 - **E1071** the standing wonder nearest its win (N351): one home for the judge and for the countdown under the c · N351
 - **E448** who wins (Mid's judge): your fall loses; every rival fallen wins; a Wonder standing D257 s wins for  · D257 (N192, N370) · D259 (N192)
