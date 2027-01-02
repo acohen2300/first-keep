@@ -17,6 +17,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3748** A thing reads its shell's ticks from one record that it carries (Albert, Dec 24: "the entire game is
 - **E6** The frames (QBD). The grid is square in its own frame; the board frame is the grid turned A1 about t · QBD (N66) · A1 (N90, N625, N626) · A2 (N91, N625, N626)
 - **E4109** Hare's land (Albert, Dec 31 20:22: "Fine… a smaller map"; 20:49: "Plains / coast / rivers - it's alw · N1508 · D789 (N1508, N1509, N1510, N1511)
+- **E4117** Empire mode (Albert, Dec 31 19:18: "Empire - wars set up - city stays safe"; 20:03: "Empire - just w · N1512 · D135 (N75)
 - **E2884** The ground is drawn flat (v155, the water map, piece one; Albert, Dec 8 20:19 and 21:07, N629). toVi · N629 · A10 (N629)
 - **E7** QBE: the most a tile may step up or down over its own width and still be a slope · QBE (N64)
 - **E8** QBK the art frame: a building is painted with its front along x and sheared by SKEW so that edge fol · QBK (N66)
@@ -71,6 +72,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E33** Fords (TC4): where a river crosses a lane from a home to the middle, and once along each river
 - **E1018** every lake has a ford (D374): a shallow bed through its middle, toward the middle of the map, laid w · D374 (N326)
 - **E4110** What stands on it (N1508, 20:17 to 20:25: "Each side has its own pocket rss. We just tripple the gol · N1508
+- **E4118** The field (N1512, Dec 25: the sides "meet somewhere in the middle of the map for a battle"; N1514, N · N1512 · N1514 · N1516
 - **E38** Forest (TF1): Who the map · What where the trees grow (the trees themselves come on floor 3) · Where · D345 (N256, N249, N362, N363, N398, N399)
 - **E720** the forest is Mid's (D345, N249): a jittered lattice scored by an organic field, thicker away from h · D345 (N256, N249, N362, N363, N398, N399) · N249
 - **E1084** the woods' field reads the board's own coordinates (N362): one field over the whole land, so no two  · N362
@@ -428,6 +430,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
 - **E1041** the job door: every unit's job is one property with one setter, so all of the code's writes (75 in b · P2 (N150, N176)
+- **E4119** A battle. Men told to the field walk to their own side of it. When the clock runs out those inside t · N1513
 - **E4098** Shares in things (Albert, Dec 31 19:29 to 19:42, N1497: "Shares would be fun to add"; "Yes let's do  · N1497 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E3735** The villagers' characters (Albert, Dec 24 2026, N882; D742): the numbers a row may move, each by whe · N882 · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · D254 (N192)
 - **E3736** The deal (D742; the paper's rules 1 and 2: dealt, not rolled; every side the same). The deck is the  · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
@@ -911,6 +914,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E175** a page that keeps its own height (SC20)
 - **E176** the new game's choices: the first is the label's row in Albert's template; built ones set the game, 
 - **E4104** Economic mode (Albert, Dec 31, N1503: "Economic - no wars - focus is on wealth"). Every side is at p · N1503 · N1507
+- **E4122** Empire on the screen: its two terms on the Start sheet, the purse and the time between battles; the 
 - **E4116** The terms of the duel on the Start sheet (N1508, 20:40: "Maybe like other duals - you set the terms. · N1508 · N1511
 - **E3922** the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what y · N979 · D766 (N979, N1004, N1164)
 - **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979, N1004, N1164)
@@ -1372,6 +1376,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4068** The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 · N1462 · P56 (N600, N604, N781, N782)
 - **E3556** Reach by real proportions, with the wind (P31 item 154, law QDD): a bow's reach is its flat reach sc · P31 (N150, N176) · QDD (N797, N808, N873)
 - **E2805** The reach of picked archers (Albert, Dec 2, N600: 'Perhaps the archer marks go by group. Doest apply · N600 · N781 · N604
+- **E4118** The field (N1512, Dec 25: the sides "meet somewhere in the middle of the map for a battle"; N1514, N · N1512 · N1514 · N1516
 - **E3420** The reach drawn as a range, not as a pick (Albert, Dec 19 20:55, N781: 'It's the reach. I like it. B · N781 · N588
 - **E3421** The edge of the reach marked as archers' marks were (N782: men shot at marks set at known distances, · N782
 - **E2810** The attack mark (Albert, Dec 2, N600: 'The messeges do not work', and of four readings the fourth, t · N600
@@ -1499,6 +1504,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E267** a side's economy, fresh: its age, the steps it knows, its gathered total, the rally, and the stores'
 - **E3231** A side's hunger, famine and stew start fresh with a new match.
 - **E4114** The knock-out by halves of the map (N1508, 20:05: "Top vs bottom / Top left fights top right - faste · N1508 · N1509
+- **E4117** Empire mode (Albert, Dec 31 19:18: "Empire - wars set up - city stays safe"; 20:03: "Empire - just w · N1512 · D135 (N75)
 - **E214** seconds played, and when the bell rings
 - **E2743** The four research that were paid for and did nothing do what they did in the source they came from (
 - **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
@@ -1838,6 +1844,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4083** The Natives' bank, mended (the audit of Jan 1 2027, N1490). (1) It was made by the first thing that  · N1490 · D784 (N1476, N1477, N1478, N1479)
 - **E4099** What a part costs (N1497: the price moves with the takings; N1499): what it brought in over the last · N1497 · N1499 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E4102** The computers deal in shares by the same rules. Short of gold, one sells a part of what brings in mo · D787 (N1497, N1498, N1499, N1500, N1501)
+- **E4119** A battle. Men told to the field walk to their own side of it. When the clock runs out those inside t · N1513
 - **E4106** The Throne's orders (N1503: orders every few minutes, with rewards; N1506). Every few minutes the Th · N1503 · N1506
 - **E4107** The computers in Economic mode: each minute one with a Market sells what it holds too much of and bu · D788 (N1503, N1504, N1505, N1506, N1507)
 - **E511** Vassals and tribute (F28, Mid's 36-economy; Albert, Nov 5 11:16 (2): tribute, the tax rate parked; Q · QCG (N198, N1041)
@@ -1903,6 +1910,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E287** a stance is the pair's own, or the book's start (I2); a treaty sets it both ways between its signers · I2 (N158) · N159
 - **E2200** war and friendship are the Sides book's own words (I1), read once, never written in the code · I1 (N158, N159, N198)
 - **E2521** a side's ally slot (its one ally, E505, the one it sends help to, E522) is kept by the treaty itself
+- **E4120** While a battle is on, men of different sides inside the ring are foes to each other and to nobody el · D231 (N188, N76, N16, N1025)
 - **E288** the one hostility test (Mid's isFoe): never one's own; an animal is everyone's foe; one of a wild gr
 - **E3035** the Throne's garrison and the computers (v195, P06; N695, his locked decision D-004 in the first gam · N695
 - **E289** the wild looking at a side: an animal fights everyone; a group fights a side at war with it, but sta
@@ -2111,6 +2119,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2684** A march picked up again walks to its goal as march() does, near it when the goal tile cannot be stoo
 - **E3127** Hold is sticky (P15; his item 11, Dec 18: Hold as sticky as it used to be): a held man standing off  · P15 (N150)
 - **E1020** my soldier left idle far from his post (past the yard, D-yard) holds where he stands and does not wa
+- **E4119** A battle. Men told to the field walk to their own side of it. When the clock runs out those inside t · N1513
 - **E1036** an idle soldier walks home once: if his home spot cannot be stood on (built over, a tree, water) he 
 - **E1566** while the group closes, the band holds its ground and lets it come: a soldier whose man is out of re
 - **E397** QAJ the missile: projectile motion with quadratic drag (the arrow's, W10), loosed at A5's rise, step · QAJ (N39, N40, N873) · W10 (N524, N873, N1168, N177) · A5 (N39, N188) · N388
@@ -2278,8 +2287,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2761** a raid's go-home time has its own name (backT): it shared back with the fall-back tile, which the ma
 - **E4071** A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475;  · N1474 · N1475 · D783 (N1474, N1475) · D307 (N205, N274)
 - **E4114** The knock-out by halves of the map (N1508, 20:05: "Top vs bottom / Top left fights top right - faste · N1508 · N1509
+- **E4117** Empire mode (Albert, Dec 31 19:18: "Empire - wars set up - city stays safe"; 20:03: "Empire - just w · N1512 · D135 (N75)
 - **E3650** Pirates come for any side's boats (the audit of fairness, C1, Dec 23; Albert, Dec 21, N796: "whateve · C1 (N102) · N796
 - **E3144** P22 (the open list item 109): a floating word on an event the game already tells him of, a man of hi · P22 (N150, N176)
+- **E4121** The computers in Empire: no head start (D342; his "Everyone starts the same"), no walls, towers, spi · D342 (N244) · D790 (N1512, N1513, N1514, N1515, N1516)
 - **E588** a computer hires drifters it can pay for, and sends half its idle army at the nearest find while not
 - **E4070** His ruling on the Natives and their bands (Albert, Dec 31 15:43, N1472: "If you are allies with the  · N1472 · N1473 · QCD (N201, N198)
 - **E4107** The computers in Economic mode: each minute one with a Market sells what it holds too much of and bu · D788 (N1503, N1504, N1505, N1506, N1507)
@@ -2307,6 +2318,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E244** each yield's camp: the drop-off that takes it in
 - **E1400** each match deals every computer its plan from the match seed (D390, N460): a number stream of its ow · D390 (N460, N202) · N460
 - **E4115** The computers in Hare set out with a small band and at longer odds than in the other modes, since wa · D342 (N244) · D789 (N1508, N1509, N1510, N1511)
+- **E4121** The computers in Empire: no head start (D342; his "Everyone starts the same"), no walls, towers, spi · D342 (N244) · D790 (N1512, N1513, N1514, N1515, N1516)
 - **E2460** after every side's plan is dealt, each draws two more from the same stream (D390), so the plans deal · D390 (N460, N202)
 - **E3040** a Rival match is dealt (v195, P07; D498): every computer is dealt as ever from the seed, then given  · D498 (N697, N684, N954, N957)
 - **E2692** Each computer is named after the personality it was dealt this match (Albert, Nov 22 18:55, option a

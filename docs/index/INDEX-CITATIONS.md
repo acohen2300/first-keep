@@ -1413,3 +1413,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1509** [history, to open] Livy, From the Founding of the City 1.38, in Canon Roberts' translation: how Collatia was given up to Tarquin: → D789, J27
 - **N1510** [history, to open] Vegetius, Epitome of Military Science 3.3, on supplies, in N. P. Milner's translation: armies are destroyed by → D789, J27
 - **N1511** [web, to open] The Combat of the Thirty, 26 March 1351: thirty picked men a side met at the Halfway Oak between Josselin and  → D789, J27
+- **N1512** [note] Albert on the mode of set wars. Dec 25 2026, by voice: the empires, cities and towns stay and the sides "meet  → D790, J27, J190
+- **N1513** [history, to open] The Battle of the North Inch, Perth, September 1396: thirty men of each of two clans fought on a field beside  → D790, J27
+- **N1514** [history, to open] Herodotus 1.82, Godley's translation: Sparta and Argos agreed that three hundred of each should fight for Thyr → D790, J27
+- **N1515** [web, to open] The Assize of Arms, 1181: Henry II's law set what arms a man must keep by what he was worth (Wikipedia, Assize → D790
+- **N1516** [history, to open] Thomas, Duke of Gloucester, The Ordinance and Form of Fighting within Lists (before 1397): the king finds the  → D790

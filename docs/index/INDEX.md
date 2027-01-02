@@ -1433,6 +1433,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1509 |  | Livy, From the Founding of the City 1.38, in Canon Roberts' translation: how Collatia was given up to Tarquin: its envoys were asked whether | to open |
 | N1510 |  | Vegetius, Epitome of Military Science 3.3, on supplies, in N. P. Milner's translation: armies are destroyed by starvation more often than by | to open |
 | N1511 |  | The Combat of the Thirty, 26 March 1351: thirty picked men a side met at the Halfway Oak between Josselin and Ploermel, the place and the nu | to open |
+| N1512 |  | Albert on the mode of set wars. Dec 25 2026, by voice: the empires, cities and towns stay and the sides \meet somewhere in the middle of the | opened |
+| N1513 |  | The Battle of the North Inch, Perth, September 1396: thirty men of each of two clans fought on a field beside the walled town before King Ro | to open |
+| N1514 |  | Herodotus 1.82, Godley's translation: Sparta and Argos agreed that three hundred of each should fight for Thyrea and that whichever won shou | to open |
+| N1515 |  | The Assize of Arms, 1181: Henry II's law set what arms a man must keep by what he was worth (Wikipedia, Assize of Arms of 1181). Read in a s | to open |
+| N1516 |  | Thomas, Duke of Gloucester, The Ordinance and Form of Fighting within Lists (before 1397): the king finds the field; the lists are sixty pac | to open |
 
 ## colours
 
@@ -3751,6 +3756,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4108 |  | The race on the screen (N1503: \the wealth race and money in/out always on screen\): a bar for each side under the stores, as long as its we |  |
 | E4123 |  | A find that no way reached is left alone for a minute by every search (D137): by the one that sends a villager to the least crowded of its n |  |
 | E4124 |  | A strip of land or water one tile wide and up to two hundred and fifty long ran straight out from the coast on about one land in thirty (v32 |  |
+| E4117 |  | Empire mode (Albert, Dec 31 19:18: \Empire - wars set up - city stays safe\; 20:03: \Empire - just war\; N1512). Every side is at peace with |  |
+| E4118 |  | The field (N1512, Dec 25: the sides \meet somewhere in the middle of the map for a battle\; N1514, N1516): a ring on the dry open ground nea |  |
+| E4119 |  | A battle. Men told to the field walk to their own side of it. When the clock runs out those inside the ring fight; one who comes within a mi |  |
+| E4120 |  | While a battle is on, men of different sides inside the ring are foes to each other and to nobody else: the peace between the sides stands,  |  |
+| E4121 |  | The computers in Empire: no head start (D342; his \Everyone starts the same\), no walls, towers, spies or Wonder; villagers first, the Bronz |  |
+| E4122 |  | Empire on the screen: its two terms on the Start sheet, the purse and the time between battles; the score under the stores, a bar for each s |  |
 | E4109 |  | Hare's land (Albert, Dec 31 20:22: \Fine… a smaller map\; 20:49: \Plains / coast / rivers - it's always random. You can't choose\; N1508). T |  |
 | E4110 |  | What stands on it (N1508, 20:17 to 20:25: \Each side has its own pocket rss. We just tripple the gold stone and iron\; \No other food. No fi |  |
 | E4111 |  | Hare has no weather (N1508, 20:10: \This mode we remove weather I think\): the year stands still in summer and the day at noon; no rain, sno |  |
@@ -4370,6 +4381,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D787 | shares in things and what they lead to (v353, E4098 to E4102; Albert, Dec 31 19:29 to 19:42, N1497). parts: a mill, a camp, a dock or a workshop stands in eight | {parts: 8, coin: gold, of: [gather, trade, venture, share], span: 3, least: 200, back: 0.0625, half: 0.5, whole: 0.75, notice: 90, turn: [48 | N1497; N1498; N1499; N1500; N1501 |
 | D788 | Economic mode (v353, E4104 to E4108; Albert, Dec 31 19:18 to 19:33, N1503). mode: its name on the Start sheet. lead: how far ahead of the next richest a side mu | {mode: economic, lead: 0.3333, hold: 24, least: 1500, lack: [gold, stone, iron], near: 60, beat: [5, 3], orders: {of: [food, wood, stone, ir | N1503; N1504; N1505; N1506; N1507 |
 | D789 | Hare mode (v354, E4109 to E4116; Albert, Dec 31 20:05 to 20:51, N1508). mode, any, sep, maps: its name, and how a land of it is named: one of three kinds, drawn | {mode: hare, any: hare, sep: /, maps: {hcoast: coast, hplains: plains, hrivers: rivers}, terms: [vils, keep, age, food, dock, barracks, stab | N1508; N1509; N1510; N1511 |
+| D790 | Empire mode (v354, E4117 to E4122; Albert, Dec 25 and Dec 31 19:51 to 20:03, N1512). mode, any, maps: its name, and how a land of it is named: the kind, then th | {mode: empire, any: empire, maps: {ecoast: coast, edesert: desert, eplains: plains, erivers: rivers}, battles: 3, purse: [300, 500, 800], re | N1512; N1513; N1514; N1515; N1516 |
 
 ## screen
 
@@ -5224,7 +5236,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
@@ -5290,4 +5302,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J187 | shares in things (v353, E4098 to E4103): the board's rows, the card's button, the bell, what is told at a sale, at a claim and when a side passes to another, an | {head: Shares, say: A mill, a camp, a dock or a workshop is worth {parts} parts. Sell a part for gold now, and its holder takes that part of | N1497 |
 | J188 | Economic mode (v353, E4104 to E4108): the race on the glass and on the board, the orders, and how the match ends | {head: The race for wealth, say: All you bring in counts, in gold's worth. Lead the next richest by a third for {t} and the match is yours;  | N1503 |
 | J189 | Hare mode (v354, E4109 to E4116): the terms of the duel, what is not built, the larder's clock, and what is told | {terms: {hride: The ride, hvils: Villagers, hkeep: Keeps, hage: Starting age, hfood: Food, hdock: Dock, hbar: Barracks, hstable: Stable, hra | N1508 |
+| J190 | Empire mode (v354, E4117 to E4122): the purse, the field, the three battles, and what is told | {terms: {epurse: The purse, points, erest: Between battles}, sheet: Empire: just war, and the towns stay safe. Each side fills an equal purs | N1512 |
 
