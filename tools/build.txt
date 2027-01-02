@@ -1,13 +1,5 @@
-# Build (v351)
-1c2d7c20
-books/citations.js
-books/comments.js
-combat.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-econ.js
-index.html
-tools/build.txt
-tools/check.py
+# Build (v351's record)
+247d4fc1
+RULINGS.md
+LIST.md
+tools/kept.json
