@@ -1389,3 +1389,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1485** [history, to open] The Bedouin: the nomad Arabs of the desert; the raid (ghazw) on caravans and on each other, and protection mon → I9
 - **N1486** [history, to open] The Barbary corsairs: the sea raiders of Algiers, Tunis and Tripoli, sixteenth to nineteenth century: raids on → I9
 - **N1487** [art] Albert's pictures of the buildings that stand alone, seen from five sides (made by him with an image model on  → D782
+- **N1488** [design] Albert's rulings on the lightning, Jan 1 2027, in the talk. 09:17, on the option to take the white flash away: → D113, HA3
+- **N1489** [source, to open] W3C, Web Content Accessibility Guidelines 2.1, success criterion 2.3.1, Three Flashes or Below Threshold (w3.o → D113

@@ -173,6 +173,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E550** burnt ground and rubble where a building fell (not a wall)
 - **E63** The view (layer 140): one camera, drag to pan, pinch or wheel to zoom; the overlays are drawn each f
 - **E4028** The lens: third person inside the game (v333; Albert, Dec 31, N1451: "we just have to import all the · N1451 · N1460
+- **E4076** The lightning's flash, stronger, and a switch that turns it off (Albert, Jan 1 2027, N1488; D113). S · N1488 · D113 (N112, N243, N310, N307, N11, N1488, N1489) · N1489
 - **E64** (the Pace meter starts on when the page is opened with ?fps, so a phone can show it: Albert, Nov 10 
 - **E4054** The lens turns (Albert, Dec 31 14:19 and 14:25, N1462: "you can't turn so that's a problem"; "if you · N1462 · D780 (N1462, N1467, N1468, N1469)
 - **E4030** The lens's projection (the pinhole camera, N1453; his pick of camera, N1451; D779). A point of the g · N1453 · N1451 · D779 (N1451, N1452, N1453, N1454, N1455, N1456, N1457, N1459, N1460, N1462) · N1454
@@ -625,7 +626,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E951** a lightning flash is three to five return strokes about 60 ms apart (CIGRÉ TB 549), each re-lighting · N11
 - **E576** a bolt where it falls: drawn, the ground scorched, the thunder told
 - **E2623** a bolt is timed by the page's own wall clock, which a reload starts again, so bolts in a save are dr
-- **E728** a close bolt startles as Mid's did: the picture whites to its flash (D113 flash), the ground shakes  · D113 (N112, N243, N310, N307, N11)
+- **E728** a close bolt startles as Mid's did: the picture whites to its flash (D113 flash), the ground shakes  · D113 (N112, N243, N310, N307, N11, N1488, N1489)
 - **E137** a far flash: its thunder from beyond the screen
 - **E138** the rain's fall speed (QJ, Atlas's fit to Gunn & Kinzer); how many of the pool are falling: the stre · QJ (N9)
 - **E797** a frozen lake under snow: white as the land, with wind-scoured streaks of ice and a rim line at the 
@@ -1024,6 +1025,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E845** the book: Welcome back mid-match (Resume, New game), paused
 - **E4056** One button switches the view and it sticks; two fingers only zoom (Albert, Dec 31 14:19, N1462: "we  · N1462 · SN55 (N427, N1462)
 - **E3919** the Cool switch (the pipeline's line 6; his ruling of Dec 27 16:01, N950: 'I don't see how that coul · N950 · D321 (N208, N238, N282, N283)
+- **E4076** The lightning's flash, stronger, and a switch that turns it off (Albert, Jan 1 2027, N1488; D113). S · N1488 · D113 (N112, N243, N310, N307, N11, N1488, N1489) · N1489
 - **E187** a channel's volume, a step a tap (HX10) · HX10 (N149)
 - **E3170** During his alarm the Jobs card's first box is All clear in place of Idle (Albert, Nov 28: Work durin
 - **E1256** War: Shelter, Work and Out (Design 17, 5, 6)

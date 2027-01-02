@@ -1409,6 +1409,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1485 |  | The Bedouin: the nomad Arabs of the desert; the raid (ghazw) on caravans and on each other, and protection money (khifara) taken from carava | to open |
 | N1486 |  | The Barbary corsairs: the sea raiders of Algiers, Tunis and Tripoli, sixteenth to nineteenth century: raids on ships and coasts, captives he | to open |
 | N1487 |  | Albert's pictures of the buildings that stand alone, seen from five sides (made by him with an image model on Jan 1 2027 at Claude's asking, | opened |
+| N1488 |  | Albert's rulings on the lightning, Jan 1 2027, in the talk. 09:17, on the option to take the white flash away: \I like the lightening and as | opened |
+| N1489 |  | W3C, Web Content Accessibility Guidelines 2.1, success criterion 2.3.1, Three Flashes or Below Threshold (w3.org/TR/WCAG21): a page holds no | to open |
 
 ## colours
 
@@ -3695,6 +3697,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4073 |  | The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO AND WHEN: a side that has learned Letters |  |
 | E4074 |  | The Natives' bank, its second part: what the price on a side does (Albert, Dec 31 18:41 to 18:46, N1476; E4073 puts the price on; the wolf's |  |
 | E4075 |  | One people to a map, by name (Albert, N1482; sides I9). The Natives are the real people of the match's kind of land: the Barbary corsairs on |  |
+| E4076 |  | The lightning's flash, stronger, and a switch that turns it off (Albert, Jan 1 2027, N1488; D113). Stronger: the numbers of the strike are r |  |
 
 ## ground
 
@@ -3938,7 +3941,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D106 | (Dec 29, the sources' check: snow 1.0: soft snow 15 cm deep adds 1.5, N401, a tenth a centimetre, and the ground is wholly snow at 10 cm, G7; 0.6 before, a desi | {mud: 0.8, snow: 1.0} | QN; N112; N401 |
 | D108 | snow on the ground melts by real rates (Albert, Dec 15, N677: "It should be lifelike. Same rates. Same accumulation based off real physics and science and math  | {day: 3.64, rain: 0.0126} | QO; N677; N852; N859; N860 |
 | D112 | between flashes | 0.34 | QL; N112; N11 |
-| D113 | the startle of a strike is Mid's (25-view-weather): a bolt on the screen whites the picture bolt[0] + bolt[1] × its nearness within near m, a sheet flash sheet[ | {summer: 6, share: [0.2, 0.64, 0.13, 0.03], flash: {bolt: [0.7, 0.3], sheet: [0.25, 0.3], near: 900, close: 0.4, far: 4, decay: 0.09}, bolt: | QCT; N112; N243; N310; N307; N11 |
+| D113 | (v348, Albert, Jan 1 2027 09:17, N1488: "I like the lightening and as a matter of fact I'd make it even more intense and loud and aggressive": a bolt whites the | {summer: 6, share: [0.2, 0.64, 0.13, 0.03], flash: {bolt: [0.9, 0.3], sheet: [0.45, 0.35], near: 900, close: 0.4, far: 4, decay: 0.09}, bolt | QCT; N112; N243; N310; N307; N11; N1488; N1489 |
 | D116 | Fast, for testing | 8 | N112 |
 | D117 | sight by real math (QAL, QAM, QAN), looked again every tick s: a person is made out by day at day m; the eye's range falls with the light as the log of E from f | {tick: 0.5, day: 1500, body: 1.7, earth: 12742000, ref: 400, floor: 1.6e-05, albedo: {grass: 0.2, snow: 0.8}, sun: [[-12, 0.008], [-6, 3.4], | QAL; QAM; QAN; N41; N215; N216; N217; N218; N220; N247; N248 |
 | D120 | a shadow at most this many heights | 3 | QAT; N112 |
@@ -4567,7 +4570,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | HC8 | a siege gun, a blast. Played where a bombard fires, by the missile table (v173) | [0.25, [hiss, 0.55, 0.6, 320, 0.8, 80], [tone, 62, 0.5, sawtooth, 0.36, 30]] | N146; N662 |
 | HA1 | a bird in a tree you can see, by day, not in winter | [1, [tone, 2600, 0.07, sine, 0.04, 3400], [tone, 3000, 0.08, sine, 0.04, 3600, 0.12]] | N145 |
 | HA2 | a cricket at night, not in winter | [1, [tone, 4300, 0.03, square, 0.012], [tone, 4300, 0.03, square, 0.012, 0, 0.06], [tone, 4300, 0.03, square, 0.012, 0, 0.12], [tone, 4300,  | N145 |
-| HA3 | thunder, after the flash by the real delay: the crack, the rumble and the low roll louder and longer than Base's, by Albert's call, not a measured loudness (Alb | [0.5, [hiss, 0.15, 0.8, 2500, 0.8, 600], [hiss, 3.2, 0.6, 160, 0.5, 50, 0.05], [tone, 45, 2.6, sine, 0.4, 30]] | QAX; N145; N307 |
+| HA3 | thunder, after the flash by the real delay: the crack, the rumble and the low roll louder and longer than Base's, by Albert's call, not a measured loudness (Alb | [0.8, [hiss, 0.15, 0.8, 2500, 0.8, 600], [hiss, 3.2, 0.6, 160, 0.5, 50, 0.05], [tone, 45, 2.6, sine, 0.4, 30]] | QAX; N145; N307; N1488 |
 | HA4 | the wind, as hard as it blows: heard when it blows past HX4's wind share of its most, a chance a second its share × gust (Mid's AMB.wind and ambience; the wind  | [4, [hiss, 2.4, 0.08, 500, 0.6, 280]] | N146; N203 |
 | HA6 | a stampede: a rolling drum of hooves. Played from the herd while it runs (v173) | [1, [tone, 70, 0.08, sine, 0.3, 40], [hiss, 0.05, 0.18, 400, 1, 200], [tone, 70, 0.08, sine, 0.3, 40, 0.13], [hiss, 0.05, 0.18, 400, 1, 200, | N146; N662 |
 | HA7 | the ground shakes. Played when a stampede starts and when a sinkhole opens; the game has no earthquake (v173). P24: the ground's crumble added, a noise falling  | [1.5, [tone, 38, 1.6, sine, 0.4, 28], [hiss, 1.4, 0.3, 120, 0.6, 60], [hiss, 1.2, 0.4, 450, 0.7, 180, 0.05]] | N146; N662 |
