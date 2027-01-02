@@ -1393,3 +1393,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1489** [source, to open] W3C, Web Content Accessibility Guidelines 2.1, success criterion 2.3.1, Three Flashes or Below Threshold (w3.o → D113
 - **N1490** [design] Albert, Jan 1 2027, after two matches on v347 (Islands, 71 minutes; Rivers, 77), whose logs he sent. 20:15: "W → named by no entry
 - **N1491** [design] Albert, Jan 1 2027, 22:57, with the log of his v349 match (Desert, 81 minutes, seed 1852307455, still being pl → named by no entry
+- **N1492** [web] In JavaScriptCore, the engine of the iPhone's browser, objects of one shape share one Structure; a place in th → named by no entry

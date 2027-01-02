@@ -8262,6 +8262,18 @@ async def v199_lines():
         return out, pg.errors[:2]
 
 
+async def jan2_shape():
+    """Jan 2 (E4089, N1492). His own town at minute 41 of his v326 match (tools/his-m41.json) opened, then a minute played: the fields of every unit, of every building and of every plant and stone, in the order they were put on. One order for each kind of record is what the phone's engine needs to learn where a field lies."""
+    save = (pathlib.Path(run.ROOT) / 'tools' / 'his-m41.json').read_text(encoding='utf-8')
+    LOOK = """(() => { const f = (L) => { const m = new Map(); for (const t of L) { const k = Object.keys(t).join(); m.set(k, (m.get(k) || 0) + 1); } const A = [...m.entries()].sort((a, b) => b[1] - a[1]), first = new Set((A[0] || [''])[0].split(',')); return { n: L.length, orders: m.size, new: [...new Set(A.slice(1).flatMap(([k]) => k.split(',')))].filter((k) => !first.has(k)) }; }; return { units: f(units), buildings: f(things.filter((t) => t.kind === 'bld')), finds: f(things.filter((t) => t.kind !== 'bld')) }; })()"""
+    async with run.game(2367128814, setup=('Hard', 'Conquest'), looks=False, rival=True, shore=True) as pg:
+        out = {'start': await pg.evaluate(LOOK)}
+        await pg.evaluate("(s) => { start(undefined, JSON.parse(s)); return units.length; }", save); out['opened'] = await pg.evaluate(LOOK)
+        await run.step(pg, 60); out['played'] = await pg.evaluate(LOOK)
+        out['same'] = await pg.evaluate("(() => { const a = pack(); start(undefined, JSON.parse(a)); const b = pack(); return [a.length, b.length, Math.round(K.t)]; })()")
+        return out, pg.errors[:2]
+
+
 async def check_game():
     a, gathered, people, errs = await play()
     rule('the game loads and a match starts', people > 0, f'{people} people and animals on the board')
@@ -9248,6 +9260,9 @@ async def check_game():
     per = pe0.get('row') or {}
     rule('the Natives\' row in the Tavern is theirs, under their people\'s name (v350, E4079: from v346 the page had taken the names when it was read, looked the old name up, found nobody, and showed "Natives, Foe, 20 of 100" whatever he did, its Deal button dead): with regard for him raised by forty the five rows stand for the Natives, the Outlaws, the Bandits, the Robbers and the Pirates; the first bears the people\'s name and the regard they hold, no row says the Natives, and its Deal opens their dealings', per.get('who') == ['nat', 'out', 'ban', 'rob', 'pir'] and per['named'] and not per['old'] and per['regard'] and per['deals'] >= 2, f"{per}")
     rule('the Jan 1 people test met no error', not pe0e, f'{pe0e}')
+    sh2, sh2e = await jan2_shape()
+    rule('every unit is one shape of record, every building one, every plant and stone one (Albert, Dec 27, N950: shedding that compensates and lessens nothing; his v349 match, minute 30 on; N1492; E4089): on a fresh map, in his own town opened from a save, and after a minute of it, each kind has one order of fields and no field that is not laid at birth', all(sh2[w][k]['orders'] == 1 and not sh2[w][k]['new'] for w in ('start', 'opened', 'played') for k in ('units', 'buildings', 'finds')) and sh2['played']['units']['n'] > 400 and sh2['same'][0] > 10 ** 6, f"{sh2}")
+    rule('the Jan 2 shape test met no error', not sh2e, f'{sh2e}')
     ct0, ct0e = await jan1_control()
     ctS, ctT, ctL, ctW, ctA = (ct0.get(x) or {} for x in ('set', 'tap', 'slide', 'stone', 'step'))
     rule('a tap on the ring\'s pointer goes through to what stands under it; only a slide turns the men (Albert, Jan 1 2027 21:42, N1490: "It feels off and I can\'t put my finger on it"; E4080: since E3895 a touch within a finger of the pointer was kept for a turn, and lifted without a slide it did nothing, no order, no sound, no line in the log; it stands at the full reach of his archers, where their target is): ten Archers on Hold, the pointer over a rival\'s House: a real touch on it sends all ten at the House and turns nobody; pressed and slid to the south it turns all ten and sends nobody', isinstance(ct0['set'], dict) and ctS['n'] == 10 and ctS['over'] and ctT == {'told': 10, 'faces': True, 'ev': ['order']} and ctL == {'took': 'turn', 'faces': True, 'told': 0}, f"{ctS} {ctT} {ctL}")

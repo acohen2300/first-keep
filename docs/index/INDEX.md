@@ -1413,6 +1413,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1489 |  | W3C, Web Content Accessibility Guidelines 2.1, success criterion 2.3.1, Three Flashes or Below Threshold (w3.org/TR/WCAG21): a page holds no | to open |
 | N1490 |  | Albert, Jan 1 2027, after two matches on v347 (Islands, 71 minutes; Rivers, 77), whose logs he sent. 20:15: \Why do my villagers stop workin | opened |
 | N1491 |  | Albert, Jan 1 2027, 22:57, with the log of his v349 match (Desert, 81 minutes, seed 1852307455, still being played): \I'm getting sleepy… Gi | opened |
+| N1492 |  | In JavaScriptCore, the engine of the iPhone's browser, objects of one shape share one Structure; a place in the code that reads a field reme | opened |
 
 ## colours
 
@@ -3711,6 +3712,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4085 |  | Advance and Fall back take the view along in third person (Albert, Dec 31 2026 14:31, N1462: \The war controls are also gonna be probably he |  |
 | E4086 |  | Two things of v336 and v337 that did not last (the audit of Jan 1 2027, N1490). The ruins on the ground (E4061) were not in the save, so a m |  |
 | E4087 |  | Men are told to form up only if there are any (his v349 match of Jan 1, N1491: at 25:35 the page noted an error, \reduce of empty array\, on |  |
+| E4088 |  | The same rules for about half the work (the audit of Jan 1, N1490: \from about minute 30 your phone falls behind\; his Dec 27, N950: sheddin |  |
+| E4089 |  | Every unit is one shape of record, every building one, every plant and stone one (N1492). JavaScriptCore keeps what it has learned of where  |  |
 
 ## ground
 

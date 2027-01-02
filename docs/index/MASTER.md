@@ -47,6 +47,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E650** The corners: the board's four, clockwise a quarter turn apart from the screen's top left; yours, the · A6 (N228)
 - **E23** a spot in a corner's own frame (u along one edge, v along the other), the frame turned with its corn
 - **E24** the four roads: corner to middle
+- **E4088** The same rules for about half the work (the audit of Jan 1, N1490: "from about minute 30 your phone  · N1490 · N950 · N1492
 - **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E25** every tile whose middle lies within r of a board point: fn(k, d, dx, dy)
 - **E768** the board point of each tile's middle stepped across the square, not turned afresh for every tile (a
@@ -235,6 +236,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E657** the save: the seed (the map is laid again from it), the lists, the climate, the sides, what they kno · D171 (N118)
 - **E879** the fog of war is saved with the game: the ground each side has seen and the buildings it remembers,
 - **E3547** The save compares the map's arrays with the fresh map's in a plain loop; a callback a tile, a millio
+- **E4089** Every unit is one shape of record, every building one, every plant and stone one (N1492). JavaScript · N1492
 - **E681** a plain record held in two places (a war order, a camp, an ambush) is saved once, tagged own, and it
 - **E658** a save opened: the places turned back into the things and units, the Maps, Sets and Infinity by thei · D331 (N230, N302)
 - **E660** saves roll through D331's slots, one set per build folder, so live and a preview never share one; wh · D331 (N230, N302)
@@ -474,10 +476,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E102** wildlife wanders: after a Poisson wait (QM, mean D94) it walks to a free tile within D95 · QM (N12) · D94 (N112) · D95 (N112)
 - **E3546** A wandering thing's stroll searches a small budget of tiles (D230 stroll), not the whole land: a str · D230 (N112, N446, N447, N792, N721, N925, N972, N13, N1228)
 - **E304** QCJ separation, neighbours only (the M3 grid): two closer than D196's 0.6 m part to it, each moved b · QCJ (N163, N167) · D196 (N164, N165, N167, N338, N608) · QBT (N81, N82, N83, N18)
+- **E1066** the exception to the levels (N339): after every pair is settled, anyone whose press (the summed leve · N339
 - **E3540** Two who meet do not push while one squeezes past the other (D706); a walker pressed back by one of h · D706 (N339, N447)
 - **E807** QCJ while two soldiers form up (D242): the one of lower precedence gives the whole way, softly (foot · QCJ (N163, N167) · D242 (N188, N273)
 - **E1065** who gives way (D377 priority, Albert Nov 13 09:39, N339): each of two who meet has a level by what i · D377 (N339, N344) · N339
-- **E1066** the exception to the levels (N339): after every pair is settled, anyone whose press (the summed leve · N339
 - **E103** M3 the grids (a spatial hash): units by squares of D185, refiled after each step's walking, building · D185 (N123) · D186 (N124)
 - **E767** a grid cell's key is a number, row times the land's width plus column, not a string: no text built o
 - **E3749** The grids that file units, buildings and claimed spots by place are plain tables indexed by cell, no
@@ -1686,6 +1688,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E225** a new game: the book's stores (D172); the bell stays as Start set it · D172 (N119, N195)
 - **E436** the Alarm and the end (F23, Mid's 09-nav, 12-sim-core, 13-sim-civil, 16-sim-fight, 40-emergency): th · D253 (N192) · D255 (N192) · J12 (N192, N656) · J13 (N192, N370, N980, N1405)
 - **E3965** a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in · N1389 · SN113 (N1389, N1390) · D771 (N1389)
+- **E4088** The same rules for about half the work (the audit of Jan 1, N1490: "from about minute 30 your phone  · N1490 · N950 · N1492
 - **E437** a threat (Mid's isThreat): alive, not inside, one that fights and is neither a villager, game hunted
 - **E3902** less garbage in the rules (N977): the path search's heap swaps two entries by hand, not by building  · N977
 - **E438** the danger map (Mid's dangerMap, stampDanger): each side's, drawn afresh each beat on the walking gr · D253 (N192)
@@ -1865,6 +1868,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E285** the Sides book (I) and the stances made in play, each pair's own; a new game forgets them
 - **E2202** each kind's wild group, read from the Sides book (I3) once at load instead of searched at every look · I3 (N158)
 - **E286** who belongs (the kind decides): a side's own are no group; an animal (I4) is a beast; a kind of the  · I4 (N158, N170) · I3 (N158)
+- **E4088** The same rules for about half the work (the audit of Jan 1, N1490: "from about minute 30 your phone  · N1490 · N950 · N1492
 - **E287** a stance is the pair's own, or the book's start (I2); a treaty sets it both ways between its signers · I2 (N158) · N159
 - **E2200** war and friendship are the Sides book's own words (I1), read once, never written in the code · I1 (N158, N159, N198)
 - **E2521** a side's ally slot (its one ally, E505, the one it sends help to, E522) is kept by the treaty itself
