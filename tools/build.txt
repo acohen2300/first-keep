@@ -1,5 +1,18 @@
-# Build (v349's record)
-5af7856c
-RULINGS.md
-LIST.md
-tools/kept.json
+# Build (v350)
+e87d4232
+books/citations.js
+books/comments.js
+books/looks/sides.js
+books/measure.js
+books/words.js
+combat.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+econ.js
+index.html
+menu.js
+tools/art/sides.py
+tools/check.py
+tools/build.txt

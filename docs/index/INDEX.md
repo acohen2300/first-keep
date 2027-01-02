@@ -1411,6 +1411,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1487 |  | Albert's pictures of the buildings that stand alone, seen from five sides (made by him with an image model on Jan 1 2027 at Claude's asking, | opened |
 | N1488 |  | Albert's rulings on the lightning, Jan 1 2027, in the talk. 09:17, on the option to take the white flash away: \I like the lightening and as | opened |
 | N1489 |  | W3C, Web Content Accessibility Guidelines 2.1, success criterion 2.3.1, Three Flashes or Below Threshold (w3.org/TR/WCAG21): a page holds no | to open |
+| N1490 |  | Albert, Jan 1 2027, after two matches on v347 (Islands, 71 minutes; Rivers, 77), whose logs he sent. 20:15: \Why do my villagers stop workin | opened |
+| N1491 |  | Albert, Jan 1 2027, 22:57, with the log of his v349 match (Desert, 81 minutes, seed 1852307455, still being played): \I'm getting sleepy… Gi | opened |
 
 ## colours
 
@@ -3699,6 +3701,16 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4075 |  | One people to a map, by name (Albert, N1482; sides I9). The Natives are the real people of the match's kind of land: the Barbary corsairs on |  |
 | E4076 |  | The lightning's flash, stronger, and a switch that turns it off (Albert, Jan 1 2027, N1488; D113). Stronger: the numbers of the strike are r |  |
 | E4077 |  | The bank's word on a map with no Throne (found on the live page of v345, Jan 1 2027: two seconds into a match the bank answered that the Thr |  |
+| E4078 |  | Every sheet of a building's sides is read by its own angles (the audit of Jan 1 2027, N1490; his 15:41, N1468: \the buildings change orienta |  |
+| E4079 |  | The names of the wild's groups are read when they are shown, not once when the page is read (the audit of Jan 1 2027, N1490). v346 gave the  |  |
+| E4080 |  | A tap on the pointer of a held group's ring goes through (Albert, Jan 1 2027 21:42, N1490: \It feels off and I can't put my finger on it. No |  |
+| E4081 |  | An order that is refused is heard and seen as refused (N1490). A tap with soldiers held fired the order's sound whatever came of it, and the |  |
+| E4082 |  | A class box never leaves his hand empty (N1490). With only one class held, the tap past its last kind or group picked nobody; at 59:57 of hi |  |
+| E4083 |  | The Natives' bank, mended (the audit of Jan 1 2027, N1490). (1) It was made by the first thing that asked after it, mostly the Tavern's page |  |
+| E4084 |  | Only Resume ends a pause he tapped (Albert, Jan 1 2027 16:03, N1470: \You have to tap resume. So the way you initiate it is the same way you |  |
+| E4085 |  | Advance and Fall back take the view along in third person (Albert, Dec 31 2026 14:31, N1462: \The war controls are also gonna be probably he |  |
+| E4086 |  | Two things of v336 and v337 that did not last (the audit of Jan 1 2027, N1490). The ruins on the ground (E4061) were not in the save, so a m |  |
+| E4087 |  | Men are told to form up only if there are any (his v349 match of Jan 1, N1491: at 25:35 the page noted an error, \reduce of empty array\, on |  |
 
 ## ground
 
@@ -4302,7 +4314,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D779 | (v335: tip, modes, key and pop went with the pop-up and the setting, E4056, N1462) The lens, the third-person view the map tips into (v333, E4028 to E4051; Albe | {up: 7.62, back: 18.288, pitch: 14, fov: 75, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, blank: blank, levels: 6, sheet: [2,  | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460; N1462 |
 | D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.45, leave: 0.8, glide: 0.9, coast: 20, friction: 0.35, blend: 0.5, still: 80} | N1462; N1467; N1468; N1469 |
 | D781 | His fire, smoke and ruin pictures in the game (v336, E4060, E4061; Albert's pictures of Dec 30, N1405; his order of Jan 1, N1462: "let's get art in"). pics, rui | {pics: {big: flame_big, wind: flame_wind, small: flame_small, embers: embers, thick: smoke_thick, side: smoke_side, thin: smoke_thin}, ruins | N1405; N1462 |
-| D782 | (v349: the second and third Tower and the Wall tower have sheets too; the first and fourth Tower's sheets were drawn standing on a square of ground, so those tw | {file: sides, own: own, views: [own, side, corner, back, corner, side, own, own], flip: [0, 0, 0, 0, 1, 1, 1, 0], of: {medtent: [tent], trai | N1462; N1471; N1487 |
+| D782 | (v350, E4078: every sheet read by its own angles. Until now one order of views served every family, as if Google had drawn each building from the same five side | {file: sides, own: own, mirror:  m, views: {long timber hall, early: [own, 3, 4, 5, 4 m, 3 m, own m, 1], long timber hall, late: [own, 3, 4, | N1462; N1471; N1487 |
 | D783 | a raid paid for (v342, E4071; Albert, Dec 31 18:02, N1474; the Pechenegs set on the empire's neighbours for pay, N1475). band: the group of the wild whose camp  | {band: rob, per: 50, open: 2, every: 480, keep: 200} | N1474; N1475 |
 | D784 | the Natives' bank (v344, E4073; Albert, Dec 31 18:35 to 18:46, N1476). head: the group that lends, the Natives. tech: the research that opens borrowing to a sid | {head: nat, tech: credit, rate: [0.04, 0.12], bad: 0.02, months: 12, term: 1, gold: 2000, steps: [100, 250, 500, 1000], open: 250, pledge: 2 | N1476; N1477; N1478; N1479 |
 
@@ -5165,7 +5177,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
 | J31 | a Build cell's second line when the store cannot pay: the sign before each shortfall, the amount you are short of each store (Albert, Nov 10, #24: what you are  | − | N132 |
 | J36 | why a research cannot start now (B8, as Base's research buttons); shown on the button in place of its price, every lock but the purse (Albert, Nov 10, build n17 | {age: Needs the {age} age, need: Needs {name} first, busy: Being researched, at: Needs its building standing, full: That line is full: wait  | N251; N307; N385; N890; N974 |
-| J35 | the Welcome back card (Base's: the saved game opens paused, Resume or New game) and the pause's line (Base's pauseT) | {title: Welcome back, resume: Resume, paused: Paused · tap to carry on} | N241 |
+| J35 | the Welcome back card (Base's: the saved game opens paused, Resume or New game) and the pause's line (Base's pauseT) | {title: Welcome back, resume: Resume, paused: Paused. Tap ▶ to play.} | N241 |
 | J34 | the place bar's words, Base's (26-input placeT; Albert's screenshot Nov 7 20:38) | {start: Press where the {name} goes · drag empty ground to look around, lineStart: Tap where the {line} starts, ok: drag to move · Build to  | N241 |
 | J49 | the Stores and Score cards (Base's, Albert's screenshots Nov 11); (build n30) key ledger renamed stores: two entries shared the key ledger and this one silently | {stores: Stores, last: the last minute, cols: [Have, In, Out, Net, On it], storesSay: In: gathered and brought home in the last minute. Out: | N322 |
 | J33 | the picked villagers' bar (Base's selection bar, Albert Nov 7 20:38): its header | {picked: {n} picked, fallBack: Fall back, hold: Hold, recall: Recall, hunt: Hunt, said: {fallBack: {n} falling back., hold: {n} holding here | N241 |

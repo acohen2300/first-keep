@@ -252,6 +252,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3237** A match opened from a save paints its fog at once; until the first tick the whole map showed (the co
 - **E696** the screen stays awake while a match runs; let go when paused, at rest or hidden; a browser without 
 - **E2882** The timed save waits for the finger to lift (v154; Albert, Dec 8 20:19: "Not sure how to fix saves. 
+- **E4086** Two things of v336 and v337 that did not last (the audit of Jan 1 2027, N1490). The ruins on the gro · N1490
 - **E2881** A kept picture slides (v154; Albert, Dec 8 20:19: "Finding what's the biggest offender and figure ou · D363 (N287, N334)
 - **E2900** A kept picture drawn again in strips (v162; D363 bands; Albert, Dec 8 2026 19:55: frame rate is crit · D363 (N287, N334)
 - **E893** a sheet (a cel of the old cartoon): a picture a margin larger than the screen, slid pixel for pixel 
@@ -555,6 +556,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2935** v177 (N670, the outside audit's finding 13, measured Dec 12): a tap that is not on a unit asked for  · N670 · D164 (N114, N254, N255)
 - **E4072** Walls, gates, palisades and bridges turn with the view by quarters (Albert, Jan 1 15:41, N1468: "the · N1468 · N1462 · N1471
 - **E3063** lookRun: a joined picture (the Wall, Gate, Palisade) or a span's (the Bridge) is chosen by its run: 
+- **E4078** Every sheet of a building's sides is read by its own angles (the audit of Jan 1 2027, N1490; his 15: · N1490 · N1468 · D782 (N1462, N1471, N1487)
 - **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
 - **E3066** A Bridge piece still being built is drawn as before, without his picture: its frame and the deck at 
 - **E3761** The Sea stakes from his picture (Dec 24 2026, N900). A boom piece (a Chain, the Sea stakes) was give · N900
@@ -1047,6 +1049,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3955** why a thing of the wild happened, said under its line in the log (J19 why, the weather's own reasons · J19 (N205, N914, N1083) · J18 (N202, N203, N1055, N1197)
 - **E4062** The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: "It used to be... an au · N1464 · N1465 · N1470 · D246 (N190, N582, N600, N968, N532, N1245)
 - **E702** pause stops the clock and opens the Pause menu right under the top bar, by the pause button (N419);  · N419
+- **E706** as Base (Albert, Nov 7 20:48: all Base): a pause has no page, it drops the speeds, New game and the  · N1470
+- **E2817** A tap on the map that resumes play takes the Paused panel down with it (Dec 7 audit, v136): the tap 
+- **E4084** Only Resume ends a pause he tapped (Albert, Jan 1 2027 16:03, N1470: "You have to tap resume. So the · N1470
 - **E2835** The follow camera (Albert, Dec 7, 'Add follow'; wanted since Nov 21): a round control beside Pause, 
 - **E2839** Priests convert by themselves (v139; Albert, Dec 7, asked for priests to be worked out from the olde · N611 · D265 (N194, N611)
 - **E2837** Rally points (Albert, Dec 7: 'We def need rally points'; as in Age of Empires II, StarCraft, Warcraf
@@ -1126,6 +1131,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3967** the class box steps inside a boxed group (Albert, Dec 30, N1391: "I can then drag a box, highlight a · N1391 · N1466
 - **E3950** the class box steps through what is on the screen, and the picture does not move (Albert, Dec 29, N1 · N1028 · N656
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
+- **E4082** A class box never leaves his hand empty (N1490). With only one class held, the tap past its last kin · N1490
 - **E4063** A class box takes its class out of a boxed group, a kind at a tap (Albert, Jan 1 15:10 and 15:24, N1 · N1466
 - **E3893** a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: "We need a wa · N971 · D465 (N591)
 - **E3820** the War card's box for his war boats (Albert, Dec 24, N868: war boats "need their own slot" on the a · N868 · N937 · J175 (N868, N937)
@@ -1136,6 +1142,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2790** To the death (Albert, Dec 2 05:42, N599): the switch sets courage and nothing else, so it no longer  · N599
 - **E3930** the Formation tile for war boats: with only boats picked it reads their shape, Abreast or In file, a · D768 (N950, N967, N1010, N1011) · N1010
 - **E2768** Form on the War card (Albert, Nov 28): one full tile in the gap beside Hold; each tap steps the pick
+- **E4085** Advance and Fall back take the view along in third person (Albert, Dec 31 2026 14:31, N1462: "The wa · N1462
 - **E2770** Advance and Fall back on the pad: a step of the holding group along its last Move's forward, or back · N591
 - **E2964** (N676: "There is no hold function in the game except the drag box. Why add one?") Hold is for the so · N676
 - **E2671** The War card's switches (Albert, Nov 22 15:07-17:04, redrawn Nov 25 and Nov 26): Hold on or off for 
@@ -1269,6 +1276,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E735** the hammer carries the receding brown ring for every site going up (the mean of their progress; Albe · D309 (N205, N1425)
 - **E202** the top bar: Albert's two ribbons. The stores, sound, play, mail; the age, the clock, people, idle, 
 - **E203** Relations and Misfits: one row a people: who and where they stand, (a bribe for misfits), the three 
+- **E4079** The names of the wild's groups are read when they are shown, not once when the page is read (the aud · N1490
 - **E2201** the Relations card's wild rows are the Sides book's group names (I5), in its order; whoOf reads each · I5 (N198)
 - **E971** the top row holds what two rows held (Albert, Nov 10 18:27): a cell named two keys joined by / shows
 - **E2860** The ribbon's food warning (v145, D475; Albert, Dec 8 2026: no starvation, and every penalty seen com · D475 (N623)
@@ -1325,14 +1333,13 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E772** every tap on the map sounds once, by what it did: a pick the unit's voice, an order the go, a double
 - **E1252** placing: a still tap on the green ghost builds it; a tap elsewhere moves it (Design 17, 4, 16)
 - **E1234** a tap on a ready book opens that building's card on Learn (Design 15 E): the book wins over what is  · N420
-- **E706** as Base (Albert, Nov 7 20:48: all Base): a pause has no page, it drops the speeds, New game and the 
-- **E2817** A tap on the map that resumes play takes the Paused panel down with it (Dec 7 audit, v136): the tap 
 - **E341** a tap on open ground while the Build page is open marks what fits there (Base: the suggestion is sho
 - **E3752** A tap on open ground with any of his own picked is their order under the Build page as under every o · N904 · N841
 - **E429** what a tap on the map is under (a unit, else the thing on the tile if in sight), who of yours is pic · N582
 - **E3184** v198, P25, item 140 (N731: tapping one of your own soldiers while giving an order changed the pick i · P25 (N150, N176) · N731 · N582
 - **E1051** a tap on one of yours (N582: 'If you tap one and tap another one of YOUR units you grab them. Tap on · N582
 - **E3554** Men on the wall walk (P31 items 153 and 157). A man stands on a wall piece's walk: atop holds its ti · P31 (N150, N176)
+- **E4081** An order that is refused is heard and seen as refused (N1490). A tap with soldiers held fired the or · N1490 · J66 (N676, N684) · J90 (N722, N740) · P63 (N676, N852, N844)
 - **E2926** v170, mass garrison (Albert, Dec 8, N656: pick many, tap an own building, "all go in up to its room, · N656
 - **E856** a picked unit takes the next tap as its order, by the tap table (E1038, SN43). While the ice questio · SN43 (N326)
 - **E2831** A tap inside the outline of a group that is waiting (boxed with nobody picked, drawn in gold) lets t
@@ -1360,6 +1367,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4019** a box round men of his who are not picked picks them, when the pick is spent (Albert, Dec 30 23:27,  · N1440 · N1445
 - **E3984** a held group turned by its ring wheels about one point (Albert, N1405: "the units move back each tim · N1405
 - **E3895** a held group is turned by the pointer on its blue line (Albert, Dec 28, N971: "we need to make the c · N971 · P56 (N600, N604, N781, N782) · D246 (N190, N582, N600, N968, N532, N1245)
+- **E4080** A tap on the pointer of a held group's ring goes through (Albert, Jan 1 2027 21:42, N1490: "It feels · N1490 · D246 (N190, N582, N600, N968, N532, N1245)
 - **E431** the finger's holds and drags on the map: the crosshair dragged, yours picked to keep picking, a box 
 - **E997** a book over each of your finished, idle buildings with research you can start now, looked for once a
 - **E1106** the research tab: a parchment pill in red ink with a red open book, and the count of what can be sta · N380
@@ -1797,6 +1805,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4073** The Natives' bank, its first part (Albert, Dec 31, N1476; D784; ECON.borrow, repay, bankTick). WHO A · N1476 · D784 (N1476, N1477, N1478, N1479) · O172 (N160, N195, N1285, N1368) · N1477 · N1478 · N1479 · MH10 (N1476, N1479)
 - **E4075** One people to a map, by name (Albert, N1482; sides I9). The Natives are the real people of the match · N1482 · I9 (N1482, N1483, N1484, N1485, N1486) · I5 (N198)
 - **E4077** The bank's word on a map with no Throne (found on the live page of v345, Jan 1 2027: two seconds int · I7 (N198)
+- **E4083** The Natives' bank, mended (the audit of Jan 1 2027, N1490). (1) It was made by the first thing that  · N1490 · D784 (N1476, N1477, N1478, N1479)
 - **E511** Vassals and tribute (F28, Mid's 36-economy; Albert, Nov 5 11:16 (2): tribute, the tax rate parked; Q · QCG (N198, N1041)
 - **E512** A side becomes a vassal (Mid's makeVassal): by surrender, its army beaten and the lord's soldiers at
 - **E3511** P17: when he is the one made a vassal he is told the terms in one mail, the sheet in words: who his  · P17 (N150)
@@ -1995,6 +2004,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2765** Loose, the first of the War card's Form (Albert, Nov 28): no formation, as an Attack is (Nov 25); th
 - **E407** the archers' arc (Mid's dress 'arc'): each on a circle of the arc's radius round the foe, a rank's g
 - **E2665** Specialty (N565): each class forms its own block in its own shape; centre blocks stack backward from · N565
+- **E4087** Men are told to form up only if there are any (his v349 match of Jan 1, N1491: at 25:35 the page not · N1491
 - **E2808** Forming up (Albert, Dec 2, N600; his four pictures: 65 archers took 2 min 46 s of game clock, some t · N600 · N605
 - **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E2822** A soldier who broke picks no building until his next order (E1279); the next order is any forming-up

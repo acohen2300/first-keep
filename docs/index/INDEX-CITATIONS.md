@@ -1391,3 +1391,5 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1487** [art] Albert's pictures of the buildings that stand alone, seen from five sides (made by him with an image model on  → D782
 - **N1488** [design] Albert's rulings on the lightning, Jan 1 2027, in the talk. 09:17, on the option to take the white flash away: → D113, HA3
 - **N1489** [source, to open] W3C, Web Content Accessibility Guidelines 2.1, success criterion 2.3.1, Three Flashes or Below Threshold (w3.o → D113
+- **N1490** [design] Albert, Jan 1 2027, after two matches on v347 (Islands, 71 minutes; Rivers, 77), whose logs he sent. 20:15: "W → named by no entry
+- **N1491** [design] Albert, Jan 1 2027, 22:57, with the log of his v349 match (Desert, 81 minutes, seed 1852307455, still being pl → named by no entry
