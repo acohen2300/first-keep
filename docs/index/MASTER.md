@@ -16,6 +16,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E708** a shell's ticks as a Set, built once from the Shells book: has() is asked hundreds of thousands of t
 - **E3748** A thing reads its shell's ticks from one record that it carries (Albert, Dec 24: "the entire game is
 - **E6** The frames (QBD). The grid is square in its own frame; the board frame is the grid turned A1 about t · QBD (N66) · A1 (N90, N625, N626) · A2 (N91, N625, N626)
+- **E4109** Hare's land (Albert, Dec 31 20:22: "Fine… a smaller map"; 20:49: "Plains / coast / rivers - it's alw · N1508 · D789 (N1508, N1509, N1510, N1511)
 - **E2884** The ground is drawn flat (v155, the water map, piece one; Albert, Dec 8 20:19 and 21:07, N629). toVi · N629 · A10 (N629)
 - **E7** QBE: the most a tile may step up or down over its own width and still be a slope · QBE (N64)
 - **E8** QBK the art frame: a building is painted with its front along x and sheared by SKEW so that edge fol · QBK (N66)
@@ -69,6 +70,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3863** the home water is fresh. Every home has its water (the pond, the lake of rounds, the spring or the c · N951
 - **E33** Fords (TC4): where a river crosses a lane from a home to the middle, and once along each river
 - **E1018** every lake has a ford (D374): a shallow bed through its middle, toward the middle of the map, laid w · D374 (N326)
+- **E4110** What stands on it (N1508, 20:17 to 20:25: "Each side has its own pocket rss. We just tripple the gol · N1508
 - **E38** Forest (TF1): Who the map · What where the trees grow (the trees themselves come on floor 3) · Where · D345 (N256, N249, N362, N363, N398, N399)
 - **E720** the forest is Mid's (D345, N249): a jittered lattice scored by an organic field, thicker away from h · D345 (N256, N249, N362, N363, N398, N399) · N249
 - **E1084** the woods' field reads the board's own coordinates (N362): one field over the whole land, so no two  · N362
@@ -578,6 +580,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E122** Floor 6, climate (layer 130): one sky over the whole board (185 m across: one weather), acting on ev · D20 (N112) · D21 (N112) · D22 (N112)
 - **E3997** how the snow lies, from v329: this one place keeps the lying snow and the things it did not do (N139 · N1399
 - **E2280** the season names the ribbon shows, read once from the words book (J62) instead of typed here · J62 (N557)
+- **E4111** Hare has no weather (N1508, 20:10: "This mode we remove weather I think"): the year stands still in  · N1508
 - **E862** the year's clock: the game's time from a start late in spring (D359), for seasons, leaves, the meado · D359 (N287, N1, N2)
 - **E2850** The day's phase since v141 (Albert, Dec 8 00:27: too much night, too often; D472): the seconds of a  · D472 (N620) · D341 (N240, N250)
 - **E990** the clock reads the sun: the day's noon (D341) shows 12:00 (Albert, Nov 11) · D341 (N240, N250)
@@ -908,6 +911,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E175** a page that keeps its own height (SC20)
 - **E176** the new game's choices: the first is the label's row in Albert's template; built ones set the game, 
 - **E4104** Economic mode (Albert, Dec 31, N1503: "Economic - no wars - focus is on wealth"). Every side is at p · N1503 · N1507
+- **E4116** The terms of the duel on the Start sheet (N1508, 20:40: "Maybe like other duals - you set the terms. · N1508 · N1511
 - **E3922** the Battle's armies by kind (his words of Dec 28 20:12, N979: 'Set the units they have', 'Set what y · N979 · D766 (N979, N1004, N1164)
 - **E3906** the Battle scenario (N979; D330 battle, D766): at the start every court but the nearest so many (Riv · N979 · D330 (N229, N979) · D766 (N979, N1004, N1164)
 - **E177** which choices are floors yet
@@ -1017,6 +1021,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E184** read: the one window onto the world the glass draws from
 - **E4103** Where shares stand on the screen: under Shares on the board's Trade page, who takes what of whom, wh
 - **E4105** How an Economic match ends (N1503: "lead the wealth score by a margin and hold it, all told, with an · N1503 · D788 (N1503, N1504, N1505, N1506, N1507) · N1504 · N1505
+- **E4113** The larder is the clock (N1508, 20:10: "Eventually you starve.. that's the clock"; N1510). What stan · N1508 · N1510 · D789 (N1508, N1509, N1510, N1511)
 - **E2780** Share the log (N592): the phone's share sheet, with the log as one text file; where the browser cann · N592
 - **E3672** The Clear tile (N876, E3671): the third tile of the pause screen's Log row, after Share and the Copy · N876
 - **E1112** Back, the circle beside Close: on a card with a people chosen it steps back to the peoples; with uni · N385
@@ -1424,6 +1429,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3223** The winter lesson is read by the last farming season (D.seasons.farm), as the economy reads winter; 
 - **E646** gold short while another store is full
 - **E647** what the town needs next, first that holds: room, villagers, wood, idle hands, a barracks, spearmen,
+- **E4112** What is not built in Hare: farms, markets and what he called distractions; the buildings the terms t · N1508
 - **E648** every lesson beat: a new tip is said, then the first milestone newly true, one a beat
 - **E3581** the outside audit, Dec 21, finding F3, and Claude's own sweep after it: a new game forgets what the 
 - **E208** one height for every page but the Tall ones: each is laid out once, the tallest sets the panel, the 
@@ -1489,8 +1495,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4098** Shares in things (Albert, Dec 31 19:29 to 19:42, N1497: "Shares would be fun to add"; "Yes let's do  · N1497 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E4100** The clock (his rulings of Dec 31 19:33 to 19:42, N1497). A holder who takes half or more of all a si · N1497 · N1500 · N1502 · N1501
 - **E4104** Economic mode (Albert, Dec 31, N1503: "Economic - no wars - focus is on wealth"). Every side is at p · N1503 · N1507
+- **E4113** The larder is the clock (N1508, 20:10: "Eventually you starve.. that's the clock"; N1510). What stan · N1508 · N1510 · D789 (N1508, N1509, N1510, N1511)
 - **E267** a side's economy, fresh: its age, the steps it knows, its gathered total, the rally, and the stores'
 - **E3231** A side's hunger, famine and stew start fresh with a new match.
+- **E4114** The knock-out by halves of the map (N1508, 20:05: "Top vs bottom / Top left fights top right - faste · N1508 · N1509
 - **E214** seconds played, and when the bell rings
 - **E2743** The four research that were paid for and did nothing do what they did in the source they came from (
 - **E2852** The winter's severity and what it costs (v143, D473; Albert, Dec 8 2026 00:27). severity is a side's · D473 (N618, N619)
@@ -1515,6 +1523,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E734** a yield's first age is the earliest age of anything that costs it (units, buildings, research, the a
 - **E2061** a kind's limit for a side: its limit stat, one number an age, read at the side's age (the last when 
 - **E2799** The food tip counts the farms he is allowed with his research (Albert's v134 log, N600: it said 20 w · N600
+- **E4112** What is not built in Hare: farms, markets and what he called distractions; the buildings the terms t · N1508
 - **E3260** A unit or building a research names (D286 bldTech) waits for it: the reason it is locked, said the s · D286 (N198, N199, N367, N857) · N367
 - **E851** what a side cannot build yet (age, research, a building it needs, a later age): the locks before the
 - **E2734** A side with no Town Center left may raise one again whatever its age or the limit, and its reach sta
@@ -1819,6 +1828,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3831** nothing without the Burn tick is set alight (N940; found building the Stone bridge: setAlight, the o · N940
 - **E595** in a summer storm lightning strikes a wooden building now and then, and a forge throws sparks (Mid's
 - **E596** sickness: a town's people near its seat or a depot; more cases from outside in summer and winter, fe
+- **E4111** Hare has no weather (N1508, 20:10: "This mode we remove weather I think"): the year stands still in  · N1508
 - **E597** each health beat: cases from outside, the spread β S I / N (QAQ), and each sick one cured by a heale · QAQ (N47, N48) · N47 · N397
 - **E509** A wild group's regard for each side (Mid's gangState, regardOf, addRegard, gangSync): peace and war  · D282 (N198, N199, N201, N914)
 - **E510** Gifts (Mid's giftGain, QCD): each gift in the window buys less regard than the last, as the Danegeld · QCD (N201, N198)
@@ -2267,6 +2277,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E587** now and then the robbers send a band from the camp nearest a side at a villager or caravan of any si · D307 (N205, N274)
 - **E2761** a raid's go-home time has its own name (backT): it shared back with the fall-back tile, which the ma
 - **E4071** A raid paid for (Albert, Dec 31, N1474; the Pechenegs set on Byzantium's neighbours for pay, N1475;  · N1474 · N1475 · D783 (N1474, N1475) · D307 (N205, N274)
+- **E4114** The knock-out by halves of the map (N1508, 20:05: "Top vs bottom / Top left fights top right - faste · N1508 · N1509
 - **E3650** Pirates come for any side's boats (the audit of fairness, C1, Dec 23; Albert, Dec 21, N796: "whateve · C1 (N102) · N796
 - **E3144** P22 (the open list item 109): a floating word on an event the game already tells him of, a man of hi · P22 (N150, N176)
 - **E588** a computer hires drifters it can pay for, and sends half its idle army at the nearest find while not
@@ -2295,6 +2306,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3649** A computer mans and stocks its own wall (the audit of fairness, A4 and A5, Dec 23; Albert, Dec 21, N · A4 · A5 (N39, N188) · N796 · N799
 - **E244** each yield's camp: the drop-off that takes it in
 - **E1400** each match deals every computer its plan from the match seed (D390, N460): a number stream of its ow · D390 (N460, N202) · N460
+- **E4115** The computers in Hare set out with a small band and at longer odds than in the other modes, since wa · D342 (N244) · D789 (N1508, N1509, N1510, N1511)
 - **E2460** after every side's plan is dealt, each draws two more from the same stream (D390), so the plans deal · D390 (N460, N202)
 - **E3040** a Rival match is dealt (v195, P07; D498): every computer is dealt as ever from the seed, then given  · D498 (N697, N684, N954, N957)
 - **E2692** Each computer is named after the personality it was dealt this match (Albert, Nov 22 18:55, option a

@@ -1409,3 +1409,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1505** [web, to open] Lex Caecilia Didia, 98 BC: a trinundinum had to pass between the posting of a law and the vote on it, taken as → D788, J27
 - **N1506** [history] Livy, From the Founding of the City 23.48 to 49, 215 BC: with the treasury empty and the army in Spain short o → D788, J27
 - **N1507** [web, to open] Economy of Sumer (Wikipedia): Mesopotamia had no stone, metals or good timber of its own and got them by trade → D788, J27
+- **N1508** [note] Albert, Dec 31 2026, in the talk on Hare. 20:05: "Hare is by hemisphere. / Top vs bottom / Top left fights top → D789, J27, J189
+- **N1509** [history, to open] Livy, From the Founding of the City 1.38, in Canon Roberts' translation: how Collatia was given up to Tarquin: → D789, J27
+- **N1510** [history, to open] Vegetius, Epitome of Military Science 3.3, on supplies, in N. P. Milner's translation: armies are destroyed by → D789, J27
+- **N1511** [web, to open] The Combat of the Thirty, 26 March 1351: thirty picked men a side met at the Halfway Oak between Josselin and  → D789, J27
