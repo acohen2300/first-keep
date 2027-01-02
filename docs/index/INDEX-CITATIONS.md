@@ -1398,3 +1398,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1494** [web, to open] Android's own source, ViewConfiguration.java of API 25: DEFAULT_LONG_PRESS_TIMEOUT = 500, the milliseconds bef → D785
 - **N1495** [history] Encyclopaedia Britannica, fourth edition (1810), volume 4, page 385, "Breach": a practicable breach is one "wh → D786
 - **N1496** [game, to open] Groups kept by number: Blizzard's guide to Warcraft II, hold Control and press a number to keep the men picked → named by no entry
+- **N1497** [note] Albert, Dec 31 2026, in the talk on Economic mode. 19:29: "Sounds good. Shares would be fun to add". 19:32, on → D787, J27, J187
+- **N1498** [paper] David Le Bris, William N. Goetzmann and Sebastien Pouget, The Development of Corporate Governance in Toulouse: → D787, J27
+- **N1499** [paper, to open] William N. Goetzmann, David Le Bris and Sebastien Pouget, Testing Asset Pricing Theory on Six Hundred Years of → D787, J27
+- **N1500** [history] The Twelve Tables, Table III, Execution of Judgment (Avalon Project, Yale Law School): thirty days to pay a de → D787, J27
+- **N1501** [web] Publius Falcidius, tribune of the plebs in 40 BC, and his Lex Falcidia: gifts out of an estate could take thre → D787, J27
+- **N1502** [history, to open] Magna Carta, 1215, clause 41 (The Magna Carta Project): merchants of a land at war with the king, found in Eng → J27

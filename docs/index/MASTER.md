@@ -425,6 +425,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677)
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
 - **E1041** the job door: every unit's job is one property with one setter, so all of the code's writes (75 in b · P2 (N150, N176)
+- **E4098** Shares in things (Albert, Dec 31 19:29 to 19:42, N1497: "Shares would be fun to add"; "Yes let's do  · N1497 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E3735** The villagers' characters (Albert, Dec 24 2026, N882; D742): the numbers a row may move, each by whe · N882 · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · D254 (N192)
 - **E3736** The deal (D742; the paper's rules 1 and 2: dealt, not rolled; every side the same). The deck is the  · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E3740** How a row changes a number (D742): a row's number multiplies the shell's, except for the keys the bo · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
@@ -881,6 +882,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3859** the game asks the phone to keep its storage. A phone's browser may clear a site's stored data when i
 - **E2698** A save that will not open is never written over (Albert, Nov 22 20:54: a reload lost a whole game wh
 - **E662** The opening: the game opens where you left it, newest save first, saying so if it had to open an old
+- **E4101** A side passes whole to another (N1497: "giving the other player full ownership"). Its people, its bu · N1497
 - **E4068** The ring is on every held group, and through the lens it turns the view with the men (Albert, Dec 31 · N1462 · P56 (N600, N604, N781, N782)
 - **E3866** men sent to a spot stay on its side of a wall (Albert, Dec 27, 16:06, N950: "if I tap a location for · N950
 - **E3868** a computer's wall is the cheapest closed ring round its town (Albert, Dec 27, N954: "They never clos · N954 · D762 (N954, N955, N956, N1436, N1439) · N955
@@ -1010,6 +1012,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E925** the Daily challenge: when it is on, the civ, difficulty, length (Albert, Nov 10 11:51) and the dange
 - **E373** why a kind waits: the age it opens in (Mid's trainWhy)
 - **E184** read: the one window onto the world the glass draws from
+- **E4103** Where shares stand on the screen: under Shares on the board's Trade page, who takes what of whom, wh
 - **E2780** Share the log (N592): the phone's share sheet, with the log as one text file; where the browser cann · N592
 - **E3672** The Clear tile (N876, E3671): the third tile of the pause screen's Log row, after Share and the Copy · N876
 - **E1112** Back, the circle beside Close: on a card with a people chosen it steps back to the peoples; with uni · N385
@@ -1491,6 +1494,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E268** earn and spend: every store in or out goes through these two, the one home for the stores, the minut · J1 (N132)
 - **E3034** the Throne's tithe (v195, P06; D496 tithe; N695): of everything a side gathers, a tenth goes to the  · D496 (N677, N684, N695) · N695
 - **E4074** The Natives' bank, its second part: what the price on a side does (Albert, Dec 31 18:41 to 18:46, N1 · N1476 · N1480 · D283 (N198, N199, N1077) · N1481 · D784 (N1476, N1477, N1478, N1479)
+- **E4098** Shares in things (Albert, Dec 31 19:29 to 19:42, N1497: "Shares would be fun to add"; "Yes let's do  · N1497 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E269** what was paid comes back the way it went out: the store, the minute's spending and the ledger step b
 - **E270** the stores' flow a minute: the last full minute, or before there is one the minute so far scaled up  · D189 (N132)
 - **E2699** The Steward (Albert, Nov 23, N569, D455): a side's Store keeps a mix; every few seconds idle and new · N569 · D455 (N569)
@@ -1730,6 +1734,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E445** the warnings (Mid's incomingTick, watchHome, drawRadar): the nearest foe's soldier you see near your · D255 (N192)
 - **E446** a site nobody builds (F23, Albert's play test): one no villager of its side can reach says why once; · D203 (N168)
 - **E447** a side falls (Mid's fall): its killer takes its stores and D233 of what its buildings cost; its peop · D233 (N188) · D258 (N192, N980, N1405, N1406)
+- **E4100** The clock (his rulings of Dec 31 19:33 to 19:42, N1497). A holder who takes half or more of all a si · N1497 · N1500 · N1502 · N1501
+- **E4101** A side passes whole to another (N1497: "giving the other player full ownership"). Its people, its bu · N1497
 - **E1071** the standing wonder nearest its win (N351): one home for the judge and for the countdown under the c · N351
 - **E448** who wins (Mid's judge): your fall loses; every rival fallen wins; a Wonder standing D257 s wins for  · D257 (N192, N370) · D259 (N192)
 - **E3807** a Wonder of his team's wins for him. The judge knew his Turtle team for the rivals' fall and asked o
@@ -1812,6 +1818,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4075** One people to a map, by name (Albert, N1482; sides I9). The Natives are the real people of the match · N1482 · I9 (N1482, N1483, N1484, N1485, N1486) · I5 (N198)
 - **E4077** The bank's word on a map with no Throne (found on the live page of v345, Jan 1 2027: two seconds int · I7 (N198)
 - **E4083** The Natives' bank, mended (the audit of Jan 1 2027, N1490). (1) It was made by the first thing that  · N1490 · D784 (N1476, N1477, N1478, N1479)
+- **E4099** What a part costs (N1497: the price moves with the takings; N1499): what it brought in over the last · N1497 · N1499 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
+- **E4102** The computers deal in shares by the same rules. Short of gold, one sells a part of what brings in mo · D787 (N1497, N1498, N1499, N1500, N1501)
 - **E511** Vassals and tribute (F28, Mid's 36-economy; Albert, Nov 5 11:16 (2): tribute, the tax rate parked; Q · QCG (N198, N1041)
 - **E512** A side becomes a vassal (Mid's makeVassal): by surrender, its army beaten and the lord's soldiers at
 - **E3511** P17: when he is the one made a vassal he is told the terms in one mail, the sheet in words: who his  · P17 (N150)
@@ -2216,8 +2224,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E467** a student stands still; a spy keeps to its own work; a priest converts when sent, else priests and m
 - **E2840** Priests and medics picked together with soldiers go with those soldiers (v139; N611: in Warcraft III · N611
 - **E468** walk with the army: to the nearest soldier of the side out, a few paces behind it (Mid's followArmy)
-- **E469** a priest beside a foe for D265's time turns it; walking off lets the spell fade; with no room the sp · D265 (N194, N611)
 - **E2825** A soldier turned by a priest brings none of his old orders with him (Google's read of v135, Dec 7): 
+- **E4101** A side passes whole to another (N1497: "giving the other player full ownership"). Its people, its bu · N1497
+- **E469** a priest beside a foe for D265's time turns it; walking off lets the spell fade; with no room the sp · D265 (N194, N611)
 - **E3002** one name for a thing wherever it is shown (v193; Albert, Dec 17, N683: "I want to make sure the name · N683
 - **E982** a healer heals everyone of its side within its reach, villagers too, as Age of Empires II's monks do
 - **E3599** P18, engines mended (Albert, Dec 21, N805: siege units cannot go into the medical building; they sho · P18 (N150) · N805 · D732 (N805, N999)
