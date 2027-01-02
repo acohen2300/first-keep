@@ -1,18 +1,5 @@
-# Build (v353)
-1c3a5475
-ai.js
-books/citations.js
-books/comments.js
-books/measure.js
-books/screen.js
-books/words.js
-combat.js
-econ.js
-index.html
-menu.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-tools/build.txt
-tools/check.py
+# Build (v353's record)
+3ad3acde
+RULINGS.md
+LIST.md
+tools/kept.json
