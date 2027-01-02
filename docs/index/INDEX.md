@@ -1459,6 +1459,14 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1535 |  | Encyclopaedia Britannica, 11th edition (1911), Barbary Pirates: captives of means could ransom themselves, the poor were made slaves; orders | opened |
 | N1536 |  | Albert on the Natives as the land, Dec 25 2026, by voice, as the sheet of that talk has it (First Keep: drive talk of Dec 25, what we decide | opened |
 | N1537 |  | Tacitus, Germania 6 (AD 98), Church and Brodribb's translation (IntraText): the foot scatter showers of missiles, each man having several an | opened |
+| N1538 |  | Albert, Jan 1 2027, on the Natives' pictures. 13:49: \I want you to build now as much as you can. I need a link to play. Then we can have Go | opened |
+| N1539 |  | Tacitus, Germania 6 (about AD 98), in translation (facultystaff.richmond.edu/~wstevens/history331texts/barbarians.html; read Jan 2 2027 in t | to open |
+| N1540 |  | The Pechenegs at war (read Jan 2 2027 in the search's extracts): ancientwarhistory.com, The Pechenegs: Turkic Hegemons of the Southern Russi | to open |
+| N1541 |  | Herodotus 1.80, translated by A. D. Godley (cts.perseids.org; read Jan 2 2027 in the search's extracts): before Sardis, in 547 BC, Cyrus put | to open |
+| N1542 |  | The Bedouin raid: L. E. Sweet, Camel Raiding of North Arabian Bedouin: A Mechanism of Ecological Adaptation, American Anthropologist 67 (196 | to open |
+| N1543 |  | How the corsairs fought (Corsairs and Captives, corsairsandcaptivesblog.com, a historian's blog on the age of the Barbary pirates, The Ottom | to open |
+| N1544 |  | The sunflower's spacing: H. Vogel, A better way to construct the sunflower head, Mathematical Biosciences 44 (1979), 179-189: the nth seed a | to open |
+| N1545 |  | The corsairs' galiot: Wikipedia, Galiot (read Jan 2 2027 in the search's extracts): as the Barbary pirates used her against Venice she had t | to open |
 
 ## colours
 
@@ -3804,6 +3812,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4149 |  | The computers and the boss (his Dec 25, N1530: a boss is attacked from outside by the other sides). The side that holds the Throne weighs wi |  |
 | E4150 |  | The Natives' own men, the Throne's guard, are fast, light and deadly, with little health (Albert, Dec 25, N1536): against the same man of a  |  |
 | E4151 |  | The guard looks as one: while nobody of any side is near the Throne (one look for all of them each scan), its men do not each search the gro |  |
+| E4152 |  | The Natives in their own pictures (v358; Albert, Jan 1 2027, N1482 one people to a map and N1538 their pictures). Who guards the Throne is t |  |
+| E4153 |  | A people's man keeps up with the ages (v358). The peoples are of one century each and do not train new kinds; so that the Throne stays as st |  |
+| E4154 |  | Each of the guard has a post of his own (v358). They used to gather at the Throne's front step, one on top of the other, which with the larg |  |
+| E4155 |  | The corsairs' own galley (v358). Where the people of the land are sea raiders, on Coast and Islands, the pirates come in the Barbary corsair |  |
 | E4117 |  | Empire mode (Albert, Dec 31 19:18: \Empire - wars set up - city stays safe\; 20:03: \Empire - just war\; N1512). Every side is at peace with |  |
 | E4118 |  | The field (N1512, Dec 25: the sides \meet somewhere in the middle of the map for a battle\; N1514, N1516): a ring on the dry open ground nea |  |
 | E4119 |  | A battle. Men told to the field walk to their own side of it. When the clock runs out those inside the ring fight; one who comes within a mi |  |
@@ -4337,7 +4349,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D488 | snow held on the trees (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; E2934). What a canopy can hold, Hedstrom and Pomeroy 1998 as given in N6 | {load: 6.3, a: 0.27, b: 46, rho: [67.92, 51.25, 2.59], lai: 3, contact: 1, tm: -3, ct: 187000, cv: 156000, vm: 5, looks: [0.1, 0.35, 0.65],  | N665; N666; N667; N668; N669 |
 | D489 | (v355, E4131: sail 250 to 500, show 300 to 550. Since the coast was drawn anew (v320) its headlands reach past the old limit and cut the sea: measured on nine C | {sail: 500, show: 550} | N677; N1383; N1521 |
 | D490 | (v188; Albert, Dec 16, N678: "Let's get all these photos in the game.") his pictures, drawn in place of the game's own drawing (the Pictures book). q: a buildin | {q: 4, step: 2, mips: 3, band: [1.2, 0.6], fig: 4, bytes: 4, tint: [1.25, 150], pose: [stand, walk, walk, strike], run: charge, work: [10, s | N678; N679; N680; N682; N683 |
-| D491 | (Dec 29, the sources' check: windage 0.1 for the Tower ship, twice a War boat's: the wind's push goes with the area above the water and counts the higher parts  | {breeze: {most: 15, seed: 4177, k: 3, dim: 1.2, period: 153}, light: 1.5, eye: 60, beat: 0.4, top: 2, fresh: 10.8, rig: {UB3: 0.59, UB14: 0. | QCW; QCX; QCY; N640; N643; N644; N684; N685; N686; N687; N688; N689; N1019; N1026; N1100; N1016; N952; N1517 |
+| D491 | (Dec 29, the sources' check: windage 0.1 for the Tower ship, twice a War boat's: the wind's push goes with the area above the water and counts the higher parts  | {breeze: {most: 15, seed: 4177, k: 3, dim: 1.2, period: 153}, light: 1.5, eye: 60, beat: 0.4, top: 2, fresh: 10.8, rig: {UB3: 0.59, UB14: 0. | QCW; QCX; QCY; N640; N643; N644; N684; N685; N686; N687; N688; N689; N1019; N1026; N1100; N1016; N952; N1517; N1545 |
 | D492 | (Dec 29, the sources sweep: leak tight, the Mongol warship's half: hulls parted into rooms are sourced, 13 compartments in the Quanzhou ship of about 1275 and M | {free: {UB1: 0.35, UB2: 0.5, UB3: 0.75, other: 0.5, UB4: 0.75, UB10: 0.35, UB12: 0.75, UB14: 0.75}, beam: {UB1: 1.38, UB2: 1.86, UB3: 2.4, o | QCZ; QDA; N640; N643; N644; N684; N687; N690; N691; N693; N1017; N1018; N1019; N1023; N1101; N1517 |
 | D493 | currents, fog and night at sea (v194, the third of the sea's systems; Albert, Dec 10: "currents, fog", "night at sea"; Dec 19, N684: "Build all"). Sourced: hour | {tide: {most: 0.5, hours: 12.42, least: 0.1, show: 0.05}, nav: {need: 400, grope: 0.4}, say: {tide: 0.15, nav: 0.9}} | QDB; N684; N692; N776; N778 |
 | D494 | war boats on their own (v194, P05; Albert, Dec 17, of v193: "war boats don't attack war boats automatically"; N684). Tuning, mine, his to move: leash, a war boa | {leash: 25, lose: 4, board: 3} | N683; N684 |
@@ -4390,7 +4402,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D735 | the eight ways a unit with faces is drawn (Albert, Dec 22, N844; E3608): rows, for each eighth of a turn counted from the right of the screen round through the  | {rows: [right, poses, front, poses, right, backRight, back, backRight], flip: [0, 0, 0, 1, 1, 1, 0, 0], base: poses, hold: 10} | N844 |
 | D736 | the fire ship (P35 item 179; Albert, Dec 21, N797, and Dec 22, N842; N846; E3612; Claude's numbers, tuning): a boat set alight and let go kindles every boat wit | {reach: 1.5, catch: 0.5} | N846; N842; N1157 |
 | D737 | the art trial's field (?trial; Albert, Dec 23, N849: "Knights take forever. Can you make a small simulation to get to see the new art trial"): the test field (D | {store: 5000, age: 3, techs: [engage, command, formations, phalanx, stirrups, knighthood], army: [[150, [[UM1, 8], [UM3, 8]]], [600, [[UM1,  | N849; N844; N229 |
-| D740 | a unit's pictures in a file of their own (Albert, Dec 23, N852: "Bring them all in. Do all the new art. All the photos. Everything."; "You'll have to raise it m | {of: [archer, arquebus, ballista, bandit, bear, bison, boar, bombard, caravan, carrack, cata, catapult, chariot, crossbow, deer, elephant, e | N852; N853; N844 |
+| D740 | a unit's pictures in a file of their own (Albert, Dec 23, N852: "Bring them all in. Do all the new art. All the photos. Everything."; "You'll have to raise it m | {of: [archer, arquebus, ballista, bandit, bear, bedouin, bison, boar, bombard, camelrider, caravan, carrack, cata, catapult, chariot, cherus | N852; N853; N844 |
 | D739 | a crowded find (Albert, Dec 23 2026, his Siege match on v218, N849: "Why next to bush but not working"; twenty villagers sent at one bush of a patch of fifteen  | {spread: 4, reach: 3, check: 1, glow: 2.2} | QX; N849; N852 |
 | D738 | what a shop leaves in the store (P11, the open list item 131: "Your Mints may turn stone into gold you don't need"; his match of Nov 23, the list's note: his tw | {of: [stone, wood, food], steps: [0, 500, 1000, 2500, 5000], start: 500} | N851 |
 | D741 | (v315, E3946: train, how long a Pasture's first pair takes to be ready: bought grown and broken to the yoke, not born and raised, as Varro's farmer bought his;  | {ox: UT6, pair: 2, price: {food: 200, gold: 100}, near: 4, mud: 0.5, ahead: 1.4, apart: 0.4, seek: 2, turn: 4, plough: plough, train: 21} | N797; N808; N883; N884; N1030; N1028 |
@@ -4432,6 +4444,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D790 | Empire mode (v354, E4117 to E4122; Albert, Dec 25 and Dec 31 19:51 to 20:03, N1512). mode, any, maps: its name, and how a land of it is named: the kind, then th | {mode: empire, any: empire, maps: {ecoast: coast, edesert: desert, eplains: plains, erivers: rivers}, battles: 3, purse: [300, 500, 800], re | N1512; N1513; N1514; N1515; N1516 |
 | D791 | the boss of the bands, the side that holds the Throne (E4132 to E4139; Albert, Dec 25 and Dec 31 18:22, N1530: four dials, the cut, the pay, protection, strengt | {cuts: [0, 0.1, 0.2, 0.3333], pays: [0, 0.5, 1], first: {cut: 1, pay: 2}, month: 5, crew: 4, ahead: 2, hire: out, ride: 300, wait: 120, good | N1524; N1525; N1526; N1527; N1528; N1529; N1530; N1405 |
 | D792 | the Natives' land, and the Throne's strength (v357, E4143 to E4149; Albert, Dec 25, N1536). band, who lays the traps on the roads, the Robbers. most, how many o | {band: rob, most: 3, every: 150, ahead: 12, secs: 240, cross: 20, rise: 60, light: {hp: 0.7, blow: 1.4, pace: 1.2}, guard: {share: 0.75, mos | N1531; N1532; N1533; N1534; N1535; N1536; N1537; N607 |
+| D793 | the Natives' own men (v358, E4152, E4153; Albert, Jan 1, N1482 and N1538). men: by the map's kind of land, who stands guard at the Throne, two of the people's c | {men: {rivers: [MH11, MH11, MH12], plains: [MH13, MH13, MH14], desert: [MH15, MH15, MH16], coast: [MH17, MH17, MH18], islands: [MH17, MH17,  | N1482; N1538; N1544 |
 
 ## screen
 
@@ -4628,6 +4641,15 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UB14 | Trade ship | [Walk, Float, Trade, Health] | N1517; N1518; N896; N642 |
 | MH9 | Pirates | [Walk, Float, Volley, Health] | N684; N694; N1014; N1018 |
 | MH10 | Collectors | [Walk, Health] | N1476; N1479 |
+| MH11 | Cherusci warrior | [Walk, Fight, Health] | N144; N1538; N1483; N1539 |
+| MH12 | Cherusci rider | [Walk, Fight, Health, Horse] | N144; N1538; N1483; N1539 |
+| MH13 | Pecheneg horse archer | [Walk, Fight, Shoot, Health, Horse] | N144; N1538; N1484; N1540 |
+| MH14 | Pecheneg lancer | [Walk, Fight, Health, Horse] | N144; N1538; N1484; N1540 |
+| MH15 | Bedouin camel rider | [Walk, Fight, Health, Horse] | N144; N1538; N1485; N1541 |
+| MH16 | Bedouin horseman | [Walk, Fight, Health, Horse] | N144; N1538; N1485; N1542 |
+| MH17 | Corsair | [Walk, Fight, Health] | N144; N1538; N1486; N1543 |
+| MH18 | Corsair gunner | [Walk, Fight, Shoot, Health] | N144; N1538; N1486; N1543 |
+| MH19 | Corsair galley | [Walk, Float, Volley, Health] | N1486; N1538; N1543; N1545 |
 | UT6 | Ox | [Walk, Draught, Health] | N797; N883; N884; N896 |
 
 ## sides
@@ -4636,7 +4658,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 |---|---|---|---|
 | I1 | the stances two sides, or a side and a group, may hold; a treaty binds only its signers (a vassal, when it kneels, is made an ally of its lord, at war with the  | [war, peace, ally] | N158; N159; N198 |
 | I2 | every side starts at this stance with every other side and with each of the wild's groups (Mid's start), unless a scenario sets yours and theirs (D330) | war | N158 |
-| I3 | the wild's groups (the Natives, the outlaws, the bandits, the robbers and, since v194, the pirates) and their kinds, each holding its own stance with each side; | {nat: [], out: [], ban: [MH1], rob: [MH3], pir: [MH9]} | N158 |
+| I3 | the wild's groups (the Natives, the outlaws, the bandits, the robbers and, since v194, the pirates) and their kinds, each holding its own stance with each side; | {nat: [], out: [], ban: [MH1], rob: [MH3], pir: [MH9, MH19]} | N158; N1486 |
 | I4 | the animals: everyone's foe, always, bound by no stance | [MW3, MW4, MW6, MW7, MW8] | N158; N170 |
 | I5 | the wild's groups by name (Mid's GANG) | {nat: Natives, out: Outlaws, ban: Bandits, rob: Robbers, pir: Pirates} | N198 |
 | I6 | each stance's word, in the Relations card's order (Mid's REL_WORD) | {war: Foe, peace: Neutral, ally: Friend} | N198 |
@@ -4831,6 +4853,15 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | P81 | the English cog's drawing until her pictures are read (v327): the War boat's | {like: wboat} | N643; N1416 |
 | P82 | the Spartan trireme's drawing until her pictures are read (v327): the War boat's | {like: wboat} | N643; N1421 |
 | P83 | the trade ship's drawing until her pictures are read (v355): the Ferry's | {like: ferry} | N644; N1517 |
+| P84 | the Cherusci warrior's drawing until his pictures are read (v358): the spear look's | {like: spear} | N150; N1538 |
+| P85 | the Cherusci rider's drawing until his pictures are read (v358): the malihorse look's | {like: malihorse} | N150; N1538 |
+| P86 | the Pecheneg horse archer's drawing until his pictures are read (v358): the harcher look's | {like: harcher} | N150; N1538 |
+| P87 | the Pecheneg lancer's drawing until his pictures are read (v358): the cata look's | {like: cata} | N150; N1538 |
+| P88 | the Bedouin camel rider's drawing until his pictures are read (v358): the malihorse look's | {like: malihorse} | N150; N1538 |
+| P89 | the Bedouin horseman's drawing until his pictures are read (v358): the malihorse look's | {like: malihorse} | N150; N1538 |
+| P90 | the Corsair's drawing until his pictures are read (v358): the sword look's | {like: sword} | N150; N1538 |
+| P91 | the Corsair gunner's drawing until his pictures are read (v358): the arquebus look's | {like: arquebus} | N150; N1538 |
+| P92 | the Corsair galley's drawing until his pictures are read (v358): the wboat look's | {like: wboat} | N150; N1538 |
 
 ## tech
 
@@ -5255,6 +5286,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UN134 | metres of reach gained for each metre a second of wind, real | metres per m/s |  |
 | UN135 | a hundredth of a real metre | centimetres |  |
 | UN136 | a thousandth of a real metre; of rain or of the water in snow, the depth it would stand | millimetres |  |
+| UN137 | an area of the board, in its squares | tiles² |  |
 
 ## words
 
@@ -5268,7 +5300,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J4 | a number shortened: 1.2k | k | N132 |
 | J5 | one, two: the first ending that fits, as [pattern, flags, ending] (a man-at-arms, men-at-arms; a spearman; a wolf; an ally; a ditch; the rest take s) | [[^(m)an(-at-arms)$, i, $1en$2], [man$, , men], [(wol)f$, i, $1ves], [([^aeiou])y$, , $1ies], [(s/x/ch/sh)$, , $1es], [$, , s]] | N132 |
 | J6 | the map's lettered squares: a letter across, a number down (A1 to V22 on the board, D190) | ABCDEFGHIJKLMNOPQRSTUVWXYZ | N132 |
-| J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019; N1102; N1103; N1104; N1105; N1106; N1101; N1107; N1108; N1109; N1110; N1111; N1112; N1113; N1114; N1115; N1116; N1117; N1118; N1119; N1120; N1134; N1052; N177; N1135; N1136; N1137; N1138; N1139; N1140; N1141; N1142; N1143; N1144; N1145; N996; N1146; N1147; N1148; N1058; N1149; N1150; N1151; N1152; N1153; N1154; N1155; N1174; N1175; N1176; N1177; N1178; N1179; N1180; N1181; N1182; N1183; N1184; N1198; N1199; N1195; N1200; N1201; N1202; N1203; N1204; N1205; N1206; N1207; N1208; N1209; N1210; N1211; N1212; N1213; N1214; N1215; N1216; N1225; N1350; N1268; N1351; N1352; N1353; N602; N1354; N1309; N1355; N1317; N1276; N1356; N1281; N1357; N1280; N1314; N1025; N200; N1271; N1284; N1002; N997; N572; N1020; N1009; N983; N1358; N1273; N1288; N1301; N1269; N1289; N1306; N1312; N1267; N1066; N1254; N1275; N1359; N1360; N1296; N1297; N1064; N1283; N1279; N1282; N1286; N1277; N29; N857; N1361; N1291; N1362; N992; N1304; N1363; N1364; N1365; N1366; N1332; N1324; N1367; N1368; N1369; N1370; N1338; N1325; N1326; N1328; N1329; N1371; N1372; N1076; N1292; N1327; N1340; N1373; N1374; N1336; N1323; N1236; N1221; N1337; N1318; N1293; N1334; N1331; N1319; N1335; N1343; N1342; N30; N1303; N204; N825; N830; N777; N280; N716; N1409; N1410; N1411; N1412; N1413; N1414; N1415; N1416; N1417; N1418; N1419; N1421; N1422; N1423 |
+| J7 | the history line of each age (age0 to age4), each research step and each soldier kind, by its key (a step that shares a kind's key: tech:key): what it was and w | {throne: The citadel in the middle of the world: Constantinople held the straits, and whoever held it took a cut of every cargo. Thrones wer | N160; N161; N170; N176; N195; N198; N222; N223; N225; N234; N760; N761; N576; N577; N693; N762; N763; N771; N772; N1012; N1013; N1014; N1015; N1016; N1017; N1018; N1019; N1102; N1103; N1104; N1105; N1106; N1101; N1107; N1108; N1109; N1110; N1111; N1112; N1113; N1114; N1115; N1116; N1117; N1118; N1119; N1120; N1134; N1052; N177; N1135; N1136; N1137; N1138; N1139; N1140; N1141; N1142; N1143; N1144; N1145; N996; N1146; N1147; N1148; N1058; N1149; N1150; N1151; N1152; N1153; N1154; N1155; N1174; N1175; N1176; N1177; N1178; N1179; N1180; N1181; N1182; N1183; N1184; N1198; N1199; N1195; N1200; N1201; N1202; N1203; N1204; N1205; N1206; N1207; N1208; N1209; N1210; N1211; N1212; N1213; N1214; N1215; N1216; N1225; N1350; N1268; N1351; N1352; N1353; N602; N1354; N1309; N1355; N1317; N1276; N1356; N1281; N1357; N1280; N1314; N1025; N200; N1271; N1284; N1002; N997; N572; N1020; N1009; N983; N1358; N1273; N1288; N1301; N1269; N1289; N1306; N1312; N1267; N1066; N1254; N1275; N1359; N1360; N1296; N1297; N1064; N1283; N1279; N1282; N1286; N1277; N29; N857; N1361; N1291; N1362; N992; N1304; N1363; N1364; N1365; N1366; N1332; N1324; N1367; N1368; N1369; N1370; N1338; N1325; N1326; N1328; N1329; N1371; N1372; N1076; N1292; N1327; N1340; N1373; N1374; N1336; N1323; N1236; N1221; N1337; N1318; N1293; N1334; N1331; N1319; N1335; N1343; N1342; N30; N1303; N204; N825; N830; N777; N280; N716; N1409; N1410; N1411; N1412; N1413; N1414; N1415; N1416; N1417; N1418; N1419; N1421; N1422; N1423; N1538; N1539; N1540; N1541; N1542; N1543 |
 | J8 | what the town is told when food, the seasons and the flock turn, or its people slip on ice, by the event that tells it (Mid's news; {n}, {m} and {at} filled in) | {hungry: Food stores empty: put villagers on food., fed: Your people are fed again., famine: Famine: no food in reach. Work soon slows, unti | N170; N173 |
 | J9 | what a refusal or an order says for plots, the dock, the hunt, a spot nobody can walk to and a site nobody can reach (Mid's words; the last two F23's); build n7 | {noBerth: No open water deep enough for a boat by this Dock, boatIced: Your {name} is frozen in at {at} until the thaw., boatNoWay: A boat c | N170; N395; N480; N890; N883; N911; N979; N1425 |
 | J10 | the army's words: the three squads (Mid's BN, the NATO names), the tempers, the shapes, the intents and the squad dials (Mid's TEMPER, FORM, INTENT) | {squads: [Van, Middle, Rear], all: Army, setup: Set up, mid: {train: [Train, train], squad: [Squad, squad], direct: [Direct, direct], field: | N188; N1191 |
@@ -5288,7 +5320,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514; N1517; N1518; N1519; N1520; N1521; N1524; N1526; N1527; N1530; N1531; N1532; N1533; N1534; N1536 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514; N1517; N1518; N1519; N1520; N1521; N1524; N1526; N1527; N1530; N1531; N1532; N1533; N1534; N1536; N1538 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |

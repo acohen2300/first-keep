@@ -1,5 +1,28 @@
-# Build (v357's record)
-98929a35
-RULINGS.md
-LIST.md
-tools/kept.json
+# Build (v358)
+59c62bc9
+books/citations.js
+books/comments.js
+books/looks/bedouin.js
+books/looks/camelrider.js
+books/looks/cherusci.js
+books/looks/cheruscirider.js
+books/looks/corsair.js
+books/looks/corsairgalley.js
+books/looks/corsairgun.js
+books/looks/pecheneg.js
+books/looks/pecheneglancer.js
+books/measure.js
+books/shells.js
+books/sides.js
+books/sprites.js
+books/units.js
+books/words.js
+combat.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+index.html
+tools/art/strips.json
+tools/art/strips.py
+tools/check.py

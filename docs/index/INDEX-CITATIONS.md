@@ -238,13 +238,13 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N141** [design] Design: Albert, Nov 5 07:34 → named by no entry
 - **N142** [design] Design: v100 floor 8, Nov 5 → named by no entry
 - **N143** [design] Design: Albert, Nov 5 10:28 (Tall for the volume row: keep for now) → named by no entry
-- **N144** [design] Design: the v100 dictionary, Nov 4–5 (S, U, M, R, B) → R1, R5, R2, R3, R4, MG1, MG2, MG3, MG4, BTC1, BTC2, BTC5, BTC6, BTC7, BTC8, BR1, BCR1, BCR2, BCL1, BCL2, BCL3, BCL4, BCT1, BCT2, BP1, BP2, BP3, BP4, BP5, BP6, BP7, BP8, BP9, BP10, BI1, BI2, BI3, BI4, BI5, BI6, BI7, BI8, BI9, BM1, BM2, BM3, BM4, BW1, BW2, BW3, BW5, BW6, BW7, BW4, BF5, BF1, BF2, BF3, BF4, BS1, BS2, UV, UM1, UM6, UM2, UM7, UM8, UM9, UM10, UM3, UM11, UM12, UM23, UM13, UM5, UM14, UM15, UM16, UM25, UM26, UM27, US1, US2, US3, US4, US5, UT1, UT2, UT4, MH1, MH3, MH4, MH5, MH6, MW3, MW4, MW6, UM17, UM18, UM19, UM20, UM21, UM22
+- **N144** [design] Design: the v100 dictionary, Nov 4–5 (S, U, M, R, B) → R1, R5, R2, R3, R4, MG1, MG2, MG3, MG4, BTC1, BTC2, BTC5, BTC6, BTC7, BTC8, BR1, BCR1, BCR2, BCL1, BCL2, BCL3, BCL4, BCT1, BCT2, BP1, BP2, BP3, BP4, BP5, BP6, BP7, BP8, BP9, BP10, BI1, BI2, BI3, BI4, BI5, BI6, BI7, BI8, BI9, BM1, BM2, BM3, BM4, BW1, BW2, BW3, BW5, BW6, BW7, BW4, BF5, BF1, BF2, BF3, BF4, BS1, BS2, UV, UM1, UM6, UM2, UM7, UM8, UM9, UM10, UM3, UM11, UM12, UM23, UM13, UM5, UM14, UM15, UM16, UM25, UM26, UM27, US1, US2, US3, US4, US5, UT1, UT2, UT4, MH1, MH3, MH4, MH5, MH6, MW3, MW4, MW6, UM17, UM18, UM19, UM20, UM21, UM22, MH11, MH12, MH13, MH14, MH15, MH16, MH17, MH18
 - **N145** [art] Art: Base → C24, C35, HU1, HU19, HU20, HU21, HU22, HU2, HU3, HU4, HU5, HU6, HU7, HU8, HU9, HU10, HU11, HU12, HU13, HU14, HW1, HW2, HW3, HW4, HC1, HC2, HC4, HC5, HC6, HC9, HA1, HA2, HA3, HX2, HX3, HX4, HX6
 - **N146** [art] Art: Mid (35-sound.js), Nov 5 → HU15, HU16, HU17, HU18, HW5, HC7, HC8, HA4, HA6, HA7, HE2, HX2, HX9
 - **N147** [art] Art: Base (the juice pass, Nov 3) → HC3
 - **N148** [design] Design: Apple's ambient audio session for games, carried from Mid (35-sound.js) → HX8
 - **N149** [design] Design: Albert, Nov 5 09:47 (three volumes) → HX10
-- **N150** [art] Art: preview 49 (18-figures.js), the last build before the camera turn → P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, P26, P27, P28, P29, P30, P31, P32, P33, P34, P43, P46, P47, P48, P68, P77, P78, P79
+- **N150** [art] Art: preview 49 (18-figures.js), the last build before the camera turn → P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17, P18, P19, P20, P21, P22, P23, P24, P25, P26, P27, P28, P29, P30, P31, P32, P33, P34, P43, P46, P47, P48, P68, P77, P78, P79, P84, P85, P86, P87, P88, P89, P90, P91, P92
 - **N151** [art] Art: preview 49 (19-building-art.js) → PB1, PB3, PB4, PB18, PB19, PB20, PB5, PB6, PB7, PB8, PB10, PB11, PB12, PB13, PB14, PB15, PB16, PB17, PB21
 - **N152** [art] Art: preview 49 → PN1
 - **N153** [design] Design: Albert, Nov 5 12:21: comments in their own book, by letter code; five pages: 1 Index, 2 Citations, 3 I → named by no entry
@@ -1383,11 +1383,11 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1479** [history, to open] The creditor works the land, and the pledge seized. Antichresis (Wikipedia, Antichresis; R. C. Aquino, Philipp → D784, MH10, J27
 - **N1480** [history, to open] The wolf's head: outlawry, and outlawry for debt. Wikipedia, Caput lupinum: in medieval England a man outlawed → J27
 - **N1481** [history, to open] A debt made over to a third party at Rome. Zeszyty Prawnicze 3.1 (on the Roman origins of the notice to the de → J27
-- **N1482** [design] Albert's rulings on who the Natives are. Dec 31 2026 18:02, in the talk: "One people per map." 18:05, on Claud → I9
-- **N1483** [history, to open] The Cherusci: a Germanic tribe of the plains and forests by the river Weser, first century BC to first century → I9
-- **N1484** [history, to open] The Pechenegs: a Turkic federation of the steppe north of the Black Sea, ninth to eleventh century; they raide → I9
-- **N1485** [history, to open] The Bedouin: the nomad Arabs of the desert; the raid (ghazw) on caravans and on each other, and protection mon → I9
-- **N1486** [history, to open] The Barbary corsairs: the sea raiders of Algiers, Tunis and Tripoli, sixteenth to nineteenth century: raids on → I9
+- **N1482** [design] Albert's rulings on who the Natives are. Dec 31 2026 18:02, in the talk: "One people per map." 18:05, on Claud → D793, I9
+- **N1483** [history, to open] The Cherusci: a Germanic tribe of the plains and forests by the river Weser, first century BC to first century → MH11, MH12, I9
+- **N1484** [history, to open] The Pechenegs: a Turkic federation of the steppe north of the Black Sea, ninth to eleventh century; they raide → MH13, MH14, I9
+- **N1485** [history, to open] The Bedouin: the nomad Arabs of the desert; the raid (ghazw) on caravans and on each other, and protection mon → MH15, MH16, I9
+- **N1486** [history, to open] The Barbary corsairs: the sea raiders of Algiers, Tunis and Tripoli, sixteenth to nineteenth century: raids on → MH17, MH18, MH19, I3, I9
 - **N1487** [art] Albert's pictures of the buildings that stand alone, seen from five sides (made by him with an image model on  → D782
 - **N1488** [design] Albert's rulings on the lightning, Jan 1 2027, in the talk. 09:17, on the option to take the white flash away: → D113, HA3
 - **N1489** [source, to open] W3C, Web Content Accessibility Guidelines 2.1, success criterion 2.3.1, Three Flashes or Below Threshold (w3.o → D113
@@ -1439,3 +1439,11 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1535** [history] Encyclopaedia Britannica, 11th edition (1911), Barbary Pirates: captives of means could ransom themselves, the → D792
 - **N1536** [note] Albert on the Natives as the land, Dec 25 2026, by voice, as the sheet of that talk has it (First Keep: drive  → D792, J27, J193
 - **N1537** [history] Tacitus, Germania 6 (AD 98), Church and Brodribb's translation (IntraText): the foot scatter showers of missil → D792
+- **N1538** [design] Albert, Jan 1 2027, on the Natives' pictures. 13:49: "I want you to build now as much as you can. I need a lin → D793, MH11, MH12, MH13, MH14, MH15, MH16, MH17, MH18, MH19, P84, P85, P86, P87, P88, P89, P90, P91, P92, J7, J27
+- **N1539** [history, to open] Tacitus, Germania 6 (about AD 98), in translation (facultystaff.richmond.edu/~wstevens/history331texts/barbari → MH11, MH12, J7
+- **N1540** [history, to open] The Pechenegs at war (read Jan 2 2027 in the search's extracts): ancientwarhistory.com, The Pechenegs: Turkic  → MH13, MH14, J7
+- **N1541** [history, to open] Herodotus 1.80, translated by A. D. Godley (cts.perseids.org; read Jan 2 2027 in the search's extracts): befor → MH15, J7
+- **N1542** [history, to open] The Bedouin raid: L. E. Sweet, Camel Raiding of North Arabian Bedouin: A Mechanism of Ecological Adaptation, A → MH16, J7
+- **N1543** [history, to open] How the corsairs fought (Corsairs and Captives, corsairsandcaptivesblog.com, a historian's blog on the age of  → MH17, MH18, MH19, J7
+- **N1544** [science, to open] The sunflower's spacing: H. Vogel, A better way to construct the sunflower head, Mathematical Biosciences 44 ( → D793
+- **N1545** [history, to open] The corsairs' galiot: Wikipedia, Galiot (read Jan 2 2027 in the search's extracts): as the Barbary pirates use → D491, MH19

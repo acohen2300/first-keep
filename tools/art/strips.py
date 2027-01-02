@@ -20,6 +20,10 @@
 #   strips which frames make which strip, when they are not simply the frames of that name in order
 #   heads  the sheets were drawn at one size by the same hand (v327): each at size, but for the sheets named here, which drew their figures this many times as large,
 #          measured by laying the standing figure's head on theirs. A cloak that flies out covers more and is no measure of a man's size
+#   parts  (at the plan's top, by sheet) where two figures of a sheet touch, how they are parted (v358): piece, a blade or the like that one man holds across the next:
+#          of, whose it is (the how manyeth figure), poly, the corners round it, on, the line or two lines between which it lies on the other man: there it is lifted off and the
+#          other man's paint under it is filled in from about it; cut, a line along which two that only touch are parted; core, points in
+#          white patches closed in by flame, the hot middle of a gun's flash and no ground seen through it, which are put back
 #   asdrawn the sheets keep their own paints: a figure whose commonest paint is one thing before and another behind (bronze, then leather) has no one main paint
 # What is done to a figure, in order. The white ground is cleared (tools/art/cut.py matte), also where it is closed in by the figure: between spokes, between
 # reins and neck, between a tail and a leg. The sheet is parted into its figures by connected pieces, so two figures whose columns overlap are still two.
@@ -47,9 +51,23 @@ TURN = ['front', 'frontRight', 'right', 'backRight', 'back']   # a turnaround sh
 FLAME = (225, 60)    # red at least this, and at least this much more red than blue: flame, never timber, in the boats' sheets of Dec 24 (the lightest deck is 205 red)
 REACH = 60           # how far, in the game's pixels, a boat's frame is tried on its standing frame
 
+PARTS = json.loads((HERE / 'strips.json').read_text(encoding='utf-8')).get('parts', {})
+def parted(im, name):
+    """A sheet whose figures touch, parted as the plan says (parts): the picture with what one man holds across the next lifted off, and the pieces lifted, each with whose it is."""
+    P = PARTS.get(name) or {}; out = []
+    for x, y in P.get('core', []):
+        k, lab, st, cen = cv2.connectedComponentsWithStats((im[..., 3] <= 40).astype(np.uint8), 4); i = 1 + int(np.argmin(np.hypot(cen[1:, 0] - x, cen[1:, 1] - y))); wide = cv2.dilate((lab == i).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+        im = im.copy(); al = im[..., 3][wide][:, None] / 255; im[wide, :3] = im[wide, :3] * al + 255 * (1 - al); im[wide, 3] = 255
+    for w in P.get('piece', []):
+        M = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(M, [np.array(w['poly'], np.int32)], 1); M = (M > 0) & (im[..., 3] > 8); L = im.copy(); L[~M] = 0; out.append((w['of'], L))
+        ys, xs = np.mgrid[0:im.shape[0], 0:im.shape[1]]; at = lambda l: l[0][0] + (ys - l[0][1]) * (l[1][0] - l[0][0]) / (l[1][1] - l[0][1]); on = M & (xs >= at(w['on'][0])) & ((xs <= at(w['on'][1])) if len(w['on']) > 1 else True)
+        rgb = cv2.inpaint(im[..., :3].clip(0, 255).astype(np.uint8), (cv2.dilate(on.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0).astype(np.uint8), 5, cv2.INPAINT_TELEA); im = im.copy(); im[..., :3][on] = rgb[on]; im[..., 3][on] = 255; im[M & ~on] = 0
+    for a, b in P.get('cut', []):
+        C = np.zeros(im.shape[:2], np.uint8); cv2.line(C, tuple(a), tuple(b), 1, 3); im = im.copy(); im[C > 0] = 0
+    return im, out
 def figures(path):
     """The sheet's figures, left to right: [(RGBA picture cropped to the figure, uint8, (x0, y0) of the crop on the sheet)], and what was dropped."""
-    im = cut.matte(str(path), CLOSED); m = (im[..., 3] > 40).astype(np.uint8); k, lab, st, cen = cv2.connectedComponentsWithStats(m, 8); H, W = m.shape
+    im, lifted = parted(cut.matte(str(path), CLOSED), pathlib.Path(path).name); m = (im[..., 3] > 40).astype(np.uint8); k, lab, st, cen = cv2.connectedComponentsWithStats(m, 8); H, W = m.shape
     big = sorted((i for i in range(1, k) if st[i, 4] > FIGURE * H * W), key=lambda i: st[i, 0]); owner, said = {i: i for i in big}, []
     for i in range(1, k):
         if i in owner: continue
@@ -57,10 +75,13 @@ def figures(path):
         if st[i, 4] >= pack.SPECK and d[j] <= NEAR: owner[i] = big[j]
         elif st[i, 4] >= pack.SPECK: said.append(f'a stray piece of {int(st[i, 4])} px at {int(cx)},{int(cy)} dropped')
     out, ring = [], np.ones((3, 3), np.uint8)
-    for b in big:
+    for n, b in enumerate(big):
         mine = np.isin(lab, [i for i, o in owner.items() if o == b]); soft = (cv2.dilate(mine.astype(np.uint8), ring) > 0) & ~((lab > 0) & ~mine)   # the figure with its soft rim, less any other piece
-        ys, xs = np.where(soft & (im[..., 3] > 8)); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-        a = im[y0:y1, x0:x1].copy(); a[~soft[y0:y1, x0:x1]] = 0; out.append((a.clip(0, 255).astype(np.uint8), (int(x0), int(y0))))
+        whole = im
+        for of, L in lifted:   # what he holds across the next man is his again
+            if of == n + 1: whole = whole.copy(); k = L[..., 3] > 8; whole[k] = L[k]; soft = soft | k
+        ys, xs = np.where(soft & (whole[..., 3] > 8)); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        a = whole[y0:y1, x0:x1].copy(); a[~soft[y0:y1, x0:x1]] = 0; out.append((a.clip(0, 255).astype(np.uint8), (int(x0), int(y0))))
     return out, said
 
 def main_paint(frames):

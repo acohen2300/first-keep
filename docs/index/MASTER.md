@@ -212,7 +212,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3996** All nations, a hazard (v328, D778; Albert, N1425: "a mode that takes the best units from each civ an · D778 (N1425, N1426) · N1425 · N1426
 - **E369** the Unit shell's classes: a class's kinds in book order; what a building trains (D133: a shell, or a · D133 (N114, N176, N194, N195, N198, N385, N967) · D130 (N160)
 - **E370** a kind's ranks (Mid's tiers): the steps whose rank names it, learned, in book order, give its level 
-- **E3441** The ranks of a line come in the order history gives (P16; N770: "let history decide"). The Spearman' · P16 (N150) · N770 · J7 (N160, N161, N170, N176, N195, N198, N222, N223, N225, N234, N760, N761, N576, N577, N693, N762, N763, N771, N772, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1102, N1103, N1104, N1105, N1106, N1101, N1107, N1108, N1109, N1110, N1111, N1112, N1113, N1114, N1115, N1116, N1117, N1118, N1119, N1120, N1134, N1052, N177, N1135, N1136, N1137, N1138, N1139, N1140, N1141, N1142, N1143, N1144, N1145, N996, N1146, N1147, N1148, N1058, N1149, N1150, N1151, N1152, N1153, N1154, N1155, N1174, N1175, N1176, N1177, N1178, N1179, N1180, N1181, N1182, N1183, N1184, N1198, N1199, N1195, N1200, N1201, N1202, N1203, N1204, N1205, N1206, N1207, N1208, N1209, N1210, N1211, N1212, N1213, N1214, N1215, N1216, N1225, N1350, N1268, N1351, N1352, N1353, N602, N1354, N1309, N1355, N1317, N1276, N1356, N1281, N1357, N1280, N1314, N1025, N200, N1271, N1284, N1002, N997, N572, N1020, N1009, N983, N1358, N1273, N1288, N1301, N1269, N1289, N1306, N1312, N1267, N1066, N1254, N1275, N1359, N1360, N1296, N1297, N1064, N1283, N1279, N1282, N1286, N1277, N29, N857, N1361, N1291, N1362, N992, N1304, N1363, N1364, N1365, N1366, N1332, N1324, N1367, N1368, N1369, N1370, N1338, N1325, N1326, N1328, N1329, N1371, N1372, N1076, N1292, N1327, N1340, N1373, N1374, N1336, N1323, N1236, N1221, N1337, N1318, N1293, N1334, N1331, N1319, N1335, N1343, N1342, N30, N1303, N204, N825, N830, N777, N280, N716, N1409, N1410, N1411, N1412, N1413, N1414, N1415, N1416, N1417, N1418, N1419, N1421, N1422, N1423)
+- **E3441** The ranks of a line come in the order history gives (P16; N770: "let history decide"). The Spearman' · P16 (N150) · N770 · J7 (N160, N161, N170, N176, N195, N198, N222, N223, N225, N234, N760, N761, N576, N577, N693, N762, N763, N771, N772, N1012, N1013, N1014, N1015, N1016, N1017, N1018, N1019, N1102, N1103, N1104, N1105, N1106, N1101, N1107, N1108, N1109, N1110, N1111, N1112, N1113, N1114, N1115, N1116, N1117, N1118, N1119, N1120, N1134, N1052, N177, N1135, N1136, N1137, N1138, N1139, N1140, N1141, N1142, N1143, N1144, N1145, N996, N1146, N1147, N1148, N1058, N1149, N1150, N1151, N1152, N1153, N1154, N1155, N1174, N1175, N1176, N1177, N1178, N1179, N1180, N1181, N1182, N1183, N1184, N1198, N1199, N1195, N1200, N1201, N1202, N1203, N1204, N1205, N1206, N1207, N1208, N1209, N1210, N1211, N1212, N1213, N1214, N1215, N1216, N1225, N1350, N1268, N1351, N1352, N1353, N602, N1354, N1309, N1355, N1317, N1276, N1356, N1281, N1357, N1280, N1314, N1025, N200, N1271, N1284, N1002, N997, N572, N1020, N1009, N983, N1358, N1273, N1288, N1301, N1269, N1289, N1306, N1312, N1267, N1066, N1254, N1275, N1359, N1360, N1296, N1297, N1064, N1283, N1279, N1282, N1286, N1277, N29, N857, N1361, N1291, N1362, N992, N1304, N1363, N1364, N1365, N1366, N1332, N1324, N1367, N1368, N1369, N1370, N1338, N1325, N1326, N1328, N1329, N1371, N1372, N1076, N1292, N1327, N1340, N1373, N1374, N1336, N1323, N1236, N1221, N1337, N1318, N1293, N1334, N1331, N1319, N1335, N1343, N1342, N30, N1303, N204, N825, N830, N777, N280, N716, N1409, N1410, N1411, N1412, N1413, N1414, N1415, N1416, N1417, N1418, N1419, N1421, N1422, N1423, N1538, N1539, N1540, N1541, N1542, N1543)
 - **E2402** every unit's picture asks its rank and kit every frame: both counts are kept per side and kind (E240
 - **E3024** a boat's shot by her rank (v194, P04; N684: "Maybe use both cannon ships. A first and an upgrade."): · N684
 - **E2994** a unit's look from his pictures (v193; N683). lookPic: the look of the unit's kind, then the woman's · N683
@@ -431,6 +431,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2973** (v187; Albert, Dec 15, N677: "give them a hard limit boundary") the sea a boat may sail: a tile floa · N677 · D489 (N677, N1383, N1521)
 - **E2980** (v187) the sea's fish are counted over all its water, sailed or not. The limit on boats (E2973) says
 - **E1041** the job door: every unit's job is one property with one setter, so all of the code's writes (75 in b · P2 (N150, N176)
+- **E4154** Each of the guard has a post of his own (v358). They used to gather at the Throne's front step, one  · D793 (N1482, N1538, N1544) · N1544
 - **E4144** Traps on the roads (his Dec 25, N1536: the Natives are the only side that sets traps). Against a sid · N1536 · N1531
 - **E4130** Shares in a trade ship, as in a mill or a dock (E4098; Albert, Dec 31 19:32, N1521): her takings are · N1521 · N1523
 - **E4119** A battle. Men told to the field walk to their own side of it. When the clock runs out those inside t · N1513
@@ -438,6 +439,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4126** The Natives' ports (Albert, Dec 25: "a mysterious port that doesn't exist right now", and why it can · N1521 · N1486
 - **E3735** The villagers' characters (Albert, Dec 24 2026, N882; D742): the numbers a row may move, each by whe · N882 · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · D254 (N192)
 - **E3736** The deal (D742; the paper's rules 1 and 2: dealt, not rolled; every side the same). The deck is the  · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
+- **E4153** A people's man keeps up with the ages (v358). The peoples are of one century each and do not train n · D793 (N1482, N1538, N1544)
 - **E4150** The Natives' own men, the Throne's guard, are fast, light and deadly, with little health (Albert, De · N1536 · N1537
 - **E3740** How a row changes a number (D742): a row's number multiplies the shell's, except for the keys the bo · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E92** a unit on a tile; its stand wanders in the tile (D82) · D82 (N112)
@@ -505,6 +507,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E109** which walkers, how many groups and how big: the book's (D181) · D181 (N121)
 - **E3031** the Throne is laid (v195, P06; D496; N695): after the wild's guards, at the middle of the board, if  · D496 (N677, N684, N695) · N695
 - **E4148** The Throne's strength (his Dec 25, N1536: no hard rule, they are simply that strong, so that one sid · N1536 · D792 (N1531, N1532, N1533, N1534, N1535, N1536, N1537, N607) · D496 (N677, N684, N695)
+- **E4152** The Natives in their own pictures (v358; Albert, Jan 1 2027, N1482 one people to a map and N1538 the · N1482 · N1538 · D793 (N1482, N1538, N1544) · I9 (N1482, N1483, N1484, N1485, N1486) · D496 (N677, N684, N695) · D792 (N1531, N1532, N1533, N1534, N1535, N1536, N1537, N607)
 - **E3566** The citadel (P06 item 78; D720): once the Throne and its garrison are laid, a square ring of the Nat · D720 (N677, N809)
 - **E565** a find's guards on a ring round it, each bound to it as its home; drifters in a row beside their fir
 - **E2680** Taking something out of the lists twice takes out nothing more (review idx4.md 9): splice at indexOf
@@ -611,10 +614,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3998** snow laid by the wind (G14, N1427). Shelter is the steepest rise of the ground upwind, read once for · G14 (N1399, N1427, N1428, N1429, N1430) · N1427 · D353 (N265, N266, N267, N268, N270, N287, N1090)
 - **E378** QCL rain and snow rates, the wind, its gusts and the visibility (QK: Koschmieder over rain's and sno · QCL (N9, N10, N180, N182, N183, N184, N186, N187, N210, N211, N212, N213, N214) · QK (N10, N210, N245)
 - **E2856** The Market's mood (v144, D474, N621). A Market price is the going price of what is in stock, as befo · D474 (N621, N622, N1121, N34, N1124) · N621
-- **E3005** the sea's own wind (v194; D491 breeze; N684). The weather's wind blows only in a wet hour; at sea th · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952, N1517) · N684 · QCY (N687)
-- **E3006** how much open water the wind has crossed to reach a tile (v194; QCY; D491 waves). One table for each · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952, N1517)
+- **E3005** the sea's own wind (v194; D491 breeze; N684). The weather's wind blows only in a wet hour; at sea th · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952, N1517, N1545) · N684 · QCY (N687)
+- **E3006** how much open water the wind has crossed to reach a tile (v194; QCY; D491 waves). One table for each · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952, N1517, N1545)
 - **E3007** the waves' height at a tile, in metres, by the wind at sea and the tile's fetch, and no higher than  · QCY (N687)
-- **E3018** a sea takes time to rise (v194, P02; QCY; D491 dur, pow, real): K.fe is the fetch the wind has had t · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952, N1517)
+- **E3018** a sea takes time to rise (v194, P02; QCY; D491 dur, pow, real): K.fe is the fetch the wind has had t · QCY (N687) · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952, N1517, N1545)
 - **E3009** under sail (QCW): a boat with a rig sails when the wind is over light air, by the wind's strength up · QCW (N644, N685, N686, N688)
 - **E3013** a boat's sides (v194; D492; QDA): what a metre of sinking weighs for her kind; her freeboard now, by · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019, N1023, N1101, N1517) · QDA (N690, N691)
 - **E3936** a hull parted into watertight rooms takes less water through a hole (v313; D492 leak tight; N1017):  · D492 (N640, N643, N644, N684, N687, N690, N691, N693, N1017, N1018, N1019, N1023, N1101, N1517) · N1017
@@ -1418,7 +1421,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2948** (N673, his rulings 2 and 3) on the map: a ring on a ferry with people aboard, his or an enemy's in s · N673
 - **E2968** (v185; Albert, Dec 13, N676: "visible lines or markers for ambush - and high ground and low ground - · N676
 - **E3145** One rule for saying a floating word (v185's, unchanged): over the group, once, and not again until i · P63 (N676, N852, N844) · J90 (N722, N740)
-- **E3011** the floating words over his boats (v194; E2968): boats under way on one order are one group, as sold · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952, N1517)
+- **E3011** the floating words over his boats (v194; E2968): boats under way on one order are one group, as sold · D491 (N640, N643, N644, N684, N685, N686, N687, N688, N689, N1019, N1026, N1100, N1016, N952, N1517, N1545)
 - **E3892** men who fall are counted over the fight (Albert, Dec 28, N971: "like in Soren - maybe there is a way · N971 · P63 (N676, N852, N844) · J66 (N676, N684)
 - **E3146** Event words (P22): a trap or pirates over the one they befell; a villager of his struck by a foe say · P22 (N150, N176)
 - **E3900** no one walks into open water, and a man on open water with no ice is put ashore (N975): a walker who · N975
@@ -1935,9 +1938,10 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3754** An order's place along its drawn route is the picture's, not the rules': the draw keeps it beside it
 - **E406** the orders, missions and the War Director's measures and words; the groups on the march (ORD), the m
 - **E4150** The Natives' own men, the Throne's guard, are fast, light and deadly, with little health (Albert, De · N1536 · N1537
+- **E4153** A people's man keeps up with the ages (v358). The peoples are of one century each and do not train n · D793 (N1482, N1538, N1544)
 - **E285** the Sides book (I) and the stances made in play, each pair's own; a new game forgets them
-- **E2202** each kind's wild group, read from the Sides book (I3) once at load instead of searched at every look · I3 (N158)
-- **E286** who belongs (the kind decides): a side's own are no group; an animal (I4) is a beast; a kind of the  · I4 (N158, N170) · I3 (N158)
+- **E2202** each kind's wild group, read from the Sides book (I3) once at load instead of searched at every look · I3 (N158, N1486)
+- **E286** who belongs (the kind decides): a side's own are no group; an animal (I4) is a beast; a kind of the  · I4 (N158, N170) · I3 (N158, N1486)
 - **E4088** The same rules for about half the work (the audit of Jan 1, N1490: "from about minute 30 your phone  · N1490 · N950 · N1492
 - **E287** a stance is the pair's own, or the book's start (I2); a treaty sets it both ways between its signers · I2 (N158) · N159
 - **E2200** war and friendship are the Sides book's own words (I1), read once, never written in the code · I1 (N158, N159, N198)
@@ -2320,6 +2324,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E474** sabotage (Mid's sabotage): a building burns a share of its health or stalls and loses the head of it
 - **E2938** v177 (N670, the outside audit's finding 6): a spy's stall takes the first out of a line. It did so w · N670
 - **E582** the wild's guards and travellers, the robbers' raids, the computers' detachments and the scout (Mid'
+- **E4154** Each of the guard has a post of his own (v358). They used to gather at the Throne's front step, one  · D793 (N1482, N1538, N1544) · N1544
 - **E583** a guard keeps to its home: it looks for a stranger near home (a raider, near its reach), lets go pas
 - **E4151** The guard looks as one: while nobody of any side is near the Throne (one look for all of them each s
 - **E584** a defender weighs a stranger now and then: it fights with probability V / C, C the stranger's streng · QAH (N38, N1173)
@@ -2335,7 +2340,9 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4139** A band under him rides for pay as it does for a friend of its own (E4071), and the boss has his cut  · D791 (N1524, N1525, N1526, N1527, N1528, N1529, N1530, N1405)
 - **E4126** The Natives' ports (Albert, Dec 25: "a mysterious port that doesn't exist right now", and why it can · N1521 · N1486
 - **E4132** The boss of the bands (Albert, Dec 25: the Natives run the outlaws, vagabonds and wayfarers like a c · N1530
+- **E4152** The Natives in their own pictures (v358; Albert, Jan 1 2027, N1482 one people to a map and N1538 the · N1482 · N1538 · D793 (N1482, N1538, N1544) · I9 (N1482, N1483, N1484, N1485, N1486) · D496 (N677, N684, N695) · D792 (N1531, N1532, N1533, N1534, N1535, N1536, N1537, N607)
 - **E4146** What standing with the Natives is worth on their land (the sheet, N1405). At peace with them no trap · N1405 · D496 (N677, N684, N695)
+- **E4155** The corsairs' own galley (v358). Where the people of the land are sea raiders, on Coast and Islands, · D793 (N1482, N1538, N1544) · I3 (N158, N1486)
 - **E3650** Pirates come for any side's boats (the audit of fairness, C1, Dec 23; Albert, Dec 21, N796: "whateve · C1 (N102) · N796
 - **E3144** P22 (the open list item 109): a floating word on an event the game already tells him of, a man of hi · P22 (N150, N176)
 - **E4121** The computers in Empire: no head start (D342; his "Everyone starts the same"), no walls, towers, spi · D342 (N244) · D790 (N1512, N1513, N1514, N1515, N1516)

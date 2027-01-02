@@ -134,5 +134,6 @@ BOOK("units", {
  "UN133": {"word": "wood", "name": "wood"},
  "UN134": {"word": "metres per m/s", "name": "metres of reach gained for each metre a second of wind, real"},
  "UN135": {"word": "centimetres", "one": "centimetre", "name": "a hundredth of a real metre"},
- "UN136": {"word": "millimetres", "one": "millimetre", "name": "a thousandth of a real metre; of rain or of the water in snow, the depth it would stand"}
+ "UN136": {"word": "millimetres", "one": "millimetre", "name": "a thousandth of a real metre; of rain or of the water in snow, the depth it would stand"},
+ "UN137": {"word": "tiles²", "one": "tile²", "name": "an area of the board, in its squares"}
 });
