@@ -1,21 +1,5 @@
-# Build (v360)
-a16971fb
-books/citations.js
-books/comments.js
-books/looks/villagebedouin.js
-books/looks/villagecherusci.js
-books/looks/villagecorsair.js
-books/looks/villagepecheneg.js
-books/measure.js
-books/shells.js
-books/words.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-econ.js
-index.html
-menu.js
-tools/art/village.json
-tools/art/village.py
-tools/check.py
+# Build (v360's record)
+0687ff12
+RULINGS.md
+LIST.md
+tools/kept.json
