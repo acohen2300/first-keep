@@ -1,18 +1,5 @@
-# Build (v352)
-9f2c6dac
-books/citations.js
-books/comments.js
-books/measure.js
-books/screen.js
-books/words.js
-combat.js
-econ.js
-menu.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-tools/build.txt
-tools/check.py
-tools/replay.py
-tools/run.py
+# Build (v352's record)
+917ef7b6
+RULINGS.md
+LIST.md
+tools/kept.json
