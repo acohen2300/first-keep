@@ -69,7 +69,7 @@ function fractal2(roll, K, Dim, scale) { const H = 2 - Dim, w = Array.from({ len
 
 // ── The coast (E13)
 // E14
-const shoreline = (sd) => { const C = D.coast, r = dice(sd ^ C.seed); return RING.map(() => { const f = fractal(r, C.terms, D.mapgen.home.dim, C.law), n = C.terms * C.terms, deep = C.bay * (1 - r() * C.less); let hi = 0, lo = 0; for (let i = 0; i <= n; i++) { const q = i / n, s = Math.min(q, 1 - q) * D.board; if (s > C.from) { const v = ease(C.from, C.to, s) * f(q * A.round * RAD); hi = Math.max(hi, v); lo = Math.min(lo, v); } } return (t) => { const v = f(t); return v > 0 ? hi && (v / hi) * deep : lo && (v / -lo) * C.head; }; }); }; // E3951
+const shoreline = (sd) => { const C = D.coast, r = dice(sd ^ C.seed); return RING.map(() => { const f = fractal(r, C.terms, D.mapgen.home.dim, C.law), n = C.terms * C.terms, deep = C.bay * (1 - r() * C.less), ends = (n, up) => { let hi = 0, lo = 0; for (let i = 0; i <= n; i++) { const q = i / n, s = Math.min(q, 1 - q) * D.board; if (s > C.from) { const v = up(s) * f(q * A.round * RAD); hi = Math.max(hi, v); lo = Math.min(lo, v); } } return [hi, lo]; }, grow = (s) => ease(C.from, C.to, s), whole = () => 1; let [hi, lo] = ends(n, grow); const [th, tl] = ends(n * C.terms, grow), [uh, ul] = ends(n * C.terms, whole); if (hi && th > hi * C.most) hi = uh; if (lo && tl < lo * C.most) lo = ul; /* E4124 */ return (t) => { const v = f(t); return v > 0 ? hi && (v / hi) * deep : lo && (v / -lo) * C.head; }; }); }; // E3951
 function makeCoast(roll) { const C = D.coast, big = shoreline(seed);
   const home = fractal(roll, D.mapgen.home.terms, D.mapgen.home.dim), free = [0, 1, 2, 3].map(() => fractal(roll, D.mapgen.home.terms, D.mapgen.home.dim)), Z3 = D.zone[2], BLEND = D.edge;
   return (side, pos) => { // E15

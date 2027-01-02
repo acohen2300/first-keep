@@ -8316,6 +8316,20 @@ async def jan2_economic():
         o['bell'] = await J("(() => { const r = ECON.result(); return r && [r.won, r.text.slice(0, 50)]; })()"); return o, e1 + pg.errors[:2]
 
 
+async def jan2_clump():
+    """Jan 2 (found in a Hare match played by the computers: seven of a side's nineteen villagers stood for minutes with their work in hand and no find; E4123). His villagers by a clump of bushes: three at work on one; the neighbour the next man would be sent to is marked as one no way reaches; a fourth is sent at the crowded one, and a fifth, told to it, looks for another of the same: which each takes; then the mark is a minute old and it is taken again."""
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        J = pg.evaluate
+        out = await J(r"""(() => { const h = fk.seatOf(0), B = FK.things().filter((t) => t.kind === 'bush' && t.amount > 0).sort((a, b) => fk.dist(a, h) - fk.dist(b, h)), A = B.find((a) => B.filter((b) => b !== a && fk.dist(a, b) <= D.crowd.spread * D.tile).length >= 3), V = FK.trains(h.code)[0], mk = () => { const u = FK.spawn(V, 0, FK.freeBy(A.k ?? FK.tileAt(A.bx, A.by), { code: V, side: 0 }), FK.rng); u.att = 'auto'; return u; }, put = (u, t) => { ECON.gatherAt(u, t); return u.target; }; for (const u of FK.units().slice()) if (u.side === 0) WAR.die(u, null, 'test'); const first = [0, 1, 2].map(() => mk()); for (const u of first) { u.target = null; } const S = []; for (const u of first) { u.target = A; A.wk = (A.wk || 0) + 1; } const free = mk(), took = put(free, A), far = (t) => t && t !== A; ECON.idle ? 0 : 0; if (took) took.wk = Math.max(0, (took.wk || 1) - 1); free.target = null; free.path = null; free.job = 'idle'; if (!far(took)) return { none: true, took: took === A, wk: A.wk }; took.noPath = { 0: ECON.time() }; const b = mk(), now = put(b, A); if (now) now.wk = Math.max(0, (now.wk || 1) - 1); took.noPath = { 0: ECON.time() - D.noPath - 1 }; const c = mk(), later = put(c, A); return { away: now !== took, got: !!now, job: b.job, again: later === took }; })()""")
+        return out, pg.errors[:2]
+
+async def jan2_strip():
+    """Jan 2 (found in a picture of a Hare land; E4124, D478 most). The coast's own curve on seven seeds, read at every other world unit along each side between the homes: the longest headland or bay as so many times the length it may have, on the four seeds where a strip ran out, and on three where none did."""
+    async with run.game(412062127, setup=('Normal',)) as pg:
+        out = await pg.evaluate("(() => { const C = D.coast, W = D.board, far = (sd) => { let r = 0; for (const f of shoreline(sd)) for (let p = C.from; p <= W - C.from; p += 2) { const v = ease(C.from, C.to, Math.min(p, W - p)) * f((p / W) * A.round * RAD); r = Math.max(r, v / C.bay, -v / C.head); } return +r.toFixed(2); }; return { bad: [1211620, 1655084, 1330405, 2114386].map(far), good: [7, 1234, 415832262].map(far) }; })()")
+        return out, pg.errors[:2]
+
+
 async def jan2_shape():
     """Jan 2 (E4089, N1492). His own town at minute 41 of his v326 match (tools/his-m41.json) opened, then a minute played: the fields of every unit, of every building and of every plant and stone, in the order they were put on. One order for each kind of record is what the phone's engine needs to learn where a field lies."""
     save = (pathlib.Path(run.ROOT) / 'tools' / 'his-m41.json').read_text(encoding='utf-8')
@@ -9401,6 +9415,10 @@ async def check_game():
     rule('a side a third ahead of the next richest starts the clock, and it is off when somebody catches up; his own lead held to the end wins him the match (E4105, N1504, N1505): the clock and the race come through a save', x4['ahead'][0] == 1 and 600 < x4['ahead'][1] <= 690 and x4['ahead'][2] and x4['ahead'][3] == 1 and x4['ahead'][4] in ('gold', 'stone', 'iron') and x4['caught'] is None and x4['mine'] == [0, None] and x4['won'] and x4['won'][0] is True, f"{x4['ahead']} {x4['caught']} {x4['mine']} {x4['won']}")
     rule('with no lead held, the richest wins when the bell goes (E4105)', bool(x4['bell']) and x4['bell'][0] is False and 'richest' in x4['bell'][1], f"{x4['bell']}")
     rule('the Jan 2 Economic test met no error', not x4e, f'{x4e}')
+    cl, cle = await jan2_clump()
+    rule('a villager is never sent at a find no way reaches when a neighbour is less crowded (E4123; found in a match the computers played, Jan 2: seven of nineteen villagers stood with their work in hand and no find): the neighbour he would take is passed over for a minute after no way reached it, he takes another and walks, and once the minute is over it is taken again', cl.get('away') is True and cl.get('got') is True and cl.get('job') in ('walk', 'gather') and cl.get('again') is True and not cle, f'{cl} {cle}')
+    sr, sre = await jan2_strip()
+    rule('no strip one tile wide runs out from a coast (E4124, D478 most; found in a picture, Jan 2: about one land in thirty had one, the longest of them 255 tiles): on four seeds that had one no headland and no bay is over a fifth past its length, and three other coasts keep theirs', max(sr.get('bad') or [9]) <= 1.2 and min(sr.get('good') or [0]) > 0.5 and max(sr.get('good') or [9]) <= 1.2 and not sre, f'{sr} {sre}')
     sh2, sh2e = await jan2_shape()
     rule('every unit is one shape of record, every building one, every plant and stone one (Albert, Dec 27, N950: shedding that compensates and lessens nothing; his v349 match, minute 30 on; N1492; E4089): on a fresh map, in his own town opened from a save, and after a minute of it, each kind has one order of fields and no field that is not laid at birth', all(sh2[w][k]['orders'] == 1 and not sh2[w][k]['new'] for w in ('start', 'opened', 'played') for k in ('units', 'buildings', 'finds')) and sh2['played']['units']['n'] > 400 and sh2['same'][0] > 10 ** 6, f"{sh2}")
     rule('the Jan 2 shape test met no error', not sh2e, f'{sh2e}')

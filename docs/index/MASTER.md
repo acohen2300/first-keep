@@ -27,6 +27,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E12** QAZ as a surface: K plane waves in rolled directions, the same amplitudes; scale is the longest wave · QAZ (N60, N1035, N1039)
 - **E13** The coast (L2 Cut at the board's edge; L4 Edge). Where it stands out it is a headland and a cliff, w · QBG (N67)
 - **E14** The roll: Who the map · What how far the coast wanders in and out · Where the coast only; within D3' · D3 (N112) · D7 (N112) · QAZ (N60, N1035, N1039)
+- **E4124** A strip of land or water one tile wide and up to two hundred and fifty long ran straight out from th
 - **E3951** the coast redone (Albert, Dec 29, N1028; Dec 30, N1383; D478, N1378): bays, headlands, hooks, coves  · N1028 · N1383 · D478 (N632, N677, N684, N1028, N1378, N1379, N1383) · N1378
 - **E15** pos: the way along the side from its start; returns [wander, cliffness]
 - **E16** −1 bay to 1 headland
@@ -1579,6 +1580,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1013** wood is searched for near the worker, not across the map: within his search circle, doubled until a 
 - **E2979** (v187; Albert, Dec 15, N677: "I wonder if the woodcutters left bc of an enemy or if they left becaus · N677 · D253 (N192) · D137 (N114)
 - **E2923** v169 (N651: real world math for fishing against farming, D484). A villager fishes at a cast like at  · N651 · D484 (N651, N646, N647, N648, N649, N650, N652, N653, N324, N1122, N1388) · D88 (N70, N164, N651, N654, N655, N1046) · D481 (N640, N642, N643, N644, N263, N1122)
+- **E4123** A find that no way reached is left alone for a minute by every search (D137): by the one that sends  · D137 (N114)
 - **E3621** Hands spread over a patch (his N849; D739; the crowding law QX): a villager given a find that alread · N849 · D739 (N849, N852) · QX (N25, N26, N364, N608)
 - **E1054** the load rule (Albert, Nov 13, N335): a villager sent to another kind of work while carrying takes t · N335
 - **E2737** A villager sent to fish where no Dock of hers reaches the fish lays one at the nearest spot on the w

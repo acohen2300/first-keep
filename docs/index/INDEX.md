@@ -3745,6 +3745,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4106 |  | The Throne's orders (N1503: orders every few minutes, with rewards; N1506). Every few minutes the Throne calls for so much of one thing, mor |  |
 | E4107 |  | The computers in Economic mode: each minute one with a Market sells what it holds too much of and buys what it is short of (in the other mod |  |
 | E4108 |  | The race on the screen (N1503: \the wealth race and money in/out always on screen\): a bar for each side under the stores, as long as its we |  |
+| E4123 |  | A find that no way reached is left alone for a minute by every search (D137): by the one that sends a villager to the least crowded of its n |  |
+| E4124 |  | A strip of land or water one tile wide and up to two hundred and fifty long ran straight out from the coast on about one land in thirty (v32 |  |
 
 ## ground
 
@@ -4252,7 +4254,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D475 | the ribbon's food warning (Albert, Dec 8 2026 07:07: "We don't want starvation"; his rule that every penalty be seen coming): the food on the ribbon turns gold  | {cover: 2} | N623 |
 | D476 | (Dec 23 2026, pipeline 11 item 130, E3619: it also buys a lot of the wood, stone or iron its saving lacks most while it keeps the gold that saving needs and its | {short: 100, purse: 100, keep: 800, rich: 400} | N623 |
 | D477 | the pose a figure is drawn in while its lunge lasts after a blow of its own has landed (unitSprite): pose 3 of the painters, the strike (weapon arm thrown forwa | 3 | N628 |
-| D478 | (v320, E3951, E3952; Albert, Dec 29, N1028: "The coast should be redone"; until then each side of the land was nearly a straight line, its wander at most free e | {round: 300, free: 110, inset: 0, seed: 577215664, terms: 12, law: 0.5, from: 800, to: 1250, bay: 560, head: 320, mouth: {k: 1.6, len: 40, r | N632; N677; N684; N1028; N1378; N1379; N1383 |
+| D478 | (v320, E3951, E3952; Albert, Dec 29, N1028: "The coast should be redone"; until then each side of the land was nearly a straight line, its wander at most free e | {round: 300, free: 110, inset: 0, seed: 577215664, terms: 12, law: 0.5, from: 800, to: 1250, bay: 560, head: 320, most: 1.2, mouth: {k: 1.6, | N632; N677; N684; N1028; N1378; N1379; N1383 |
 | D479 | a river's bed and current (v161; Albert, Dec 8 2026: "wider rivers", "Rivers freeze sure by size bigger no smaller yes", from the banks inward, N633). Downstrea | {r0: 80, deep: 0.8, fast: 0.2, v0: 0.55, full: 1.5, shear: 0.667, least: 1} | QBB; N633; N62; N635; N1188 |
 | D480 | (v195, pipeline 6: desert, no channel starts, no hollow holds a lake, no ground is marsh: each a thousandfold or tenfold out of reach; its trees and sand are D4 | {coast: {}, rivers: {head: 0.4, wide: 1.3}, plains: {relief: 0.4, head: 2.5, wide: 0.7}, islands: {}, desert: {head: 1000, lake: 1000, wet:  | N637 |
 | D481 | (Dec 29, the sources' check: net 4.37: the boat's 0.4450 over the shore's 0.1018, D484; 3.36 before) (v179, N673; tuning, mine, his to move: come, how many tile | {draft: 0.2, ice: 2, jetty: 6, room: 200, crew: 2, net: 4.37, cast: 4, seek: 60, tries: 3, wait: 5, plank: 8, come: 12, near: 300} | N640; N642; N643; N644; N263; N1122 |
