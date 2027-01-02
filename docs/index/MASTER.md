@@ -929,6 +929,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2749** The bar's frame (Albert, Nov 26, 08:00 to 12:20: drawn on his screenshots, built on 'Ok build'; N581 · N581 · SN62 (N581)
 - **E2833** A tile picked on a card is edged green, not red (Albert, Dec 7: 'I don't like the red rings when res
 - **E2750** Jobs and Build in the frame (N581). Jobs: the thin row is Idle, then a minus and plus pair sharing o · N581
+- **E4091** C of his eight (N1493; parked by him Nov 25, taken up Jan 2): the groups he keeps. Up to three (D785 · N1493 · D785 (N1493, N1494) · N1496
 - **E2751** The War card in the frame (N581). Thin row: New, Foot, Archers, Cavalry, Siege, each with its count, · N581
 - **E3957** the council board (v321; Albert, Dec 30, N1385). One sheet, four pages: the Town (its pulse, what it · N1385 · SN112 (N1385, N1107)
 - **E718** the Start sheet as Base's: the Start button one slot tall, the people's blurb two lines (the unit an
@@ -939,6 +940,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1308** the press (N445): lift lets the pressed button go, but only the press it was set for, so a newer tap · N445
 - **E2927** v170, pick by kind inside a type (Albert, Dec 8, N656: "leave the trebs but move the seige towers"). · N656
 - **E1275** the screen is updated in place: put() compares the new markup with what each part was last built fro
+- **E4090** A of his eight (Albert, Jan 2 00:59, N1493): a chip for each kind in the group he holds, with its co · N1493 · N971 · N1028 · N1391
+- **E4097** H of his eight (N1493): the Steward's idle setting (D455, N569) is on when a match begins: a village · N1493 · D455 (N569) · N569
 - **E3639** The Start sheet opens with the Rival rule on (Albert, Dec 23 21:03, N862: "Since we are testing can  · N862
 - **E182** the glass's own state, nothing of the world's
 - **E954** note: a tap or an order's answer, filed in Mail as a letter, with its place if it has one (N377); Wa · N377 · N417
@@ -1111,6 +1114,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3986** the last people of a rival are given away (Albert, N1405; N1406): once he has no Town Center and las · N1405 · N1406 · D258 (N192, N980, N1405, N1406)
 - **E1229** the Rules pads: War Fog, Allies (today's Diplomacy) and Random (hazards rolled at random) each tap o
 - **E1214** a Jobs tile: People or a resource. People trains a villager at the hall (its tile shows the head cou · N12
+- **E4093** D and E of his eight (N1493): a tap on the Town Center, or on any other building of his that holds n · N1493 · N656
 - **E1216** the Jobs / Build toggle; with a card open it closes the card and opens the page; Jobs lets the picke · N396 · N414
 - **E1244** one job's − or + from the floating row (People: + trains a villager)
 - **E1245** a picked villager's job tile: tap to pick, tap again to drop
@@ -1129,16 +1133,11 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3635** The Heavy trebuchet (Albert, Dec 23, N852, answer 8: "We should introduce a \"heavy\" trebuchet- tha · N852 · D718 (N799, N808, N816, N817, N850, N852) · N857 · N858
 - **E3591** P18 item 193, the health line on the War card (his N806: the soldier's card is where the health goes · P18 (N150) · N806
 - **E3943** soldiers and war boats stay picked after an order (Albert, Dec 29, N1028: "Why does holding a group, · N1028 · N329 · N435
-- **E3821** (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick fro
-- **E3967** the class box steps inside a boxed group (Albert, Dec 30, N1391: "I can then drag a box, highlight a · N1391 · N1466
-- **E3950** the class box steps through what is on the screen, and the picture does not move (Albert, Dec 29, N1 · N1028 · N656
 - **E1222** the troop boxes (N433, N581, N582): a type box with none of its soldiers picked adds them all; with  · N433 · N581 · N582
-- **E4082** A class box never leaves his hand empty (N1490). With only one class held, the tap past its last kin · N1490
-- **E4063** A class box takes its class out of a boxed group, a kind at a tap (Albert, Jan 1 15:10 and 15:24, N1 · N1466
-- **E3893** a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: "We need a wa · N971 · D465 (N591)
 - **E3820** the War card's box for his war boats (Albert, Dec 24, N868: war boats "need their own slot" on the a · N868 · N937 · J175 (N868, N937)
 - **E3249** The host is gathered once per question: asked again for every soldier, it cost about 3.5 ms a render
 - **E1284** the minus and plus at the end of the troop row: they act on the type last tapped while any of it is  · N433
+- **E3821** (E3820) a type's box, New, and minus and plus leave picked war boats picked. Each wrote the pick fro
 - **E2668** The War card's Mode controller (N565): three formations (Line, Specialty, Wide; all but Line need Fo · N565
 - **E2748** What Nov 25's War card left in the code after Nov 26 redrew the card (E2751): the formation and To D
 - **E2790** To the death (Albert, Dec 2 05:42, N599): the switch sets courage and nothing else, so it no longer  · N599
@@ -1203,6 +1202,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2696** The Pioneer (it fells the woods it walks through) is no fighter: like healers, priests and spies it 
 - **E1201** who the mold is for: the army is the picked soldiers less support (priest, medic, spy); the crew is 
 - **E3183** who a Dismiss is for (E3180): with no unit given, the War card's, the soldiers picked; given one of 
+- **E3950** the class box steps through what is on the screen, and the picture does not move (Albert, Dec 29, N1 · N1028 · N656
 - **E1285** the troop boxes all put out; where a soldier stands on the glass; the middle of the map in view, bet · N433
 - **E1286** the soldiers the troop boxes draw on (the army less healers, priests and spies), and whether one is 
 - **E1202** a building's Build group is where it sits in the tabs; a tile may wear a short name from the screen 
@@ -1284,6 +1284,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2860** The ribbon's food warning (v145, D475; Albert, Dec 8 2026: no starvation, and every penalty seen com · D475 (N623)
 - **E3889** the wind is shown (Albert, Dec 28, N971: "Right now we need a way to show wind"; "We still need a vi · N971 · D763 (N971) · J181 (N971)
 - **E2904** The sun mark by the clock (v164; SN65): drawn each time the top bar is, from the sun's height (K.alt · SN65 (N638)
+- **E3893** a class box tapped again steps through his groups of that class (Albert, Dec 28, N971: "We need a wa · N971 · D465 (N591)
 - **E701** the top bar's cells by the Screen book: pause and the small map are live controls; a cell that does 
 - **E1272** the top corners carry two round controls under the bar at the right, pause then Mail, clear with onl
 - **E204** the five stores, sound, play, mail (SN5) · SN5 (N137, N241, N426, N427)
@@ -1298,6 +1299,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3890** the red count disc for foes near and out of view stands at the edge of the free map, and its count a · N971 · D261 (N192, N971)
 - **E843** after a card is drawn: the mold's line and base put in and fitted, the dark patches laid (E1306), th
 - **E941** the pop-up over the map holds one thing, the ice's Clear button. The quick action (a tap on open gro · N369
+- **E4092** A press held on a chip or a kept group: half a second (D785, N1494) and it is a hold, done while the · D785 (N1493, N1494) · N1494
 - **E3753** Replays, the review side (Albert, Dec 25 by voice, N905: "Okay, so you build that."; N902). The matc · N905 · N902 · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
 - **E1136** the first tap on a cell of the box selects it (the bar reads it); the same cell tapped again goes on · SN47 (N390)
 - **E3704** The slowest tap of each minute, for the copied log (the review of Dec 24, finding M4, first step onl · N890
@@ -1589,6 +1591,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E322** back to the very find it left if it still stands, else the best of its yield, else idle (Mid's backT
 - **E323** the next site for a builder done: a wall piece close by, else a site nobody raises (Mid's repairTick
 - **E861** a builder's next site: the first one laid, then the nearest (a wall line keeps to the nearest piece)
+- **E4096** F of his eight (N1493): the builders of a line go on to its next piece until it is done. A man calle · N1493 · D203 (N168)
 - **E3282** P12, item 4: a builder pulled off his work to raise a field takes it up when it stands, as one sent  · P12 (N150)
 - **E324** a builder done (Decisions Nov 11, #16): his queued sites first; then, if he raised this building, it
 - **E325** mending, Mid's: three times the build time for a whole building, a quarter of its price paid as it g · QCK (N168)
@@ -2056,6 +2059,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3928** Retreat takes picked war boats to the nearest Dock of theirs they can reach, by the way a holed boat
 - **E3793** boats as units, stage 4, the boats' part (N926; the plan's stage 4). One send: FK.sendTo(unit, tile, · N926 · J9 (N170, N395, N480, N890, N883, N911, N979, N1425)
 - **E2954** (v181; Albert, Dec 13, N675: "you can't mass ship them somewhere") boats sent together take a tile e · N675
+- **E4094** B of his eight (N1493): men told at a wall go on to the next piece when it falls. The next is the st · N1493 · D786 (N1495) · N1495
 - **E396** a soldier's day (Mid's solTick): nerve, healing by a shelter (QP), its drill; it keeps its foe while · QP (N16) · D238 (N188, N36, N37, N983, N1009) · D132 (N114, N164)
 - **E408** a charge spent: the pace drops to D249 slow and settles back to the walker's own (QP, N16); while it · D249 (N190, N191, N16, N82, N572, N72) · QP (N16) · N16
 - **E2807** Struck on a march (Albert, Dec 2, N600; his N423: if they are attacked they should kill the thing an · N600 · N423
@@ -2063,6 +2067,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1565** a soldier on an order at a group fights his man on its front (E1564) in place of the one tapped; wit
 - **E2962** (N676: "to the death is only an attack command ... The concept of to the death is to stop them from  · N676
 - **E1278** a soldier told to attack a foe that walks out of sight goes on to where it was last seen, and does n
+- **E4095** G of his eight (N1493): engines left to themselves look as far as they can shoot. A Bombard reaches  · N1493
 - **E936** your soldiers leave anyone of the wild alone (any unit of no side: an animal, or one of the Natives, · N306
 - **E3182** the foe a chase found no way to is passed over until the breach's wait is out (E3181), so a soldier 
 - **E1279** a soldier who broke and ran does not walk back into a building on his own: until his next order he p · N432

@@ -1394,3 +1394,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1490** [design] Albert, Jan 1 2027, after two matches on v347 (Islands, 71 minutes; Rivers, 77), whose logs he sent. 20:15: "W → named by no entry
 - **N1491** [design] Albert, Jan 1 2027, 22:57, with the log of his v349 match (Desert, 81 minutes, seed 1852307455, still being pl → named by no entry
 - **N1492** [web] In JavaScriptCore, the engine of the iPhone's browser, objects of one shape share one Structure; a place in th → named by no entry
+- **N1493** [design] Albert, Jan 2 2027, 00:59: "Yes", to "Should I build all eight?", the eight control changes of the audit of Ja → D785
+- **N1494** [web, to open] Android's own source, ViewConfiguration.java of API 25: DEFAULT_LONG_PRESS_TIMEOUT = 500, the milliseconds bef → D785
+- **N1495** [history] Encyclopaedia Britannica, fourth edition (1810), volume 4, page 385, "Breach": a practicable breach is one "wh → D786
+- **N1496** [game, to open] Groups kept by number: Blizzard's guide to Warcraft II, hold Control and press a number to keep the men picked → named by no entry

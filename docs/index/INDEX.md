@@ -1414,6 +1414,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1490 |  | Albert, Jan 1 2027, after two matches on v347 (Islands, 71 minutes; Rivers, 77), whose logs he sent. 20:15: \Why do my villagers stop workin | opened |
 | N1491 |  | Albert, Jan 1 2027, 22:57, with the log of his v349 match (Desert, 81 minutes, seed 1852307455, still being played): \I'm getting sleepy… Gi | opened |
 | N1492 |  | In JavaScriptCore, the engine of the iPhone's browser, objects of one shape share one Structure; a place in the code that reads a field reme | opened |
+| N1493 |  | Albert, Jan 2 2027, 00:59: \Yes\, to \Should I build all eight?\, the eight control changes of the audit of Jan 1 (LIST line 58), in the wor | opened |
+| N1494 |  | Android's own source, ViewConfiguration.java of API 25: DEFAULT_LONG_PRESS_TIMEOUT = 500, the milliseconds before a press turns into a long  | to open |
+| N1495 |  | Encyclopaedia Britannica, fourth edition (1810), volume 4, page 385, \Breach\: a practicable breach is one \where the men may mount and make | opened |
+| N1496 |  | Groups kept by number: Blizzard's guide to Warcraft II, hold Control and press a number to keep the men picked, press the number to bring th | to open |
 
 ## colours
 
@@ -3581,7 +3585,6 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E3964 |  | a catch is shared over all the water a fish can reach, not only what floats a boat (Dec 30; found by the check on the new coast). The water  |  |
 | E3965 |  | a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in the log alone: a caravan paid, a vassal |  |
 | E3966 |  | a computer's war boats against the shore (Albert, Dec 30, N1391). Until v321 it built and sent them only at a foe's boats and Docks. Now eve |  |
-| E3967 |  | the class box steps inside a boxed group (Albert, Dec 30, N1391: \I can then drag a box, highlight all, cycle to select longbows only and ha |  |
 | E3968 |  | stone engines against ships (Albert, Dec 30, N1392; Archimedes at Syracuse, N1393; O266). A Siege boat throws as far as a Catapult, 17 tiles |  |
 | E3953 |  | the snow's edge a touch softer in some places (Albert, Dec 30, N1384; D366 snow soft): two thinner skirts beyond it, where the drift thins o |  |
 | E3954 |  | snow lying on ice slows its growth and never thins what is there: a day's frost under snow counts for less, by the square of the two alphas  |  |
@@ -3687,7 +3690,6 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4060 |  | A fire is drawn with his pictures (Albert, Jan 1 13:49, N1462: \let's get art in\; the fire and smoke pictures of Dec 30, N1405; D781). blaz |  |
 | E4061 |  | A fallen building leaves its ruin (his ruin pictures of Dec 30, N1405; D781). Where a finished building that is no wall, gate, field or trap |  |
 | E4062 |  | The game pauses itself when it loses the screen (Albert, Jan 1 14:51, N1464: \It used to be... an auto pause. Now it keeps playing.\). Until |  |
-| E4063 |  | A class box takes its class out of a boxed group, a kind at a tap (Albert, Jan 1 15:10 and 15:24, N1466: \tap the class to remove it, by uni |  |
 | E4064 |  | The buildings under snow and lit at night (Albert's pictures of Dec 30, N1405, part 4 of that order; his order of Jan 1, N1462: \let's get a |  |
 | E4065 |  | Pinching out of the lens lifts the view back to the map (Albert, Jan 1 15:39, N1467: \How come we can't zoom out of the 3rd person like we l |  |
 | E4066 |  | The camera slides to a tapped spot (Albert, Jan 1 15:41, N1468: \Can we make it slide to the end point of where you pick?... Like smooth and |  |
@@ -3706,7 +3708,6 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4079 |  | The names of the wild's groups are read when they are shown, not once when the page is read (the audit of Jan 1 2027, N1490). v346 gave the  |  |
 | E4080 |  | A tap on the pointer of a held group's ring goes through (Albert, Jan 1 2027 21:42, N1490: \It feels off and I can't put my finger on it. No |  |
 | E4081 |  | An order that is refused is heard and seen as refused (N1490). A tap with soldiers held fired the order's sound whatever came of it, and the |  |
-| E4082 |  | A class box never leaves his hand empty (N1490). With only one class held, the tap past its last kind or group picked nobody; at 59:57 of hi |  |
 | E4083 |  | The Natives' bank, mended (the audit of Jan 1 2027, N1490). (1) It was made by the first thing that asked after it, mostly the Tavern's page |  |
 | E4084 |  | Only Resume ends a pause he tapped (Albert, Jan 1 2027 16:03, N1470: \You have to tap resume. So the way you initiate it is the same way you |  |
 | E4085 |  | Advance and Fall back take the view along in third person (Albert, Dec 31 2026 14:31, N1462: \The war controls are also gonna be probably he |  |
@@ -3714,6 +3715,14 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4087 |  | Men are told to form up only if there are any (his v349 match of Jan 1, N1491: at 25:35 the page noted an error, \reduce of empty array\, on |  |
 | E4088 |  | The same rules for about half the work (the audit of Jan 1, N1490: \from about minute 30 your phone falls behind\; his Dec 27, N950: sheddin |  |
 | E4089 |  | Every unit is one shape of record, every building one, every plant and stone one (N1492). JavaScriptCore keeps what it has learned of where  |  |
+| E4090 |  | A of his eight (Albert, Jan 2 00:59, N1493): a chip for each kind in the group he holds, with its count, in place of the class boxes. Once m |  |
+| E4091 |  | C of his eight (N1493; parked by him Nov 25, taken up Jan 2): the groups he keeps. Up to three (D785) stand as pills above the card's strip, |  |
+| E4092 |  | A press held on a chip or a kept group: half a second (D785, N1494) and it is a hold, done while the finger is still down; the lift after it |  |
+| E4093 |  | D and E of his eight (N1493): a tap on the Town Center, or on any other building of his that holds nobody, opens its card and his men stay h |  |
+| E4094 |  | B of his eight (N1493): men told at a wall go on to the next piece when it falls. The next is the standing piece of the same side's wall, ga |  |
+| E4095 |  | G of his eight (N1493): engines left to themselves look as far as they can shoot. A Bombard reaches 24 tiles and looked within 15, and only  |  |
+| E4096 |  | F of his eight (N1493): the builders of a line go on to its next piece until it is done. A man called off other work had built one piece and |  |
+| E4097 |  | H of his eight (N1493): the Steward's idle setting (D455, N569) is on when a match begins: a villager with nothing in reach is sent to other |  |
 
 ## ground
 
@@ -4320,6 +4329,8 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D782 | (v350, E4078: every sheet read by its own angles. Until now one order of views served every family, as if Google had drawn each building from the same five side | {file: sides, own: own, mirror:  m, views: {long timber hall, early: [own, 3, 4, 5, 4 m, 3 m, own m, 1], long timber hall, late: [own, 3, 4, | N1462; N1471; N1487 |
 | D783 | a raid paid for (v342, E4071; Albert, Dec 31 18:02, N1474; the Pechenegs set on the empire's neighbours for pay, N1475). band: the group of the wild whose camp  | {band: rob, per: 50, open: 2, every: 480, keep: 200} | N1474; N1475 |
 | D784 | the Natives' bank (v344, E4073; Albert, Dec 31 18:35 to 18:46, N1476). head: the group that lends, the Natives. tech: the research that opens borrowing to a sid | {head: nat, tech: credit, rate: [0.04, 0.12], bad: 0.02, months: 12, term: 1, gold: 2000, steps: [100, 250, 500, 1000], open: 250, pledge: 2 | N1476; N1477; N1478; N1479 |
+| D785 | what his thumb does with held men (v352, E4090 to E4092; his "Yes" of Jan 2, N1493). press: how long a press is held before it counts as a hold, 500 thousandths | {press: 500, sets: 3, chips: 6} | N1493; N1494 |
+| D786 | how wide a breach men told at a wall open before they stop: 15 fathoms, 27.4 m, the least an old Britannica gives for a practicable breach, "where the men may m | {wide: 27.4} | N1495 |
 
 ## screen
 
@@ -5204,7 +5215,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J58 | short names for a cell of the dock: a name too wide for a cell even drawn narrower (SN44) is shown by its short form here; the full name stays in its own book,  | {Charcoal burning: Charcoal, Threshing sledge: Threshing, Rollers and sledges: Rollers, Treadwheel crane: Treadwheel, Chimney and fireplace: | N385; N683; N1446 |
 | J59 | the Help card's words (build n64, N387; mock 7): its title and the door's word; its six tabs, in order; a short name for a cell for each tip (J25, by its key) a | {title: Help, tabs: [Tips, Units, Buildings, Research, Ages, Peoples], tips: {full: Houses, more: Villagers, wood: Wood, idle: Idle, barrack | N387 |
 | J60 | the building card's words (Design 13, N390): say, the button's word for the chosen cell's verb (go for any other); cancel, the button on a cell at work; noIdle  | {say: {train: Train, research: Learn, ageUp: Learn, pick: Place, sell: Sell, sellK: Sell, buy: Buy, zeal: Call, muster: Muster, fromCard: Bu | N390 |
-| J61 | the mold's words (Design 14, N391): the Jobs / Build toggle, the left word of a card that plants (all fields) or builds, the villager card's buttons (Dismiss ta | {modes: [Jobs, Build], warTab: War, build: Build, go: Go, cancel: Exit, dismiss: Dismiss, ladder: Ladder, mine: Mine, alight: Fire ship, sto | N391; N410; N414; N433; N465; N556; N565; N600; N979; N1028; N1405 |
+| J61 | the mold's words (Design 14, N391): the Jobs / Build toggle, the left word of a card that plants (all fields) or builds, the villager card's buttons (Dismiss ta | {modes: [Jobs, Build], warTab: War, keepSet: Keep, sets: {kept: Group {n} kept: {m}, gone: Group {n} is free}, goIn: Go inside, build: Build | N391; N410; N414; N433; N465; N556; N565; N600; N979; N1028; N1405 |
 | J62 | the clock's season names, in the order of the year from spring (index.html's seasonName, for the ribbon; they were typed in the code, N557) | [Spring, Summer, Autumn, Winter] | N557 |
 | J63 | the Weather sheet (Albert, Dec 8 2026 00:27: "We will need a time / season / weather / precipitation/ wind vane and weather legend"; 00:31 and 00:36: every pena | {title: Weather, day: {season}, day {d} of {n} · {clock}, rows: {air: Air, sky: Sky, wind: Wind, sea: At sea, snow: Snow lying, ice: Ice, po | N620; N684; N771; N1197; N1222; N1055 |
 | J64 | the exchange sheet (Albert, Dec 7 2026: "Make it exciting - stock market like ... Rowdy. Fun. Engaging. Dynamic. Playful."): the board's marks (a ware's price a | {title: The exchange, open: Prices, at: {pct}%, arrow: [▼, •, ▲], line: {name} stands at {pct}% of its usual price{why}., because: : , and:  | N622 |
