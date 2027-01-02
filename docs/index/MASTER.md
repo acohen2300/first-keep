@@ -574,6 +574,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2935** v177 (N670, the outside audit's finding 13, measured Dec 12): a tap that is not on a unit asked for  · N670 · D164 (N114, N254, N255)
 - **E4072** Walls, gates, palisades and bridges turn with the view by quarters (Albert, Jan 1 15:41, N1468: "the · N1468 · N1462 · N1471
 - **E3063** lookRun: a joined picture (the Wall, Gate, Palisade) or a span's (the Bridge) is chosen by its run: 
+- **E4160** Each people's Hall and Wonder from every side (v359; Albert's pictures of Jan 1, N1487; "let's get a · N1487 · N1462 · D782 (N1462, N1471, N1487)
 - **E4078** Every sheet of a building's sides is read by its own angles (the audit of Jan 1 2027, N1490; his 15: · N1490 · N1468 · D782 (N1462, N1471, N1487)
 - **E3575** laying a channel: the whole price is paid at Build, so there is no partial build; each piece keeps i
 - **E3066** A Bridge piece still being built is drawn as before, without his picture: its frame and the deck at 
@@ -584,6 +585,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E1099** a stop draws its empty booth from the Trade post's own art, with its wanted ware; once a post stands
 - **E580** a find drawn as blobs from the Sprites book
 - **E2998** a find sized as a building (the trade stop: lot in the Pictures book) is drawn at the map's scale, n
+- **E4156** The hidden still (v359; Albert, Jan 1 2027, N1546: possible but hidden-ish, only in third person, in · N1546
+- **E4157** Its card and the caravan (Albert, Jan 1, N1546: "when you find it, it has a card, and you can tap se · N1546
 - **E4060** A fire is drawn with his pictures (Albert, Jan 1 13:49, N1462: "let's get art in"; the fire and smok · N1462 · N1405 · D781 (N1405, N1462) · D310 (N206, N21, N22, N865, N1013, N243)
 - **E581** flames on what burns, with its smoke, as strong as the fire
 - **E524** A hidden trap is drawn flat on the ground from the Sprites book, in its side's shade or the foe's re
@@ -909,6 +912,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2874** Save, on the Pause sheet (v152; Albert, Dec 8 20:52: "Yes I use save a lot. If you want to make a sa
 - **E3601** P18, sickness shown on the man (his N806: wounded or sick people shown so you can tell; Dec 23, his  · P18 (N150) · N806 · N849 · C79 (N806, N849)
 - **E3753** Replays, the review side (Albert, Dec 25 by voice, N905: "Okay, so you build that."; N902). The matc · N905 · N902 · D335 (N230, N431, N440, N584, N587, N592, N864, N876)
+- **E4159** The clue (Claude's pick, told to him on Jan 1 as a trace for who looks): while a load waits and he h
 - **E166** the door: what the modules may touch
 - **E167** the test hook
 - **E3849** the frame loop begins when the start has finished. The page asked for its first frame in the same br
@@ -1033,6 +1037,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2902** The Map pad on the Start sheet (v163; N637; v164, Albert, Dec 10 15:29: "I'd put them top right wher · N637
 - **E925** the Daily challenge: when it is on, the civ, difficulty, length (Albert, Nov 10 11:51) and the dange
 - **E373** why a kind waits: the age it opens in (Mid's trainWhy)
+- **E4157** Its card and the caravan (Albert, Jan 1, N1546: "when you find it, it has a card, and you can tap se · N1546
 - **E184** read: the one window onto the world the glass draws from
 - **E4103** Where shares stand on the screen: under Shares on the board's Trade page, who takes what of whom, wh
 - **E4105** How an Economic match ends (N1503: "lead the wealth score by a margin and hold it, all told, with an · N1503 · D788 (N1503, N1504, N1505, N1506, N1507) · N1504 · N1505
@@ -1212,6 +1217,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3968** stone engines against ships (Albert, Dec 30, N1392; Archimedes at Syracuse, N1393; O266). A Siege bo · N1392 · N1393 · O266 (N1393, N1392)
 - **E4135** Terms (Albert, Dec 25: each band comes to negotiate and says whether it is unhappy, N1530). A band t · N1530 · N1527
 - **E3960** the best soldier he can train now against the enemies in his sight: the same reckoning a computer us
+- **E4159** The clue (Claude's pick, told to him on Jan 1 as a trace for who looks): while a load waits and he h
 - **E4146** What standing with the Natives is worth on their land (the sheet, N1405). At peace with them no trap · N1405 · D496 (N677, N684, N695)
 - **E3961** the signals: a low row above the bar, only while nothing is picked and no menu is open, one part for
 - **E3965** a mark on the map for each event (Albert, Dec 30, N1389). Most of what happens to a town was told in · N1389 · SN113 (N1389, N1390) · D771 (N1389)
@@ -1814,6 +1820,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4126** The Natives' ports (Albert, Dec 25: "a mysterious port that doesn't exist right now", and why it can · N1521 · N1486
 - **E3658** Who is near is asked of the grid (the freezes of his v228 match, N874; review M5, N880). Three quest · N874 · N880
 - **E486** a caravan walks to a building's side or onto a stop; a way it cannot walk ends its run, and it waits
+- **E4157** Its card and the caravan (Albert, Jan 1, N1546: "when you find it, it has a card, and you can tap se · N1546
+- **E4158** What the load is worth (Albert: "You can sell it for a lot of money"; N1546). Six caravans' loads of · N1546 · N1550 · D278 (N195, N197, N382, N1045, N897, N1518, N1519)
 - **E487** a caravan on a route: load at its Market, sell at the far end (a keeper's cut), buy spice at a stop 
 - **E4127** A port's dues: its owner keeps a fiftieth of every sale made there, the pentekoste Athens took on al · N1519 · N1405
 - **E2677** Spice a caravan buys is priced for its own side, so the side's trade-price research (band) counts he

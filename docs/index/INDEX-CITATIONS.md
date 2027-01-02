@@ -1447,3 +1447,8 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1543** [history, to open] How the corsairs fought (Corsairs and Captives, corsairsandcaptivesblog.com, a historian's blog on the age of  → MH17, MH18, MH19, J7
 - **N1544** [science, to open] The sunflower's spacing: H. Vogel, A better way to construct the sunflower head, Mathematical Biosciences 44 ( → D793
 - **N1545** [history, to open] The corsairs' galiot: Wikipedia, Galiot (read Jan 2 2027 in the search's extracts): as the Barbary pirates use → D491, MH19
+- **N1546** [design] Albert's rulings on the moonshine, Jan 1 2027, in the talk. 11:55: "we need something possible but hidden-ish. → D794, MG12, J194
+- **N1547** [history, to open] Hidden stills: the illicit bothies of the Highlands stood in remote glens under lean-to roofs hidden with turf → D794, MG12
+- **N1548** [history, to open] When distilling went into hiding: the first record of it in Scotland is of 1494, eight bolls of malt to Friar  → D794
+- **N1549** [history, to open] Once a year: I. A. Glen, A Maker of Illicit Stills, Scottish Studies (open.journals.ed.ac.uk): in Kintyre the  → D794
+- **N1550** [history, to open] What it was worth: American Heritage, Tax Whiskey? Never! (americanheritage.com/tax-whiskey-never): over the m → D794

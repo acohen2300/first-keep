@@ -1467,6 +1467,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1543 |  | How the corsairs fought (Corsairs and Captives, corsairsandcaptivesblog.com, a historian's blog on the age of the Barbary pirates, The Ottom | to open |
 | N1544 |  | The sunflower's spacing: H. Vogel, A better way to construct the sunflower head, Mathematical Biosciences 44 (1979), 179-189: the nth seed a | to open |
 | N1545 |  | The corsairs' galiot: Wikipedia, Galiot (read Jan 2 2027 in the search's extracts): as the Barbary pirates used her against Venice she had t | to open |
+| N1546 |  | Albert's rulings on the moonshine, Jan 1 2027, in the talk. 11:55: \we need something possible but hidden-ish. Maybe only in 3rd person, and | opened |
+| N1547 |  | Hidden stills: the illicit bothies of the Highlands stood in remote glens under lean-to roofs hidden with turf, bracken and heather, some fo | to open |
+| N1548 |  | When distilling went into hiding: the first record of it in Scotland is of 1494, eight bolls of malt to Friar John Cor to make aqua vitae (E | to open |
+| N1549 |  | Once a year: I. A. Glen, A Maker of Illicit Stills, Scottish Studies (open.journals.ed.ac.uk): in Kintyre the farmers sold their bere, a fou | to open |
+| N1550 |  | What it was worth: American Heritage, Tax Whiskey? Never! (americanheritage.com/tax-whiskey-never): over the mountains of Pennsylvania in th | to open |
 
 ## colours
 
@@ -3816,6 +3821,11 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4153 |  | A people's man keeps up with the ages (v358). The peoples are of one century each and do not train new kinds; so that the Throne stays as st |  |
 | E4154 |  | Each of the guard has a post of his own (v358). They used to gather at the Throne's front step, one on top of the other, which with the larg |  |
 | E4155 |  | The corsairs' own galley (v358). Where the people of the land are sea raiders, on Coast and Islands, the pirates come in the Barbary corsair |  |
+| E4156 |  | The hidden still (v359; Albert, Jan 1 2027, N1546: possible but hidden-ish, only in third person, in the woods, only on certain conditions). |  |
+| E4157 |  | Its card and the caravan (Albert, Jan 1, N1546: \when you find it, it has a card, and you can tap send a caravan\). A tap on it finds it, fo |  |
+| E4158 |  | What the load is worth (Albert: \You can sell it for a lot of money\; N1546). Six caravans' loads of food at the Market's own worth, since a |  |
+| E4159 |  | The clue (Claude's pick, told to him on Jan 1 as a trace for who looks): while a load waits and he has not found the still, the Tavern's pag |  |
+| E4160 |  | Each people's Hall and Wonder from every side (v359; Albert's pictures of Jan 1, N1487; \let's get art in\, N1462). Until now these two kept |  |
 | E4117 |  | Empire mode (Albert, Dec 31 19:18: \Empire - wars set up - city stays safe\; 20:03: \Empire - just war\; N1512). Every side is at peace with |  |
 | E4118 |  | The field (N1512, Dec 25: the sides \meet somewhere in the middle of the map for a battle\; N1514, N1516): a ring on the dry open ground nea |  |
 | E4119 |  | A battle. Men told to the field walk to their own side of it. When the clock runs out those inside the ring fight; one who comes within a mi |  |
@@ -4433,7 +4443,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D779 | (v335: tip, modes, key and pop went with the pop-up and the setting, E4056, N1462) The lens, the third-person view the map tips into (v333, E4028 to E4051; Albe | {up: 7.62, back: 18.288, pitch: 14, fov: 75, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, blank: blank, levels: 6, sheet: [2,  | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460; N1462 |
 | D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.45, leave: 0.8, glide: 0.9, coast: 20, friction: 0.35, blend: 0.5, still: 80} | N1462; N1467; N1468; N1469 |
 | D781 | His fire, smoke and ruin pictures in the game (v336, E4060, E4061; Albert's pictures of Dec 30, N1405; his order of Jan 1, N1462: "let's get art in"). pics, rui | {pics: {big: flame_big, wind: flame_wind, small: flame_small, embers: embers, thick: smoke_thick, side: smoke_side, thin: smoke_thin}, ruins | N1405; N1462 |
-| D782 | (v350, E4078: every sheet read by its own angles. Until now one order of views served every family, as if Google had drawn each building from the same five side | {file: sides, own: own, mirror:  m, views: {long timber hall, early: [own, 3, 4, 5, 4 m, 3 m, own m, 1], long timber hall, late: [own, 3, 4, | N1462; N1471; N1487 |
+| D782 | (v359, E4160: the Halls of the nine peoples and the Wonders of eight have sheets of their own, by people: civ, which family a look takes for each; files, the fi | {file: sides, own: own, mirror:  m, views: {long timber hall, early: [own, 3, 4, 5, 4 m, 3 m, own m, 1], long timber hall, late: [own, 3, 4, | N1462; N1471; N1487 |
 | D783 | a raid paid for (v342, E4071; Albert, Dec 31 18:02, N1474; the Pechenegs set on the empire's neighbours for pay, N1475). band: the group of the wild whose camp  | {band: rob, per: 50, open: 2, every: 480, keep: 200} | N1474; N1475 |
 | D784 | the Natives' bank (v344, E4073; Albert, Dec 31 18:35 to 18:46, N1476). head: the group that lends, the Natives. tech: the research that opens borrowing to a sid | {head: nat, tech: credit, rate: [0.04, 0.12], bad: 0.02, months: 12, term: 1, gold: 2000, steps: [100, 250, 500, 1000], open: 250, pledge: 2 | N1476; N1477; N1478; N1479 |
 | D785 | what his thumb does with held men (v352, E4090 to E4092; his "Yes" of Jan 2, N1493). press: how long a press is held before it counts as a hold, 500 thousandths | {press: 500, sets: 3, chips: 6} | N1493; N1494 |
@@ -4445,6 +4455,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D791 | the boss of the bands, the side that holds the Throne (E4132 to E4139; Albert, Dec 25 and Dec 31 18:22, N1530: four dials, the cut, the pay, protection, strengt | {cuts: [0, 0.1, 0.2, 0.3333], pays: [0, 0.5, 1], first: {cut: 1, pay: 2}, month: 5, crew: 4, ahead: 2, hire: out, ride: 300, wait: 120, good | N1524; N1525; N1526; N1527; N1528; N1529; N1530; N1405 |
 | D792 | the Natives' land, and the Throne's strength (v357, E4143 to E4149; Albert, Dec 25, N1536). band, who lays the traps on the roads, the Robbers. most, how many o | {band: rob, most: 3, every: 150, ahead: 12, secs: 240, cross: 20, rise: 60, light: {hp: 0.7, blow: 1.4, pace: 1.2}, guard: {share: 0.75, mos | N1531; N1532; N1533; N1534; N1535; N1536; N1537; N607 |
 | D793 | the Natives' own men (v358, E4152, E4153; Albert, Jan 1, N1482 and N1538). men: by the map's kind of land, who stands guard at the Throne, two of the people's c | {men: {rivers: [MH11, MH11, MH12], plains: [MH13, MH13, MH14], desert: [MH15, MH15, MH16], coast: [MH17, MH17, MH18], islands: [MH17, MH17,  | N1482; N1538; N1544 |
+| D794 | the hidden still (v359, E4156 to E4159; Albert, Jan 1, N1546). code, its find. age: it is hidden from the Gunpowder age on, for it was the first tax on spirits, | {code: MG12, age: 4, season: winter, dark: 0.5, far: [80, 150], apart: 60, wood: {r: 6, least: 12, gap: 1}, tries: 600, seed: 1644, times: 6 | N1546; N1547; N1548; N1549; N1550 |
 
 ## screen
 
@@ -4617,6 +4628,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | MG9 | Drifters' camp | [Hire] | N205; N1068 |
 | MG10 | Mercenaries | [Hire] | N205; N1068 |
 | MG11 | Fallen star | [Take] | N205; N1083 |
+| MG12 | Hidden still | [Still] | N1546; N1547 |
 | MH8 | Performers | [Walk, Health] | N252; N1241 |
 | MH7 | Wagon train | [Walk, Join, Health] | N205; N1235 |
 | UM17 | Legionary | [Walk, Fight, Health] | N144; N170; N176; N225; N602; N1001 |
@@ -5390,4 +5402,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J191 | the trade ships' page (v355, E4125): its title and tile, what it says with no Dock, no ship and no open port, the picked port's line, the two tiles, the Natives | {title: Ports, open: Ports, noDock: Build a Dock first: it builds trade ships and is where they load., noShip: No trade ships yet: build one | N1517; N1521 |
 | J192 | the boss of the bands (v356, E4132 to E4139): what the Tavern says to the side that holds the Throne, the cuts and the pays by name, the two dials and Agree, a  | {say: You hold the Throne: these bands answer to you, each on its own terms. What they think of you moves with four things: your cut, their  | N1530 |
 | J193 | the Natives' land and the Throne's strength (v357, E4146, E4147): the bands riding to the Throne against him, or for him when it is his, and his army standing t | {rise: The bands ride to the Throne: {n} of them., help: Your bands ride to the Throne: {n} of them., cross: Your army stands on the Natives | N1536 |
+| J194 | the hidden still: its card, its refusals, what the game says of it, the talk at the bar (v359, E4156 to E4159) | {send: Send a caravan, ready: A load is ready: about {n} gold at your Tavern, bare: A load is ready. It sells at a Tavern, cold: Cold. It ru | N1546 |
 
