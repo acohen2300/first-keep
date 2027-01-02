@@ -538,7 +538,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3056** A picture asked for that is not in the book, or not yet read, is no picture (v196, the independent r
 - **E2982** picOf: the picture to draw at this zoom. Each is kept at full size and at smaller sizes made by halv · D490 (N678, N679, N680, N682, N683)
 - **E3490** A picture's size (its mip) is chosen from the zoom, the smallest still sharp; given a thing to keep  · D690 (N872) · P27 (N150, N176)
-- **E4069** A building shows its other sides as the view turns (Albert, Jan 1 15:41, N1468: "the buildings chang · N1468 · N1462 · N1471 · D782 (N1462, N1471)
+- **E4069** A building shows its other sides as the view turns (Albert, Jan 1 15:41, N1468: "the buildings chang · N1468 · N1462 · N1471 · D782 (N1462, N1471, N1487)
 - **E3832** a building that wears another's pictures until its own are drawn is washed in its own material (N940 · N940 · D755 (N940)
 - **E2989** A picture at one size, made when first wanted (v190). The picture is laid out whole and, for a figur
 - **E2996** a joined piece (a Wall, Gate or Palisade picture) gets no outline of the game's: the pieces meet edg

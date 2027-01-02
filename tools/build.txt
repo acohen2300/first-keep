@@ -1,5 +1,12 @@
-# Build (v346's record)
-71cd32c3
-RULINGS.md
-LIST.md
-tools/kept.json
+# Build (v347)
+d8e77f63
+books/citations.js
+books/looks/sides.js
+books/measure.js
+docs/index/CITATIONS.md
+docs/index/INDEX-CITATIONS.md
+docs/index/INDEX.md
+docs/index/MASTER.md
+tools/art/sides.py
+tools/check.py
+tools/build.txt

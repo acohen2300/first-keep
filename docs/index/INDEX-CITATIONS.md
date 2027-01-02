@@ -1388,3 +1388,4 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1484** [history, to open] The Pechenegs: a Turkic federation of the steppe north of the Black Sea, ninth to eleventh century; they raide → I9
 - **N1485** [history, to open] The Bedouin: the nomad Arabs of the desert; the raid (ghazw) on caravans and on each other, and protection mon → I9
 - **N1486** [history, to open] The Barbary corsairs: the sea raiders of Algiers, Tunis and Tripoli, sixteenth to nineteenth century: raids on → I9
+- **N1487** [art] Albert's pictures of the buildings that stand alone, seen from five sides (made by him with an image model on  → D782

@@ -1408,6 +1408,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1484 |  | The Pechenegs: a Turkic federation of the steppe north of the Black Sea, ninth to eleventh century; they raided the Rus, served as mercenari | to open |
 | N1485 |  | The Bedouin: the nomad Arabs of the desert; the raid (ghazw) on caravans and on each other, and protection money (khifara) taken from carava | to open |
 | N1486 |  | The Barbary corsairs: the sea raiders of Algiers, Tunis and Tripoli, sixteenth to nineteenth century: raids on ships and coasts, captives he | to open |
+| N1487 |  | Albert's pictures of the buildings that stand alone, seen from five sides (made by him with an image model on Jan 1 2027 at Claude's asking, | opened |
 
 ## colours
 
@@ -4297,7 +4298,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D779 | (v335: tip, modes, key and pop went with the pop-up and the setting, E4056, N1462) The lens, the third-person view the map tips into (v333, E4028 to E4051; Albe | {up: 7.62, back: 18.288, pitch: 14, fov: 75, swing: 0.45, near: 0.05, skyline: 4, round: 0.02, step: 2, blank: blank, levels: 6, sheet: [2,  | N1451; N1452; N1453; N1454; N1455; N1456; N1457; N1459; N1460; N1462 |
 | D780 | Third person turns (v335, E4054 to E4058; Albert, Jan 1 2027, N1462). rests: the directions the view comes to rest in, eight, a half quarter turn apart (his "De | {rests: 8, drag: 120, settle: 0.45, leave: 0.8, glide: 0.9, coast: 20, friction: 0.35, blend: 0.5, still: 80} | N1462; N1467; N1468; N1469 |
 | D781 | His fire, smoke and ruin pictures in the game (v336, E4060, E4061; Albert's pictures of Dec 30, N1405; his order of Jan 1, N1462: "let's get art in"). pics, rui | {pics: {big: flame_big, wind: flame_wind, small: flame_small, embers: embers, thick: smoke_thick, side: smoke_side, thin: smoke_thin}, ruins | N1405; N1462 |
-| D782 | a building's other sides through the turned lens (v340, E4069; Albert, Dec 31 15:27, N1462: "grouping together like four or five buildings and saying like these | {file: sides, own: own, views: [own, side, corner, back, corner, side, own, own], flip: [0, 0, 0, 0, 1, 1, 1, 0], of: {medtent: [tent], trai | N1462; N1471 |
+| D782 | (v347: four buildings that stand alone have sheets of their own, cut the same way: the Town Center, early and late by its two looks, the Castle, the Throne and  | {file: sides, own: own, views: [own, side, corner, back, corner, side, own, own], flip: [0, 0, 0, 0, 1, 1, 1, 0], of: {medtent: [tent], trai | N1462; N1471; N1487 |
 | D783 | a raid paid for (v342, E4071; Albert, Dec 31 18:02, N1474; the Pechenegs set on the empire's neighbours for pay, N1475). band: the group of the wild whose camp  | {band: rob, per: 50, open: 2, every: 480, keep: 200} | N1474; N1475 |
 | D784 | the Natives' bank (v344, E4073; Albert, Dec 31 18:35 to 18:46, N1476). head: the group that lends, the Natives. tech: the research that opens borrowing to a sid | {head: nat, tech: credit, rate: [0.04, 0.12], bad: 0.02, months: 12, term: 1, gold: 2000, steps: [100, 250, 500, 1000], open: 250, pledge: 2 | N1476; N1477; N1478; N1479 |
 
