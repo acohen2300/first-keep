@@ -1,21 +1,5 @@
-# Build (v355)
-1c92a2bd
-ai.js
-books/citations.js
-books/comments.js
-books/looks/tradeship.js
-books/measure.js
-books/screen.js
-books/shells.js
-books/sprites.js
-books/words.js
-combat.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-econ.js
-index.html
-menu.js
-tools/art/strips.json
-tools/check.py
+# Build (v355's record)
+a36865f3
+RULINGS.md
+LIST.md
+tools/kept.json
