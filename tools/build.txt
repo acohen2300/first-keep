@@ -1,13 +1,5 @@
-# Build (v349)
-50b8bb2f
-books/citations.js
-books/comments.js
-books/looks/sides.js
-books/measure.js
-books/words.js
-docs/index/INDEX.md
-docs/index/MASTER.md
-econ.js
-tools/art/sides.py
-tools/check.py
-tools/build.txt
+# Build (v349's record)
+5af7856c
+RULINGS.md
+LIST.md
+tools/kept.json
