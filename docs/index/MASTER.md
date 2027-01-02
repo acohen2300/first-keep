@@ -437,6 +437,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E4119** A battle. Men told to the field walk to their own side of it. When the clock runs out those inside t · N1513
 - **E4098** Shares in things (Albert, Dec 31 19:29 to 19:42, N1497: "Shares would be fun to add"; "Yes let's do  · N1497 · D787 (N1497, N1498, N1499, N1500, N1501) · N1498
 - **E4126** The Natives' ports (Albert, Dec 25: "a mysterious port that doesn't exist right now", and why it can · N1521 · N1486
+- **E4161** The Natives' village (v360; Albert, Dec 30 17:08, his yes to the sixth stage of the Natives' design, · N1405 · N1551 · D793 (N1482, N1538, N1544) · D795 (N1405, N1551, N1552, N1554, N1555, N1556)
 - **E3735** The villagers' characters (Albert, Dec 24 2026, N882; D742): the numbers a row may move, each by whe · N882 · D742 (N879, N882, N887, N893, N894, N895, N897, N400) · D254 (N192)
 - **E3736** The deal (D742; the paper's rules 1 and 2: dealt, not rolled; every side the same). The deck is the  · D742 (N879, N882, N887, N893, N894, N895, N897, N400)
 - **E4153** A people's man keeps up with the ages (v358). The peoples are of one century each and do not train n · D793 (N1482, N1538, N1544)
@@ -587,6 +588,8 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E2998** a find sized as a building (the trade stop: lot in the Pictures book) is drawn at the map's scale, n
 - **E4156** The hidden still (v359; Albert, Jan 1 2027, N1546: possible but hidden-ish, only in third person, in · N1546
 - **E4157** Its card and the caravan (Albert, Jan 1, N1546: "when you find it, it has a card, and you can tap se · N1546
+- **E4162** At their port and by their camps (v360). The same people's things stand beside the Natives' own Dock
+- **E4163** How the village is drawn and read (v360). Each piece is one picture of Google's, drawn from our own  · D782 (N1462, N1471, N1487)
 - **E4060** A fire is drawn with his pictures (Albert, Jan 1 13:49, N1462: "let's get art in"; the fire and smok · N1462 · N1405 · D781 (N1405, N1462) · D310 (N206, N21, N22, N865, N1013, N243)
 - **E581** flames on what burns, with its smoke, as strong as the fire
 - **E524** A hidden trap is drawn flat on the ground from the Sprites book, in its side's shade or the foe's re
@@ -1301,6 +1304,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3935** a boat that carries an engine picks buildings only, as the engine does ashore (v313; bonly): left to · N1013
 - **E1236** a picked villager: his name, state and actions in row 2; his job tiles at once, Build's tiles on Bui · N410 · N414
 - **E2724** The villager card: its title names it (Villager Control, as Albert asked, so it is not a second plai
+- **E4163** How the village is drawn and read (v360). Each piece is one picture of Google's, drawn from our own  · D782 (N1462, N1471, N1487)
 - **E1288** the War card's thin row reads the pick, however it was made (N582: 'if you select soldiers the card  · N582
 - **E1439** the War card: the thin row is New, the four types, then minus and plus; the tall row is drawn by war
 - **E3567** The campaign (P31 item 192; his Dec 21 words, N799: a siege's bodies and costs shown against its ris · P31 (N150, N176) · N799
@@ -1924,6 +1928,7 @@ Written by `tools/index.py`, never by hand: each file of the code, the whys it c
 - **E3615** The art trial (his N849: "Knights take forever. Can you make a small simulation to get to see the ne · N849 · D737 (N849, N844, N229)
 - **E665** The test field (D333): you and one rival at war, the other two gone, every store full, both armies d · D333 (N229)
 - **E3809** the Daily plays the scenario it shows. The day's draw rolls a scenario with the rest and the start s
+- **E4161** The Natives' village (v360; Albert, Dec 30 17:08, his yes to the sixth stage of the Natives' design, · N1405 · N1551 · D793 (N1482, N1538, N1544) · D795 (N1405, N1551, N1552, N1554, N1555, N1556)
 - **E666** the economy's part of the save: a finished game clears the save instead
 - **E3164** A save made before P14 kept his alarm as one list of his villagers: it becomes his side's. · P14 (N150)
 - **E3573** the channel's noria and router (P33; his Dec 21 rulings N800 to N802 and N824): a noria stands on dr · P33 (N150, N176) · N800 · N802 · N824 · QDE (N824, N825, N826, N827, N828, N830)

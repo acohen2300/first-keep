@@ -1,0 +1,138 @@
+{
+ "note": "tools/art/village.py: for each piece of the Natives' village its picture's file and, in that picture's own pixels, where its ground lies: the left and the right corner of its footprint across, the front corner down; a fifth value 1: a round one, whose width is its tiles and not their corners",
+ "pieces": {
+  "cherusci": {
+   "longhouse": [
+    "Cherusci longhouse",
+    140,
+    910,
+    795
+   ],
+   "hut": [
+    "Cherusci hut",
+    195,
+    845,
+    875
+   ],
+   "platform": [
+    "Cherusci watch platform",
+    262,
+    765,
+    922
+   ],
+   "post": [
+    "Cherusci sacred post",
+    191,
+    827,
+    962
+   ],
+   "palisade": [
+    "Cherusci camp palisade",
+    90,
+    935,
+    915
+   ]
+  },
+  "pecheneg": {
+   "greattent": [
+    "Pecheneg great tent",
+    108,
+    922,
+    842,
+    1
+   ],
+   "felttent": [
+    "Pecheneg round felt tent",
+    152,
+    872,
+    832,
+    1
+   ],
+   "wagonring": [
+    "Pecheneg wagon ring",
+    70,
+    940,
+    818
+   ],
+   "wagon": [
+    "Pecheneg wagon",
+    150,
+    930,
+    905
+   ],
+   "horseline": [
+    "Pecheneg horse line",
+    150,
+    960,
+    838
+   ]
+  },
+  "bedouin": {
+   "sheikhtent": [
+    "Bedouin sheikhs tent",
+    105,
+    930,
+    800,
+    1
+   ],
+   "blacktent": [
+    "Bedouin black tent",
+    118,
+    912,
+    812
+   ],
+   "well": [
+    "Bedouin well",
+    222,
+    805,
+    890,
+    1
+   ],
+   "camelline": [
+    "Bedouin camel line",
+    75,
+    965,
+    892
+   ],
+   "cairn": [
+    "Bedouin boundary cairn",
+    150,
+    875,
+    960,
+    1
+   ]
+  },
+  "corsair": {
+   "countinghouse": [
+    "Corsair counting house",
+    75,
+    950,
+    912
+   ],
+   "house": [
+    "Corsair house",
+    122,
+    897,
+    900
+   ],
+   "storehouse": [
+    "Corsair storehouse",
+    60,
+    975,
+    850
+   ],
+   "tower": [
+    "Corsair harbour tower",
+    138,
+    885,
+    945
+   ],
+   "seawall": [
+    "Corsair harbour wall",
+    52,
+    972,
+    920
+   ]
+  }
+ }
+}

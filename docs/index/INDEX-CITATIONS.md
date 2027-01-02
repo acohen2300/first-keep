@@ -1306,7 +1306,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1402** [source] Baker's table of draught, given in a farm manual of the University of Wisconsin's library (read Dec 30 2026 in → G13
 - **N1403** [science] Wheel ruts measured: 1.40 m at two places and 1.20 at one in the Cardo of Zippori (JSME 2006), 1.44 at Perge ( → D774
 - **N1404** [science] Slipping on a slope. A slip comes when the friction a step uses is more than the ground gives (Leamon and Li 1 → named by no entry
-- **N1405** [design] Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the → X167, X168, X169, X170, X171, X172, X173, X174, X175, X176, D258, D775, D781, D791, J13, J26, J61, J68
+- **N1405** [design] Albert, Dec 30 2026, 17:08, his answers to the twelve calls put to him and his word on each main quest. On the → X167, X168, X169, X170, X171, X172, X173, X174, X175, X176, D258, D775, D781, D791, D795, J13, J26, J61, J68
 - **N1406** [history] The hue and cry. The Statute of Winchester, 1285 (13 Edw. 1; statutes.org.uk, read Dec 30 2026 in the search's → D258
 - **N1407** [history] Polybius 6.25.11 (Paton's translation, quoted in Brusa, Change and Evolution in the Roman Army, classicsmalta. → D775
 - **N1408** [history] Caesar, The Gallic War 3.4 and 7.85 (McDevitte and Bohn's translation, Perseus; read Dec 30 2026 in the search → D773, J17
@@ -1452,3 +1452,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1548** [history, to open] When distilling went into hiding: the first record of it in Scotland is of 1494, eight bolls of malt to Friar  → D794
 - **N1549** [history, to open] Once a year: I. A. Glen, A Maker of Illicit Stills, Scottish Studies (open.journals.ed.ac.uk): in Kintyre the  → D794
 - **N1550** [history, to open] What it was worth: American Heritage, Tax Whiskey? Never! (americanheritage.com/tax-whiskey-never): over the m → D794
+- **N1551** [design] Albert on the Natives' village. Dec 30 2026, 17:08: his yes to the Natives' design as written out for him (N14 → D795, MG13, J27, J195
+- **N1552** [history, to open] How the Germans lived. Tacitus, Germania 16 (about AD 98), in translation (in the document extracts of two tex → D795, J195
+- **N1553** [history] Tacitus, Annals, translated by J. Jackson (Loeb; penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/1D* → J195
+- **N1554** [history] The steppe's camps. Wagons drawn into a ring as the nomads' fort, with the families and herds inside: on the P → D795, J195
+- **N1555** [history, to open] The Bedouin's camps, read Jan 2 2027 in the search's extracts. E. van der Steen (bibleinterp.arizona.edu, Vand → D795, J195
+- **N1556** [history, to open] Algiers, the corsairs' town, read Jan 2 2027 in the search's extracts. White flat roofs of lime and sand, whit → D795, J195

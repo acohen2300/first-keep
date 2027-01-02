@@ -1472,6 +1472,12 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1548 |  | When distilling went into hiding: the first record of it in Scotland is of 1494, eight bolls of malt to Friar John Cor to make aqua vitae (E | to open |
 | N1549 |  | Once a year: I. A. Glen, A Maker of Illicit Stills, Scottish Studies (open.journals.ed.ac.uk): in Kintyre the farmers sold their bere, a fou | to open |
 | N1550 |  | What it was worth: American Heritage, Tax Whiskey? Never! (americanheritage.com/tax-whiskey-never): over the mountains of Pennsylvania in th | to open |
+| N1551 |  | Albert on the Natives' village. Dec 30 2026, 17:08: his yes to the Natives' design as written out for him (N1405), whose sixth stage is thei | opened |
+| N1552 |  | How the Germans lived. Tacitus, Germania 16 (about AD 98), in translation (in the document extracts of two textbooks, digfir-published.macmi | to open |
+| N1553 |  | Tacitus, Annals, translated by J. Jackson (Loeb; penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/1D*.html, opened Jan 2 2027). 1.5 | opened |
+| N1554 |  | The steppe's camps. Wagons drawn into a ring as the nomads' fort, with the families and herds inside: on the Pechenegs and their neighbours  | opened |
+| N1555 |  | The Bedouin's camps, read Jan 2 2027 in the search's extracts. E. van der Steen (bibleinterp.arizona.edu, Vandersteen2.pdf): a tribe that fe | to open |
+| N1556 |  | Algiers, the corsairs' town, read Jan 2 2027 in the search's extracts. White flat roofs of lime and sand, whitewashed often, so that from th | to open |
 
 ## colours
 
@@ -3826,6 +3832,9 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4158 |  | What the load is worth (Albert: \You can sell it for a lot of money\; N1546). Six caravans' loads of food at the Market's own worth, since a |  |
 | E4159 |  | The clue (Claude's pick, told to him on Jan 1 as a trace for who looks): while a load waits and he has not found the still, the Tavern's pag |  |
 | E4160 |  | Each people's Hall and Wonder from every side (v359; Albert's pictures of Jan 1, N1487; \let's get art in\, N1462). Until now these two kept |  |
+| E4161 |  | The Natives' village (v360; Albert, Dec 30 17:08, his yes to the sixth stage of the Natives' design, N1405: \The Natives' village stands rou |  |
+| E4162 |  | At their port and by their camps (v360). The same people's things stand beside the Natives' own Dock (E4126), on its shore too, where the gr |  |
+| E4163 |  | How the village is drawn and read (v360). Each piece is one picture of Google's, drawn from our own buildings' corner, as wide as its tiles, |  |
 | E4117 |  | Empire mode (Albert, Dec 31 19:18: \Empire - wars set up - city stays safe\; 20:03: \Empire - just war\; N1512). Every side is at peace with |  |
 | E4118 |  | The field (N1512, Dec 25: the sides \meet somewhere in the middle of the map for a battle\; N1514, N1516): a ring on the dry open ground nea |  |
 | E4119 |  | A battle. Men told to the field walk to their own side of it. When the clock runs out those inside the ring fight; one who comes within a mi |  |
@@ -4456,6 +4465,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D792 | the Natives' land, and the Throne's strength (v357, E4143 to E4149; Albert, Dec 25, N1536). band, who lays the traps on the roads, the Robbers. most, how many o | {band: rob, most: 3, every: 150, ahead: 12, secs: 240, cross: 20, rise: 60, light: {hp: 0.7, blow: 1.4, pace: 1.2}, guard: {share: 0.75, mos | N1531; N1532; N1533; N1534; N1535; N1536; N1537; N607 |
 | D793 | the Natives' own men (v358, E4152, E4153; Albert, Jan 1, N1482 and N1538). men: by the map's kind of land, who stands guard at the Throne, two of the people's c | {men: {rivers: [MH11, MH11, MH12], plains: [MH13, MH13, MH14], desert: [MH15, MH15, MH16], coast: [MH17, MH17, MH18], islands: [MH17, MH17,  | N1482; N1538; N1544 |
 | D794 | the hidden still (v359, E4156 to E4159; Albert, Jan 1, N1546). code, its find. age: it is hidden from the Gunpowder age on, for it was the first tax on spirits, | {code: MG12, age: 4, season: winter, dark: 0.5, far: [80, 150], apart: 60, wood: {r: 6, least: 12, gap: 1}, tries: 600, seed: 1644, times: 6 | N1546; N1547; N1548; N1549; N1550 |
+| D795 | the Natives' village (v360, E4161 to E4163; the sixth stage of the Natives' design, N1405, N1551). code, its find; of, which people's for a kind of land (D793's | {code: MG13, of: {rivers: cherusci, plains: pecheneg, desert: bedouin, coast: corsair, islands: corsair}, file: village, seed: 1016, tries:  | N1405; N1551; N1552; N1554; N1555; N1556 |
 
 ## screen
 
@@ -4629,6 +4639,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | MG10 | Mercenaries | [Hire] | N205; N1068 |
 | MG11 | Fallen star | [Take] | N205; N1083 |
 | MG12 | Hidden still | [Still] | N1546; N1547 |
+| MG13 | Village | [Folk] | N1551 |
 | MH8 | Performers | [Walk, Health] | N252; N1241 |
 | MH7 | Wagon train | [Walk, Join, Health] | N205; N1235 |
 | UM17 | Legionary | [Walk, Fight, Health] | N144; N170; N176; N225; N602; N1001 |
@@ -5332,7 +5343,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514; N1517; N1518; N1519; N1520; N1521; N1524; N1526; N1527; N1530; N1531; N1532; N1533; N1534; N1536; N1538 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514; N1517; N1518; N1519; N1520; N1521; N1524; N1526; N1527; N1530; N1531; N1532; N1533; N1534; N1536; N1538; N1551 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
@@ -5403,4 +5414,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J192 | the boss of the bands (v356, E4132 to E4139): what the Tavern says to the side that holds the Throne, the cuts and the pays by name, the two dials and Agree, a  | {say: You hold the Throne: these bands answer to you, each on its own terms. What they think of you moves with four things: your cut, their  | N1530 |
 | J193 | the Natives' land and the Throne's strength (v357, E4146, E4147): the bands riding to the Throne against him, or for him when it is his, and his army standing t | {rise: The bands ride to the Throne: {n} of them., help: Your bands ride to the Throne: {n} of them., cross: Your army stands on the Natives | N1536 |
 | J194 | the hidden still: its card, its refusals, what the game says of it, the talk at the bar (v359, E4156 to E4159) | {send: Send a caravan, ready: A load is ready: about {n} gold at your Tavern, bare: A load is ready. It sells at a Tavern, cold: Cold. It ru | N1546 |
+| J195 | the Natives' village (v360, E4161 to E4163): each piece's name, and the one line its card says of it, from its source (N1552 to N1556) | {names: {longhouse: Chief's longhouse, hut: Forest hut, platform: Watch platform, post: Sacred post, palisade: Stockade, greattent: Khan's t | N1551; N1552; N1553; N1554; N1555; N1556 |
 
