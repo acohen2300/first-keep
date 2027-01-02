@@ -104,5 +104,6 @@ BOOK("sprites", {
  "P79": {"key": "spartan", "value": {"like": "spear"}, "name": "the Spartan's drawing until his pictures are read (v327): the Spearman's", "cite": ["N150", "N1419"], "law": []},
  "P80": {"key": "frankship", "value": {"like": "wboat"}, "name": "the Frankish longship's drawing until her pictures are read (v327): the War boat's", "cite": ["N643", "N1411"], "law": []},
  "P81": {"key": "englishcog", "value": {"like": "wboat"}, "name": "the English cog's drawing until her pictures are read (v327): the War boat's", "cite": ["N643", "N1416"], "law": []},
- "P82": {"key": "trireme", "value": {"like": "wboat"}, "name": "the Spartan trireme's drawing until her pictures are read (v327): the War boat's", "cite": ["N643", "N1421"], "law": []}
+ "P82": {"key": "trireme", "value": {"like": "wboat"}, "name": "the Spartan trireme's drawing until her pictures are read (v327): the War boat's", "cite": ["N643", "N1421"], "law": []},
+ "P83": {"key": "tradeship", "value": {"like": "ferry"}, "name": "the trade ship's drawing until her pictures are read (v355): the Ferry's", "cite": ["N644", "N1517"], "law": []}
 });

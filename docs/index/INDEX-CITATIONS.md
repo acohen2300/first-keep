@@ -616,9 +616,9 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N639** [design] Found Dec 10 2026 while measuring the water for boats (seed 7, Coast). The fords laid across rivers (E33) and  → D456
 - **N640** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, boats built at the museum): the Gokstad færing, a reconst → W28, D86, D481, D491, D492, UB1, P60
 - **N641** [history] Wikipedia 'Faering': an open boat with two pairs of oars, clinker-built, of western and northern Scandinavia;  → UB1, P60
-- **N642** [chosen] Albert on boats. Dec 8 2026, 00:49: a navy; fishing ships, villagers fishing off the coast, "fish everywhere", → D481, UB1, UB2, UB3
+- **N642** [chosen] Albert on boats. Dec 8 2026, 00:49: a navy; fishing ships, villagers fishing off the coast, "fish everywhere", → D481, UB1, UB2, UB3, UB14
 - **N643** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, boatyard, building projects, 'The Gokstad Boat'): the lar → W29, D481, D491, D492, UB2, UB5, UB6, UB7, UB8, UB9, UB10, UB11, UB12, UB13, P61, P71, P72, P73, P74, P75, P76, P80, P81, P82
-- **N644** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, the boat collection, 'Kraka Fyr'): a reconstruction of Sk → QCW, W29, W30, D86, D211, D481, D491, D492, UB2, UB3, UB4, P62, P70
+- **N644** [history] Viking Ship Museum, Roskilde (vikingeskibsmuseet.dk, the boat collection, 'Kraka Fyr'): a reconstruction of Sk → QCW, W29, W30, D86, D211, D481, D491, D492, UB2, UB3, UB4, P62, P70, P83
 - **N645** [chosen] Albert, Dec 8, 2026, on research. 20:19: "Mock the research solution you have"; on the researches that do noth → O76, O146, O221, O241, O262, J65
 - **N646** [source] Statistics Norway (Statistisk sentralbyrå), Historisk statistikk, 'Lofotfiske. Fiskere, oppfisket kvantum og f → D484, MW1
 - **N647** [history] Norway: official publication for the Paris exhibition 1900 (Kristiania, 1900), p. 373, on the Lofoten cod fish → D484
@@ -796,7 +796,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N880** [note] The code reviews of Dec 24 2026, made at his word (N875; his 14:23 words: "Logic check. Code Grammar. Cohesion → named by no entry
 - **N881** [note] The review of the page file, Dec 24 2026, made at his word (N875) by a third reader of the code after the two  → X98
 - **N882** [design] Albert, Dec 24 2026, 16:17 (his rulings, answering Claude's three questions; his words). On villagers as five  → D742, UV, J163
-- **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → W31, UB4, UB5, UB6, UB7, UB8, UB9, UB10, UB11, UB12, UB13, UT6, P68
+- **N896** [design] Albert, Dec 24 2026, his pictures of that day (his words to Claude that afternoon: "Check drive"; at 16:13, N8 → W31, UB4, UB5, UB6, UB7, UB8, UB9, UB10, UB11, UB12, UB13, UB14, UT6, P68
 - **N891** [art] Albert, Dec 24 2026, his wall kit of that day, drawn by Gemini from the work list made for it (items 1 and 2)  → X97, X98, X99
 - **N892** [design] Albert, Dec 24 2026, 16:29 to 16:32, on the gatehouse of his new kit, shown beside the wall with the stones at → X98
 - **N900** [chosen] Albert, Dec 24 2026: his building pictures of that day, drawn by his image model (Gemini) from the work list C → X20, X37, X150, X151, X152, X153
@@ -1283,7 +1283,7 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1377** [web] The chariot was a bowman's. Penn Museum, Canaan and Ancient Israel, Warfare (penn.museum/sites/canaan/Warfare. → D138, UM10
 - **N1378** [science] How rough a coast is. B. Mandelbrot, How Long Is the Coast of Britain?, Science 156 (1967), 636-638, reading L → D478
 - **N1379** [science] An estuary's shape. G. Davies, Width convergence in tide-dominated estuaries (serc.carleton.edu/36186, read De → D478
-- **N1383** [design] Albert, Dec 30 2026, on the coast. 05:45: "when we build the game initially, the coast was supposed to be rand → D478
+- **N1383** [design] Albert, Dec 30 2026, on the coast. 05:45: "when we build the game initially, the coast was supposed to be rand → D478, D489
 - **N1388** [science] T. C. Bjornn and D. W. Reiser, Habitat Requirements of Salmonids in Streams (American Fisheries Society Specia → D484
 - **N1381** [design] Claude's call for him to look at (Dec 30 2026; the sources' list, by hand 4): the Petards step halves the time → O132
 - **N1384** [design] Albert, Dec 30 2026, on the snow. 04:34: "snow has really soft lines it’s not like dotted. It’s a softer bound → D366
@@ -1418,3 +1418,10 @@ Written by `tools/index.py`, never by hand. Every law matched to its sources and
 - **N1514** [history, to open] Herodotus 1.82, Godley's translation: Sparta and Argos agreed that three hundred of each should fight for Thyr → D790, J27
 - **N1515** [web, to open] The Assize of Arms, 1181: Henry II's law set what arms a man must keep by what he was worth (Wikipedia, Assize → D790
 - **N1516** [history, to open] Thomas, Duke of Gloucester, The Ordinance and Form of Fighting within Lists (before 1397): the king finds the  → D790
+- **N1517** [web, to open] The Kyrenia ship, a Greek merchantman of the late fourth century BC found off Cyprus in 1965: 14 m long, 4.4 m → D491, D492, UB14, P83, J27, J191
+- **N1518** [paper, to open] W. Scheidel, The shape of the Roman world: modelling imperial connectivity, Journal of Roman Archaeology 27 (2 → D278, UB14, J27
+- **N1519** [web, to open] The pentekoste, the fiftieth: a harbour tax of two in the hundred on imports and exports alike at Athens' port → D278, J27
+- **N1520** [history, to open] Apollodorus, Against Polycles ([Demosthenes] 50), 17 to 20: a trierarch is ordered to sea to convoy the grain  → J27
+- **N1521** [note] Albert on trade by sea. Dec 25 2026, by voice, on the modes: the trade boat is basically a caravan, "things ar → D489, J27, J191
+- **N1522** [history, to open] Polybius, Histories 3.22 to 3.24, the treaties between Rome and Carthage: a trader may do business only before → named by no entry
+- **N1523** [source, to open] A contract of July 17, 1248, in Marseilles: James Lavagne has bought at Genoa, for William Cadenet, a sixth pa → named by no entry

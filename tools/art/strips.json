@@ -161,7 +161,13 @@
   "Spartan - back-right walk.jpg": "1vhDooqJg617xkLJzhFa6LuTM-yZ7sWJb",
   "Spartan - 5-angle turnaround.jpg": "1-nyzwUk0sQ10g8-p88p9xLBc_jdskiEC",
   "Paladin - 5-angle turnaround.jpg": "1FhwdkLyIQKkI3kBX6vjqZ2XDriUWRWCb",
-  "English longbowman - 5-angle turnaround.jpg": "1SwK2MBpJ76OhsOazt9i7jDGyki-5yYxt"
+  "English longbowman - 5-angle turnaround.jpg": "1SwK2MBpJ76OhsOazt9i7jDGyki-5yYxt",
+  "Trade ship - 5-angle turnaround.jpg": "1Pr9Wu-A5OF3hkLMRUSqw_LbEfjYnfBWo",
+  "Trade ship - front-right sail.jpg": "1wiG26ebQzoz0nwJIGO27Q0flob0JkfIA",
+  "Trade ship - front sail.jpg": "1wpRPQUBrehXNtsY9ob-7SJMZaTuNXfUZ",
+  "Trade ship - side sail.jpg": "1ogW29XQGLBvy43l2iCDl48SxhZojrgi7",
+  "Trade ship - back-right sail.jpg": "1hZxhSFtTRyT378K1nIS__anROwlVe6F5",
+  "Trade ship - back sail.jpg": "1jXR3xGRmY6cQ_Nw4EmWGBpyOybhm-xAu"
  },
  "looks": {
   "stower": {
@@ -1884,6 +1890,73 @@
        2,
        4
       ]
+     ]
+    }
+   },
+   "cite": [
+    "N896"
+   ]
+  },
+  "tradeship": {
+   "new": {
+    "code": "X180",
+    "name": "The trade ship's frames (Albert's pictures, made by him with an image model on Dec 24 2026, N896; cut, sized and levelled by tools/art/strips.py; v355): standing and under sail in four, on five sides, the three left sides being the right ones mirrored (E3608, D735); q pixels to a world unit, each with where its foot's middle is (at). Every side is one size by her five-angle sheet, so that seen from the side her hull is as long as its Measurement (D491 len) at the War boat's own scale, 26 pixels to the metre",
+    "cite": [
+     "N896"
+    ],
+    "law": [],
+    "value": {
+     "q": 4
+    }
+   },
+   "by": "Trade ship - 5-angle turnaround.jpg",
+   "size": 1.14,
+   "float": true,
+   "blue": "wboat",
+   "rows": {
+    "front": {
+     "stand": [
+      "Trade ship - front sail.jpg",
+      1
+     ],
+     "walk": [
+      "Trade ship - front sail.jpg"
+     ]
+    },
+    "frontRight": {
+     "stand": [
+      "Trade ship - front-right sail.jpg",
+      1
+     ],
+     "walk": [
+      "Trade ship - front-right sail.jpg"
+     ]
+    },
+    "right": {
+     "stand": [
+      "Trade ship - side sail.jpg",
+      1
+     ],
+     "walk": [
+      "Trade ship - side sail.jpg"
+     ]
+    },
+    "backRight": {
+     "stand": [
+      "Trade ship - back-right sail.jpg",
+      1
+     ],
+     "walk": [
+      "Trade ship - back-right sail.jpg"
+     ]
+    },
+    "back": {
+     "stand": [
+      "Trade ship - back sail.jpg",
+      1
+     ],
+     "walk": [
+      "Trade ship - back sail.jpg"
      ]
     }
    },

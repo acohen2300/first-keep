@@ -1438,6 +1438,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | N1514 |  | Herodotus 1.82, Godley's translation: Sparta and Argos agreed that three hundred of each should fight for Thyrea and that whichever won shou | to open |
 | N1515 |  | The Assize of Arms, 1181: Henry II's law set what arms a man must keep by what he was worth (Wikipedia, Assize of Arms of 1181). Read in a s | to open |
 | N1516 |  | Thomas, Duke of Gloucester, The Ordinance and Form of Fighting within Lists (before 1397): the king finds the field; the lists are sixty pac | to open |
+| N1517 |  | The Kyrenia ship, a Greek merchantman of the late fourth century BC found off Cyprus in 1965: 14 m long, 4.4 m in the beam, one square sail, | to open |
+| N1518 |  | W. Scheidel, The shape of the Roman world: modelling imperial connectivity, Journal of Roman Archaeology 27 (2014), note 8, on Diocletian's  | to open |
+| N1519 |  | The pentekoste, the fiftieth: a harbour tax of two in the hundred on imports and exports alike at Athens' port and in other Greek cities (Gr | to open |
+| N1520 |  | Apollodorus, Against Polycles ([Demosthenes] 50), 17 to 20: a trierarch is ordered to sea to convoy the grain ships out of the Pontus, for B | to open |
+| N1521 |  | Albert on trade by sea. Dec 25 2026, by voice, on the modes: the trade boat is basically a caravan, \things are the same, it's just colored  | opened |
+| N1522 |  | Polybius, Histories 3.22 to 3.24, the treaties between Rome and Carthage: a trader may do business only before a herald or a town clerk, and | to open |
+| N1523 |  | A contract of July 17, 1248, in Marseilles: James Lavagne has bought at Genoa, for William Cadenet, a sixth part of a ship called the Saint  | to open |
 
 ## colours
 
@@ -3756,6 +3763,13 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | E4108 |  | The race on the screen (N1503: \the wealth race and money in/out always on screen\): a bar for each side under the stores, as long as its we |  |
 | E4123 |  | A find that no way reached is left alone for a minute by every search (D137): by the one that sends a villager to the least crowded of its n |  |
 | E4124 |  | A strip of land or water one tile wide and up to two hundred and fifty long ran straight out from the coast on about one land in thirty (v32 |  |
+| E4125 |  | Trade ships (Albert, Dec 25: the trade boat is basically a caravan, \on water as the caravan is on grass\; Dec 31 19:08: \Yes\; N1521). A sh |  |
+| E4126 |  | The Natives' ports (Albert, Dec 25: \a mysterious port that doesn't exist right now\, and why it can't be \the natives port\; N1521). From t |  |
+| E4127 |  | A port's dues: its owner keeps a fiftieth of every sale made there, the pentekoste Athens took on all that came into or left the Piraeus (N1 |  |
+| E4128 |  | Pirates go for a laden trade ship before any other boat (E3029), since the cargo is what they are after (N1517: spear points in the Kyrenia  |  |
+| E4129 |  | War boats escort a trade ship as soldiers escort a caravan (E1045, E1046): Escort on her card sends the nearest idle ones, they keep near he |  |
+| E4130 |  | Shares in a trade ship, as in a mill or a dock (E4098; Albert, Dec 31 19:32, N1521): her takings are what her sales bring, her holders are p |  |
+| E4131 |  | The sea goes all the way round (D489; found Jan 2 while laying the trade ships). When the coast was given its bays and headlands (E3951) the |  |
 | E4117 |  | Empire mode (Albert, Dec 31 19:18: \Empire - wars set up - city stays safe\; 20:03: \Empire - just war\; N1512). Every side is at peace with |  |
 | E4118 |  | The field (N1512, Dec 25: the sides \meet somewhere in the middle of the map for a battle\; N1514, N1516): a ring on the dry open ground nea |  |
 | E4119 |  | A battle. Men told to the field walk to their own side of it. When the clock runs out those inside the ring fight; one who comes within a mi |  |
@@ -4028,7 +4042,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D130 | the six ages (Mid's names; Albert, Nov 5 10:30) | [Stone, Bronze, Classical, Medieval, Gunpowder, Enlightenment] | N160 |
 | D131 | (v141, Dec 8 2026: the day doubled again and the season and year made four times as long to slow the sky; the economy is kept per minute as Albert ruled on Nov  | 30 | QBP; N170 |
 | D132 | move on when another find pays this much more (Mid's 1.18) | 0.18 | QW; N114; N164 |
-| D133 | (v313: the Dock builds the Siege boat; a side whose people have a war boat of their own builds that where it says War boat, as a Barracks trains the Legionary f | {BTC1: [UV, US4], BCT2: [UB1, UB2, UB3, UB4], BM1: [Foot], BM2: [Archers], BM3: [Riders, UT4], BM4: [Engines], BP3: [US1], BP6: [US2], BP8:  | N114; N176; N194; N195; N198; N385; N967 |
+| D133 | (v355: the Dock builds the trade ship, E4125) (v313: the Dock builds the Siege boat; a side whose people have a war boat of their own builds that where it says  | {BTC1: [UV, US4], BCT2: [UB1, UB14, UB2, UB3, UB4], BM1: [Foot], BM2: [Archers], BM3: [Riders, UT4], BM4: [Engines], BP3: [US1], BP6: [US2], | N114; N176; N194; N195; N198; N385; N967 |
 | D134 | the bell | 900 | N114 |
 | D135 | the score's divisors | {unit: 5, bld: 5, tech: 5, wealth: 10} | QBR; N75 |
 | D136 | a farm's food a second (Albert, Nov 11, build n24 #16: the old game's 0.4 × 1.25, so 15 farms feed 60 villagers and 120 soldiers at the Medieval age; the climb  | 0.5 | N69; N322; N324 |
@@ -4156,7 +4170,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D275 | the Bank: each minute, the gold held × the interest research gives, whole, at most cap (Mid's BANK_CAP, bankTick) | {cap: 40} | QCF; N195 |
 | D276 | what a shop makes, from what in store, at what rate a second for its one worker: the Workshop cloth from wool or beer from food, the Mint gold from stone, the F | {BI8: {cloth: {from: {wool: 2}, rate: 0.12}, beer: {from: {food: 3}, rate: 0.15}}, BI6: {gold: {from: {stone: 1}, rate: 0.2}}, BI7: {iron: { | N195; N579; N1073; N761 |
 | D277 | Learning by doing: once learned, each farm, tree farm, quarry, mint or foundry of a side past the first adds per to all of its kind, at most cap of them (Mid's  | {base: 1, per: 0.05, cap: 4, kinds: [BCL1, BCL2, BCL4, BI6, BI7]} | QAB; N30; N195 |
-| D278 | trade (Mid's LOAD, CARAVAN, TRADE_CAP, TRADE_DIV, POST, PLACES.stop, ÷ D12 in tiles): a caravan carries load, of a yield only what passes keep in store, at leas | {load: 20, keep: 600, least: 1, carried: [cloth, beer, spice, food, wood, stone, iron], wares: [cloth, beer, spice], want: 1.5, per: 100, fa | QCE; N195; N197; N382; N1045; N897 |
+| D278 | trade (Mid's LOAD, CARAVAN, TRADE_CAP, TRADE_DIV, POST, PLACES.stop, ÷ D12 in tiles): a caravan carries load, of a yield only what passes keep in store, at leas | {load: 20, keep: 600, least: 1, carried: [cloth, beer, spice, food, wood, stone, iron], wares: [cloth, beer, spice], want: 1.5, per: 100, fa | QCE; N195; N197; N382; N1045; N897; N1518; N1519 |
 | D279 | the war camp (Mid's CAMP, its reaches ÷ D12 in tiles): soldiers raise its pieces at build of a villager's hands (Field logistics brings them to one), mend a pie | {build: 0.6, extra: 0.25, home: 0.5, burn: 1, burns: tree, supply: 600, load: 200, fee: 2, per: 10, reach: 12, wear: 0.03, mend: 0.6, keep:  | QP; N198; N199; N200; N992 |
 | D287 | the war camp's two sizes (Albert, Nov 5 11:16 (7); Mid's outpost and camp, 38-camps campLayout): each opens in its first age (one, two from the age after); the  | {small: {first: 1, reach: 9, spots: [[BTC5, -6, 0], [BTC6, -3, 0], [BTC7, 0, 0], [BI5, 3, 0], [BTC8, 6, 0]]}, large: {first: 2, tech: campwa | N198; N199; N200 |
 | D280 | field traps (off: the loop is not called until the Natives lay traps, Albert, Nov 27: traps parked, the code turned off; item 6 of that day's audit) (Mid's trap | {scout: 6, r: 1, beat: [0.3333, 5], kinds: {pit: {hurt: {foot: 0.4, horse: 0.4}, stuck: {foot: 4, horse: 4}}, net: {take: {not: [Engines]}}, | N198; N199; N1071; N996 |
@@ -4287,10 +4301,10 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | D486 | work on the ice (v172; Albert, Dec 8, N661: every negative a true remedy, both visible; ice remedies "tactile and visible"). Flooding: water is put on the ice a | {lift: 5, half: 2, reach: 60, bore: 2.4, pour: 2.1, every: 3, fs: 11, white: rgba(255,255,255,0.3), wet: rgba(140,200,255,0.5), bear: [[UM16 | N657; N658; N659; N660; N661; N1099 |
 | D487 | a computer answering a raid and manning its towers (v175; Albert, Dec 8, N664: "the computers use everything"; E2932). A raid: when a foe's man strikes one of i | {near: 12, edge: 1.25, fresh: 20, secs: 60} | N664; N1000 |
 | D488 | snow held on the trees (v176; Albert, Dec 8, N668: trees whiten by a real snow formula; E2934). What a canopy can hold, Hedstrom and Pomeroy 1998 as given in N6 | {load: 6.3, a: 0.27, b: 46, rho: [67.92, 51.25, 2.59], lai: 3, contact: 1, tm: -3, ct: 187000, cv: 156000, vm: 5, looks: [0.1, 0.35, 0.65],  | N665; N666; N667; N668; N669 |
-| D489 | (v187; Albert, Dec 15, N677: "You can't tap them and they can even disappear beyond the edge. You also can't scroll there. So make it scrollable or give them a  | {sail: 250, show: 300} | N677 |
+| D489 | (v355, E4131: sail 250 to 500, show 300 to 550. Since the coast was drawn anew (v320) its headlands reach past the old limit and cut the sea: measured on nine C | {sail: 500, show: 550} | N677; N1383; N1521 |
 | D490 | (v188; Albert, Dec 16, N678: "Let's get all these photos in the game.") his pictures, drawn in place of the game's own drawing (the Pictures book). q: a buildin | {q: 4, step: 2, mips: 3, band: [1.2, 0.6], fig: 4, bytes: 4, tint: [1.25, 150], pose: [stand, walk, walk, strike], run: charge, work: [10, s | N678; N679; N680; N682; N683 |
-| D491 | (Dec 29, the sources' check: windage 0.1 for the Tower ship, twice a War boat's: the wind's push goes with the area above the water and counts the higher parts  | {breeze: {most: 15, seed: 4177, k: 3, dim: 1.2, period: 153}, light: 1.5, eye: 60, beat: 0.4, top: 2, fresh: 10.8, rig: {UB3: 0.59}, windage | QCW; QCX; QCY; N640; N643; N644; N684; N685; N686; N687; N688; N689; N1019; N1026; N1100; N1016; N952 |
-| D492 | (Dec 29, the sources sweep: leak tight, the Mongol warship's half: hulls parted into rooms are sourced, 13 compartments in the Quanzhou ship of about 1275 and M | {free: {UB1: 0.35, UB2: 0.5, UB3: 0.75, other: 0.5, UB4: 0.75, UB10: 0.35, UB12: 0.75}, beam: {UB1: 1.38, UB2: 1.86, UB3: 2.4, other: 1.86,  | QCZ; QDA; N640; N643; N644; N684; N687; N690; N691; N693; N1017; N1018; N1019; N1023; N1101 |
+| D491 | (Dec 29, the sources' check: windage 0.1 for the Tower ship, twice a War boat's: the wind's push goes with the area above the water and counts the higher parts  | {breeze: {most: 15, seed: 4177, k: 3, dim: 1.2, period: 153}, light: 1.5, eye: 60, beat: 0.4, top: 2, fresh: 10.8, rig: {UB3: 0.59, UB14: 0. | QCW; QCX; QCY; N640; N643; N644; N684; N685; N686; N687; N688; N689; N1019; N1026; N1100; N1016; N952; N1517 |
+| D492 | (Dec 29, the sources sweep: leak tight, the Mongol warship's half: hulls parted into rooms are sourced, 13 compartments in the Quanzhou ship of about 1275 and M | {free: {UB1: 0.35, UB2: 0.5, UB3: 0.75, other: 0.5, UB4: 0.75, UB10: 0.35, UB12: 0.75, UB14: 0.75}, beam: {UB1: 1.38, UB2: 1.86, UB3: 2.4, o | QCZ; QDA; N640; N643; N644; N684; N687; N690; N691; N693; N1017; N1018; N1019; N1023; N1101; N1517 |
 | D493 | currents, fog and night at sea (v194, the third of the sea's systems; Albert, Dec 10: "currents, fog", "night at sea"; Dec 19, N684: "Build all"). Sourced: hour | {tide: {most: 0.5, hours: 12.42, least: 0.1, show: 0.05}, nav: {need: 400, grope: 0.4}, say: {tide: 0.15, nav: 0.9}} | QDB; N684; N692; N776; N778 |
 | D494 | war boats on their own (v194, P05; Albert, Dec 17, of v193: "war boats don't attack war boats automatically"; N684). Tuning, mine, his to move: leash, a war boa | {leash: 25, lose: 4, board: 3} | N683; N684 |
 | D495 | pirates (v194, P05; Albert, Dec 10: "pirates and commandeering"; N694). Tuning, mine, his to move, on the robbers' pattern (D307): none before from s (Easy adds | {code: MH9, from: 900, gap: [240, 600], most: 2, secs: 150, off: [26, 40], tries: 60} | N684; N694 |
@@ -4575,6 +4589,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | UB11 | Frankish longship | [Walk, Float, Volley, Health] | N1411; N643; N896 |
 | UB12 | English cog | [Walk, Float, Volley, Health] | N1416; N643; N896 |
 | UB13 | Spartan trireme | [Walk, Float, Volley, Health] | N1421; N643; N896 |
+| UB14 | Trade ship | [Walk, Float, Trade, Health] | N1517; N1518; N896; N642 |
 | MH9 | Pirates | [Walk, Float, Volley, Health] | N684; N694; N1014; N1018 |
 | MH10 | Collectors | [Walk, Health] | N1476; N1479 |
 | UT6 | Ox | [Walk, Draught, Health] | N797; N883; N884; N896 |
@@ -4779,6 +4794,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | P80 | the Frankish longship's drawing until her pictures are read (v327): the War boat's | {like: wboat} | N643; N1411 |
 | P81 | the English cog's drawing until her pictures are read (v327): the War boat's | {like: wboat} | N643; N1416 |
 | P82 | the Spartan trireme's drawing until her pictures are read (v327): the War boat's | {like: wboat} | N643; N1421 |
+| P83 | the trade ship's drawing until her pictures are read (v355): the Ferry's | {like: ferry} | N644; N1517 |
 
 ## tech
 
@@ -5236,7 +5252,7 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J24 | the fourteen milestones, each a line and its why, said once a game the first time it is true (Mid's MS_TEXT; their fixes pointed at Mid's cards, which come with | {house: [Your first house: {room} more may live here., Only homes hold people; soldiers and workers alike. A town grows by its roofs.], fiel | N224; N771; N772; N1038; N13; N179; N22 |
 | J25 | the tips: what the town needs next, in order, each until you have done it three times (Mid's advise; a ! line is a warning and always shows) | {full: You are full: Build → House., more: More villagers, more of everything., wood: Wood is low. Tap + under Wood., idle: {n} villagers id | N224; N771 |
 | J26 | the nine peoples (three of them, the Franks, the English and the Spartans, chosen by Albert, Dec 30, and in since v327) (Mid's CIVS names, wonders and halls; TI | {roman: {name: Roman, wonder: Colosseum, hall: Forum, best: swordsmen, siege engines, worst: riders, battle: Cannae in 216 BC}, han: {name:  | N225; N1195; N760; N1199; N1200; N1202; N1405; N1412; N1415; N1417; N1420; N1422; N1423; N1424; N1425 |
-| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514 |
+| J27 | the Guide's rules, in Mid's order (Mid's TRIGGERS: when, then why); {D:key.path} reads the Measurements book, {S:code} a shell's name, {J:key} a words entry, {f | {You order a unit and the town is full: [Train says No room, and nothing is paid. Room opens when a {S:BR1} or a {S:BTC1} is finished, or wh | N222; N223; N234; N1190; N1221; N1224; N201; N1474; N1475; N1476; N1477; N1478; N1479; N1476; N1480; N1481; N1497; N1498; N1499; N1500; N1501; N1502; N1503; N1504; N1505; N1506; N1507; N1508; N1509; N1510; N1511; N1512; N1513; N1514; N1517; N1518; N1519; N1520; N1521 |
 | J28 | the start: the lands' names (Mid's LAND), the scenarios' names and lines (Mid's SCEN_TEXT, without what v100 has not built: the walls, the horde, the truce, the | {lands: {fertile: Fertile land, timber: Timberland, stony: Stony hills, golden: Gold country}, land: {land}. Gather, grow, explore., lot: Ha | N229; N230; N677; N876; N910; N902; N979 |
 | J29 | the Guide's and History's fixed words (Mid's guideModel, HIST_NOTE, HIST_ASK, yearOf, guideMd): where a unit no building trains is trained, a building off the B | {at: the Town Center, start: where you start, secs:  s, by: ×, beats: {times:  ×, bld: buildings, only: buildings only}, off: {BS1: stands o | N234 |
 | J30 | the song line, said by the Guide and the Sound page (Mid's SONG) | There is no music in life. Life is the music. You will notice a rhythm and a beat emerging from your kingdom: that is its own song, composed | N234 |
@@ -5303,4 +5319,5 @@ Written by `tools/index.py` from `books/*.js`, never by hand: every entry of eve
 | J188 | Economic mode (v353, E4104 to E4108): the race on the glass and on the board, the orders, and how the match ends | {head: The race for wealth, say: All you bring in counts, in gold's worth. Lead the next richest by a third for {t} and the match is yours;  | N1503 |
 | J189 | Hare mode (v354, E4109 to E4116): the terms of the duel, what is not built, the larder's clock, and what is told | {terms: {hride: The ride, hvils: Villagers, hkeep: Keeps, hage: Starting age, hfood: Food, hdock: Dock, hbar: Barracks, hstable: Stable, hra | N1508 |
 | J190 | Empire mode (v354, E4117 to E4122): the purse, the field, the three battles, and what is told | {terms: {epurse: The purse, points, erest: Between battles}, sheet: Empire: just war, and the towns stay safe. Each side fills an equal purs | N1512 |
+| J191 | the trade ships' page (v355, E4125): its title and tile, what it says with no Dock, no ship and no open port, the picked port's line, the two tiles, the Natives | {title: Ports, open: Ports, noDock: Build a Dock first: it builds trade ships and is where they load., noShip: No trade ships yet: build one | N1517; N1521 |
 
