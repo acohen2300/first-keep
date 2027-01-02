@@ -1,16 +1,5 @@
-# Build (v348)
-a2f0decb
-books/citations.js
-books/comments.js
-books/measure.js
-books/screen.js
-books/sound.js
-books/words.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-index.html
-menu.js
-tools/check.py
-tools/build.txt
+# Build (v348's record)
+a98e5f8a
+RULINGS.md
+LIST.md
+tools/kept.json
