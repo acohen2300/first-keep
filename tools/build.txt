@@ -1,13 +1,5 @@
-# Build (v346)
-e13e11b5
-books/citations.js
-books/comments.js
-books/sides.js
-books/words.js
-docs/index/CITATIONS.md
-docs/index/INDEX-CITATIONS.md
-docs/index/INDEX.md
-docs/index/MASTER.md
-econ.js
-tools/check.py
-tools/build.txt
+# Build (v346's record)
+71cd32c3
+RULINGS.md
+LIST.md
+tools/kept.json
